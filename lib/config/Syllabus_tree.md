@@ -3,13 +3,14 @@
 
 ## Module 00: Fundamentals
 
-- **01. App Structure**
-  - Entry Point (`main.dart`)
-  - MaterialApp Entry Point
-  - CupertinoApp Entry Point
-- **02. Widget Structure**
-  - MaterialApp Stage: StatelessWidget vs. StatefulWidget
-  - CupertinoApp Stage: StatelessWidget vs. StatefulWidget
+Study the files in `lib/00.Fundamentals/README.md` in this order:
+
+1. Basic structure: `main`, `runApp`, widget classes, `child`, and `children`.
+2. Widget structure: `StatelessWidget`, then `StatefulWidget` and `setState`.
+3. App structure: `WidgetsApp`, then `MaterialApp`, then `CupertinoApp`.
+
+This order intentionally introduces state only after the immutable widget
+structure, and introduces `01.MatApp` only after the app-shell examples.
 
 ---
 
