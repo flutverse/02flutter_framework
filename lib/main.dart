@@ -1,24 +1,74 @@
-// Step 1: Import Flutter's UI toolkit
-import 'package:flutter/widgets.dart';
+// File: 03.Example.dart
+import 'package:flutter/material.dart';
 
-// Step 2: The starting gate of Dart
 void main() {
-  // Step 3: Tell Flutter to start drawing the app on the screen
-  runApp(
-    // Step 4: Create a widget that draws a red square on the screen
-     MyApp(),
-  );
+  runApp(const RootApp());
 }
 
-class MyApp extends StatelessWidget {
-   const MyApp({super.key});
+class RootApp extends StatelessWidget {
+  const RootApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      color: const Color(0xFFFF0000),
-      width: 100,
-      height: 100,
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text("Text Widget Practice")),
+        body: Center(
+          child: Text(
+            // 🏷️ data (Positional Parameter)
+            'হ্যালো Flutter! এটি একটি সম্পূর্ণ Text Widget প্রপার্টির বাস্তব উদাহরণ যা প্রতিটি প্যারামিটার প্রদর্শন করে।',
+
+            // 🏷️ style: টেক্সটের মূল ভিজ্যুয়াল ডেকোরেশন
+            style: const TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: Colors.deepPurple,
+              backgroundColor: Color(0x33FFEB3B),
+              letterSpacing: 1.2,
+              wordSpacing: 2.0,
+            ),
+
+            // 🏷️ strutStyle: লাইনের সর্বনিম্ন উল্লম্ব উচ্চতা নিশ্চিত করে
+            strutStyle: const StrutStyle(
+              fontSize: 20,
+              height: 1.5,
+              leading: 0.5,
+              forceStrutHeight: true,
+            ),
+
+            // 🏷️ textAlign: অনুভূমিক টেক্সট সারিবদ্ধকরণ
+            textAlign: TextAlign.center,
+
+            // 🏷️ textDirection: লেখার প্রবাহের দিক
+            textDirection: TextDirection.ltr,
+
+            // 🏷️ locale: রিজিওনাল ফন্ট গ্লিফ সেটিং
+            locale: const Locale('bn', 'BD'),
+
+            // 🏷️ softWrap: লাইনের শেষে ভেঙে নিচে নামবে কি না
+            softWrap: true,
+
+            // 🏷️ overflow: সীমানা ছাড়ালে কীভাবে হ্যান্ডেল হবে
+            overflow: TextOverflow.ellipsis,
+
+            // 🏷️ textScaler: এক্সেসিবিলিটি ফন্ট স্কেলিং
+            textScaler: const TextScaler.linear(1.1),
+
+            // 🏷️ maxLines: সর্বোচ্চ প্রদর্শিত লাইনের সীমা
+            maxLines: 2,
+
+            // 🏷️ semanticsLabel: স্ক্রিন রিডারের জন্য অডিও বিকল্প
+            semanticsLabel: 'হ্যালো ফ্লাটার সম্পূর্ণ ডেমো টেক্সট',
+
+            // 🏷️ textWidthBasis: মোট প্রস্থ হিসাবের ভিত্তি
+            textWidthBasis: TextWidthBasis.parent,
+
+            // 🏷️ selectionColor: টেক্সট সিলেক্ট করা হলে তার পেছনের ব্যাকগ্রাউন্ড কালার
+            selectionColor: Colors.redAccent.withValues(alpha: 0.4),
+          ),
+        ),
+      ),
     );
   }
 }
