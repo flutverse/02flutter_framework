@@ -752,11 +752,19 @@ class RootApp extends StatelessWidget {
     │   ├── 02.Scrollbar_Behavior_Desktop_Mobile.dart
     │   ├── 03.HardwareKeyboard_Shortcuts.dart
     │   └── 04.Context_Menu_RightClick.dart
-    └── 07.Arch_Patterns/
-        ├── 01.PlatformWidget_BaseClass.dart
-        ├── 02.Adaptive_Button_Wrapper.dart
-        ├── 03.Adaptive_TextField_Wrapper.dart
-        └── 04.Adaptive_PageRoute_Factory.dart
+    
+├── reuseble_widget/
+│   ├── 01.Button/
+│   │   └── 01.Reusable_Button.dart
+│   ├── 02.TextField/
+│   │   └── 01.Reusable_TextField.dart
+│   ├── 03.Card/
+│   │   └── 01.Reusable_Card.dart
+│   └── 04.Adaptive_Widgets/
+│       ├── 01.PlatformWidget_BaseClass.dart
+│       ├── 02.Adaptive_Button_Wrapper.dart
+│       ├── 03.Adaptive_TextField_Wrapper.dart
+│       └── 04.Adaptive_PageRoute_Factory.dart
 ```
 
 ---

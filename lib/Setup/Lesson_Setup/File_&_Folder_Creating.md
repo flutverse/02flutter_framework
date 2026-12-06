@@ -643,11 +643,19 @@ $tree = @'
     │   ├── 02.Scrollbar_Behavior_Desktop_Mobile/
     │   ├── 03.HardwareKeyboard_Shortcuts/
     │   └── 04.Context_Menu_RightClick/
-    └── 07.Arch_Patterns/
-        ├── 01.PlatformWidget_BaseClass/
-        ├── 02.Adaptive_Button_Wrapper/
-        ├── 03.Adaptive_TextField_Wrapper/
-        └── 04.Adaptive_PageRoute_Factory/
+    
+├── reuseble_widget/
+│   ├── 01.Button/
+│   │   └── 01.Reusable_Button/
+│   ├── 02.TextField/
+│   │   └── 01.Reusable_TextField/
+│   ├── 03.Card/
+│   │   └── 01.Reusable_Card/
+│   └── 04.Adaptive_Widgets/
+│       ├── 01.PlatformWidget_BaseClass/
+│       ├── 02.Adaptive_Button_Wrapper/
+│       ├── 03.Adaptive_TextField_Wrapper/
+│       └── 04.Adaptive_PageRoute_Factory/
 '@
 
 Write-Host "🔄 Parsing syllabus tree..." -ForegroundColor Cyan

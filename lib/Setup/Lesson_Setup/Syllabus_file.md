@@ -212,3 +212,13 @@ structure, and introduces `01.MatApp` only after the app-shell examples.
 - Custom Adaptive Button Wrapper[cite: 13]
 - Custom Adaptive TextField Wrapper[cite: 13]
 - Platform Page Route Factory Pattern[cite: 13]
+
+---
+
+## Reusable Widget Library (`reuseble_widget`)
+
+- **Button**: `ReusableButton`
+- **TextField**: `ReusableTextField`
+- **Card**: `ReusableCard`
+- **Adaptive Widgets**: Platform Widget Base Class, Adaptive Button Wrapper,
+  Adaptive TextField Wrapper, Adaptive Page Route Factory
