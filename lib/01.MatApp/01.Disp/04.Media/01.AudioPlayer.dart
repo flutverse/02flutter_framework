@@ -1,76 +1,47 @@
 import 'package:flutter/material.dart';
 import 'package:audioplayers/audioplayers.dart';
 
-//flutter pub add audioplayers
-/*
-================================================================================
-🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
-================================================================================
-*/
+// flutter pub add audioplayers
 
-void main() {
-  runApp(const AudioPlayerPracticeApp());
-}
+void main() => runApp(const MaterialApp(home: AudioPage()));
 
-class AudioPlayerPracticeApp extends StatelessWidget {
-  const AudioPlayerPracticeApp({super.key});
+class AudioPage extends StatefulWidget {
+  const AudioPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: AudioPlayerPage(),
-    );
-  }
+  State<AudioPage> createState() => _AudioPageState();
 }
 
-class AudioPlayerPage extends StatefulWidget {
-  const AudioPlayerPage({super.key});
+class _AudioPageState extends State<AudioPage> {
+  final player = AudioPlayer();
+  bool playing = false;
 
-  @override
-  State<AudioPlayerPage> createState() => _AudioPlayerPageState();
-}
+  void toggleAudio() async {
+    playing
+        ? await player.pause()
+        : await player.play(AssetSource('audio/sample.mp3'));
 
-class _AudioPlayerPageState extends State<AudioPlayerPage> {
-  final AudioPlayer audioPlayer = AudioPlayer();
-
-  bool isPlaying = false;
-
-  Future<void> playAudio() async {
-    await audioPlayer.play(
-      AssetSource('audio/sample.mp3'),
-    );
-
-    setState(() => isPlaying = true);
-  }
-
-  Future<void> pauseAudio() async {
-    await audioPlayer.pause();
-    setState(() => isPlaying = false);
+    setState(() => playing = !playing);
   }
 
   @override
   void dispose() {
-    audioPlayer.dispose();
+    player.dispose();
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('AudioPlayer Practice')),
-      body: Center(
-        child: IconButton(
-          iconSize: 70,
-          color: Colors.blue,
-          icon: Icon(
-            isPlaying ? Icons.pause_circle : Icons.play_circle,
-          ),
-          onPressed: isPlaying ? pauseAudio : playAudio,
-        ),
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('AudioPlayer')),
+    body: Center(
+      child: IconButton(
+        iconSize: 70,
+        color: Colors.blue,
+        icon: Icon(playing ? Icons.pause_circle : Icons.play_circle),
+        onPressed: toggleAudio,
       ),
-    );
-  }
+    ),
+  );
 }
 
 /*
