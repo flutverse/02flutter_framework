@@ -17,9 +17,11 @@ class RootApp extends StatelessWidget {
       body: Center(
         child: Row(
           children: [
+            const Spacer(flex: 2),
             const Icon(Icons.menu),
             const Spacer(flex: 1),
             const Icon(Icons.search),
+            const Spacer(flex: 2),
           ],
         ),
       ),

@@ -1,10 +1,10 @@
-// File: 01.MainVsCrossAxis.dart
 import 'package:flutter/material.dart';
 
 void main() => runApp(const RootApp());
 
 class RootApp extends StatelessWidget {
   const RootApp({super.key});
+
   @override
   Widget build(BuildContext context) => MaterialApp(
     debugShowCheckedModeBanner: false,
@@ -14,14 +14,41 @@ class RootApp extends StatelessWidget {
         backgroundColor: Colors.deepPurple,
         foregroundColor: Colors.white,
       ),
-      body: Center(
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
+      body: Container(
+        width: double.infinity,
+        height: double.infinity,
+        color: Colors.grey[300],
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisSize: MainAxisSize.max,
-          textDirection: TextDirection.ltr,
-          verticalDirection: VerticalDirection.down,
-          children: const [Text("Main"), Text("Cross"), Icon(Icons.tune)],
+          children: [
+            Divider(height: 10, color: Colors.grey), // Vertical space
+            Container(height: 80, width: 80, color: Colors.red),
+            Divider(height: 10, color: Colors.grey), // Vertical space
+            SizedBox(
+              height: 120,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Container(height: 80, width: 80, color: Colors.deepPurple),
+                ],
+              ),
+            ),
+            Divider(height: 10, color: Colors.grey), // Vertical space
+
+            SizedBox(
+              height: 120,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(height: 80, width: 80, color: Colors.green),
+                ],
+              ),
+            ),
+            Divider(height: 10, color: Colors.grey), // Vertical space
+          ],
         ),
       ),
     ),
@@ -30,16 +57,21 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Row)
+🇧🇩 LEARNING WIDGET: SizedBox
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Row ]
 
-📌 Row-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - Row-এর main axis, cross axis, size এবং direction-এর আচরণ বোঝানো।
+1. Purpose:
+   - Creates a fixed-size box.
+   - Can create empty space between widgets.
 
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর layout, sizing, direction, child এবং callback parameter-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
+2. Parameters:
+   - width  → Horizontal size
+   - height → Vertical size
+   - child  → Optional child widget
+
+3. Practical:
+   - Row    → SizedBox(width: 20)
+   - Column → SizedBox(height: 20)
+
 ================================================================================
 */

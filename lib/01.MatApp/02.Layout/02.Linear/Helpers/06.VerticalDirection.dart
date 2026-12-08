@@ -14,15 +14,15 @@ class RootApp extends StatelessWidget {
         backgroundColor: Colors.deepPurple,
         foregroundColor: Colors.white,
       ),
-      body: Center(
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisSize: MainAxisSize.max,
-          textDirection: TextDirection.ltr,
-          verticalDirection: VerticalDirection.down,
-          children: const [Text("Main"), Text("Cross"), Icon(Icons.tune)],
-        ),
+      body: Column(
+        verticalDirection: VerticalDirection.up,
+        children: [
+          Container(width: 80, height: 80, color: Colors.deepPurple),
+          SizedBox(height: 10),
+          Container(width: 80, height: 80, color: Colors.orange),
+          SizedBox(height: 10),
+          Container(width: 80, height: 80, color: Colors.green),
+        ],
       ),
     ),
   );

@@ -16,12 +16,14 @@ class RootApp extends StatelessWidget {
       ),
       body: Center(
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisSize: MainAxisSize.max,
           textDirection: TextDirection.rtl,
-          verticalDirection: VerticalDirection.down,
-          children: const [Text("Main"), Text("Cross"), Icon(Icons.tune)],
+          children: [
+            Container(width: 80, height: 80, color: Colors.deepPurple),
+            SizedBox(width: 10),
+            Container(width: 80, height: 80, color: Colors.orange),
+            SizedBox(width: 10),
+            Container(width: 80, height: 80, color: Colors.green),
+          ],
         ),
       ),
     ),
