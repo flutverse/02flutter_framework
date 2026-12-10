@@ -1,5 +1,10 @@
-// File: 03.Layer_Mgmt.dart
 import 'package:flutter/material.dart';
+
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
 void main() => runApp(const RootApp());
 
@@ -21,10 +26,7 @@ class RootApp extends StatelessWidget {
             height: 120,
             color: Colors.deepPurple,
             child: const Center(
-              child: Text(
-                "Render pipeline",
-                style: TextStyle(color: Colors.white),
-              ),
+              child: Text('Layer mgmt', style: TextStyle(color: Colors.white)),
             ),
           ),
         ),
@@ -35,17 +37,72 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: RepaintBoundary)
+🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: RepaintBoundary + Layer)
 ================================================================================
+
 📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 RepaintBoundary ]
+   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 RepaintBoundary (Layer) ]
 
 📌 RepaintBoundary-এর মূল কাজ ও ভূমিকা:
 1. উদ্দেশ্য:
-   - Widget, element, render tree ও pipeline-এর visual boundary ধারণা বোঝানো।
+   - Layer tree-তে আলাদা layer তৈরি করা।
+   - Painting ও compositing আলাদা করা।
 
 2. প্যারামিটার ম্যাপিং:
-   - উদাহরণে বিষয়টির গুরুত্বপূর্ণ constructor বা rendering option-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-   - visual style, painting, layout এবং accessibility-এর সম্পর্ক ব্যাখ্যা করা হয়েছে।
+   - child: Widget? - child widget।
+
+3. Layer concept:
+   - OffsetLayer, TransformLayer, OpacityLayer ইত্যাদি।
+   - RepaintBoundary একটি OffsetLayer তৈরি করে।
+
+4. Child Relationship:
+   - SingleChildRenderObjectWidget।
+
+5. State Management:
+   - StatelessWidget।
+
+6. গুরুত্বপূর্ণ বিষয়:
+   - Layer tree debugging-এ RepaintBoundary সাহায্য করে।
+
+📌 শেখার লক্ষ্য:
+   - Layer tree concept বোঝা।
+   - RepaintBoundary-এর layer তৈরি বোঝা।
+================================================================================
+
+================================================================================
+🇧🇩 3. REPAINTBOUNDARY – ALL PROPERTIES WITH DEFAULT VALUES
+================================================================================
+
+
+// RepaintBoundary(
+//   child: null,
+// );
+
+
+================================================================================
+🇧🇩 4. LAYER – RELATED CONCEPTS
+================================================================================
+
+
+// OffsetLayer, TransformLayer, OpacityLayer, ClipRectLayer, etc.
+// Layer.toImage() / PictureRecorder for snapshot.
+
+
+================================================================================
+🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+================================================================================
+
+
+// 📌 A. Basic RepaintBoundary
+// RepaintBoundary(child: Container(width: 100, height: 100, color: Colors.blue));
+
+// 📌 Important Related:
+//   - RepaintBoundary
+//   - Layer
+//   - OffsetLayer
+//
+// 📌 Practice Tasks:
+//   1. Layer tree inspect করুন।
+//   2. RepaintBoundary দিয়ে layer boundary তৈরি করুন।
 ================================================================================
 */

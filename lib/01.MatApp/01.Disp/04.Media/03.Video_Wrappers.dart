@@ -1,51 +1,195 @@
-// File: 03.Video_Wrappers.dart
 import 'package:flutter/material.dart';
-
-void main() => runApp(const RootApp());
-
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
-  @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('03.Video Wrappers Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: AspectRatio(
-          // 🏷️ aspectRatio: width-height অনুপাত
-          // 🔹 Default: required positional
-          // 📋 All Options: [positive double]
-          aspectRatio: 16 / 9,
-          // 🏷️ child: wrapped content
-          // 🔹 Default: required
-          // 📋 All Options: [Widget]
-          child: Container(
-            color: Colors.black,
-            child: const Icon(Icons.play_arrow, color: Colors.white, size: 64),
-          ),
-        ),
-      ),
-    ),
-  );
-}
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: AspectRatio)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 AspectRatio ]
+*/
 
-📌 AspectRatio-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
+void main() {
+  runApp(const VideoWrappersPracticeApp());
+}
+
+class VideoWrappersPracticeApp extends StatelessWidget {
+  const VideoWrappersPracticeApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Video Wrappers Practice')),
+        body: Center(
+          child: AspectRatio(
+            aspectRatio: 16 / 9,
+            child: Container(
+              color: Colors.black,
+              child: const Icon(Icons.play_arrow, color: Colors.white, size: 64),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+/*
+
+================================================================================
+🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: AspectRatio)
+================================================================================
+
+📌 উইজেটটির অবস্থান (Widget Hierarchy):
+   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 AspectRatio ] ➔ Container
+
+📌 AspectRatio-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+
+1. উদ্দেশ্য (Purpose):
    - video surface-কে নির্দিষ্ট aspect ratio-তে রাখা।
+   - VideoPlayer-এর জন্য সঠিক আকার বজায় রাখা।
+   - স্ক্রিনের সাইজ অনুযায়ী ভিডিওর প্রস্থ/উচ্চতা অনুপাত ঠিক রাখা।
 
-2. প্যারামিটার ম্যাপিং:
-   - উদাহরণে constructor-এর গুরুত্বপূর্ণ parameter-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-   - layout, style, callback এবং accessibility option-গুলো প্রয়োগসহ ব্যাখ্যা করা হয়েছে।
+2. প্যারামিটার ম্যাপিং (Parameter Mapping):
+   - aspectRatio (required - positional): width/height অনুপাত (e.g., 16/9).
+   - child: ভেতরে থাকা উইজেট (সাধারণত VideoPlayer বা Container).
+
+3. প্রধান বৈশিষ্ট্য (Key Features):
+   - নির্দিষ্ট অনুপাত বজায় রাখে।
+   - ভিডিও distortion রোধ করে।
+   - controller.value.aspectRatio এর মান ব্যবহার করে ডাইনামিক অনুপাত দেওয়া যায়।
+
+4. Child Relationship:
+   - AspectRatio একটি single-child widget।
+   - এর child ভিডিও surface (VideoPlayer) বা অন্য উইজেট হতে পারে।
+
+5. State Management:
+   - AspectRatio একটি StatelessWidget।
+   - নিজে কোনো স্টেট রক্ষণাবেক্ষণ করে না।
+   - Parent rebuild হলে aspectRatio আপডেট হয়।
+
+6. গুরুত্বপূর্ণ বিষয়:
+   - controller.value.aspectRatio ব্যবহার করলে ভিডিওর অরিজিনাল অনুপাত বজায় থাকে।
+   - aspectRatio অবশ্যই positive double হতে হবে।
+   - AspectRatio-এর ভেতরে VideoPlayer রাখলে সঠিক সাইজে ডিসপ্লে হয়।
+
+📌 শেখার লক্ষ্য (Learning Objectives):
+   - AspectRatio কনস্ট্রাক্টরের প্যারামিটার শিখা।
+   - VideoPlayer-এর সাথে AspectRatio ব্যবহার করা।
+   - ভিডিওর সঠিক aspect ratio বজায় রাখা।
+
+================================================================================
+🇧🇩 3. ASPECTRATIO – ALL PROPERTIES WITH DEFAULT VALUES
+================================================================================
+
+AspectRatio(
+  // 1. aspectRatio (Required)
+  // Type: double
+  // Required: Yes
+  // Default: No default value
+  // Values: Any positive double (e.g., 16/9, 4/3, 1.0, controller.value.aspectRatio)
+  16 / 9,
+
+  // 2. key
+  // Type: Key?
+  // Default: null
+  key: null,
+
+  // 3. child (Required)
+  // Type: Widget
+  // Required: Yes
+  // Default: No default value
+  child: Container(
+    color: Colors.black,
+    child: const Icon(Icons.play_arrow, color: Colors.white, size: 64),
+  ),
+);
+
+
+================================================================================
+🇧🇩 4. VIDEOPlayer – ALL MAIN PROPERTIES WITH DEFAULT VALUES
+================================================================================
+
+VideoPlayer(
+  // 1. controller (Required)
+  // Type: VideoPlayerController
+  // Required: Yes
+  // Default: No default value
+  controller,
+
+  // 2. key
+  // Type: Key?
+  // Default: null
+  key: null,
+);
+
+// VideoPlayerController (from video_player package)
+// Named constructors:
+//   VideoPlayerController.networkUrl(Uri url)
+//   VideoPlayerController.asset(String assetName)
+//   VideoPlayerController.file(File file)
+//   VideoPlayerController.contentUri(Uri uri)
+//
+// Methods:
+//   initialize(), play(), pause(), seekTo(Duration),
+//   setVolume(double), setPlaybackSpeed(double), setLooping(bool), dispose()
+//
+// Properties:
+//   value (VideoPlayerValue), value.isInitialized, value.isPlaying,
+//   value.duration, value.position, value.aspectRatio, value.volume,
+//   value.playbackSpeed, value.isLooping, value.isBuffering,
+//   value.hasError, value.errorDescription
+
+
+================================================================================
+🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+================================================================================
+
+📌 A. AspectRatio with VideoPlayer
+
+AspectRatio(
+  aspectRatio: controller.value.aspectRatio,
+  child: VideoPlayer(controller),
+);
+
+📌 B. AspectRatio 16:9 for YouTube-like video
+
+AspectRatio(
+  aspectRatio: 16 / 9,
+  child: Container(color: Colors.black),
+);
+
+📌 C. AspectRatio 4:3, 1:1
+
+AspectRatio(aspectRatio: 4 / 3, child: Container(color: Colors.red));
+AspectRatio(aspectRatio: 1.0, child: Container(color: Colors.blue));
+
+📌 D. AspectRatio inside Column with width
+
+Column(
+  children: [
+    AspectRatio(
+      aspectRatio: 16 / 9,
+      child: Container(color: Colors.black),
+    ),
+    const Text('Video Title'),
+  ],
+);
+
+📌 G. Important Related Widgets:
+   - AspectRatio
+   - VideoPlayer
+   - VideoPlayerController
+   - VideoProgressIndicator
+   - SizedBox
+   - FittedBox
+
+📌 H. Practice Tasks:
+   1. Wrap a Container with AspectRatio(16/9).
+   2. Use AspectRatio with controller.value.aspectRatio for a real video.
+   3. Create AspectRatios with 4:3, 1:1, 3:2 ratios.
+   4. Place AspectRatio video inside a Column with title below.
+   5. Add a Play button overlay using Stack inside AspectRatio.
+   6. Make the video fill width but respect 16:9 height.
+   7. Compare AspectRatio vs SizedBox(width/height) behavior.
+
 ================================================================================
 */

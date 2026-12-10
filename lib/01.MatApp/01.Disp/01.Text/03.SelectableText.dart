@@ -1,6 +1,10 @@
-/* SECTION 1: COMPLETE RUNNABLE EXAMPLE */
-
 import 'package:flutter/material.dart';
+
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
 void main() {
   runApp(const SelectableTextPracticeApp());
@@ -18,37 +22,22 @@ class SelectableTextPracticeApp extends StatelessWidget {
         body: Center(
           child: Padding(
             padding: EdgeInsets.all(20),
-
             child: SelectableText.rich(
               const TextSpan(
                 text:
                     'Welcome to Flutter Learning! You can select and copy this text.',
               ),
-
-              // Text alignment
               textAlign: TextAlign.center,
-
-              // Text direction
               textDirection: TextDirection.ltr,
-
-              // Maximum lines
               maxLines: 3,
-
-              // Text styling
               style: const TextStyle(
                 fontSize: 22,
                 color: Colors.blue,
                 fontWeight: FontWeight.bold,
                 letterSpacing: 1.2,
               ),
-
-              // Selection cursor color
               cursorColor: Colors.red,
-
-              // Selection handles color
               selectionControls: materialTextSelectionControls,
-
-              // Selection background color
               selectionColor: Colors.yellow,
             ),
           ),
@@ -58,10 +47,10 @@ class SelectableTextPracticeApp extends StatelessWidget {
   }
 }
 
-/* SECTION 2: LEARNING WIDGET FOCUSED EXPLANATION
-
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা
-(Learning Widget: SelectableText)
+/*
+================================================================================
+🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: SelectableText)
+================================================================================
 
 📌 উইজেটটির অবস্থান (Widget Hierarchy):
 
@@ -80,15 +69,19 @@ class SelectableTextPracticeApp extends StatelessWidget {
    - Long Text থেকে নির্দিষ্ট অংশ Select করা।
 
 2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - Text Content নির্ধারণ করা।
-   - Text Alignment নিয়ন্ত্রণ করা।
-   - Text Style নির্ধারণ করা।
-   - Maximum Lines নিয়ন্ত্রণ করা।
-   - Selection Color নির্ধারণ করা।
-   - Cursor এবং Selection Handles নিয়ন্ত্রণ করা।
+   - data (required): টেক্সট কনটেন্ট।
+   - style: টেক্সট স্টাইল।
+   - textAlign: টেক্সট এলাইনমেন্ট।
+   - textDirection: লেখার দিক।
+   - maxLines: সর্বোচ্চ লাইন সংখ্যা।
+   - cursorColor: কার্সার রঙ।
+   - selectionColor: সিলেকশন ব্যাকগ্রাউন্ড রঙ।
+   - selectionControls: সিলেকশন হ্যান্ডেল কন্ট্রোল।
+   - enableInteractiveSelection: ইন্টারেক্টিভ সিলেকশন সক্রিয়/নিষ্ক্রিয়।
+   - showCursor: কার্সার দেখান/নয়।
+   - onTap: ট্যাপ ইভেন্ট হ্যান্ডলার।
 
 3. প্রধান বৈশিষ্ট্য (Key Features):
-
    - Text Selection
    - Text Copy
    - Text Styling
@@ -125,11 +118,12 @@ class SelectableTextPracticeApp extends StatelessWidget {
    - Selection Color নিয়ন্ত্রণ করা।
    - Long Text Select ও Copy করা।
    - SelectableText.rich() ব্যবহার করতে পারা।
-
 */
-
-/* SECTION 3: SELECTABLETEXT – PROPERTIES WITH DEFAULT VALUES */
 /*
+================================================================================
+🇧🇩 3. SELECTABLETEXT – ALL PROPERTIES WITH DEFAULT VALUES
+================================================================================
+
 SelectableText(
   // 1. data
   // Type: String
@@ -144,7 +138,7 @@ SelectableText(
 
   // 3. style
   // Type: TextStyle?
-  // Default: null
+  // Default: null (inherits DefaultTextStyle)
   style: null,
 
   // 4. strutStyle
@@ -155,21 +149,13 @@ SelectableText(
   // 5. textAlign
   // Type: TextAlign?
   // Default: null
-  // Values:
-  // TextAlign.left
-  // TextAlign.right
-  // TextAlign.center
-  // TextAlign.justify
-  // TextAlign.start
-  // TextAlign.end
+  // Values: left, right, center, justify, start, end
   textAlign: null,
 
   // 6. textDirection
   // Type: TextDirection?
   // Default: null
-  // Values:
-  // TextDirection.ltr
-  // TextDirection.rtl
+  // Values: ltr, rtl
   textDirection: null,
 
   // 7. showCursor
@@ -251,30 +237,19 @@ SelectableText(
   // 21. selectionHeightStyle
   // Type: BoxHeightStyle
   // Default: BoxHeightStyle.tight
-  // Values:
-  // BoxHeightStyle.tight
-  // BoxHeightStyle.max
+  // Values: tight, max
   selectionHeightStyle: BoxHeightStyle.tight,
 
   // 22. selectionWidthStyle
   // Type: BoxWidthStyle
   // Default: BoxWidthStyle.tight
-  // Values:
-  // BoxWidthStyle.tight
-  // BoxWidthStyle.max
+  // Values: tight, max
   selectionWidthStyle: BoxWidthStyle.tight,
 
   // 23. keyboardType
   // Type: TextInputType
   // Default: TextInputType.text
-  // Values include:
-  // TextInputType.text
-  // TextInputType.multiline
-  // TextInputType.number
-  // TextInputType.phone
-  // TextInputType.datetime
-  // TextInputType.emailAddress
-  // TextInputType.url
+  // Values: text, multiline, number, phone, datetime, emailAddress, url
   keyboardType: TextInputType.text,
 
   // 24. textInputAction
@@ -285,11 +260,7 @@ SelectableText(
   // 25. textCapitalization
   // Type: TextCapitalization
   // Default: TextCapitalization.none
-  // Values:
-  // TextCapitalization.none
-  // TextCapitalization.characters
-  // TextCapitalization.words
-  // TextCapitalization.sentences
+  // Values: none, characters, words, sentences
   textCapitalization: TextCapitalization.none,
 
   // 26. onTap
@@ -325,7 +296,7 @@ SelectableText(
 
   // 32. selectionControls
   // Type: TextSelectionControls?
-  // Default: null
+  // Default: null (uses platform defaults)
   selectionControls: null,
 
   // 33. buildCounter
@@ -367,9 +338,7 @@ SelectableText(
   // 40. dragStartBehavior
   // Type: DragStartBehavior
   // Default: DragStartBehavior.start
-  // Values:
-  // DragStartBehavior.start
-  // DragStartBehavior.down
+  // Values: start, down
   dragStartBehavior: DragStartBehavior.start,
 
   // 41. magnifierConfiguration
@@ -406,16 +375,14 @@ SelectableText(
   // Type: AppPrivateCommandCallback?
   // Default: null
   onAppPrivateCommand: null,
-
-  // 48. cursorHeight
-  // Already documented above.
 );
-
-
-/* SECTION 4: TEXTSTYLE – ALL MAIN PROPERTIES */
+*/
+/*
+================================================================================
+🇧🇩 4. TEXTSTYLE – ALL MAIN PROPERTIES WITH DEFAULT VALUES
+================================================================================
 
 TextStyle(
-
   // 1. color
   // Type: Color?
   // Default: null
@@ -434,26 +401,13 @@ TextStyle(
   // 4. fontWeight
   // Type: FontWeight?
   // Default: FontWeight.w400
-  // Values:
-  // FontWeight.w100
-  // FontWeight.w200
-  // FontWeight.w300
-  // FontWeight.w400
-  // FontWeight.w500
-  // FontWeight.w600
-  // FontWeight.w700
-  // FontWeight.w800
-  // FontWeight.w900
-  // FontWeight.normal
-  // FontWeight.bold
+  // Values: w100..w900, normal, bold
   fontWeight: FontWeight.normal,
 
   // 5. fontStyle
   // Type: FontStyle?
   // Default: FontStyle.normal
-  // Values:
-  // FontStyle.normal
-  // FontStyle.italic
+  // Values: normal, italic
   fontStyle: FontStyle.normal,
 
   // 6. letterSpacing
@@ -469,9 +423,7 @@ TextStyle(
   // 8. textBaseline
   // Type: TextBaseline?
   // Default: null
-  // Values:
-  // TextBaseline.alphabetic
-  // TextBaseline.ideographic
+  // Values: alphabetic, ideographic
   textBaseline: null,
 
   // 9. height
@@ -482,12 +434,7 @@ TextStyle(
   // 10. decoration
   // Type: TextDecoration?
   // Default: TextDecoration.none
-  // Values:
-  // TextDecoration.none
-  // TextDecoration.underline
-  // TextDecoration.overline
-  // TextDecoration.lineThrough
-  // TextDecoration.combine([...])
+  // Values: none, underline, overline, lineThrough, combine([...])
   decoration: TextDecoration.none,
 
   // 11. decorationColor
@@ -498,12 +445,7 @@ TextStyle(
   // 12. decorationStyle
   // Type: TextDecorationStyle?
   // Default: TextDecorationStyle.solid
-  // Values:
-  // TextDecorationStyle.solid
-  // TextDecorationStyle.double
-  // TextDecorationStyle.dotted
-  // TextDecorationStyle.dashed
-  // TextDecorationStyle.wavy
+  // Values: solid, double, dotted, dashed, wavy
   decorationStyle: TextDecorationStyle.solid,
 
   // 13. decorationThickness
@@ -549,9 +491,7 @@ TextStyle(
   // 21. leadingDistribution
   // Type: TextLeadingDistribution?
   // Default: null
-  // Values:
-  // TextLeadingDistribution.proportional
-  // TextLeadingDistribution.even
+  // Values: proportional, even
   leadingDistribution: null,
 
   // 22. package
@@ -562,18 +502,15 @@ TextStyle(
   // 23. overflow
   // Type: TextOverflow?
   // Default: null
-  // Values:
-  // TextOverflow.clip
-  // TextOverflow.fade
-  // TextOverflow.ellipsis
-  // TextOverflow.visible
+  // Values: clip, fade, ellipsis, visible
   overflow: null,
 );
 */
-
-/* SECTION 5: EXTRA LEARNING – ADDITIONAL PRACTICE */
-
 /*
+================================================================================
+🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+================================================================================
+
 📌 A. SelectableText.rich()
 
 SelectableText.rich(
@@ -630,53 +567,27 @@ SelectableText(
   },
 );
 
-📌 G. Related Widgets and Classes
+📌 G. Important Related Widgets:
+   - Text
+   - RichText
+   - TextSpan
+   - InlineSpan
+   - WidgetSpan
+   - SelectableText.rich()
+   - SelectionArea
+   - SelectionContainer
 
-- Text
-- RichText
-- TextSpan
-- InlineSpan
-- WidgetSpan
-- SelectableText.rich()
-- SelectionArea
-- SelectionContainer
+📌 H. Practice Tasks:
+   1. Display a normal SelectableText.
+   2. Apply different TextAlign values.
+   3. Create a long paragraph and select a specific portion.
+   4. Change the selection background color.
+   5. Use SelectableText.rich() with multiple colors.
+   6. Disable interactive selection.
+   7. Create selectable Bangla and English mixed text.
+   8. Use SelectableText inside a Card.
+   9. Create a selectable report containing patient information.
+   10. Create a selectable product description with different styles.
 
-*/
-
-/* SECTION 6: PRACTICE TASKS */
-
-/*
-Task 01:
-Display a normal SelectableText.
-
-Task 02:
-Apply different TextAlign values.
-
-Task 03:
-Create a long paragraph and select a specific portion.
-
-Task 04:
-Change the selection background color.
-
-Task 05:
-Use SelectableText.rich() with multiple colors.
-
-Task 06:
-Disable interactive selection.
-
-Task 07:
-Create selectable Bangla and English mixed text.
-
-Task 08:
-Use SelectableText inside a Card.
-
-Task 09:
-Create a selectable report containing patient information.
-
-Task 10:
-Create a selectable product description with different styles.
-
-================================================================================
-END OF SELECTABLETEXT LESSON
 ================================================================================
 */

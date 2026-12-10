@@ -1,47 +1,64 @@
-// Step 1: Import Flutter's UI toolkit
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 
-// Step 2: The starting gate of Dart
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
+
 void main() {
-  // Step 3: Tell Flutter to start drawing the app on the screen
-  runApp(
-    //Step 4: Custom named Class is used as the root widget of the application.
-    const Counter(),
-  );
+  runApp(const StatefulWidgetPracticeApp());
 }
 
-// Step 5: Create a custom named class that extends StatefulWidget to define the structure and behavior of the widget.
-class Counter extends StatefulWidget {
-  // Step 6: Define a constructor for the Counter class that takes an optional key parameter and passes it to the superclass constructor.
-  const Counter({super.key});
-  // Step 7: Override the createState method to create an instance of the _CounterState class, which holds the mutable state for the Counter widget.
+class StatefulWidgetPracticeApp extends StatelessWidget {
+  const StatefulWidgetPracticeApp({super.key});
 
   @override
-  // Step 8: The createState method returns an instance of the _CounterState class, which is responsible for managing the state of the Counter widget.
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('State & StatefulWidget')),
+        body: const Center(
+          child: Counter(),
+        ),
+      ),
+    );
+  }
+}
+
+class Counter extends StatefulWidget {
+  const Counter({super.key});
+
+  @override
   State<Counter> createState() => _CounterState();
 }
 
-// Step 9: Create a private class _CounterState that extends State<Counter> to define the mutable state for the Counter widget.
 class _CounterState extends State<Counter> {
-  // Step 10: Define a counter variable to hold the current count value, initialized to 0.
   int counter = 0;
-  // Step 11: Override the build method to define the visual layout of the widget.
 
   @override
-  // Step 12: The build method takes a BuildContext parameter and returns a Widget that represents the visual structure of the widget.
   Widget build(BuildContext context) {
-    // Step 13: Return a Column widget that arranges its children vertically.
     return Column(
-      // Step 14: The children property is a list of widgets that will be displayed in the Column.
+      mainAxisSize: MainAxisSize.min,
       children: [
-        // Step 15: Display the current counter value using a Text widget.
-        Text('$counter'),
-        // Step 16: Use a GestureDetector widget to detect tap gestures and update the counter value when tapped.
+        Text(
+          '$counter',
+          style: const TextStyle(fontSize: 40, fontWeight: FontWeight.bold),
+        ),
         GestureDetector(
-          // Step 17: The onTap callback is triggered when the GestureDetector is tapped, calling setState to update the counter value.
           onTap: () => setState(() => counter++),
-          // Step 18: Display a Text widget that prompts the user to tap to add to the counter.
-          child: const Text('Tap to add'),
+          child: Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: Colors.blue,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: const Text(
+              'Tap to add',
+              style: TextStyle(color: Colors.white),
+            ),
+          ),
         ),
       ],
     );
@@ -50,62 +67,154 @@ class _CounterState extends State<Counter> {
 
 /*
 ================================================================================
-📱 কোডের লাইফসাইকেল ও এক্সিকিউশন ফ্লো ডায়াগ্রাম
-code
-Text
-【 ১ম পর্যায়: প্রাথমিক বুট (Initial Render) 】
-void main() ➔ runApp(const Counter())
-      │
-      ▼
-Counter (StatefulWidget তৈরি হলো)
-      │
-      ▼
-createState() ➔ _CounterState অবজেক্ট মেমোরিতে তৈরি হলো
-      │
-      ▼
-int counter = 0 ইনিশিয়ালাইজ হলো
-      │
-      ▼
-build() মেথড চলল ➔ স্ক্রিনে Text('0') ও GestureDetector রেন্ডার হলো
+🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: StatefulWidget & State)
+================================================================================
+
+📌 উইজেটটির অবস্থান (Widget Hierarchy):
+   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 StatefulWidget (Counter) ] ➔ _CounterState ➔ Column
+
+📌 StatefulWidget & State-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+
+1. উদ্দেশ্য (Purpose):
+   - পরিবর্তনশীল (mutable) ডেটা বা স্টেটকে রানটাইমে পরিচালনা করা।
+   - ইউজার ইন্টার্যাকশন অনুযায়ী UI আপডেট করা।
+   - ক্লিক, গেস্টর, সোয়াইপ প্রভৃতি ইভেন্টে প্রতিবর্তন দেয়া।
+
+2. প্যারামিটার ম্যাপিং (Parameter Mapping):
+   - createState(): State<T> তৈরি করে যার data mutable।
+   - setState(VoidCallback fn): Mutable ডেটা পরিবর্তনের পর ফ্রেমওয়ার্ককে রি-বিল্ডের সংকেত।
+   - build(BuildContext): নতুন UI রিটার্ন করে যখন স্টেট dirty হয়।
+
+3. প্রধান বৈশিষ্ট্য (Key Features):
+   - দুই-کلাস প্যাটার্ন: StatefulWidget (immutable) + State<T> (mutable)।
+   - createState() মেমোরিতে State অবজেক্ট সৃষ্টি করে, যা জীবনকাল জুড়ে টিকে থাকে।
+   - setState() callback চলাকালীন counter ++ হয় এবং build() আবার কল হয়।
+
+4. Child Relationship:
+   - StatefulWidget একটি সিঙ্গেল হোল্ডার নয়; এর State যে build() রিটার্ন করে তাUI হিসেবে কাজ করে।
+   - অন্য যেকোনো উইজেটের child হিসেবে ব্যবহার করা যায়।
+
+5. State Management:
+   - State<T> নিজে স্টেট রক্ষণাবেক্ষণ করে।
+   - প্রাথমিক সেটআপের জন্য initState() কল হয়।
+   - dispose() দিয়ে রিসোর্স রিলিজ করতে হয়।
+   - setState() কল করা না হলে ভ্যারিয়েবল পরিবর্তন হলেও স্ক্রিন আপডেট হবে না।
+
+6. গুরুত্বপূর্ণ বিষয়:
+   - Counter extends StatefulWidget: এটি immutable উইজেট।
+   - _CounterState extends State<Counter>: এটি mutable, counter মান এখানে থাকে।
+   - createState() মেমোরিতে State গঠন করে, ফ্রেমওয়ার্ক তা বারবার পুনঃব্যবহার করে।
+   - setState() ব্যবহার না করলে তথা counter++ স্ক্রিনে বিদ্যমান থাকবে না, build() আবার চালানো প্রয়োজন।
+
+📌 শেখার লক্ষ্য (Learning Objectives):
+   - StatefulWidget-এর 2-ক্লাস প্যাটার্ন বুঝতে পারা।
+   - createState() ও setState()-এর ভূমিকা শিখা।
+   - State<T> এর লাইফসাইকেল মেথডগুলির সাথে পরিচিত হওয়া।
+   - GestureDetector + setState() গঠন তৈরি করা হয় কাউন্টার আপডেটের জন্য।
+
+================================================================================
+🇧🇩 3. STATEFULWIDGET – ALL PROPERTIES WITH DEFAULT VALUES
+================================================================================
+
+StatefulWidget(
+  // 1. key
+  // Type: Key?
+  // Default: null
+  // Values: Any valid Key (ValueKey, ObjectKey, UniqueKey, etc.)
+  key: null,
+);
 
 
-【 ২য় পর্যায়: ইউজার ইন্টারঅ্যাকশন লুপ (On Tap Loop) 】
-ইউজার 'Tap to add' এ ক্লিক করল
-      │
-      ▼
-GestureDetector এর onTap ইভেন্ট ফায়ার হলো
-      │
-      ▼
-setState(() => counter++)
-  1. counter এর মান ০ থেকে ১ হলো
-  2. ফ্লাটার ইঞ্জিনকে সংকেত পাঠাল: "এই উইজেটটি এখন ডার্টি (Dirty), নতুন ফ্রেম আঁকো!"
-      │
-      ▼
-ফ্রেমওয়ার্ক পুনরায় build() মেথডকে রান করল
-      │
-      ▼
-নতুন টেক্সট Text('1') স্ক্রিনে প্রদর্শিত হলো!
-🔍 স্টেপ ১ থেকে ১৮: ব্যাকগ্রাউন্ডে কী ঘটছে?
-১. কেন দুটি ক্লাস? (Step 5 & Step 9)
-ফ্লাটার স্টেটফুল উইজেটকে দুটি আলাদা ক্লাসে ভাগ করে:
-Counter extends StatefulWidget (Step 5): এটি একটি অপরিবর্তনশীল (Immutable) উইজেট। এটি শুধু ফ্রেমওয়ার্কের সাথে উইজেটের সংযোগ ঘটায়।
-_CounterState extends State<Counter> (Step 9): এটি একটি পরিবর্তনযোগ্য (Mutable) অবজেক্ট। উইজেটটি হাজারবার রি-বিল্ড হলেও মেমোরিতে এই স্টেট অবজেক্টটি অক্ষত থাকে, ফলে counter-এর মান কখনোই হারিয়ে যায় না।
-২. createState() কী করে? (Step 7 & 8)
-যখন ফ্লাটার উইজেট ট্রিতে Counter-কে যুক্ত করে, তখন সে উইজেটকে বলে: "তোমার ডেটা ম্যানেজ করার জন্য স্টেট দাও।"
-তখন createState() মেথড কল হয়ে _CounterState-এর একটি ইনস্ট্যান্স তৈরি করে মেমোরিতে জমা রাখে।
-৩. int counter = 0; (Step 10)
-এটি আমাদের অ্যাপ্লিকেশনের স্টেট বা ডেটা। অ্যাপ চালু হলে এর মান শূন্য (0) থাকে।
-৪. GestureDetector এবং setState() (Step 16 & 17)
-এখানেই মূল ম্যাজিক ঘটে:
-GestureDetector: টাচস্ক্রিনে আঙুলের ছোঁয়া শনাক্ত করার সেন্সর হিসেবে কাজ করে।
-counter++: ভ্যারিয়েবলের মান এক বাড়ায় (
-0
-→
-1
-0→1
-)।
-setState(): ডার্টে আপনি যদি শুধু counter++ লেখেন, ভ্যারিয়েবলের মান পরিবর্তন হবে কিন্তু স্ক্রিনের টেক্সট পরিবর্তন হবে না! setState() ফ্লাটার ইঞ্জিনকে বলে: "স্ক্রিনে দেখানো ডেটা বদলে গেছে, দ্রুত build() ফাংশনটি আবার চালিয়ে নতুন মান দিয়ে স্ক্রিন আপডেট করো!"
-৫. আবার build() চলা (Step 11 & 12)
-setState() কল হওয়ার পর ফ্রেমওয়ার্ক সেকেন্ডের ৬০ বা ১২০ ভাগের এক ভাগের (60Hz/120Hz VSYNC) মধ্যে build() মেথডটি আবার চালায়।
-এবার Text('$counter') রান হয়ে স্ক্রিনে '1' দেখায়।
+================================================================================
+🇧🇩 4. STATE <T> – ALL MAIN PROPERTIES WITH DEFAULT VALUES
+================================================================================
+
+State<T>(
+  // 1. mounted
+  // Type: bool
+  // Default: false (true after initState completes)
+  // Values: true, false
+  mounted: false,
+
+  // 2. context
+  // Type: BuildContext
+  // Default: The BuildContext of this State object
+  // Values: BuildContext of the widget tree position
+  context: null,
+
+  // 3. widget
+  // Type: T (the StatefulWidget type)
+  // Default: The StatefulWidget instance associated with this State
+  // Values: Instance of the StatefulWidget
+  widget: null,
+);
+
+
+================================================================================
+🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+================================================================================
+
+📌 A. Basic Counter with setState
+
+class Counter extends StatefulWidget {
+  const Counter({super.key});
+  @override
+  State<Counter> createState() => _CounterState();
+}
+
+class _CounterState extends State<Counter> {
+  int counter = 0;
+  @override
+  Widget build(BuildContext context) {
+    return Text('$counter');
+  }
+}
+
+📌 B. Counter with ElevatedButton and onTap Increment
+
+ElevatedButton(
+  onPressed: () => setState(() => counter++),
+  child: const Text('Tap to add'),
+);
+
+📌 C. Toggle Boolean State
+
+class _ToggleState extends State<Toggle> {
+  bool isOn = false;
+  @override
+  Widget build(BuildContext context) {
+    return Switch(
+      value: isOn,
+      onChanged: (v) => setState(() => isOn = v),
+    );
+  }
+}
+
+📌 D. Reset Counter with initState
+
+@override
+void initState() {
+  super.initState();
+  counter = 0;
+}
+
+📌 G. Important Related Widgets:
+   - StatefulWidget
+   - State<T>
+   - StatelessWidget
+   - setState
+   - GestureDetector
+   - initState
+   - dispose
+
+📌 H. Practice Tasks:
+   1. Create a Counter that increments on button tap.
+   2. Add a decrement button and a reset button.
+   3. Use setState to toggle a bool and change a color.
+   4. Initialize a counter value in initState().
+   5. Use GestureDetector onTap to update state.
+   6. Dispose a TextEditingController in dispose().
+   7. Compare StatelessWidget vs StatefulWidget rebuilding behavior.
+
+================================================================================
 */

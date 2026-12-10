@@ -34,21 +34,27 @@ class ImageIconPracticeApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 2. LEARNING WIDGET FOCUSED EXPLANATION
+🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: ImageIcon)
 ================================================================================
 
-📌 Widget Hierarchy:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [🎯 ImageIcon]
+📌 উইজেটটির অবস্থান (Widget Hierarchy):
+   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 ImageIcon ]
 
-📌 Purpose & Role:
+📌 ImageIcon-এর মূল কাজ ও ভূমিকা (Purpose & Role):
 
-1. Purpose:
+1. উদ্দেশ্য (Purpose):
    - Image-based Icon প্রদর্শন করা।
    - Asset অথবা Network Image Provider থেকে Icon Load করা।
    - Icon-এর Size এবং Color নিয়ন্ত্রণ করা।
    - Monochrome Icon Image-এ Color Tint প্রয়োগ করা।
 
-2. Key Features:
+2. প্যারামিটার ম্যাপিং (Parameter Mapping):
+   - image (required): ImageProvider - Asset, Network, File, Memory.
+   - size: double? - আকার (IconTheme থেকে inherit).
+   - color: Color? - Tint রঙ (IconTheme থেকে inherit).
+   - semanticLabel: String? - অ্যাক্সেসিবিলিটি লেবেল।
+
+3. প্রধান বৈশিষ্ট্য (Key Features):
    - Asset Image Icon
    - Network Image Icon
    - Image Provider Support
@@ -56,38 +62,37 @@ class ImageIconPracticeApp extends StatelessWidget {
    - Icon Color
    - Accessibility Label
 
-3. Child Relationship:
+4. Child Relationship:
    - ImageIcon একটি Leaf Widget।
    - এর নিজস্ব কোনো child Property নেই।
 
-4. State Management:
+5. State Management:
    - ImageIcon একটি StatelessWidget।
    - নিজে কোনো State Management পরিচালনা করে না।
 
-5. Important:
+6. গুরুত্বপূর্ণ বিষয়:
    - image Property Required।
-   - image-এর Type হলো ImageProvider。
+   - image-এর Type হলো ImageProvider।
    - AssetImage এবং NetworkImage ব্যবহার করা যায়।
    - color Property Image Icon-এ Tint প্রয়োগ করে।
    - সাধারণত Monochrome/Alpha-based Icon Image-এর জন্য উপযুক্ত।
 
-📌 Learning Objectives:
+📌 শেখার লক্ষ্য (Learning Objectives):
    - ImageIcon ব্যবহার করা।
    - ImageProvider বোঝা।
    - AssetImage এবং NetworkImage ব্যবহার করা।
    - Image Icon-এ Color ও Size প্রয়োগ করা।
 
 ================================================================================
-🇧🇩 3. IMAGEICON – PROPERTIES WITH DEFAULT VALUES
+🇧🇩 3. IMAGEICON – ALL PROPERTIES WITH DEFAULT VALUES
 ================================================================================
 
 ImageIcon(
-
-  // 1. image
+  // 1. image (Required)
   // Type: ImageProvider<Object>
   // Required: Yes
   // Default: No default value
-  image: const AssetImage('assets/icons/home.png'),
+  const AssetImage('assets/icons/home.png'),
 
   // 2. size
   // Type: double?
@@ -103,31 +108,38 @@ ImageIcon(
   // Type: String?
   // Default: null
   semanticLabel: null,
-
 );
-*/
-/*
+
+
 ================================================================================
-🇧🇩 4. IMAGEICON – IMPORTANT RELATED CLASSES
+🇧🇩 4. IMAGEPROVIDER – ALL MAIN PROPERTIES WITH DEFAULT VALUES
 ================================================================================
 
-1. ImageProvider
-   - Provides image data to ImageIcon.
+// ImageProvider implementations:
+//
+// 1. AssetImage
+//    - Loads images from application assets (pubspec.yaml assets).
+//    AssetImage('assets/icons/home.png')
+//
+// 2. NetworkImage
+//    - Loads images from network URL.
+//    NetworkImage('https://example.com/icon.png')
+//
+// 3. FileImage
+//    - Loads images from local file path.
+//    FileImage(File('icon.png'))
+//
+// 4. MemoryImage
+//    - Loads from Uint8List bytes in memory.
+//    MemoryImage(Uint8List from dart:typed_data)
+//
+// 5. ResizeImage
+//    - Resizes an ImageProvider.
+//    ResizeImage(NetworkImage('...'), width: 100, height: 100)
+//
+// 6. ExactAssetImage
+//    - Exact asset path lookup.
 
-2. AssetImage
-   - Loads images from application assets.
-
-3. NetworkImage
-   - Loads images from a network URL.
-
-4. FileImage
-   - Loads images from a local file.
-
-5. MemoryImage
-   - Loads images from memory bytes.
-
-6. IconTheme
-   - Provides default styling for ImageIcon.
 
 ================================================================================
 🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)

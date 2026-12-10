@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'dart:io';
 import 'package:video_player/video_player.dart';
 
 /*
@@ -96,20 +97,32 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
 
 /*
 ================================================================================
-🇧🇩 2. LEARNING WIDGET FOCUSED EXPLANATION
+🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: VideoPlayer)
 ================================================================================
 
-📌 Widget Hierarchy:
+📌 উইজেটটির অবস্থান (Widget Hierarchy):
    MaterialApp ➔ Scaffold ➔ Center ➔ AspectRatio ➔ Stack ➔ VideoPlayer
 
-📌 Purpose & Role:
+📌 VideoPlayer-এর মূল কাজ ও ভূমিকা (Purpose & Role):
 
-1. Purpose:
+1. উদ্দেশ্য (Purpose):
    - Application-এ Video প্রদর্শন ও Play করা।
    - Video Pause, Resume এবং Stop করা।
    - Video Playback Position নিয়ন্ত্রণ করা।
 
-2. Key Features:
+2. প্যারামিটার ম্যাপিং (Parameter Mapping):
+   - controller (required): VideoPlayerController.
+   - VideoPlayerController.networkUrl(Uri): নেটওয়ার্ক ভিডিও।
+   - VideoPlayerController.asset(String): অ্যাসেট ভিডিও।
+   - VideoPlayerController.file(File): ফাইল ভিডিও।
+   - controller.initialize(): ভিডিও প্রস্তুত করা।
+   - controller.play() / pause(): প্লে/পজ।
+   - controller.seekTo(Duration): পজিশন।
+   - controller.setVolume(double): ভলিউম।
+   - controller.setPlaybackSpeed(double): স্পিড।
+   - controller.setLooping(bool): লুপিং।
+
+3. প্রধান বৈশিষ্ট্য (Key Features):
    - Video Playback
    - Play / Pause
    - Video Seeking
@@ -118,37 +131,38 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
    - Video Aspect Ratio
    - Looping
 
-3. Child Relationship:
+4. Child Relationship:
    - VideoPlayer একটি Widget।
    - এটি VideoPlayerController গ্রহণ করে।
    - এর নিজস্ব child Property নেই।
 
-4. State Management:
+5. State Management:
    - VideoPlayer একটি StatelessWidget।
    - VideoPlayerController Video Playback পরিচালনা করে।
    - Controller Listener বা ValueListenableBuilder দিয়ে UI Update করা যায়।
 
-5. Important:
+6. গুরুত্বপূর্ণ বিষয়:
    - VideoPlayerController দিয়ে Video Source নির্ধারণ করা হয়।
    - initialize() দিয়ে Video প্রস্তুত করা হয়।
    - controller.value দিয়ে Playback Information পাওয়া যায়।
    - dispose() দিয়ে Controller Resource Release করতে হয়।
 
-📌 Learning Objectives:
+📌 শেখার লক্ষ্য (Learning Objectives):
    - VideoPlayer ব্যবহার করা।
    - VideoPlayerController বোঝা।
    - Video Play এবং Pause করা।
    - Video Position ও Duration নিয়ন্ত্রণ করা।
 
 ================================================================================
-🇧🇩 3. VIDEOPLAYER – CONSTRUCTOR
+🇧🇩 3. VIDEOPLAYER – ALL PROPERTIES WITH DEFAULT VALUES
 ================================================================================
 
 VideoPlayer(
-  // 1. controller
+  // 1. controller (Required)
   // Type: VideoPlayerController
   // Required: Yes
-  controller: controller,
+  // Default: No default value
+  controller,
 
   // 2. key
   // Type: Key?
@@ -156,115 +170,107 @@ VideoPlayer(
   key: null,
 );
 
-/*
+
 ================================================================================
-🇧🇩 4. VIDEOPLAYERCONTROLLER – IMPORTANT METHODS
+🇧🇩 4. VIDEOPLAYERCONTROLLER – ALL MAIN PROPERTIES WITH DEFAULT VALUES
 ================================================================================
-*/
 
-// 1. initialize()
-// Initializes the video.
-await controller.initialize();
-
-// 2. play()
-// Plays the video.
-await controller.play();
-
-// 3. pause()
-// Pauses the video.
-await controller.pause();
-
-// 4. seekTo()
-// Changes video position.
-await controller.seekTo(
-  const Duration(seconds: 10),
-);
-
-// 5. setVolume()
-// Sets volume (0.0 to 1.0).
-await controller.setVolume(0.5);
-
-// 6. setPlaybackSpeed()
-// Changes playback speed.
-await controller.setPlaybackSpeed(1.5);
-
-// 7. setLooping()
-// Enables or disables looping.
-await controller.setLooping(true);
-
-// 8. dispose()
-// Releases controller resources.
-await controller.dispose();
-*/
-/*
-================================================================================
-🇧🇩 5. VIDEOPLAYERCONTROLLER – IMPORTANT PROPERTIES
-================================================================================
-*/
-/*
-// 1. value
-// Type: VideoPlayerValue
-// Contains current video information.
-controller.value;
-
-// 2. isInitialized
-controller.value.isInitialized;
-
-// 3. isPlaying
-controller.value.isPlaying;
-
-// 4. duration
-controller.value.duration;
-
-// 5. position
-controller.value.position;
-
-// 6. aspectRatio
-controller.value.aspectRatio;
-
-// 7. volume
-controller.value.volume;
-
-// 8. playbackSpeed
-controller.value.playbackSpeed;
-
-// 9. isLooping
-controller.value.isLooping;
-
-// 10. isBuffering
-controller.value.isBuffering;
-
-// 11. hasError
-controller.value.hasError;
-
-// 12. errorDescription
-controller.value.errorDescription;
-
-/*
-================================================================================
-🇧🇩 6. VIDEO SOURCE TYPES
-================================================================================
-*/
-
-// A. Network Video
+// VideoPlayerController.networkUrl
 VideoPlayerController.networkUrl(
+  // 1. url (Required)
+  // Type: Uri
+  // Required: Yes
   Uri.parse('https://example.com/video.mp4'),
+
+  // 2. formatHint
+  // Type: VideoFormat?
+  // Default: null
+  formatHint: null,
+
+  // 3. httpHeaders
+  // Type: Map<String, String>
+  // Default: const <String, String>{}
+  httpHeaders: const <String, String>{},
+
+  // 4. videoPlayerOptions
+  // Type: VideoPlayerOptions?
+  // Default: null
+  videoPlayerOptions: null,
+
+  // 5. allowBackgroundPlayback
+  // Type: bool
+  // Default: false
+  allowBackgroundPlayback: false,
 );
 
-// B. Asset Video
-VideoPlayerController.asset('assets/videos/sample.mp4');
+// VideoPlayerController.asset
+VideoPlayerController.asset(
+  // 1. assetName (Required)
+  // Type: String
+  // Required: Yes
+  'assets/videos/sample.mp4',
 
-// C. File Video
-VideoPlayerController.file(File('video.mp4'));
+  // 2. package
+  // Type: String?
+  // Default: null
+  package: null,
 
-// D. Content URI (where supported)
-VideoPlayerController.contentUri(
-  Uri.parse('content://example/video'),
+  // 3. videoPlayerOptions
+  // Type: VideoPlayerOptions?
+  // Default: null
+  videoPlayerOptions: null,
+
+  // 4. allowBackgroundPlayback
+  // Type: bool
+  // Default: false
+  allowBackgroundPlayback: false,
 );
-*/
-/*
+
+// VideoPlayerController.file
+VideoPlayerController.file(
+  // 1. file (Required)
+  // Type: File
+  // Required: Yes
+  File('video.mp4'),
+
+  // 2. videoPlayerOptions
+  // Type: VideoPlayerOptions?
+  // Default: null
+  videoPlayerOptions: null,
+
+  // 3. allowBackgroundPlayback
+  // Type: bool
+  // Default: false
+  allowBackgroundPlayback: false,
+);
+
+// Methods:
+await controller.initialize();
+await controller.play();
+await controller.pause();
+await controller.seekTo(const Duration(seconds: 10));
+await controller.setVolume(0.5);
+await controller.setPlaybackSpeed(1.5);
+await controller.setLooping(true);
+await controller.dispose();
+
+// Properties (via controller.value):
+controller.value;               // VideoPlayerValue
+controller.value.isInitialized; // bool
+controller.value.isPlaying;     // bool
+controller.value.duration;      // Duration
+controller.value.position;      // Duration
+controller.value.aspectRatio;   // double
+controller.value.volume;        // double
+controller.value.playbackSpeed; // double
+controller.value.isLooping;     // bool
+controller.value.isBuffering;   // bool
+controller.value.hasError;      // bool
+controller.value.errorDescription; // String?
+
+
 ================================================================================
-🇧🇩 7. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
 ================================================================================
 
 📌 A. Display Video
@@ -296,7 +302,17 @@ ValueListenableBuilder(
   },
 );
 
-📌 E. Important Related Classes & Widgets:
+📌 E. Video Seek
+
+controller.seekTo(Duration(seconds: 10));
+
+📌 F. Video Volume and Speed
+
+controller.setVolume(0.5);
+controller.setPlaybackSpeed(1.5);
+controller.setLooping(true);
+
+📌 G. Important Related Widgets:
    - VideoPlayer
    - VideoPlayerController
    - VideoPlayerValue
@@ -305,7 +321,7 @@ ValueListenableBuilder(
    - ValueListenableBuilder
    - Chewie (external package)
 
-📌 F. Practice Tasks:
+📌 H. Practice Tasks:
    1. Play a Network Video.
    2. Play an Asset Video.
    3. Implement Play and Pause.

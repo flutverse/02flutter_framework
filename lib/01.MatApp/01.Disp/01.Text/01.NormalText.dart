@@ -60,17 +60,26 @@ class TextPracticeApp extends StatelessWidget {
 
 1. উদ্দেশ্য (Purpose):
    - স্ক্রিনে সাধারণ Text প্রদর্শন করা।
-   - Text-এর রং, আকার, ফন্ট ও স্টাইল নির্ধারণ করা।
+   - Text-এর রঙ, আকার, ফন্ট ও স্টাইল নির্ধারণ করা।
    - একাধিক লাইনে Text প্রদর্শন করা।
-   - Text Alignment নিয়ন্ত্রণ করা।
-   - অতিরিক্ত Text কীভাবে প্রদর্শিত হবে তা নিয়ন্ত্রণ করা।
+   - Text Alignment নিয়ন্ত্রণ করা।
+   - অতিরিক্ত Text কীভাবে প্রদর্শিত হবে তা নিয়ন্ত্রণ করা।
 
 2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - Constructor-এর গুরুত্বপূর্ণ Parameter বাস্তব Value দিয়ে দেখানো হয়েছে।
-   - Layout, Style, Text Scaling, Overflow এবং Accessibility
-     Option-গুলো প্রয়োগসহ ব্যাখ্যা করা হয়েছে।
-   - প্রতিটি Property-এর Default Value এবং সম্ভাব্য Value
-     পরবর্তী অংশে উল্লেখ করা হয়েছে।
+   - data (required): টেক্সট কনটেন্ট।
+   - style: টেক্সটের মূল ভিজ্যুয়াল ডেকোরেশন (TextStyle)।
+   - strutStyle: লাইনের সর্বনিম্ন উল্লম্ব উচ্চতা নিশ্চিত করে।
+   - textAlign: অনুভূমিক টেক্সট সারিবদ্ধকরণ।
+   - textDirection: লেখার প্রবাহের দিক।
+   - locale: রিজিওনাল ফন্ট গ্লিফ সেটিং।
+   - softWrap: লাইনের শেষে ভেঙে নিচে নামবে কি না।
+   - overflow: সীমানা ছাড়ালে কীভাবে হ্যান্ডেল হবে।
+   - textScaler: এক্সেসিবিলিটি ফন্ট স্কেলিং।
+   - maxLines: সর্বোচ্চ প্রদর্শিত লাইনের সীমা।
+   - semanticsLabel: স্ক্রিন রিডারের জন্য বিকল্প বর্ণনা।
+   - textWidthBasis: প্রস্থ মাপার ভিত্তি।
+   - textHeightBehavior: লাইনের উচ্চতার আচরণ।
+   - selectionColor: সিলেকশনের রঙ।
 
 3. প্রধান বৈশিষ্ট্য (Key Features):
    - Text Content
@@ -89,13 +98,12 @@ class TextPracticeApp extends StatelessWidget {
 5. State Management:
    - Text নিজে StatefulWidget নয়।
    - StatelessWidget-এর মধ্যে ব্যবহার করা যায়।
-   - পরিবর্তনশীল Text প্রদর্শনের জন্য setState অথবা
-     অন্য State Management ব্যবহার করা যায়।
+   - পরিবর্তনশীল Text প্রদর্শনের জন্য setState অথবা অন্য State Management ব্যবহার করা যায়।
 
-6. গুরুত্বপূর্ণ বিষয়:
+6. গুরুত্বপূর্ণ বিষয়:
    - style Property-এর মাধ্যমে TextStyle ব্যবহার করা হয়।
    - Text.rich() দিয়ে একই Text-এর মধ্যে একাধিক Style প্রয়োগ করা যায়।
-   - maxLines এবং overflow একসঙ্গে ব্যবহার করা যায়।
+   - maxLines এবং overflow একসাথে ব্যবহার করা যায়।
    - textAlign এবং textDirection আলাদা Property।
 
 📌 শেখার লক্ষ্য (Learning Objectives):
@@ -104,20 +112,29 @@ class TextPracticeApp extends StatelessWidget {
    - Enum Property-এর Value চেনা।
    - TextStyle-এর মাধ্যমে Text Design করতে পারা।
    - বাস্তব Application-এ Text Widget ব্যবহার করতে পারা।
-
+*/
+/*
 ================================================================================
-🇧🇩 3. TEXT WIDGET – PROPERTIES WITH DEFAULT VALUES
+🇧🇩 3. TEXT WIDGET – ALL PROPERTIES WITH DEFAULT VALUES
 ================================================================================
 
 Text(
-  'Hello Flutter', // Required: String
+  'Hello Flutter', // 0. data (Required Positional Parameter)
+  // Type: String
+  // Default: None (Required)
+  // Values: Any valid String
 
   // 1. style
   // Type: TextStyle?
-  // Default: null
+  // Default: null (inherits ambient DefaultTextStyle)
   style: null,
 
-  // 2. textAlign
+  // 2. strutStyle
+  // Type: StrutStyle?
+  // Default: null
+  strutStyle: null,
+
+  // 3. textAlign
   // Type: TextAlign?
   // Default: null
   // Values:
@@ -129,7 +146,7 @@ Text(
   // TextAlign.end
   textAlign: null,
 
-  // 3. textDirection
+  // 4. textDirection
   // Type: TextDirection?
   // Default: null
   // Values:
@@ -137,18 +154,18 @@ Text(
   // TextDirection.rtl
   textDirection: null,
 
-  // 4. locale
+  // 5. locale
   // Type: Locale?
   // Default: null
   locale: null,
 
-  // 5. softWrap
+  // 6. softWrap
   // Type: bool?
   // Default: null (effectively true)
   // Values: true, false
   softWrap: null,
 
-  // 6. overflow
+  // 7. overflow
   // Type: TextOverflow?
   // Default: TextOverflow.clip
   // Values:
@@ -158,7 +175,7 @@ Text(
   // TextOverflow.visible
   overflow: TextOverflow.clip,
 
-  // 7. textScaler
+  // 8. textScaler
   // Type: TextScaler?
   // Default: null (inherits ambient text scaler)
   // Examples:
@@ -168,17 +185,17 @@ Text(
   // TextScaler.linear(2.0)
   textScaler: null,
 
-  // 8. maxLines
+  // 9. maxLines
   // Type: int?
   // Default: null (unlimited)
   maxLines: null,
 
-  // 9. semanticsLabel
+  // 10. semanticsLabel
   // Type: String?
   // Default: null
   semanticsLabel: null,
 
-  // 10. textWidthBasis
+  // 11. textWidthBasis
   // Type: TextWidthBasis?
   // Default: TextWidthBasis.parent
   // Values:
@@ -186,25 +203,23 @@ Text(
   // TextWidthBasis.longestLine
   textWidthBasis: TextWidthBasis.parent,
 
-  // 11. textHeightBehavior
+  // 12. textHeightBehavior
   // Type: TextHeightBehavior?
   // Default: null
   textHeightBehavior: null,
 
-  // 12. selectionColor
+  // 13. selectionColor
   // Type: Color?
   // Default: null
   selectionColor: null,
 );
 */
-
 /*
 ================================================================================
-🇧🇩 4. TEXTSTYLE – ALL MAIN PROPERTIES
+🇧🇩 4. TEXTSTYLE – ALL MAIN PROPERTIES WITH DEFAULT VALUES
 ================================================================================
 
 TextStyle(
-
   // 1. color
   // Type: Color?
   // Default: null
@@ -224,17 +239,8 @@ TextStyle(
   // Type: FontWeight?
   // Default: FontWeight.w400
   // Values:
-  // FontWeight.w100
-  // FontWeight.w200
-  // FontWeight.w300
-  // FontWeight.w400
-  // FontWeight.w500
-  // FontWeight.w600
-  // FontWeight.w700
-  // FontWeight.w800
-  // FontWeight.w900
-  // FontWeight.normal
-  // FontWeight.bold
+  // FontWeight.w100, w200, w300, w400, w500, w600, w700, w800, w900
+  // FontWeight.normal, FontWeight.bold
   fontWeight: FontWeight.normal,
 
   // 5. fontStyle
@@ -256,9 +262,7 @@ TextStyle(
   // 8. textBaseline
   // Type: TextBaseline?
   // Default: null
-  // Values:
-  // TextBaseline.alphabetic
-  // TextBaseline.ideographic
+  // Values: TextBaseline.alphabetic, TextBaseline.ideographic
   textBaseline: null,
 
   // 9. height
@@ -270,11 +274,7 @@ TextStyle(
   // Type: TextDecoration?
   // Default: TextDecoration.none
   // Values:
-  // TextDecoration.none
-  // TextDecoration.underline
-  // TextDecoration.overline
-  // TextDecoration.lineThrough
-  // TextDecoration.combine([...])
+  // TextDecoration.none, .underline, .overline, .lineThrough, .combine([...])
   decoration: TextDecoration.none,
 
   // 11. decorationColor
@@ -286,11 +286,7 @@ TextStyle(
   // Type: TextDecorationStyle?
   // Default: TextDecorationStyle.solid
   // Values:
-  // TextDecorationStyle.solid
-  // TextDecorationStyle.double
-  // TextDecorationStyle.dotted
-  // TextDecorationStyle.dashed
-  // TextDecorationStyle.wavy
+  // TextDecorationStyle.solid, .double, .dotted, .dashed, .wavy
   decorationStyle: TextDecorationStyle.solid,
 
   // 13. decorationThickness
@@ -336,9 +332,7 @@ TextStyle(
   // 21. leadingDistribution
   // Type: TextLeadingDistribution?
   // Default: null
-  // Values:
-  // TextLeadingDistribution.proportional
-  // TextLeadingDistribution.even
+  // Values: TextLeadingDistribution.proportional, TextLeadingDistribution.even
   leadingDistribution: null,
 
   // 22. package
@@ -349,91 +343,67 @@ TextStyle(
   // 23. overflow
   // Type: TextOverflow?
   // Default: null
-  // Values:
-  // TextOverflow.clip
-  // TextOverflow.fade
-  // TextOverflow.ellipsis
-  // TextOverflow.visible
+  // Values: TextOverflow.clip, .fade, .ellipsis, .visible
   overflow: null,
 );
 */
-
 /*
 ================================================================================
 🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
 ================================================================================
 
-📌 A. Text.rich()
-   - একটি Text Widget-এর মধ্যে একাধিক Style ব্যবহার করা যায়।
+📌 A. Basic Text
 
-   const Text.rich(
-     TextSpan(
-       children: [
-         TextSpan(
-           text: 'Hello ',
-           style: TextStyle(color: Colors.blue),
-         ),
-         TextSpan(
-           text: 'Flutter',
-           style: TextStyle(
-             color: Colors.red,
-             fontWeight: FontWeight.bold,
-           ),
-         ),
-       ],
-     ),
-   );
+const Text('Hello Flutter');
 
-📌 B. Selectable Text
-   - ব্যবহারকারী Text Select এবং Copy করতে পারবেন।
+📌 B. Text with style
 
-   const SelectableText('Select and Copy this Text');
+Text(
+  'Styled Text',
+  style: const TextStyle(
+    fontSize: 20,
+    color: Colors.blue,
+    fontWeight: FontWeight.bold,
+  ),
+);
 
-📌 C. DefaultTextStyle
-   - Child Widget-গুলোর জন্য Default Text Style নির্ধারণ করে।
+📌 C. Text.rich() - Multiple styles in one Text
 
-   DefaultTextStyle(
-     style: const TextStyle(
-       fontSize: 20,
-       color: Colors.blue,
-     ),
-     child: Column(
-       children: const [
-         Text('First Text'),
-         Text('Second Text'),
-       ],
-     ),
-   );
+Text.rich(
+  const TextSpan(
+    text: 'Flutter ',
+    children: [
+      TextSpan(text: 'is ', style: TextStyle(color: Colors.green)),
+      TextSpan(text: 'awesome', style: TextStyle(fontWeight: FontWeight.bold)),
+    ],
+  ),
+);
 
-📌 D. Text with maxLines and Overflow
+📌 D. Text with maxLines and overflow
 
-   const Text(
-     'This is a very long Flutter learning text.',
-     maxLines: 1,
-     overflow: TextOverflow.ellipsis,
-   );
+Text(
+  'This is a very long text that should be truncated.',
+  maxLines: 1,
+  overflow: TextOverflow.ellipsis,
+);
 
-📌 E. Text with TextScaler
+📌 E. Text with textAlign and textDirection
 
-   Text(
-     'Scaled Text',
-     textScaler: TextScaler.linear(1.5),
-   );
-
-📌 F. Text with RTL Direction
-
-   const Text(
-     'বাংলা ভাষা',
-     textDirection: TextDirection.rtl,
-   );
+Text(
+  'বাংলা টেক্সট',
+  textAlign: TextAlign.center,
+  textDirection: TextDirection.ltr,
+);
 
 📌 G. Important Related Widgets:
+   - Text
+   - TextStyle
    - RichText
+   - TextSpan
    - SelectableText
    - DefaultTextStyle
    - TextField
    - TextFormField
-   - AutoSizeText (external package)
 
 📌 H. Practice Tasks:
    1. Display Text with different font sizes.

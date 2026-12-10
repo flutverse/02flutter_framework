@@ -42,21 +42,30 @@ class IconPracticeApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 2. LEARNING WIDGET FOCUSED EXPLANATION
+🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Icon)
 ================================================================================
 
-📌 Widget Hierarchy:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [🎯 Icon]
+📌 উইজেটটির অবস্থান (Widget Hierarchy):
+   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Icon ]
 
-📌 Purpose & Role:
+📌 Icon-এর মূল কাজ ও ভূমিকা (Purpose & Role):
 
-1. Purpose:
+1. উদ্দেশ্য (Purpose):
    - Application-এ graphical icon প্রদর্শন করা।
    - Material Icons ব্যবহার করা।
    - Icon-এর Size, Color এবং Shadow নিয়ন্ত্রণ করা।
    - Visual indication এবং Symbol প্রদর্শন করা।
 
-2. Key Features:
+2. প্যারামিটার ম্যাপিং (Parameter Mapping):
+   - icon: IconData (required) - কোন আইকন প্রদর্শন করবে।
+   - size: double - আইকনের আকার।
+   - color: Color - আইকনের রঙ।
+   - fill/weight/grade/opticalSize: Material Symbols variable font প্যারামিটার।
+   - shadows: List<Shadow> - ছায়া ইফেক্ট।
+   - semanticLabel: String - অ্যাক্সেসিবিলিটি লেবেল।
+   - textDirection: TextDirection - লেখার দিক।
+
+3. প্রধান বৈশিষ্ট্য (Key Features):
    - Icon Display
    - Icon Size
    - Icon Color
@@ -64,23 +73,23 @@ class IconPracticeApp extends StatelessWidget {
    - Accessibility Label
    - Text Direction
 
-3. Child Relationship:
+4. Child Relationship:
    - Icon একটি Leaf Widget।
    - এর নিজস্ব কোনো child Property নেই।
    - অন্য Widget-এর child হিসেবে ব্যবহার করা যায়।
 
-4. State Management:
+5. State Management:
    - Icon একটি StatelessWidget।
    - নিজে কোনো State Management পরিচালনা করে না।
    - Parent rebuild হলে Icon পরিবর্তিত হতে পারে।
 
-5. Important:
+6. গুরুত্বপূর্ণ বিষয়:
    - Icons.home হলো IconData।
    - Icon() হলো Widget Constructor।
    - IconTheme থেকে Default Icon Style পেতে পারে।
    - IconButton ব্যবহার করলে Icon-এ Click Interaction যোগ করা যায়।
 
-📌 Learning Objectives:
+📌 শেখার লক্ষ্য (Learning Objectives):
    - Material Icons ব্যবহার করা।
    - IconData এবং Icon Widget বোঝা।
    - Icon-এর Properties ব্যবহার করা।
@@ -88,7 +97,7 @@ class IconPracticeApp extends StatelessWidget {
    - Accessibility Label প্রয়োগ করা।
 
 ================================================================================
-🇧🇩 3. ICON – PROPERTIES WITH DEFAULT VALUES
+🇧🇩 3. ICON – ALL PROPERTIES WITH DEFAULT VALUES
 ================================================================================
 
 Icon(
@@ -145,29 +154,55 @@ Icon(
   // Values: TextDirection.ltr, TextDirection.rtl
   textDirection: null,
 );
-*/
-/*
+
+
 ================================================================================
-🇧🇩 4. ICON – IMPORTANT RELATED CLASSES & ENUMS
+🇧🇩 4. ICONTHEMEDATA – ALL MAIN PROPERTIES WITH DEFAULT VALUES
 ================================================================================
 
-1. IconData
-   - Represents icon information.
+IconThemeData(
+  // 1. size
+  // Type: double?
+  // Default: null
+  size: null,
 
-2. Icons
-   - Provides built-in Material Icon constants.
+  // 2. fill
+  // Type: double?
+  // Default: null
+  fill: null,
 
-3. IconTheme
-   - Provides default icon styling to descendant Icon widgets.
+  // 3. weight
+  // Type: double?
+  // Default: null
+  weight: null,
 
-4. IconThemeData
-   - Defines icon size, color, opacity and other styling.
+  // 4. grade
+  // Type: double?
+  // Default: null
+  grade: null,
 
-5. IconButton
-   - Displays an interactive icon button.
+  // 5. opticalSize
+  // Type: double?
+  // Default: null
+  opticalSize: null,
 
-6. IconAlignment
-   - Controls icon alignment in supported button widgets.
+  // 6. color
+  // Type: Color?
+  // Default: null
+  color: null,
+
+  // 7. opacity
+  // Type: double?
+  // Default: null
+  // Values: 0.0 to 1.0
+  opacity: null,
+
+  // 8. shadows
+  // Type: List<Shadow>?
+  // Default: null
+  shadows: null,
+);
+
 
 ================================================================================
 🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)

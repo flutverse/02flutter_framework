@@ -1,5 +1,10 @@
-// File: 04.Rasterization.dart
 import 'package:flutter/material.dart';
+
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
 void main() => runApp(const RootApp());
 
@@ -16,15 +21,13 @@ class RootApp extends StatelessWidget {
       ),
       body: Center(
         child: RepaintBoundary(
+          key: const ValueKey('rb'),
           child: Container(
             width: 240,
             height: 120,
             color: Colors.deepPurple,
             child: const Center(
-              child: Text(
-                "Render pipeline",
-                style: TextStyle(color: Colors.white),
-              ),
+              child: Text('Rasterize me', style: TextStyle(color: Colors.white)),
             ),
           ),
         ),
@@ -35,17 +38,69 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: RepaintBoundary)
+🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: RepaintBoundary.toImage)
 ================================================================================
+
 📌 উইজেটটির অবস্থান:
    MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 RepaintBoundary ]
 
 📌 RepaintBoundary-এর মূল কাজ ও ভূমিকা:
 1. উদ্দেশ্য:
-   - Widget, element, render tree ও pipeline-এর visual boundary ধারণা বোঝানো।
+   - Rasterization: render tree-কে bitmap image-এ রূপান্তর করা।
+   - RepaintBoundary.toImage() দিয়ে snapshot নেওয়া।
 
 2. প্যারামিটার ম্যাপিং:
-   - উদাহরণে বিষয়টির গুরুত্বপূর্ণ constructor বা rendering option-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-   - visual style, painting, layout এবং accessibility-এর সম্পর্ক ব্যাখ্যা করা হয়েছে।
+   - child: Widget? - child widget।
+   - toImage(pixelRatio): Future<Image> - snapshot।
+
+3. Child Relationship:
+   - SingleChildRenderObjectWidget।
+
+4. State Management:
+   - StatelessWidget।
+
+5. গুরুত্বপূর্ণ বিষয়:
+   - toImage() async; pixelRatio দিয়ে resolution নিয়ন্ত্রণ।
+
+📌 শেখার লক্ষ্য:
+   - Rasterization concept বোঝা।
+   - RepaintBoundary.toImage() ব্যবহার করা।
+================================================================================
+
+================================================================================
+🇧🇩 3. REPAINTBOUNDARY – ALL PROPERTIES WITH DEFAULT VALUES
+================================================================================
+
+
+// RepaintBoundary(
+//   child: null,
+// );
+// // RenderRepaintBoundary.toImage(pixelRatio: 1.0)
+
+
+================================================================================
+🇧🇩 4. RASTERIZATION – RELATED CONCEPTS
+================================================================================
+
+// PictureRecorder, Canvas, Image, ByteData, ui.Image.
+
+
+================================================================================
+🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+================================================================================
+
+
+// 📌 A. Snapshot example
+// final boundary = context.findRenderObject() as RenderRepaintBoundary;
+// final image = await boundary.toImage(pixelRatio: 3.0);
+//
+// 📌 Important Related:
+//   - RepaintBoundary
+//   - RenderRepaintBoundary
+//   - toImage
+//
+// 📌 Practice Tasks:
+//   1. RepaintBoundary key দিয়ে snapshot নিন।
+//   2. pixelRatio পরিবর্তন করুন।
 ================================================================================
 */

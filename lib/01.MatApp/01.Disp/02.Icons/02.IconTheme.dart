@@ -49,57 +49,62 @@ class IconThemePracticeApp extends StatelessWidget {
     );
   }
 }
-
 /*
+
 ================================================================================
-🇧🇩 2. LEARNING WIDGET FOCUSED EXPLANATION
+🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: IconTheme)
 ================================================================================
 
-📌 Widget Hierarchy:
+📌 উইজেটটির অবস্থান (Widget Hierarchy):
    MaterialApp ➔ Scaffold ➔ Center ➔ IconTheme ➔ Row ➔ Icon
 
-📌 Purpose & Role:
+📌 IconTheme-এর মূল কাজ ও ভূমিকা (Purpose & Role):
 
-1. Purpose:
+1. উদ্দেশ্য (Purpose):
    - একাধিক Descendant Icon-এর জন্য Default Style নির্ধারণ করা।
    - Icon-এর Size, Color, Opacity এবং Shadow নিয়ন্ত্রণ করা।
    - প্রতিটি Icon-এ আলাদাভাবে একই Style লেখার প্রয়োজন কমানো।
 
-2. Key Features:
+2. প্যারামিটার ম্যাপিং (Parameter Mapping):
+   - data (required): IconThemeData - ডিফল্ট আইকন স্টাইল।
+   - child (required): সিঙ্গেল চাইল্ড উইজেট (সাধারণত Row/Column containing Icons)।
+   - IconThemeData.size / color / opacity / shadows: থিম প্যারামিটার।
+   - IconTheme.of(context): বর্তমান থিম ডাটা পুনরুদ্ধার।
+
+3. প্রধান বৈশিষ্ট্য (Key Features):
    - Icon Style Inheritance
    - Default Icon Size
    - Default Icon Color
    - Icon Opacity
    - Icon Shadows
 
-3. Child Relationship:
+4. Child Relationship:
    - IconTheme একটি Single-child Widget।
    - child Property-তে একটি Widget গ্রহণ করে।
    - Descendant Icon Widgets IconThemeData থেকে Style পায়।
 
-4. State Management:
+5. State Management:
    - IconTheme একটি StatelessWidget।
    - নিজে StatefulWidget নয়।
    - Parent rebuild হলে Theme পরিবর্তন হতে পারে।
 
-5. Important:
+6. গুরুত্বপূর্ণ বিষয়:
    - data Property Required।
    - data-এর Type হলো IconThemeData।
    - Icon-এর নিজস্ব Property থাকলে তা Inherited Style Override করতে পারে।
    - IconTheme.of(context) দিয়ে বর্তমান IconThemeData পাওয়া যায়।
 
-📌 Learning Objectives:
+📌 শেখার লক্ষ্য (Learning Objectives):
    - IconTheme ব্যবহার করা।
    - IconThemeData বোঝা।
    - একাধিক Icon-এ Default Style প্রয়োগ করা।
    - Icon Style Override করা।
 
 ================================================================================
-🇧🇩 3. ICONTHEME – PROPERTIES WITH DEFAULT VALUES
+🇧🇩 3. ICONTHEME – ALL PROPERTIES WITH DEFAULT VALUES
 ================================================================================
 
 IconTheme(
-
   // 1. data
   // Type: IconThemeData
   // Required: Yes
@@ -112,14 +117,13 @@ IconTheme(
   // Default: No default value
   child: const Icon(Icons.home),
 );
-*/
-/*
+
+
 ================================================================================
-🇧🇩 4. ICONTHEMEDATA – MAIN PROPERTIES
+🇧🇩 4. ICONTHEMEDATA – ALL MAIN PROPERTIES WITH DEFAULT VALUES
 ================================================================================
 
 IconThemeData(
-
   // 1. size
   // Type: double?
   // Default: null
@@ -161,8 +165,8 @@ IconThemeData(
   // Default: null
   shadows: null,
 );
-*/
-/*
+
+
 ================================================================================
 🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
 ================================================================================
@@ -213,7 +217,6 @@ IconTheme(
 Builder(
   builder: (context) {
     final iconTheme = IconTheme.of(context);
-
     return Icon(
       Icons.home,
       size: iconTheme.size,
@@ -233,7 +236,7 @@ IconTheme(
   child: const Icon(Icons.star),
 );
 
-📌 F. Important Related Widgets & Classes:
+📌 G. Important Related Widgets:
    - Icon
    - IconButton
    - ImageIcon
@@ -241,12 +244,14 @@ IconTheme(
    - IconThemeData
    - IconData
 
-📌 G. Practice Tasks:
+📌 H. Practice Tasks:
    1. Apply IconTheme to five Icons.
    2. Change default Icon size and color.
    3. Apply opacity and shadows.
    4. Override inherited Icon color.
    5. Retrieve IconThemeData using IconTheme.of(context).
+   6. Nest two IconThemes and verify inner overrides outer.
+   7. Use IconTheme inside AppBar leading.
 
 ================================================================================
 */

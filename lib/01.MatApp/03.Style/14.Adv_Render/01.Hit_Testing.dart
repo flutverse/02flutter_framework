@@ -1,5 +1,10 @@
-// File: 01.Hit_Testing.dart
 import 'package:flutter/material.dart';
+
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
 void main() => runApp(const RootApp());
 
@@ -15,11 +20,17 @@ class RootApp extends StatelessWidget {
         foregroundColor: Colors.white,
       ),
       body: Center(
-        child: Container(
-          width: 240,
-          height: 140,
-          color: Colors.deepPurple,
-          child: const Center(child: Text("Style")),
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => debugPrint('Hit!'),
+          child: Container(
+            width: 240,
+            height: 140,
+            color: Colors.deepPurple,
+            child: const Center(
+              child: Text('Tap anywhere', style: TextStyle(color: Colors.white)),
+            ),
+          ),
         ),
       ),
     ),
@@ -28,17 +39,96 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Container)
+🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: GestureDetector / HitTestBehavior)
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Container ]
 
-📌 Container-এর মূল কাজ ও ভূমিকা:
+📌 উইজেটটির অবস্থান:
+   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 GestureDetector (behavior: HitTestBehavior) ]
+
+📌 GestureDetector-এর মূল কাজ ও ভূমিকা:
 1. উদ্দেশ্য:
-   - Flutter visual style ও rendering ধারণা প্রদর্শন করা।
+   - Hit testing নিয়ন্ত্রণ করা (কোন widget ট্যাপ ইভেন্ট গ্রহণ করবে)।
+   - HitTestBehavior enum-এর মাধ্যমে ট্যাপ এলাকা নির্ধারণ করা।
 
 2. প্যারামিটার ম্যাপিং:
-   - উদাহরণে বিষয়টির গুরুত্বপূর্ণ constructor বা rendering option-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-   - visual style, painting, layout এবং accessibility-এর সম্পর্ক ব্যাখ্যা করা হয়েছে।
+   - behavior: HitTestBehavior - opaque/translucent/deferToChild।
+   - onTap: VoidCallback? - ট্যাপ কলব্যাক।
+   - child: Widget? - child widget।
+
+3. প্রধান বৈশিষ্ট্য:
+   - HitTestBehavior.opaque: পুরো এলাকা হিট টেস্টে অংশ নেয়।
+   - HitTestBehavior.translucent: ট্রান্সলুসেন্ট, child-এর নিচে পর্যন্ত হিট।
+   - HitTestBehavior.deferToChild: child না থাকলে হিট নেই।
+
+4. Child Relationship:
+   - GestureDetector একটি SingleChildRenderObjectWidget।
+
+5. State Management:
+   - StatelessWidget; parent rebuild-এ পরিবর্তিত হয়।
+
+6. গুরুত্বপূর্ণ বিষয়:
+   - opaque ব্যবহার করলে empty Container-এও ট্যাপ কাজ করে।
+
+📌 শেখার লক্ষ্য:
+   - HitTestBehavior enum বোঝা।
+   - GestureDetector behavior প্যারামিটার ব্যবহার করা।
+================================================================================
+
+
+
+================================================================================
+🇧🇩 3. GESTUREDETECTOR – ALL PROPERTIES WITH DEFAULT VALUES
+================================================================================
+
+
+// GestureDetector(
+//   behavior: HitTestBehavior.deferToChild, // default
+//   onTap: null,
+//   onDoubleTap: null,
+//   onLongPress: null,
+//   child: null,
+// );
+
+
+================================================================================
+🇧🇩 4. HITTESTBEHAVIOR – ENUM VALUES
+================================================================================
+
+
+// enum HitTestBehavior {
+//   deferToChild,  // default: child থাকলে hit, না থাকলে নয়
+//   opaque,        // পুরো এলাকা opaque hit
+//   translucent,   // translucent: নিচের widget-এও hit প্রবাহিত হয়
+// }
+
+/*
+================================================================================
+🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+================================================================================
+*/
+
+// 📌 A. Basic GestureDetector with opaque
+// GestureDetector(
+//   behavior: HitTestBehavior.opaque,
+//   onTap: () {},
+//   child: Container(width: 100, height: 100, color: Colors.blue),
+// );
+//
+// 📌 B. Translucent behavior
+// GestureDetector(
+//   behavior: HitTestBehavior.translucent,
+//   onTap: () {},
+//   child: Container(width: 100, height: 100, color: Colors.transparent),
+// );
+//
+// 📌 Important Related:
+//   - GestureDetector
+//   - HitTestBehavior
+//   - RenderBox.hitTest
+//
+// 📌 Practice Tasks:
+//   1. Opaque behavior-এ empty Container-এ ট্যাপ করুন।
+//   2. Translucent behavior-এ নিচের widget-এ hit প্রবাহ দেখুন।
+//   3. deferToChild default behavior পর্যবেক্ষণ করুন।
 ================================================================================
 */

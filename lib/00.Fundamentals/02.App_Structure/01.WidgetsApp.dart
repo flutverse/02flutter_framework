@@ -1,53 +1,336 @@
-// import the Flutter's core widgets and functionality.
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 
-// The main function is the entry point of the application.
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
+
 void main() {
-  // The runApp function takes the given Widget and makes it the root of the widget tree.
-  runApp(
-    // The MyApp class is a custom named class that extends StatelessWidget to define the structure and behavior of the widget.
-    MyApp(),
-  );
+  runApp(const WidgetsAppPracticeApp());
 }
 
-// The MyApp class is a custom named class that extends StatelessWidget to define the structure and behavior of the widget.
-class MyApp extends StatelessWidget {
-  // The constructor for the MyApp class takes an optional key parameter and passes it to the superclass constructor.
-  const MyApp({super.key});
-  // The build method is overridden to define the visual layout of the widget.
+class WidgetsAppPracticeApp extends StatelessWidget {
+  const WidgetsAppPracticeApp({super.key});
+
   @override
-  // The build method takes a BuildContext parameter and returns a Widget that represents the visual structure of the widget.
   Widget build(BuildContext context) {
-    // The WidgetsApp widget is used to create a basic application structure without the Material Design components.
     return WidgetsApp(
-      // The color property is set to white (0xFFFFFFFF) to define the background color of the application.
-      color: Color(0xFFFFFFFF),
-      // The builder property is a callback function that takes a BuildContext and a child widget, and returns a Widget to be displayed on the screen.
-      builder: (context, child) => const Text('Hello, Flutter!'),
+      color: const Color(0xFFFFFFFF),
+      builder: (context, child) {
+        return Scaffold(
+          appBar: AppBar(title: const Text('WidgetsApp Practice')),
+          body: const Center(child: Text('Hello, Flutter!')),
+        );
+      },
     );
   }
 }
 
-
 /*
 ================================================================================
-📱 কোডের এক্সিকিউশন ফ্লো ডায়াগ্রাম (Execution Flow)
-code
-Text
-🔍 লাইন-বাই-লাইন বিস্তারিত বিশ্লেষণ:
-১. runApp(MyApp());
-ডার্ট main() থেকে MyApp ক্লাসের একটি ইনস্ট্যান্স তৈরি করে পুরো ডিভাইস স্ক্রিনের মূল কাণ্ড হিসেবে সেট করে দেয়।
-(প্রো-টিপ: যেহেতু MyApp-এর কনস্ট্রাক্টর const, তাই এটিকে runApp(const MyApp()); লেখা মেমোরির জন্য আরও সাশ্রয়ী।)
-২. class MyApp extends StatelessWidget
-আপনার অ্যাপ্লিকেশনের মূল রুট ক্লাস। এটি অপরিবর্তনশীল (Stateless), অর্থাৎ এর ভেতরের স্ট্রাকচার রানটাইমে ফিক্সড থাকে।
-৩. return WidgetsApp(...)
-ফ্লাটারের সবচেয়ে লো-লেভেল (Low-level) রুট অ্যাপ্লিকেশন উইজেট।
-গুগল মেটেরিয়াল (MaterialApp) কিংবা অ্যাপল কিউপারটিনো (CupertinoApp)—উভয়ই কিন্তু ভেতরে ভেতরে এই WidgetsApp-এর ওপর ভিত্তি করেই তৈরি!
-৪. color: Color(0xFFFFFFFF) — (একটি চমকপ্রদ তথ্য)
-আপনার কমেন্টে লিখেছেন: "to define the background color"।
-বাস্তব ঘটনা: এই color প্রোপার্টিটি কিন্তু ফোনের পর্দার ব্যাকগ্রাউন্ড রঙ নয়! এটি মূলত আপনার ফোনের "Recent Apps / Task Switcher" উইন্ডোতে অ্যাপটির শীর্ষ বার বা কার্ডে প্রদর্শিত ব্র্যান্ড কালার হিসেবে কাজ করে।
-৫. builder: (context, child) => const Text('Hello, Flutter!')
-সাধারণ অ্যাপে আমরা পেজ রাউটিং (home বা routes) ব্যবহার করি।
-কিন্তু আপনি এখানে সরাসরি builder ব্যবহার করেছেন। builder রাউটিং বাইপাস করে সরাসরি বলে দেয়: "স্ক্রিনে সোজা এই Text উইজেটটিকে আঁকো!"
+🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: WidgetsApp)
+================================================================================
 
+📌 উইজেটটির অবস্থান (Widget Hierarchy):
+   [ 🎯 WidgetsApp ] ➔ Scaffold ➔ Center ➔ Text
+
+📌 WidgetsApp-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+
+1. উদ্দেশ্য (Purpose):
+   - ফ্লাটার অ্যাপের সবচেয়ে লো-লেভেল (low-level) রুট অ্যাপ্লিকেশন উইজেট।
+   - MaterialApp ও CupertinoApp উভয়ই এই WidgetsApp-এর উপর ভিত্তি করে তৈরি।
+   - WidgetsBinding, Navigator, Theme, Locale, Media Query প্রভৃতি সেট করে।
+   - builder দিয়ে সরাসরি UI রেন্ডার করা যায়।
+
+2. প্যারামিটার ম্যাপিং (Parameter Mapping):
+   - color: টাস্ক সুইচারে অ্যাপের শীর্ষ বারের ব্র্যান্ড কালার (স্ক্রিন ব্যাকগ্রাউন্ড নয়)।
+   - builder: BuildContext + child নিয়ে উইজেট রিটার্ন করে, রাউটিং বাইপাস করে।
+   - title: টাস্ক সুইচারে অ্যাপের শিরোনাম।
+   - initialRoute / routes / onGenerateRoute: নেভিগেশন পরিচালনা।
+   - theme / darkTheme / themeMode: থিম সেটিং।
+
+3. প্রধান বৈশিষ্ট্য (Key Features):
+   - লো-লেভেল রুট উইজেট।
+   - builder দিয়ে সরাসরি UI রাউটিং বাইপাস।
+   - color প্রোপার্টি টাস্ক সুইচারে ব্র্যান্ড কালার হিসেবে কাজ করে।
+   - Locale, Directionality, MediaQuery স্বয়ংক্রিয়ভাবে সেট হয়।
+
+4. Child Relationship:
+   - WidgetsApp একটি single-child নয়; builder বা home/routes দিয়ে UI সরবরাহ করে।
+   - অন্য উইজেটের চাইল্ড হিসেবে ব্যবহার করা যায় না (রুট উইজেট হিসেবে কাজ করে)।
+
+5. State Management:
+   - WidgetsApp নিজে কোনো স্টেট রক্ষণাবেক্ষণ করে না।
+   - প্যারেন্ট রি-বিল্ড হলে builder আবার কল হয়।
+
+6. গুরুত্বপূর্ণ বিষয়:
+   - color প্রোপার্টি স্ক্রিন ব্যাকগ্রাউন্ড রঙ নয়, টাস্ক সুইচার কার্ডের ব্র্যান্ড কালার।
+   - builder রাউটিং বাইপাস করে সরাসরি UI প্রদান করে।
+   - Flutter 3.x-এ WidgetsApp এখনও সক্রিয় এবং MaterialApp/CupertinoApp এর ভিত্তি।
+
+📌 শেখার লক্ষ্য (Learning Objectives):
+   - WidgetsApp-এর ভূমিকা এবং MaterialApp/CupertinoApp-এর সাথে সম্পর্ক বোঝা।
+   - color প্রোপার্টির প্রকৃত অর্থ বোঝা।
+   - builder দিয়ে সরাসরি UI রেন্ডার করা।
+   - initialRoute, routes, onGenerateRoute দিয়ে নেভিগেশন পরিচালনা করা।
+
+================================================================================
+🇧🇩 3. WIDGETSAPP – ALL PROPERTIES WITH DEFAULT VALUES
+================================================================================
+
+WidgetsApp(
+  // 1. key
+  // Type: Key?
+  // Default: null
+  key: null,
+
+  // 2. navigatorKey
+  // Type: GlobalKey<NavigatorState>?
+  // Default: null
+  navigatorKey: null,
+
+  // 3. home
+  // Type: Widget?
+  // Default: null
+  // Values: Any Widget (Scaffold, Center, Text, etc.)
+  home: null,
+
+  // 4. routes
+  // Type: Map<String, WidgetBuilder>?
+  // Default: const <String, WidgetBuilder>{}
+  // Values: {'/': (context) => Home(), '/about': (context) => About()}
+  routes: const <String, WidgetBuilder>{},
+
+  // 5. initialRoute
+  // Type: String?
+  // Default: null (uses '/')
+  initialRoute: null,
+
+  // 6. onGenerateRoute
+  // Type: RouteFactory?
+  // Default: null
+  onGenerateRoute: null,
+
+  // 7. onUnknownRoute
+  // Type: RouteFactory?
+  // Default: null
+  onUnknownRoute: null,
+
+  // 8. onGenerateInitialRoutes
+  // Type: InitialRouteListFactory?
+  // Default: null
+  onGenerateInitialRoutes: null,
+
+  // 9. navigatorObservers
+  // Type: List<NavigatorObserver>?
+  // Default: const <NavigatorObserver>[]
+  navigatorObservers: const <NavigatorObserver>[],
+
+  // 10. builder
+  // Type: TransitionBuilder?
+  // Default: null
+  // Values: (context, child) => Widget
+  builder: null,
+
+  // 11. title
+  // Type: String
+  // Default: ''
+  // Values: Any String
+  title: '',
+
+  // 12. onGenerateTitle
+  // Type: GenerateAppTitle?
+  // Default: null
+  onGenerateTitle: null,
+
+  // 13. color
+  // Type: Color?
+  // Default: null
+  // Values: Any Color (e.g., Color(0xFFFFFFFF))
+  color: null,
+
+  // 14. locale
+  // Type: Locale?
+  // Default: null
+  locale: null,
+
+  // 15. localizationsDelegates
+  // Type: Iterable<LocalizationsDelegate<dynamic>>?
+  // Default: null
+  localizationsDelegates: null,
+
+  // 16. localeListResolutionCallback
+  // Type: LocaleListResolutionCallback?
+  // Default: null
+  localeListResolutionCallback: null,
+
+  // 17. localeResolutionCallback
+  // Type: LocaleResolutionCallback?
+  // Default: null
+  localeResolutionCallback: null,
+
+  // 18. supportedLocales
+  // Type: Iterable<Locale>
+  // Default: const <Locale>[Locale('en', 'US')]
+  supportedLocales: const <Locale>[Locale('en', 'US')],
+
+  // 19. showPerformanceOverlay
+  // Type: bool
+  // Default: false
+  // Values: true, false
+  showPerformanceOverlay: false,
+
+  // 20. checkerboardRasterCacheImages
+  // Type: bool
+  // Default: false
+  checkerboardRasterCacheImages: false,
+
+  // 21. checkerboardOffscreenLayers
+  // Type: bool
+  // Default: false
+  checkerboardOffscreenLayers: false,
+
+  // 22. showSemanticsDebugger
+  // Type: bool
+  // Default: false
+  showSemanticsDebugger: false,
+
+  // 23. debugShowCheckedModeBanner
+  // Type: bool
+  // Default: true
+  debugShowCheckedModeBanner: true,
+
+  // 24. inspectorSelectButtonBuilder
+  // Type: InspectorSelectButtonBuilder?
+  // Default: null
+  inspectorSelectButtonBuilder: null,
+
+  // 25. shortcuts
+  // Type: Map<LogicalKeySet, Intent>?
+  // Default: null
+  shortcuts: null,
+
+  // 26. actions
+  // Type: Map<Type, Action<Intent>>?
+  // Default: null
+  actions: null,
+
+  // 27. restorationScopeId
+  // Type: String?
+  // Default: null
+  restorationScopeId: null,
+
+  // 28. useInheritedMediaQuery
+  // Type: bool
+  // Default: false
+  useInheritedMediaQuery: false,
+);
+
+
+================================================================================
+🇧🇩 4. NAVIGATOR – ALL MAIN PROPERTIES WITH DEFAULT VALUES
+================================================================================
+
+Navigator(
+  // 1. key
+  // Type: GlobalKey<NavigatorState>?
+  // Default: null
+  key: null,
+
+  // 2. pages
+  // Type: List<Page<dynamic>>
+  // Default: const <Page<dynamic>>[]
+  pages: const <Page<dynamic>>[],
+
+  // 3. onPopPage
+  // Type: PopPageCallback?
+  // Default: null
+  onPopPage: null,
+
+  // 4. initialRoute
+  // Type: String?
+  // Default: null
+  initialRoute: null,
+
+  // 5. onGenerateRoute
+  // Type: RouteFactory?
+  // Default: null
+  onGenerateRoute: null,
+
+  // 6. onUnknownRoute
+  // Type: RouteFactory?
+  // Default: null
+  onUnknownRoute: null,
+
+  // 7. observers
+  // Type: List<NavigatorObserver>?
+  // Default: const <NavigatorObserver>[]
+  observers: const <NavigatorObserver>[],
+
+  // 8. restorationScopeId
+  // Type: String?
+  // Default: null
+  restorationScopeId: null,
+);
+
+
+================================================================================
+🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+================================================================================
+
+📌 A. Basic WidgetsApp with builder
+
+WidgetsApp(
+  color: Colors.white,
+  builder: (context, child) => const Center(child: Text('Hello')),
+);
+
+📌 B. WidgetsApp with routes
+
+WidgetsApp(
+  color: Colors.white,
+  initialRoute: '/',
+  routes: {
+    '/': (context) => const Text('Home'),
+    '/about': (context) => const Text('About'),
+  },
+);
+
+📌 C. WidgetsApp with home
+
+WidgetsApp(
+  color: Colors.white,
+  home: const Scaffold(
+    body: Center(child: Text('Home Page')),
+  ),
+);
+
+📌 D. WidgetsApp with debugShowCheckedModeBanner false
+
+WidgetsApp(
+  color: Colors.white,
+  debugShowCheckedModeBanner: false,
+  builder: (context, child) => const Center(child: Text('No Banner')),
+);
+
+📌 G. Important Related Widgets:
+   - WidgetsApp
+   - MaterialApp
+   - CupertinoApp
+   - Navigator
+   - Scaffold
+   - MediaQuery
+   - Directionality
+
+📌 H. Practice Tasks:
+   1. Create a minimal WidgetsApp with color and builder.
+   2. Add two routes and navigate between them.
+   3. Set debugShowCheckedModeBanner to false.
+   4. Use initialRoute to start on a specific page.
+   5. Wrap a Scaffold inside builder.
+   6. Compare WidgetsApp vs MaterialApp (Material adds theme + Material components).
+   7. Set supportedLocales and locale for Bangla.
+
+================================================================================
 */

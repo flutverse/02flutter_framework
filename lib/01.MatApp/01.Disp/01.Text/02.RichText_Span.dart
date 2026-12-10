@@ -81,8 +81,7 @@ class RichTextPracticeApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা
-(Learning Widget: RichText & TextSpan)
+🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: RichText & TextSpan)
 ================================================================================
 
 📌 উইজেটটির অবস্থান (Widget Hierarchy):
@@ -155,13 +154,11 @@ class RichTextPracticeApp extends StatelessWidget {
 5. State Management:
    - RichText নিজে StatefulWidget নয়।
    - TextSpan নিজে Stateful নয়।
-   - Parent Widget-এর State পরিবর্তনের মাধ্যমে Text
-     এবং Style পরিবর্তন করা যায়।
+   - Parent Widget-এর State পরিবর্তনের মাধ্যমে Text এবং Style পরিবর্তন করা যায়।
 
 6. Style Inheritance:
    - Parent TextSpan-এর Style Child TextSpan-এ Inherit হয়।
-   - Child-এর নিজস্ব Style থাকলে সেটি Parent Style-এর
-     সংশ্লিষ্ট বৈশিষ্ট্য Override করে।
+   - Child-এর নিজস্ব Style থাকলে সেটি Parent Style-এর সংশ্লিষ্ট বৈশিষ্ট্য Override করে।
 
 7. গুরুত্বপূর্ণ পার্থক্য:
 
@@ -185,9 +182,10 @@ class RichTextPracticeApp extends StatelessWidget {
    - Style Inheritance বুঝতে পারা।
    - একাধিক Text Style প্রয়োগ করতে পারা।
    - Rich Text-এর মাধ্যমে Advanced UI তৈরি করতে পারা।
-
+*/
+/*
 ================================================================================
-🇧🇩 3. RICHTEXT – PROPERTIES WITH DEFAULT VALUES
+🇧🇩 3. RICHTEXT – ALL PROPERTIES WITH DEFAULT VALUES
 ================================================================================
 
 RichText(
@@ -200,7 +198,7 @@ RichText(
   // 2. textAlign
   // Type: TextAlign
   // Default: TextAlign.start
-  // Available values:
+  // Values:
   // TextAlign.left
   // TextAlign.right
   // TextAlign.center
@@ -212,9 +210,7 @@ RichText(
   // 3. textDirection
   // Type: TextDirection?
   // Default: null (Ambient Directionality)
-  // Available values:
-  // TextDirection.ltr
-  // TextDirection.rtl
+  // Values: TextDirection.ltr, TextDirection.rtl
   textDirection: null,
 
   // 4. softWrap
@@ -226,7 +222,7 @@ RichText(
   // 5. overflow
   // Type: TextOverflow
   // Default: TextOverflow.clip
-  // Available values:
+  // Values:
   // TextOverflow.clip
   // TextOverflow.fade
   // TextOverflow.ellipsis
@@ -236,11 +232,7 @@ RichText(
   // 6. textScaler
   // Type: TextScaler?
   // Default: null (Ambient text scaler)
-  // Examples:
-  // TextScaler.noScaling
-  // TextScaler.linear(1.0)
-  // TextScaler.linear(1.5)
-  // TextScaler.linear(2.0)
+  // Examples: TextScaler.noScaling, TextScaler.linear(1.0), TextScaler.linear(1.5)
   textScaler: null,
 
   // 7. maxLines
@@ -262,9 +254,7 @@ RichText(
   // 10. textWidthBasis
   // Type: TextWidthBasis
   // Default: TextWidthBasis.parent
-  // Available values:
-  // TextWidthBasis.parent
-  // TextWidthBasis.longestLine
+  // Values: TextWidthBasis.parent, TextWidthBasis.longestLine
   textWidthBasis: TextWidthBasis.parent,
 
   // 11. textHeightBehavior
@@ -280,11 +270,10 @@ RichText(
 */
 /*
 ================================================================================
-🇧🇩 4. TEXTSPAN – PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4. TEXTSPAN – ALL MAIN PROPERTIES WITH DEFAULT VALUES
 ================================================================================
 
 TextSpan(
-
   // 1. text
   // Type: String?
   // Default: null
@@ -313,10 +302,7 @@ TextSpan(
   // 5. mouseCursor
   // Type: MouseCursor?
   // Default: null
-  // Available examples:
-  // SystemMouseCursors.basic
-  // SystemMouseCursors.click
-  // SystemMouseCursors.text
+  // Examples: SystemMouseCursors.basic, .click, .text
   mouseCursor: null,
 
   // 6. onEnter
@@ -353,11 +339,10 @@ TextSpan(
 */
 /*
 ================================================================================
-🇧🇩 5. TEXTSTYLE – ALL MAIN PROPERTIES
+🇧🇩 4b. TEXTSTYLE – ALL MAIN PROPERTIES WITH DEFAULT VALUES
 ================================================================================
 
 TextStyle(
-
   // 1. color
   // Type: Color?
   // Default: null
@@ -376,26 +361,13 @@ TextStyle(
   // 4. fontWeight
   // Type: FontWeight?
   // Default: FontWeight.w400
-  // Values:
-  // FontWeight.w100
-  // FontWeight.w200
-  // FontWeight.w300
-  // FontWeight.w400
-  // FontWeight.w500
-  // FontWeight.w600
-  // FontWeight.w700
-  // FontWeight.w800
-  // FontWeight.w900
-  // FontWeight.normal
-  // FontWeight.bold
+  // Values: w100..w900, normal, bold
   fontWeight: FontWeight.normal,
 
   // 5. fontStyle
   // Type: FontStyle?
   // Default: FontStyle.normal
-  // Values:
-  // FontStyle.normal
-  // FontStyle.italic
+  // Values: FontStyle.normal, FontStyle.italic
   fontStyle: FontStyle.normal,
 
   // 6. letterSpacing
@@ -411,9 +383,7 @@ TextStyle(
   // 8. textBaseline
   // Type: TextBaseline?
   // Default: null
-  // Values:
-  // TextBaseline.alphabetic
-  // TextBaseline.ideographic
+  // Values: TextBaseline.alphabetic, TextBaseline.ideographic
   textBaseline: null,
 
   // 9. height
@@ -424,12 +394,7 @@ TextStyle(
   // 10. decoration
   // Type: TextDecoration?
   // Default: TextDecoration.none
-  // Values:
-  // TextDecoration.none
-  // TextDecoration.underline
-  // TextDecoration.overline
-  // TextDecoration.lineThrough
-  // TextDecoration.combine([...])
+  // Values: none, underline, overline, lineThrough, combine([...])
   decoration: TextDecoration.none,
 
   // 11. decorationColor
@@ -440,12 +405,7 @@ TextStyle(
   // 12. decorationStyle
   // Type: TextDecorationStyle?
   // Default: TextDecorationStyle.solid
-  // Values:
-  // TextDecorationStyle.solid
-  // TextDecorationStyle.double
-  // TextDecorationStyle.dotted
-  // TextDecorationStyle.dashed
-  // TextDecorationStyle.wavy
+  // Values: solid, double, dotted, dashed, wavy
   decorationStyle: TextDecorationStyle.solid,
 
   // 13. decorationThickness
@@ -491,9 +451,7 @@ TextStyle(
   // 21. leadingDistribution
   // Type: TextLeadingDistribution?
   // Default: null
-  // Values:
-  // TextLeadingDistribution.proportional
-  // TextLeadingDistribution.even
+  // Values: proportional, even
   leadingDistribution: null,
 
   // 22. package
@@ -504,17 +462,13 @@ TextStyle(
   // 23. overflow
   // Type: TextOverflow?
   // Default: null
-  // Values:
-  // TextOverflow.clip
-  // TextOverflow.fade
-  // TextOverflow.ellipsis
-  // TextOverflow.visible
+  // Values: clip, fade, ellipsis, visible
   overflow: null,
 );
 */
 /*
 ================================================================================
-🇧🇩 6. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
 ================================================================================
 
 📌 A. Parent and Child Style Inheritance
@@ -522,21 +476,12 @@ TextStyle(
 RichText(
   text: TextSpan(
     text: 'Parent ',
-    style: const TextStyle(
-      fontSize: 24,
-      color: Colors.blue,
-    ),
+    style: const TextStyle(fontSize: 24, color: Colors.blue),
     children: [
-      TextSpan(
-        text: 'Child 1 ',
-        // Inherits parent style.
-      ),
+      TextSpan(text: 'Child 1 ', style: const TextStyle()),
       TextSpan(
         text: 'Child 2',
-        style: const TextStyle(
-          color: Colors.red,
-          fontWeight: FontWeight.bold,
-        ),
+        style: const TextStyle(color: Colors.red, fontWeight: FontWeight.bold),
       ),
     ],
   ),
@@ -563,33 +508,20 @@ RichText(
 
 📌 C. TextSpan with Tap Interaction
 
-// Requires:
-// import 'package:flutter/gestures.dart';
-
 RichText(
   text: TextSpan(
     children: [
       const TextSpan(text: 'Visit '),
       TextSpan(
         text: 'Google',
-        style: const TextStyle(
-          color: Colors.blue,
-          decoration: TextDecoration.underline,
-        ),
-        recognizer: TapGestureRecognizer()
-          ..onTap = () {
-            // Handle tap.
-          },
+        style: const TextStyle(color: Colors.blue, decoration: TextDecoration.underline),
+        recognizer: TapGestureRecognizer()..onTap = () {},
       ),
     ],
   ),
 );
 
-// Remember:
-// Dispose GestureRecognizer when it is manually managed.
-// For navigation or URL launching, use an appropriate handler.
-
-📌 D. WidgetSpan
+📌 D. WidgetSpan (embed Icon in RichText)
 
 RichText(
   text: TextSpan(
@@ -597,11 +529,7 @@ RichText(
       const TextSpan(text: 'Flutter '),
       WidgetSpan(
         alignment: PlaceholderAlignment.middle,
-        child: Icon(
-          Icons.favorite,
-          color: Colors.red,
-          size: 22,
-        ),
+        child: Icon(Icons.favorite, color: Colors.red, size: 22),
       ),
       const TextSpan(text: ' Learning'),
     ],
@@ -616,75 +544,33 @@ const Text.rich(
     children: [
       TextSpan(
         text: 'Flutter',
-        style: TextStyle(
-          color: Colors.blue,
-          fontWeight: FontWeight.bold,
-        ),
+        style: TextStyle(color: Colors.blue, fontWeight: FontWeight.bold),
       ),
     ],
   ),
 );
 
-📌 F. SelectableText.rich()
+📌 G. Important Related Widgets:
+   - RichText
+   - TextSpan
+   - WidgetSpan
+   - InlineSpan
+   - Text
+   - Text.rich()
+   - SelectableText.rich()
+   - DefaultTextStyle
 
-SelectableText.rich(
-  TextSpan(
-    text: 'Hello ',
-    children: [
-      TextSpan(
-        text: 'Flutter',
-        style: TextStyle(color: Colors.blue),
-      ),
-    ],
-  ),
-);
+📌 H. Practice Tasks:
+   1. Create RichText with five different colors.
+   2. Create Parent TextSpan with fontSize 24.
+   3. Create three Child TextSpan with different font weights.
+   4. Use TextDecoration.underline, overline and lineThrough.
+   5. Create nested TextSpan with three levels.
+   6. Create a clickable TextSpan using GestureRecognizer.
+   7. Insert an Icon between two TextSpan using WidgetSpan.
+   8. Create the same design using Text.rich().
+   9. Create selectable rich text using SelectableText.rich().
+   10. Create a Bangla and English mixed RichText example.
 
-📌 G. Related Classes and Widgets
-
-- InlineSpan
-- TextSpan
-- WidgetSpan
-- RichText
-- Text
-- Text.rich()
-- SelectableText
-- SelectableText.rich()
-
-================================================================================
-🇧🇩 7. PRACTICE TASKS
-================================================================================
-
-Task 01:
-Create RichText with five different colors.
-
-Task 02:
-Create Parent TextSpan with fontSize 24.
-
-Task 03:
-Create three Child TextSpan with different font weights.
-
-Task 04:
-Use TextDecoration.underline, overline and lineThrough.
-
-Task 05:
-Create nested TextSpan with three levels.
-
-Task 06:
-Create a clickable TextSpan using GestureRecognizer.
-
-Task 07:
-Insert an Icon between two TextSpan using WidgetSpan.
-
-Task 08:
-Create the same design using Text.rich().
-
-Task 09:
-Create selectable rich text using SelectableText.rich().
-
-Task 10:
-Create a Bangla and English mixed RichText example.
-
-================================================================================
-🇧🇩 END OF RICHTEXT & TEXTSPAN LESSON
 ================================================================================
 */

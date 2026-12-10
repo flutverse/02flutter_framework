@@ -1,50 +1,172 @@
-// File: 01.Wrap.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const WrapPracticeApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class WrapPracticeApp extends StatelessWidget {
+  const WrapPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('01.Wrap Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Wrap(
-          direction: Axis.horizontal,
-          alignment: WrapAlignment.center,
-          runAlignment: WrapAlignment.center,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: 8,
-          runSpacing: 8,
-          children: const [
-            Chip(label: Text("One")),
-            Chip(label: Text("Two")),
-            Chip(label: Text("Three")),
-          ],
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Wrap Widget Practice')),
+        body: Center(
+          child: Wrap(
+            direction: Axis.horizontal, // 🏷️
+            alignment: WrapAlignment.center, // 🔹
+            spacing: 8, // 📋
+            runSpacing: 8, // 📋
+            runAlignment: WrapAlignment.center, // 🔹
+            crossAxisAlignment: WrapCrossAlignment.center, // 🔹
+            children: const [
+              Chip(label: Text('One')),
+              Chip(label: Text('Two')),
+              Chip(label: Text('Three')),
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Wrap)
+🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Wrap)
 ================================================================================
-📌 উইজেটটির অবস্থান:
+
+📌 উইজেটটির অবস্থান (Widget Hierarchy):
    MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Wrap ]
 
-📌 Wrap-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - জায়গা শেষ হলে child-কে পরের run-এ পাঠানো।
+📌 Wrap-এর মূল কাজ ও ভূমিকা (Purpose & Role):
 
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর layout, sizing, direction, child এবং callback parameter-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
+1. উদ্দেশ্য (Purpose):
+   - Child-গুলো horizontal/vertical axis-এ সাজায়, জায়গা শেষ হলে পরের run-এ পাঠায়।
+
+2. প্যারামিটার ম্যাপিং (Parameter Mapping):
+   - direction: সাজানোর দিক (horizontal/vertical)।
+   - alignment: প্রতিটি run-এর main-axis alignment।
+   - runAlignment: run-গুলোর মধ্যে cross-axis alignment।
+   - crossAxisAlignment: প্রতিটি run-এর cross-axis alignment।
+   - spacing: একই run-এর child-দের মধ্যে ফাঁক।
+   - runSpacing: run-গুলোর মধ্যে ফাঁক।
+   - children: প্রদর্শনের Widget তালিকা।
+
+📌 শেখার লক্ষ্য (Learning Objectives):
+   - Wrap Constructor বুঝতে পারা।
+   - প্রতিটি Property-এর কাজ ও Default Value জানা।
+
+================================================================================
+🇧🇩 3. WRAP – ALL PROPERTIES WITH DEFAULT VALUES
+================================================================================
+
+Wrap(
+  // 1. key
+  // Type: Key?
+  // Default: null
+  // Values: Any Key object
+  key: null,
+
+  // 2. direction
+  // Type: Axis
+  // Default: Axis.horizontal
+  // Values: Axis.horizontal, Axis.vertical
+  direction: Axis.horizontal,
+
+  // 3. alignment
+  // Type: WrapAlignment
+  // Default: WrapAlignment.start
+  // Values: start, end, center, spaceBetween, spaceAround, spaceEvenly
+  alignment: WrapAlignment.start,
+
+  // 4. spacing
+  // Type: double
+  // Default: 0.0
+  // Values: Any non-negative double
+  spacing: 0.0,
+
+  // 5. runAlignment
+  // Type: WrapAlignment
+  // Default: WrapAlignment.start
+  // Values: start, end, center, spaceBetween, spaceAround, spaceEvenly
+  runAlignment: WrapAlignment.start,
+
+  // 6. runSpacing
+  // Type: double
+  // Default: 0.0
+  // Values: Any non-negative double
+  runSpacing: 0.0,
+
+  // 7. crossAxisAlignment
+  // Type: WrapCrossAlignment
+  // Default: WrapCrossAlignment.start
+  // Values: start, end, center
+  crossAxisAlignment: WrapCrossAlignment.start,
+
+  // 8. textDirection
+  // Type: TextDirection?
+  // Default: null
+  // Values: TextDirection.ltr, TextDirection.rtl
+  textDirection: null,
+
+  // 9. verticalDirection
+  // Type: VerticalDirection
+  // Default: VerticalDirection.down
+  // Values: VerticalDirection.up, VerticalDirection.down
+  verticalDirection: VerticalDirection.down,
+
+  // 10. clipBehavior
+  // Type: Clip
+  // Default: Clip.none
+  // Values: Clip.none, Clip.hardEdge, Clip.antiAlias, Clip.antiAliasWithSaveLayer
+  clipBehavior: Clip.none,
+
+  // 11. children
+  // Type: List<Widget>
+  // Default: const <Widget>[]
+  // Values: Any list of Widget
+  children: const <Widget>[],
+);
+
+================================================================================
+🇧🇩 4. WRAPALIGNMENT & WRAPCROSSALIGNMENT – ALL MAIN PROPERTIES WITH DEFAULT VALUES
+================================================================================
+
+// WrapAlignment (enum)
+// Values: start, end, center, spaceBetween, spaceAround, spaceEvenly
+
+// WrapCrossAlignment (enum)
+// Values: start, end, center
+
+================================================================================
+🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+================================================================================
+
+📌 A. Wrap with spacing
+Wrap(
+  spacing: 8,
+  runSpacing: 8,
+  children: const [Chip(label: Text('A')), Chip(label: Text('B'))],
+);
+
+📌 B. Vertical Wrap
+Wrap(
+  direction: Axis.vertical,
+  children: const [Text('Top'), Text('Bottom')],
+);
+
+📌 Important Related Widgets:
+   - Row
+   - Column
+   - Flow
+
+📌 H. Practice Tasks:
+   1. Create a Wrap with chips that wrap to next line.
+   2. Change spacing and runSpacing.
+   3. Use WrapAlignment.spaceEvenly.
+   4. Switch to vertical direction.
+   5. Combine with Chip and Icon widgets.
+
 ================================================================================
 */

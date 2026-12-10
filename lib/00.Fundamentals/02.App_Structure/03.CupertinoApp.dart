@@ -1,78 +1,315 @@
-// imported the Flutter's Cupertino widgets and functionality.
 import 'package:flutter/cupertino.dart';
 
-// The main function is the entry point of the application.
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+
+*/
 void main() {
-  // The runApp function takes the given Widget and makes it the root of the widget tree.
-  runApp(
-    // The MyApp class is a custom named class that extends StatelessWidget to define the structure and behavior of the widget.
-    MyApp(),
-  );
+  runApp(const CupertinoAppPracticeApp());
 }
 
-// The MyApp class is a custom named class that extends StatelessWidget to define the structure and behavior of the widget.
-class MyApp extends StatelessWidget {
-  // The constructor for the MyApp class takes an optional key parameter and passes it to the superclass constructor.
-  const MyApp({super.key});
-  // The build method is overridden to define the visual layout of the widget.
+class CupertinoAppPracticeApp extends StatelessWidget {
+  const CupertinoAppPracticeApp({super.key});
+
   @override
-  // The build method takes a BuildContext parameter and returns a Widget that represents the visual structure of the widget.
   Widget build(BuildContext context) {
-    // The CupertinoApp widget is used to create a Cupertino-style application structure with built-in navigation, theming, and other features.
     return const CupertinoApp(
-      // The home property is used to define the main content of the application, which is displayed below the navigation bar.
+      debugShowCheckedModeBanner: false,
+      theme: CupertinoThemeData(brightness: Brightness.light),
       home: CupertinoPageScaffold(
-        // The navigationBar property is used to create a Cupertino-style navigation bar with a title.
         navigationBar: CupertinoNavigationBar(middle: Text('CupertinoApp')),
-        // The child property is used to define the main content of the application, which is displayed below the navigation bar.
         child: Center(child: Text('Hello, Cupertino!')),
       ),
     );
   }
 }
 
-
 /*
 ================================================================================
-📱 কোডের এক্সিকিউশন ফ্লো ডায়াগ্রাম (Execution Flow)
-code
-Text
-[OS App Launch]
-       │
-       ▼
-1. void main() ➔ runApp(MyApp())
-       │
-       ▼
-2. MyApp (StatelessWidget) উইজেট ট্রিতে মাউন্ট হলো
-       │
-       ▼
-3. CupertinoApp সক্রিয় হলো:
-   ├── Apple HIG (Human Interface Guidelines) থিম চালু করল
-   ├── iOS-এর নিজস্ব SF Pro ফন্ট স্টাইল ইনজেক্ট করল
-   └── মসৃণ আইওএস সোয়াইপ-ব্যাক জেসচার (Swipe-to-back) প্রস্তুত করল
-       │
-       ▼
-4. home: CupertinoPageScaffold পর্দার আইওএস লেআউট তৈরি করল:
-   ├── navigationBar: CupertinoNavigationBar ➔ আইফোনের ব্লার/ফ্রস্টেড হেডার বার
-   └── child: Center ➔ স্ক্রিনের কেন্দ্রে 'Hello, Cupertino!' টেক্সট বসাল
-🔍 লাইন-বাই-লাইন আর্কিটেকচার বিশ্লেষণ:
-১. import 'package:flutter/cupertino.dart';
-কী করে: এটি অ্যাপলের আইওএস (iOS) ডিজাইন সিস্টেমের অফিশিয়াল লাইব্রেরি।
-ফ্লো: মেটেরিয়াল ডিজাইনের ফাইলগুলো বাদ দিয়ে শুধুমাত্র আইফোনের মতো লুক ও ফিল দেওয়ার প্রয়োজনীয় সব উইজেট মেমোরিতে লোড করে।
-২. return const CupertinoApp(...)
-কী করে: পুরো অ্যাপ্লিকেশনের আইওএস রুট ফ্রেমওয়ার্ক।
-ফ্লো: এটি ব্যাকগ্রাউন্ডে WidgetsApp-কে আইওএস স্টাইলিং দিয়ে মুড়িয়ে দেয়। ফলে অ্যাপে আইফোনের মতো ডায়ালগ, পিকার (CupertinoPicker), অ্যাকশন শিট এবং স্প্রিং অ্যানিমেশন স্বয়ংক্রিয়ভাবে সক্রিয় হয়ে যায়।
-৩. home: CupertinoPageScaffold(...)
-মজার বিষয়: MaterialApp-এ যেখানে আপনি লিখেছেন Scaffold, এখানে তার নাম হলো CupertinoPageScaffold।
-এটি আইওএসের পেজ লেআউট তৈরি করে, যার ব্যাকগ্রাউন্ড হালকা অফ-হোয়াইট বা হালকা ধূসর আমেজ ধারণ করে।
-৪. navigationBar: CupertinoNavigationBar(middle: Text('CupertinoApp'))
-একটি দারুণ পরিবর্তন:
-মেটেরিয়ালে AppBar-এর ভেতরে শিরোনামের জন্য ছিল title।
-কিন্তু কিউপারটিনোতে এর নাম middle!
-কারণ: অ্যাপলের নিয়মে হেডার বারের টাইটেল সবসময় বারের ঠিক মাঝখানে (Center-aligned) থাকে। এছাড়া এই বারের ব্যাকগ্রাউন্ডে অ্যাপলের সিগনেচার "ফ্রস্টেড গ্লাস" বা ব্লার (Translucent Blur) ইফেক্ট কাজ করে।
-৫. child: Center(child: Text('Hello, Cupertino!'))
-আরও একটি সূক্ষ্ম পার্থক্য:
-Scaffold-এ পেজের মূল কনটেন্ট দেওয়ার জায়গাকে বলা হতো body।
-কিন্তু CupertinoPageScaffold-এ এটিকে বলা হয় child!
-Center উইজেট টেক্সটটিকে স্ক্রিনের ঠিক মাঝখানে স্থাপন করে এবং লেখাটি অ্যাপলের নিজস্ব ঝকঝকে টাইপোগ্রাফিতে প্রদর্শিত হয়।
+🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: CupertinoApp)
+================================================================================
+
+📌 উইজেটটির অবস্থান (Widget Hierarchy):
+   [ 🎯 CupertinoApp ] ➔ CupertinoPageScaffold ➔ CupertinoNavigationBar / Center / Text
+
+📌 CupertinoApp-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+
+1. উদ্দেশ্য (Purpose):
+   - অ্যাপল আইওএস (iOS) ডিজাইন সিস্টেমের রুট অ্যাপ্লিকেশন উইজেট।
+   - Apple HIG (Human Interface Guidelines) থিম, SF Pro ফন্ট, সোয়াইপ-ব্যাক জেসচার সেট করে।
+   - CupertinoPageScaffold, CupertinoNavigationBar, CupertinoButton প্রভৃতি প্রদান করে।
+   - WidgetsApp-এর উপর ভিত্তি করে তৈরি, আইওএস স্টাইলিং যোগ করে।
+
+2. প্যারামিটার ম্যাপিং (Parameter Mapping):
+   - home: প্রধান কনটেন্ট (সাধারণত CupertinoPageScaffold)।
+   - theme: CupertinoThemeData দিয়ে লাইট/ডার্ক থিম সেট করা।
+   - title: টাস্ক সুইচারে অ্যাপের শিরোনাম।
+   - routes / initialRoute / onGenerateRoute: রুট নেভিগেশন।
+   - debugShowCheckedModeBanner: ডিবাগ ব্যানার দেখান/লুকান।
+
+3. প্রধান বৈশিষ্ট্য (Key Features):
+   - রুট অ্যাপ উইজেট, পুরো অ্যাপের প্রশাসক।
+   - আইফোনের মতো লুক ও ফিল (SF Pro ফন্ট, ফ্রস্টেড গ্লাস ন্যাভিগেশন বার)।
+   - CupertinoPageScaffold-এ child প্রোপার্টি (body নয়) মূল কনটেন্ট হিসেবে কাজ করে।
+   - CupertinoNavigationBar-এ middle প্রোপার্টি (title নয়) টাইটেল হিসেবে কাজ করে।
+
+4. Child Relationship:
+   - CupertinoApp একটি রুট উইজেট, অন্য উইজেটের চাইল্ড হিসেবে ব্যবহার করা হয় না।
+   - CupertinoPageScaffold-কে home হিসেবে গ্রহণ করে, navigationBar / child প্রদান করে।
+
+5. State Management:
+   - CupertinoApp নিজে কোনো স্টেট রক্ষণাবেক্ষণ করে না।
+   - প্যারেন্ট রি-বিল্ড হলে whole app tree রিবিল্ড হয়।
+
+6. গুরুত্বপূর্ণ বিষয়:
+   - CupertinoApp শুধু আইওএস/ম্যাকের জন্য উপযুক্ত; অ্যান্ড্রয়েডে মেটেরিয়াল লুক দিতে MaterialApp ব্যবহার করি।
+   - CupertinoThemeData দিয়ে brightness সেট করে লাইট/ডার্ক মোড তৈরি করা যায়।
+   - CupertinoNavigationBar-এর ব্যাকগ্রাউন্ডে ফ্রস্টেড গ্লাস ইফেক্ট স্বয়ংক্রিয়ভাবে কাজ করে।
+
+📌 শেখার লক্ষ্য (Learning Objectives):
+   - CupertinoApp কনস্ট্রাক্টরের গুরুত্বপূর্ণ প্যারামিটারগুলি শিখা।
+   - theme (CupertinoThemeData) দিয়ে থিম কাস্টমাইজ করা।
+   - CupertinoPageScaffold, CupertinoNavigationBar, CupertinoButton ব্যবহার করা।
+   - MaterialApp vs CupertinoApp পার্থক্য বোঝা।
+
+================================================================================
+🇧🇩 3. CUPERTINOAPP – ALL PROPERTIES WITH DEFAULT VALUES
+================================================================================
+
+CupertinoApp(
+  // 1. key
+  // Type: Key?
+  // Default: null
+  key: null,
+
+  // 2. navigatorKey
+  // Type: GlobalKey<NavigatorState>?
+  // Default: null
+  navigatorKey: null,
+
+  // 3. home
+  // Type: Widget?
+  // Default: null
+  home: null,
+
+  // 4. routes
+  // Type: Map<String, WidgetBuilder>?
+  // Default: const <String, WidgetBuilder>{}
+  routes: const <String, WidgetBuilder>{},
+
+  // 5. initialRoute
+  // Type: String?
+  // Default: null (uses '/')
+  initialRoute: null,
+
+  // 6. onGenerateRoute
+  // Type: RouteFactory?
+  // Default: null
+  onGenerateRoute: null,
+
+  // 7. onUnknownRoute
+  // Type: RouteFactory?
+  // Default: null
+  onUnknownRoute: null,
+
+  // 8. navigatorObservers
+  // Type: List<NavigatorObserver>?
+  // Default: const <NavigatorObserver>[]
+  navigatorObservers: const <NavigatorObserver>[],
+
+  // 9. builder
+  // Type: TransitionBuilder?
+  // Default: null
+  builder: null,
+
+  // 10. title
+  // Type: String
+  // Default: ''
+  title: '',
+
+  // 11. onGenerateTitle
+  // Type: GenerateAppTitle?
+  // Default: null
+  onGenerateTitle: null,
+
+  // 12. color
+  // Type: Color?
+  // Default: null
+  color: null,
+
+  // 13. theme
+  // Type: CupertinoThemeData?
+  // Default: null
+  theme: null,
+
+  // 14. locale
+  // Type: Locale?
+  // Default: null
+  locale: null,
+
+  // 15. localizationsDelegates
+  // Type: Iterable<LocalizationsDelegate<dynamic>>?
+  // Default: null
+  localizationsDelegates: null,
+
+  // 16. localeListResolutionCallback
+  // Type: LocaleListResolutionCallback?
+  // Default: null
+  localeListResolutionCallback: null,
+
+  // 17. localeResolutionCallback
+  // Type: LocaleResolutionCallback?
+  // Default: null
+  localeResolutionCallback: null,
+
+  // 18. supportedLocales
+  // Type: Iterable<Locale>
+  // Default: const <Locale>[Locale('en', 'US')]
+  supportedLocales: const <Locale>[Locale('en', 'US')],
+
+  // 19. showPerformanceOverlay
+  // Type: bool
+  // Default: false
+  showPerformanceOverlay: false,
+
+  // 20. checkerboardRasterCacheImages
+  // Type: bool
+  // Default: false
+  checkerboardRasterCacheImages: false,
+
+  // 21. checkerboardOffscreenLayers
+  // Type: bool
+  // Default: false
+  checkerboardOffscreenLayers: false,
+
+  // 22. showSemanticsDebugger
+  // Type: bool
+  // Default: false
+  showSemanticsDebugger: false,
+
+  // 23. debugShowCheckedModeBanner
+  // Type: bool
+  // Default: true
+  debugShowCheckedModeBanner: true,
+
+  // 24. restorationScopeId
+  // Type: String?
+  // Default: null
+  restorationScopeId: null,
+);
+
+
+================================================================================
+🇧🇩 4. CUPERTINOTHEMEDATA – ALL MAIN PROPERTIES WITH DEFAULT VALUES
+================================================================================
+
+CupertinoThemeData(
+  // 1. brightness
+  // Type: Brightness?
+  // Default: null (follows system brightness)
+  // Values: Brightness.light, Brightness.dark
+  brightness: null,
+
+  // 2. primaryColor
+  // Type: Color?
+  // Default: CupertinoColors.activeBlue
+  // Values: Colors.blue, CupertinoColors.activeBlue, Colors.purple, etc.
+  primaryColor: CupertinoColors.activeBlue,
+
+  // 3. primaryContrastingColor
+  // Type: Color?
+  // Default: Colors.white
+  primaryContrastingColor: Colors.white,
+
+  // 4. scaffoldBackgroundColor
+  // Type: Color?
+  // Default: CupertinoColors.systemBackground
+  scaffoldBackgroundColor: CupertinoColors.systemBackground,
+
+  // 5. barBackgroundColor
+  // Type: Color?
+  // Default: CupertinoColors.systemBackground
+  barBackgroundColor: CupertinoColors.systemBackground,
+
+  // 6. textTheme
+  // Type: CupertinoTextThemeData?
+  // Default: null
+  textTheme: null,
+
+  // 7. applyThemeToAll
+  // Type: bool?
+  // Default: null
+  applyThemeToAll: null,
+);
+
+
+================================================================================
+🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+================================================================================
+
+📌 A. Basic CupertinoApp with Scaffold
+
+CupertinoApp(
+  home: CupertinoPageScaffold(
+    navigationBar: CupertinoNavigationBar(middle: Text('Home')),
+    child: Center(child: Text('Hello Cupertino')),
+  ),
+);
+
+📌 B. CupertinoApp with dark theme
+
+CupertinoApp(
+  theme: CupertinoThemeData(brightness: Brightness.dark),
+  home: CupertinoPageScaffold(
+    navigationBar: CupertinoNavigationBar(middle: Text('Dark')),
+    child: Center(child: Text('Dark Mode')),
+  ),
+);
+
+📌 C. CupertinoApp with routes
+
+CupertinoApp(
+  initialRoute: '/',
+  routes: {
+    '/': (context) => CupertinoPageScaffold(
+      navigationBar: CupertinoNavigationBar(middle: Text('Home')),
+      child: Center(child: Text('Home Page')),
+    ),
+    '/about': (context) => CupertinoPageScaffold(
+      navigationBar: CupertinoNavigationBar(middle: Text('About')),
+      child: Center(child: Text('About Page')),
+    ),
+  },
+);
+
+📌 D. CupertinoApp with primaryColor override
+
+CupertinoApp(
+  theme: CupertinoThemeData(primaryColor: CupertinoColors.activeOrange),
+  home: CupertinoPageScaffold(
+    navigationBar: CupertinoNavigationBar(middle: Text('Orange Theme')),
+    child: Center(child: CupertinoButton(child: Text('Press Me'), onPressed: () {})),
+  ),
+);
+
+📌 G. Important Related Widgets:
+   - CupertinoApp
+   - CupertinoPageScaffold
+   - CupertinoNavigationBar
+   - CupertinoThemeData
+   - CupertinoButton
+   - CupertinoColors
+
+📌 H. Practice Tasks:
+   1. Create a CupertinoApp with a CupertinoPageScaffold home.
+   2. Set a CupertinoNavigationBar with middle title.
+   3. Switch brightness to Brightness.dark.
+   4. Override primaryColor with CupertinoColors.activeGreen.
+   5. Add two routes and navigate between them.
+   6. Compare CupertinoApp vs MaterialApp visuals.
+   7. Set debugShowCheckedModeBanner to false.
+
+================================================================================
 */
