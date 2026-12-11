@@ -16,16 +16,11 @@ class RootApp extends StatelessWidget {
         foregroundColor: Colors.white,
       ),
       body: Center(
-        child: IndexedStack(
-          // 🏷️ index 🔹 Type: int | Default: 0 | Values: any non-negative int (0-based) 📋 which child is visible
-          index: 1,
-          // 🏷️ alignment 🔹 Type: AlignmentDirectional | Default: AlignmentDirectional.topStart | Values: topStart, topCenter, topEnd, centerStart, center, centerEnd, bottomStart, bottomCenter, bottomEnd 📋 placement of visible child
-          alignment: Alignment.center,
-          // 🏷️ textDirection 🔹 Type: TextDirection? | Default: null | Values: TextDirection.ltr, TextDirection.rtl 📋 direction to resolve AlignmentDirectional
-          textDirection: null,
-          // 🏷️ sizing 🔹 Type: StackFit | Default: StackFit.loose | Values: StackFit.expand, StackFit.loose, StackFit.passthrough 📋 how the stack is sized
-          sizing: StackFit.loose,
-          // 🏷️ children 🔹 Type: List<Widget> | Default: const [] | Values: any list of Widgets 📋 the stacked children
+        child: IndexedStack(        
+          index: 1,         
+          alignment: Alignment.center,         
+          textDirection: null,          
+          sizing: StackFit.loose,          
           children: const [
             Text("First"),
             Icon(Icons.check, size: 64),

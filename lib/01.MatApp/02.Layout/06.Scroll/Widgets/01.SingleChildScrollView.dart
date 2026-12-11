@@ -54,7 +54,7 @@ class RootApp extends StatelessWidget {
             // 📋 All Options: Widget?
             child: Column(
               children: List<Widget>.generate(
-                12,
+                20,
                 (index) => Text(
                   "Scrollable item $index",
                   style: const TextStyle(fontSize: 20),

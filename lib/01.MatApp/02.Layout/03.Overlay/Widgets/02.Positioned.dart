@@ -24,11 +24,8 @@ class RootApp extends StatelessWidget {
               color: Colors.deepPurple.shade100,
             ),
             const Positioned(
-              // 🏷️ top 🔹 Type: double? | Default: null | Values: any non-negative double 📋 distance from Stack's top edge
               top: 16,
-              // 🏷️ right 🔹 Type: double? | Default: null | Values: any non-negative double 📋 distance from Stack's right edge
               right: 16,
-              // 🏷️ child 🔹 Type: Widget? | Default: null | Values: any Widget 📋 the positioned widget
               child: Icon(Icons.star, color: Colors.orange),
             ),
           ],
