@@ -323,17 +323,29 @@ Column(
 
 Row(
   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  children: [Container(width: 50, height: 50, color: Colors.red)],
+  children: [
+    Container(width: 50, height: 50, color: Colors.red),
+    Container(width: 50, height: 50, color: Colors.green),
+    Container(width: 50, height: 50, color: Colors.blue),
+  ],
 );
 
 Row(
   mainAxisAlignment: MainAxisAlignment.spaceAround,
-  children: [Container(width: 50, height: 50, color: Colors.green)],
+  children: [
+    Container(width: 50, height: 50, color: Colors.red),
+    Container(width: 50, height: 50, color: Colors.green),
+    Container(width: 50, height: 50, color: Colors.blue),
+  ],
 );
 
 Row(
   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-  children: [Container(width: 50, height: 50, color: Colors.blue)],
+  children: [
+    Container(width: 50, height: 50, color: Colors.red),
+    Container(width: 50, height: 50, color: Colors.green),
+    Container(width: 50, height: 50, color: Colors.blue),
+  ],
 );
 
 📌 C. baseline alignment in Row
