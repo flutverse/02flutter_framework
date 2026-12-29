@@ -11,7 +11,7 @@ class FlowPracticeApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('Flow Widget Practice')),
-        body: Center(
+        body: const Center(
           child: Flow(
             delegate: SimpleFlowDelegate(),
             children: const [
@@ -49,13 +49,22 @@ class SimpleFlowDelegate extends FlowDelegate {
 📌 Flow-এর মূল কাজ ও ভূমিকা (Purpose & Role):
 
 1. উদ্দেশ্য (Purpose):
-   - Custom layout algorithm দিয়ে child-গুলো সাজানো (FlowDelegate ব্যবহার করে)।
+   - FlowDelegate-এর layout constraints এবং paint phase-এর transformation matrix
+     ব্যবহার করে child-গুলোর অবস্থান নির্ধারণ করে। Flow দ্রুত repaint করে child
+     সরানোর জন্য উপযোগী।
 
 2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - delegate: FlowDelegate, layout ও paint নিয়ন্ত্রণ করে।
+   - delegate: FlowDelegate, Flow-এর size, child constraints এবং painting নিয়ন্ত্রণ করে।
    - children: প্রদর্শনের Widget তালিকা।
    - clipBehavior: overflow clipping আচরণ।
 
+3. Layout ও Paint-এর পার্থক্য:
+   - getSize() Flow container-এর size নির্ধারণ করে।
+   - getConstraintsForChild() প্রতিটি child-এর layout constraints নির্ধারণ করে।
+   - paintChildren() transformation matrix দিয়ে child আঁকে; শুধু অবস্থান বদলাতে
+     সাধারণত child-গুলোকে পুনরায় layout করতে হয় না।
+   - shouldRelayout() layout পরিবর্তন এবং shouldRepaint() painting পরিবর্তন
+     হয়েছে কি না নির্ধারণ করে.
 ================================================================================
 🇧🇩 3. FLOW – ALL PROPERTIES WITH DEFAULT VALUES
 ================================================================================
@@ -92,21 +101,26 @@ Flow(
 
 // FlowDelegate (abstract)
 // - getSize(BoxConstraints constraints): Size
+//   Flow container-এর size নির্ধারণ করে; default constraints.biggest.
 // - getConstraintsForChild(int i, BoxConstraints constraints): BoxConstraints
-// - getPositionForChild(int i, Size size): Matrix4
+//   প্রতিটি child-এর layout constraints নির্ধারণ করে.
 // - paintChildren(FlowPaintingContext context): void
+//   paint phase-এ child-গুলোকে transformation matrix দিয়ে আঁকে.
 // - shouldRepaint(covariant FlowDelegate oldDelegate): bool
+//   paint output বদলালে true দিতে হয়.
 // - shouldRelayout(covariant FlowDelegate oldDelegate): bool
+//   layout size বা child constraints বদলালে true দিতে হয়.
+// Note: FlowDelegate-এ getPositionForChild() বা getTransformForChild() method নেই.
 
 // FlowPaintingContext
+// - size: Size (Flow container-এর size)
 // - childCount: int
 // - getChildSize(int i): Size?
-// - paintChild(int i, {Matrix4 transform, double opacity}): void
+// - paintChild(int i, {Matrix4? transform, double opacity = 1.0}): void
 
-// FlowParentData extends ParentData
-// - transform: Matrix4?
-
-// FlowMatrixParentData extends FlowParentData
+// FlowParentData framework-এর internal parent-data class.
+// এটি child-এর paint transformation সংরক্ষণ করে; সাধারণত সরাসরি ব্যবহার করতে হয় না.
+// FlowMatrixParentData নামে কোনো public Flutter API class নেই.
 
 ================================================================================
 🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
@@ -117,11 +131,18 @@ class MyDelegate extends FlowDelegate {
   @override
   void paintChildren(FlowPaintingContext context) {
     for (int i = 0; i < context.childCount; i++) {
-      context.paintChild(i, transform: Matrix4.translationValues(i * 40.0, 0, 0));
+      context.paintChild(
+        i,
+        transform: Matrix4.translationValues(i * 40.0, 0, 0),
+      );
     }
   }
+
   @override
   bool shouldRepaint(covariant FlowDelegate oldDelegate) => false;
+
+  @override
+  bool shouldRelayout(covariant FlowDelegate oldDelegate) => false;
 }
 
 📌 Important Related Widgets:
