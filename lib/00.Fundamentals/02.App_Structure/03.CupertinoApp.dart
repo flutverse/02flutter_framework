@@ -37,8 +37,8 @@ class CupertinoAppPracticeApp extends StatelessWidget {
 📌 CupertinoApp-এর মূল কাজ ও ভূমিকা (Purpose & Role):
 
 1. উদ্দেশ্য (Purpose):
-   - অ্যাপল আইওএস (iOS) ডিজাইন সিস্টেমের রুট অ্যাপ্লিকেশন উইজেট।
-   - Apple HIG (Human Interface Guidelines) থিম, SF Pro ফন্ট, সোয়াইপ-ব্যাক জেসচার সেট করে।
+   - Apple-এর Cupertino design language অনুসরণ করে এমন অ্যাপের root application widget।
+   - Cupertino theme, navigation ও iOS-ধাঁচের interaction-এর সুবিধা দেয়। নির্দিষ্ট font বা gesture সব platform-এ একই হবে—এমন নিশ্চয়তা দেয় না।
    - CupertinoPageScaffold, CupertinoNavigationBar, CupertinoButton প্রভৃতি প্রদান করে।
    - WidgetsApp-এর উপর ভিত্তি করে তৈরি, আইওএস স্টাইলিং যোগ করে।
 
@@ -51,22 +51,22 @@ class CupertinoAppPracticeApp extends StatelessWidget {
 
 3. প্রধান বৈশিষ্ট্য (Key Features):
    - রুট অ্যাপ উইজেট, পুরো অ্যাপের প্রশাসক।
-   - আইফোনের মতো লুক ও ফিল (SF Pro ফন্ট, ফ্রস্টেড গ্লাস ন্যাভিগেশন বার)।
+   - iOS-ধাঁচের look and feel দেয়; font ও navigation bar-এর appearance platform এবং configuration অনুযায়ী বদলাতে পারে।
    - CupertinoPageScaffold-এ child প্রোপার্টি (body নয়) মূল কনটেন্ট হিসেবে কাজ করে।
    - CupertinoNavigationBar-এ middle প্রোপার্টি (title নয়) টাইটেল হিসেবে কাজ করে।
 
 4. Child Relationship:
-   - CupertinoApp একটি রুট উইজেট, অন্য উইজেটের চাইল্ড হিসেবে ব্যবহার করা হয় না।
-   - CupertinoPageScaffold-কে home হিসেবে গ্রহণ করে, navigationBar / child প্রদান করে।
+   - সাধারণত CupertinoApp অ্যাপের root widget হিসেবে থাকে, তবে এটি widget tree-তে অন্য widget-এর child হিসেবেও রাখা সম্ভব।
+   - home-এ যেকোনো Widget দেওয়া যায়; CupertinoPageScaffold ব্যবহার করলে navigationBar ও child দিয়ে page সাজানো যায়।
 
 5. State Management:
    - CupertinoApp নিজে কোনো স্টেট রক্ষণাবেক্ষণ করে না।
    - প্যারেন্ট রি-বিল্ড হলে whole app tree রিবিল্ড হয়।
 
 6. গুরুত্বপূর্ণ বিষয়:
-   - CupertinoApp শুধু আইওএস/ম্যাকের জন্য উপযুক্ত; অ্যান্ড্রয়েডে মেটেরিয়াল লুক দিতে MaterialApp ব্যবহার করি।
+   - CupertinoApp শুধু iOS/macOS-এ সীমাবদ্ধ নয়; Android, web ও desktop-এও ব্যবহার করা যায়। Material Design UI চাইলে MaterialApp ব্যবহার করুন।
    - CupertinoThemeData দিয়ে brightness সেট করে লাইট/ডার্ক মোড তৈরি করা যায়।
-   - CupertinoNavigationBar-এর ব্যাকগ্রাউন্ডে ফ্রস্টেড গ্লাস ইফেক্ট স্বয়ংক্রিয়ভাবে কাজ করে।
+   - CupertinoNavigationBar-এর background blur/translucency তার configuration ও rendering context-এর ওপর নির্ভর করে; সব অবস্থায় frosted-glass effect হয় না।
 
 📌 শেখার লক্ষ্য (Learning Objectives):
    - CupertinoApp কনস্ট্রাক্টরের গুরুত্বপূর্ণ প্যারামিটারগুলি শিখা।
@@ -249,7 +249,7 @@ CupertinoThemeData(
 🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
 ================================================================================
 
-📌 A. Basic CupertinoApp with Scaffold
+📌 A. Basic CupertinoApp with CupertinoPageScaffold
 
 CupertinoApp(
   home: CupertinoPageScaffold(
