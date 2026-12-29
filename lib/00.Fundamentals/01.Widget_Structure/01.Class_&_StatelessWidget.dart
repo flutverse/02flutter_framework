@@ -94,37 +94,41 @@ StatelessWidget(
 
 
 ================================================================================
-🇧🇩 4. BUILDCONTEXT – ALL MAIN PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4. BUILDCONTEXT – COMMONLY USED MEMBERS
 ================================================================================
 
-BuildContext(
-  // 1. size
-  // Type: Size?
-  // Default: null
-  // Values: Size(width, height)
-  size: null,
+📌 BuildContext-এর instance নিজে তৈরি করা হয় না।
+   Flutter framework build() method-এর parameter হিসেবে context দেয়।
 
-  // 2. findRenderObject
-  // Type: RenderObject?
-  // Default: null
-  // Values: Any RenderObject associated with this element
-  findRenderObject: null,
-
-  // 3. widget
+@override
+Widget build(BuildContext context) {
+  // 1. widget
   // Type: Widget
-  // Default: The widget associated with this BuildContext
-  // Values: The Widget instance this BuildContext refers to
-  widget: null,
+  // কাজ: এই context-এর সঙ্গে যুক্ত Widget পাওয়া।
+  final currentWidget = context.widget;
 
-  // 4. ancestorStateOfType
-  // Type: TypeMatcher
-  // Default: null
-  // Values: State<T> of the nearest ancestor
-  ancestorStateOfType: null,
-);
+  // 2. mounted
+  // Type: bool
+  // কাজ: এই BuildContext এখনও Widget tree-এর সঙ্গে যুক্ত কি না জানা।
+  final isMounted = context.mounted;
 
+  // 3. findRenderObject()
+  // Return: RenderObject?
+  // কাজ: এই context-এর সঙ্গে যুক্ত RenderObject খুঁজে পাওয়া।
+  final renderObject = context.findRenderObject();
+
+  return const Text('BuildContext example');
+}
+
+📌 মনে রাখুন:
+   - BuildContext কোনো constructor-সহ সাধারণ data object নয়।
+   - context.widget একটি property; findRenderObject() একটি method।
+   - context.mounted asynchronous কাজ শেষে context ব্যবহার নিরাপদ কি না
+     যাচাই করতে সহায়তা করে।
+   - BuildContext-এর আরও API আছে; প্রয়োজন অনুযায়ী আলাদাভাবে শিখুন।
 
 ================================================================================
+
 🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
 ================================================================================
 
