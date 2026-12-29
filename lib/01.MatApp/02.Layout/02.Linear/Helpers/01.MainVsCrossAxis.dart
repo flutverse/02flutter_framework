@@ -29,7 +29,7 @@ class MainVsCrossAxisPracticeApp extends StatelessWidget {
             children: [
               const SizedBox(height: 10), // Vertical space
               Container(height: 80, width: 80, color: Colors.red),
-              Divider(height: 10, color: Colors.grey), // Vertical space
+              const SizedBox(height: 10), // Vertical space
               SizedBox(
                 height: 120,
                 child: Row(
@@ -40,7 +40,7 @@ class MainVsCrossAxisPracticeApp extends StatelessWidget {
                   ],
                 ),
               ),
-              Divider(height: 10, color: Colors.grey), // Vertical space
+              const SizedBox(height: 10), // Vertical space
               SizedBox(
                 height: 120,
                 child: Row(
@@ -51,7 +51,7 @@ class MainVsCrossAxisPracticeApp extends StatelessWidget {
                   ],
                 ),
               ),
-              Divider(height: 10, color: Colors.grey), // Vertical space
+              const SizedBox(height: 10), // Vertical space
             ],
           ),
         ),
