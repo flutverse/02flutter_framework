@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'dart:typed_data';
+import 'dart:ui' as ui;
 
 /*
 ================================================================================
@@ -19,7 +21,7 @@ class RawImagePracticeApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('RawImage Practice')),
-        body: Center(
+        body: const Center(
           child: RawImage(
             image: null,
             width: 200,
@@ -49,13 +51,13 @@ class RawImagePracticeApp extends StatelessWidget {
    - ImageProvider ছাড়াই সরাসরি ইমেজ রেন্ডার করা।
 
 2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - image (required): dart:ui Image - ডিকোড করা ইমেজ অবজেক্ট।
+   - image: ui.Image? - ডিকোড করা ইমেজ; এটি optional এবং default null।
    - width / height: ডিসপ্লে সাইজ।
-   - scale: double - পিক্সেল স্কেল (default 1.0).
+   - scale: double - পিক্সেল স্কেল (default 1.0)।
    - alignment: AlignmentGeometry - ছবির অবস্থান।
    - repeat: ImageRepeat - বারবার টাইল।
    - filterQuality: FilterQuality - স্কেলিং কোয়ালিটি।
-   - fit: BoxFit? - ফিটিং মোড (nullable).
+   - fit: BoxFit? - ফিটিং মোড (default null)।
    - color / colorBlendMode: টিন্ট।
    - isAntiAlias: অ্যান্টি-অ্যালিয়াস।
 
@@ -65,156 +67,173 @@ class RawImagePracticeApp extends StatelessWidget {
    - লো-লেভেল রেন্ডারিং কন্ট্রোল।
 
 4. Child Relationship:
-   - RawImage একটি Leaf Widget।
+   - RawImage একটি LeafRenderObjectWidget।
    - এর নিজস্ব কোনো child parameter নেই।
    - অন্য Widget-এর child হিসেবে ব্যবহার করা যায়।
 
 5. State Management:
-   - RawImage একটি StatelessWidget।
-   - নিজে কোনো স্টেট রক্ষণাবেক্ষণ করে না।
-   - Parent rebuild হলে ইমেজ আপডেট হয়।
+   - RawImage নিজে কোনো Flutter State সংরক্ষণ করে না।
+   - এটি দেওয়া ui.Image আঁকে; image তৈরি বা dispose করে না।
 
 6. গুরুত্বপূর্ণ বিষয়:
-   - ImageProvider-এর বদলে dart:ui.dart থেকে Image ব্যবহার করতে হয়।
-   - decodeImageFromList (dart:ui) দিয়ে ইমেজ তৈরি করা হয়।
-   - সাধারণ অ্যাপে Image widget-এর বদলে ব্যবহার করা হয় খুবই বিরল।
+   - ui.Image হলো dart:ui-এর decoded image object।
+   - ImageDescriptor/instantiateImageCodec-এর মতো API দিয়ে bytes decode করা যায়।
+   - RawImage-এ দেওয়া image আর ব্যবহার না হলে creator-কে dispose করতে হয়।
+   - সাধারণ অ্যাপে Image widget ব্যবহার করাই সহজ ও বেশি প্রচলিত।
 
 📌 শেখার লক্ষ্য (Learning Objectives):
    - RawImage কনস্ট্রাক্টরের প্যারামিটার শিখা।
-   - dart:ui Image বনাম ImageProvider পার্থক্য বোঝা।
+   - ui.Image বনাম ImageProvider পার্থক্য বোঝা।
    - scale ও filterQuality প্রয়োগ করা।
 
 ================================================================================
-🇧🇩 3. RAWIMAGE – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 3. RAWIMAGE – ALL CONSTRUCTOR PARAMETERS WITH DEFAULT VALUES
 ================================================================================
 
 RawImage(
-  // 1. image (Required)
-  // Type: Image? (dart:ui Image)
-  // Required: Yes
-  // Default: No default value
-  image: null,
-
-  // 2. key
+  // 1. key
   // Type: Key?
   // Default: null
   key: null,
 
-  // 3. width
+  // 2. image
+  // Type: ui.Image?
+  // Default: null (optional)
+  image: null,
+
+  // 3. debugImageLabel
+  // Type: String?
+  // Default: null
+  debugImageLabel: null,
+
+  // 4. width
   // Type: double?
   // Default: null
   width: null,
 
-  // 4. height
+  // 5. height
   // Type: double?
   // Default: null
   height: null,
 
-  // 5. scale
+  // 6. scale
   // Type: double
   // Default: 1.0
-  // Values: Any positive double
   scale: 1.0,
 
-  // 6. alignment
-  // Type: AlignmentGeometry
-  // Default: Alignment.center
-  // Values: Alignment.center, .topLeft, .bottomRight, etc.
-  alignment: Alignment.center,
-
-  // 7. repeat
-  // Type: ImageRepeat
-  // Default: ImageRepeat.noRepeat
-  repeat: ImageRepeat.noRepeat,
-
-  // 8. centerSlice
-  // Type: Rect?
-  // Default: null
-  centerSlice: null,
-
-  // 9. fit
-  // Type: BoxFit?
-  // Default: null
-  fit: null,
-
-  // 10. filterQuality
-  // Type: FilterQuality
-  // Default: FilterQuality.medium
-  // Values: none, low, medium, high
-  filterQuality: FilterQuality.medium,
-
-  // 11. color
+  // 7. color
   // Type: Color?
   // Default: null
   color: null,
 
-  // 12. colorBlendMode
+  // 8. opacity
+  // Type: Animation<double>?
+  // Default: null
+  opacity: null,
+
+  // 9. colorBlendMode
   // Type: BlendMode?
   // Default: null
   colorBlendMode: null,
 
-  // 13. isAntiAlias
+  // 10. fit
+  // Type: BoxFit?
+  // Default: null
+  fit: null,
+
+  // 11. alignment
+  // Type: AlignmentGeometry
+  // Default: Alignment.center
+  alignment: Alignment.center,
+
+  // 12. repeat
+  // Type: ImageRepeat
+  // Default: ImageRepeat.noRepeat
+  repeat: ImageRepeat.noRepeat,
+
+  // 13. centerSlice
+  // Type: Rect?
+  // Default: null
+  centerSlice: null,
+
+  // 14. matchTextDirection
+  // Type: bool
+  // Default: false
+  matchTextDirection: false,
+
+  // 15. invertColors
+  // Type: bool
+  // Default: false
+  invertColors: false,
+
+  // 16. filterQuality
+  // Type: FilterQuality
+  // Default: FilterQuality.medium
+  filterQuality: FilterQuality.medium,
+
+  // 17. isAntiAlias
   // Type: bool
   // Default: false
   isAntiAlias: false,
 
-  // 14. opacity
-  // Type: Animation<double>?
-  // Default: null
-  opacity: null,
+  // 18. blendMode
+  // Type: BlendMode
+  // Default: BlendMode.srcOver
+  blendMode: BlendMode.srcOver,
 );
 
 
 ================================================================================
-🇧🇩 4. BOXFIT / FILTERQUALITY – ALL MAIN PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4. BOXFIT / FILTERQUALITY – MAIN VALUES
 ================================================================================
 
 // BoxFit (enum)
-// Values:
-//   BoxFit.contain
-//   BoxFit.cover
-//   BoxFit.fill
-//   BoxFit.fitWidth
-//   BoxFit.fitHeight
-//   BoxFit.none
-//   BoxFit.scaleDown
+// Values: contain, cover, fill, fitWidth, fitHeight, none, scaleDown
 
 // FilterQuality (enum)
 // Values:
 //   FilterQuality.none    - no filtering (fastest, pixelated)
 //   FilterQuality.low     - fast bilinear
-//   FilterQuality.medium  - medium (default)
-//   FilterQuality.high    - slow, high quality bicubic
+//   FilterQuality.medium  - medium quality (default)
+//   FilterQuality.high    - higher quality, more expensive
 
 
 ================================================================================
 🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
 ================================================================================
 
-📌 A. Basic RawImage with null image
+📌 A. Basic RawImage with no image
 
 RawImage(
   image: null,
   width: 200,
   height: 120,
-  scale: 1.0,
 );
 
-📌 B. RawImage with decoded dart:ui Image
-
-FutureBuilder<Image>(
-  future: _decodeImageFromList(bytes),
-  builder: (context, snapshot) {
-    if (!snapshot.hasData) return const SizedBox.shrink();
-    return RawImage(
-      image: snapshot.data!,
-      width: 200,
-      height: 120,
-    );
-  },
+// 📌 B. Display an already decoded dart:ui Image
+// uiImage must be created elsewhere from image bytes.
+RawImage(
+  image: uiImage,
+  width: 200,
+  height: 120,
 );
 
-📌 C. RawImage with FilterQuality.change
+// Example decoder helper (call this from a StatefulWidget or service):
+Future<ui.Image> decodeImageFromBytes(Uint8List bytes) async {
+  final codec = await ui.instantiateImageCodec(bytes);
+  try {
+    final frame = await codec.getNextFrame();
+    return frame.image;
+  } finally {
+    codec.dispose();
+  }
+}
+
+// IMPORTANT:
+// The caller owns the returned ui.Image and must call uiImage.dispose()
+// when the RawImage no longer needs it. Do not dispose it while still displayed.
+
+📌 C. RawImage with high FilterQuality
 
 RawImage(
   image: uiImage,
@@ -222,22 +241,23 @@ RawImage(
   isAntiAlias: true,
 );
 
-📌 G. Important Related Widgets:
+📌 G. Important Related APIs:
    - RawImage
    - Image
-   - FadeInImage
-   - ImageIcon
+   - dart:ui Image
+   - ImageProvider
    - BoxFit
    - FilterQuality
 
 📌 H. Practice Tasks:
    1. Create a RawImage with null image and size.
-   2. Decode a dart:ui Image from bytes and display with RawImage.
-   3. Change scale from 1.0 to 2.0.
-   4. Test each FilterQuality value.
-   5. Apply fit: BoxFit.cover to RawImage.
-   6. Compare RawImage vs Image widget behavior.
-   7. Tint a RawImage with color and colorBlendMode.
+   2. Decode a dart:ui Image from bytes and display it with RawImage.
+   3. Dispose the decoded image when it is no longer used.
+   4. Change scale from 1.0 to 2.0.
+   5. Test each FilterQuality value.
+   6. Apply fit: BoxFit.cover to RawImage.
+   7. Compare RawImage vs Image widget behavior.
+   8. Tint a RawImage with color and colorBlendMode.
 
 ================================================================================
 */
