@@ -60,7 +60,10 @@ class IconPracticeApp extends StatelessWidget {
    - icon: IconData (required) - কোন আইকন প্রদর্শন করবে।
    - size: double - আইকনের আকার।
    - color: Color - আইকনের রঙ।
-   - fill/weight/grade/opticalSize: Material Symbols variable font প্যারামিটার।
+   - fill/weight/grade/opticalSize: supported variable icon font-এর font variation প্যারামিটার।
+   - applyTextScaling: TextScaler অনুযায়ী Icon-এর size scale হবে কি না।
+   - blendMode: Icon আঁকার সময় foreground BlendMode নির্ধারণ করে।
+   - fontWeight: Icon glyph-এর font thickness নির্ধারণ করে।
    - shadows: List<Shadow> - ছায়া ইফেক্ট।
    - semanticLabel: String - অ্যাক্সেসিবিলিটি লেবেল।
    - textDirection: TextDirection - লেখার দিক।
@@ -87,6 +90,7 @@ class IconPracticeApp extends StatelessWidget {
    - Icons.home হলো IconData।
    - Icon() হলো Widget Constructor।
    - IconTheme থেকে Default Icon Style পেতে পারে।
+   - fill, weight, grade ও opticalSize কেবল সংশ্লিষ্ট font axis সমর্থিত হলে দৃশ্যমান প্রভাব ফেলে।
    - IconButton ব্যবহার করলে Icon-এ Click Interaction যোগ করা যায়।
 
 📌 শেখার লক্ষ্য (Learning Objectives):
@@ -95,17 +99,18 @@ class IconPracticeApp extends StatelessWidget {
    - Icon-এর Properties ব্যবহার করা।
    - Custom Icon Style তৈরি করা।
    - Accessibility Label প্রয়োগ করা।
+   - Variable icon font-এর supported axes বোঝা।
 
 ================================================================================
 🇧🇩 3. ICON – ALL PROPERTIES WITH DEFAULT VALUES
 ================================================================================
 
 Icon(
-  // 1. icon
+  // 1. icon (positional argument)
   // Type: IconData?
   // Required: No
-  // Default: null
-  icon: Icons.home,
+  // Default: null (an empty space is rendered)
+  Icons.home,
 
   // 2. size
   // Type: double?
@@ -150,9 +155,24 @@ Icon(
 
   // 10. textDirection
   // Type: TextDirection?
-  // Default: null
+  // Default: null (uses ambient Directionality)
   // Values: TextDirection.ltr, TextDirection.rtl
   textDirection: null,
+
+  // 11. applyTextScaling
+  // Type: bool?
+  // Default: null (uses IconThemeData.applyTextScaling; otherwise false)
+  applyTextScaling: null,
+
+  // 12. blendMode
+  // Type: BlendMode?
+  // Default: null (effective default: BlendMode.srcOver)
+  blendMode: null,
+
+  // 13. fontWeight
+  // Type: FontWeight?
+  // Default: null
+  fontWeight: null,
 );
 
 
@@ -201,6 +221,11 @@ IconThemeData(
   // Type: List<Shadow>?
   // Default: null
   shadows: null,
+
+  // 9. applyTextScaling
+  // Type: bool?
+  // Default: null (Icon uses false if no theme value is provided)
+  applyTextScaling: null,
 );
 
 
