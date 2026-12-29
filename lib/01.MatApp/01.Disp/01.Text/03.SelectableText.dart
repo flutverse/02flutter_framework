@@ -287,8 +287,8 @@ SelectableText(
 
   // 32. contextMenuBuilder
   // Type: EditableTextContextMenuBuilder?
-  // Default: Flutter's default selection menu
-  contextMenuBuilder: null,
+  // Default: Flutter's built-in selection menu builder.
+  // Omit this argument to keep the default menu.
 
   // 33. magnifierConfiguration
   // Type: TextMagnifierConfiguration?
