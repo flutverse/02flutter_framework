@@ -13,8 +13,8 @@ class RootApp extends StatelessWidget {
       appBar: AppBar(
        
         title: const Text('06.Spacer Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
+        backgroundColor: Colors.teal,
+        
       ),
       body: Center(
         child: Row(
@@ -55,8 +55,8 @@ class RootApp extends StatelessWidget {
    - শুধু space তৈরি করে, কোনো child নেয় না
 
 4. Child Relationship:
-   - Spacer একটি Flexible এর সাব ক্লাস।
-   - Spacer একটি SingleChildRenderObjectWidget।
+   - Spacer একটি StatelessWidget।
+   - এটি build method-এ Flexible ও SizedBox.shrink() ব্যবহার করে flexible empty space তৈরি করে।
    - Spacer শুধুমাত্র Row, Column, বা Flex-এর child হিসেবে ব্যবহার করা যায়।
    - Spacer- এর কোনো child থাকে না (child parameter নেই)।
 
@@ -93,81 +93,44 @@ Spacer({
   // 2. flex
   // Type: int
   // Default: 1
-  // Values: any positive int (> 0)
+  // Values: any non-negative int (>= 0)
   int flex = 1,
 })
 */
 
 /*
 ================================================================================
-🇧🇩 4. FLEX – ALL MAIN PROPERTIES WITH DEFAULT VALUES (Companion Class of Spacer)
+🇧🇩 4. SPACER কীভাবে কাজ করে (How Spacer Works)
 ================================================================================
 
-Spacer-এর কোনো আলাদা Companion Class নেই (কোনো child-স Норвегіয়ে fit নেই), তাই এখানে Flex ক্লাসের প্রযোজ্য Property-গুলো দেওয়া হলো যেগুলো Spacer-এюза করা যায় (flex এর西亚ে)।
+Spacer-এর নিজস্ব companion class বা অতিরিক্ত layout properties নেই।
+Spacer একটি StatelessWidget, যা internally Flexible ব্যবহার করে
+একটি SizedBox.shrink() child-কে flex space দেয়।
 
-Flex({
-  // 1. key
-  // Type: Key?
-  // Default: null
-  Key? key,
+Conceptual implementation:
 
-  // 2. direction (REQUIRED)
-  // Type: Axis
-  // Default: required (no default)
-  // Values: Axis.horizontal, Axis.vertical
-  required Axis direction,
+Flexible(
+  flex: flex,
+  child: const SizedBox.shrink(),
+)
 
-  // 3. mainAxisAlignment
-  // Type: MainAxisAlignment
-  // Default: MainAxisAlignment.start
-  // Values: start, end, center, spaceBetween, spaceAround, spaceEvenly, stretch, justify
-  MainAxisAlignment mainAxisAlignment = MainAxisAlignment.start,
+Spacer-এর flex মান parent Row, Column বা Flex-এর অন্য flex
+children-এর সঙ্গে অনুপাতে অবশিষ্ট main-axis space ভাগ করে।
 
-  // 4. mainAxisSize
-  // Type: MainAxisSize
-  // Default: MainAxisSize.max
-  // Values: min, max, expand
-  MainAxisSize mainAxisSize = MainAxisSize.max,
-
-  // 5. crossAxisAlignment
-  // Type: CrossAxisAlignment
-  // Default: CrossAxisAlignment.center
-  // Values: start, end, center, stretch, baseline
-  CrossAxisAlignment crossAxisAlignment = CrossAxisAlignment.center,
-
-  // 6. textDirection
-  // Type: TextDirection?
-  // Default: null (uses Directionality.of(context))
-  // Values: ltr, rtl
-  TextDirection? textDirection,
-
-  // 7. verticalDirection
-  // Type: VerticalDirection
-  // Default: VerticalDirection.down
-  // Values: down, up
-  VerticalDirection verticalDirection = VerticalDirection.down,
-
-  // 8. textBaseline
-  // Type: TextBaseline?
-  // Default: null
-  // Values: alphabetic, ideographic
-  TextBaseline? textBaseline,
-
-  // 9. children
-  // Type: List<Widget>
-  // Default: const <Widget>[]
-  // Values: any list of Widgets
-  List<Widget> children = const <Widget>[],
-})
+মনে রাখবে:
+  - Spacer-এর constructor-এ key ও flex থাকে।
+  - direction, alignment, children ইত্যাদি Spacer-এর properties নয়;
+    এগুলো parent Flex/Row/Column-এর properties।
+  - Spacer-এর flex default হলো 1।
 */
-
+ 
 /*
 ================================================================================
 🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
 ================================================================================
 
 🔸 Related Widgets:
-   - Expanded: Flexible space-কে flex factor অনুযায়ী ভাগ করে (child আছে)।
+   - Expanded: নির্ধারিত flex space পুরোটা পূরণ করে।
    - Flexible: child-কে loose বা tight fit দেয় (child আছে)।
    - Row: horizontal layout যেখানে Spacer ব্যবহার করা যায়।
    - Column: vertical layout যেখানে Spacer ব্যবহার করা যায়।
@@ -203,6 +166,24 @@ Column(
    5. Column-এ Spacer ব্যবহার করে একটি Responsive form layout বanao।
 
 🔸 Key Takeaway:
-   Spacer হলো Flexible এর সাব ক্লাস যা Row/Column/Flex-এ flexible empty space তৈরি করে।
-   Spacer- এর কোনো child নেই, শুধু flex প্যারামিটার আছে।
+   Spacer হলো StatelessWidget, যা Flexible ও SizedBox.shrink() ব্যবহার করে
+   Row/Column/Flex-এ flexible empty space তৈরি করে।
+
+
+/*
+================================================================================
+6. IMPORTANT RULE — UNBOUNDED MAIN-AXIS SPACE
+================================================================================
+
+Spacer uses flex space inside its Flex parent. It therefore needs
+finite main-axis space to distribute.
+
+A Spacer inside a Column that is the child of a vertical
+SingleChildScrollView usually causes an unbounded-flex layout error,
+because the scroll view does not provide a finite height to divide.
+
+Use Spacer only when the parent Flex has bounded main-axis space.
+For scrollable content, use ordinary spacing such as SizedBox,
+or another layout that does not require flex space.
+*/
 */
