@@ -316,11 +316,11 @@ Builder(
   },
 );
 
-📌 E. Read the Fallback Default Style
+📌 E. Read the Current Default Style
 
-DefaultTextStyle.fallback() is used internally by DefaultTextStyle.of(context)
-when no DefaultTextStyle ancestor exists. It has no child argument and must
-not be inserted into the widget tree.
+DefaultTextStyle.of(context) returns the nearest inherited DefaultTextStyle.
+If no ancestor exists, it returns fallback values internally. The fallback
+constructor has no child argument and must not be inserted into the widget tree.
 
 Builder(
   builder: (context) {
