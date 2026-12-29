@@ -54,8 +54,9 @@ class RootApp extends StatelessWidget {
 📌 Flexible-এর মূল কাজ ও ভূমিকা (Purpose & Role):
 
 1. উদ্দেশ্য (Purpose):
-   - child-কে flex-এর মধ্যে loose বা tight fit দেয়।
-   - Flexible child-কেও বাকি জায়গা নিতে দেয়, Expanded-এর চেয়ে বেশি flexible।
+   - Flex parent-এর main axis-এ child-এর জন্য flex space বরাদ্দ করে।
+   - FlexFit.loose হলে child বরাদ্দ জায়গার চেয়ে ছোট হতে পারে;
+     FlexFit.tight হলে child-কে পুরো বরাদ্দ জায়গা নিতে হয়।
 
 2. প্যারামিটার ম্যাপিং (Parameter Mapping):
    - flex: এই Flexible কতটুকু জায়গা নেবে (sibling Flexible/Expanded-এর সাপেক্ষে)।
@@ -69,18 +70,18 @@ class RootApp extends StatelessWidget {
    - Expanded হলো Flexible-এর tight-fit ব্যবহার
 
 4. Child Relationship:
-   - Flexible একটি SingleChildRenderObjectWidget।
+   - Flexible একটি ParentDataWidget<FlexParentData>।
    - Flexible শুধুমাত্র Row, Column, বা Flex-এর child হিসেবে ব্যবহার করা যায়।
    - Flexible-এর সাথে অবশ্যই একটি child থাকতে হবে।
    - Expanded হলো Flexible এর সাব ক্লাস।
 
 5. State Management:
-   - Flexible একটি StatelessWidget (যদি child-ও Stateless হলে)।
-   - Flexible-এ কোনো state রাখে না।
+   - Flexible নিজে stateful widget নয়; এটি parent Flex-এর child-এ flex ও fit parent data সরবরাহ করে।
+   - Child-এর নিজস্ব state থাকতে পারে বা নাও থাকতে পারে।
 
 6. গুরুত্বপূর্ণ বিষয়:
    - Flexible শুধু Row, Column, বা Flex-এর ভেতরে ব্যবহার করা যায়।
-   - flex এর মান অবশ্যই শূন্য-er বেশি হতে হবে।
+   - flex-এর মান শূন্য বা তার বেশি হতে পারে।
    - fit-এর default হলো FlexFit.loose; Expanded ব্যবহার করে FlexFit.tight পাওয়া যায়।
    - Flexible-এর child-টি বাধ্যতামূলক (required)।
 
@@ -138,7 +139,7 @@ FlexFit Enum Values:
    - FlexFit.loose: child-কে বরাদ্দ space-এর সর্বোচ্চ সীমা দেয়; child চাইলে ছোট হতে পারে।
 
 নোট: FlexFit এর কোনো constructor নেই, এটি একটি Enum। তাই এখানে Default Value column প্রযোজ্য নয়।
-Flexible-এ fit এর default হলো FlexFit.loose।
+Flexible-এ fit-এর default হলো FlexFit.loose।
 */
 
 /*
