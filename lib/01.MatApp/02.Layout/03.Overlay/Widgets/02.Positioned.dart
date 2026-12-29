@@ -137,10 +137,10 @@ Positioned(
   height: null,
 
   // 8. child
-  // Type: Widget?
-  // Default: null
+  // Type: Widget
+  // Required: yes
   // Values: any Widget
-  child: null,
+  child: const Icon(Icons.star),
 );
 */
 
