@@ -27,7 +27,7 @@ class RootApp extends StatelessWidget {
             Container(width: 170, height: 170, color: Colors.orange),
             Container(width: 90, height: 90, color: Colors.green),
           ],
-          // 🏷️ clipBehavior 🔹 Type: Clip | Default: Clip.none | Values: Clip.none, Clip.hardEdge, Clip.antiAlias, Clip.antiAliasWithSaveLayer 📋 whether children are clipped
+          // 🏷️ clipBehavior 🔹 Type: Clip | Default: Clip.hardEdge | Values: Clip.none, Clip.hardEdge, Clip.antiAlias, Clip.antiAliasWithSaveLayer 📋 clips children whose geometry overflows the Stack
           clipBehavior: Clip.none,
           // 🏷️ fit 🔹 Type: StackFit | Default: StackFit.loose | Values: StackFit.expand, StackFit.loose, StackFit.passthrough 📋 how non-positioned children are sized
           fit: StackFit.loose,
@@ -66,7 +66,7 @@ class RootApp extends StatelessWidget {
    - Positioned child সাপোর্ট করে।
 
 4. Child Relationship:
-   - Stack একটি SingleChildRenderObjectWidget।
+   - Stack একটি MultiChildRenderObjectWidget।
    - Stack-এ একাধিক child parameter থাকে (List<Widget>)।
    - Row, Column, Stack, Flex, Wrap, ListView, GridView-এর মতো layout widget-র child হিসেবে ব্যবহার করা যায়।
 
@@ -76,7 +76,7 @@ class RootApp extends StatelessWidget {
 
 6. গুরুত্বপূর্ণ বিষয়:
    - Stack-এর default alignment: AlignmentDirectional.topStart।
-   - stack-এর children default clipBehavior: Clip.none।
+   - stack-এর children default clipBehavior: Clip.hardEdge।
    - stack-এর default fit: StackFit.loose।
    - Positioned শুধুমাত্র Stack- এর ভিতরে ব্যবহার করা যায়।
 
@@ -99,7 +99,7 @@ Stack(
   key: null,
 
   // 2. alignment
-  // Type: AlignmentDirectional
+  // Type: AlignmentGeometry
   // Default: AlignmentDirectional.topStart
   // Values: AlignmentDirectional.topStart, topCenter, topEnd, centerStart, center, centerEnd, bottomStart, bottomCenter, bottomEnd
   alignment: AlignmentDirectional.topStart,
@@ -118,9 +118,9 @@ Stack(
 
   // 5. clipBehavior
   // Type: Clip
-  // Default: Clip.none
+  // Default: Clip.hardEdge
   // Values: Clip.none, Clip.hardEdge, Clip.antiAlias, Clip.antiAliasWithSaveLayer
-  clipBehavior: Clip.none,
+  clipBehavior: Clip.hardEdge,
 
   // 6. fit
   // Type: StackFit
@@ -136,46 +136,26 @@ Stack(
 ================================================================================
 
 Alignment:
-  // 1. x
-  // Type: double
-  // Default: 0.0
-  // Values: -1.0 to 1.0
-  x: 0.0,
-
-  // 2. y
-  // Type: double
-  // Default: 0.0
-  // Values: -1.0 to 1.0
-  y: 0.0,
+  // Alignment(x, y) constructor arguments:
+  // x: double (-1.0 = left edge, 0.0 = center, 1.0 = right edge)
+  // y: double (-1.0 = top edge, 0.0 = center, 1.0 = bottom edge)
+  // Any double is allowed; values outside -1.0 to 1.0 extend beyond an edge.
   Constants: topLeft, topCenter, topRight, centerLeft, center, centerRight, bottomLeft, bottomCenter, bottomRight.
 
 AlignmentDirectional:
-  // 1. startX
-  // Type: double
-  // Default: 0.0
-  // Values: -1.0 to 1.0
-  startX: 0.0,
-
-  // 2. y
-  // Type: double
-  // Default: 0.0
-  // Values: -1.0 to 1.0
-  y: 0.0,
-
-  // 3. textDirection
-  // Type: TextDirection
-  // Default: TextDirection.ltr
-  // Values: TextDirection.ltr, TextDirection.rtl
-  textDirection: TextDirection.ltr,
+  // AlignmentDirectional(start, y) constructor arguments:
+  // start: double (-1.0 = start edge, 0.0 = center, 1.0 = end edge)
+  // y: double (-1.0 = top edge, 0.0 = center, 1.0 = bottom edge)
+  // Any double is allowed. TextDirection resolves start/end as left/right.
   Constants: topStart, topCenter, topEnd, centerStart, center, centerEnd, bottomStart, bottomCenter, bottomEnd.
 
 StackFit (enum):
-  // StackFit.expand    -> Stack tightens to constraints (tight)
-  // StackFit.loose     -> Stack uses loose constraints (default)
-  // StackFit.passthrough -> Stack passes constraints through unchanged
+  // StackFit.expand     -> gives non-positioned children tight constraints
+  // StackFit.loose      -> loosens constraints for non-positioned children (default)
+  // StackFit.passthrough -> passes incoming constraints through unchanged
 
 Clip (enum):
-  // Clip.none                    -> Default, no clipping
+  // Clip.none                    -> no clipping by the Stack itself
   // Clip.hardEdge                -> Clip with hard edges (fast)
   // Clip.antiAlias               -> Clip with anti-aliasing (smooth edges)
   // Clip.antiAliasWithSaveLayer  -> Clip with save layer (highest quality)
@@ -220,12 +200,12 @@ Stack(
 
 Stack(
   children: [
+    Container(width: 100, height: 100, color: Colors.blue),
     Positioned(
       top: 20,
       left: 20,
       child: Container(width: 50, height: 50, color: Colors.red),
     ),
-    Container(width: 100, height: 100, color: Colors.blue),
   ],
 );
 
