@@ -20,7 +20,7 @@ class WidgetsAppPracticeApp extends StatelessWidget {
       builder: (context, child) {
         return Scaffold(
           appBar: AppBar(title: const Text('WidgetsApp Practice')),
-          body: const Center(child: Text('Hello, Flutter!')),
+          body: child ?? const Center(child: Text('Hello, Flutter!')),
         );
       },
     );
@@ -44,21 +44,26 @@ class WidgetsAppPracticeApp extends StatelessWidget {
    - builder দিয়ে সরাসরি UI রেন্ডার করা যায়।
 
 2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - color: টাস্ক সুইচারে অ্যাপের শীর্ষ বারের ব্র্যান্ড কালার (স্ক্রিন ব্যাকগ্রাউন্ড নয়)।
-   - builder: BuildContext + child নিয়ে উইজেট রিটার্ন করে, রাউটিং বাইপাস করে।
+   - color: অ্যাপের primary color হিসেবে ব্যবহৃত হয়; Android task switcher-এ
+     অ্যাপের রঙ চিহ্নিত করতেও এটি ব্যবহৃত হয়। এটি screen background নয়।
+   - builder: BuildContext ও nullable child গ্রহণ করে Widget return করে।
+     child-এ Navigator-এর UI থাকতে পারে; সেটি বাদ দিলে route content দেখা নাও যেতে পারে।
    - title: টাস্ক সুইচারে অ্যাপের শিরোনাম।
    - initialRoute / routes / onGenerateRoute: নেভিগেশন পরিচালনা।
    - theme / darkTheme / themeMode: থিম সেটিং।
 
 3. প্রধান বৈশিষ্ট্য (Key Features):
    - লো-লেভেল রুট উইজেট।
-   - builder দিয়ে সরাসরি UI রাউটিং বাইপাস।
-   - color প্রোপার্টি টাস্ক সুইচারে ব্র্যান্ড কালার হিসেবে কাজ করে।
+   - builder দিয়ে Navigator child-কে wrapper Widget-এর মধ্যে রাখা যায়।
+   - builder থেকে child বাদ দিলে Navigator-এর route UI হারিয়ে যেতে পারে।
+   - color অ্যাপের primary color নির্ধারণে ব্যবহৃত হয়।
    - Locale, Directionality, MediaQuery স্বয়ংক্রিয়ভাবে সেট হয়।
 
 4. Child Relationship:
-   - WidgetsApp একটি single-child নয়; builder বা home/routes দিয়ে UI সরবরাহ করে।
-   - অন্য উইজেটের চাইল্ড হিসেবে ব্যবহার করা যায় না (রুট উইজেট হিসেবে কাজ করে)।
+   - WidgetsApp একটি Widget এবং সাধারণত application root হিসেবে ব্যবহার করা হয়।
+   - এটি builder, home অথবা route configuration-এর মাধ্যমে application UI সরবরাহ করে।
+   - প্রযুক্তিগতভাবে এটি অন্য Widget-এর child হিসেবেও বসানো সম্ভব, তবে সাধারণ
+     application structure-এ root position-ই উপযুক্ত।
 
 5. State Management:
    - WidgetsApp নিজে কোনো স্টেট রক্ষণাবেক্ষণ করে না।
@@ -243,10 +248,11 @@ Navigator(
   // Default: const <Page<dynamic>>[]
   pages: const <Page<dynamic>>[],
 
-  // 3. onPopPage
-  // Type: PopPageCallback?
+  // 3. onDidRemovePage
+  // Type: void Function(Page<Object?> page)?
   // Default: null
-  onPopPage: null,
+  // কাজ: একটি Page Navigator থেকে remove হলে notification দেয়।
+  onDidRemovePage: null,
 
   // 4. initialRoute
   // Type: String?
