@@ -66,7 +66,7 @@ class ImageTypesPracticeApp extends StatelessWidget {
 3. প্রধান বৈশিষ্ট্য (Key Features):
    - AssetImage, NetworkImage, MemoryImage, FileImage থেকে সোর্স লোড হয়।
    - BoxFit দিয়ে ছবি কীভাবে কনটেইনারের ভেতরে ফিট হয় তা নিয়ন্ত্রণ করা হয়।
-   - errorBuilder দিয়ে লোড এড়াতে কাস্টম UI দেখানো যায়।
+   - errorBuilder দিয়ে ছবি লোড ব্যর্থ হলে তার বদলে কাস্টম UI দেখানো যায়।
 
 4. Child Relationship:
    - Image একটি Leaf Widget।
@@ -74,14 +74,14 @@ class ImageTypesPracticeApp extends StatelessWidget {
    - অন্য Widget-এর child হিসেবে ব্যবহার করা যায়।
 
 5. State Management:
-   - Image একটি StatelessWidget।
-   - নিজে কোনো স্টেট রক্ষণাবেক্ষণ করে না।
-   - Parent rebuild হলে Image-ও আপডেট হয়।
+   - Image একটি StatefulWidget।
+   - এটি image loading ও frame updates পরিচালনার জন্য State ব্যবহার করে।
+   - Parent rebuild হলে নতুন configuration অনুযায়ী আপডেট হয়।
 
 6. গুরুত্বপূর্ণ বিষয়:
    - AssetImage('assets/...') ব্যবহারে pubspec.yaml-এ asset যোগ করতে হয়।
    - NetworkImage-এর জন্য URL required।
-   - Image.asset() হলো নেম নিয়মত constructor (abbreviated syntax).
+   - Image.asset() হলো named constructor; এটি AssetImage ব্যবহারের সংক্ষিপ্ত পদ্ধতি।
 
 📌 শেখার লক্ষ্য (Learning Objectives):
    - Image কনস্ট্রাক্টরের প্যারামিটার শিখা।
@@ -131,7 +131,7 @@ Image(
 
   // 7. fit
   // Type: BoxFit?
-  // Default: null (BoxFit.contain)
+  // Default: null (constructor-এ null থাকে; rendering-এর effective fit layout অনুযায়ী নির্ধারিত হয়, সাধারণত BoxFit.contain).
   // Values:
   // BoxFit.contain
   // BoxFit.cover
