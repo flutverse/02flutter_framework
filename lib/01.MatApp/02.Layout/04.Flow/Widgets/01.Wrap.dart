@@ -11,8 +11,8 @@ class WrapPracticeApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('Wrap Widget Practice')),
-        body: Center(
-          child: Wrap(
+        body: const Center(
+          child: const Wrap(
             direction: Axis.horizontal, // 🏷️
             alignment: WrapAlignment.center, // 🔹
             spacing: 8, // 📋
@@ -42,13 +42,20 @@ class WrapPracticeApp extends StatelessWidget {
 📌 Wrap-এর মূল কাজ ও ভূমিকা (Purpose & Role):
 
 1. উদ্দেশ্য (Purpose):
-   - Child-গুলো horizontal/vertical axis-এ সাজায়, জায়গা শেষ হলে পরের run-এ পাঠায়।
+   - direction অনুযায়ী child-গুলোকে horizontal বা vertical সাজায়; main-axis
+     space শেষ হলে পরের run তৈরি করে।
+   - horizontal direction-এ run সাধারণত উপর থেকে নিচে তৈরি হয়; vertical
+     direction-এ run বাম থেকে ডানে তৈরি হয়। textDirection ও verticalDirection
+     অনুযায়ী run-এর দিক পরিবর্তিত হতে পারে।
 
 2. প্যারামিটার ম্যাপিং (Parameter Mapping):
    - direction: সাজানোর দিক (horizontal/vertical)।
-   - alignment: প্রতিটি run-এর main-axis alignment।
-   - runAlignment: run-গুলোর মধ্যে cross-axis alignment।
-   - crossAxisAlignment: প্রতিটি run-এর cross-axis alignment।
+   - alignment: প্রতিটি run-এর main-axis বরাবর child-গুলোর অবস্থান নির্ধারণ করে।
+   - runAlignment: available cross-axis space-এর মধ্যে run-গুলোর অবস্থান
+     নির্ধারণ করে; অতিরিক্ত cross-axis space না থাকলে প্রভাব দেখা যায় না।
+   - crossAxisAlignment: একই run-এর child-গুলোকে cross-axis বরাবর align করে।
+   - direction horizontal হলে main axis horizontal এবং cross axis vertical;
+     direction vertical হলে main axis vertical এবং cross axis horizontal।
    - spacing: একই run-এর child-দের মধ্যে ফাঁক।
    - runSpacing: run-গুলোর মধ্যে ফাঁক।
    - children: প্রদর্শনের Widget তালিকা।
@@ -143,17 +150,33 @@ Wrap(
 🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
 ================================================================================
 
-📌 A. Wrap with spacing
+📌 A. Wrap with spacing and multiple runs
 Wrap(
   spacing: 8,
-  runSpacing: 8,
-  children: const [Chip(label: Text('A')), Chip(label: Text('B'))],
+  runSpacing: 12,
+  children: const [
+    Chip(label: Text('One')),
+    Chip(label: Text('Two')),
+    Chip(label: Text('Three')),
+    Chip(label: Text('Four')),
+    Chip(label: Text('Five')),
+    Chip(label: Text('Six')),
+  ],
 );
 
 📌 B. Vertical Wrap
 Wrap(
   direction: Axis.vertical,
-  children: const [Text('Top'), Text('Bottom')],
+  spacing: 8,
+  runSpacing: 12,
+  children: const [
+    Chip(label: Text('One')),
+    Chip(label: Text('Two')),
+    Chip(label: Text('Three')),
+    Chip(label: Text('Four')),
+    Chip(label: Text('Five')),
+    Chip(label: Text('Six')),
+  ],
 );
 
 📌 Important Related Widgets:
