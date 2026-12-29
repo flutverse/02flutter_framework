@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'dart:io';
 import 'package:video_player/video_player.dart';
 
 /*
@@ -33,6 +32,7 @@ class VideoPlayerPage extends StatefulWidget {
 
 class _VideoPlayerPageState extends State<VideoPlayerPage> {
   late final VideoPlayerController controller;
+  String? initializationError;
 
   @override
   void initState() {
@@ -45,13 +45,39 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
       ),
     );
 
+    controller.addListener(_updateUI);
     controller.initialize().then((_) {
       if (mounted) setState(() {});
+    }).catchError((Object error) {
+      if (mounted) {
+        setState(() => initializationError = error.toString());
+      }
     });
+  }
+
+  void _updateUI() {
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _togglePlayback() async {
+    try {
+      if (controller.value.isPlaying) {
+        await controller.pause();
+      } else {
+        await controller.play();
+      }
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Video playback failed: $error')),
+        );
+      }
+    }
   }
 
   @override
   void dispose() {
+    controller.removeListener(_updateUI);
     controller.dispose();
     super.dispose();
   }
@@ -61,7 +87,9 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
     return Scaffold(
       appBar: AppBar(title: const Text('VideoPlayer Practice')),
       body: Center(
-        child: controller.value.isInitialized
+        child: initializationError != null
+            ? Text('Could not load video: $initializationError')
+            : controller.value.isInitialized
             ? AspectRatio(
                 aspectRatio: controller.value.aspectRatio,
                 child: Stack(
@@ -78,13 +106,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
                             ? Icons.pause_circle
                             : Icons.play_circle,
                       ),
-                      onPressed: () {
-                        setState(() {
-                          controller.value.isPlaying
-                              ? controller.pause()
-                              : controller.play();
-                        });
-                      },
+                      onPressed: _togglePlayback,
                     ),
                   ],
                 ),
@@ -114,7 +136,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
    - controller (required): VideoPlayerController.
    - VideoPlayerController.networkUrl(Uri): নেটওয়ার্ক ভিডিও।
    - VideoPlayerController.asset(String): অ্যাসেট ভিডিও।
-   - VideoPlayerController.file(File): ফাইল ভিডিও।
+   - VideoPlayerController.file(File): ফাইল ভিডিও (শুধু সমর্থিত native platform-এ; Web-এ নয়)।
    - controller.initialize(): ভিডিও প্রস্তুত করা।
    - controller.play() / pause(): প্লে/পজ।
    - controller.seekTo(Duration): পজিশন।
@@ -137,7 +159,8 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
    - এর নিজস্ব child Property নেই।
 
 5. State Management:
-   - VideoPlayer একটি StatelessWidget।
+   - VideoPlayer নিজে একটি StatefulWidget।
+   - VideoPlayerController হলো ValueNotifier<VideoPlayerValue>; এর পরিবর্তনে UI update করা যায়।
    - VideoPlayerController Video Playback পরিচালনা করে।
    - Controller Listener বা ValueListenableBuilder দিয়ে UI Update করা যায়।
 
@@ -197,10 +220,11 @@ VideoPlayerController.networkUrl(
   // Default: null
   videoPlayerOptions: null,
 
-  // 5. allowBackgroundPlayback
-  // Type: bool
-  // Default: false
-  allowBackgroundPlayback: false,
+  // 5. viewType
+  // Type: VideoViewType
+  // Default: VideoViewType.textureView
+  // Supported display mode may vary by platform.
+  viewType: VideoViewType.textureView,
 );
 
 // VideoPlayerController.asset
@@ -220,29 +244,15 @@ VideoPlayerController.asset(
   // Default: null
   videoPlayerOptions: null,
 
-  // 4. allowBackgroundPlayback
-  // Type: bool
-  // Default: false
-  allowBackgroundPlayback: false,
+  // 4. viewType
+  // Type: VideoViewType
+  // Default: VideoViewType.textureView
+  viewType: VideoViewType.textureView,
 );
 
-// VideoPlayerController.file
-VideoPlayerController.file(
-  // 1. file (Required)
-  // Type: File
-  // Required: Yes
-  File('video.mp4'),
-
-  // 2. videoPlayerOptions
-  // Type: VideoPlayerOptions?
-  // Default: null
-  videoPlayerOptions: null,
-
-  // 3. allowBackgroundPlayback
-  // Type: bool
-  // Default: false
-  allowBackgroundPlayback: false,
-);
+// VideoPlayerController.file (native platforms only; not supported on Web)
+// import 'dart:io'; // Add this import only when using File-based playback.
+// VideoPlayerController.file(File('video.mp4'));
 
 // Methods:
 await controller.initialize();
@@ -320,6 +330,7 @@ controller.setLooping(true);
    - AspectRatio
    - ValueListenableBuilder
    - Chewie (external package)
+   - Platform support depends on video_player and its platform implementations; check the package documentation before targeting desktop platforms.
 
 📌 H. Practice Tasks:
    1. Play a Network Video.
