@@ -131,31 +131,44 @@ StatefulWidget(
 
 
 ================================================================================
-🇧🇩 4. STATE <T> – ALL MAIN PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4. STATE<T> – COMMONLY USED MEMBERS
 ================================================================================
 
-State<T>(
-  // 1. mounted
-  // Type: bool
-  // Default: false (true after initState completes)
-  // Values: true, false
-  mounted: false,
+📌 State<T> abstract class; সরাসরি State<T>() লিখে object তৈরি করা যায় না।
+   StatefulWidget-এর createState() থেকে নিজের State subclass return করতে হয়।
 
-  // 2. context
-  // Type: BuildContext
-  // Default: The BuildContext of this State object
-  // Values: BuildContext of the widget tree position
-  context: null,
+class _CounterState extends State<Counter> {
+  int counter = 0;
 
-  // 3. widget
-  // Type: T (the StatefulWidget type)
-  // Default: The StatefulWidget instance associated with this State
-  // Values: Instance of the StatefulWidget
-  widget: null,
-);
+  @override
+  void initState() {
+    super.initState();
+    // State প্রথমবার tree-তে যুক্ত হলে initial setup করা যায়।
+  }
 
+  @override
+  Widget build(BuildContext context) {
+    // mounted: State বর্তমানে Widget tree-তে যুক্ত কি না।
+    // context: এই State-এর BuildContext।
+    // widget: এই State-এর সঙ্গে যুক্ত StatefulWidget instance।
+    return Text('$counter');
+  }
+}
+
+📌 Common members:
+   - mounted: bool getter; State tree-তে যুক্ত থাকলে true, dispose-এর পরে false।
+   - context: BuildContext getter; এই State-এর tree অবস্থান দেয়।
+   - widget: T getter; সংশ্লিষ্ট StatefulWidget instance দেয়।
+   - initState(): State-এর initial setup-এর জন্য lifecycle method।
+   - dispose(): controller/listener/resource cleanup-এর জন্য lifecycle method।
+   - setState(): state পরিবর্তনের পর rebuild schedule করার method।
+
+📌 মনে রাখুন:
+   - এগুলো constructor parameter নয়; State-এর member বা lifecycle method।
+   - mounted-এর কোনো constructor default এখানে দেখানো হয় না।
 
 ================================================================================
+
 🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
 ================================================================================
 
