@@ -18,8 +18,8 @@ class StackAlignApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
-        appBar: AppBar(title:  Text('Stack Alignment Practice')),
-        body:  Center(
+        appBar: AppBar(title: const Text('Stack Alignment Practice')),
+        body: const Center(
           child: Stack(
             alignment: Alignment.center,
             children: [
