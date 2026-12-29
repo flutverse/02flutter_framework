@@ -1,206 +1,506 @@
-// File: 05.Flex.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() {
+  runApp(const MyApp());
+}
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(      
-        title: const Text('05.Flex Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Flex(
-          direction: Axis.horizontal,// Axis.horizontal = Row, Axis.vertical = Column
-          children: [
-            Expanded(flex: 2, child: Container(height: 80, color: Colors.deepPurple)),
-            Expanded(flex: 1, child: Container(height: 80, color: Colors.orange)),
-          ],
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text('Flex Widget'),
+          backgroundColor: Colors.teal,
+        ),
+        body: Center(
+          child: Flex(
+            direction: Axis.horizontal,
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Container(
+                width: 70,
+                height: 70,
+                color: Colors.red,
+                child: const Center(child: Text('One')),
+              ),
+              Container(
+                width: 70,
+                height: 70,
+                color: Colors.green,
+                child: const Center(child: Text('Two')),
+              ),
+              Container(
+                width: 70,
+                height: 70,
+                color: Colors.blue,
+                child: const Center(child: Text('Three')),
+              ),
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
-================================================================================
-🇧🇩 2. লার্নিংউইজেট ফোকাসড ব্যাখ্যা (Learning Widget Focused Explanation: Flex)
-================================================================================
+================================================================
+1. LEARNING WIDGET FOCUSED EXPLANATION
+================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Flex ]
+Widget:
+  Flex
 
-📌 Flex-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+Category:
+  Multi-child Layout Widget
 
-1. উদ্দেশ্য (Purpose):
-   - direction নির্ভর করে Row বা Column-এর মতো flexible layout তৈরি করা।
-   - Flex হলো Row এবং Column-এর আপপর (ABASE) ক্লাস।
+Purpose:
+  Flex arranges multiple child widgets along a single axis.
 
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - direction: শুধু Row নাকি Column হিসাবে কাজ করবে সেটি নির্ধারণ করে (Axis.horizontal / Axis.vertical)।
-   - mainAxisAlignment: child-গুলোর main axis-এ placement নির্ধারণ করে।
-   - crossAxisAlignment: child-গুলোর cross axis-এ placement নির্ধারণ করে।
-   - mainAxisSize: child-গুলোর sizing behavior নির্ধারণ করে (max/ min/ expand)।
-   - textDirection: text flow direction (ltr/rtl) নির্ধারণ করে।
-   - verticalDirection: child-গুলোর vertical flow direction (down/up) নির্ধারণ করে।
+  It can arrange children horizontally or vertically
+  depending on the direction property.
 
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - Direction-dependent layout (Row or Column)
-   - Flexible sizing
-   - Multiple children
-   - Text direction support
-   - Vertical alignment options
+  Flex is the base widget used by Row and Column.
 
-4. Child Relationship:
-   - Flex একটি SingleChildRenderObjectWidget।
-   - Flex-এ একাধিক child parameter থাকে (List<Widget>)।
-   - Flex শুধুমাত্র Row, Column, Stack, Flex, Wrap, ListView, GridView-এর মতো layout widget-র child হিসেবে ব্যবহার করা যায়।
-   - Row এবং Column উভয়ই Flex থেকে তৈরি।
+Widget Hierarchy:
 
-5. State Management:
-   - Flex একটি StatelessWidget (যদি child-গুলোও Stateless হলে)।
-   - Flex-এ কোনো state রাখে না, কিন্তু child-গুলো rebuild হলে Flex-ও rebuild হয়।
+MaterialApp
+ └── Scaffold
+      └── Center
+           └── Flex
+                ├── Container
+                ├── Container
+                └── Container
 
-6. গুরুত্বপূর্ণ বিষয়:
-   - direction বাধ্যতামূলক (required) প্যারামিটার।
-   - direction: Axis.horizontal হলে এটি Row-এর মতো কাজ করে।
-   - direction: Axis.vertical হলে এটি Column-এর মতো কাজ করে।
-   - Flex-এ mainAxisAlignment, crossAxisAlignment, mainAxisSize, textDirection, verticalDirection, textBaseline প্যারামিটার থাকে।
+Important:
 
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Flex Constructor বুঝতে পারা।
-   - direction প্যারামিটার ব্যবহার জানা (horizontal/vertical)।
-   - Flex ব্যবহার করে Row এবং Column তৈরি করা।
-   - Row, Column এবং Flex এর সম্পর্ক বুঝতে পারা।
-   - বাস্তব Application-এ Flex ব্যবহার করা।
-*/
+  Row and Column are specialized Flex widgets.
 
-/*
-================================================================================
-🇧🇩 3. FLEX – ALL PROPERTIES WITH DEFAULT VALUES
-================================================================================
+  Row:
+    Flex(direction: Axis.horizontal)
+
+  Column:
+    Flex(direction: Axis.vertical)
+
+================================================================
+2. DIRECTION — HORIZONTAL AND VERTICAL
+================================================================
+
+The direction property controls the layout axis.
+
+A. HORIZONTAL DIRECTION
+
+Flex(
+  direction: Axis.horizontal,
+  children: [
+    Icon(Icons.home),
+    Icon(Icons.search),
+    Icon(Icons.person),
+  ],
+)
+
+Result:
+  Children are arranged horizontally.
+
+Equivalent to:
+  Row(
+    children: [
+      Icon(Icons.home),
+      Icon(Icons.search),
+      Icon(Icons.person),
+    ],
+  )
+
+B. VERTICAL DIRECTION
+
+Flex(
+  direction: Axis.vertical,
+  children: [
+    Icon(Icons.home),
+    Icon(Icons.search),
+    Icon(Icons.person),
+  ],
+)
+
+Result:
+  Children are arranged vertically.
+
+Equivalent to:
+  Column(
+    children: [
+      Icon(Icons.home),
+      Icon(Icons.search),
+      Icon(Icons.person),
+    ],
+  )
+
+================================================================
+3. MAIN AXIS AND CROSS AXIS
+================================================================
+
+Flex uses two axes.
+
+For Axis.horizontal:
+
+  Main Axis   = Horizontal
+  Cross Axis  = Vertical
+
+For Axis.vertical:
+
+  Main Axis   = Vertical
+  Cross Axis  = Horizontal
+
+Main Axis:
+  The direction in which children are arranged.
+
+Cross Axis:
+  The direction perpendicular to the main axis.
+
+================================================================
+4. MAIN PROPERTIES
+================================================================
+
+1. direction
+   - Controls horizontal or vertical arrangement.
+   - Axis.horizontal: Left to right (depending on text direction).
+   - Axis.vertical: Top to bottom.
+
+2. children
+   - Holds multiple child widgets.
+   - Uses List<Widget>.
+
+3. mainAxisAlignment
+   - Controls alignment along the main axis.
+
+4. mainAxisSize
+   - Controls how much space Flex occupies along its main axis.
+
+5. crossAxisAlignment
+   - Controls alignment along the cross axis.
+
+6. textDirection
+   - Controls horizontal text direction.
+
+7. verticalDirection
+   - Controls vertical direction.
+
+8. textBaseline
+   - Defines the text baseline for baseline alignment.
+
+9. spacing
+   - Adds fixed space between adjacent children.
+
+================================================================
+5. ALL FLEX PROPERTIES WITH DEFAULT VALUES
+================================================================
 
 Flex({
-  // 1. key
-  // Type: Key?
-  // Default: null
-  // Values: any Key object or null
   Key? key,
 
-  // 2. direction (REQUIRED)
-  // Type: Axis
-  // Default: required (no default)
-  // Values: Axis.horizontal, Axis.vertical
   required Axis direction,
 
-  // 3. mainAxisAlignment
-  // Type: MainAxisAlignment
-  // Default: MainAxisAlignment.start
-  // Values: start, end, center, spaceBetween, spaceAround, spaceEvenly, stretch, justify
-  MainAxisAlignment mainAxisAlignment = MainAxisAlignment.start,
+  MainAxisAlignment mainAxisAlignment =
+      MainAxisAlignment.start,
 
-  // 4. mainAxisSize
-  // Type: MainAxisSize
-  // Default: MainAxisSize.max
-  // Values: min, max, expand
-  MainAxisSize mainAxisSize = MainAxisSize.max,
+  MainAxisSize mainAxisSize =
+      MainAxisSize.max,
 
-  // 5. crossAxisAlignment
-  // Type: CrossAxisAlignment
-  // Default: CrossAxisAlignment.center
-  // Values: start, end, center, stretch, baseline
-  CrossAxisAlignment crossAxisAlignment = CrossAxisAlignment.center,
+  CrossAxisAlignment crossAxisAlignment =
+      CrossAxisAlignment.center,
 
-  // 6. textDirection
-  // Type: TextDirection?
-  // Default: null (uses Directionality.of(context))
-  // Values: ltr, rtl
   TextDirection? textDirection,
 
-  // 7. verticalDirection
-  // Type: VerticalDirection
-  // Default: VerticalDirection.down
-  // Values: down, up
-  VerticalDirection verticalDirection = VerticalDirection.down,
+  VerticalDirection verticalDirection =
+      VerticalDirection.down,
 
-  // 8. textBaseline
-  // Type: TextBaseline?
-  // Default: null
-  // Values: alphabetic, ideographic
   TextBaseline? textBaseline,
 
-  // 9. children
-  // Type: List<Widget>
-  // Default: const <Widget>[]
-  // Values: any list of Widgets
   List<Widget> children = const <Widget>[],
+
+  double spacing = 0.0,
 })
-*/
 
-/*
-================================================================================
-🇧🇩 4. FLEXFIT – ALL MAIN PROPERTIES WITH DEFAULT VALUES (Companion Class of Flex)
-================================================================================
+Property Details:
 
-Flex-এর Companion Class হলো FlexFit। FlexFit হলো একটি Enum যা Flex-এর Expanded/Flexible child-এ fit প্যারামিটারের জন্য ব্যবহার করা হয়।
+1. key
+   Type: Key?
+   Default: null
+   Purpose: Identifies the widget.
 
-FlexFit Enum Values:
-   // Type: FlexFit
-   // Values:
-   - FlexFit.tight: child-টিকে উপলব্ধ জায়গার ভেতর tightly fit করে (ইচ্ছা অনুযায়ী ছোট বা বড় হতে দেয় না)।
-   - FlexFit.loose: child-টিকে উপলব্ধ জায়গার ভেতর loosely fit করে (ইচ্ছা অনুযায়ী ছোট বা বড় হতে দেয়)।
+2. direction
+   Type: Axis
+   Default: Required
+   Purpose: Controls the main-axis direction.
 
-নোট: FlexFit এর কোনো constructor নেই, এটি একটি Enum। তাই এখানে Default Value column প্রযোজ্য নয়।
-Flex এর Expanded/Flexible child-এ fit এর default হলো FlexFit.tight (Expanded) অথবা FlexFit.loose (Flexible)।
-*/
+3. mainAxisAlignment
+   Type: MainAxisAlignment
+   Default: MainAxisAlignment.start
+   Purpose: Controls main-axis alignment.
 
-/*
-================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
+4. mainAxisSize
+   Type: MainAxisSize
+   Default: MainAxisSize.max
+   Purpose: Controls the main-axis size.
 
-🔸 Related Widgets:
-   - Row: horizontal layout (Flex-এর direction: Axis.horizontal রূপ)।
-   - Column: vertical layout (Flex-এর direction: Axis.vertical রূপ)।
-   - Expanded: Flexible space-কে flex factor অনুযায়ী ভাগ করে।
-   - Flexible: child-কে loose বা tight fit দেয়।
-   - Spacer: flexible empty space দিয়ে child-এর মাঝে gap তৈরি করে।
+5. crossAxisAlignment
+   Type: CrossAxisAlignment
+   Default: CrossAxisAlignment.center
+   Purpose: Controls cross-axis alignment.
 
-🔸 Practice Snippet 1 – Flex horizontal (like Row):
+6. textDirection
+   Type: TextDirection?
+   Default: null
+   Purpose: Controls horizontal direction.
+   If null, direction is inherited from Directionality.
+
+7. verticalDirection
+   Type: VerticalDirection
+   Default: VerticalDirection.down
+   Purpose: Controls vertical direction.
+
+8. textBaseline
+   Type: TextBaseline?
+   Default: null
+   Purpose: Defines the text baseline for baseline alignment.
+
+9. children
+   Type: List<Widget>
+   Default: const <Widget>[]
+   Purpose: Contains child widgets.
+
+10. spacing
+    Type: double
+    Default: 0.0
+    Purpose: Adds fixed spacing between adjacent children.
+
+================================================================
+6. EXTRA LEARNING — ADDITIONAL PRACTICE
+================================================================
+
+A. FLEX WITH AXIS.HORIZONTAL
+
+Flex(
+  direction: Axis.horizontal,
+  children: [
+    Container(width: 80, height: 80, color: Colors.red),
+    Container(width: 80, height: 80, color: Colors.green),
+    Container(width: 80, height: 80, color: Colors.blue),
+  ],
+)
+
+Arranges children horizontally.
+
+B. FLEX WITH AXIS.VERTICAL
+
+Flex(
+  direction: Axis.vertical,
+  children: [
+    Container(width: 100, height: 60, color: Colors.red),
+    Container(width: 100, height: 60, color: Colors.green),
+    Container(width: 100, height: 60, color: Colors.blue),
+  ],
+)
+
+Arranges children vertically.
+
+C. FLEX WITH MAINAXISALIGNMENT
+
 Flex(
   direction: Axis.horizontal,
   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  children: const <Widget>[
+  children: [
     Icon(Icons.home),
-    Icon(Icons.star),
-    Icon(Icons.settings),
+    Icon(Icons.search),
+    Icon(Icons.person),
   ],
 )
 
-🔸 Practice Snippet 2 – Flex vertical (like Column):
+Controls spacing and alignment along the main axis.
+
+D. FLEX WITH CROSSAXISALIGNMENT
+
 Flex(
-  direction: Axis.vertical,
-  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  children: const <Widget>[
-    Text("Top"),
-    Text("Middle"),
-    Text("Bottom"),
+  direction: Axis.horizontal,
+  crossAxisAlignment: CrossAxisAlignment.start,
+  children: [
+    Container(width: 60, height: 60, color: Colors.red),
+    Container(width: 60, height: 100, color: Colors.green),
+    Container(width: 60, height: 80, color: Colors.blue),
   ],
 )
 
-🔸 Practice Tasks:
-   1. Flex(direction: Axis.horizontal) ব্যবহার করে তিনটি Icon সাজাও।
-   2. Flex(direction: Axis.vertical) ব্যবহার করে তিনটি Text সাজাও।
-   3. Flex-এ mainAxisAlignment: spaceEvenly দিয়ে child সাজাও।
-   4. Flex-এ crossAxisAlignment: stretch দিয়ে দেখাও।
-   5. Flex-এ Expanded ব্যবহার করে ratio 2:1 দেখাও।
+Aligns children along the cross axis.
 
-🔸 Key Takeaway:
-   Flex হলো Row এবং Column এর আপপর ক্লাস, direction অনুযায়ী Row বা Column হিসেবে কাজ করে।
+E. FLEX WITH EXPANDED
+
+Flex(
+  direction: Axis.horizontal,
+  children: [
+    Expanded(
+      flex: 1,
+      child: Container(height: 80, color: Colors.red),
+    ),
+    Expanded(
+      flex: 2,
+      child: Container(height: 80, color: Colors.green),
+    ),
+  ],
+)
+
+Expanded divides available main-axis space
+according to flex values.
+
+F. FLEX WITH SPACING
+
+Flex(
+  direction: Axis.horizontal,
+  spacing: 12,
+  children: [
+    Icon(Icons.home),
+    Icon(Icons.search),
+    Icon(Icons.person),
+  ],
+)
+
+Adds 12 logical pixels between adjacent children.
+
+G. FLEX WITH MAINAXISSIZE.MIN
+
+Flex(
+  direction: Axis.horizontal,
+  mainAxisSize: MainAxisSize.min,
+  children: [
+    Icon(Icons.home),
+    Text('Home'),
+  ],
+)
+
+Flex takes only the space required by its children,
+subject to its parent's constraints.
+
+================================================================
+7. DIFFERENCE BETWEEN ROW, COLUMN AND FLEX
+================================================================
+
+Row:
+  - Arranges children horizontally.
+  - Direction is fixed to Axis.horizontal.
+
+Column:
+  - Arranges children vertically.
+  - Direction is fixed to Axis.vertical.
+
+Flex:
+  - Arranges children along a selected axis.
+  - Direction is controlled by Axis.horizontal
+    or Axis.vertical.
+
+Important:
+  Row and Column provide convenient APIs for common layouts.
+
+  Flex is useful when the direction needs to be selected
+  dynamically.
+
+================================================================
+8. IMPORTANT RULES AND COMMON ERRORS
+================================================================
+
+1. DIRECTION IS REQUIRED
+
+Correct:
+
+Flex(
+  direction: Axis.horizontal,
+  children: [
+    Text('Hello'),
+  ],
+)
+
+Incorrect:
+
+Flex(
+  children: [
+    Text('Hello'),
+  ],
+)
+
+Reason:
+  Flex requires the direction property.
+
+2. FLEX NEEDS AVAILABLE SPACE FOR EXPANDED
+
+Expanded inside Flex needs finite available
+main-axis space.
+
+3. OVERFLOW
+
+Flex does not automatically scroll or wrap children.
+
+If children require more space than available,
+a RenderFlex overflow can occur.
+
+Possible solutions:
+
+  - Expanded
+  - Flexible
+  - SingleChildScrollView
+  - Wrap (when children should move to another line)
+
+================================================================
+9. RELATED WIDGETS AND CLASSES
+================================================================
+
+1. Row
+   Horizontal Flex layout.
+
+2. Column
+   Vertical Flex layout.
+
+3. Expanded
+   Forces child to fill allocated main-axis space.
+
+4. Flexible
+   Allows child to use allocated main-axis space.
+
+5. Spacer
+   Creates flexible empty space.
+
+6. MainAxisAlignment
+   Controls main-axis alignment.
+
+7. CrossAxisAlignment
+   Controls cross-axis alignment.
+
+8. MainAxisSize
+   Controls main-axis size.
+
+9. FlexFit
+   Controls flexible child fitting.
+
+10. Axis
+    Defines horizontal or vertical direction.
+
+================================================================
+10. LEARNING OBJECTIVES
+================================================================
+
+After learning Flex, you should understand:
+
+1. What the Flex widget does.
+2. Difference between Row, Column and Flex.
+3. How Axis.horizontal works.
+4. How Axis.vertical works.
+5. Difference between main axis and cross axis.
+6. How to control alignment.
+7. How to use Expanded inside Flex.
+8. How to control spacing.
+9. How Flex handles available space.
+10. How to identify and solve Flex overflow.
+
+================================================================
 */
