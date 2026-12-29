@@ -80,10 +80,10 @@ class DefaultTextStylePracticeApp extends StatelessWidget {
    - এর child Property-তে একটি Widget গ্রহণ করে।
    - সেই Child-এর Descendant Text Widgets Default Style পেতে পারে।
 
-5. State Management:
-   - DefaultTextStyle একটি StatelessWidget।
-   - DefaultTextStyle নিজে StatefulWidget নয়।
-   - Parent Widget rebuild হলে নতুন Style প্রয়োগ হতে পারে।
+5. Widget Type and Updates:
+   - DefaultTextStyle হলো InheritedTheme (InheritedWidget-এর একটি ধরন)।
+   - এটি descendant Text Widgets-এ default style সরবরাহ করে।
+   - Style পরিবর্তিত হলে depend করা descendant Widgets-কে rebuild-এর জন্য notify করে।
 
 6. গুরুত্বপূর্ণ বিষয়:
    - style Property Required।
@@ -110,9 +110,10 @@ DefaultTextStyle(
 
   // 2. textAlign
   // Type: TextAlign?
-  // Default: TextAlign.start
+  // Default: null
+  // Text Widget সাধারণত null হলে TextAlign.start ব্যবহার করে।
   // Values: start, end, left, right, center, justify
-  textAlign: TextAlign.start,
+  textAlign: null,
 
   // 3. softWrap
   // Type: bool?
@@ -171,15 +172,15 @@ TextStyle(
 
   // 4. fontWeight
   // Type: FontWeight?
-  // Default: FontWeight.w400
+  // Default: null
   // Values: w100..w900, normal, bold
-  fontWeight: FontWeight.normal,
+  fontWeight: null,
 
   // 5. fontStyle
   // Type: FontStyle?
-  // Default: FontStyle.normal
+  // Default: null
   // Values: normal, italic
-  fontStyle: FontStyle.normal,
+  fontStyle: null,
 
   // 6. letterSpacing
   // Type: double?
@@ -204,9 +205,9 @@ TextStyle(
 
   // 10. decoration
   // Type: TextDecoration?
-  // Default: TextDecoration.none
+  // Default: null
   // Values: none, underline, overline, lineThrough, combine([...])
-  decoration: TextDecoration.none,
+  decoration: null,
 
   // 11. decorationColor
   // Type: Color?
@@ -215,9 +216,9 @@ TextStyle(
 
   // 12. decorationStyle
   // Type: TextDecorationStyle?
-  // Default: TextDecorationStyle.solid
+  // Default: null
   // Values: solid, double, dotted, dashed, wavy
-  decorationStyle: TextDecorationStyle.solid,
+  decorationStyle: null,
 
   // 13. decorationThickness
   // Type: double?
@@ -315,10 +316,17 @@ Builder(
   },
 );
 
-📌 E. DefaultTextStyle.fallback()
+📌 E. Read the Fallback Default Style
 
-DefaultTextStyle.fallback(
-  child: const Text('Fallback Text'),
+DefaultTextStyle.fallback() is used internally by DefaultTextStyle.of(context)
+when no DefaultTextStyle ancestor exists. It has no child argument and must
+not be inserted into the widget tree.
+
+Builder(
+  builder: (context) {
+    final fallbackStyle = DefaultTextStyle.of(context).style;
+    return Text('Fallback Text', style: fallbackStyle);
+  },
 );
 
 📌 G. Important Related Widgets:
