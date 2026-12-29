@@ -23,7 +23,7 @@ class _RootAppState extends State<RootApp> {
           foregroundColor: Colors.white,
         ),
         body: Center(
-          child: Radio<int>.adaptive(
+          child: Radio.adaptive<int>(
             value: 1,
             groupValue: selected,
             onChanged: (value) {

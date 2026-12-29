@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 void main() => runApp(const RootApp());
@@ -12,16 +11,18 @@ class RootApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(
-          title: const Text('debugDefaultTargetPlatformOverride'),
+          title: const Text('Theme platform override'),
           backgroundColor: Colors.deepPurple,
           foregroundColor: Colors.white,
         ),
         body: Center(
-          child: ElevatedButton(
-            onPressed: () {
-              debugDefaultTargetPlatformOverride = TargetPlatform.android;
-            },
-            child: const Text('Set debug platform override'),
+          child: Theme(
+            data: Theme.of(context).copyWith(
+              platform: TargetPlatform.android,
+            ),
+            child: const Text(
+              'Android-style platform behavior for this subtree',
+            ),
           ),
         ),
       ),
@@ -31,12 +32,12 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: debugDefaultTargetPlatformOverride)
+🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: ThemeData.platform)
 ================================================================================
 📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 debugDefaultTargetPlatformOverride ]
+   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 ThemeData.platform ]
 
-📌 debugDefaultTargetPlatformOverride-এর মূল কাজ ও ভূমিকা:
+📌 ThemeData.platform-এর মূল কাজ ও ভূমিকা:
 1. উদ্দেশ্য:
    - এই উদাহরণটি adaptive UI debugging-এ platform override ব্যবহারের ধারণা দেখায়, responsive logic পরীক্ষা করা সহজ করে।
 
