@@ -87,7 +87,9 @@ class _CounterState extends State<Counter> {
 
 3. প্রধান বৈশিষ্ট্য (Key Features):
    - দুই-کلাস প্যাটার্ন: StatefulWidget (immutable) + State<T> (mutable)।
-   - createState() মেমোরিতে State অবজেক্ট সৃষ্টি করে, যা জীবনকাল জুড়ে টিকে থাকে।
+   - createState() নতুন State object তৈরি করে।
+   - Widget tree-তে সংশ্লিষ্ট StatefulElement যতক্ষণ mounted থাকে,
+     framework সেই State object ব্যবহার করে; unmount হলে dispose() হয়।
    - setState() callback চলাকালীন counter ++ হয় এবং build() আবার কল হয়।
 
 4. Child Relationship:
@@ -103,8 +105,11 @@ class _CounterState extends State<Counter> {
 6. গুরুত্বপূর্ণ বিষয়:
    - Counter extends StatefulWidget: এটি immutable উইজেট।
    - _CounterState extends State<Counter>: এটি mutable, counter মান এখানে থাকে।
-   - createState() মেমোরিতে State গঠন করে, ফ্রেমওয়ার্ক তা বারবার পুনঃব্যবহার করে।
-   - setState() ব্যবহার না করলে তথা counter++ স্ক্রিনে বিদ্যমান থাকবে না, build() আবার চালানো প্রয়োজন।
+   - createState() State object তৈরি করে। একই mounted State lifecycle চলাকালে
+     framework সেটি ধরে রাখে; Widget সরিয়ে ফেলা হলে dispose() call হয়।
+   - setState() callback synchronous হতে হবে। callback-এর ভেতরে state পরিবর্তন
+     করলে framework সংশ্লিষ্ট State-কে rebuild-এর জন্য চিহ্নিত করে।
+   - setState() ছাড়া field পরিবর্তন করলে তা নিজে থেকে UI rebuild করায় না।
 
 📌 শেখার লক্ষ্য (Learning Objectives):
    - StatefulWidget-এর 2-ক্লাস প্যাটার্ন বুঝতে পারা।
