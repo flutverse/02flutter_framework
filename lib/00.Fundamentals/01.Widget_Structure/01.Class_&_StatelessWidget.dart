@@ -41,19 +41,23 @@ class MyApp extends StatelessWidget {
 📌 Class & StatelessWidget-এর মূল কাজ ও ভূমিকা (Purpose & Role):
 
 1. উদ্দেশ্য (Purpose):
-   - একটি নামযুক্ত ক্লাস (named class) তৈরি করা যা StatlessWidget-extends করে।
+   - একটি নামযুক্ত class তৈরি করা যা StatelessWidget-কে extends করে।
    - অপরিবর্তনশীল (immutable) UI তৈরি করা।
-   - build() মেথডের মাধ্যমে স্ম indications প্রদান করা।
+   - build() method-এর মাধ্যমে Widget tree-এর একটি অংশ return করা।
 
 2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - super.key: উইজেটের পরিচিতি নম্বর (Key), ফ্রেমওয়ার্ক ট্র্যাকিংয় জন্য।
-   - build(BuildContext context): বর্তমান UI রিটার্ন করে।
-   - context: উইজেট ট্রিতে উপাদানের অবস্থান (GPS ঠিকানা)।
+   - super.key: optional Key parent constructor-এ পাঠায়; Widget identity ও
+     tree reconciliation-এ Key সহায়তা করে।
+   - build(BuildContext context): Widget tree-এর একটি অংশ return করে।
+   - context: বর্তমান Widget-এর tree অবস্থান-সম্পর্কিত তথ্য ও ancestor
+     Widget/InheritedWidget access করার interface। এটি GPS ঠিকানা নয়।
 
 3. প্রধান বৈশিষ্ট্য (Key Features):
    - রানটাইমে নিজের যেহেতু কোনো পরিবর্তন করা যায় না (immutable blueprint)।
    - শুধুমাত্র একটি build() মেথড রিটার্ন করে।
-   - const কনস্ট্রাক্টর ব্যবহারে মেমোরি বাঁচায়।
+   - const constructor compile-time constant Widget তৈরি করতে দেয়।
+   - একই constant configuration-এর জন্য Dart canonical instance reuse করতে পারে;
+     তবে const নিজে সব ক্ষেত্রে দৃশ্যমান performance improvement নিশ্চিত করে না।
 
 4. Child Relationship:
    - StatelessWidget নিজে কোনো child মালিক নয়।
@@ -65,9 +69,10 @@ class MyApp extends StatelessWidget {
    - ডেটা পরিবর্তন প্রয়োজন হলে StatefulWidget ব্যবহার করতে হবে।
 
 6. গুরুত্বপূর্ণ বিষয়:
-   - const কনস্ট্রাক্টর নিলে একই উইজেট বারবার তৈরি না হয়ে মেমোরিতে একবারই থাকে।
-   - build() মেথড REQUIRED (অবশ্যই ওভাররাইড করতে হবে)।
-   - super.key পাস করতে হবে যাতে ফ্রেমওয়ার্ক উইজেট ট্রিতে সঠিকভাবে ট্র্যাক করতে পারে।
+   - StatelessWidget immutable; পরিবর্তনশীল UI data সাধারণত parent থেকে
+     constructor-এর মাধ্যমে final field-এ পাঠানো হয়।
+   - build() method অবশ্যই override করতে হয়।
+   - super.key optional; Key প্রয়োজন হলে parent constructor-এ পাঠানো হয়।
 
 📌 শেখার লক্ষ্য (Learning Objectives):
    - void main() এবং runApp()-এর ভূমিকা বোঝা।
