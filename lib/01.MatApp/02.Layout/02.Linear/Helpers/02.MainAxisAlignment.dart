@@ -221,15 +221,15 @@ class MainAxisAlignmentPracticeApp extends StatelessWidget {
 1. উদ্দেশ্য (Purpose):
    - Flexible layout (Row, Column) এর main axis-এ child গুলির বিন্যাস।
    - Horizontal (Row) এবং Vertical (Column) main axis অনুযায়ী আলাদা আলাদা ব্যবহার।
-   - গার্ড চাইল্ড গুলোর স্পেসিং কন্ট্রোল করা।
+   - Child-গুলোর মধ্যবর্তী ও বাইরের ফাঁকা জায়গা নিয়ন্ত্রণ করা।
 
 2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - start: Main axis-এর শুরুতে।
-   - end: Main axis-এর শেষে।
+   - start: Main axis-এর শুরুতে; দিকটি mainAxisDirection এবং TextDirection/VerticalDirection দ্বারা নির্ধারিত হয়।
+   - end: Main axis-এর শেষে; দিকটি mainAxisDirection এবং TextDirection/VerticalDirection দ্বারা নির্ধারিত হয়।
    - center: Main axis-এর মাঝখানে।
    - spaceBetween: দুটি চাইল্ডের মাঝপথে সমান স্পেস, এজে স্পেস নেই।
-   - spaceAround: প্রতিটি চাইল্ডের চারপাশে সমান স্পেস (এজে অর্ধেক স্পেস)।
-   - spaceEvenly: সব জায়গায় সমান স্পেস (এজে এবং চাইল্ড মাঝপথে পুরো স্পেস)।
+   - spaceAround: প্রতিটি child-এর দুই পাশে সমান space; দুই প্রান্তে তার অর্ধেক space থাকে।
+   - spaceEvenly: child-গুলোর মাঝখানে এবং দুই প্রান্তে সমান space থাকে।
 
 3. প্রধান বৈশিষ্ট্য (Key Features):
    - Row: Main Axis = Horizontal।
