@@ -18,8 +18,8 @@ class RootApp extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // 🏷️ VerticalDirection.up — children grow upward from bottom
-            // 🔹 verticalDirection: VerticalDirection.up (default)
+            // 🏷️ VerticalDirection.up — first child is placed at the bottom
+            // 🔹 verticalDirection: VerticalDirection.up
             Column(
               verticalDirection: VerticalDirection.up,
               children: [
@@ -31,7 +31,7 @@ class RootApp extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 20),
-            // 🏷️ VerticalDirection.down — children grow downward from top
+            // 🏷️ VerticalDirection.down — first child is placed at the top (default)
             Column(
               verticalDirection: VerticalDirection.down,
               children: [
@@ -59,15 +59,15 @@ class RootApp extends StatelessWidget {
 📌 VerticalDirection-এর মূল কাজ ও ভূমিকা:
 1. উদ্দেশ্য:
    - VerticalDirection একটি enum যা নির্ধারণ করে Column-এর children
-     শেরাদ্দা (up) নাকি নিচ থেকে (down) তৈরি হবে।
+     child-গুলোর vertical order নিচ থেকে উপরে (up) নাকি উপর থেকে নিচে (down) হবে।
 
 2. প্যারামিটার ম্যাপিং:
-   - verticalDirection: VerticalDirection.up → নিচ থেকে উপরে (default)
-   - verticalDirection: VerticalDirection.down → উপরে থেকে নিচে
+   - verticalDirection: VerticalDirection.up → প্রথম child নিচে থাকে, পরের child-গুলো উপরের দিকে সাজে।
+   - verticalDirection: VerticalDirection.down → প্রথম child উপরে থাকে, পরের child-গুলো নিচের দিকে সাজে (default)।
 
 3. মানগুলো:
-   - VerticalDirection.up   : top to bottom (default)
-   - VerticalDirection.down : bottom to top
+   - VerticalDirection.up   : bottom to top
+   - VerticalDirection.down : top to bottom (default)
 
 ================================================================================
 */
@@ -77,15 +77,15 @@ class RootApp extends StatelessWidget {
 VerticalDirection – ALL VALUES WITH DEFAULTS
 ================================================================================
 enum VerticalDirection {
-  up,    // default
-  down,
+  up,
+  down, // default for Row and Column
 }
 
 Usage in Column/Flex:
-  verticalDirection: VerticalDirection.up   // default
-  verticalDirection: VerticalDirection.down
+  verticalDirection: VerticalDirection.up
+  verticalDirection: VerticalDirection.down // default
 
-Note: Default value in Column constructor is VerticalDirection.up.
+Note: Row and Column default to VerticalDirection.down.
 ================================================================================
 */
 
@@ -103,7 +103,7 @@ EXTRA LEARNING (ADDITIONAL PRACTICE)
 3. Practice tasks:
    - Column-এ verticalDirection: down দিন এবং children order লক্ষ্য করুন
    - MainAxisAlignment শামিল করে দেখুন কীভাবে behave করে
-   - Row-এ horizontalDirection মাধ্যমে similarity বুঝুন
+   - Row-তেও verticalDirection ব্যবহার করে cross-axis start/end-এর প্রভাব দেখুন।
 ================================================================================
 */
 
@@ -123,18 +123,8 @@ EXTRA LEARNING (ADDITIONAL PRACTICE)
    - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
 
 2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
    - `mainAxisAlignment`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
    - `verticalDirection`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Flex`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Note`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
 
 3. প্রধান বৈশিষ্ট্য (Key Features):
    - API / configuration বোঝা
@@ -168,20 +158,9 @@ EXTRA LEARNING (ADDITIONAL PRACTICE)
 ================================================================================
 
 VerticalDirection:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. mainAxisAlignment: এই ফাইলে ব্যবহৃত named argument
-  // 6. verticalDirection: এই ফাইলে ব্যবহৃত named argument
-  // 7. width: এই ফাইলে ব্যবহৃত named argument
-  // 8. height: এই ফাইলে ব্যবহৃত named argument
-  // 9. color: এই ফাইলে ব্যবহৃত named argument
-  // 10. Widget: এই ফাইলে ব্যবহৃত named argument
-  // 11. Flex: এই ফাইলে ব্যবহৃত named argument
-  // 12. Note: এই ফাইলে ব্যবহৃত named argument
-  // 13. direction: এই ফাইলে ব্যবহৃত named argument
-  // 14. widgets: এই ফাইলে ব্যবহৃত named argument
+  // VerticalDirection enum values: up and down.
+  // Row and Column default to VerticalDirection.down.
+  // Related settings: MainAxisAlignment and CrossAxisAlignment.
 
   // নোট:
   // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
@@ -193,12 +172,10 @@ VerticalDirection:
 🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+প্রাসঙ্গিক configuration:
+  // Flex, Row এবং Column verticalDirection গ্রহণ করে।
+  // Column-এর main axis vertical; Row-এর cross axis vertical.
+  // তাই এটি Column-এর child order এবং Row-এর cross-axis start/end-কে প্রভাবিত করে।
 
 ================================================================================
 🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
