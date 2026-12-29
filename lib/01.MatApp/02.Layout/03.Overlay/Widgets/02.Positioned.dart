@@ -15,7 +15,7 @@ class RootApp extends StatelessWidget {
         backgroundColor: Colors.deepPurple,
         foregroundColor: Colors.white,
       ),
-      body: Center(
+      body: const Center(
         child: Stack(
           children: [
             Container(
@@ -66,7 +66,8 @@ class RootApp extends StatelessWidget {
    - Works only as a direct child of Stack
 
 4. Child Relationship:
-   - Positioned একটি SingleChildRenderObjectWidget।
+   - Positioned একটি ParentDataWidget<StackParentData>। এটি child-এর
+     StackParentData সেট করে; নিজে render object তৈরি করে না।
    - এর একটি child parameter থাকে (Widget?)।
    - Positioned শুধুমাত্র Stack- এর ভিতরে ব্যবহার করা যায়।
 
@@ -75,7 +76,8 @@ class RootApp extends StatelessWidget {
      ParentDataWidget। এটি নিজস্ব mutable state পরিচালনা করে।
 
 6. গুরুত্বপূর্ণ বিষয়:
-   - Positioned শুধুমাত্র Stack widget- এর ভিতরে ব্যবহার করা যাবে।
+   - Positioned অবশ্যই Stack-এর children list-এ direct child হিসেবে থাকতে হবে;
+     অন্য widget-এর ভিতরে wrap করে Stack-এর descendant বানালে কাজ করবে না.
    - left, right, top, bottom প্যারামিটারগুলো optional এবং default null।
    - width এবং height প্যারামিটারগুলো optional, না দিলে child- মোতাবেক size নেয়।
 
@@ -101,25 +103,25 @@ Positioned(
   // 2. top
   // Type: double?
   // Default: null
-  // Values: any non-negative double
+  // Values: any double (negative values are allowed)
   top: null,
 
   // 3. bottom
   // Type: double?
   // Default: null
-  // Values: any non-negative double
+  // Values: any double (negative values are allowed)
   bottom: null,
 
   // 4. left
   // Type: double?
   // Default: null
-  // Values: any non-negative double
+  // Values: any double (negative values are allowed)
   left: null,
 
   // 5. right
   // Type: double?
   // Default: null
-  // Values: any non-negative double
+  // Values: any double (negative values are allowed)
   right: null,
 
   // 6. width
@@ -154,7 +156,7 @@ Stack(
   key: null,
 
   // 2. alignment
-  // Type: AlignmentDirectional
+  // Type: AlignmentGeometry
   // Default: AlignmentDirectional.topStart
   // Values: AlignmentDirectional.topStart, topCenter, topEnd, centerStart, center, centerEnd, bottomStart, bottomCenter, bottomEnd
   alignment: AlignmentDirectional.topStart,
@@ -173,9 +175,9 @@ Stack(
 
   // 5. clipBehavior
   // Type: Clip
-  // Default: Clip.none
+  // Default: Clip.hardEdge
   // Values: Clip.none, Clip.hardEdge, Clip.antiAlias, Clip.antiAliasWithSaveLayer
-  clipBehavior: Clip.none,
+  clipBehavior: Clip.hardEdge,
 
   // 6. fit
   // Type: StackFit
