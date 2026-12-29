@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:video_player/video_player.dart';
 
 /*
 ================================================================================
@@ -35,17 +36,18 @@ class VideoWrappersPracticeApp extends StatelessWidget {
 /*
 
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: AspectRatio)
+🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Video Layout Wrappers)
 ================================================================================
 
 📌 উইজেটটির অবস্থান (Widget Hierarchy):
    MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 AspectRatio ] ➔ Container
 
-📌 AspectRatio-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+📌 Video layout wrappers-এর মূল কাজ ও ভূমিকা (Purpose & Role):
 
 1. উদ্দেশ্য (Purpose):
    - video surface-কে নির্দিষ্ট aspect ratio-তে রাখা।
    - VideoPlayer-এর জন্য সঠিক আকার বজায় রাখা।
+   - AspectRatio, Center, ClipRRect এবং Stack দিয়ে video surface সাজানো।
    - স্ক্রিনের সাইজ অনুযায়ী ভিডিওর প্রস্থ/উচ্চতা অনুপাত ঠিক রাখা।
 
 2. প্যারামিটার ম্যাপিং (Parameter Mapping):
@@ -59,6 +61,7 @@ class VideoWrappersPracticeApp extends StatelessWidget {
 
 4. Child Relationship:
    - AspectRatio একটি single-child widget।
+   - Center ও ClipRRect-ও single-child wrapper; Stack একাধিক child নিতে পারে।
    - এর child ভিডিও surface (VideoPlayer) বা অন্য উইজেট হতে পারে।
 
 5. State Management:
@@ -73,6 +76,7 @@ class VideoWrappersPracticeApp extends StatelessWidget {
 
 📌 শেখার লক্ষ্য (Learning Objectives):
    - AspectRatio কনস্ট্রাক্টরের প্যারামিটার শিখা।
+   - VideoPlayer-কে layout wrapper দিয়ে সাজানো।
    - VideoPlayer-এর সাথে AspectRatio ব্যবহার করা।
    - ভিডিওর সঠিক aspect ratio বজায় রাখা।
 
@@ -122,11 +126,13 @@ VideoPlayer(
 );
 
 // VideoPlayerController (from video_player package)
-// Named constructors:
+// Import required: package:video_player/video_player.dart
+// Current constructors:
 //   VideoPlayerController.networkUrl(Uri url)
-//   VideoPlayerController.asset(String assetName)
-//   VideoPlayerController.file(File file)
-//   VideoPlayerController.contentUri(Uri uri)
+//   VideoPlayerController.asset(String assetName, {String? package})
+//   VideoPlayerController.file(File file) // native platforms only; not Web
+//   VideoPlayerController.contentUri(Uri uri) // platform support varies
+// File-based playback requires: import 'dart:io';
 //
 // Methods:
 //   initialize(), play(), pause(), seekTo(Duration),
@@ -144,6 +150,9 @@ VideoPlayer(
 ================================================================================
 
 📌 A. AspectRatio with VideoPlayer
+
+// Add the video_player dependency: flutter pub add video_player
+// Create and initialize controller in a StatefulWidget before displaying it.
 
 AspectRatio(
   aspectRatio: controller.value.aspectRatio,
@@ -172,6 +181,25 @@ Column(
     ),
     const Text('Video Title'),
   ],
+);
+
+📌 E. Clip Video with Rounded Corners
+
+ClipRRect(
+  borderRadius: BorderRadius.circular(12),
+  child: AspectRatio(
+    aspectRatio: controller.value.aspectRatio,
+    child: VideoPlayer(controller),
+  ),
+);
+
+📌 F. Center Video in Available Space
+
+Center(
+  child: AspectRatio(
+    aspectRatio: 16 / 9,
+    child: VideoPlayer(controller),
+  ),
 );
 
 📌 G. Important Related Widgets:
