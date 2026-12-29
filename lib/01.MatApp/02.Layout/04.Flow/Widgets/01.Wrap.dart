@@ -12,7 +12,7 @@ class WrapPracticeApp extends StatelessWidget {
       home: Scaffold(
         appBar: AppBar(title: const Text('Wrap Widget Practice')),
         body: const Center(
-          child: const Wrap(
+          child: Wrap(
             direction: Axis.horizontal, // 🏷️
             alignment: WrapAlignment.center, // 🔹
             spacing: 8, // 📋
