@@ -69,7 +69,7 @@ class SelectableTextPracticeApp extends StatelessWidget {
    - Long Text থেকে নির্দিষ্ট অংশ Select করা।
 
 2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - data (required): টেক্সট কনটেন্ট।
+   - data (required): প্রদর্শনের String কনটেন্ট।
    - style: টেক্সট স্টাইল।
    - textAlign: টেক্সট এলাইনমেন্ট।
    - textDirection: লেখার দিক।
@@ -78,7 +78,7 @@ class SelectableTextPracticeApp extends StatelessWidget {
    - selectionColor: সিলেকশন ব্যাকগ্রাউন্ড রঙ।
    - selectionControls: সিলেকশন হ্যান্ডেল কন্ট্রোল।
    - enableInteractiveSelection: ইন্টারেক্টিভ সিলেকশন সক্রিয়/নিষ্ক্রিয়।
-   - showCursor: কার্সার দেখান/নয়।
+   - showCursor: selection cursor দেখাবে কি না।
    - onTap: ট্যাপ ইভেন্ট হ্যান্ডলার।
 
 3. প্রধান বৈশিষ্ট্য (Key Features):
@@ -102,13 +102,13 @@ class SelectableTextPracticeApp extends StatelessWidget {
    - Parent State পরিবর্তনের মাধ্যমে Text পরিবর্তন করা যায়।
 
 6. Selection Process:
-   - ব্যবহারকারী Text-এর উপর Long Press করেন।
+   - Touch device-এ long press, আর mouse/trackpad-এ platform অনুযায়ী drag বা selection gesture ব্যবহার করা যায়।
    - Selection Handles প্রদর্শিত হয়।
    - প্রয়োজনীয় Text Select করেন।
    - Copy Option ব্যবহার করতে পারেন।
 
 7. গুরুত্বপূর্ণ বিষয়:
-   - সাধারণ Text Widget-এ সরাসরি Text Selection করা যায় না।
+   - সাধারণ Text Widget নিজে selection support করে না; একাধিক Text widget selectable করতে SelectionArea ব্যবহার করা যায়।
    - SelectableText দিয়ে সাধারণ Text Select ও Copy করা যায়।
    - Rich Text Selection-এর জন্য SelectableText.rich() ব্যবহার করা যায়।
 
@@ -127,254 +127,173 @@ class SelectableTextPracticeApp extends StatelessWidget {
 SelectableText(
   // 1. data
   // Type: String
-  // Required: Yes
-  // Text content.
+  // Required positional parameter.
   'Hello Flutter',
 
-  // 2. focusNode
+  // 2. key
+  // Type: Key?
+  // Default: null
+  key: null,
+
+  // 3. focusNode
   // Type: FocusNode?
   // Default: null
   focusNode: null,
 
-  // 3. style
+  // 4. style
   // Type: TextStyle?
-  // Default: null (inherits DefaultTextStyle)
+  // Default: null (uses the closest DefaultTextStyle)
   style: null,
 
-  // 4. strutStyle
+  // 5. strutStyle
   // Type: StrutStyle?
   // Default: null
   strutStyle: null,
 
-  // 5. textAlign
+  // 6. textAlign
   // Type: TextAlign?
   // Default: null
   // Values: left, right, center, justify, start, end
   textAlign: null,
 
-  // 6. textDirection
+  // 7. textDirection
   // Type: TextDirection?
-  // Default: null
+  // Default: null (uses ambient Directionality)
   // Values: ltr, rtl
   textDirection: null,
 
-  // 7. showCursor
-  // Type: bool?
+  // 8. textScaleFactor (Deprecated)
+  // Type: double?
   // Default: null
-  // Values: true, false
-  showCursor: null,
+  // Prefer textScaler.
+  textScaleFactor: null,
 
-  // 8. autofocus
+  // 9. textScaler
+  // Type: TextScaler?
+  // Default: null (uses ambient text scaling)
+  textScaler: null,
+
+  // 10. showCursor
   // Type: bool
   // Default: false
-  // Values: true, false
+  showCursor: false,
+
+  // 11. autofocus
+  // Type: bool
+  // Default: false
   autofocus: false,
 
-  // 9. obscuringCharacter
-  // Type: String
-  // Default: '•'
-  obscuringCharacter: '•',
-
-  // 10. obscureText
-  // Type: bool
-  // Default: false
-  // Values: true, false
-  obscureText: false,
-
-  // 11. autocorrect
-  // Type: bool
-  // Default: true
-  // Values: true, false
-  autocorrect: true,
-
-  // 12. enableSuggestions
-  // Type: bool
-  // Default: true
-  // Values: true, false
-  enableSuggestions: true,
-
-  // 13. maxLines
-  // Type: int?
+  // 12. toolbarOptions (Deprecated)
+  // Type: ToolbarOptions?
   // Default: null
-  maxLines: null,
+  // Prefer contextMenuBuilder.
+  toolbarOptions: null,
 
-  // 14. minLines
+  // 13. minLines
   // Type: int?
   // Default: null
   minLines: null,
 
-  // 15. expands
-  // Type: bool
-  // Default: false
-  // Values: true, false
-  expands: false,
-
-  // 16. maxLength
+  // 14. maxLines
   // Type: int?
   // Default: null
-  maxLength: null,
+  maxLines: null,
 
-  // 17. cursorWidth
+  // 15. cursorWidth
   // Type: double
   // Default: 2.0
   cursorWidth: 2.0,
 
-  // 18. cursorHeight
+  // 16. cursorHeight
   // Type: double?
   // Default: null
   cursorHeight: null,
 
-  // 19. cursorRadius
+  // 17. cursorRadius
   // Type: Radius?
   // Default: null
   cursorRadius: null,
 
-  // 20. cursorColor
+  // 18. cursorColor
   // Type: Color?
   // Default: null
   cursorColor: null,
 
-  // 21. selectionHeightStyle
-  // Type: BoxHeightStyle
-  // Default: BoxHeightStyle.tight
-  // Values: tight, max
-  selectionHeightStyle: BoxHeightStyle.tight,
-
-  // 22. selectionWidthStyle
-  // Type: BoxWidthStyle
-  // Default: BoxWidthStyle.tight
-  // Values: tight, max
-  selectionWidthStyle: BoxWidthStyle.tight,
-
-  // 23. keyboardType
-  // Type: TextInputType
-  // Default: TextInputType.text
-  // Values: text, multiline, number, phone, datetime, emailAddress, url
-  keyboardType: TextInputType.text,
-
-  // 24. textInputAction
-  // Type: TextInputAction?
-  // Default: null
-  textInputAction: null,
-
-  // 25. textCapitalization
-  // Type: TextCapitalization
-  // Default: TextCapitalization.none
-  // Values: none, characters, words, sentences
-  textCapitalization: TextCapitalization.none,
-
-  // 26. onTap
-  // Type: GestureTapCallback?
-  // Default: null
-  onTap: null,
-
-  // 27. onEditingComplete
-  // Type: VoidCallback?
-  // Default: null
-  onEditingComplete: null,
-
-  // 28. onSubmitted
-  // Type: ValueChanged<String>?
-  // Default: null
-  onSubmitted: null,
-
-  // 29. inputFormatters
-  // Type: List<TextInputFormatter>?
-  // Default: null
-  inputFormatters: null,
-
-  // 30. enabled
-  // Type: bool?
-  // Default: true
-  // Values: true, false
-  enabled: true,
-
-  // 31. cursorOpacityAnimates
-  // Type: bool?
-  // Default: null
-  cursorOpacityAnimates: null,
-
-  // 32. selectionControls
-  // Type: TextSelectionControls?
-  // Default: null (uses platform defaults)
-  selectionControls: null,
-
-  // 33. buildCounter
-  // Type: InputCounterWidgetBuilder?
-  // Default: null
-  buildCounter: null,
-
-  // 34. scrollPhysics
-  // Type: ScrollPhysics?
-  // Default: null
-  scrollPhysics: null,
-
-  // 35. autofillHints
-  // Type: Iterable<String>?
-  // Default: null
-  autofillHints: null,
-
-  // 36. scrollController
-  // Type: ScrollController?
-  // Default: null
-  scrollController: null,
-
-  // 37. restorationId
-  // Type: String?
-  // Default: null
-  restorationId: null,
-
-  // 38. enableInteractiveSelection
-  // Type: bool?
-  // Default: null
-  // Values: true, false
-  enableInteractiveSelection: null,
-
-  // 39. selectionColor
+  // 19. selectionColor
   // Type: Color?
   // Default: null
   selectionColor: null,
 
-  // 40. dragStartBehavior
+  // 20. selectionHeightStyle
+  // Type: BoxHeightStyle?
+  // Default: null
+  selectionHeightStyle: null,
+
+  // 21. selectionWidthStyle
+  // Type: BoxWidthStyle?
+  // Default: null
+  selectionWidthStyle: null,
+
+  // 22. dragStartBehavior
   // Type: DragStartBehavior
   // Default: DragStartBehavior.start
   // Values: start, down
   dragStartBehavior: DragStartBehavior.start,
 
-  // 41. magnifierConfiguration
+  // 23. enableInteractiveSelection
+  // Type: bool
+  // Default: true
+  enableInteractiveSelection: true,
+
+  // 24. selectionControls
+  // Type: TextSelectionControls?
+  // Default: null (uses platform-appropriate controls)
+  selectionControls: null,
+
+  // 25. onTap
+  // Type: GestureTapCallback?
+  // Default: null
+  onTap: null,
+
+  // 26. scrollPhysics
+  // Type: ScrollPhysics?
+  // Default: null
+  scrollPhysics: null,
+
+  // 27. scrollBehavior
+  // Type: ScrollBehavior?
+  // Default: null
+  scrollBehavior: null,
+
+  // 28. semanticsLabel
+  // Type: String?
+  // Default: null
+  semanticsLabel: null,
+
+  // 29. textHeightBehavior
+  // Type: TextHeightBehavior?
+  // Default: null
+  textHeightBehavior: null,
+
+  // 30. textWidthBasis
+  // Type: TextWidthBasis?
+  // Default: null
+  textWidthBasis: null,
+
+  // 31. onSelectionChanged
+  // Type: SelectionChangedCallback?
+  // Default: null
+  onSelectionChanged: null,
+
+  // 32. contextMenuBuilder
+  // Type: EditableTextContextMenuBuilder?
+  // Default: Flutter's default selection menu
+  contextMenuBuilder: null,
+
+  // 33. magnifierConfiguration
   // Type: TextMagnifierConfiguration?
   // Default: null
   magnifierConfiguration: null,
-
-  // 42. contentInsertionConfiguration
-  // Type: ContentInsertionConfiguration?
-  // Default: null
-  contentInsertionConfiguration: null,
-
-  // 43. contextMenuBuilder
-  // Type: EditableTextContextMenuBuilder?
-  // Default: null
-  contextMenuBuilder: null,
-
-  // 44. spellCheckConfiguration
-  // Type: SpellCheckConfiguration?
-  // Default: null
-  spellCheckConfiguration: null,
-
-  // 45. smartDashesType
-  // Type: SmartDashesType?
-  // Default: null
-  smartDashesType: null,
-
-  // 46. smartQuotesType
-  // Type: SmartQuotesType?
-  // Default: null
-  smartQuotesType: null,
-
-  // 47. onAppPrivateCommand
-  // Type: AppPrivateCommandCallback?
-  // Default: null
-  onAppPrivateCommand: null,
 );
 */
 /*
@@ -400,15 +319,15 @@ TextStyle(
 
   // 4. fontWeight
   // Type: FontWeight?
-  // Default: FontWeight.w400
+  // Default: null
   // Values: w100..w900, normal, bold
-  fontWeight: FontWeight.normal,
+  fontWeight: null,
 
   // 5. fontStyle
   // Type: FontStyle?
-  // Default: FontStyle.normal
+  // Default: null
   // Values: normal, italic
-  fontStyle: FontStyle.normal,
+  fontStyle: null,
 
   // 6. letterSpacing
   // Type: double?
@@ -433,9 +352,9 @@ TextStyle(
 
   // 10. decoration
   // Type: TextDecoration?
-  // Default: TextDecoration.none
+  // Default: null
   // Values: none, underline, overline, lineThrough, combine([...])
-  decoration: TextDecoration.none,
+  decoration: null,
 
   // 11. decorationColor
   // Type: Color?
@@ -444,9 +363,9 @@ TextStyle(
 
   // 12. decorationStyle
   // Type: TextDecorationStyle?
-  // Default: TextDecorationStyle.solid
+  // Default: null
   // Values: solid, double, dotted, dashed, wavy
-  decorationStyle: TextDecorationStyle.solid,
+  decorationStyle: null,
 
   // 13. decorationThickness
   // Type: double?
