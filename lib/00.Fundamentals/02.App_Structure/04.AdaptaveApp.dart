@@ -77,10 +77,10 @@ class AndroidHomePage extends StatelessWidget {
 1. উদ্দেশ্য (Purpose):
    - রানটাইমে প্ল্যাটফর্ম (iOS vs Android/others) চেক করে উপযুক্ত অ্যাপ শেল (MaterialApp বা CupertinoApp) রিটার্ন করা।
    - অ্যান্ড্রয়েডে Material Design, আইফোনে Cupertino (iOS) লুক প্রদান করা।
-   - ডিফল্ট টার্গেট প্ল্যাটফর্ম ব্যবহার করে প্ল্যাটফর্ম-নির্ভর UI তৈরি করা।
+   - Flutter-এর TargetPlatform abstraction ব্যবহার করে platform-appropriate UI নির্বাচন করা।
 
 2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - defaultTargetPlatform: ফ্লাটার ফাউন্ডেশনের মাধ্যমে বর্তমান ডিভাইস প্ল্যাটফর্ম।
+   - defaultTargetPlatform: Flutter foundation-এর TargetPlatform value; UI adaptation-এর জন্য ব্যবহৃত হয় এবং test-এ override করা যায়।
    - TargetPlatform.iOS: আইওএস প্ল্যাটফর্ম চেক।
    - MaterialApp / CupertinoApp: প্ল্যাটফর্ম অনুযায়ী রুট অ্যাপ উইজেট।
    - IOSHomepage / AndroidHomePage: প্ল্যাটফর্ম-নির্দিষ্ট হোমপেজ।
@@ -100,12 +100,14 @@ class AndroidHomePage extends StatelessWidget {
    - বিল্ড-টাইমে প্ল্যাটফর্ম চেক করে একবার রুট উইজেট সিলেক্ট করে।
 
 6. গুরুত্বপূর্ণ বিষয়:
-   - defaultTargetPlatform সরাসরি হোস্ট OS কার্নেলের সাথে কথা বলে।
-   - ওয়েব, উইন্ডোজ, লিনাক্স, ম্যাক এসব TargetPlatform.iOS নয়, তাই MaterialApp ব্যবহার করবে।
+   - defaultTargetPlatform সরাসরি OS kernel-এর সঙ্গে কথা বলে না; এটি Flutter-এর platform abstraction।
+   - Web-এও defaultTargetPlatform একটি TargetPlatform value দেয়; browser/platform configuration অনুযায়ী value নির্ধারিত হয়। এই উদাহরণে iOS ছাড়া বাকি সব platform-এ MaterialApp ব্যবহৃত হবে।
    - CupertinoApp-এ navigationBar.middle, MaterialApp-এ appBar.title।
 
 📌 শেখার লক্ষ্য (Learning Objectives):
-   - defaultTargetPlatform এবং TargetPlatform.iOS ব্যবহার করে প্ল্যাটফর্ম চেক করা।
+   - defaultTargetPlatform এবং TargetPlatform.iOS ব্যবহার করে UI-এর জন্য platform check করা।
+   - dart:io-এর Platform.operatingSystem web-এ ব্যবহার করা যায় না; web check করতে kIsWeb ব্যবহার করা যায়।
+   - defaultTargetPlatform UI adaptation-এর জন্য, আর Platform.operatingSystem native OS শনাক্ত করতে ব্যবহৃত হয়।
    - শর্তসাপেক্ষে MaterialApp বা CupertinoApp রিটার্ন করা।
    - প্ল্যাটফর্ম-নির্দিষ্ট উইজেট (CupertinoButton vs ElevatedButton) ব্যবহার করা।
 
@@ -132,7 +134,7 @@ class AndroidHomePage extends StatelessWidget {
 //   TargetPlatform.fuchsia
 
 // TargetPlatform (enum)
-// Default: Based on host OS (read-only)
+// Values are selected by Flutter's platform configuration and can be overridden in tests.
 // Values: TargetPlatform.android, .iOS, .linux, .macOS, .windows, .fuchsia
 
 
@@ -156,11 +158,16 @@ Widget getPlatformButton() {
   return ElevatedButton(child: Text('Android'), onPressed: () {});
 }
 
-📌 C. Adaptive Theme
+📌 C. Separate Platform Theme Examples
 
-final theme = defaultTargetPlatform == TargetPlatform.iOS
-    ? CupertinoThemeData(brightness: Brightness.light)
-    : ThemeData(useMaterial3: true, colorSchemeSeed: Colors.blue);
+// CupertinoApp-এর জন্য:
+const cupertinoTheme = CupertinoThemeData(brightness: Brightness.light);
+
+// MaterialApp-এর জন্য:
+final materialTheme = ThemeData(
+  useMaterial3: true,
+  colorSchemeSeed: Colors.blue,
+);
 
 📌 G. Important Related Widgets:
    - MaterialApp
