@@ -32,13 +32,13 @@ class TextPracticeApp extends StatelessWidget {
                 fontSize: 24,
                 color: Colors.blue,
                 fontWeight: FontWeight.bold,
-                fontStyle: FontStyle.normal,
+                fontStyle: null,
                 letterSpacing: 1.5,
                 wordSpacing: 3,
                 height: 1.5,
                 decoration: TextDecoration.underline,
                 decorationColor: Colors.red,
-                decorationStyle: TextDecorationStyle.solid,
+                decorationStyle: null,
               ),
             ),
           ),
@@ -66,14 +66,14 @@ class TextPracticeApp extends StatelessWidget {
    - অতিরিক্ত Text কীভাবে প্রদর্শিত হবে তা নিয়ন্ত্রণ করা।
 
 2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - data (required): টেক্সট কনটেন্ট।
+   - data (required): প্রদর্শনের String কনটেন্ট।
    - style: টেক্সটের মূল ভিজ্যুয়াল ডেকোরেশন (TextStyle)।
-   - strutStyle: লাইনের সর্বনিম্ন উল্লম্ব উচ্চতা নিশ্চিত করে।
+   - strutStyle: লাইনের text metrics ও উচ্চতা নির্ধারণে অতিরিক্ত নিয়ম দেয়।
    - textAlign: অনুভূমিক টেক্সট সারিবদ্ধকরণ।
    - textDirection: লেখার প্রবাহের দিক।
    - locale: রিজিওনাল ফন্ট গ্লিফ সেটিং।
-   - softWrap: লাইনের শেষে ভেঙে নিচে নামবে কি না।
-   - overflow: সীমানা ছাড়ালে কীভাবে হ্যান্ডেল হবে।
+   - softWrap: প্রয়োজন হলে পরের লাইনে wrap করবে কি না।
+   - overflow: নির্ধারিত জায়গায় Text না ধরলে কীভাবে দেখাবে।
    - textScaler: এক্সেসিবিলিটি ফন্ট স্কেলিং।
    - maxLines: সর্বোচ্চ প্রদর্শিত লাইনের সীমা।
    - semanticsLabel: স্ক্রিন রিডারের জন্য বিকল্প বর্ণনা।
@@ -167,13 +167,13 @@ Text(
 
   // 7. overflow
   // Type: TextOverflow?
-  // Default: TextOverflow.clip
+  // Default: null (rendering behavior defaults to clipping)
   // Values:
   // TextOverflow.clip
   // TextOverflow.fade
   // TextOverflow.ellipsis
   // TextOverflow.visible
-  overflow: TextOverflow.clip,
+  overflow: null,
 
   // 8. textScaler
   // Type: TextScaler?
@@ -197,11 +197,11 @@ Text(
 
   // 11. textWidthBasis
   // Type: TextWidthBasis?
-  // Default: TextWidthBasis.parent
+  // Default: null (rendering behavior uses TextWidthBasis.parent)
   // Values:
   // TextWidthBasis.parent
   // TextWidthBasis.longestLine
-  textWidthBasis: TextWidthBasis.parent,
+  textWidthBasis: null,
 
   // 12. textHeightBehavior
   // Type: TextHeightBehavior?
@@ -237,15 +237,15 @@ TextStyle(
 
   // 4. fontWeight
   // Type: FontWeight?
-  // Default: FontWeight.w400
+  // Default: null (inherits from the surrounding text style)
   // Values:
   // FontWeight.w100, w200, w300, w400, w500, w600, w700, w800, w900
   // FontWeight.normal, FontWeight.bold
-  fontWeight: FontWeight.normal,
+  fontWeight: null,
 
   // 5. fontStyle
   // Type: FontStyle?
-  // Default: FontStyle.normal
+  // Default: null
   // Values: FontStyle.normal, FontStyle.italic
   fontStyle: FontStyle.normal,
 
@@ -272,10 +272,10 @@ TextStyle(
 
   // 10. decoration
   // Type: TextDecoration?
-  // Default: TextDecoration.none
+  // Default: null
   // Values:
   // TextDecoration.none, .underline, .overline, .lineThrough, .combine([...])
-  decoration: TextDecoration.none,
+  decoration: null,
 
   // 11. decorationColor
   // Type: Color?
@@ -284,7 +284,7 @@ TextStyle(
 
   // 12. decorationStyle
   // Type: TextDecorationStyle?
-  // Default: TextDecorationStyle.solid
+  // Default: null
   // Values:
   // TextDecorationStyle.solid, .double, .dotted, .dashed, .wavy
   decorationStyle: TextDecorationStyle.solid,
