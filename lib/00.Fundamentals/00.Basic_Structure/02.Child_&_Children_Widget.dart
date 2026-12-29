@@ -57,11 +57,16 @@ class ChildChildrenPracticeApp extends StatelessWidget {
 3. প্রধান বৈশিষ্ট্য (Key Features):
    - Center একটি single-child widget।
    - Column একটি multi-child widget।
-   - const কনস্ট্রাক্টর মেমোরি বাঁচায় (কনস্ট্যান্ট উইজেট একবার তৈরি হয়)।
+   - const constructor ব্যবহার করলে compile-time constant Widget তৈরি করা যায়।
+   - একই constant configuration-এর Widget পুনরায় তৈরি হলে Dart constant
+     canonicalization-এর মাধ্যমে একই canonical instance ব্যবহার করতে পারে।
+   - তবে const ব্যবহার করলেই প্রতিটি ক্ষেত্রে দৃশ্যমান performance improvement
+     হবে—এমন নিশ্চয়তা নেই।
 
 4. Child Relationship:
    - Center ➔ শুধুমাত্র একটি child গ্রহণ করে।
-   - Column ➔ children লিস্ট গ্রহণ করে,একাধিক child sijo করতে পারে।
+   - Column ➔ children নামে Widget-এর List গ্রহণ করে এবং একাধিক child
+     Widget-কে উল্লম্বভাবে সাজায়।
    - Center এবং Column উভয়ই অন্য উইজেটের child হিসেবে ব্যবহার করা যায়।
 
 5. State Management:
@@ -70,8 +75,13 @@ class ChildChildrenPracticeApp extends StatelessWidget {
    - প্যারেন্ট রি-বিল্ড হলে চাইল্ডগুলোও আপডেট হয়।
 
 6. গুরুত্বপূর্ণ বিষয়:
-   - Center runApp()-এর সরাসরি চাইল্ড হলে পুরো স্ক্রিন জুড়ি প্রসারিত হয়।
-   - Column-এর tanpa বাধ্য কোনো সীমাবদ্ধতা না থাকলে এটি চাইল্ডেরincy সাইজ নেয়।
+   - Center তার parent-এর দেওয়া constraints অনুযায়ী উপলব্ধ জায়গার মধ্যে
+     child-কে মাঝখানে রাখে। Scaffold-এর body-তে ব্যবহার করলে সাধারণত body-এর
+     উপলব্ধ জায়গা পায়।
+   - Column parent-এর constraints অনুযায়ী layout করে। সাধারণত এটি cross axis-এ
+     উপলব্ধ জায়গা নেয় এবং main axis-এ সর্বোচ্চ উপলব্ধ জায়গা ব্যবহার করে।
+   - Column-এর vertical constraints unbounded হলে Expanded/Flexible-এর মতো
+     flex child ব্যবহার করলে layout error হতে পারে।
    - const কীওয়ার্ড ব্যবহার করে উভয় উইজেট কনস্ট্যান্ট করা যাবে।
 
 📌 শেখার লক্ষ্য (Learning Objectives):
