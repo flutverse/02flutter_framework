@@ -12,8 +12,8 @@ class RootApp extends StatelessWidget {
     home: Scaffold(
       appBar: AppBar(
         title: const Text('03.Expanded Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
+        backgroundColor: Colors.teal,
+  
       ),
       body: Center(
         child: Row(
@@ -52,8 +52,6 @@ MaterialApp
       └── Row
            ├── Expanded (flex: 1)
            │    └── Container
-           ├── Expanded (flex: 2)
-           │    └── Container
            └── Expanded (flex: 1)
                 └── Container
 
@@ -66,8 +64,9 @@ Important:
 2. HOW EXPANDED WORKS
 ================================================================
 
-Expanded divides the remaining available main-axis space
-according to the flex values.
+Flex first lays out its non-flex children, then divides the
+remaining finite main-axis space among flex children
+according to their flex values.
 
 Example:
 
@@ -109,9 +108,9 @@ Child Space = Available Space × (Child Flex / Total Flex)
 
 Example:
 
-Available Space = 900
-Child Flex      = 2
-Total Flex      = 3
+Remaining Space = 900
+Child Flex       = 2
+Total Flex       = 3
 
 Child Space = 900 × (2 / 3)
             = 600 pixels
@@ -374,12 +373,18 @@ SingleChildScrollView(
 
 Reason:
   A vertical SingleChildScrollView gives its child
-  unbounded height, so Expanded cannot calculate
-  the remaining vertical space.
+  unbounded height. Expanded uses a tight flex fit and
+  cannot fill a finite remainder when no finite height exists.
 
-Solution:
-  Use a normal child or Flexible where appropriate,
-  or provide a bounded height.
+Solutions:
+  1. Use a normal, non-flex child when content should
+     determine its own height.
+  2. Give the Column a finite height (for example, with
+     SizedBox or a bounded parent) if a child must expand.
+  3. For a shrink-wrapping Column, Flexible with
+     FlexFit.loose may be used with mainAxisSize.min
+     when the layout allows it. This is not a general
+     replacement for Expanded in every unbounded layout.
 
 3. EXPANDED AND FIXED SIZE
 
