@@ -218,17 +218,17 @@ class CrossAxisAlignmentPracticeApp extends StatelessWidget {
    - baseline শুধু Row-এ কাজ করে এবং textBaseline required।
 
 2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - start: Cross axis-এর শুরুতে (Row=Top, Column=Left LTR).
-   - end: Cross axis-এর শেষে (Row=Bottom, Column=Right LTR).
+   - start: Cross axis-এর শুরুতে। Column-এর horizontal cross axis-এ এটি TextDirection অনুযায়ী left/right হয়।
+   - end: Cross axis-এর শেষে। Column-এর horizontal cross axis-এ এটি TextDirection অনুযায়ী right/left হয়।
    - center: Cross axis-এর মাঝখানে।
-   - stretch: Child গুলি পুরো cross axis বাঁধে (Row=full height, Column=full width).
+   - stretch: Flex-এর cross-axis constraints অনুযায়ী child-কে প্রসারিত করে (Row=available height, Column=available width); parent-এর constraints সীমা নির্ধারণ করে।
    - baseline: Text baseline অনুযায়ী align (Row only, textBaseline required).
 
 3. প্রধান বৈশিষ্ট্য (Key Features):
    - Row: Main Axis = Horizontal, Cross Axis = Vertical.
    - Column: Main Axis = Vertical, Cross Axis = Horizontal.
    - stretch-এ child-এর width/height না দিয়ে দিলে পুরো cross সাইজ নেয়।
-   - Column baseline সমর্থন করে না (baseline শুধু Row-এ)।
+   - Column-এর main axis vertical হওয়ায় baseline alignment সেখানে ব্যবহার করা যায় না; এটি horizontal Flex layout-এর জন্য।
 
 4. Child Relationship:
    - CrossAxisAlignment Row/Column-এর parameter।
@@ -241,10 +241,9 @@ class CrossAxisAlignmentPracticeApp extends StatelessWidget {
    - StatelessWidget-এর ভেতরে ব্যবহার করা যায়।
 
 6. গুরুত্বপূর্ণ বিষয়:
-   - Row-এ CrossAxisAlignment.start = Top, end = Bottom.
-   - Column-এ CrossAxisAlignment.start = Left (LTR), end = Right (LTR).
-   - Row-এ baseline ব্যবহার করতে textBaseline: TextBaseline.alphabetic দিতে হয়।
-   - TextDirection RTL হলে start/end ভিনিময় হয় (start=Right, end=Left)।
+   - Row-এর vertical cross axis-এ start সাধারণত top এবং end bottom; VerticalDirection উল্টালে এই দিকও বদলায়।
+   - Column-এর horizontal cross axis-এ start/end TextDirection অনুসরণ করে; RTL-এ start ডানে এবং end বামে।
+   - baseline alignment শুধু horizontal Flex layout-এ ব্যবহারযোগ্য; textBaseline অবশ্যই দিতে হয়।
 
 📌 শেখার লক্ষ্য (Learning Objectives):
    - CrossAxisAlignment-এর ৫টি enum value শিখা।
@@ -264,7 +263,7 @@ class CrossAxisAlignmentPracticeApp extends StatelessWidget {
 //   CrossAxisAlignment.end     - Children aligned at the end of the cross axis
 //   CrossAxisAlignment.center  - Children aligned at the center of the cross axis
 //   CrossAxisAlignment.stretch - Children stretched to fill the cross axis bounds
-//   CrossAxisAlignment.baseline- Children aligned by their text baseline (Row + textBaseline only)
+//   CrossAxisAlignment.baseline- Children aligned by text baseline (horizontal Flex + textBaseline)
 
 // Usage:
 // Row(crossAxisAlignment: CrossAxisAlignment.stretch, ...)
