@@ -294,7 +294,7 @@ FadeInImage(
 📌 H. Practice Tasks:
    1. Display a FadeInImage with placeholder and final image.
    2. Change fadeInDuration to 1 second.
-   3. Set placeholderFadeInDuration to 200ms.
+   3. Set fadeOutDuration to 200ms.
    4. Use AssetImage placeholder + NetworkImage final.
    5. Use imageErrorBuilder to show error icon.
    6. Change fadeInCurve to Curves.easeOut.
