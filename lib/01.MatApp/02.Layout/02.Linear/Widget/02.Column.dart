@@ -77,7 +77,7 @@ Main Properties:
 1. children
    - Holds multiple child widgets.
    - Uses List<Widget>.
-   - Required positional parameter.
+   - Optional named parameter; defaults to an empty List<Widget>.
 
 2. mainAxisAlignment
    - Controls vertical positioning of children.
@@ -89,8 +89,8 @@ Main Properties:
 
 4. mainAxisSize
    - Controls how much vertical space Column occupies.
-   - MainAxisSize.max: takes maximum available height.
-   - MainAxisSize.min: takes only required height.
+   - MainAxisSize.max: expands to the maximum height allowed by its parent constraints.
+   - MainAxisSize.min: uses the height required by its children, subject to parent constraints.
 
 5. textDirection
    - Controls horizontal direction for cross-axis alignment.
@@ -103,7 +103,8 @@ Main Properties:
    - VerticalDirection.up: bottom to top.
 
 7. spacing
-   - Adds fixed space between adjacent children.
+   - Adds a fixed logical-pixel gap between adjacent children.
+   - Available only in Flutter SDK versions that include the spacing parameter; check the project's minimum SDK version.
 
 Important:
   Column does not automatically scroll or wrap children.
@@ -180,11 +181,13 @@ Column(
 
 CrossAxisAlignment.start
   Aligns children at the start of the horizontal axis.
-  Normally, the left side in LTR direction.
+  With TextDirection.ltr, this is normally the left side;
+  with TextDirection.rtl, this is normally the right side.
 
 CrossAxisAlignment.end
   Aligns children at the end of the horizontal axis.
-  Normally, the right side in LTR direction.
+  With TextDirection.ltr, this is normally the right side;
+  with TextDirection.rtl, this is normally the left side.
 
 CrossAxisAlignment.center
   Aligns children horizontally in the center.
@@ -194,8 +197,9 @@ CrossAxisAlignment.stretch
   subject to their constraints.
 
 CrossAxisAlignment.baseline
-  Aligns children using their text baseline.
-  Requires textBaseline to be specified.
+  Baseline alignment is for horizontal Flex layouts such as Row.
+  It is not supported for Column's vertical main-axis direction.
+  Use Row with textBaseline when aligning text baselines.
 
 Example:
 
@@ -251,7 +255,7 @@ Property Details:
 3. mainAxisSize
    Type: MainAxisSize
    Default: MainAxisSize.max
-   Purpose: Controls Column's vertical size.
+   Purpose: Controls Column's vertical size within its parent constraints.
 
 4. crossAxisAlignment
    Type: CrossAxisAlignment
@@ -282,7 +286,8 @@ Property Details:
 9. spacing
    Type: double
    Default: 0.0
-   Purpose: Adds fixed spacing between adjacent children.
+   Purpose: Adds a fixed logical-pixel gap between adjacent children.
+   SDK: Confirm that the project's Flutter version supports this parameter.
 
 ================================================================
 6. EXTRA LEARNING — ADDITIONAL PRACTICE
