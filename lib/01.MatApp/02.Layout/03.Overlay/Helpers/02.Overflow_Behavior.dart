@@ -72,10 +72,13 @@ class StackOverflowApp extends StatelessWidget {
 5. Important Notes:
    - Clip.hardEdge: Boundary-এর বাইরের অংশ কেটে দেয়।
    - Clip.antiAlias: Smooth edge দিয়ে clipping করে।
-   - Clip.antiAliasWithSaveLayer: Clipping-এর জন্য আলাদা
-     compositing layer ব্যবহার করে।
+   - Clip.antiAliasWithSaveLayer: offscreen save layer ব্যবহার করে;
+     এতে rendering cost বাড়তে পারে, তাই প্রয়োজন ছাড়া ব্যবহার করবেন না.
    - Clip.none: Stack নিজে overflow clip করে না।
-   - Clip.none ব্যবহার করলেও parent widget clipping করতে পারে।
+   - Clip.none Stack-এর নিজস্ব clipping বন্ধ করে; ancestor বা অন্য parent
+     widget তবুও overflow clip করতে পারে।
+   - Stack child-এর layout geometry Stack-এর bounds ছাড়ালে clip করে;
+     shadow বা অন্য paint effect-এর সব overflow এটি clip করে না.
 
 📌 Learning Objectives:
    - Stack overflow বুঝতে পারা।
