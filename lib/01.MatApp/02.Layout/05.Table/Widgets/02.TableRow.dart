@@ -11,7 +11,7 @@ class TableRowPracticeApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('TableRow Widget Practice')),
-        body: const Center(
+        body:  Center(
           child: Table(
             border: TableBorder.all(color: Colors.deepPurple),
             children: const [

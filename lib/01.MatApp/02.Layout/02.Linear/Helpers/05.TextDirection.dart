@@ -10,7 +10,7 @@ class RootApp extends StatelessWidget {
     debugShowCheckedModeBanner: false,
     home: Scaffold(
       appBar: AppBar(
-        title: const Text('05.TextDirection Practice'),
+        title:  Text('05.TextDirection Practice'),
         backgroundColor: Colors.deepPurple,
         foregroundColor: Colors.white,
       ),
@@ -24,21 +24,21 @@ class RootApp extends StatelessWidget {
               textDirection: TextDirection.ltr,
               children: [
                 Container(width: 60, height: 60, color: Colors.deepPurple),
-                const SizedBox(width: 10),
+                 SizedBox(width: 10),
                 Container(width: 60, height: 60, color: Colors.orange),
-                const SizedBox(width: 10),
+                 SizedBox(width: 10),
                 Container(width: 60, height: 60, color: Colors.green),
               ],
             ),
-            const SizedBox(height: 20),
+             SizedBox(height: 20),
             // 🏷️ TextDirection.rtl — right to left
             Row(
               textDirection: TextDirection.rtl,
               children: [
                 Container(width: 60, height: 60, color: Colors.deepPurple),
-                const SizedBox(width: 10),
+                 SizedBox(width: 10),
                 Container(width: 60, height: 60, color: Colors.orange),
-                const SizedBox(width: 10),
+                 SizedBox(width: 10),
                 Container(width: 60, height: 60, color: Colors.green),
               ],
             ),
@@ -109,7 +109,7 @@ EXTRA LEARNING (ADDITIONAL PRACTICE)
    - Locale অনুযায়ী MaterialApp/WidgetsApp কীভাবে Directionality দেয় তা পরীক্ষা করুন।
 ================================================================================
 */
-
+/*
 🇧🇩 3. TEXTDIRECTION – API / CONFIGURATION REFERENCE
 ================================================================================
 

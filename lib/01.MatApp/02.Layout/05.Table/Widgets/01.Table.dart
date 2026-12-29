@@ -11,7 +11,7 @@ class TablePracticeApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('Table Widget Practice')),
-        body: const Center(
+        body:  Center(
           child: Table(
             border: TableBorder.all(color: Colors.deepPurple),
             defaultVerticalAlignment: TableCellVerticalAlignment.middle,

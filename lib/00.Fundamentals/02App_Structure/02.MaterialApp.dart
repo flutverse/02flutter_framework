@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_framework/01.MatApp/02.Layout/02.Linear/Widget/05.Flex.dart';
 
 /*
 ================================================================================
@@ -7,18 +8,16 @@ import 'package:flutter/material.dart';
 */
 
 void main() {
-  runApp(const MaterialAppPracticeApp());
+  runApp(
+    MyApp(),
+  );
 }
-
-class MaterialAppPracticeApp extends StatelessWidget {
-  const MaterialAppPracticeApp({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'MaterialApp Practice',
-      theme: ThemeData(useMaterial3: true, colorSchemeSeed: Colors.blue),
       home: Scaffold(
         appBar: AppBar(title: const Text('MaterialApp')),
         body: const Center(child: Text('Hello, Material!')),
@@ -26,7 +25,6 @@ class MaterialAppPracticeApp extends StatelessWidget {
     );
   }
 }
-
 /*
 ================================================================================
 🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: MaterialApp)

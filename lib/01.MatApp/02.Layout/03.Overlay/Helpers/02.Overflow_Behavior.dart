@@ -19,7 +19,7 @@ class StackOverflowApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('Stack Overflow Practice')),
-        body: const Center(
+        body:  Center(
           child: Stack(
             clipBehavior: Clip.hardEdge,
             children: [

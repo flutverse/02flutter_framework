@@ -10,7 +10,7 @@ class RootApp extends StatelessWidget {
     debugShowCheckedModeBanner: false,
     home: Scaffold(
       appBar: AppBar(
-        title: const Text('06.VerticalDirection Practice'),
+        title:  Text('06.VerticalDirection Practice'),
         backgroundColor: Colors.deepPurple,
         foregroundColor: Colors.white,
       ),
@@ -24,9 +24,9 @@ class RootApp extends StatelessWidget {
               verticalDirection: VerticalDirection.up,
               children: [
                 Container(width: 60, height: 60, color: Colors.deepPurple),
-                const SizedBox(height: 10),
+                 SizedBox(height: 10),
                 Container(width: 60, height: 60, color: Colors.orange),
-                const SizedBox(height: 10),
+                 SizedBox(height: 10),
                 Container(width: 60, height: 60, color: Colors.green),
               ],
             ),
@@ -36,9 +36,9 @@ class RootApp extends StatelessWidget {
               verticalDirection: VerticalDirection.down,
               children: [
                 Container(width: 60, height: 60, color: Colors.deepPurple),
-                const SizedBox(height: 10),
+                 SizedBox(height: 10),
                 Container(width: 60, height: 60, color: Colors.orange),
-                const SizedBox(height: 10),
+                 SizedBox(height: 10),
                 Container(width: 60, height: 60, color: Colors.green),
               ],
             ),
@@ -106,7 +106,7 @@ EXTRA LEARNING (ADDITIONAL PRACTICE)
    - Row-তেও verticalDirection ব্যবহার করে cross-axis start/end-এর প্রভাব দেখুন।
 ================================================================================
 */
-
+/*
 🇧🇩 3. VERTICALDIRECTION – API / CONFIGURATION REFERENCE
 ================================================================================
 

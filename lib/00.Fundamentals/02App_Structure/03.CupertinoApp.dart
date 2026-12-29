@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_framework/01.MatApp/02.Layout/02.Linear/Widget/05.Flex.dart';
 
 /*
 ================================================================================
@@ -7,17 +8,15 @@ import 'package:flutter/cupertino.dart';
 
 */
 void main() {
-  runApp(const CupertinoAppPracticeApp());
+  runApp(MyApp());
 }
 
-class CupertinoAppPracticeApp extends StatelessWidget {
-  const CupertinoAppPracticeApp({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const CupertinoApp(
-      debugShowCheckedModeBanner: false,
-      theme: CupertinoThemeData(brightness: Brightness.light),
+    return CupertinoApp(
       home: CupertinoPageScaffold(
         navigationBar: CupertinoNavigationBar(middle: Text('CupertinoApp')),
         child: Center(child: Text('Hello, Cupertino!')),
@@ -25,7 +24,6 @@ class CupertinoAppPracticeApp extends StatelessWidget {
     );
   }
 }
-
 /*
 ================================================================================
 🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: CupertinoApp)

@@ -15,7 +15,7 @@ class RootApp extends StatelessWidget {
         backgroundColor: Colors.deepPurple,
         foregroundColor: Colors.white,
       ),
-      body: const Center(
+      body:  Center(
         child: Stack(
           // 🏷️ alignment 🔹 Type: AlignmentGeometry | Default: AlignmentDirectional.topStart | Values: topStart, topCenter, topEnd, centerStart, center, centerEnd, bottomStart, bottomCenter, bottomEnd 📋 how unpositioned children are aligned
           alignment: AlignmentDirectional.center,

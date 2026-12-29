@@ -10,57 +10,33 @@ void main() {
   runApp(const StatefulWidgetPracticeApp());
 }
 
-class StatefulWidgetPracticeApp extends StatelessWidget {
+class StatefulWidgetPracticeApp extends StatefulWidget {
   const StatefulWidgetPracticeApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(title: const Text('State & StatefulWidget')),
-        body: const Center(
-          child: Counter(),
-        ),
-      ),
-    );
-  }
+  State<StatefulWidgetPracticeApp> createState() => _CounterState();
 }
 
-class Counter extends StatefulWidget {
-  const Counter({super.key});
-
-  @override
-  State<Counter> createState() => _CounterState();
-}
-
-class _CounterState extends State<Counter> {
+class _CounterState extends State<StatefulWidgetPracticeApp> {
   int counter = 0;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          '$counter',
-          style: const TextStyle(fontSize: 40, fontWeight: FontWeight.bold),
-        ),
-        GestureDetector(
-          onTap: () => setState(() => counter++),
-          child: Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: Colors.blue,
-              borderRadius: BorderRadius.circular(8),
+    return Scaffold(
+      body: Center(
+        child: Column(
+          children: [
+            Text(
+              '$counter',
+              style: const TextStyle(fontSize: 40, fontWeight: FontWeight.bold),
             ),
-            child: const Text(
-              'Tap to add',
-              style: TextStyle(color: Colors.white),
+            ElevatedButton(
+              onPressed: () => setState(() => counter++),
+              child: Text('Tap to add'),
             ),
-          ),
+          ],
         ),
-      ],
+      ),
     );
   }
 }

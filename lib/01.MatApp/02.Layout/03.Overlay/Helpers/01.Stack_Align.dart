@@ -19,7 +19,7 @@ class StackAlignApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('Stack Alignment Practice')),
-        body: const Center(
+        body:  Center(
           child: Stack(
             alignment: Alignment.center,
             children: [

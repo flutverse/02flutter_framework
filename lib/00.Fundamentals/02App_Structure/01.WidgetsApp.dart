@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_framework/01.MatApp/02.Layout/02.Linear/Widget/05.Flex.dart';
 
 /*
 ================================================================================
@@ -7,26 +8,22 @@ import 'package:flutter/material.dart';
 */
 
 void main() {
-  runApp(const WidgetsAppPracticeApp());
+  runApp(MyApp());
 }
 
-class WidgetsAppPracticeApp extends StatelessWidget {
-  const WidgetsAppPracticeApp({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return WidgetsApp(
       color: const Color(0xFFFFFFFF),
       builder: (context, child) {
-        return Scaffold(
-          appBar: AppBar(title: const Text('WidgetsApp Practice')),
-          body: child ?? const Center(child: Text('Hello, Flutter!')),
-        );
+        return Text('Widget App');
       },
     );
   }
 }
-
 /*
 ================================================================================
 🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: WidgetsApp)

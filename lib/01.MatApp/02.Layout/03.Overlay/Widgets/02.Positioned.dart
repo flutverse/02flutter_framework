@@ -15,7 +15,7 @@ class RootApp extends StatelessWidget {
         backgroundColor: Colors.deepPurple,
         foregroundColor: Colors.white,
       ),
-      body: Center(
+      body:  Center(
         child: Stack(
           children: [
             Container(

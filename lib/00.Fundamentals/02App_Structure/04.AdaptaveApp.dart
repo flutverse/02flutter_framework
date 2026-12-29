@@ -19,18 +19,10 @@ class AdaptiveApp extends StatelessWidget {
   Widget build(BuildContext context) {
     // Choose the app shell for the current platform.
     if (defaultTargetPlatform == TargetPlatform.iOS) {
-      return CupertinoApp(
-        title: 'Adaptive App',
-        theme: const CupertinoThemeData(brightness: Brightness.light),
-        home: const IOSHomepage(),
-      );
+      return CupertinoApp(home: const IOSHomepage());
+    } else {
+      return MaterialApp(home: const AndroidHomePage());
     }
-
-    return MaterialApp(
-      title: 'Adaptive App',
-      theme: ThemeData(useMaterial3: true, colorSchemeSeed: Colors.blue),
-      home: const AndroidHomePage(),
-    );
   }
 }
 
@@ -43,9 +35,7 @@ class IOSHomepage extends StatelessWidget {
       navigationBar: const CupertinoNavigationBar(
         middle: Text('iOS Home Page'),
       ),
-      child: Center(
-        child: CupertinoButton(onPressed: () {}, child: const Text('Press Me')),
-      ),
+      child: Center(child: Text('ios')),
     );
   }
 }
@@ -57,9 +47,7 @@ class AndroidHomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Android Home Page')),
-      body: Center(
-        child: ElevatedButton(onPressed: () {}, child: const Text('Press Me')),
-      ),
+      body: Center(child: Text('mat')),
     );
   }
 }

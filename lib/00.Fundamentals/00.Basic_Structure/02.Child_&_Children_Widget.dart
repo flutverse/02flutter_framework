@@ -7,32 +7,18 @@ import 'package:flutter/material.dart';
 */
 
 void main() {
-  runApp(const ChildChildrenPracticeApp());
-}
-
-class ChildChildrenPracticeApp extends StatelessWidget {
-  const ChildChildrenPracticeApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(title: const Text('Child & Children Widget')),
-        body: Center(
-          child: const Column(
-            children: [
-              Text('First child'),
-              Text('Second child'),
-              Text('Third child'),
-            ],
-          ),
-        ),
+  runApp(
+    Center(
+      child: const Column(
+        children: [
+          Text('First child'),
+          Text('Second child'),
+          Text('Third child'),
+        ],
       ),
-    );
-  }
+    ),
+  );
 }
-
 /*
 ================================================================================
 🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Center / Column)

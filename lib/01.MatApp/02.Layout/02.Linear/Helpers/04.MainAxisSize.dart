@@ -10,7 +10,7 @@ class RootApp extends StatelessWidget {
     debugShowCheckedModeBanner: false,
     home: Scaffold(
       appBar: AppBar(
-        title: const Text('04.MainAxisSize Practice'),
+        title:  Text('04.MainAxisSize Practice'),
         backgroundColor: Colors.deepPurple,
         foregroundColor: Colors.white,
       ),
@@ -25,17 +25,17 @@ class RootApp extends StatelessWidget {
               mainAxisSize: MainAxisSize.max,
               children: [
                 Container(width: 60, height: 60, color: Colors.deepPurple),
-                const SizedBox(width: 12),
+                 SizedBox(width: 12),
                 Container(width: 60, height: 60, color: Colors.orange),
               ],
             ),
-            const SizedBox(height: 20),
+             SizedBox(height: 20),
             // 🏷️ MainAxisSize.min — Row shrinks to children width
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Container(width: 60, height: 60, color: Colors.green),
-                const SizedBox(width: 12),
+                 SizedBox(width: 12),
                 Container(width: 60, height: 60, color: Colors.blue),
               ],
             ),
@@ -105,7 +105,7 @@ EXTRA LEARNING (ADDITIONAL PRACTICE)
    - Column-এ verticalDirection সহ MainAxisSize পরীক্ষা করুন
 ================================================================================
 */
-
+/*
 🇧🇩 3. MAINAXISSIZE – API / CONFIGURATION REFERENCE
 ================================================================================
 

@@ -7,22 +7,7 @@ import 'package:flutter/material.dart';
 */
 
 void main() {
-  runApp(const EntryPointPracticeApp());
-}
-
-class EntryPointPracticeApp extends StatelessWidget {
-  const EntryPointPracticeApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(title: const Text('Entry Point - Container Practice')),
-        body: Text("String"),
-      ),
-    );
-  }
+  runApp(Text("String"));
 }
 
 /*
@@ -319,4 +304,3 @@ void main() {
 
 ================================================================================
 */
-
