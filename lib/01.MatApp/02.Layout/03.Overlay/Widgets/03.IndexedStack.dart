@@ -15,12 +15,12 @@ class RootApp extends StatelessWidget {
         backgroundColor: Colors.deepPurple,
         foregroundColor: Colors.white,
       ),
-      body: Center(
+      body: const Center(
         child: IndexedStack(        
-          index: 1,         
-          alignment: Alignment.center,         
-          textDirection: null,          
-          sizing: StackFit.loose,          
+          index: 1,
+          alignment: Alignment.center,
+          textDirection: null,
+          sizing: StackFit.loose,
           children: const [
             Text("First"),
             Icon(Icons.check, size: 64),
@@ -48,7 +48,8 @@ class RootApp extends StatelessWidget {
    - Stack- এর মতোই এর child-গুলো overlap করে, কিন্তু একসাথে একটা visible হয়।
 
 2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - index: কোন child- visible হবে তার সার্বিক সংখ্যার সূচক নির্ধারণ করে।
+   - index: কোন child paint হবে তা নির্ধারণ করে; এটি nullable এবং 0-based।
+     index null বা valid range-এর বাইরে হলে কোনো child paint হয় না।
    - alignment: visible child- এর placement ও alignment নির্ধারণ করে।
    - textDirection: AlignmentDirectional রেজলভ করার জন্য দিক (ltr/rtl)।
    - sizing: stack- এর সাইজ কীভাবে হবে তা নির্ধারণ করে (loose/ expand/ passthrough)।
@@ -61,13 +62,16 @@ class RootApp extends StatelessWidget {
    - alignment, sizing এবং index নিয়ন্ত্রণ করা যায়।
 
 4. Child Relationship:
-   - IndexedStack একটি SingleChildRenderObjectWidget।
+   - IndexedStack একটি MultiChildRenderObjectWidget; এটি Stack-এর মতো
+     একাধিক child গ্রহণ করে এবং RenderIndexedStack তৈরি করে।
    - IndexedStack-এ একাধিক child parameter থাকে (List<Widget>)।
    - Row, Column, Stack, Flex, Wrap, ListView, GridView-এর মতো layout widget-র child হিসেবে ব্যবহার করা যায়।
 
 5. State Management:
-   - IndexedStack একটি StatelessWidget (যদি child-গুলোও Stateless হলে)।
-   - IndexedStack নিজে কোনো state রাখে না, কিন্তু child-গুলোর state ধরে রাখে।
+   - IndexedStack নিজে mutable state রাখে না; এটি নির্বাচিত child-টি paint করে,
+     কিন্তু অন্য child-গুলোও widget tree-তে থাকে।
+   - তাই inactive child-গুলোর state সাধারণত সংরক্ষিত থাকে, যতক্ষণ তারা
+     children list থেকে সরানো না হয় বা তাদের identity পরিবর্তিত না হয়।
 
 6. গুরুত্বপূর্ণ বিষয়:
    - index ঠিক সঠিক ব্যবহার করুন (0-based index)।
@@ -94,13 +98,13 @@ IndexedStack(
   key: null,
 
   // 2. index
-  // Type: int
+  // Type: int?
   // Default: 0
-  // Values: any non-negative int (0-based)
+  // Values: null or a valid 0-based child index
   index: 0,
 
   // 3. alignment
-  // Type: AlignmentDirectional
+  // Type: AlignmentGeometry
   // Default: AlignmentDirectional.topStart
   // Values: AlignmentDirectional.topStart, topCenter, topEnd, centerStart, center, centerEnd, bottomStart, bottomCenter, bottomEnd
   alignment: AlignmentDirectional.topStart,
@@ -131,28 +135,16 @@ IndexedStack(
 ================================================================================
 
 StackFit (enum):
-  // StackFit.expand    -> Stack tightens to constraints (tight)
-  // StackFit.loose     -> Stack uses loose constraints (default)
-  // StackFit.passthrough -> Stack passes constraints through unchanged
+  // StackFit.expand     -> gives non-positioned children tight constraints
+  // StackFit.loose      -> loosens constraints for non-positioned children (default)
+  // StackFit.passthrough -> passes incoming constraints through unchanged
 
 AlignmentDirectional:
-  // 1. startX
-  // Type: double
-  // Default: 0.0
-  // Values: -1.0 to 1.0
-  startX: 0.0,
-
-  // 2. y
-  // Type: double
-  // Default: 0.0
-  // Values: -1.0 to 1.0
-  y: 0.0,
-
-  // 3. textDirection
-  // Type: TextDirection
-  // Default: TextDirection.ltr
-  // Values: TextDirection.ltr, TextDirection.rtl
-  textDirection: TextDirection.ltr,
+  // AlignmentDirectional(start, y) constructor arguments:
+  // start: double (-1.0 = start edge, 0.0 = center, 1.0 = end edge)
+  // y: double (-1.0 = top edge, 0.0 = center, 1.0 = bottom edge)
+  // Any double is allowed; values outside -1.0 to 1.0 extend beyond an edge.
+  // TextDirection resolves start/end as left/right.
   Constants: topStart, topCenter, topEnd, centerStart, center, centerEnd, bottomStart, bottomCenter, bottomEnd.
 */
 
