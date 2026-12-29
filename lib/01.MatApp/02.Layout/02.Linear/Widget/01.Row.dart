@@ -77,7 +77,7 @@ Main Properties:
 1. children
    - Holds multiple widgets.
    - Uses a List<Widget>.
-   - Required property.
+   - Optional named parameter; defaults to an empty List<Widget>.
 
 2. mainAxisAlignment
    - Controls horizontal positioning of children.
@@ -89,8 +89,8 @@ Main Properties:
 
 4. mainAxisSize
    - Controls how much horizontal space Row occupies.
-   - MainAxisSize.max: takes maximum available width.
-   - MainAxisSize.min: takes only required width.
+   - MainAxisSize.max: expands to the maximum width allowed by its parent constraints.
+   - MainAxisSize.min: uses the width required by its children, subject to parent constraints.
 
 5. textDirection
    - Controls the horizontal direction.
@@ -102,7 +102,8 @@ Main Properties:
      positioning.
 
 7. spacing
-   - Adds a fixed amount of space between children.
+   - Adds a fixed logical-pixel gap between adjacent children.
+   - Available only in Flutter SDK versions that include the spacing parameter; check the project's minimum SDK version.
 
 Important:
   Row does not automatically wrap children to another line.
@@ -176,10 +177,14 @@ Row(
 ================================================================
 
 CrossAxisAlignment.start
-  Aligns children at the top of the Row.
+  Aligns children at the vertical start edge of the Row.
+  With VerticalDirection.down (default), this is the top;
+  with VerticalDirection.up, this is the bottom.
 
 CrossAxisAlignment.end
-  Aligns children at the bottom of the Row.
+  Aligns children at the vertical end edge of the Row.
+  With VerticalDirection.down (default), this is the bottom;
+  with VerticalDirection.up, this is the top.
 
 CrossAxisAlignment.center
   Aligns children vertically in the center.
@@ -245,7 +250,7 @@ Property Details:
 3. mainAxisSize
    Type: MainAxisSize
    Default: MainAxisSize.max
-   Purpose: Controls Row's horizontal size.
+   Purpose: Controls Row's horizontal size within its parent constraints.
 
 4. crossAxisAlignment
    Type: CrossAxisAlignment
@@ -261,7 +266,7 @@ Property Details:
 6. verticalDirection
    Type: VerticalDirection
    Default: VerticalDirection.down
-   Purpose: Controls vertical alignment direction.
+   Purpose: Controls vertical start/end direction for cross-axis alignment.
 
 7. textBaseline
    Type: TextBaseline?
@@ -276,7 +281,8 @@ Property Details:
 9. spacing
    Type: double
    Default: 0.0
-   Purpose: Adds fixed spacing between children.
+   Purpose: Adds a fixed logical-pixel gap between adjacent children.
+   SDK: Confirm that the project's Flutter version supports this parameter.
 
 ================================================================
 6. EXTRA LEARNING — ADDITIONAL PRACTICE
