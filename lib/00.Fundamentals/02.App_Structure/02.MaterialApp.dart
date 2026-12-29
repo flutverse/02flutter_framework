@@ -40,8 +40,8 @@ class MaterialAppPracticeApp extends StatelessWidget {
 1. উদ্দেশ্য (Purpose):
    - গুগল মেটেরিয়াল ডিজাইন রুট অ্যাপ্লিকেশন উইজেট।
    - থিম, নেভিগেশন, লোকেল, মিডিয়া কুয়েরি, ডিবাগ ব্যানার প্রভৃতি সেট করে।
-   - WidgetsApp-এর উপর ভিত্তি করে তৈরি, মেটেরিয়াল événements যোগ করে।
-   -home, routes, initialRoute, onGenerateRoute দিয়ে স্ক্রিন পরিচালনা করে।
+   - WidgetsApp-এর উপর ভিত্তি করে তৈরি এবং Material Design-এর সুবিধা যোগ করে।
+   - home, routes, initialRoute ও onGenerateRoute দিয়ে স্ক্রিন নেভিগেশন পরিচালনা করে।
 
 2. প্যারামিটার ম্যাপিং (Parameter Mapping):
    - home: স্ক্রিনের প্রধান কনটেন্ট (সাধারণত Scaffold)।
@@ -52,28 +52,28 @@ class MaterialAppPracticeApp extends StatelessWidget {
 
 3. প্রধান বৈশিষ্ট্য (Key Features):
    - রুট অ্যাপ উইজেট, পুরো অ্যাপের প্রশাসক।
-   - Swiftles font size, LTR, smooth page transition ও মেটেরিয়াল কালার প্যালেট」。
-   - Scaffold, AppBar,Drawer, BottomNavigationBar-এর ভিত্তি তৈরি করে।
+   - - Material widgets-এর typography, color, interaction ও page transition-এর জন্য উপযুক্ত theme সরবরাহ করে।
+   - - MaterialApp নিজে Scaffold, AppBar, Drawer বা BottomNavigationBar তৈরি করে না; এগুলো আলাদা Material widgets।
    - ThemeData, Localizations, MediaQuery স্বয়ংক্রিয়ভাবে সরবরাহ করে।
 
 4. Child Relationship:
-   - MaterialApp একটি রুট উইজেট, অন্য উইজেটের চাইল্ড হিসেবে ব্যবহার করা হয় না।
-   - Scaffold-কে home হিসেবে গ্রহণ করে,-appBar / body / floatingActionButton প্রভৃতি প্রদান করে।
+   - সাধারণত MaterialApp অ্যাপের root widget হিসেবে থাকে, তবে Flutter-এর widget tree-তে এটি অন্য widget-এর child হিসেবেও রাখা সম্ভব।
+   - home-এ যেকোনো Widget দেওয়া যায়; Scaffold ব্যবহার করলে appBar, body ও floatingActionButton-এর মতো অংশ সাজানো যায়।
 
 5. State Management:
    - MaterialApp নিজে কোনো স্টেট রক্ষণাবেক্ষণ করে না।
    - প্যারেন্ট রি-বিল্ড হলে whole app tree রিবিল্ড হয়।
 
 6. গুরুত্বপূর্ণ বিষয়:
-   - MaterialApp যেহেতু Material Design অavor, cuivretoninoApp এর বদলে ব্যবহার করি অ্যান্ড্রয়েড/ওয়েব/ডেস্কটপের জন্য।
+   - MaterialApp দিয়ে Android, iOS, web ও desktop-এ Material Design UI তৈরি করা যায়।
    - darkTheme এবং themeMode ব্যবহার করে লাইট/ডার্ক মোড تبدিল করা যায়।
-   - debugShowCheckedModeBanner false লিখলে ডিবগ রibera ব্যানার লুকায়ে যায়।
+   - debugShowCheckedModeBanner false লিখলে ডিবাগ লুকায়ে যায়।
 
 📌 শেখার লক্ষ্য (Learning Objectives):
    - MaterialApp কনস্ট্রাক্টরের গুরুত্বপূর্ণ প্যারামিটারগুলি শিখা।
    - theme, darkTheme, themeMode দিয়ে থিম কাস্টমাইজ করা।
    - routes / initialRoute দিয়ে নেভিগেশন সেটআপ করা।
-   - home に Scaffold যুক্ত করে পেজ কাঠামো তৈরি করা।
+   - home-এ Scaffold যুক্ত করে পেজ কাঠামো তৈরি করা।
 
 ================================================================================
 🇧🇩 3. MATERIALAPP – ALL PROPERTIES WITH DEFAULT VALUES
@@ -226,10 +226,6 @@ MaterialApp(
   // Default: null
   scrollBehavior: null,
 
-  // 29. builder (shortcut builder)
-  // Type: TransitionBuilder?
-  // Default: null
-  builder: null,
 );
 
 
@@ -268,9 +264,9 @@ ThemeData(
 
   // 6. useMaterial3
   // Type: bool
-  // Default: false
+  // Default: true (Flutter 3.16 and later)
   // Values: true, false
-  useMaterial3: false,
+  useMaterial3: true,
 
   // 7. scaffoldBackgroundColor
   // Type: Color?
@@ -318,7 +314,7 @@ ThemeData(
   outlinedButtonTheme: null,
 
   // 16. dialogTheme
-  // Type: DialogTheme?
+  // Type: DialogThemeData?
   // Default: null
   dialogTheme: null,
 
@@ -328,12 +324,12 @@ ThemeData(
   dividerTheme: null,
 
   // 18. bottomAppBarTheme
-  // Type: BottomAppBarTheme?
+  // Type: BottomAppBarThemeData?
   // Default: null
   bottomAppBarTheme: null,
 
   // 19. cardTheme
-  // Type: CardTheme?
+  // Type: CardThemeData?
   // Default: null
   cardTheme: null,
 
