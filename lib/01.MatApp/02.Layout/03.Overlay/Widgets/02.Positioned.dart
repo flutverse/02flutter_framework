@@ -71,8 +71,8 @@ class RootApp extends StatelessWidget {
    - Positioned শুধুমাত্র Stack- এর ভিতরে ব্যবহার করা যায়।
 
 5. State Management:
-   - Positioned একটি StatelessWidget (যদি child-ও Stateless হলে)।
-   - Positioned নিজে কোনো state রাখে না।
+   - Positioned নিজে StatefulWidget বা StatelessWidget নয়; এটি একটি
+     ParentDataWidget। এটি নিজস্ব mutable state পরিচালনা করে।
 
 6. গুরুত্বপূর্ণ বিষয়:
    - Positioned শুধুমাত্র Stack widget- এর ভিতরে ব্যবহার করা যাবে।
