@@ -56,15 +56,15 @@ class RootApp extends StatelessWidget {
 📌 MainAxisSize-এর মূল কাজ ও ভূমিকা:
 1. উদ্দেশ্য:
    - MainAxisSize একটি enum যা নির্ধারণ করে Row/Column তার main axis-এ
-     কতটা জায়গা নেবে।
+     parent constraints-এর মধ্যে কতটা জায়গা নেওয়ার চেষ্টা করবে।
 
 2. প্যারামিটার ম্যাপিং:
-   - mainAxisSize: MainAxisSize.max  → সব available space নেয় (default)
-   - mainAxisSize: MainAxisSize.min  → children-এর মোট size অনুযায়ী ছোট হয়
+   - mainAxisSize: MainAxisSize.max → main axis-এ parent constraints যতটুকু অনুমতি দেয়, ততটুকু জায়গা নেয় (default)।
+   - mainAxisSize: MainAxisSize.min → children-এর প্রয়োজনীয় জায়গা অনুযায়ী যতটা সম্ভব ছোট হয়, তবে parent constraints মানতে হয়।
 
 3. মানগুলো:
-   - MainAxisSize.max : Row/Column পুরো available main-axis space নেয়
-   - MainAxisSize.min : শুধু children-এর প্রয়োজনীয় space নেয়
+   - MainAxisSize.max: main axis-এ সর্বোচ্চ অনুমোদিত extent নেয়।
+   - MainAxisSize.min: children-এর প্রয়োজনীয় extent নেয়, যতক্ষণ তা parent constraints-এর সঙ্গে সামঞ্জস্যপূর্ণ।
 
 ================================================================================
 */
@@ -74,7 +74,7 @@ class RootApp extends StatelessWidget {
 MainAxisSize – ALL VALUES WITH DEFAULTS
 ================================================================================
 enum MainAxisSize {
-  max,  // default for Row/Column
+  max,  // default for Row and Column
   min,
 }
 
@@ -82,7 +82,7 @@ Usage in Row/Column:
   mainAxisSize: MainAxisSize.max   // default
   mainAxisSize: MainAxisSize.min
 
-Note: Default value in Row/Column constructor is MainAxisSize.max.
+Note: Row and Column default to MainAxisSize.max. Constraints can limit the actual size.
 ================================================================================
 */
 
@@ -99,7 +99,8 @@ EXTRA LEARNING (ADDITIONAL PRACTICE)
    - MainAxisAlignment, CrossAxisAlignment
 
 3. Practice tasks:
-   - একটি Row-এ mainAxisSize: min দিয়ে children center-এ রাখুন
+   - একই bounded parent-এর মধ্যে MainAxisSize.max ও min তুলনা করুন।
+   - MainAxisSize.min দিয়ে Row-এর children center-এ রাখুন
    - max vs min-এর visual difference দেখুন
    - Column-এ verticalDirection সহ MainAxisSize পরীক্ষা করুন
 ================================================================================
@@ -121,18 +122,8 @@ EXTRA LEARNING (ADDITIONAL PRACTICE)
    - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
 
 2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
    - `mainAxisAlignment`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
    - `mainAxisSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Column`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Note`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
 
 3. প্রধান বৈশিষ্ট্য (Key Features):
    - API / configuration বোঝা
@@ -166,20 +157,9 @@ EXTRA LEARNING (ADDITIONAL PRACTICE)
 ================================================================================
 
 MainAxisSize:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. mainAxisAlignment: এই ফাইলে ব্যবহৃত named argument
-  // 6. mainAxisSize: এই ফাইলে ব্যবহৃত named argument
-  // 7. width: এই ফাইলে ব্যবহৃত named argument
-  // 8. height: এই ফাইলে ব্যবহৃত named argument
-  // 9. color: এই ফাইলে ব্যবহৃত named argument
-  // 10. Widget: এই ফাইলে ব্যবহৃত named argument
-  // 11. Column: এই ফাইলে ব্যবহৃত named argument
-  // 12. Note: এই ফাইলে ব্যবহৃত named argument
-  // 13. dynamically: এই ফাইলে ব্যবহৃত named argument
-  // 14. widgets: এই ফাইলে ব্যবহৃত named argument
+  // MainAxisSize is an enum used by Flex, Row, and Column.
+  // Values: MainAxisSize.max and MainAxisSize.min.
+  // Related layout settings: MainAxisAlignment and BoxConstraints.
 
   // নোট:
   // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
@@ -191,12 +171,9 @@ MainAxisSize:
 🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+প্রাসঙ্গিক configuration:
+  // MainAxisSize-এর সঙ্গে Flex, Row, Column এবং MainAxisAlignment ব্যবহার করা হয়。
+  // BoxConstraints parent-এর অনুমোদিত width/height সীমা নির্ধারণ করে।
 
 ================================================================================
 🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
@@ -219,7 +196,7 @@ MainAxisSize:
    - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
 
 📌 G. Important Related Widgets / APIs:
-   - MainAxisSize, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
+   - Row, Column, Flex, MainAxisAlignment, BoxConstraints
    - Padding
    - SizedBox
    - Center
