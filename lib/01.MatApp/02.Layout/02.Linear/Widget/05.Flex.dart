@@ -167,8 +167,8 @@ Cross Axis:
 
 1. direction
    - Controls horizontal or vertical arrangement.
-   - Axis.horizontal: Left to right (depending on text direction).
-   - Axis.vertical: Top to bottom.
+   - Axis.horizontal: follows textDirection (LTR or RTL).
+   - Axis.vertical: follows verticalDirection.
 
 2. children
    - Holds multiple child widgets.
@@ -193,7 +193,9 @@ Cross Axis:
    - Defines the text baseline for baseline alignment.
 
 9. spacing
-   - Adds fixed space between adjacent children.
+   - Adds a fixed logical-pixel gap between adjacent children.
+   - Available only in Flutter SDK versions that include this parameter;
+     check the project's minimum SDK version.
 
 ================================================================
 5. ALL FLEX PROPERTIES WITH DEFAULT VALUES
@@ -276,7 +278,8 @@ Property Details:
 10. spacing
     Type: double
     Default: 0.0
-    Purpose: Adds fixed spacing between adjacent children.
+    Purpose: Adds a fixed logical-pixel gap between adjacent children.
+    SDK: Confirm that the project's Flutter version supports this parameter.
 
 ================================================================
 6. EXTRA LEARNING — ADDITIONAL PRACTICE
@@ -320,7 +323,8 @@ Flex(
   ],
 )
 
-Controls spacing and alignment along the main axis.
+Distributes free main-axis space between and around children,
+when the parent provides extra main-axis space.
 
 D. FLEX WITH CROSSAXISALIGNMENT
 
@@ -380,8 +384,8 @@ Flex(
   ],
 )
 
-Flex takes only the space required by its children,
-subject to its parent's constraints.
+Flex attempts to use the space required by its children,
+subject to the constraints imposed by its parent.
 
 ================================================================
 7. DIFFERENCE BETWEEN ROW, COLUMN AND FLEX
@@ -440,16 +444,20 @@ main-axis space.
 3. OVERFLOW
 
 Flex does not automatically scroll or wrap children.
-
-If children require more space than available,
+If non-flex children exceed the available main-axis space,
 a RenderFlex overflow can occur.
 
-Possible solutions:
+Possible approaches depend on the cause:
 
-  - Expanded
-  - Flexible
-  - SingleChildScrollView
-  - Wrap (when children should move to another line)
+  - Use Expanded or Flexible when children can share a finite,
+    bounded main-axis space and can adapt to the allocated size.
+  - Use SingleChildScrollView when content should remain at
+    its natural size and be scrollable.
+  - Use Wrap when children should move to another run.
+  - Reduce fixed child sizes or spacing when appropriate.
+
+Expanded/Flexible do not fix every overflow; flex children also
+require finite main-axis space.
 
 ================================================================
 9. RELATED WIDGETS AND CLASSES
