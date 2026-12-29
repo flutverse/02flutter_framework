@@ -16,10 +16,10 @@ class RootApp extends StatelessWidget {
         title: const Text('04.Flexible Practice'),
         // 🏷️ backgroundColor: the background color of the app bar.
         // 🔹 Type: Color?   📋 Default: null   Values: any Color (e.g., Colors.deepPurple)
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: Colors.teal,
         // 🏷️ foregroundColor: the color of icons and text in the app bar.
         // 🔹 Type: Color?   📋 Default: null   Values: any Color (e.g., Colors.white)
-        foregroundColor: Colors.white,
+        
       ),
       body: Center(
         child: Row(
@@ -63,10 +63,10 @@ class RootApp extends StatelessWidget {
    - child: Flexible-এর ভেতরে রাখা যাবে(widget)।
 
 3. প্রধান বৈশিষ্ট্য (Key Features):
-   - Flexible sizing
+   - Flex-factor-based space allocation
    - Tight or loose fit option
-   - Works with Row, Column, Flex
-   - Expanded-এর চেয়ে flexible (শুধু tight fit নয়)
+   - Works as a child of Row, Column, or Flex
+   - Expanded হলো Flexible-এর tight-fit ব্যবহার
 
 4. Child Relationship:
    - Flexible একটি SingleChildRenderObjectWidget।
@@ -81,7 +81,7 @@ class RootApp extends StatelessWidget {
 6. গুরুত্বপূর্ণ বিষয়:
    - Flexible শুধু Row, Column, বা Flex-এর ভেতরে ব্যবহার করা যায়।
    - flex এর মান অবশ্যই শূন্য-er বেশি হতে হবে।
-   - fit এর default হলো FlexFit.loose (Expanded-এর default tight থেকে আলাদা)।
+   - fit-এর default হলো FlexFit.loose; Expanded ব্যবহার করে FlexFit.tight পাওয়া যায়।
    - Flexible-এর child-টি বাধ্যতামূলক (required)।
 
 📌 শেখার লক্ষ্য (Learning Objectives):
@@ -107,7 +107,7 @@ Flexible({
   // 2. flex
   // Type: int
   // Default: 1
-  // Values: any positive int (> 0)
+  // Values: any non-negative int (>= 0)
   int flex = 1,
 
   // 3. fit
@@ -134,8 +134,8 @@ Flexible-এর Companion Class হলো FlexFit। FlexFit হলো একট
 FlexFit Enum Values:
    // Type: FlexFit
    // Values:
-   - FlexFit.tight: child-টিকে উপলব্ধ জায়গার ভেতর tightly fit করে (ইচ্ছা অনুযায়ী ছোট বা বড় হতে দেয় না)।
-   - FlexFit.loose: child-টিকে উপলব্ধ জায়গার ভেতর loosely fit করে (ইচ্ছা অনুযায়ী ছোট বা বড় হতে দেয়)।
+   - FlexFit.tight: child-কে বরাদ্দ main-axis space পুরোটা নিতে বাধ্য করে।
+   - FlexFit.loose: child-কে বরাদ্দ space-এর সর্বোচ্চ সীমা দেয়; child চাইলে ছোট হতে পারে।
 
 নোট: FlexFit এর কোনো constructor নেই, এটি একটি Enum। তাই এখানে Default Value column প্রযোজ্য নয়।
 Flexible-এ fit এর default হলো FlexFit.loose।
@@ -147,7 +147,7 @@ Flexible-এ fit এর default হলো FlexFit.loose।
 ================================================================================
 
 🔸 Related Widgets:
-   - Expanded: Flexible space-কে flex factor অনুযায়ী ভাগ করে (Flexible-এর সাব ক্লাস)।
+   - Expanded: Flexible-এর subclass; FlexFit.tight ব্যবহার করে।
    - Row: horizontal layout যেখানে Flexible ব্যবহার করা যায়।
    - Column: vertical layout যেখানে Flexible ব্যবহার করা যায়।
    - Flex: direction অনুযায়ী Row বা Column তৈরি করে।
@@ -177,6 +177,6 @@ Row(
    5. Flexible ব্যবহার করে একটি Responsive gallery বanao।
 
 🔸 Key Takeaway:
-   Flexible হলো Row/Column/Flex-এ flexible space বণ্টনের widget।
-   Expanded হলো Flexible এর সাব ক্লাস, কিন্তু Flexible-এ fit default loose।
+   Flexible হলো Flex-এর child-এর জন্য flex ও fit parent data নির্ধারণ করে।
+   Expanded হলো Flexible-এর subclass, যার fit হলো FlexFit.tight।
 */
