@@ -96,7 +96,7 @@ class ContainerPracticeApp extends StatelessWidget {
 
 6. গুরুত্বপূর্ণ বিষয়:
    - width ও height না দিলে Container child মোতাবেক সাইজ নেয়।
-   - padding এবং margin Diam差別 করতে হয়।
+   - padding এবং margin এর পার্থক্য করতে হয়।
    - decoration ব্যবহার করলে color প্যারামিটার ব্যবহার করা যায় না (BoxDecoration এর ভেতর color দিয়ে দিন)।
 
 📌 শেখার লক্ষ্য (Learning Objectives):
