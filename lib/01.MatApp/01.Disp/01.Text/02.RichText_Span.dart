@@ -141,7 +141,7 @@ class RichTextPracticeApp extends StatelessWidget {
 
    RichText:
    - এটি একটি Widget।
-   - এটি একটি Leaf Widget।
+   - এটি একটি Leaf Widget (নিজে অন্য Widget-কে child হিসেবে ধারণ করে না)।
    - এর নিজস্ব child parameter নেই।
    - এর text parameter-এর মাধ্যমে InlineSpan গ্রহণ করে।
 
@@ -157,8 +157,8 @@ class RichTextPracticeApp extends StatelessWidget {
    - Parent Widget-এর State পরিবর্তনের মাধ্যমে Text এবং Style পরিবর্তন করা যায়।
 
 6. Style Inheritance:
-   - Parent TextSpan-এর Style Child TextSpan-এ Inherit হয়।
-   - Child-এর নিজস্ব Style থাকলে সেটি Parent Style-এর সংশ্লিষ্ট বৈশিষ্ট্য Override করে।
+   - Parent TextSpan-এর Style child TextSpan-এ inherit হয়; child-এর নিজস্ব style parent-এর সংশ্লিষ্ট বৈশিষ্ট্য override করে।
+
 
 7. গুরুত্বপূর্ণ পার্থক্য:
 
@@ -360,15 +360,15 @@ TextStyle(
 
   // 4. fontWeight
   // Type: FontWeight?
-  // Default: FontWeight.w400
+  // Default: null
   // Values: w100..w900, normal, bold
-  fontWeight: FontWeight.normal,
+  fontWeight: null,
 
   // 5. fontStyle
   // Type: FontStyle?
-  // Default: FontStyle.normal
+  // Default: null
   // Values: FontStyle.normal, FontStyle.italic
-  fontStyle: FontStyle.normal,
+  fontStyle: null,
 
   // 6. letterSpacing
   // Type: double?
@@ -393,9 +393,9 @@ TextStyle(
 
   // 10. decoration
   // Type: TextDecoration?
-  // Default: TextDecoration.none
+  // Default: null
   // Values: none, underline, overline, lineThrough, combine([...])
-  decoration: TextDecoration.none,
+  decoration: null,
 
   // 11. decorationColor
   // Type: Color?
@@ -404,9 +404,9 @@ TextStyle(
 
   // 12. decorationStyle
   // Type: TextDecorationStyle?
-  // Default: TextDecorationStyle.solid
+  // Default: null
   // Values: solid, double, dotted, dashed, wavy
-  decorationStyle: TextDecorationStyle.solid,
+  decorationStyle: null,
 
   // 13. decorationThickness
   // Type: double?
@@ -508,18 +508,52 @@ RichText(
 
 📌 C. TextSpan with Tap Interaction
 
-RichText(
-  text: TextSpan(
-    children: [
-      const TextSpan(text: 'Visit '),
-      TextSpan(
-        text: 'Google',
-        style: const TextStyle(color: Colors.blue, decoration: TextDecoration.underline),
-        recognizer: TapGestureRecognizer()..onTap = () {},
+// A GestureRecognizer must be disposed by the widget that creates it.
+class ClickableRichText extends StatefulWidget {
+  const ClickableRichText({super.key});
+
+  @override
+  State<ClickableRichText> createState() => _ClickableRichTextState();
+}
+
+class _ClickableRichTextState extends State<ClickableRichText> {
+  late final TapGestureRecognizer _recognizer;
+
+  @override
+  void initState() {
+    super.initState();
+    _recognizer = TapGestureRecognizer()..onTap = _handleTap;
+  }
+
+  void _handleTap() {
+    // Handle the tap.
+  }
+
+  @override
+  void dispose() {
+    _recognizer.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return RichText(
+      text: TextSpan(
+        children: [
+          const TextSpan(text: 'Visit '),
+          TextSpan(
+            text: 'Google',
+            style: const TextStyle(
+              color: Colors.blue,
+              decoration: TextDecoration.underline,
+            ),
+            recognizer: _recognizer,
+          ),
+        ],
       ),
-    ],
-  ),
-);
+    );
+  }
+}
 
 📌 D. WidgetSpan (embed Icon in RichText)
 
