@@ -53,6 +53,7 @@ class ImageIconPracticeApp extends StatelessWidget {
    - size: double? - আকার (IconTheme থেকে inherit).
    - color: Color? - Tint রঙ (IconTheme থেকে inherit).
    - semanticLabel: String? - অ্যাক্সেসিবিলিটি লেবেল।
+   - useOriginalColors: bool - ছবির আসল রং অপরিবর্তিত রাখে (default: false)।
 
 3. প্রধান বৈশিষ্ট্য (Key Features):
    - Asset Image Icon
@@ -108,14 +109,21 @@ ImageIcon(
   // Type: String?
   // Default: null
   semanticLabel: null,
+
+  // 5. useOriginalColors
+  // Type: bool
+  // Default: false
+  // Note: Cannot be true when color is provided.
+  useOriginalColors: false,
 );
 
 
 ================================================================================
-🇧🇩 4. IMAGEPROVIDER – ALL MAIN PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4. IMAGEPROVIDER – COMMON TYPES
 ================================================================================
 
-// ImageProvider implementations:
+// ImageProvider is an abstract class, not a widget.
+// These are common ImageProvider implementations:
 //
 // 1. AssetImage
 //    - Loads images from application assets (pubspec.yaml assets).
@@ -128,10 +136,13 @@ ImageIcon(
 // 3. FileImage
 //    - Loads images from local file path.
 //    FileImage(File('icon.png'))
+//    Requires: import 'dart:io';
+//    Note: dart:io FileImage is not supported on Flutter Web.
 //
 // 4. MemoryImage
 //    - Loads from Uint8List bytes in memory.
-//    MemoryImage(Uint8List from dart:typed_data)
+//    MemoryImage(imageBytes) // imageBytes is a Uint8List.
+//    Requires: import 'dart:typed_data';
 //
 // 5. ResizeImage
 //    - Resizes an ImageProvider.
@@ -162,6 +173,7 @@ ImageIcon(
 
 📌 C. File ImageIcon
 
+// Requires: import 'dart:io'; (not supported on Flutter Web)
 ImageIcon(
   FileImage(File('icon.png')),
   size: 50,
