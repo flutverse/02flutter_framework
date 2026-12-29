@@ -72,7 +72,7 @@ class ContainerPracticeApp extends StatelessWidget {
    - width ও height: Container-এর সীমাবদ্ধতা নির্ধারণ করে।
    - padding: ভেতরের জায়গা (inner space) নিয়ন্ত্রণ করে।
    - margin: বাইরের জায়গা (outer space) নিয়ন্ত্রণ করে।
-   - alignment: Child Widgetের’intérieur অবস্থান নির্ধারণ করে।
+   - alignment: Child Widget-এর অবস্থান নির্ধারণ করে।
    - decoration: রঙ, বর্ডার, বর্ডার রেডিয়াস, বক্স শ্যাডো সহ সজ্জা করে।
    - child: মধ্যে থাকা Widget-কে ধরে রাখে।
 
@@ -85,7 +85,7 @@ class ContainerPracticeApp extends StatelessWidget {
    - Constrained Size
 
 4. Child Relationship:
-   - Container একটি SingleChildRenderObjectWidget।
+   - Container একটি StatelessWidget, যা একাধিক layout ও painting widget একত্র করে।
    - এর একটি child প্যারামিটার থাকে।
    - Child optional এবং nullable।
 
@@ -119,7 +119,7 @@ Container(
 
   // 2. alignment
   // Type: AlignmentGeometry?
-  // Default: null (defaults to Alignment.center if decoration is set, otherwise Alignment.topLeft)
+  // Default: null (no alignment wrapper is added unless alignment is supplied)
   // Values: Alignment.center, Alignment.topLeft, Alignment.bottomRight, FractionalOffset, etc.
   alignment: null,
 
@@ -132,7 +132,8 @@ Container(
   // 4. color
   // Type: Color?
   // Default: null
-  // Deprecated: Use decoration property instead with BoxDecoration(color: ...)
+  // Cannot be used together with decoration.
+  // Use decoration: BoxDecoration(color: ...) when decoration is also needed.
   color: null,
 
   // 5. decoration
@@ -177,13 +178,23 @@ Container(
   // Values: Matrix4.identity(), Matrix4.rotationZ(), Matrix4.translationValues(), etc.
   transform: null,
 
-  // 12. child
+  // 12. transformAlignment
+  // Type: AlignmentGeometry?
+  // Default: null
+  transformAlignment: null,
+
+  // 13. isAntiAlias
+  // Type: bool
+  // Default: true
+  isAntiAlias: true,
+
+  // 14. child
   // Type: Widget?
   // Default: null
   // Values: Any Widget
   child: null,
 
-  // 13. clipBehavior
+  // 15. clipBehavior
   // Type: Clip?
   // Default: Clip.none
   // Values: Clip.none, Clip.hardEdge, Clip.antiAlias, Clip.antiAliasWithSaveLayer
@@ -234,9 +245,9 @@ BoxDecoration(
 
   // 7. backgroundBlendMode
   // Type: BlendMode?
-  // Default: BlendMode.srcOver
+  // Default: null (paints using the normal srcOver blend mode)
   // Values: BlendMode.srcOver, BlendMode.dstIn, BlendMode.multiply, etc.
-  backgroundBlendMode: BlendMode.srcOver,
+  backgroundBlendMode: null,
 
   // 8. shape
   // Type: BoxShape?
@@ -244,11 +255,6 @@ BoxDecoration(
   // Values: BoxShape.rectangle, BoxShape.circle
   shape: BoxShape.rectangle,
 
-  // 9. position
-  // Type: DecorationPosition?
-  // Default: DecorationPosition.background
-  // Values: DecorationPosition.background, DecorationPosition.foreground
-  position: DecorationPosition.background,
 );
 */
 /*
