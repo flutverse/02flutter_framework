@@ -11,7 +11,7 @@ class TableRowPracticeApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('TableRow Widget Practice')),
-        body: Center(
+        body: const Center(
           child: Table(
             border: TableBorder.all(color: Colors.deepPurple),
             children: const [
@@ -47,13 +47,14 @@ class TableRowPracticeApp extends StatelessWidget {
 📌 TableRow-এর মূল কাজ ও ভূমিকা (Purpose & Role):
 
 1. উদ্দেশ্য (Purpose):
-   - Table-এর একটি row-তে সমান cell সাজানো।
+   - Table-এর জন্য একটি horizontal row configuration তৈরি করে; row-এর প্রতিটি
+     child একটি cell হিসেবে কাজ করে। TableRow নিজে Widget নয়।
 
 2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - children: row-এর cell Widget তালিকা।
+   - key: row-কে শনাক্ত করার LocalKey।
    - decoration: row-এর background decoration।
-   - key: Widget key।
-   - onEnter/onExit: pointer enter/exit callback।
+   - children: row-এর cell Widget তালিকা; default const empty list।
+   - onEnter এবং onExit TableRow-এর property নয়।
 
 ================================================================================
 🇧🇩 3. TABLEROW – ALL PROPERTIES WITH DEFAULT VALUES
@@ -61,9 +62,9 @@ class TableRowPracticeApp extends StatelessWidget {
 
 TableRow(
   // 1. key
-  // Type: Key?
+  // Type: LocalKey?
   // Default: null
-  // Values: Any Key object
+  // Values: LocalKey object
   key: null,
 
   // 2. decoration
@@ -76,19 +77,9 @@ TableRow(
   // Type: List<Widget>
   // Default: const <Widget>[]
   // Values: Any list of Widget
+  // Table-এর মধ্যে ব্যবহার করলে row খালি রাখা যাবে না।
+  // সব TableRow-তে সমান সংখ্যক child থাকতে হবে।
   children: const <Widget>[],
-
-  // 4. onEnter
-  // Type: PointerEnterEventListener?
-  // Default: null
-  // Values: (event) { ... }
-  onEnter: null,
-
-  // 5. onExit
-  // Type: PointerExitEventListener?
-  // Default: null
-  // Values: (event) { ... }
-  onExit: null,
 );
 
 ================================================================================
@@ -98,11 +89,12 @@ TableRow(
 // Table
 // - children: List<TableRow>
 // - columnWidths: Map<int, TableColumnWidth>?
-// - defaultColumnWidth: TableColumnWidth (default FlexColumnWidth(1.0))
+// - defaultColumnWidth: TableColumnWidth (default const FlexColumnWidth())
 // - textDirection: TextDirection?
 // - border: TableBorder?
 // - defaultVerticalAlignment: TableCellVerticalAlignment (default top)
-// - textBaseline: TextBaseline?
+// - textBaseline: TextBaseline? (required for baseline alignment)
+// - Every TableRow must contain the same number of children.
 
 // TableColumnWidth (abstract)
 // Implementations: FixedColumnWidth, FlexColumnWidth, FractionColumnWidth, IntrinsicColumnWidth, MaxColumnWidth, MinColumnWidth
@@ -112,9 +104,16 @@ TableRow(
 ================================================================================
 
 📌 A. TableRow with decoration
-TableRow(
-  decoration: BoxDecoration(color: Colors.grey.shade200),
-  children: const [Text('A'), Text('B')],
+Table(
+  children: const [
+    TableRow(
+      decoration: BoxDecoration(color: Color(0xFFEEEEEE)),
+      children: [Text('A'), Text('B')],
+    ),
+    TableRow(
+      children: [Text('C'), Text('D')],
+    ),
+  ],
 );
 
 📌 Important Related Widgets:
@@ -123,9 +122,9 @@ TableRow(
    - DataTable
 
 📌 H. Practice Tasks:
-   1. Create a TableRow with 3 cells.
+   1. Create a Table with a TableRow containing 3 cells.
    2. Add background decoration to a row.
-   3. Use onEnter/onExit for hover effects.
+   3. Keep the same number of cells in every row.
    4. Combine multiple TableRows in a Table.
 
 ================================================================================
