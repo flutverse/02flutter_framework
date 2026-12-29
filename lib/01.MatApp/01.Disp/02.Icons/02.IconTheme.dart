@@ -70,7 +70,7 @@ class IconThemePracticeApp extends StatelessWidget {
    - data (required): IconThemeData - ডিফল্ট আইকন স্টাইল।
    - child (required): সিঙ্গেল চাইল্ড উইজেট (সাধারণত Row/Column containing Icons)।
    - IconThemeData.size / color / opacity / shadows: থিম প্যারামিটার।
-   - IconTheme.of(context): বর্তমান থিম ডাটা পুনরুদ্ধার।
+   - IconTheme.of(context): বর্তমান effective IconThemeData পুনরুদ্ধার করে; অনুপস্থিত মানগুলো fallback values দিয়ে পূরণ হতে পারে।
 
 3. প্রধান বৈশিষ্ট্য (Key Features):
    - Icon Style Inheritance
@@ -84,15 +84,16 @@ class IconThemePracticeApp extends StatelessWidget {
    - child Property-তে একটি Widget গ্রহণ করে।
    - Descendant Icon Widgets IconThemeData থেকে Style পায়।
 
-5. State Management:
-   - IconTheme একটি StatelessWidget।
-   - নিজে StatefulWidget নয়।
-   - Parent rebuild হলে Theme পরিবর্তন হতে পারে।
+5. Widget Type and Updates:
+   - IconTheme হলো InheritedTheme (InheritedWidget-এর একটি ধরন)।
+   - এটি descendant Icon Widgets-এ IconThemeData সরবরাহ করে।
+   - Theme data পরিবর্তিত হলে depend করা descendant Widgets-কে notify করে।
 
 6. গুরুত্বপূর্ণ বিষয়:
    - data Property Required।
    - data-এর Type হলো IconThemeData।
-   - Icon-এর নিজস্ব Property থাকলে তা Inherited Style Override করতে পারে।
+   - Icon-এর নিজস্ব Property থাকলে তা সংশ্লিষ্ট inherited value-কে অগ্রাধিকার দেয়।
+   - IconTheme.of(context) effective theme data ফেরত দেয়; raw input data-ই সবসময় ফেরত দেয় না।
    - IconTheme.of(context) দিয়ে বর্তমান IconThemeData পাওয়া যায়।
 
 📌 শেখার লক্ষ্য (Learning Objectives):
@@ -165,6 +166,12 @@ IconThemeData(
   // Type: List<Shadow>?
   // Default: null
   shadows: null,
+
+  // 9. applyTextScaling
+  // Type: bool?
+  // Default: null
+  // Icon-এর text scaling আচরণের default নির্ধারণ করে।
+  applyTextScaling: null,
 );
 
 
