@@ -17,7 +17,7 @@ class RootApp extends StatelessWidget {
       ),
       body: Center(
         child: Stack(
-          // 🏷️ alignment 🔹 Type: AlignmentDirectional | Default: AlignmentDirectional.topStart | Values: topStart, topCenter, topEnd, centerStart, center, centerEnd, bottomStart, bottomCenter, bottomEnd 📋 how unpositioned children are aligned
+          // 🏷️ alignment 🔹 Type: AlignmentGeometry | Default: AlignmentDirectional.topStart | Values: topStart, topCenter, topEnd, centerStart, center, centerEnd, bottomStart, bottomCenter, bottomEnd 📋 how unpositioned children are aligned
           alignment: AlignmentDirectional.center,
           // 🏷️ textDirection 🔹 Type: TextDirection? | Default: null | Values: TextDirection.ltr, TextDirection.rtl 📋 direction used to resolve AlignmentDirectional
           textDirection: null,
@@ -28,7 +28,7 @@ class RootApp extends StatelessWidget {
             Container(width: 90, height: 90, color: Colors.green),
           ],
           // 🏷️ clipBehavior 🔹 Type: Clip | Default: Clip.hardEdge | Values: Clip.none, Clip.hardEdge, Clip.antiAlias, Clip.antiAliasWithSaveLayer 📋 clips children whose geometry overflows the Stack
-          clipBehavior: Clip.none,
+          clipBehavior: Clip.hardEdge,
           // 🏷️ fit 🔹 Type: StackFit | Default: StackFit.loose | Values: StackFit.expand, StackFit.loose, StackFit.passthrough 📋 how non-positioned children are sized
           fit: StackFit.loose,
         ),
@@ -60,7 +60,8 @@ class RootApp extends StatelessWidget {
    - fit: non-positioned child-গুলো কীভাবে size নেবে (expand/loose/passthrough)।
 
 3. প্রধান বৈশিষ্ট্য (Key Features):
-   - Multiple children stacked vertically (overlapping)।
+   - Multiple children একটির ওপর আরেকটি paint হয়; children list-এর
+     প্রথম child নিচে এবং পরের child তার ওপর paint হয়।
    - Clipping behavior (optional)।
    - Fit options (expand, loose, passthrough)।
    - Positioned child সাপোর্ট করে।
@@ -71,8 +72,10 @@ class RootApp extends StatelessWidget {
    - Row, Column, Stack, Flex, Wrap, ListView, GridView-এর মতো layout widget-র child হিসেবে ব্যবহার করা যায়।
 
 5. State Management:
-   - Stack একটি StatelessWidget (যদি child-গুলোও Stateless হলে)।
-   - Stack নিজে কোনো state রাখে না, কিন্তু child-গুলো rebuild হলে Stack-ও rebuild হয়।
+   - Stack নিজে StatefulWidget বা StatelessWidget নয়; এটি একটি
+     MultiChildRenderObjectWidget, যা render object তৈরি করে।
+   - Stack নিজে mutable state পরিচালনা করে না; child widget-এর state
+     তাদের নিজস্ব widget implementation দ্বারা পরিচালিত হয়।
 
 6. গুরুত্বপূর্ণ বিষয়:
    - Stack-এর default alignment: AlignmentDirectional.topStart।
