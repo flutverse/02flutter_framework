@@ -249,7 +249,8 @@ class MainAxisAlignmentPracticeApp extends StatelessWidget {
 6. গুরুত্বপূর্ণ বিষয়:
    - Row-এ MainAxisAlignment.center দিলে চাইল্ডগুলো অনুভূমিকভাবে কেন্দ্রে আসবে।
    - Column-এ MainAxisAlignment.center দিলে চাইল্ডগুলো উল্লম্বভাবে কেন্দ্রে আসবে।
-   - Container বা SizedBox-এ height/width না দিলে spaceBetween/spaceAround কাজ করবেনা।
+   - Space alignment দৃশ্যমান হতে main axis-এ অতিরিক্ত খালি জায়গা থাকতে হবে।
+   - Row-তে সাধারণত সীমাবদ্ধ width এবং Column-এ সীমাবদ্ধ height প্রয়োজন; না হলে Flex তার main axis-এ যতটুকু জায়গা পায় ততটুকুই নেয়।
 
 📌 শেখার লক্ষ্য (Learning Objectives):
    - MainAxisAlignment-এর ৬টি enum value শিখা।
