@@ -1,289 +1,476 @@
-// File: 02.Column.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() {
+  runApp(const MyApp());
+}
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        // 🏷️ title: the primary text shown in the app bar.
-        // 🔹 Type: Widget   📋 Default: null   Values: any Widget (commonly Text)
-        title: const Text('02.Column Practice'),
-        // 🏷️ backgroundColor: the background color of the app bar.
-        // 🔹 Type: Color?   📋 Default: null   Values: any Color (e.g., Colors.deepPurple)
-        backgroundColor: Colors.deepPurple,
-        // 🏷️ foregroundColor: the color of icons and text in the app bar.
-        // 🔹 Type: Color?   📋 Default: null   Values: any Color (e.g., Colors.white)
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Column(
-          // 🏷️ key: uniquely identifies this widget in the widget tree.
-          // 🔹 Type: Key?   📋 Default: null   Values: any Key object or null
-          key: const Key('column-demo'),
-
-          // 🏷️ mainAxisAlignment: how children are placed along the main (vertical) axis.
-          // 🔹 Type: MainAxisAlignment   📋 Default: MainAxisAlignment.start
-          // 📋 Values: start, end, center, spaceBetween, spaceAround, spaceEvenly, stretch, justify
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-
-          // 🏷️ mainAxisSize: how much vertical space the Column should occupy.
-          // 🔹 Type: MainAxisSize   📋 Default: MainAxisSize.max
-          // 📋 Values: min, max, expand
-          mainAxisSize: MainAxisSize.max,
-
-          // 🏷️ crossAxisAlignment: how children are placed along the cross (horizontal) axis.
-          // 🔹 Type: CrossAxisAlignment   📋 Default: CrossAxisAlignment.center
-          // 📋 Values: start, end, center, stretch, baseline
-          crossAxisAlignment: CrossAxisAlignment.center,
-
-          // 🏷️ textDirection: direction in which text and children flow (LTR/RTL).
-          // 🔹 Type: TextDirection?   📋 Default: null (uses Directionality.of(context))
-          // 📋 Values: ltr, rtl
-          textDirection: TextDirection.ltr,
-
-          // 🏷️ verticalDirection: direction in which vertical children are laid out.
-          // 🔹 Type: VerticalDirection   📋 Default: VerticalDirection.down
-          // 📋 Values: down, up
-          verticalDirection: VerticalDirection.down,
-
-          // 🏷️ textBaseline: the baseline used when crossAxisAlignment is baseline.
-          // 🔹 Type: TextBaseline?   📋 Default: null
-          // 📋 Values: alphabetic, ideographic
-          textBaseline: TextBaseline.alphabetic,
-
-          // 🏷️ children: the widgets to display in the column.
-          // 🔹 Type: List<Widget>   📋 Default: const <Widget>[]   Values: any widgets
-          children: const <Widget>[
-            Text("Column"),
-            Icon(Icons.view_column),
-            Text("Children"),
-          ],
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text('Column Widget'),
+          backgroundColor: Colors.teal,
+        ),
+        body: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Container(
+                width: 100,
+                height: 60,
+                color: Colors.red,
+                child: const Center(child: Text('One')),
+              ),
+              Container(
+                width: 100,
+                height: 60,
+                color: Colors.green,
+                child: const Center(child: Text('Two')),
+              ),
+              Container(
+                width: 100,
+                height: 60,
+                color: Colors.blue,
+                child: const Center(child: Text('Three')),
+              ),
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
-================================================================================
-🇧🇩 2. লার্নিংউইজেট ফোকাসড ব্যাখ্যা (Learning Widget Focused Explanation: Column)
-================================================================================
+================================================================
+1. LEARNING WIDGET FOCUSED EXPLANATION
+================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Column ]
+Widget:
+  Column
 
-📌 Column-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+Category:
+  Multi-child Layout Widget (Flex Widget)
 
-1. উদ্দেশ্য (Purpose):
-   - vertical axis-এ child-গুলো সাজানোর জন্য একটি container।
-   - multiple child-কে vertical row-এ (top to bottom) সাজানোর সুযোগ দেয়।
-   - text direction এবং vertical alignment নিয়ন্ত্রণ করে।
+Purpose:
+  Column is used to arrange multiple widgets vertically,
+  from top to bottom.
 
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - mainAxisAlignment: column-এ child-গুলোর vertical placement নির্ধারণ করে।
-   - crossAxisAlignment: column-এ child-গুলোর horizontal placement নির্ধারণ করে।
-   - textDirection: text flow direction (ltr/rtl) নির্ধারণ করে।
-   - verticalDirection: column-এ child-গুলোর vertical flow direction (down/up) নির্ধারণ করে।
-   - mainAxisSize: child-গুলোর sizing behavior নির্ধারণ করে (max/ min/ expand)।
+Widget Hierarchy:
 
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - Vertical layout
-   - Flexible sizing
-   - Multiple children
-   - Text direction support
-   - Vertical alignment options
+MaterialApp
+ └── Scaffold
+      └── Center
+           └── Column
+                ├── Container
+                ├── Container
+                └── Container
 
-4. Child Relationship:
-   - Column একটি Flex sub-class widget।
-   - Column-এ একাধিক child parameter থাকে (List<Widget>)।
-   - Row, Column, Stack, Flex, Wrap, ListView, GridView-এর মতো layout widget-র child হিসেবে ব্যবহার করা যায়।
+Main Properties:
 
-5. State Management:
-   - Column একটি StatelessWidget (যদি child-গুলোও Stateless হলে)।
-   - Column-এ কোনো state রাখে না, কিন্তু child-গুলো rebuild হলে Column-ও rebuild হয়।
+1. children
+   - Holds multiple child widgets.
+   - Uses List<Widget>.
+   - Required positional parameter.
 
-6. গুরুত্বপূর্ণ বিষয়:
-   - mainAxisAlignment-এ spaceEvenly, spaceBetween, start, end, center, justify, stretch ইত্যাদি মান ব্যবহার করা যায়।
-   - crossAxisAlignment-এ start, center, end, stretch, fill, fillMax, fillMin ইত্যাদি মান ব্যবহার করা যায়।
-   - textDirection-এ ltr (left-to-right) অথবা rtl (right-to-left) ব্যবহার করা যায়।
-   - verticalDirection-এ down (top-to-bottom) অথবা up (bottom-to-top) ব্যবহার করা যায়।
-   - Column-এ textDirection এবং verticalDirection-এ যদি না দিলে default values ব্যবহার করা হয়।
+2. mainAxisAlignment
+   - Controls vertical positioning of children.
+   - Column's main axis is vertical.
 
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Column Constructor বুঝতে পারা।
-   - mainAxisAlignment ও crossAxisAlignment-এর ব্যবহার জানা।
-   - Column-এ child-গুলোর sizing এবং placement নিয়ন্ত্রণ করা।
-   - Column-এ textDirection ও verticalDirection-এর ব্যবহার জানা।
-   - বাস্তব Application-এ Column-এ child-গুলোর arrangement করা।
-*/
+3. crossAxisAlignment
+   - Controls horizontal positioning of children.
+   - Column's cross axis is horizontal.
 
-/*
-================================================================================
-🇧🇩 3. COLUMN – ALL PROPERTIES WITH DEFAULT VALUES
-================================================================================
+4. mainAxisSize
+   - Controls how much vertical space Column occupies.
+   - MainAxisSize.max: takes maximum available height.
+   - MainAxisSize.min: takes only required height.
+
+5. textDirection
+   - Controls horizontal direction for cross-axis alignment.
+   - TextDirection.ltr: left to right.
+   - TextDirection.rtl: right to left.
+
+6. verticalDirection
+   - Controls the vertical direction of the Column.
+   - VerticalDirection.down: top to bottom.
+   - VerticalDirection.up: bottom to top.
+
+7. spacing
+   - Adds fixed space between adjacent children.
+
+Important:
+  Column does not automatically scroll or wrap children.
+  If children require more vertical space than available,
+  a RenderFlex overflow can occur.
+
+================================================================
+2. MAIN AXIS AND CROSS AXIS
+================================================================
+
+For Column:
+
+Main Axis   = Vertical
+Cross Axis  = Horizontal
+
+Example:
+
+Column(
+  mainAxisAlignment: MainAxisAlignment.center,
+  crossAxisAlignment: CrossAxisAlignment.start,
+  children: [
+    Icon(Icons.home),
+    Text('Home'),
+  ],
+)
+
+mainAxisAlignment:
+  Controls vertical alignment.
+
+crossAxisAlignment:
+  Controls horizontal alignment.
+
+================================================================
+3. MAINAXISALIGNMENT OPTIONS
+================================================================
+
+MainAxisAlignment.start
+  Places children at the beginning of the main axis.
+  Normally, at the top.
+
+MainAxisAlignment.end
+  Places children at the end of the main axis.
+  Normally, at the bottom.
+
+MainAxisAlignment.center
+  Places children in the vertical center.
+
+MainAxisAlignment.spaceBetween
+  Places equal space between children.
+  No extra space at the beginning or end.
+
+MainAxisAlignment.spaceAround
+  Places equal space around each child.
+  Beginning and ending spaces are half of the
+  spaces between children.
+
+MainAxisAlignment.spaceEvenly
+  Places equal space between children and at both ends.
+
+Example:
+
+Column(
+  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+  children: [
+    Icon(Icons.home),
+    Icon(Icons.search),
+    Icon(Icons.person),
+  ],
+)
+
+================================================================
+4. CROSSAXISALIGNMENT OPTIONS
+================================================================
+
+CrossAxisAlignment.start
+  Aligns children at the start of the horizontal axis.
+  Normally, the left side in LTR direction.
+
+CrossAxisAlignment.end
+  Aligns children at the end of the horizontal axis.
+  Normally, the right side in LTR direction.
+
+CrossAxisAlignment.center
+  Aligns children horizontally in the center.
+
+CrossAxisAlignment.stretch
+  Stretches children to fill the available cross-axis width,
+  subject to their constraints.
+
+CrossAxisAlignment.baseline
+  Aligns children using their text baseline.
+  Requires textBaseline to be specified.
+
+Example:
+
+Column(
+  crossAxisAlignment: CrossAxisAlignment.start,
+  children: [
+    Text('Name'),
+    Text('Email'),
+    Text('Address'),
+  ],
+)
+
+================================================================
+5. ALL COLUMN PROPERTIES WITH DEFAULT VALUES
+================================================================
 
 Column({
-  // 1. key
-  // Type: Key?
-  // Default: null
-  // Values: any Key object or null
   Key? key,
 
-  // 2. mainAxisAlignment
-  // Type: MainAxisAlignment
-  // Default: MainAxisAlignment.start
-  // Values: start, end, center, spaceBetween, spaceAround, spaceEvenly, stretch, justify
-  MainAxisAlignment mainAxisAlignment = MainAxisAlignment.start,
+  MainAxisAlignment mainAxisAlignment =
+      MainAxisAlignment.start,
 
-  // 3. mainAxisSize
-  // Type: MainAxisSize
-  // Default: MainAxisSize.max
-  // Values: min, max, expand
-  MainAxisSize mainAxisSize = MainAxisSize.max,
+  MainAxisSize mainAxisSize =
+      MainAxisSize.max,
 
-  // 4. crossAxisAlignment
-  // Type: CrossAxisAlignment
-  // Default: CrossAxisAlignment.center
-  // Values: start, end, center, stretch, baseline
-  CrossAxisAlignment crossAxisAlignment = CrossAxisAlignment.center,
+  CrossAxisAlignment crossAxisAlignment =
+      CrossAxisAlignment.center,
 
-  // 5. textDirection
-  // Type: TextDirection?
-  // Default: null (uses Directionality.of(context))
-  // Values: ltr, rtl
   TextDirection? textDirection,
 
-  // 6. verticalDirection
-  // Type: VerticalDirection
-  // Default: VerticalDirection.down
-  // Values: down, up
-  VerticalDirection verticalDirection = VerticalDirection.down,
+  VerticalDirection verticalDirection =
+      VerticalDirection.down,
 
-  // 7. textBaseline
-  // Type: TextBaseline?
-  // Default: null
-  // Values: alphabetic, ideographic
   TextBaseline? textBaseline,
 
-  // 8. children
-  // Type: List<Widget>
-  // Default: const <Widget>[]
-  // Values: any list of Widgets
   List<Widget> children = const <Widget>[],
+
+  double spacing = 0.0,
 })
-*/
 
-/*
-================================================================================
-🇧🇩 4. FLEX – ALL MAIN PROPERTIES WITH DEFAULT VALUES (Companion Class of Column)
-================================================================================
+Property Details:
 
-Column-এর Companion Class হলো Flex। Flex হলো Row এবং Column-এরABASE Class।
-নিচে Flex-এVAILABLE সমস্ত মূল Property-র Type, Default, Values দেওয়া হলো।
+1. key
+   Type: Key?
+   Default: null
+   Purpose: Identifies the widget.
 
-Flex({
-  // 1. key
-  // Type: Key?
-  // Default: null
-  Key? key,
+2. mainAxisAlignment
+   Type: MainAxisAlignment
+   Default: MainAxisAlignment.start
+   Purpose: Controls vertical alignment.
 
-  // 2. direction (REQUIRED)
-  // Type: Axis
-  // Default: required (no default)
-  // Values: Axis.horizontal, Axis.vertical
-  required Axis direction,
+3. mainAxisSize
+   Type: MainAxisSize
+   Default: MainAxisSize.max
+   Purpose: Controls Column's vertical size.
 
-  // 3. mainAxisAlignment
-  // Type: MainAxisAlignment
-  // Default: MainAxisAlignment.start
-  // Values: start, end, center, spaceBetween, spaceAround, spaceEvenly, stretch, justify
-  MainAxisAlignment mainAxisAlignment = MainAxisAlignment.start,
+4. crossAxisAlignment
+   Type: CrossAxisAlignment
+   Default: CrossAxisAlignment.center
+   Purpose: Controls horizontal alignment.
 
-  // 4. mainAxisSize
-  // Type: MainAxisSize
-  // Default: MainAxisSize.max
-  // Values: min, max, expand
-  MainAxisSize mainAxisSize = MainAxisSize.max,
+5. textDirection
+   Type: TextDirection?
+   Default: null
+   Purpose: Controls horizontal direction.
+   If null, direction is inherited from Directionality.
 
-  // 5. crossAxisAlignment
-  // Type: CrossAxisAlignment
-  // Default: CrossAxisAlignment.center
-  // Values: start, end, center, stretch, baseline
-  CrossAxisAlignment crossAxisAlignment = CrossAxisAlignment.center,
+6. verticalDirection
+   Type: VerticalDirection
+   Default: VerticalDirection.down
+   Purpose: Controls vertical direction.
 
-  // 6. textDirection
-  // Type: TextDirection?
-  // Default: null (uses Directionality.of(context))
-  // Values: ltr, rtl
-  TextDirection? textDirection,
+7. textBaseline
+   Type: TextBaseline?
+   Default: null
+   Purpose: Defines the baseline for baseline alignment.
 
-  // 7. verticalDirection
-  // Type: VerticalDirection
-  // Default: VerticalDirection.down
-  // Values: down, up
-  VerticalDirection verticalDirection = VerticalDirection.down,
+8. children
+   Type: List<Widget>
+   Default: const <Widget>[]
+   Purpose: Contains child widgets.
 
-  // 8. textBaseline
-  // Type: TextBaseline?
-  // Default: null
-  // Values: alphabetic, ideographic
-  TextBaseline? textBaseline,
+9. spacing
+   Type: double
+   Default: 0.0
+   Purpose: Adds fixed spacing between adjacent children.
 
-  // 9. children
-  // Type: List<Widget>
-  // Default: const <Widget>[]
-  // Values: any list of Widgets
-  List<Widget> children = const <Widget>[],
-})
-*/
+================================================================
+6. EXTRA LEARNING — ADDITIONAL PRACTICE
+================================================================
 
-/*
-================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
+A. COLUMN WITH ICON AND TEXT
 
-🔸 Related Widgets:
-   - Row: horizontal axis-এ child সাজায় (Column-এর সমতল রূপ)।
-   - Flex: direction অনুযায়ী Row বা Column তৈরি করে।
-   - Expanded: Flexible space-কে flex factor অনুযায়ী ভাগ করে।
-   - Flexible: child-কে loose বা tight fit দেয়।
-   - Spacer: flexible empty space দিয়ে child-এর মাঝে gap তৈরি করে।
-   - Wrap: child-গুলো wrap করলে নতুন লাইনে চলে যায়।
-
-🔸 Practice Snippet 1 – Column with Expanded:
 Column(
-  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  children: const <Widget>[
-    Expanded(flex: 2, child: Container(height: 80, color: Colors.blue)),
-    Expanded(flex: 1, child: Container(height: 80, color: Colors.orange)),
+  children: [
+    Icon(Icons.person, color: Colors.teal, size: 40),
+    SizedBox(height: 8),
+    Text('User Profile'),
   ],
 )
 
-🔸 Practice Snippet 2 – Column with Spacer:
+B. COLUMN WITH EXPANDED
+
 Column(
-  children: const <Widget>[
-    Spacer(flex: 1),
-    Text("Top"),
-    Spacer(flex: 2),
-    Text("Middle"),
-    Spacer(flex: 1),
+  children: [
+    Expanded(
+      child: Container(
+        width: double.infinity,
+        color: Colors.teal,
+        child: Center(child: Text('Top')),
+      ),
+    ),
+    Expanded(
+      child: Container(
+        width: double.infinity,
+        color: Colors.orange,
+        child: Center(child: Text('Bottom')),
+      ),
+    ),
   ],
 )
 
-🔸 Practice Tasks:
-   1. Column তৈরি করে mainAxisAlignment: spaceBetween দিয়ে তিনটি Text সাজান।
-   2. Column-এ crossAxisAlignment: stretch দিয়ে সব(child)-কে পুরো width-এ ছড়িয়ে দাও।
-   3. Column-এ textDirection: rtl দিয়ে RTL layout চেষ্টা করো।
-   4. Column-এ Expanded ব্যবহার করে দুইটি Container-এর Ratio 2:1 করে দেখাও।
-   5. Column-এ Spacer ব্যবহার করে middle-এ gap তৈরি করো।
+Expanded divides the available vertical space
+among its children according to flex.
 
-🔸 Key Takeaway:
-   Column হলো vertical layout widget যা Flex ক্লাসের উপর ভিত্তি করে তৈরি।
-   mainAxisAlignment এবং crossAxisAlignment এর সাহায্যে child placement নিয়ন্ত্রণ করা যায়।
+C. COLUMN WITH FLEXIBLE
+
+Column(
+  children: [
+    Flexible(
+      child: Container(
+        width: double.infinity,
+        height: 100,
+        color: Colors.teal,
+        child: Text('Flexible Widget'),
+      ),
+    ),
+    Container(
+      width: double.infinity,
+      height: 80,
+      color: Colors.orange,
+    ),
+  ],
+)
+
+Flexible allows a child to use available Flex space
+without necessarily forcing it to fill all that space.
+
+D. COLUMN WITH MAINAXISSIZE.MIN
+
+Column(
+  mainAxisSize: MainAxisSize.min,
+  children: [
+    Icon(Icons.home),
+    Text('Home'),
+  ],
+)
+
+Column takes only the space required by its children,
+subject to its parent's constraints.
+
+E. COLUMN WITH SPACING
+
+Column(
+  spacing: 12,
+  children: [
+    Text('First'),
+    Text('Second'),
+    Text('Third'),
+  ],
+)
+
+Adds 12 logical pixels between adjacent children.
+
+F. COLUMN OVERFLOW EXAMPLE
+
+Column(
+  children: [
+    Container(height: 300, color: Colors.red),
+    Container(height: 300, color: Colors.green),
+    Container(height: 300, color: Colors.blue),
+  ],
+)
+
+If the available height is less than the total required
+height, Column may show a yellow-and-black overflow warning.
+
+Possible solutions:
+
+1. Use Expanded.
+2. Use Flexible.
+3. Use SingleChildScrollView.
+4. Use ListView for a scrollable list of children.
+
+G. COLUMN WITH SINGLECHILDSCROLLVIEW
+
+SingleChildScrollView(
+  child: Column(
+    children: [
+      Container(height: 300, color: Colors.red),
+      Container(height: 300, color: Colors.green),
+      Container(height: 300, color: Colors.blue),
+    ],
+  ),
+)
+
+Allows the Column content to scroll vertically
+when it exceeds the available height.
+
+================================================================
+7. RELATED WIDGETS
+================================================================
+
+1. Row
+   Arranges children horizontally.
+
+2. Wrap
+   Arranges children horizontally or vertically and
+   moves them to another line when space runs out.
+
+3. Expanded
+   Makes a child fill available space along a Flex axis.
+
+4. Flexible
+   Allows a child to occupy available Flex space.
+
+5. Spacer
+   Creates flexible empty space between children.
+
+6. SizedBox
+   Creates fixed width or height spacing.
+
+7. SingleChildScrollView
+   Makes a single child scrollable.
+
+8. ListView
+   Displays a scrollable list of widgets.
+
+9. MainAxisAlignment
+   Controls main-axis alignment.
+
+10. CrossAxisAlignment
+    Controls cross-axis alignment.
+
+================================================================
+8. DIFFERENCE BETWEEN ROW AND COLUMN
+================================================================
+
+Row:
+  Main Axis  = Horizontal
+  Cross Axis = Vertical
+  Children   = Left to Right (LTR)
+
+Column:
+  Main Axis  = Vertical
+  Cross Axis = Horizontal
+  Children   = Top to Bottom
+
+================================================================
+9. LEARNING OBJECTIVES
+================================================================
+
+After learning Column, you should understand:
+
+1. How to arrange widgets vertically.
+2. Difference between main axis and cross axis.
+3. How mainAxisAlignment works.
+4. How crossAxisAlignment works.
+5. Difference between MainAxisSize.max and min.
+6. How to use Expanded and Flexible inside Column.
+7. How to control spacing between children.
+8. How to identify and solve Column overflow.
+9. How to make Column scrollable.
+10. Difference between Row and Column.
+
+================================================================
 */
