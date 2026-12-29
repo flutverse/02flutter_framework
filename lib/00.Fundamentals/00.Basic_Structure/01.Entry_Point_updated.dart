@@ -107,11 +107,18 @@ Future<void> main() async {
   // Parameters: নেই
   // Return: Future<void>
   // Purpose: runApp() call করার আগে asynchronous initialization।
+
   await initializeApplication();
   runApp(const EntryPointPracticeApp());
 }
 
-📌 C. Flutter runApp() – Root Widget Launcher
+// উদাহরণস্বরূপ initialization function:
+Future<void> initializeApplication() async {
+  // এখানে প্রয়োজনীয় asynchronous setup লিখুন।
+  // যেমন: await Future<void>.delayed(const Duration(seconds: 1));
+}
+
+📌 C. Flutter runApp() – Root Widget Launcher (Syntax Example)
 
 runApp(
   const EntryPointPracticeApp(),
