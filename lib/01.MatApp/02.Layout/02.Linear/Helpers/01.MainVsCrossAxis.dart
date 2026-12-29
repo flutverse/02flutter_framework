@@ -27,7 +27,7 @@ class MainVsCrossAxisPracticeApp extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Divider(height: 10, color: Colors.grey), // Vertical space
+              const SizedBox(height: 10), // Vertical space
               Container(height: 80, width: 80, color: Colors.red),
               Divider(height: 10, color: Colors.grey), // Vertical space
               SizedBox(
@@ -83,7 +83,7 @@ class MainVsCrossAxisPracticeApp extends StatelessWidget {
    - Column: mainAxis = Vertical, crossAxis = Horizontal.
 
 3. প্রধান বৈশিষ্ট্য (Key Features):
-   - Row/Column উভয়েরই main ও cross alignment proparty রয়েছে।
+   - Row/Column উভয়েরই main ও cross alignment properties রয়েছে।
    - Row-এ cross baseline ব্যবহার করার জন্য textBaseline required।
    - Column-এ baseline সমর্থিত নয়।
    - stretch crossAxisAlignment-এ child গুলি পুরো cross সাইজ নেয়।
@@ -97,9 +97,9 @@ class MainVsCrossAxisPracticeApp extends StatelessWidget {
    - StatelessWidget-এর ভেতরে ব্যবহার করা যায়।
 
 6. গুরুত্বপূর্ণ বিষয়:
-   - Row mainAxisAlignment.spaceBetween/between দিয়ে অনুভূমিক ফাঁক নিয়ন্ত্রণ।
+   - MainAxisAlignment.spaceBetween, spaceAround ও spaceEvenly দিয়ে main axis-এর ফাঁক নিয়ন্ত্রণ করা হয়।
    - Column crossAxisAlignment.stretch দিয়ে পুরো প্রস্থ জুড়ে প্রসারিত।
-   - TextDirection বদলে গেলে start/end-এর প্রায় নিজেই পরিবর্তন হয় (e.g., RTL-এ start=right).
+   - Horizontal main axis-এ start/end-এর দিক TextDirection দ্বারা প্রভাবিত হয়; vertical main axis-এ তা VerticalDirection দ্বারা প্রভাবিত হয়।
 
 📌 শেখার লক্ষ্য (Learning Objectives):
    - Row ও Column-এর Main vs Cross Axis ম্যাপিং বুঝতে পারা।
@@ -173,17 +173,30 @@ Column(
 
 Row(
   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  children: [Container(width: 50, height: 50, color: Colors.red)],
+  children: [
+    Container(width: 50, height: 50, color: Colors.red),
+    Container(width: 50, height: 50, color: Colors.green),
+    Container(width: 50, height: 50, color: Colors.blue),
+  ],
 );
 
+// Try spaceAround and spaceEvenly with the same three children.
 Row(
   mainAxisAlignment: MainAxisAlignment.spaceAround,
-  children: [Container(width: 50, height: 50, color: Colors.green)],
+  children: [
+    Container(width: 50, height: 50, color: Colors.red),
+    Container(width: 50, height: 50, color: Colors.green),
+    Container(width: 50, height: 50, color: Colors.blue),
+  ],
 );
 
 Row(
   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-  children: [Container(width: 50, height: 50, color: Colors.blue)],
+  children: [
+    Container(width: 50, height: 50, color: Colors.red),
+    Container(width: 50, height: 50, color: Colors.green),
+    Container(width: 50, height: 50, color: Colors.blue),
+  ],
 );
 
 📌 C. baseline alignment in Row
