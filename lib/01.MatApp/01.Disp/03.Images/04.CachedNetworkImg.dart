@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+
+// flutter pub add cached_network_image
 
 /*
 ================================================================================
@@ -18,15 +21,20 @@ class CachedNetworkImgPracticeApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
-        appBar: AppBar(title: const Text('CachedNetworkImg Practice')),
+        appBar: AppBar(title: const Text('CachedNetworkImage Practice')),
         body: Center(
-          child: Image(
-            image: const NetworkImage('https://picsum.photos/240'),
+          child: CachedNetworkImage(
+            imageUrl: 'https://picsum.photos/240',
             width: 240,
             height: 160,
             fit: BoxFit.cover,
-            gaplessPlayback: true,
-            errorBuilder: (context, error, stack) =>
+            placeholder: (context, url) =>
+                const SizedBox(
+                  width: 40,
+                  height: 40,
+                  child: CircularProgressIndicator(),
+                ),
+            errorWidget: (context, url, error) =>
                 const Icon(Icons.broken_image),
           ),
         ),
@@ -37,251 +45,156 @@ class CachedNetworkImgPracticeApp extends StatelessWidget {
 /*
 
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Image / NetworkImage)
+🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: CachedNetworkImage)
 ================================================================================
 
 📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Image ]
+   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 CachedNetworkImage ]
 
-📌 Image (NetworkImage) -এর মূল কাজ ও ভূমিকা (Purpose & Role):
+📌 CachedNetworkImage-এর মূল কাজ ও ভূমিকা (Purpose & Role):
 
 1. উদ্দেশ্য (Purpose):
-   - NetworkImage থেকে ছবি লোড করা।
-   - gaplessPlayback সক্রিয় করে সোর্স পরিবর্তনে পুরানো ফ্রেম রাখা।
-   - কাস্টম ক্যাশিং ব্যবহার করে নেটওয়ার্ক ইমেজ ক্যাশ করা।
-   - errorBuilder দিয়ে লোড ফেইলার হ্যান্ডল করা।
+   - Network থেকে ছবি লোড করা।
+   - CachedNetworkImage package-এর মাধ্যমে downloaded image cache directory-তে রাখা।
+   - Placeholder এবং error UI দেখানো।
 
 2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - image: NetworkImage('https://...') - নেটওয়ার্ক সোর্স।
+   - imageUrl: String - ছবির URL।
    - width / height: ডিসপ্লে সাইজ।
-   - fit: BoxFit.
-   - gaplessPlayback: সোর্স বদলে পুরনো ফ্রেম রাখে (default false).
-   - errorBuilder / loadingBuilder: কাস্টম UI।
-   - cacheWidth / cacheHeight: মেমোরি ক্যাশ সাইজ।
+   - fit: BoxFit - ছবির ফিটিং।
+   - placeholder: লোড চলাকালীন UI।
+   - progressIndicatorBuilder: download progress অনুযায়ী UI।
+   - errorWidget: লোড ব্যর্থ হলে fallback UI।
+   - memCacheWidth / memCacheHeight: memory-তে decoded image-এর আকার নিয়ন্ত্রণ।
+   - maxWidthDiskCache / maxHeightDiskCache: disk cache-এ সংরক্ষণের আগে resize করার সীমা।
 
 3. প্রধান বৈশিষ্ট্য (Key Features):
    - Network image loading।
-   - gaplessPlayback দিয়ে ফ্লিকার কমানো।
-   - errorBuilder দিয়ে ফলব্যাক UI।
+   - Disk cache এবং memory cache।
+   - Placeholder ও error fallback UI।
 
 4. Child Relationship:
-   - Image একটি Leaf Widget।
-   - এর নিজস্ব কোনো child parameter নেই।
+   - CachedNetworkImage একটি Widget।
+   - এর নিজস্ব child parameter নেই।
    - অন্য Widget-এর child হিসেবে ব্যবহার করা যায়।
 
 5. State Management:
-   - Image একটি StatelessWidget।
-   - নিজে কোনো স্টেট রক্ষণাবেক্ষণ করে না।
-   - Parent rebuild হলে Image-ও আপডেট হয়।
+   - CachedNetworkImage নিজে loading এবং cache state পরিচালনা করে।
+   - Parent rebuild হলে নতুন configuration অনুযায়ী আপডেট হয়।
 
 6. গুরুত্বপূর্ণ বিষয়:
-   - NetworkImage ডিফল্ট হিসেবে ইমেজ ক্যাশ করে (HTTP cache)।
-   - gaplessPlayback true করলে সোর্স পরিবর্তনে পুরানো ছবি রাখা হয়, ফ্লিকার কমে।
-   - cached_network_image package ব্যবহার করলে আরও বেশি ক্যাশিং অপশন পাওয়া যায়।
+   - Flutter-এর ImageCache হলো in-memory image cache; এটি নিজে persistent disk cache নয়।
+   - cached_network_image package downloaded image disk cache-এ রাখতে পারে।
+   - Web platform-এ package-এর caching support সীমিত; platform অনুযায়ী আচরণ আলাদা হতে পারে।
+   - Image-এর cacheWidth/cacheHeight decoded image-এর pixel dimensions নিয়ন্ত্রণ করে; এগুলো disk cache size নয়।
 
 📌 শেখার লক্ষ্য (Learning Objectives):
-   - NetworkImage থেকে ইমেজ লোড করা।
-   - gaplessPlayback প্রয়োগ করা।
-   - errorBuilder ও loadingBuilder ব্যবহার করা।
-   - cacheWidth / cacheHeight সেট করা।
+   - CachedNetworkImage দিয়ে network image দেখানো।
+   - placeholder ও errorWidget ব্যবহার করা।
+   - memory ও disk cache-এর পার্থক্য বোঝা।
+   - cache dimensions কাস্টমাইজ করা।
 
 ================================================================================
-🇧🇩 3. IMAGE – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 3. CACHEDNETWORKIMAGE – COMMON PARAMETERS
 ================================================================================
 
-Image(
-  // 1. image (Required)
-  // Type: ImageProvider<Object>
-  // Default: No default value (Required)
-  // Values: AssetImage, NetworkImage, MemoryImage, FileImage
-  const NetworkImage('https://picsum.photos/240'),
+// This is a learning list of commonly used parameters, not every package parameter.
 
-  // 2. key
-  // Type: Key?
-  // Default: null
-  key: null,
+CachedNetworkImage(
+  // imageUrl (required): String
+  imageUrl: 'https://picsum.photos/240',
 
-  // 3. width
-  // Type: double?
-  // Default: null
-  width: null,
+  // width / height: double?
+  width: 240,
+  height: 160,
 
-  // 4. height
-  // Type: double?
-  // Default: null
-  height: null,
+  // fit: BoxFit?
+  fit: BoxFit.cover,
 
-  // 5. color
-  // Type: Color?
-  // Default: null
-  color: null,
+  // placeholder: Widget Function(BuildContext, String)?
+  placeholder: (context, url) => const CircularProgressIndicator(),
 
-  // 6. colorBlendMode
-  // Type: BlendMode?
-  // Default: null
-  colorBlendMode: null,
+  // progressIndicatorBuilder: Widget Function(BuildContext, String, DownloadProgress)?
+  progressIndicatorBuilder: (context, url, progress) =>
+      CircularProgressIndicator(value: progress.progress),
 
-  // 7. fit
-  // Type: BoxFit?
-  // Default: null (BoxFit.contain)
-  fit: null,
+  // errorWidget: Widget Function(BuildContext, String, Object)?
+  errorWidget: (context, url, error) => const Icon(Icons.error),
 
-  // 8. alignment
-  // Type: AlignmentGeometry
-  // Default: Alignment.center
-  alignment: Alignment.center,
+  // memCacheWidth / memCacheHeight: int?
+  memCacheWidth: 480,
+  memCacheHeight: 320,
 
-  // 9. repeat
-  // Type: ImageRepeat
-  // Default: ImageRepeat.noRepeat
-  repeat: ImageRepeat.noRepeat,
-
-  // 10. matchTextDirection
-  // Type: bool
-  // Default: false
-  matchTextDirection: false,
-
-  // 11. gaplessPlayback
-  // Type: bool
-  // Default: false
-  gaplessPlayback: false,
-
-  // 12. isAntiAlias
-  // Type: bool
-  // Default: false
-  isAntiAlias: false,
-
-  // 13. filterQuality
-  // Type: FilterQuality
-  // Default: FilterQuality.medium
-  filterQuality: FilterQuality.medium,
-
-  // 14. cacheWidth
-  // Type: int?
-  // Default: null
-  cacheWidth: null,
-
-  // 15. cacheHeight
-  // Type: int?
-  // Default: null
-  cacheHeight: null,
-
-  // 16. semanticLabel
-  // Type: String?
-  // Default: null
-  semanticLabel: null,
-
-  // 17. excludeFromSemantics
-  // Type: bool
-  // Default: false
-  excludeFromSemantics: false,
-
-  // 18. frameBuilder
-  // Type: FrameBuilder?
-  // Default: null
-  frameBuilder: null,
-
-  // 19. loadingBuilder
-  // Type: ImageLoadingBuilder?
-  // Default: null
-  loadingBuilder: null,
-
-  // 20. errorBuilder
-  // Type: ImageErrorWidgetBuilder?
-  // Default: null
-  errorBuilder: null,
+  // maxWidthDiskCache / maxHeightDiskCache: int?
+  maxWidthDiskCache: 480,
+  maxHeightDiskCache: 320,
 );
 
 
 ================================================================================
-🇧🇩 4. NETWORKIMAGE – ALL MAIN PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4. IMAGE PROVIDER – FLUTTER NETWORKIMAGE VS PACKAGE
 ================================================================================
 
-NetworkImage(
-  // 1. url (Required)
-  // Type: String
-  // Default: No default value (Required)
-  // Values: 'https://picsum.photos/240'
-  'https://picsum.photos/240',
+// Flutter's NetworkImage:
+const NetworkImage('https://picsum.photos/240');
 
-  // 2. scale
-  // Type: double
-  // Default: 1.0
-  scale: 1.0,
+// Package image provider:
+CachedNetworkImageProvider('https://picsum.photos/240');
 
-  // 3. headers
-  // Type: Map<String, String>?
-  // Default: null
-  headers: null,
-
-  // 4. webHtmlElementStrategy (web only)
-  // Type: WebHtmlElementStrategy
-  // Default: WebHtmlElementStrategy.prefer (on web)
-  // Values: prefer, never, always
-  webHtmlElementStrategy: WebHtmlElementStrategy.prefer,
-);
+// Flutter ImageCache keeps decoded images in memory.
+// cached_network_image adds disk-cache support on supported platforms.
+// On web, persistent caching is not currently provided by this package.
 
 
 ================================================================================
 🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
 ================================================================================
 
-📌 A. Network Image with gaplessPlayback
+📌 A. Network image with progress indicator
 
-Image.network(
-  'https://picsum.photos/240',
-  gaplessPlayback: true,
-);
-
-📌 B. Network Image with loadingBuilder
-
-Image.network(
-  'https://picsum.photos/240',
-  loadingBuilder: (context, child, progress) {
-    if (progress == null) return child;
-    return const Center(child: CircularProgressIndicator());
-  },
-);
-
-📌 C. Network Image with errorBuilder
-
-Image.network(
-  'https://invalid-url.com/image.jpg',
-  errorBuilder: (context, error, stack) => const Icon(Icons.error),
-);
-
-📌 D. Network Image with headers
-
-const NetworkImage(
-  'https://example.com/image.jpg',
-  headers: {'Authorization': 'Bearer token'},
-);
-
-📌 E. CachedNetworkImage package usage
-
-// import 'package:cached_network_image/cached_network_image.dart';
 CachedNetworkImage(
   imageUrl: 'https://picsum.photos/240',
-  placeholder: (context, url) => const CircularProgressIndicator(),
+  progressIndicatorBuilder: (context, url, progress) =>
+      CircularProgressIndicator(value: progress.progress),
+);
+
+📌 B. Network image with error fallback
+
+CachedNetworkImage(
+  imageUrl: 'https://invalid-url.com/image.jpg',
   errorWidget: (context, url, error) => const Icon(Icons.error),
 );
 
-📌 G. Important Related Widgets:
-   - Image
-   - NetworkImage
-   - FadeInImage
-   - RawImage
-   - BoxFit
+📌 C. Memory cache dimensions
+
+CachedNetworkImage(
+  imageUrl: 'https://picsum.photos/800',
+  memCacheWidth: 400,
+  memCacheHeight: 300,
+);
+
+📌 D. Disk cache dimensions
+
+CachedNetworkImage(
+  imageUrl: 'https://picsum.photos/800',
+  maxWidthDiskCache: 400,
+  maxHeightDiskCache: 300,
+);
+
+📌 G. Important Related APIs:
    - CachedNetworkImage
+   - CachedNetworkImageProvider
+   - NetworkImage
+   - ImageCache
+   - BoxFit
 
 📌 H. Practice Tasks:
-   1. Display a NetworkImage with width/height/fit.
-   2. Enable gaplessPlayback and observe flicker.
-   3. Add loadingBuilder with progress indicator.
-   4. Add errorBuilder for invalid URL.
-   5. Set cacheWidth and cacheHeight.
-   6. Use headers for authenticated image.
-   7. Compare Image.network vs cached_network_image package.
+   1. Display a network image with width/height/fit.
+   2. Add a placeholder while the image loads.
+   3. Add an errorWidget for an invalid URL.
+   4. Set memory cache dimensions.
+   5. Set disk cache dimensions.
+   6. Compare NetworkImage with CachedNetworkImageProvider.
 
 ================================================================================
 */
