@@ -59,11 +59,12 @@ class RootApp extends StatelessWidget {
 📌 TextDirection-এর মূল কাজ ও ভূমিকা:
 1. উদ্দেশ্য:
    - TextDirection একটি enum যা নির্ধারণ করে text/layout-এর
-     প্রবাহ দিক (LTR বা RTL)।
+     text এবং direction-aware layout-এর দিক (LTR বা RTL) নির্ধারণে ব্যবহৃত হয়।
 
 2. প্যারামিটার ম্যাপিং:
-   - textDirection: TextDirection.ltr → বাম থেকে ডান (default for English)
-   - textDirection: TextDirection.rtl → ডান থেকে বাম (Arabic/Hebrew)
+   - TextDirection.ltr → বাম থেকে ডান।
+   - TextDirection.rtl → ডান থেকে বাম।
+   - explicit direction না দিলে widget সাধারণত ambient Directionality থেকে direction পায়।
 
 3. মানগুলো:
    - TextDirection.ltr : Left-to-Right
@@ -77,13 +78,15 @@ class RootApp extends StatelessWidget {
 TextDirection – ALL VALUES WITH DEFAULTS
 ================================================================================
 enum TextDirection {
-  ltr,  // default
+  ltr,
   rtl,
 }
 
 Usage in Row/Flex/Text:
-  textDirection: TextDirection.ltr   // default
+  textDirection: TextDirection.ltr
   textDirection: TextDirection.rtl
+
+Note: Widgets such as Text and Row can inherit direction from Directionality.
 
 Note: Default resolves from ambient Directionality; explicit value overrides.
 ================================================================================
@@ -102,7 +105,8 @@ EXTRA LEARNING (ADDITIONAL PRACTICE)
 3. Practice tasks:
    - Arabic/Hebrew text render করে RTL দেখুন
    - textDirection change করে Row children order reverse হয় কিনা দেখুন
-   - MediaQuery / Locale থেকে direction detect করুন
+   - Directionality.of(context) দিয়ে inherited direction দেখুন।
+   - Locale অনুযায়ী MaterialApp/WidgetsApp কীভাবে Directionality দেয় তা পরীক্ষা করুন।
 ================================================================================
 */
 
@@ -122,18 +126,8 @@ EXTRA LEARNING (ADDITIONAL PRACTICE)
    - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
 
 2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
    - `mainAxisAlignment`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
    - `textDirection`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Text`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Note`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
 
 3. প্রধান বৈশিষ্ট্য (Key Features):
    - API / configuration বোঝা
@@ -167,20 +161,9 @@ EXTRA LEARNING (ADDITIONAL PRACTICE)
 ================================================================================
 
 TextDirection:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. mainAxisAlignment: এই ফাইলে ব্যবহৃত named argument
-  // 6. textDirection: এই ফাইলে ব্যবহৃত named argument
-  // 7. width: এই ফাইলে ব্যবহৃত named argument
-  // 8. height: এই ফাইলে ব্যবহৃত named argument
-  // 9. color: এই ফাইলে ব্যবহৃত named argument
-  // 10. Widget: এই ফাইলে ব্যবহৃত named argument
-  // 11. Text: এই ফাইলে ব্যবহৃত named argument
-  // 12. Note: এই ফাইলে ব্যবহৃত named argument
-  // 13. context: এই ফাইলে ব্যবহৃত named argument
-  // 14. widgets: এই ফাইলে ব্যবহৃত named argument
+  // TextDirection enum values: ltr and rtl.
+  // Directionality provides inherited text direction.
+  // Text and Row are examples of widgets that use text direction.
 
   // নোট:
   // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
@@ -192,12 +175,10 @@ TextDirection:
 🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+প্রাসঙ্গিক configuration:
+  // Directionality(textDirection: ...) একটি subtree-তে inherited direction দেয়।
+  // Directionality.of(context) বর্তমান inherited TextDirection ফেরত দেয়।
+  // Row-এর textDirection argument child ordering ও horizontal start/end-কে প্রভাবিত করে।
 
 ================================================================================
 🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
