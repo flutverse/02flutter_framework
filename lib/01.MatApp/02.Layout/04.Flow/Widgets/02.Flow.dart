@@ -11,7 +11,7 @@ class FlowPracticeApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('Flow Widget Practice')),
-        body: const Center(
+        body: Center(
           child: Flow(
             delegate: SimpleFlowDelegate(),
             children: const [
