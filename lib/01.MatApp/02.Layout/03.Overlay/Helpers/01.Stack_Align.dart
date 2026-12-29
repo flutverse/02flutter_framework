@@ -64,8 +64,9 @@ class StackAlignApp extends StatelessWidget {
 
 4. Child Relationship:
    - Stack-এর children List<Widget> হিসেবে থাকে।
-   - alignment শুধু non-positioned children-এ প্রভাব ফেলে।
-   - Positioned children নিজস্ব positioning constraints অনুসরণ করে।
+   - alignment শুধু non-positioned children-এর অবস্থান নির্ধারণ করে।
+   - Positioned children নিজস্ব top, right, bottom, left, width ও height
+     constraints অনুসরণ করে।
 
 5. Important Notes:
    - Default alignment: AlignmentDirectional.topStart
@@ -75,6 +76,10 @@ class StackAlignApp extends StatelessWidget {
    - Alignment(0, 0) = Center।
    - Alignment(-1, -1) = Top Left।
    - Alignment(1, 1) = Bottom Right।
+   - Alignment coordinates may be outside -1.0 to 1.0; these can place
+     children beyond the Stack's corresponding edge.
+   - AlignmentDirectional uses Stack.textDirection when provided,
+     otherwise it uses the ambient Directionality.
 
 📌 Learning Objectives:
    - Stack alignment বুঝতে পারা।
@@ -123,15 +128,10 @@ Alignment(
   y,
 )
 
-// x-axis:
-// -1.0 = Left
-//  0.0 = Center
-//  1.0 = Right
-
-// y-axis:
-// -1.0 = Top
-//  0.0 = Center
-//  1.0 = Bottom
+// x-axis: -1.0 = left edge, 0.0 = center, 1.0 = right edge
+// y-axis: -1.0 = top edge, 0.0 = center, 1.0 = bottom edge
+// Any double is allowed. Values outside -1.0 to 1.0 can place
+// the child beyond the corresponding edge.
 
 Stack(
   alignment: Alignment(0.5, -0.5),
