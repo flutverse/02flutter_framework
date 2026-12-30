@@ -1,39 +1,45 @@
-# Flutter Framework Learning System
+# Flutter Framework Learning Repository
 
-একটি bilingual Flutter full-stack learning repository যেখানে Flutter, Dart,
-Firebase, PostgreSQL, backend API, testing, security, DevOps এবং real-world
-project একসাথে শেখা ও practice করা হবে।
+A bilingual (English–Bangla) learning repository for Flutter and Dart, with
+supporting full-stack material for Firebase, PostgreSQL, backend APIs, testing,
+security, and DevOps.
 
 ## Repository Map
 
-- `01.Study/`: theory, concepts, architecture, and technology notes.
-- `02.Practical/`: runnable examples, widget references, tasks, and exercises.
-- `03.Project/`: beginner থেকে full-stack production-style projects.
-- `lib/`: active Flutter application source and layered architecture.
+- `lib/00.Fundamentals/`: Dart/Flutter entry point, widget structure, and app-shell fundamentals.
+- `lib/01.MaterialApp/`: Material widgets, layout, styling, input, selection, interaction, and navigation lessons.
+- `lib/02.CupertinoApp/`: Cupertino widgets, layout, controls, dialogs, and navigation lessons.
+- `lib/03.AdaptiveApp/`: platform detection and adaptive UI lessons.
+- `lib/main.dart`: the package's runnable sample application entry point.
+- `docs/`: repository architecture, setup, learning standards, syllabus, and authoring guidance.
 - `backend/`: PostgreSQL-backed API structure, migrations, seeds, and tests.
-- `firebase/`: safe Firebase rules and configuration templates.
-- `test/`: Flutter unit, widget, and integration tests.
-- `docs/`: setup, architecture, decisions, and learning-system rules.
+- `firebase/`: Firebase rules and safe configuration templates.
+- `test/`: automated Flutter tests.
 - `assets/`: images, icons, fonts, and JSON resources.
+- Platform folders (`android/`, `ios/`, `linux/`, `macos/`, `web/`, `windows/`): Flutter platform runners.
 
-## Note Standard
+## How the Learning Files Work
 
-প্রতিটি গুরুত্বপূর্ণ topic-এ concept, constructor/properties, code example,
-English ও Bangla code breakdown, common mistakes, practical task এবং প্রয়োজন
-অনুযায়ী full runnable demo থাকবে। বিস্তারিত নিয়ম [docs/LEARNING_SYSTEM.md](docs/LEARNING_SYSTEM.md)-এ আছে।
+Most Dart files under the four numbered `lib/` learning modules are
+standalone lesson examples. They are not imported together into one application;
+open or copy one lesson at a time when practicing. The package-level app starts
+from `lib/main.dart`.
 
-## First Full-stack Project
+## Lesson Standard
 
-PostgreSQL-based project plan: [03.Project/04.Fullstack_Projects/02.PostgreSQL_Fullstack_App](03.Project/04.Fullstack_Projects/02.PostgreSQL_Fullstack_App)
+A substantial lesson should include the concept, relevant API/constructor
+parameters, a runnable example where applicable, English and Bangla explanation,
+common mistakes, and practice tasks. See
+[docs/LEARNING_SYSTEM.md](docs/LEARNING_SYSTEM.md) and
+[docs/STRUCTURE_AND_NAMING.md](docs/STRUCTURE_AND_NAMING.md).
 
 ## Local Verification
 
-```text
-flutter doctor
+```bash
 flutter pub get
 flutter analyze
 flutter test
 ```
 
 Never commit passwords, private keys, JWT secrets, service-account files, or
-production Firebase configuration.
+production credentials.

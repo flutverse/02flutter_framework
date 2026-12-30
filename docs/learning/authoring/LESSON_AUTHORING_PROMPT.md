@@ -1,3 +1,5 @@
+> **Repository path note:** This authoring prompt follows the current module names: `01.MaterialApp`, `02.CupertinoApp`, and `03.AdaptiveApp`. The live Git tree and `SYLLABUS.md` remain authoritative if its embedded sample tree is older.
+
 ভবিষ্যতে যেকোনো নতুন এআই চ্যাট বা সেশনে এক ক্লিকেই আপনার চূড়ান্ত ও কার্যকর **"Single-File All-in-One"** নিয়মে ক্লাস শুরু করার জন্য সম্পূর্ণ আপডেট করা **`FLUTTER_LESSON_PLAN_SPEC.md`** প্রম্পটটি নিচে দেওয়া হলো।
 
 এই পুরো টেক্সটটি কপি করে সেভ করে রাখুন এবং যেকোনো নতুন সেশনে প্রম্পট হিসেবে দিলেই এআই ঠিক এই ফরম্যাটে পাঠদান শুরু করবে:
@@ -37,7 +39,7 @@ You are an expert Flutter Engineering Lead and Pedagogical Instructor. Your task
 
 4. **Operating Triggers:**
    - **"next"**: মাস্টার সিলেবাস ট্রির ক্রমানুসারে পরবর্তী `.dart` ফাইলে প্রবেশ করবে।
-   - **Direct Path**: (যেমন: `01.MatApp/01.Disp/01.Text/02.RichText_Span.dart`) সরাসরি নির্দিষ্ট লেসনে চলে যাবে।
+   - **Direct Path**: (যেমন: `01.MaterialApp/01.Display/01.Text/02.RichText_Span.dart`) সরাসরি নির্দিষ্ট লেসনে চলে যাবে।
 
 ---
 
@@ -128,8 +130,8 @@ class RootApp extends StatelessWidget {
 │       ├── 03.CupertinoApp.dart
 │       └── 04.AdaptiveApp.dart
 │
-├── 01.MatApp/
-│   ├── 01.Disp/
+├── 01.MaterialApp/
+│   ├── 01.Display/
 │   │   ├── 01.Text/
 │   │   │   ├── 01.NormalText.dart
 │   │   │   ├── 02.RichText_Span.dart
@@ -567,7 +569,7 @@ class RootApp extends StatelessWidget {
 │   │   └── 13.Advanced/
 │   │       └── 01.GestureRecognizer.dart
 │   │
-│   └── 08.Nav/
+│   └── 08.Navigation/
 │       ├── 01.Nav_1/
 │       │   ├── 01.Navigator.dart
 │       │   ├── 02.Route.dart
@@ -576,7 +578,7 @@ class RootApp extends StatelessWidget {
 │       │   ├── 05.Navigator_pop.dart
 │       │   ├── 06.Navigator_pushReplace.dart
 │       │   ├── 07.Navigator_pushRemoveUntil.dart
-│       │   ├── 08.Navigator_popUntil.dart
+│       │   ├── 08.Navigationigator_popUntil.dart
 │       │   ├── 09.Navigator_canPop.dart
 │       │   ├── 10.MaterialPageRoute.dart
 │       │   ├── 11.CupertinoPageRoute.dart
@@ -615,8 +617,8 @@ class RootApp extends StatelessWidget {
 │           ├── 03.DeepLink_WebURL.dart
 │           └── 04.Typed_Code_Gen.dart
 │
-├── 02.CupApp/
-│   ├── 01.Disp/
+├── 02.CupertinoApp/
+│   ├── 01.Display/
 │   │   ├── 01.Text/
 │   │   │   ├── 01.CupertinoTextStyles.dart
 │   │   │   └── 02.SF_Pro_SystemFonts.dart
@@ -706,7 +708,7 @@ class RootApp extends StatelessWidget {
 │   │   └── 03.Surfaces/
 │   │       └── 01.CupertinoPopupSurface.dart
 │   │
-│   └── 08.Nav/
+│   └── 08.Navigation/
 │       ├── 01.Routes/
 │       │   ├── 01.CupertinoPageRoute.dart
 │       │   └── 02.iOS_Swipe_Back_Gesture.dart
@@ -714,7 +716,7 @@ class RootApp extends StatelessWidget {
 │           ├── 01.CupertinoTabController.dart
 │           └── 02.Nested_CupertinoTabView_Routing.dart
 │
-└── 03.AdaptApp/
+└── 03.AdaptiveApp/
     ├── 01.Platform_Core/
     │   ├── 01.TargetPlatform_Enum.dart
     │   ├── 02.Theme_Platform_Context.dart

@@ -3,25 +3,25 @@
 
 ## Module 00: Fundamentals
 
-Study the files in `lib/00.Fundamentals/README.md` in this order:
+Study the files in `lib/00.Fundamentals/` in this order:
 
 1. Basic structure: `main`, `runApp`, widget classes, `child`, and `children`.
 2. Widget structure: `StatelessWidget`, then `StatefulWidget` and `setState`.
 3. App structure: `WidgetsApp`, then `MaterialApp`, then `CupertinoApp`.
 
 This order intentionally introduces state only after the immutable widget
-structure, and introduces `01.MatApp` only after the app-shell examples.
+structure, and introduces `01.MaterialApp` only after the app-shell examples.
 
 ---
 
-## Module 01: MaterialApp (`01.MatApp`)
+## Module 01: MaterialApp (`01.MaterialApp`)
 
 ### 01. Display System
 
 - **Text & Typography**: Normal Text, RichText & TextSpan, SelectableText, DefaultTextStyle
 - **Icons**: Icon, IconTheme, ImageIcon
 - **Images**: Image (Asset, Network, File), FadeInImage, RawImage, CachedNetworkImage
-- **Branding & Avatars**: FlutterLogo, CircleAvatar, Placeholder
+- **Branding & Avatars**: FlutterLogo, CircleAvatar
 - **Tiles & Cards**: Tooltip, Badge, Card, ListTile, GridTile, ExpansionTile, AboutListTile, LicensePage
 - **Separators**: Divider, VerticalDivider
 - **Chips**: Chip, ActionChip, ChoiceChip, FilterChip, InputChip
@@ -41,7 +41,7 @@ structure, and introduces `01.MatApp` only after the app-shell examples.
 - **Slivers**: Fundamentals, SliverToBoxAdapter, SliverList, SliverFixedExtentList, SliverPrototypeExtentList, SliverGrid, SliverPadding, SliverFillRemaining, SliverFillViewport, SliverAppBar, SliverPersistentHeader, Sliver Deep Revision
 - **Responsive Layouts**: MediaQuery, LayoutBuilder, OrientationBuilder, Platform Identification, `kIsWeb`, `defaultTargetPlatform`, Theme Platform Adapters
 - **Page Structure**: AppBar, Drawer, NavigationDrawer, BottomNavigationBar, NavigationBar, NavigationRail, BottomSheet, FloatingActionButton
-- **Layout Helpers**: Margin, Spacer, Padding, EdgeInsets, Alignment, SizedBox, FittedBox, FractionallySizedBox, AspectRatio, ConstrainedBox, Visibility, Offstage, IgnorePointer, BoxConstraints, Intrinsic Height/Width, Directionality, SafeArea, Screen Safety, Placeholder, Baseline
+- **Layout Helpers**: Margin, Padding, EdgeInsets, Alignment, SizedBox, FittedBox, FractionallySizedBox, AspectRatio, ConstrainedBox, Visibility, Offstage, IgnorePointer, BoxConstraints, Intrinsic Height/Width, Directionality, SafeArea, Screen Safety, Baseline. `Spacer` is covered under Linear Layouts; `Placeholder` is covered under Foundation Widgets.
 
 ### 03. Styling & Decoration
 
@@ -69,10 +69,10 @@ structure, and introduces `01.MatApp` only after the app-shell examples.
 
 ### 05. Input System
 
-- **Text Input**: TextField, TextFormField, EditableText, CupertinoTextField, Autocomplete, RawAutocomplete, InputChip
+- **Text Input**: TextField, TextFormField, EditableText, CupertinoTextField, Autocomplete, RawAutocomplete
 - **Forms**: Form, FormField, Controller Layer, Validation Layer, Submission Handling, Result Processing, Structured Data
 - **Search Input**: SearchBar, SearchAnchor, SearchDelegate
-- **Choice Inputs**: Checkbox, Radio, Switch, SegmentedButton
+- **Choice Inputs**: See the Selection System module for canonical Checkbox, Radio, Switch, and SegmentedButton lessons.
 - **Date & Time**: DatePicker, TimePicker, DateRangePicker
 - **File Input**: FilePicker Integration, Path Provider
 - **Media Input**: ImagePicker, Camera Preview
@@ -107,7 +107,7 @@ structure, and introduces `01.MatApp` only after the app-shell examples.
 
 ---
 
-## Module 02: CupertinoApp (`02.CupApp`)
+## Module 02: CupertinoApp (`02.CupertinoApp`)
 
 ### 01. Display System
 
@@ -155,63 +155,63 @@ structure, and introduces `01.MatApp` only after the app-shell examples.
 - **Controllers**: CupertinoTabController, Nested CupertinoTabView Routing
 
 
-## Module 03: Adaptive App Architecture (`03.AdaptApp`)[cite: 13]
+## Module 03: Adaptive App Architecture (`03.AdaptiveApp`)
 
 ### 01. Platform Core & Targeting
 
-- TargetPlatform Enum Usage[cite: 13]
-- Theme Platform Context Access[cite: 13]
-- `kIsWeb` Guard Implementation[cite: 13]
-- IO Platform Check (`Platform.isIOS`, `Platform.isAndroid`, etc.)[cite: 13]
-- Platform Override for Debugging[cite: 13]
+- TargetPlatform Enum Usage
+- Theme Platform Context Access
+- `kIsWeb` Guard Implementation
+- IO Platform Check (`Platform.isIOS`, `Platform.isAndroid`, etc.)
+- Platform Override for Debugging
 
 ### 02. Built-in Adaptive Widgets
 
-- Switch.adaptive[cite: 13]
-- Slider.adaptive[cite: 13]
-- ProgressIndicator.adaptive[cite: 13]
-- Checkbox.adaptive[cite: 13]
-- Radio.adaptive[cite: 13]
-- Icons.adaptive[cite: 13]
-- SwitchListTile.adaptive[cite: 13]
+- Switch.adaptive
+- Slider.adaptive
+- ProgressIndicator.adaptive
+- Checkbox.adaptive
+- Radio.adaptive
+- Icons.adaptive
+- SwitchListTile.adaptive
 
 ### 03. Adaptive Dialogs, Sheets & Overlays
 
-- showAdaptiveDialog Implementation[cite: 13]
-- AdaptiveDialogAction Configuration[cite: 13]
-- Adaptive ActionSheet & BottomSheet[cite: 13]
-- Adaptive DatePicker[cite: 13]
-- Adaptive Context Menu[cite: 13]
+- showAdaptiveDialog Implementation
+- AdaptiveDialogAction Configuration
+- Adaptive ActionSheet & BottomSheet
+- Adaptive DatePicker
+- Adaptive Context Menu
 
 ### 04. Universal Navigation Patterns
 
-- Adaptive Scaffold Setup[cite: 13]
-- Dynamic Transition: BottomNav to NavRail[cite: 13]
-- Dynamic Transition: NavRail to Permanent Drawer[cite: 13]
-- Material vs. Cupertino Navigation Bar Switcher[cite: 13]
-- Two-Pane Master-Detail View Pattern[cite: 13]
+- Adaptive Scaffold Setup
+- Dynamic Transition: BottomNav to NavRail
+- Dynamic Transition: NavRail to Permanent Drawer
+- Material vs. Cupertino Navigation Bar Switcher
+- Two-Pane Master-Detail View Pattern
 
 ### 05. Screen Breakpoints & Form Factors
 
-- Window Size Classes (Compact, Medium, Expanded)[cite: 13]
-- LayoutBuilder Breakpoint Management[cite: 13]
-- Foldable & Dual-Screen Support[cite: 13]
-- Centering & Constraining Long Lists[cite: 13]
-- Dynamic Grid Span Calculation[cite: 13]
+- Window Size Classes (Compact, Medium, Expanded)
+- LayoutBuilder Breakpoint Management
+- Foldable & Dual-Screen Support
+- Centering & Constraining Long Lists
+- Dynamic Grid Span Calculation
 
 ### 06. Input Modality Adaptation
 
-- Touch vs. Mouse Hover Interactions[cite: 13]
-- Scrollbar Behavior Across Desktop & Mobile[cite: 13]
-- Hardware Keyboard Shortcuts[cite: 13]
-- Desktop Right-Click Context Menu Support[cite: 13]
+- Touch vs. Mouse Hover Interactions
+- Scrollbar Behavior Across Desktop & Mobile
+- Hardware Keyboard Shortcuts
+- Desktop Right-Click Context Menu Support
 
 ### 07. Custom Adaptive Abstraction Architecture
 
-- PlatformWidget Abstract Base Class[cite: 13]
-- Custom Adaptive Button Wrapper[cite: 13]
-- Custom Adaptive TextField Wrapper[cite: 13]
-- Platform Page Route Factory Pattern[cite: 13]
+- PlatformWidget Abstract Base Class
+- Custom Adaptive Button Wrapper
+- Custom Adaptive TextField Wrapper
+- Platform Page Route Factory Pattern
 
 ---
 
