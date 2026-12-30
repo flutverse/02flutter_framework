@@ -1,33 +1,31 @@
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() {
+  runApp(const MyApp());
+}
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false,
       home: Scaffold(
-        appBar: AppBar(
-          title: const Text('Theme platform context'),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
-        ),
+        appBar: AppBar(title: const Text('Theme Platform Context')),
         body: Center(
           child: Theme(
             data: Theme.of(context).copyWith(
-              colorScheme: ColorScheme.fromSeed(seedColor: Colors.orange),
+              colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
             ),
-            child: Card(
-              child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: Text(
-                  'Platform: ${Theme.of(context).platform}',
-                  style: const TextStyle(fontSize: 18),
-                ),
-              ),
+            child: Builder(
+              builder: (context) {
+                return Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Text('Platform: ${Theme.of(context).platform}'),
+                  ),
+                );
+              },
             ),
           ),
         ),
@@ -38,144 +36,323 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Theme platform context)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Theme platform context ]
-
-📌 Theme platform context-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - এই উদাহরণটি Theme context-ভিত্তিক platform-aware styling দেখায়, একই অ্যাপে বিভিন্ন device context অনুযায়ী ভিজ্যুয়াল মানিয়ে নেয়।
-
-2. প্যারামিটার ম্যাপিং:
-   - অ্যাডাপ্টিভ UI-তে platform, viewport, input, navigation, theme, ও interaction context অনুযায়ী widget-কে কনফিগার করতে হয়।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Theme Platform Context)
+01. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   App shell ➔ platform/layout decision ➔ ... ➔ [ 🎯 Theme Platform Context ]
+এই উদাহরণে Theme widget ব্যবহার করে একটি নতুন Theme তৈরি করা হয়েছে।
 
-📌 Theme Platform Context-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Theme Platform Context কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `data`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `colorScheme`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `seedColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Platform`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `fontSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Theme Platform Context-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+Builder widget-এর মাধ্যমে নতুন Theme-এর অধীনে BuildContext পাওয়া হয়েছে।
 
 ================================================================================
-🇧🇩 3. THEME PLATFORM CONTEXT – API / CONFIGURATION REFERENCE
+02. CODE BREAKDOWN
 ================================================================================
 
-Theme Platform Context:
-  // 1. package: এই ফাইলে ব্যবহৃত named argument
-  // 2. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 3. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. data: এই ফাইলে ব্যবহৃত named argument
-  // 5. colorScheme: এই ফাইলে ব্যবহৃত named argument
-  // 6. seedColor: এই ফাইলে ব্যবহৃত named argument
-  // 7. padding: এই ফাইলে ব্যবহৃত named argument
-  // 8. Platform: এই ফাইলে ব্যবহৃত named argument
-  // 9. style: এই ফাইলে ব্যবহৃত named argument
-  // 10. fontSize: এই ফাইলে ব্যবহৃত named argument
-  // 11. Widget: এই ফাইলে ব্যবহৃত named argument
+1. MaterialApp
+   - Material Design application তৈরি করে।
+   - Application-এর জন্য default Theme প্রদান করে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+2. Theme.of(context)
+   - বর্তমান BuildContext-এর নিকটবর্তী ThemeData প্রদান করে।
+
+3. copyWith()
+   - বিদ্যমান ThemeData-এর নির্দিষ্ট property পরিবর্তন করে নতুন ThemeData তৈরি করে।
+   - এখানে colorScheme পরিবর্তন করা হয়েছে।
+
+4. ColorScheme.fromSeed()
+   - একটি seed color থেকে ColorScheme তৈরি করে।
+
+5. Theme
+   - data property দিয়ে নতুন ThemeData নির্ধারণ করে।
+   - child-এর জন্য নতুন Theme context তৈরি করে।
+
+6. Builder
+   - নতুন BuildContext প্রদান করে।
+   - এই context দিয়ে নতুন Theme access করা যায়।
+
+7. Card
+   - Material Design card তৈরি করে।
+
+8. Padding
+   - child-এর চারপাশে নির্দিষ্ট space তৈরি করে।
+
+9. Text
+   - Theme-এর platform value প্রদর্শন করে।
+
+গুরুত্বপূর্ণ:
+Theme-এর child-এর মধ্যে বাইরের context ব্যবহার করলে নতুন Theme পাওয়া যাবে না।
+Builder-এর context ব্যবহার করলে নতুন Theme পাওয়া যাবে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – TEXTSTYLE
+03. LEARNING TOPIC – THEME PLATFORM CONTEXT
 ================================================================================
 
-TextStyle:
-  // এই ফাইলে শনাক্ত companion/configuration type: TextStyle
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+Theme Platform Context বলতে BuildContext-এর মাধ্যমে বর্তমান Theme
+এবং তার configuration access করাকে বোঝায়।
+
+Theme:
+- Flutter-এর একটি Widget।
+- Child widget-গুলোর জন্য ThemeData সরবরাহ করে।
+- Theme configuration পরিবর্তন বা override করতে ব্যবহৃত হয়।
+
+ThemeData:
+- Theme-এর configuration ধারণ করে।
+- Color, typography, platform এবং অন্যান্য Material Design style নির্ধারণ করে।
+
+BuildContext:
+- Widget tree-তে একটি widget-এর অবস্থান নির্দেশ করে।
+- Theme.of(context) ব্যবহার করে ancestor ThemeData পাওয়া যায়।
+
+Theme.of(context):
+
+  ThemeData theme = Theme.of(context);
+
+এটি বর্তমান context-এর নিকটবর্তী ThemeData প্রদান করে।
+
+Theme context-এর গুরুত্বপূর্ণ নিয়ম:
+
+1. Theme widget তার child-এর জন্য নতুন Theme সরবরাহ করে।
+2. Theme.of(context) ancestor Theme খুঁজে।
+3. নিজের Theme widget-এর বাইরে তৈরি context নতুন Theme access করতে পারে না।
+4. Builder নতুন context তৈরি করে।
+5. নতুন context Theme-এর child subtree-এর মধ্যে থাকলে নতুন Theme পাওয়া যায়।
+
+Theme Platform Configuration:
+
+ThemeData(
+  platform: TargetPlatform.android,
+)
+
+এভাবে ThemeData-এর platform নির্ধারণ করা যায়।
+
+Platform access:
+
+Theme.of(context).platform
+
+এটি বর্তমান ThemeData-এর platform প্রদান করে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+04. MAIN API REFERENCE
 ================================================================================
 
-📌 A. Basic use
-   - `Theme Platform Context`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. Theme
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `package, backgroundColor, foregroundColor, data, colorScheme` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+   Constructor:
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+     Theme({
+       Key? key,
+       required ThemeData data,
+       bool isMaterialAppTheme = false,
+       required Widget child,
+     })
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+   Properties:
 
-📌 G. Important Related Widgets / APIs:
-   - Theme Platform Context, TextStyle, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+     data
+       - Child widget-এর জন্য ThemeData নির্ধারণ করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Theme Platform Context-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+     isMaterialAppTheme
+       - Theme-টি MaterialApp-এর Theme কি না তা নির্দেশ করে।
+
+     child
+       - যে Widget-এর জন্য Theme প্রয়োগ করা হবে।
+
+   Static method:
+
+     Theme.of(BuildContext context)
+       - বর্তমান context-এর ThemeData প্রদান করে।
+
+     Theme.maybeOf(BuildContext context)
+       - Theme পাওয়া গেলে ThemeData প্রদান করে।
+       - না পাওয়া গেলে null প্রদান করে।
+
+2. ThemeData
+
+   Constructor:
+
+     ThemeData({
+       Brightness? brightness,
+       Color? canvasColor,
+       ColorScheme? colorScheme,
+       Color? dividerColor,
+       TargetPlatform? platform,
+       TextTheme? textTheme,
+       ...
+     })
+
+   গুরুত্বপূর্ণ properties:
+
+     brightness
+       - Light অথবা Dark brightness নির্ধারণ করে।
+
+     colorScheme
+       - Application-এর color system নির্ধারণ করে।
+
+     platform
+       - Theme-এর target platform নির্ধারণ করে।
+
+     textTheme
+       - Text-এর typography configuration নির্ধারণ করে।
+
+     scaffoldBackgroundColor
+       - Scaffold-এর background color নির্ধারণ করে।
+
+     appBarTheme
+       - AppBar-এর default theme নির্ধারণ করে।
+
+     cardTheme
+       - Card-এর default theme নির্ধারণ করে।
+
+   Important method:
+
+     copyWith()
+       - বিদ্যমান ThemeData থেকে পরিবর্তিত ThemeData তৈরি করে।
+
+3. ColorScheme.fromSeed()
+
+   - Seed color থেকে Material ColorScheme তৈরি করে।
+
+   Example:
+
+     ColorScheme.fromSeed(
+       seedColor: Colors.teal,
+     )
+
+================================================================================
+05. RELATED API REFERENCE
+================================================================================
+
+1. BuildContext
+
+   - Widget tree-তে widget-এর অবস্থান নির্দেশ করে।
+   - Theme, MediaQuery এবং Navigator access করতে ব্যবহৃত হয়।
+
+2. Builder
+
+   - নতুন BuildContext প্রদান করে।
+   - নতুন context-এর মাধ্যমে ancestor widget access করা যায়।
+
+3. Theme.of(context)
+
+   - বর্তমান context-এর ThemeData প্রদান করে।
+
+4. Theme.maybeOf(context)
+
+   - Theme পাওয়া গেলে ThemeData প্রদান করে।
+   - Theme না থাকলে null প্রদান করে।
+
+5. DefaultTextStyle.of(context)
+
+   - বর্তমান context-এর DefaultTextStyle প্রদান করে।
+
+6. MaterialApp
+
+   - Application-এর Material theme configuration সরবরাহ করে।
+
+7. ThemeMode
+
+   - Theme selection-এর mode নির্ধারণ করে।
+   - Values:
+       ThemeMode.system
+       ThemeMode.light
+       ThemeMode.dark
+
+================================================================================
+06. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+A. Theme পরিবর্তন:
+
+   Theme(
+     data: ThemeData(
+       colorScheme: ColorScheme.fromSeed(
+         seedColor: Colors.teal,
+       ),
+     ),
+     child: const Text('Custom Theme'),
+   )
+
+B. Existing Theme পরিবর্তন:
+
+   Theme(
+     data: Theme.of(context).copyWith(
+       platform: TargetPlatform.iOS,
+     ),
+     child: const Text('iOS Theme'),
+   )
+
+C. Theme access:
+
+   final theme = Theme.of(context);
+
+   print(theme.platform);
+   print(theme.brightness);
+   print(theme.colorScheme.primary);
+
+D. Builder দিয়ে Theme access:
+
+   Theme(
+     data: ThemeData(
+       colorScheme: ColorScheme.fromSeed(
+         seedColor: Colors.teal,
+       ),
+     ),
+     child: Builder(
+       builder: (context) {
+         return Text(
+           Theme.of(context).colorScheme.primary.toString(),
+         );
+       },
+     ),
+   )
+
+E. Important Notes:
+
+   - Theme widget নিজে ThemeData তৈরি করে না।
+   - ThemeData হলো Theme configuration।
+   - Theme.of(context) ancestor Theme অনুসন্ধান করে।
+   - Builder নতুন BuildContext তৈরি করে।
+   - copyWith() মূল ThemeData পরিবর্তন না করে নতুন configuration তৈরি করে।
+   - Theme পরিবর্তিত হলে নির্ভরশীল widget rebuild হতে পারে।
+
+================================================================================
+07. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+1. Theme
+   - Theme সরবরাহ ও access করার Widget।
+
+2. ThemeData
+   - Material Theme configuration class।
+
+3. BuildContext
+   - Widget tree-এর অবস্থান নির্দেশ করে।
+
+4. Builder
+   - নতুন BuildContext সরবরাহ করে।
+
+5. ColorScheme
+   - Material Design color system।
+
+6. TextTheme
+   - Text typography configuration।
+
+7. MaterialApp
+   - Material application root widget।
+
+8. ThemeMode
+   - Light, Dark অথবা System theme mode।
+
+================================================================================
+08. PRACTICE TASKS
+================================================================================
+
+1. Theme.of(context) ব্যবহার করে brightness দেখান।
+2. ThemeData-এর platform পরিবর্তন করুন।
+3. ColorScheme.fromSeed() দিয়ে teal theme তৈরি করুন।
+4. ThemeData.copyWith() ব্যবহার করুন।
+5. Builder ছাড়া এবং Builder ব্যবহার করে Theme access তুলনা করুন।
+6. Theme.maybeOf(context) ব্যবহার করে পরীক্ষা করুন।
+7. একটি custom Theme তৈরি করে তার child widget-এ প্রয়োগ করুন।
 
 ================================================================================
 */

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 void main() => runApp(const RootApp());
@@ -9,19 +10,46 @@ class RootApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text('Scrollbar behavior'),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
-        ),
-        body: Center(
+      home: const ScrollbarBehaviorPage(),
+    );
+  }
+}
+
+class ScrollbarBehaviorPage extends StatelessWidget {
+  const ScrollbarBehaviorPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final isDesktop = {
+      TargetPlatform.windows,
+      TargetPlatform.macOS,
+      TargetPlatform.linux,
+    }.contains(defaultTargetPlatform);
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Scrollbar Behavior'),
+        backgroundColor: Colors.teal,
+        foregroundColor: Colors.white,
+      ),
+      body: Center(
+        child: SizedBox(
+          width: 500,
           child: Scrollbar(
-            thumbVisibility: true,
+            thumbVisibility: isDesktop,
+            trackVisibility: isDesktop,
+            thickness: isDesktop ? 8 : 4,
+            radius: const Radius.circular(8),
+            interactive: isDesktop,
             child: ListView.builder(
-              itemCount: 20,
-              itemBuilder: (context, index) =>
-                  ListTile(title: Text('Item $index')),
+              itemCount: 30,
+              itemBuilder: (context, index) {
+                return ListTile(
+                  leading: CircleAvatar(child: Text('${index + 1}')),
+                  title: Text('Item ${index + 1}'),
+                  subtitle: const Text('Scrollbar behavior example'),
+                );
+              },
             ),
           ),
         ),
@@ -32,136 +60,312 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Scrollbar behavior)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Scrollbar behavior ]
-
-📌 Scrollbar behavior-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - এই উদাহরণটি desktop/mobile-এ scroll indicator ব্যবস্থা দেখায়, content navigation-কে আরও সহজ ও স্পষ্ট করে।
-
-2. প্যারামিটার ম্যাপিং:
-   - অ্যাডাপ্টিভ UI-তে platform, viewport, input, navigation, theme, ও interaction context অনুযায়ী widget-কে কনফিগার করতে হয়।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Scrollbar Behavior Desktop Mobile)
+01. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   App shell ➔ platform/layout decision ➔ ... ➔ [ 🎯 Scrollbar Behavior Desktop Mobile ]
-
-📌 Scrollbar Behavior Desktop Mobile-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Scrollbar Behavior Desktop Mobile কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `thumbVisibility`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `itemCount`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `itemBuilder`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Scrollbar Behavior Desktop Mobile-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+এই উদাহরণে:
+- Desktop platform-এ Scrollbar সবসময় দৃশ্যমান থাকে।
+- Desktop platform-এ Scrollbar track দৃশ্যমান থাকে।
+- Desktop platform-এ Scrollbar mouse দিয়ে drag করা যায়।
+- Mobile platform-এ Scrollbar প্রয়োজন অনুযায়ী দেখা যায়।
+- ListView.builder দিয়ে scrollable list তৈরি করা হয়েছে।
 
 ================================================================================
-🇧🇩 3. SCROLLBAR BEHAVIOR DESKTOP MOBILE – API / CONFIGURATION REFERENCE
+02. CODE BREAKDOWN
 ================================================================================
 
-Scrollbar Behavior Desktop Mobile:
-  // 1. package: এই ফাইলে ব্যবহৃত named argument
-  // 2. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 3. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. thumbVisibility: এই ফাইলে ব্যবহৃত named argument
-  // 5. itemCount: এই ফাইলে ব্যবহৃত named argument
-  // 6. itemBuilder: এই ফাইলে ব্যবহৃত named argument
-  // 7. Widget: এই ফাইলে ব্যবহৃত named argument
+1. Import
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+
+- foundation.dart থেকে defaultTargetPlatform ব্যবহার করা হয়েছে।
+- material.dart থেকে Material UI এবং Scrollbar API ব্যবহার করা হয়েছে।
+
+2. Platform Detection
+
+final isDesktop = {
+  TargetPlatform.windows,
+  TargetPlatform.macOS,
+  TargetPlatform.linux,
+}.contains(defaultTargetPlatform);
+
+- defaultTargetPlatform বর্তমান Flutter target platform নির্দেশ করে।
+- Windows, macOS এবং Linux-কে Desktop হিসেবে চিহ্নিত করা হয়েছে।
+- Android ও iOS এই Desktop তালিকায় নেই।
+
+3. Scrollbar
+
+Scrollbar(
+  thumbVisibility: isDesktop,
+  trackVisibility: isDesktop,
+  thickness: isDesktop ? 8 : 4,
+  radius: const Radius.circular(8),
+  interactive: isDesktop,
+)
+
+- thumbVisibility: Desktop-এ scrollbar thumb সবসময় দেখায়।
+- trackVisibility: Desktop-এ scrollbar track দেখায়।
+- thickness: scrollbar-এর পুরুত্ব নির্ধারণ করে।
+- radius: scrollbar-এর কোণ গোল করে।
+- interactive: Desktop-এ scrollbar thumb mouse দিয়ে drag করতে দেয়।
+
+4. ListView.builder
+
+ListView.builder(
+  itemCount: 30,
+  itemBuilder: (context, index) {
+    return ListTile(
+      title: Text('Item ${index + 1}'),
+    );
+  },
+)
+
+- itemCount মোট item সংখ্যা নির্ধারণ করে।
+- itemBuilder প্রয়োজন অনুযায়ী item তৈরি করে।
+- ListView.builder বড় list-এর জন্য কার্যকর, কারণ সব item একসঙ্গে তৈরি করে না।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+03. LEARNING TOPIC – SCROLLBAR BEHAVIOR DESKTOP MOBILE
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+Scrollbar কী?
+
+Scrollbar হলো একটি visual indicator, যা scrollable content-এর বর্তমান অবস্থান
+এবং মোট content-এর তুলনায় কতটুকু অংশ দেখা যাচ্ছে তা বুঝতে সাহায্য করে।
+
+প্রধানত দুটি অংশ থাকে:
+
+1. Thumb:
+   - Scrollbar-এর যে অংশটি drag করা যায়।
+   - Content-এর বর্তমান scroll position নির্দেশ করে।
+
+2. Track:
+   - Thumb যে পথ বরাবর চলাচল করে।
+   - Scrollable area-এর দৈর্ঘ্য নির্দেশ করে।
+
+Desktop Behavior:
+- Mouse ব্যবহার করে scrollbar drag করা যায়।
+- Scrollbar সবসময় দৃশ্যমান রাখা যায়।
+- Track দৃশ্যমান রাখা যায়।
+- Mouse wheel দিয়েও scroll করা যায়।
+
+Mobile Behavior:
+- সাধারণত finger swipe দিয়ে content scroll করা হয়।
+- Scrollbar প্রয়োজন অনুযায়ী সাময়িকভাবে দেখা যায়।
+- thumbVisibility false থাকলে scrollbar সবসময় দেখানো হয় না।
+
+গুরুত্বপূর্ণ:
+- Flutter-এর Scrollbar নিজে scrollable content তৈরি করে না।
+- এটি ListView, SingleChildScrollView বা অন্য Scrollable widget-এর সঙ্গে কাজ করে।
+- Scrollbar-এর child অবশ্যই scrollable হতে হবে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+04. MAIN API REFERENCE
 ================================================================================
 
-📌 A. Basic use
-   - `Scrollbar Behavior Desktop Mobile`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+Scrollbar
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `package, backgroundColor, foregroundColor, thumbVisibility, itemCount` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+Purpose:
+  Scrollable content-এর জন্য visual scroll indicator তৈরি করে।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+Constructor:
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+Scrollbar({
+  Key? key,
+  ScrollController? controller,
+  bool? thumbVisibility,
+  bool? trackVisibility,
+  double? thickness,
+  Radius? radius,
+  bool? interactive,
+  ScrollbarOrientation? scrollbarOrientation,
+  Widget? child,
+  ...
+})
 
-📌 G. Important Related Widgets / APIs:
-   - Scrollbar Behavior Desktop Mobile, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+প্রধান Properties:
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Scrollbar Behavior Desktop Mobile-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+1. controller
+   - ScrollController নির্ধারণ করে।
+   - Scrollbar এবং child Scrollable-এর scroll position নিয়ন্ত্রণে ব্যবহৃত হয়।
+
+2. thumbVisibility
+   - Scrollbar thumb সবসময় দৃশ্যমান থাকবে কি না নির্ধারণ করে।
+   - true হলে সবসময় দৃশ্যমান।
+   - false হলে সাধারণত scrolling-এর সময় দেখা যায়।
+
+3. trackVisibility
+   - Scrollbar-এর track দৃশ্যমান থাকবে কি না নির্ধারণ করে।
+
+4. thickness
+   - Scrollbar-এর পুরুত্ব নির্ধারণ করে।
+
+5. radius
+   - Scrollbar-এর thumb-এর কোণ গোল করে।
+
+6. interactive
+   - Scrollbar thumb mouse বা pointer দিয়ে drag করা যাবে কি না নির্ধারণ করে।
+
+7. scrollbarOrientation
+   - Scrollbar কোন পাশে থাকবে তা নির্ধারণ করে।
+
+8. child
+   - Scrollbar-এর অধীনে থাকা scrollable widget।
+
+================================================================================
+05. RELATED API REFERENCE
+================================================================================
+
+A. ScrollController
+
+Purpose:
+  Scrollable widget-এর scroll position নিয়ন্ত্রণ করে।
+
+প্রধান Members:
+  - initialScrollOffset
+  - keepScrollOffset
+  - offset
+  - position
+  - hasClients
+  - jumpTo()
+  - animateTo()
+  - dispose()
+
+B. ScrollbarOrientation
+
+Scrollbar-এর অবস্থান নির্ধারণের Enum।
+
+Values:
+  - left
+  - right
+  - top
+  - bottom
+
+C. ScrollBehavior
+
+Purpose:
+  Scrollable widget-এর platform-specific scrolling behavior কনফিগার করে।
+
+প্রধান Methods:
+  - buildScrollbar()
+  - buildOverscrollIndicator()
+  - getScrollPhysics()
+
+D. ScrollConfiguration
+
+Purpose:
+  নির্দিষ্ট widget subtree-এর scrolling behavior কনফিগার করে।
+
+E. Scrollable
+
+Purpose:
+  Flutter-এর low-level scrolling infrastructure।
+
+F. ListView
+
+Purpose:
+  Scrollable list তৈরি করে।
+
+প্রধান Constructors:
+  - ListView()
+  - ListView.builder()
+  - ListView.separated()
+  - ListView.custom()
+
+================================================================================
+06. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+A. Always Visible Scrollbar
+
+Scrollbar(
+  thumbVisibility: true,
+  child: ListView(...),
+)
+
+B. Hidden Track
+
+Scrollbar(
+  thumbVisibility: true,
+  trackVisibility: false,
+  child: ListView(...),
+)
+
+C. Custom Thickness
+
+Scrollbar(
+  thickness: 10,
+  child: ListView(...),
+)
+
+D. Custom Radius
+
+Scrollbar(
+  radius: const Radius.circular(12),
+  child: ListView(...),
+)
+
+E. Interactive Scrollbar
+
+Scrollbar(
+  interactive: true,
+  child: ListView(...),
+)
+
+F. Shared ScrollController
+
+যখন Scrollbar এবং ListView-কে একই scroll position ব্যবহার করতে হয়,
+তখন একই ScrollController দুটিতে প্রদান করা যায়।
+
+final controller = ScrollController();
+
+Scrollbar(
+  controller: controller,
+  child: ListView(
+    controller: controller,
+    children: const [
+      ListTile(title: Text('Item 1')),
+      ListTile(title: Text('Item 2')),
+    ],
+  ),
+)
+
+StatefulWidget-এর ক্ষেত্রে controller তৈরি করলে dispose() করতে হবে।
+
+================================================================================
+07. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+1. Scrollbar
+2. ScrollController
+3. ScrollBehavior
+4. ScrollConfiguration
+5. Scrollable
+6. ScrollPosition
+7. ScrollPhysics
+8. ScrollView
+9. ListView
+10. GridView
+11. SingleChildScrollView
+12. CustomScrollView
+13. NotificationListener
+14. ScrollNotification
+
+================================================================================
+08. PRACTICE TASKS
+================================================================================
+
+1. Desktop এবং Mobile platform-এ উদাহরণটি পরীক্ষা করুন।
+2. thumbVisibility true এবং false করে পার্থক্য দেখুন।
+3. trackVisibility পরিবর্তন করে পরীক্ষা করুন।
+4. thickness পরিবর্তন করে scrollbar-এর আকার দেখুন।
+5. radius পরিবর্তন করে scrollbar-এর shape দেখুন।
+6. interactive true এবং false করে পরীক্ষা করুন।
+7. ListView-এর পরিবর্তে GridView ব্যবহার করুন।
+8. ScrollController ব্যবহার করে jumpTo() পরীক্ষা করুন।
+9. animateTo() দিয়ে নির্দিষ্ট scroll position-এ যান।
+10. একটি দীর্ঘ list তৈরি করে Desktop ও Mobile scrolling behavior তুলনা করুন।
 
 ================================================================================
 */

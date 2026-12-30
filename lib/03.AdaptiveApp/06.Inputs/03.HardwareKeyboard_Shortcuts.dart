@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -10,23 +11,83 @@ class RootApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text('Keyboard shortcuts'),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
-        ),
-        body: Center(
-          child: Shortcuts(
-            shortcuts: const <ShortcutActivator, Intent>{
-              SingleActivator(LogicalKeyboardKey.keyS, control: true):
-                  ActivateIntent(),
+      home: const KeyboardShortcutsPage(),
+    );
+  }
+}
+
+class KeyboardShortcutsPage extends StatefulWidget {
+  const KeyboardShortcutsPage({super.key});
+
+  @override
+  State<KeyboardShortcutsPage> createState() => _KeyboardShortcutsPageState();
+}
+
+class _KeyboardShortcutsPageState extends State<KeyboardShortcutsPage> {
+  String message = 'Press Ctrl + S or Command + S to save.';
+
+  void save() {
+    setState(() {
+      message = 'Saved successfully!';
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isMacOS = defaultTargetPlatform == TargetPlatform.macOS;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Hardware Keyboard Shortcuts'),
+        backgroundColor: Colors.teal,
+        foregroundColor: Colors.white,
+      ),
+      body: Center(
+        child: Shortcuts(
+          shortcuts: <ShortcutActivator, Intent>{
+            SingleActivator(
+              LogicalKeyboardKey.keyS,
+              control: !isMacOS,
+              meta: isMacOS,
+            ): const SaveIntent(),
+          },
+          child: Actions(
+            actions: <Type, Action<Intent>>{
+              SaveIntent: CallbackAction<SaveIntent>(
+                onInvoke: (intent) {
+                  save();
+                  return null;
+                },
+              ),
             },
             child: Focus(
               autofocus: true,
-              child: const SizedBox(
-                width: 220,
-                child: Text('Press Ctrl+S to trigger the shortcut'),
+              child: Builder(
+                builder: (context) {
+                  return Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        message,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(fontSize: 18),
+                      ),
+                      const SizedBox(height: 20),
+                      ElevatedButton(
+                        onPressed: () {
+                          Actions.invoke(context, const SaveIntent());
+                        },
+                        child: const Text('Save'),
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        isMacOS
+                            ? 'Shortcut: Command + S'
+                            : 'Shortcut: Ctrl + S',
+                      ),
+                    ],
+                  );
+                },
               ),
             ),
           ),
@@ -36,140 +97,446 @@ class RootApp extends StatelessWidget {
   }
 }
 
-/*
-================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Keyboard shortcuts)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Keyboard shortcuts ]
-
-📌 Keyboard shortcuts-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - এই উদাহরণটি keyboard shortcut-কে adaptive interaction-এর অংশ হিসেবে উপস্থাপন করে, desktop users-র productivity বাড়ায়।
-
-2. প্যারামিটার ম্যাপিং:
-   - অ্যাডাপ্টিভ UI-তে platform, viewport, input, navigation, theme, ও interaction context অনুযায়ী widget-কে কনফিগার করতে হয়।
-================================================================================
-*/
+class SaveIntent extends Intent {
+  const SaveIntent();
+}
 
 /*
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: HardwareKeyboard Shortcuts)
+01. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   App shell ➔ platform/layout decision ➔ ... ➔ [ 🎯 HardwareKeyboard Shortcuts ]
-
-📌 HardwareKeyboard Shortcuts-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - HardwareKeyboard Shortcuts কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `shortcuts`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `control`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `autofocus`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - HardwareKeyboard Shortcuts-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+এই উদাহরণে:
+- Windows/Linux-এ Ctrl + S চাপলে Save action সম্পন্ন হবে।
+- macOS-এ Command + S চাপলে Save action সম্পন্ন হবে।
+- Save button চাপলেও একই action সম্পন্ন হবে।
+- Focus widget keyboard shortcut গ্রহণের জন্য focus তৈরি করে।
 
 ================================================================================
-🇧🇩 3. HARDWAREKEYBOARD SHORTCUTS – API / CONFIGURATION REFERENCE
+02. CODE BREAKDOWN
 ================================================================================
 
-HardwareKeyboard Shortcuts:
-  // 1. package: এই ফাইলে ব্যবহৃত named argument
-  // 2. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 3. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. shortcuts: এই ফাইলে ব্যবহৃত named argument
-  // 5. control: এই ফাইলে ব্যবহৃত named argument
-  // 6. autofocus: এই ফাইলে ব্যবহৃত named argument
-  // 7. width: এই ফাইলে ব্যবহৃত named argument
-  // 8. Widget: এই ফাইলে ব্যবহৃত named argument
+1. Imports
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+- foundation.dart: defaultTargetPlatform ব্যবহারের জন্য।
+- material.dart: UI এবং keyboard shortcut widgets ব্যবহারের জন্য।
+- services.dart: LogicalKeyboardKey ব্যবহারের জন্য।
+
+2. Platform Detection
+
+final isMacOS = defaultTargetPlatform == TargetPlatform.macOS;
+
+- macOS platform শনাক্ত করে।
+- macOS-এ Command key ব্যবহার করা হয়।
+- Windows/Linux-এ Ctrl key ব্যবহার করা হয়।
+
+3. Shortcuts
+
+Shortcuts(
+  shortcuts: {
+    SingleActivator(
+      LogicalKeyboardKey.keyS,
+      control: !isMacOS,
+      meta: isMacOS,
+    ): const SaveIntent(),
+  },
+)
+
+- Shortcuts keyboard shortcut-এর mapping তৈরি করে।
+- SingleActivator নির্দিষ্ট key combination শনাক্ত করে।
+- LogicalKeyboardKey.keyS হলো S key।
+- control Ctrl modifier নির্ধারণ করে।
+- meta Command/Meta modifier নির্ধারণ করে।
+- SaveIntent হলো shortcut-এর মাধ্যমে তৈরি Intent।
+
+4. Actions
+
+Actions(
+  actions: {
+    SaveIntent: CallbackAction<SaveIntent>(
+      onInvoke: (intent) {
+        save();
+        return null;
+      },
+    ),
+  },
+)
+
+- Actions Intent অনুযায়ী action নির্ধারণ করে।
+- CallbackAction callback চালায়।
+- onInvoke action সম্পন্ন হলে save() কল করে।
+
+5. Focus
+
+Focus(
+  autofocus: true,
+  child: ...
+)
+
+- Focus keyboard event গ্রহণের জন্য focus context তৈরি করে।
+- autofocus true হলে widget স্বয়ংক্রিয়ভাবে focus পাওয়ার চেষ্টা করে।
+
+6. Save Method
+
+void save() {
+  setState(() {
+    message = 'Saved successfully!';
+  });
+}
+
+- setState UI update করে।
+- Save action সম্পন্ন হলে message পরিবর্তিত হয়।
+
+7. Button Action
+
+Actions.invoke(
+  context,
+  const SaveIntent(),
+)
+
+- Keyboard shortcut-এর মতো একই Intent ব্যবহার করে।
+- Actions-এর নির্ধারিত callback চালায়।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+03. LEARNING TOPIC – HARDWARE KEYBOARD SHORTCUTS
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+Hardware Keyboard কী?
+
+Hardware Keyboard হলো physical keyboard, যা computer বা supported device-এর
+সঙ্গে যুক্ত থাকে।
+
+Flutter-এ keyboard interaction তৈরি করার জন্য বিভিন্ন API রয়েছে।
+
+প্রধান চারটি বিষয়:
+
+1. ShortcutActivator:
+   - কোন key combination চাপলে shortcut সক্রিয় হবে তা নির্ধারণ করে।
+
+2. Intent:
+   - ব্যবহারকারী কী ধরনের কাজ করতে চায় তা প্রকাশ করে।
+   - যেমন SaveIntent, DeleteIntent, SearchIntent।
+
+3. Shortcuts:
+   - Keyboard shortcut এবং Intent-এর মধ্যে mapping তৈরি করে।
+
+4. Actions:
+   - Intent গ্রহণ করে নির্দিষ্ট কাজ সম্পন্ন করে।
+
+Keyboard Shortcut Flow:
+
+Keyboard Input
+      ↓
+ShortcutActivator
+      ↓
+Shortcuts
+      ↓
+Intent
+      ↓
+Actions
+      ↓
+CallbackAction
+      ↓
+Application Action
+
+Focus System:
+
+- Keyboard event সাধারণত focused widget-এর মাধ্যমে পরিচালিত হয়।
+- FocusScope একটি focus management region তৈরি করে।
+- FocusNode programmatically focus নিয়ন্ত্রণ করতে সাহায্য করে।
+- Shortcuts এবং Actions widget tree-এর উপযুক্ত scope-এ থাকতে হয়।
+
+Modifier Keys:
+
+- Ctrl: Control key
+- Shift: Shift key
+- Alt: Alt/Option key
+- Meta: Windows key / macOS Command key
+
+Platform Differences:
+
+| Platform | Common Save Shortcut |
+|---|---|
+| Windows | Ctrl + S |
+| Linux | Ctrl + S |
+| macOS | Command + S |
+
+গুরুত্বপূর্ণ:
+- Mobile device-এ physical keyboard না থাকলেও external keyboard থাকতে পারে।
+- Keyboard shortcut সবসময় focus ও widget tree-এর অবস্থানের ওপর নির্ভরশীল।
+- TextField-এর মতো widget-এর নিজস্ব keyboard handling থাকতে পারে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+04. MAIN API REFERENCE
 ================================================================================
 
-📌 A. Basic use
-   - `HardwareKeyboard Shortcuts`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+A. Shortcuts
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `package, backgroundColor, foregroundColor, shortcuts, control` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+Purpose:
+  Keyboard shortcut এবং Intent-এর mapping তৈরি করে।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+Constructor:
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+Shortcuts({
+  Key? key,
+  Map<ShortcutActivator, Intent> shortcuts = const {},
+  Widget? child,
+  bool debugLabel = true,
+})
 
-📌 G. Important Related Widgets / APIs:
-   - HardwareKeyboard Shortcuts, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+প্রধান Properties:
+  - shortcuts
+  - child
+  - debugLabel
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে HardwareKeyboard Shortcuts-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+B. ShortcutActivator
+
+Purpose:
+  Keyboard shortcut সক্রিয় হওয়ার নিয়ম নির্ধারণ করে।
+
+প্রধান Implementations:
+  - SingleActivator
+  - CharacterActivator
+
+C. SingleActivator
+
+Purpose:
+  নির্দিষ্ট logical key এবং modifier combination শনাক্ত করে।
+
+প্রধান Parameters:
+  - trigger
+  - control
+  - shift
+  - alt
+  - meta
+  - includeRepeats
+
+D. Intent
+
+Purpose:
+  কোনো action-এর উদ্দেশ্য প্রকাশ করে।
+
+Example:
+
+class SaveIntent extends Intent {
+  const SaveIntent();
+}
+
+E. Actions
+
+Purpose:
+  Intent-এর সঙ্গে সংশ্লিষ্ট Action নির্ধারণ করে।
+
+প্রধান Members:
+  - actions
+  - child
+  - invoke()
+  - maybeInvoke()
+
+F. CallbackAction
+
+Purpose:
+  Callback-এর মাধ্যমে Intent-এর action সম্পন্ন করে।
+
+প্রধান Members:
+  - onInvoke
+  - isEnabled
+  - invoke()
+
+G. Focus
+
+Purpose:
+  Widget tree-তে focus management করে।
+
+প্রধান Properties:
+  - autofocus
+  - canRequestFocus
+  - descendantsAreFocusable
+  - descendantsAreTraversable
+  - focusNode
+  - onFocusChange
+  - child
+
+================================================================================
+05. RELATED API REFERENCE
+================================================================================
+
+A. LogicalKeyboardKey
+
+Purpose:
+  Keyboard-এর logical key শনাক্ত করে।
+
+Examples:
+  - keyA
+  - keyS
+  - enter
+  - escape
+  - space
+  - arrowUp
+  - arrowDown
+  - delete
+  - backspace
+  - tab
+
+B. FocusNode
+
+Purpose:
+  Focus state programmatically নিয়ন্ত্রণ করে।
+
+প্রধান Members:
+  - requestFocus()
+  - unfocus()
+  - hasFocus
+  - hasPrimaryFocus
+  - dispose()
+
+C. FocusScope
+
+Purpose:
+  Focus-এর একটি scope তৈরি ও পরিচালনা করে।
+
+D. FocusScopeNode
+
+Purpose:
+  Focus scope-এর state ও focus management নিয়ন্ত্রণ করে।
+
+E. HardwareKeyboard
+
+Purpose:
+  Hardware keyboard event এবং key state পরিচালনা করে।
+
+প্রধান Members:
+  - instance
+  - logicalKeysPressed
+  - physicalKeysPressed
+  - isControlPressed
+  - isShiftPressed
+  - isAltPressed
+  - isMetaPressed
+
+F. KeyEvent
+
+Purpose:
+  Keyboard event-এর base class।
+
+প্রধান Event Types:
+  - KeyDownEvent
+  - KeyRepeatEvent
+  - KeyUpEvent
+
+G. KeyboardListener
+
+Purpose:
+  Focus থাকা অবস্থায় raw keyboard event গ্রহণ করে।
+
+H. KeyboardEvents
+
+Purpose:
+  Keyboard event handling-এর সঙ্গে সম্পর্কিত Flutter API group।
+
+================================================================================
+06. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+A. Ctrl + S
+
+SingleActivator(
+  LogicalKeyboardKey.keyS,
+  control: true,
+)
+
+B. Ctrl + Shift + S
+
+SingleActivator(
+  LogicalKeyboardKey.keyS,
+  control: true,
+  shift: true,
+)
+
+C. Alt + F
+
+SingleActivator(
+  LogicalKeyboardKey.keyF,
+  alt: true,
+)
+
+D. Escape
+
+SingleActivator(
+  LogicalKeyboardKey.escape,
+)
+
+E. Multiple Shortcuts
+
+Shortcuts(
+  shortcuts: {
+    SingleActivator(
+      LogicalKeyboardKey.keyS,
+      control: true,
+    ): const SaveIntent(),
+    SingleActivator(
+      LogicalKeyboardKey.keyF,
+      control: true,
+    ): const SearchIntent(),
+  },
+  child: ...
+)
+
+F. Custom FocusNode
+
+final focusNode = FocusNode();
+
+Focus(
+  focusNode: focusNode,
+  child: ...
+)
+
+StatefulWidget-এর ক্ষেত্রে FocusNode তৈরি করলে dispose() করতে হবে।
+
+================================================================================
+07. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+1. Shortcuts
+2. ShortcutActivator
+3. SingleActivator
+4. CharacterActivator
+5. Intent
+6. Action
+7. Actions
+8. CallbackAction
+9. Focus
+10. FocusNode
+11. FocusScope
+12. FocusScopeNode
+13. LogicalKeyboardKey
+14. PhysicalKeyboardKey
+15. HardwareKeyboard
+16. KeyboardListener
+17. KeyEvent
+18. KeyDownEvent
+19. KeyUpEvent
+20. KeyRepeatEvent
+
+================================================================================
+08. PRACTICE TASKS
+================================================================================
+
+1. Ctrl + S দিয়ে Save action তৈরি করুন।
+2. Ctrl + Shift + S দিয়ে Save As action তৈরি করুন।
+3. Ctrl + F দিয়ে Search action তৈরি করুন।
+4. Escape দিয়ে Dialog বন্ধ করার shortcut তৈরি করুন।
+5. Arrow keys দিয়ে menu navigation তৈরি করুন।
+6. macOS-এর জন্য Command key ব্যবহার করুন।
+7. FocusNode দিয়ে programmatically focus পরিবর্তন করুন।
+8. একাধিক Intent এবং Action তৈরি করুন।
+9. KeyboardListener দিয়ে KeyDownEvent পরীক্ষা করুন।
+10. একটি ছোট desktop application তৈরি করুন যেখানে keyboard shortcuts দিয়ে
+    Save, Search এবং Delete action সম্পন্ন করা যায়।
 
 ================================================================================
 */

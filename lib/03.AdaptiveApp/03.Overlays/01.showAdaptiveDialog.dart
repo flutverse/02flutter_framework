@@ -1,41 +1,43 @@
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() {
+  runApp(const MyApp());
+}
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false,
       home: Scaffold(
-        appBar: AppBar(
-          title: const Text('showAdaptiveDialog'),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
-        ),
+        appBar: AppBar(title: const Text('showAdaptiveDialog')),
         body: Center(
           child: ElevatedButton(
-            child: const Text('Adaptive dialog'),
             onPressed: () {
               showAdaptiveDialog<void>(
                 context: context,
                 barrierDismissible: true,
-                builder: (context) => AlertDialog.adaptive(
-                  title: const Text('Adaptive update'),
-                  content: const Text(
-                    'This dialog adapts to the current platform.',
-                  ),
-                  actions: <Widget>[
-                    TextButton(
-                      onPressed: () => Navigator.of(context).pop(),
-                      child: const Text('Close'),
+                builder: (context) {
+                  return AlertDialog.adaptive(
+                    title: const Text('Adaptive Dialog'),
+                    content: const Text(
+                      'This dialog adapts its appearance '
+                      'according to the current platform.',
                     ),
-                  ],
-                ),
+                    actions: [
+                      TextButton(
+                        onPressed: () {
+                          Navigator.of(context).pop();
+                        },
+                        child: const Text('Close'),
+                      ),
+                    ],
+                  );
+                },
               );
             },
+            child: const Text('Show Dialog'),
           ),
         ),
       ),
@@ -45,142 +47,438 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: showAdaptiveDialog)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 showAdaptiveDialog ]
-
-📌 showAdaptiveDialog-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - এই ফাংশনটি platform-aware modal dialog দেখায়; Android/iOS-এ ভিন্ন স্টাইলসহ ব্যবহারকারীকে রিয়েল-টাইম feedback দেয়।
-
-2. প্যারামিটার ম্যাপিং:
-   - অ্যাডাপ্টিভ UI-তে platform, viewport, input, navigation, theme, ও interaction context অনুযায়ী widget-কে কনফিগার করতে হয়।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: showAdaptiveDialog)
+01. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   App shell ➔ platform/layout decision ➔ ... ➔ [ 🎯 showAdaptiveDialog ]
+এই ফাইলের উপরের উদাহরণে showAdaptiveDialog ব্যবহার করে একটি
+platform-adaptive modal dialog দেখানো হয়েছে।
 
-📌 showAdaptiveDialog-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - showAdaptiveDialog কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onPressed`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `context`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `barrierDismissible`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `builder`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `content`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `actions`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - showAdaptiveDialog-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+মূল বিষয়:
+- showAdaptiveDialog হলো একটি function।
+- এটি dialog route তৈরি করে এবং প্রদর্শন করে।
+- builder থেকে dialog-এর UI return করতে হয়।
+- AlertDialog.adaptive dialog-এর platform-adaptive appearance প্রদান করে।
+- Navigator.pop() dialog বন্ধ করে।
 
 ================================================================================
-🇧🇩 3. SHOWADAPTIVEDIALOG – API / CONFIGURATION REFERENCE
+02. CODE BREAKDOWN
 ================================================================================
+
+1. Import
+
+import 'package:flutter/material.dart';
+
+Material এবং adaptive dialog API ব্যবহারের জন্য Material library import করা হয়েছে।
+
+2. main()
+
+void main() {
+  runApp(const MyApp());
+}
+
+Flutter application-এর entry point।
+runApp() MyApp widget-কে widget tree-এর root হিসেবে চালু করে।
+
+3. MyApp
+
+class MyApp extends StatelessWidget
+
+এটি application-এর root widget।
+
+4. MaterialApp
+
+MaterialApp(
+  home: Scaffold(...),
+)
+
+Application-এর Material structure তৈরি করে।
+
+5. ElevatedButton
+
+ElevatedButton(
+  onPressed: () { ... },
+  child: const Text('Show Dialog'),
+)
+
+Button চাপলে onPressed callback চালু হয়।
+
+6. showAdaptiveDialog()
+
+showAdaptiveDialog<void>(
+  context: context,
+  barrierDismissible: true,
+  builder: (context) {
+    return AlertDialog.adaptive(...);
+  },
+);
+
+Dialog route তৈরি করে এবং screen-এর উপর modal dialog দেখায়।
+
+7. context
+
+context: context
+
+যে BuildContext থেকে dialog route খোলা হবে তা নির্ধারণ করে।
+
+8. barrierDismissible
+
+barrierDismissible: true
+
+Dialog-এর বাইরের modal barrier-এ tap করলে dialog বন্ধ হতে পারবে।
+
+false হলে barrier-এ tap করে dialog বন্ধ করা যাবে না।
+
+9. builder
+
+builder: (context) {
+  return AlertDialog.adaptive(...);
+}
+
+Dialog-এর UI তৈরি করে return করে।
+
+10. AlertDialog.adaptive
+
+AlertDialog.adaptive(
+  title: ...,
+  content: ...,
+  actions: ...,
+)
+
+Platform অনুযায়ী adaptive dialog appearance তৈরি করে।
+
+11. Navigator.pop()
+
+Navigator.of(context).pop();
+
+বর্তমান dialog route বন্ধ করে।
+
+================================================================================
+03. LEARNING TOPIC / FUNCTION FOCUSED EXPLANATION
+================================================================================
+
+📌 showAdaptiveDialog কী?
+
+showAdaptiveDialog হলো Flutter-এর একটি Material library function।
+এটি platform অনুযায়ী adaptive modal dialog প্রদর্শনের জন্য ব্যবহৃত হয়।
+
+এটি নিজে Widget নয়।
+
+📌 Dialog কী?
+
+Dialog হলো screen-এর উপর প্রদর্শিত একটি ছোট modal interface।
+
+সাধারণত ব্যবহার হয়:
+- Confirmation
+- Warning
+- Information
+- Error message
+- User decision
+- গুরুত্বপূর্ণ action অনুমোদন
+
+📌 Adaptive Dialog কী?
+
+Adaptive dialog platform অনুযায়ী presentation এবং behavior পরিবর্তন করতে পারে।
+
+সাধারণভাবে:
+- Android: Material-style dialog
+- iOS: Cupertino-style dialog
+
+তবে actual appearance Flutter-এর adaptive implementation এবং
+প্রাসঙ্গিক theme configuration-এর উপর নির্ভর করে।
+
+📌 showAdaptiveDialog বনাম AlertDialog.adaptive
 
 showAdaptiveDialog:
-  // 1. package: এই ফাইলে ব্যবহৃত named argument
-  // 2. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 3. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. onPressed: এই ফাইলে ব্যবহৃত named argument
-  // 5. context: এই ফাইলে ব্যবহৃত named argument
-  // 6. barrierDismissible: এই ফাইলে ব্যবহৃত named argument
-  // 7. builder: এই ফাইলে ব্যবহৃত named argument
-  // 8. content: এই ফাইলে ব্যবহৃত named argument
-  // 9. actions: এই ফাইলে ব্যবহৃত named argument
-  // 10. Widget: এই ফাইলে ব্যবহৃত named argument
+- Function।
+- Dialog route খুলে।
+- Context এবং route configuration গ্রহণ করে।
+- Builder থেকে dialog Widget তৈরি করে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+AlertDialog.adaptive:
+- Widget constructor।
+- Dialog-এর visual structure তৈরি করে।
+- Title, content এবং actions গ্রহণ করে।
+
+দুটিকে একসঙ্গে ব্যবহার করা যায়।
+
+📌 Modal Barrier
+
+Dialog প্রদর্শিত হলে সাধারণত dialog-এর পিছনে একটি modal barrier থাকে।
+
+এর কাজ:
+- Background content থেকে interaction আটকানো।
+- Dialog-কে foreground-এ রাখা।
+- Barrier tap করলে dialog বন্ধ করার সুযোগ দেওয়া।
+
+📌 Dialog Dismissal
+
+Dialog বন্ধ করার জন্য:
+
+Navigator.of(context).pop();
+
+Barrier tap-এর মাধ্যমে বন্ধ করার অনুমতি দিতে:
+
+barrierDismissible: true
+
+Dialog-এর ভিতরে action button ব্যবহার করেও বন্ধ করা যায়।
+
+📌 Important Notes
+
+1. showAdaptiveDialog নিজে dialog content তৈরি করে না।
+2. builder অবশ্যই একটি Widget return করবে।
+3. Dialog একটি route হিসেবে Navigator-এর মাধ্যমে প্রদর্শিত হয়।
+4. Dialog-এর ভিতরের context এবং বাইরের context একই নাও হতে পারে।
+5. Dialog বন্ধ করার সময় সঠিক Navigator ব্যবহার করা গুরুত্বপূর্ণ।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+04. MAIN API REFERENCE
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+FUNCTION: showAdaptiveDialog<T>
+
+উদ্দেশ্য:
+Platform-adaptive modal dialog route প্রদর্শন করা।
+
+গুরুত্বপূর্ণ parameters:
+
+1. context
+   Type: BuildContext
+   Dialog route খোলার context।
+
+2. builder
+   Type: WidgetBuilder
+   Dialog-এর Widget তৈরি করে।
+
+3. barrierDismissible
+   Type: bool
+   Barrier tap করে dialog বন্ধ করা যাবে কি না।
+
+4. barrierColor
+   Type: Color?
+   Dialog-এর পিছনের modal barrier-এর color।
+
+5. useRootNavigator
+   Type: bool
+   Root Navigator ব্যবহার করা হবে কি না।
+
+6. routeSettings
+   Type: RouteSettings?
+   Dialog route-এর settings।
+
+7. anchorPoint
+   Type: Offset?
+   Display feature বা sub-screen অনুযায়ী dialog-এর অবস্থান নির্ধারণে সহায়তা করে।
+
+8. traversalEdgeBehavior
+   Type: TraversalEdgeBehavior?
+   Keyboard focus traversal-এর edge behavior নির্ধারণ করে।
+
+9. requestFocus
+   Type: bool?
+   Dialog route খোলার সময় focus request করা হবে কি না।
+
+10. animationStyle
+    Type: AnimationStyle?
+    Dialog route-এর animation configuration।
+
+Return type:
+Future<T?>
+
+Generic type:
+Dialog থেকে Navigator.pop() দিয়ে যে result পাঠানো হতে পারে
+তার type নির্ধারণ করে।
+
+উদাহরণ:
+
+showAdaptiveDialog<bool>(
+  context: context,
+  builder: (context) {
+    return AlertDialog.adaptive(
+      title: const Text('Confirm'),
+      actions: [
+        TextButton(
+          onPressed: () {
+            Navigator.of(context).pop(true);
+          },
+          child: const Text('Yes'),
+        ),
+      ],
+    );
+  },
+);
+
+এখানে dialog থেকে bool? result পাওয়া যেতে পারে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+05. RELATED API REFERENCE
 ================================================================================
 
-📌 A. Basic use
-   - `showAdaptiveDialog`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+A. AlertDialog.adaptive
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `package, backgroundColor, foregroundColor, onPressed, context` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+উদ্দেশ্য:
+Platform-adaptive alert dialog Widget তৈরি করা।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+গুরুত্বপূর্ণ properties:
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+- title: Dialog-এর heading।
+- content: Dialog-এর মূল content।
+- actions: Dialog-এর action widgets।
+- icon: Dialog-এর উপরের icon।
+- titlePadding: Title-এর padding।
+- contentPadding: Content-এর padding।
+- actionsPadding: Actions-এর padding।
+- actionsAlignment: Actions-এর alignment।
+- scrollable: Dialog content scrollable হবে কি না।
+- backgroundColor: Dialog background color।
+- elevation: Dialog elevation।
+- insetPadding: Dialog-এর বাইরের spacing।
 
-📌 G. Important Related Widgets / APIs:
-   - showAdaptiveDialog, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+B. Navigator
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে showAdaptiveDialog-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+উদ্দেশ্য:
+Route navigation পরিচালনা করা।
+
+গুরুত্বপূর্ণ method:
+
+Navigator.of(context)
+Navigator.of(context).pop()
+Navigator.of(context).canPop()
+Navigator.of(context).maybePop()
+
+C. BuildContext
+
+উদ্দেশ্য:
+Widget tree-এর অবস্থান এবং সংশ্লিষ্ট inherited information access করা।
+
+D. showDialog<T>
+
+উদ্দেশ্য:
+Material dialog route প্রদর্শন করা।
+
+E. showCupertinoDialog<T>
+
+উদ্দেশ্য:
+Cupertino-style dialog route প্রদর্শন করা।
+
+================================================================================
+06. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+A. Dialog result গ্রহণ
+
+showAdaptiveDialog<bool>(
+  context: context,
+  builder: (context) {
+    return AlertDialog.adaptive(
+      title: const Text('Confirm Action'),
+      actions: [
+        TextButton(
+          onPressed: () {
+            Navigator.of(context).pop(true);
+          },
+          child: const Text('Confirm'),
+        ),
+        TextButton(
+          onPressed: () {
+            Navigator.of(context).pop(false);
+          },
+          child: const Text('Cancel'),
+        ),
+      ],
+    );
+  },
+);
+
+এখানে pop(true) অথবা pop(false) দিয়ে dialog result পাঠানো যায়।
+
+B. Dialog dismiss control
+
+barrierDismissible: false
+
+এটি ব্যবহার করলে বাইরের barrier tap করে dialog বন্ধ করা যাবে না।
+
+C. showDialog বনাম showAdaptiveDialog
+
+showDialog:
+- সাধারণ Material dialog route প্রদর্শন করে।
+- Material dialog presentation-এর জন্য ব্যবহৃত হয়।
+
+showAdaptiveDialog:
+- Platform-adaptive dialog route প্রদর্শন করে।
+- Platform অনুযায়ী dialog route presentation নির্বাচন করে।
+
+D. Dialog Widget comparison
+
+- AlertDialog: Material alert dialog।
+- AlertDialog.adaptive: Adaptive alert dialog।
+- SimpleDialog: একাধিক option দেখানোর dialog।
+- Dialog: Custom dialog তৈরি করার base widget।
+
+E. Practical Use Cases
+
+- Delete confirmation
+- Logout confirmation
+- Save confirmation
+- Error information
+- Important warning
+
+================================================================================
+07. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+1. BuildContext
+   Widget tree-এর context প্রদান করে।
+
+2. Navigator
+   Route navigation পরিচালনা করে।
+
+3. RouteSettings
+   Route-এর metadata সংরক্ষণ করে।
+
+4. AlertDialog
+   Material alert dialog তৈরি করে।
+
+5. SimpleDialog
+   Option-based dialog তৈরি করে।
+
+6. Dialog
+   Custom dialog তৈরি করার জন্য ব্যবহৃত হয়।
+
+7. TextButton
+   Dialog-এর action button তৈরি করে।
+
+8. CupertinoAlertDialog
+   Cupertino-style alert dialog তৈরি করে।
+
+9. showDialog
+   Material dialog প্রদর্শন করে।
+
+10. showCupertinoDialog
+    Cupertino dialog প্রদর্শন করে।
+
+================================================================================
+08. PRACTICE TASKS
+================================================================================
+
+1. উপরের example রান করে dialog প্রদর্শন করুন।
+
+2. Dialog title পরিবর্তন করুন।
+
+3. Dialog content পরিবর্তন করুন।
+
+4. barrierDismissible false করে পরীক্ষা করুন।
+
+5. Dialog-এ দুটি action button যোগ করুন।
+
+6. Navigator.pop(true) ব্যবহার করে dialog result পাঠান।
+
+7. showDialog এবং showAdaptiveDialog-এর পার্থক্য পরীক্ষা করুন।
+
+8. AlertDialog.adaptive-এর পরিবর্তে অন্য dialog Widget ব্যবহার করে দেখুন।
+
+9. Dialog-এর backgroundColor এবং insetPadding পরিবর্তন করুন।
+
+10. একটি delete confirmation dialog তৈরি করুন।
 
 ================================================================================
 */

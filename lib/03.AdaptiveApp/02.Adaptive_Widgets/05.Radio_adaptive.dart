@@ -1,37 +1,65 @@
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
-
-class RootApp extends StatefulWidget {
-  const RootApp({super.key});
-
-  @override
-  State<RootApp> createState() => _RootAppState();
+void main() {
+  runApp(const MyApp());
 }
 
-class _RootAppState extends State<RootApp> {
-  int selected = 1;
+class MyApp extends StatefulWidget {
+  const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() {
+    return _MyAppState();
+  }
+}
+
+class _MyAppState extends State<MyApp> {
+  int selectedValue = 1;
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false,
       home: Scaffold(
-        appBar: AppBar(
-          title: const Text('Radio.adaptive'),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
-        ),
+        appBar: AppBar(title: const Text('Radio.adaptive')),
         body: Center(
-          child: Radio<int>.adaptive(
-            value: 1,
-            groupValue: selected,
-            onChanged: (value) {
-              if (value != null) {
-                setState(() => selected = value);
-              }
-            },
-            fillColor: WidgetStateProperty.all(Colors.orange),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              RadioListTile<int>.adaptive(
+                title: const Text('Option 1'),
+                value: 1,
+                groupValue: selectedValue,
+                onChanged: (value) {
+                  setState(() {
+                    selectedValue = value!;
+                  });
+                },
+                activeColor: Colors.teal,
+              ),
+              RadioListTile<int>.adaptive(
+                title: const Text('Option 2'),
+                value: 2,
+                groupValue: selectedValue,
+                onChanged: (value) {
+                  setState(() {
+                    selectedValue = value!;
+                  });
+                },
+                activeColor: Colors.teal,
+              ),
+              RadioListTile<int>.adaptive(
+                title: const Text('Option 3'),
+                value: 3,
+                groupValue: selectedValue,
+                onChanged: (value) {
+                  setState(() {
+                    selectedValue = value!;
+                  });
+                },
+                activeColor: Colors.teal,
+              ),
+              Text('Selected Option: $selectedValue'),
+            ],
           ),
         ),
       ),
@@ -41,138 +69,336 @@ class _RootAppState extends State<RootApp> {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Radio.adaptive)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Radio.adaptive ]
-
-📌 Radio.adaptive-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - এই উইজেটটি adaptive radio button প্রদর্শন করে, একাধিক বিকল্পের মধ্যে পছন্দ বাছাই করার জন্য পরিষ্কার UI তৈরি করে।
-
-2. প্যারামিটার ম্যাপিং:
-   - অ্যাডাপ্টিভ UI-তে platform, viewport, input, navigation, theme, ও interaction context অনুযায়ী widget-কে কনফিগার করতে হয়।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Radio adaptive)
+01. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   App shell ➔ platform/layout decision ➔ ... ➔ [ 🎯 Radio adaptive ]
+এই উদাহরণে RadioListTile.adaptive ব্যবহার করে তিনটি option তৈরি করা হয়েছে।
 
-📌 Radio adaptive-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+একটি option নির্বাচন করলে অন্য option স্বয়ংক্রিয়ভাবে unselected হয়।
 
-1. উদ্দেশ্য (Purpose):
-   - Radio adaptive কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `value`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `groupValue`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onChanged`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `fillColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Radio adaptive-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+নির্বাচিত option-এর value নিচে Text-এর মাধ্যমে দেখানো হয়।
 
 ================================================================================
-🇧🇩 3. RADIO ADAPTIVE – API / CONFIGURATION REFERENCE
+02. CODE BREAKDOWN
 ================================================================================
 
-Radio adaptive:
-  // 1. package: এই ফাইলে ব্যবহৃত named argument
-  // 2. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 3. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. value: এই ফাইলে ব্যবহৃত named argument
-  // 5. groupValue: এই ফাইলে ব্যবহৃত named argument
-  // 6. onChanged: এই ফাইলে ব্যবহৃত named argument
-  // 7. fillColor: এই ফাইলে ব্যবহৃত named argument
-  // 8. Widget: এই ফাইলে ব্যবহৃত named argument
+1. MyApp
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+   - StatefulWidget থেকে তৈরি।
+   - Selected option-এর state পরিচালনা করে।
+
+2. _MyAppState
+
+   - Radio group-এর state সংরক্ষণ করে।
+
+3. int selectedValue = 1;
+
+   - বর্তমানে নির্বাচিত option-এর value সংরক্ষণ করে।
+   - প্রাথমিকভাবে Option 1 নির্বাচিত থাকে।
+
+4. RadioListTile<int>.adaptive()
+
+   - Radio button ও ListTile একসঙ্গে প্রদর্শন করে।
+   - Platform অনুযায়ী adaptive appearance ব্যবহার করে।
+
+5. title
+
+   - Radio option-এর পাশে Text প্রদর্শন করে।
+
+6. value
+
+   - নির্দিষ্ট Radio option-এর নিজস্ব value।
+
+7. groupValue
+
+   - Radio group-এর বর্তমানে নির্বাচিত value।
+
+8. onChanged
+
+   - Radio option নির্বাচন করলে callback চালু হয়।
+   - নতুন value প্রদান করে।
+
+9. setState()
+
+   - নির্বাচিত value পরিবর্তন করে UI rebuild করে।
+
+10. activeColor
+
+    - Selected Radio-এর active color নির্ধারণ করে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+03. LEARNING TOPIC – RADIO.ADAPTIVE
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+Radio হলো Flutter-এর একটি selection input Widget।
+
+এটি একাধিক option-এর মধ্যে সাধারণত একটি option নির্বাচন করতে ব্যবহৃত হয়।
+
+উদাহরণ:
+
+- Gender selection
+- Payment method selection
+- Delivery method selection
+- Single-choice questions
+- Language selection
+- Account type selection
+
+Radio Group:
+
+একাধিক Radio একই group-এর অন্তর্ভুক্ত হলে তাদের groupValue একই থাকে।
+
+প্রতিটি Radio-এর value আলাদা হয়।
+
+উদাহরণ:
+
+  Option 1:
+    value: 1
+    groupValue: selectedValue
+
+  Option 2:
+    value: 2
+    groupValue: selectedValue
+
+  Option 3:
+    value: 3
+    groupValue: selectedValue
+
+যে Radio-এর value এবং groupValue সমান, সেটি selected দেখায়।
+
+Adaptive Radio:
+
+Radio.adaptive()
+
+- Platform অনুযায়ী adaptive appearance নির্বাচন করে।
+- এটি Material Radio-এর adaptive constructor।
+
+Radio এবং Radio.adaptive:
+
+Radio:
+  - Material Design Radio Widget।
+
+Radio.adaptive:
+  - Platform-aware Radio Widget।
+
+Radio এবং Checkbox-এর পার্থক্য:
+
+Radio:
+  - একটি group থেকে সাধারণত একটি option নির্বাচন করা হয়।
+
+Checkbox:
+  - একাধিক option স্বাধীনভাবে নির্বাচন করা যায়।
+
+State Management:
+
+Radio নিজে application-এর selected value সংরক্ষণ করে না।
+
+Parent Widget-এর মাধ্যমে groupValue নিয়ন্ত্রণ করতে হয়।
+
+  value:
+    - প্রতিটি option-এর নিজস্ব value।
+
+  groupValue:
+    - বর্তমানে নির্বাচিত value।
+
+  onChanged:
+    - নতুন value পাওয়ার callback।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+04. MAIN API REFERENCE
 ================================================================================
 
-📌 A. Basic use
-   - `Radio adaptive`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. Radio<T>.adaptive()
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `package, backgroundColor, foregroundColor, value, groupValue` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+   Constructor:
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+     Radio<T>.adaptive({
+       Key? key,
+       required T value,
+       required T? groupValue,
+       required ValueChanged<T?>? onChanged,
+       MouseCursor? mouseCursor,
+       bool toggleable = false,
+       Color? activeColor,
+       WidgetStateProperty<Color?>? fillColor,
+       WidgetStateProperty<Color?>? overlayColor,
+       double? splashRadius,
+       MaterialTapTargetSize? materialTapTargetSize,
+       VisualDensity? visualDensity,
+       FocusNode? focusNode,
+       bool autofocus = false,
+       ...
+     })
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+   Important Properties:
 
-📌 G. Important Related Widgets / APIs:
-   - Radio adaptive, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+   value
+     - Radio option-এর নিজস্ব value।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Radio adaptive-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+   groupValue
+     - Radio group-এর selected value।
+
+   onChanged
+     - Selection পরিবর্তনের callback।
+     - null হলে Radio disabled থাকে।
+
+   activeColor
+     - Selected Radio-এর active color।
+
+   fillColor
+     - Radio-এর fill color নির্ধারণ করে।
+
+   toggleable
+     - Selected Radio পুনরায় click করে deselect করার সুযোগ দেয়।
+
+   mouseCursor
+     - Mouse pointer-এর cursor নির্ধারণ করে।
+
+   splashRadius
+     - Interaction splash-এর radius।
+
+   focusNode
+     - Keyboard focus পরিচালনা করে।
+
+   autofocus
+     - স্বয়ংক্রিয় focus-এর অনুরোধ করে।
+
+2. RadioListTile<T>.adaptive()
+
+   - Radio ও ListTile একসঙ্গে প্রদর্শন করে।
+   - title, subtitle এবং secondary ব্যবহার করা যায়।
+   - Radio option-এর পুরো tile selection-এর জন্য ব্যবহার করা যায়।
+
+3. RadioGroup<T>
+
+   - Radio group-এর selection state ও interaction পরিচালনা করার Widget।
+   - বর্তমান Flutter API-তে Radio group তৈরির জন্য এটি প্রাসঙ্গিক।
+   - Legacy groupValue/onChanged pattern-এর পরিবর্তে RadioGroup ব্যবহার করা যায়।
+
+================================================================================
+05. RELATED API REFERENCE
+================================================================================
+
+1. Radio<T>
+   - Material Radio Widget।
+
+2. Radio<T>.adaptive
+   - Adaptive Radio constructor।
+
+3. RadioListTile<T>
+   - Radio ও ListTile একত্রে প্রদর্শন করে।
+
+4. RadioGroup<T>
+   - Radio group-এর selection পরিচালনা করে।
+
+5. ValueChanged<T?>
+   - Nullable value গ্রহণকারী callback type।
+
+6. WidgetStateProperty<T>
+   - Widget-এর state অনুযায়ী property নির্ধারণ করে।
+
+7. MouseCursor
+   - Mouse pointer-এর cursor নির্ধারণ করে।
+
+8. FocusNode
+   - Keyboard focus পরিচালনা করে।
+
+9. StatefulWidget
+   - Mutable state ধারণকারী Widget তৈরি করে।
+
+10. State<T>
+    - StatefulWidget-এর state সংরক্ষণ করে।
+
+11. setState()
+    - State পরিবর্তনের পরে Widget rebuild করে।
+
+================================================================================
+06. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+A. Basic Radio
+
+   Radio<int>.adaptive(
+     value: 1,
+     groupValue: selectedValue,
+     onChanged: (value) {},
+   )
+
+B. Custom Active Color
+
+   Radio<int>.adaptive(
+     value: 1,
+     groupValue: selectedValue,
+     onChanged: (value) {},
+     activeColor: Colors.teal,
+   )
+
+C. Disabled Radio
+
+   Radio<int>.adaptive(
+     value: 1,
+     groupValue: selectedValue,
+     onChanged: null,
+   )
+
+D. Toggleable Radio
+
+   Radio<int>.adaptive(
+     value: 1,
+     groupValue: selectedValue,
+     toggleable: true,
+     onChanged: (value) {},
+   )
+
+E. RadioListTile
+
+   RadioListTile<int>.adaptive(
+     title: const Text('Option 1'),
+     value: 1,
+     groupValue: selectedValue,
+     onChanged: (value) {},
+   )
+
+F. Important Notes
+
+   - একই group-এর Radio-গুলোর groupValue একই হতে হবে।
+   - প্রতিটি option-এর value আলাদা হওয়া উচিত।
+   - value ও groupValue সমান হলে Radio selected হয়।
+   - onChanged null হলে Radio disabled থাকে।
+   - toggleable true হলে selected Radio পুনরায় click করে deselect করা যায়।
+   - Radio.adaptive একটি একক Radio control।
+   - RadioListTile.adaptive Radio-এর সঙ্গে title ও অন্যান্য tile content দেয়।
+
+================================================================================
+07. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+1. Radio<T>
+2. Radio<T>.adaptive
+3. RadioListTile<T>
+4. RadioGroup<T>
+5. Checkbox
+6. CheckboxListTile
+7. StatefulWidget
+8. State<T>
+9. ValueChanged<T?>
+10. WidgetStateProperty<T>
+11. MouseCursor
+12. FocusNode
+
+================================================================================
+08. PRACTICE TASKS
+================================================================================
+
+1. Radio.adaptive ব্যবহার করে একটি Radio তৈরি করুন।
+2. তিনটি Radio option তৈরি করুন।
+3. value ও groupValue-এর পার্থক্য লিখুন।
+4. setState() ব্যবহার করে selected option পরিবর্তন করুন।
+5. Selected option Text-এ দেখান।
+6. activeColor পরিবর্তন করুন।
+7. onChanged null করে disabled Radio তৈরি করুন।
+8. toggleable true করে deselection পরীক্ষা করুন।
+9. RadioListTile.adaptive ব্যবহার করে একটি option group তৈরি করুন।
+10. Radio ও Checkbox-এর পার্থক্য লিখুন।
 
 ================================================================================
 */

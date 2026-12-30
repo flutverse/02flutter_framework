@@ -1,27 +1,43 @@
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() {
+  runApp(const MyApp());
+}
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class MyApp extends StatefulWidget {
+  const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() {
+    return _MyAppState();
+  }
+}
+
+class _MyAppState extends State<MyApp> {
+  bool isChecked = true;
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false,
       home: Scaffold(
-        appBar: AppBar(
-          title: const Text('Checkbox.adaptive'),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
-        ),
+        appBar: AppBar(title: const Text('Checkbox.adaptive')),
         body: Center(
-          child: Checkbox.adaptive(
-            value: true,
-            onChanged: (value) {},
-            activeColor: Colors.blue,
-            checkColor: Colors.white,
-            tristate: false,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Checkbox.adaptive(
+                value: isChecked,
+                onChanged: (value) {
+                  setState(() {
+                    isChecked = value ?? false;
+                  });
+                },
+                activeColor: Colors.teal,
+                checkColor: Colors.white,
+                tristate: false,
+              ),
+              Text(isChecked ? 'Checked' : 'Unchecked'),
+            ],
           ),
         ),
       ),
@@ -31,140 +47,356 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Checkbox.adaptive)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Checkbox.adaptive ]
-
-📌 Checkbox.adaptive-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - এই উইজেটটি adaptive checkbox ব্যবহার করে, platform-ভিত্তিক select state উপস্থাপন ও user-choice simplify করে।
-
-2. প্যারামিটার ম্যাপিং:
-   - অ্যাডাপ্টিভ UI-তে platform, viewport, input, navigation, theme, ও interaction context অনুযায়ী widget-কে কনফিগার করতে হয়।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Checkbox adaptive)
+01. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   App shell ➔ platform/layout decision ➔ ... ➔ [ 🎯 Checkbox adaptive ]
+এই উদাহরণে Checkbox.adaptive ব্যবহার করে একটি adaptive Checkbox তৈরি করা হয়েছে।
 
-📌 Checkbox adaptive-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Checkbox adaptive কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `value`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onChanged`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `activeColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `checkColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `tristate`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Checkbox adaptive-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+Checkbox-এ click করলে তার checked ও unchecked state পরিবর্তিত হয়।
+Text-এর মাধ্যমে বর্তমান state দেখা যায়।
 
 ================================================================================
-🇧🇩 3. CHECKBOX ADAPTIVE – API / CONFIGURATION REFERENCE
+02. CODE BREAKDOWN
 ================================================================================
 
-Checkbox adaptive:
-  // 1. package: এই ফাইলে ব্যবহৃত named argument
-  // 2. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 3. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. value: এই ফাইলে ব্যবহৃত named argument
-  // 5. onChanged: এই ফাইলে ব্যবহৃত named argument
-  // 6. activeColor: এই ফাইলে ব্যবহৃত named argument
-  // 7. checkColor: এই ফাইলে ব্যবহৃত named argument
-  // 8. tristate: এই ফাইলে ব্যবহৃত named argument
-  // 9. Widget: এই ফাইলে ব্যবহৃত named argument
+1. MyApp
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+   - StatefulWidget থেকে তৈরি।
+   - Checkbox-এর পরিবর্তনশীল state পরিচালনা করে।
+
+2. _MyAppState
+
+   - Checkbox-এর state সংরক্ষণ করে।
+
+3. bool isChecked = true;
+
+   - Checkbox-এর প্রাথমিক state true।
+   - true হলে checked।
+   - false হলে unchecked।
+
+4. Checkbox.adaptive()
+
+   - Platform অনুযায়ী adaptive Checkbox তৈরি করে।
+
+5. value
+
+   - Checkbox-এর বর্তমান selection state নির্ধারণ করে।
+
+6. onChanged
+
+   - Checkbox পরিবর্তিত হলে callback চালু হয়।
+   - নতুন Boolean? value প্রদান করে।
+
+7. setState()
+
+   - State পরিবর্তন করে এবং UI rebuild করে।
+
+8. value ?? false
+
+   - value null হলে false ব্যবহার করে।
+   - এখানে tristate false হওয়ায় সাধারণত callback-এ null আসবে না।
+
+9. activeColor
+
+   - Selected Checkbox-এর active color নির্ধারণ করে।
+
+10. checkColor
+
+    - Checkbox-এর check mark-এর color নির্ধারণ করে।
+
+11. tristate
+
+    - Checkbox-এ তিনটি state অনুমোদন করবে কি না নির্ধারণ করে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+03. LEARNING TOPIC – CHECKBOX.ADAPTIVE
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+Checkbox হলো Flutter-এর একটি selection input Widget।
+
+এটি ব্যবহারকারীকে কোনো option select বা deselect করতে দেয়।
+
+সাধারণ ব্যবহার:
+
+- Terms and Conditions গ্রহণ
+- Multiple option selection
+- Settings enable/disable
+- Task completion
+- Form selection
+- Preference selection
+
+Checkbox-এর State:
+
+1. Checked
+   - value: true
+   - Checkbox selected থাকে।
+
+2. Unchecked
+   - value: false
+   - Checkbox selected থাকে না।
+
+3. Indeterminate
+   - value: null
+   - Checkbox-এর mixed state বোঝায়।
+
+Tristate:
+
+  tristate: false
+
+  - Checkbox-এর দুটি state থাকে।
+  - true এবং false।
+
+  tristate: true
+
+  - Checkbox-এর তিনটি state থাকে।
+  - true, false এবং null।
+
+Adaptive Checkbox:
+
+Checkbox.adaptive()
+
+- Platform অনুযায়ী adaptive appearance ব্যবহার করে।
+- Android ও অন্যান্য platform-এ উপযুক্ত presentation নির্বাচন করে।
+- এটি responsive layout তৈরি করার Widget নয়।
+
+Checkbox এবং Checkbox.adaptive:
+
+Checkbox:
+  - Material Design Checkbox।
+  - Material appearance ব্যবহার করে।
+
+Checkbox.adaptive:
+  - Platform-aware Checkbox।
+  - Platform অনুযায়ী adaptive appearance ব্যবহার করে।
+
+State Management:
+
+Checkbox নিজে application-এর state সংরক্ষণ করে না।
+
+Parent Widget-এর মাধ্যমে value নিয়ন্ত্রণ করতে হয়।
+
+  value:
+    - বর্তমান selection state।
+
+  onChanged:
+    - নতুন selection state পাওয়ার callback।
+
+  setState():
+    - State পরিবর্তনের পরে UI rebuild করে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+04. MAIN API REFERENCE
 ================================================================================
 
-📌 A. Basic use
-   - `Checkbox adaptive`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. Checkbox.adaptive()
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `package, backgroundColor, foregroundColor, value, onChanged` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+   Constructor:
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+     Checkbox.adaptive({
+       Key? key,
+       required bool? value,
+       required ValueChanged<bool?>? onChanged,
+       Color? activeColor,
+       Color? checkColor,
+       Color? focusColor,
+       Color? hoverColor,
+       MaterialStateProperty<Color?>? fillColor,
+       MaterialStateProperty<Color?>? overlayColor,
+       double? splashRadius,
+       MaterialStateProperty<BorderSide?>? side,
+       bool tristate = false,
+       OutlinedBorder? shape,
+       MaterialTapTargetSize? materialTapTargetSize,
+       VisualDensity? visualDensity,
+       FocusNode? focusNode,
+       bool autofocus = false,
+       ...
+     })
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+   Important Properties:
 
-📌 G. Important Related Widgets / APIs:
-   - Checkbox adaptive, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+   value
+     - Checkbox-এর বর্তমান state।
+     - true, false অথবা null হতে পারে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Checkbox adaptive-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+   onChanged
+     - State পরিবর্তনের callback।
+     - null হলে Checkbox disabled থাকে।
+
+   activeColor
+     - Selected Checkbox-এর active color।
+
+   checkColor
+     - Check mark-এর color।
+
+   tristate
+     - Three-state Checkbox enable করে।
+
+   fillColor
+     - Checkbox-এর fill color নির্ধারণ করে।
+     - MaterialStateProperty ব্যবহার করে।
+
+   side
+     - Checkbox-এর border style নির্ধারণ করে।
+
+   shape
+     - Checkbox-এর shape নির্ধারণ করে।
+
+   splashRadius
+     - Interaction splash-এর radius নির্ধারণ করে।
+
+   focusNode
+     - Keyboard focus পরিচালনা করে।
+
+   autofocus
+     - Widget-কে স্বয়ংক্রিয়ভাবে focus দেওয়ার অনুরোধ করে।
+
+   materialTapTargetSize
+     - Interaction-এর tap target size নির্ধারণ করে।
+
+   visualDensity
+     - Widget-এর visual density নির্ধারণ করে।
+
+2. Checkbox
+
+   - Material Design Checkbox Widget।
+
+3. ValueChanged<bool?>
+
+   - Nullable Boolean গ্রহণকারী callback type।
+
+================================================================================
+05. RELATED API REFERENCE
+================================================================================
+
+1. Checkbox
+   - Material Checkbox Widget।
+
+2. Checkbox.adaptive
+   - Adaptive Checkbox constructor।
+
+3. CheckboxListTile
+   - Checkbox ও ListTile একসঙ্গে ব্যবহার করে।
+
+4. ValueChanged<bool?>
+   - Nullable Boolean callback type।
+
+5. MaterialStateProperty
+   - Material Widget-এর state অনুযায়ী property নির্ধারণ করে।
+
+6. BorderSide
+   - Border-এর color, width ও style নির্ধারণ করে।
+
+7. OutlinedBorder
+   - Outline shape নির্ধারণ করে।
+
+8. MaterialTapTargetSize
+   - Material interaction target size নির্ধারণ করে।
+
+9. VisualDensity
+   - Widget-এর visual density নির্ধারণ করে।
+
+10. StatefulWidget
+    - Mutable state ধারণকারী Widget তৈরি করে।
+
+11. State<T>
+    - StatefulWidget-এর state সংরক্ষণ করে।
+
+12. setState()
+    - State পরিবর্তনের পরে Widget rebuild করে।
+
+================================================================================
+06. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+A. Basic Checkbox
+
+   Checkbox.adaptive(
+     value: true,
+     onChanged: (value) {},
+   )
+
+B. Unchecked Checkbox
+
+   Checkbox.adaptive(
+     value: false,
+     onChanged: (value) {},
+   )
+
+C. Disabled Checkbox
+
+   Checkbox.adaptive(
+     value: true,
+     onChanged: null,
+   )
+
+D. Custom Colors
+
+   Checkbox.adaptive(
+     value: true,
+     onChanged: (value) {},
+     activeColor: Colors.teal,
+     checkColor: Colors.white,
+   )
+
+E. Tristate Checkbox
+
+   Checkbox.adaptive(
+     value: null,
+     tristate: true,
+     onChanged: (value) {},
+   )
+
+F. Custom Shape
+
+   Checkbox.adaptive(
+     value: true,
+     onChanged: (value) {},
+     shape: RoundedRectangleBorder(
+       borderRadius: BorderRadius.circular(5),
+     ),
+   )
+
+G. Important Notes
+
+   - Checkbox-এর value bool? type।
+   - tristate false হলে value true বা false হতে পারে।
+   - tristate true হলে value null-ও হতে পারে।
+   - onChanged null হলে Checkbox disabled থাকে।
+   - Checkbox-এর state parent Widget পরিচালনা করে।
+   - Checkbox.adaptive platform-aware appearance প্রদান করে।
+   - Checkbox.adaptive responsive layout-এর বিকল্প নয়।
+
+================================================================================
+07. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+1. Checkbox
+2. Checkbox.adaptive
+3. CheckboxListTile
+4. StatefulWidget
+5. State<T>
+6. ValueChanged<bool?>
+7. MaterialStateProperty
+8. BorderSide
+9. OutlinedBorder
+10. MaterialTapTargetSize
+11. VisualDensity
+
+================================================================================
+08. PRACTICE TASKS
+================================================================================
+
+1. Checkbox.adaptive ব্যবহার করে একটি Checkbox তৈরি করুন।
+2. Checked ও unchecked state পরিবর্তন করুন।
+3. Text ব্যবহার করে বর্তমান state দেখান।
+4. activeColor পরিবর্তন করুন।
+5. checkColor পরিবর্তন করুন।
+6. onChanged null করে disabled Checkbox তৈরি করুন।
+7. tristate true করে indeterminate state পরীক্ষা করুন।
+8. Checkbox-এর shape পরিবর্তন করুন।
+9. CheckboxListTile ব্যবহার করে একটি selection option তৈরি করুন।
+10. Checkbox এবং Checkbox.adaptive-এর পার্থক্য লিখুন।
 
 ================================================================================
 */

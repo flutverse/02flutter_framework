@@ -1,35 +1,95 @@
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() {
+  runApp(const MyApp());
+}
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return const MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text('Window size classes'),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
-        ),
-        body: Center(
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final bool compact = constraints.maxWidth < 600;
-              return Container(
-                padding: const EdgeInsets.all(16),
-                color: compact ? Colors.amber.shade100 : Colors.blue.shade100,
-                child: Text(
-                  compact ? 'Compact width' : 'Expanded width',
-                  style: const TextStyle(fontSize: 18),
+      home: WindowSizeClassesExample(),
+    );
+  }
+}
+
+class WindowSizeClassesExample extends StatelessWidget {
+  const WindowSizeClassesExample({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Window Size Classes')),
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final double windowWidth = constraints.maxWidth;
+
+          final String sizeClass;
+          final int columns;
+
+          if (windowWidth < 600) {
+            sizeClass = 'Compact';
+            columns = 1;
+          } else if (windowWidth < 840) {
+            sizeClass = 'Medium';
+            columns = 2;
+          } else {
+            sizeClass = 'Expanded';
+            columns = 3;
+          }
+
+          final List<String> items = [
+            'Home',
+            'Study',
+            'Career',
+            'Resources',
+            'Tools',
+            'Settings',
+          ];
+
+          return Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Window Size Class: $sizeClass',
+                  style: const TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-              );
-            },
-          ),
-        ),
+                const SizedBox(height: 8),
+                Text(
+                  'Available Width: ${windowWidth.toStringAsFixed(0)} px',
+                  style: const TextStyle(fontSize: 16),
+                ),
+                const SizedBox(height: 20),
+                Expanded(
+                  child: GridView.count(
+                    crossAxisCount: columns,
+                    crossAxisSpacing: 12,
+                    mainAxisSpacing: 12,
+                    children: [
+                      for (final item in items)
+                        Card(
+                          child: Center(
+                            child: Text(
+                              item,
+                              style: const TextStyle(fontSize: 18),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }
@@ -37,140 +97,457 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Window size classes)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Window size classes ]
-
-📌 Window size classes-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - এই উদাহরণটি window width-based breakpoint logic ব্যবহার করে, layout-কে compact/expanded category-তে সাজিয়ে adaptive UX তৈরি করে।
-
-2. প্যারামিটার ম্যাপিং:
-   - অ্যাডাপ্টিভ UI-তে platform, viewport, input, navigation, theme, ও interaction context অনুযায়ী widget-কে কনফিগার করতে হয়।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Window Size Classes)
+01. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   App shell ➔ platform/layout decision ➔ ... ➔ [ 🎯 Window Size Classes ]
+এই উদাহরণে window width অনুযায়ী তিনটি Window Size Class নির্ধারণ করা হয়েছে।
 
-📌 Window Size Classes-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+Compact:
+  Width < 600
+  Grid columns: 1
 
-1. উদ্দেশ্য (Purpose):
-   - Window Size Classes কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
+Medium:
+  Width >= 600 এবং < 840
+  Grid columns: 2
 
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `builder`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `fontSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
+Expanded:
+  Width >= 840
+  Grid columns: 3
 
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
+Layout Structure:
 
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
+  MaterialApp
+    └── Scaffold
+         ├── AppBar
+         └── LayoutBuilder
+              └── Padding
+                   └── Column
+                        ├── Window Size Class
+                        ├── Available Width
+                        └── GridView
 
-5. State Management:
-   - এটি state, controller বা layout configuration-এর সঙ্গে সম্পর্কিত হতে পারে।
-   - Controller ব্যবহার করলে lifecycle শেষে `dispose()` করতে হবে; callback-এ state পরিবর্তন হলে parent rebuild হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Window Size Classes-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+Screen resize করলে layout automatically পরিবর্তিত হবে।
 
 ================================================================================
-🇧🇩 3. WINDOW SIZE CLASSES – API / CONFIGURATION REFERENCE
+02. CODE BREAKDOWN
 ================================================================================
 
-Window Size Classes:
-  // 1. package: এই ফাইলে ব্যবহৃত named argument
-  // 2. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 3. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. builder: এই ফাইলে ব্যবহৃত named argument
-  // 5. padding: এই ফাইলে ব্যবহৃত named argument
-  // 6. color: এই ফাইলে ব্যবহৃত named argument
-  // 7. style: এই ফাইলে ব্যবহৃত named argument
-  // 8. fontSize: এই ফাইলে ব্যবহৃত named argument
-  // 9. Widget: এই ফাইলে ব্যবহৃত named argument
+1. main()
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+   Application-এর entry point।
+
+2. MyApp
+
+   Root application widget।
+
+3. MaterialApp
+
+   Material application environment তৈরি করে।
+
+4. Scaffold
+
+   Application page-এর basic structure তৈরি করে।
+
+5. LayoutBuilder
+
+   Parent-এর available constraints অনুযায়ী layout তৈরি করে।
+
+6. constraints.maxWidth
+
+   LayoutBuilder-এর parent থেকে পাওয়া maximum available width প্রদান করে।
+
+7. windowWidth
+
+   Available width সংরক্ষণ করে।
+
+8. sizeClass
+
+   Width অনুযায়ী Compact, Medium অথবা Expanded নির্ধারণ করে।
+
+9. columns
+
+   GridView-এর column সংখ্যা নির্ধারণ করে।
+
+10. Conditional Statements
+
+    if এবং else if ব্যবহার করে width breakpoint পরীক্ষা করে।
+
+11. Padding
+
+    Content-এর চারপাশে spacing তৈরি করে।
+
+12. Column
+
+    Child widgets-কে vertical direction-এ সাজায়।
+
+13. Expanded
+
+    Column-এর অবশিষ্ট available space ব্যবহার করে।
+
+14. GridView.count
+
+    নির্দিষ্ট column সংখ্যায় grid তৈরি করে।
+
+15. crossAxisCount
+
+    Grid-এর column সংখ্যা নির্ধারণ করে।
+
+16. Card
+
+    প্রতিটি item-এর Material card তৈরি করে।
+
+17. Center
+
+    Card-এর content center-এ রাখে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – TEXTSTYLE
+03. LEARNING TOPIC / WINDOW SIZE CLASSES EXPLANATION
 ================================================================================
 
-TextStyle:
-  // এই ফাইলে শনাক্ত companion/configuration type: TextStyle
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+Window Size Classes কী?
+
+Window Size Classes হলো responsive design-এর একটি concept,
+যেখানে application-এর available window width অনুযায়ী layout
+এবং navigation pattern নির্ধারণ করা হয়।
+
+এটি Flutter-এর কোনো Widget, Enum বা built-in class নয়।
+
+এর উদ্দেশ্য:
+  - বিভিন্ন screen width-এ উপযুক্ত layout তৈরি করা।
+  - Available space অনুযায়ী navigation পরিবর্তন করা।
+  - Content-এর column সংখ্যা পরিবর্তন করা।
+  - Small এবং large window-এ ব্যবহারযোগ্য UI নিশ্চিত করা।
+
+তিনটি Width Classes:
+
+A. Compact
+
+   Width: 600 pixels-এর কম।
+
+   সাধারণ ব্যবহার:
+   - Mobile layout
+   - Single-column content
+   - Bottom navigation
+   - Compact navigation
+
+B. Medium
+
+   Width: 600 থেকে 839 pixels।
+
+   সাধারণ ব্যবহার:
+   - Tablet layout
+   - Two-column content
+   - NavigationRail
+   - More content visibility
+
+C. Expanded
+
+   Width: 840 pixels বা বেশি।
+
+   সাধারণ ব্যবহার:
+   - Large tablet
+   - Desktop window
+   - Multi-column content
+   - Permanent navigation
+   - Master-detail layout
+
+Breakpoint Table:
+
+  Compact:
+    0 – 599 px
+
+  Medium:
+    600 – 839 px
+
+  Expanded:
+    840 px এবং তার বেশি
+
+Window Width বনাম Device Type:
+
+Window Size Class নির্ধারণের সময় device name নয়,
+available window width গুরুত্বপূর্ণ।
+
+উদাহরণ:
+
+  Mobile:
+    সাধারণত Compact
+
+  Tablet:
+    Compact অথবা Medium অথবা Expanded
+
+  Desktop:
+    Window ছোট করলে Compact বা Medium-ও হতে পারে।
+
+অর্থাৎ Tablet হলেই Medium এবং Desktop হলেই Expanded হবে,
+এমন কোনো নিয়ম নেই।
+
+Responsive Design Decision:
+
+  Compact:
+    Single-column layout
+
+  Medium:
+    Two-column layout
+
+  Expanded:
+    Three-column অথবা multi-pane layout
+
+গুরুত্বপূর্ণ বিষয়:
+
+এই উদাহরণের breakpoint 600 এবং 840 হলো একটি প্রচলিত
+responsive design convention।
+
+Android Window Size Classes-এর official specification-এ
+width এবং height-এর পাশাপাশি window configuration-এর
+অন্যান্য বিষয়ও বিবেচিত হতে পারে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+04. MAIN API REFERENCE
 ================================================================================
 
-📌 A. Basic use
-   - `Window Size Classes`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+Window Size Classes-এর জন্য Flutter-এ আলাদা built-in
+WindowSizeClass widget নেই।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `package, backgroundColor, foregroundColor, builder, padding` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+এই concept বাস্তবায়নে সাধারণত নিচের APIs ব্যবহার করা হয়।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+A. LayoutBuilder
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+Parent constraints অনুযায়ী responsive layout তৈরি করে।
 
-📌 G. Important Related Widgets / APIs:
-   - Window Size Classes, TextStyle, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+Constructor:
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Window Size Classes-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+LayoutBuilder({
+  Key? key,
+  required Widget Function(
+    BuildContext context,
+    BoxConstraints constraints,
+  ) builder,
+})
+
+গুরুত্বপূর্ণ property:
+  - builder
+
+B. BoxConstraints
+
+Widget-এর minimum এবং maximum dimensions নির্ধারণ করে।
+
+গুরুত্বপূর্ণ properties:
+  - minWidth
+  - maxWidth
+  - minHeight
+  - maxHeight
+  - biggest
+  - smallest
+  - hasBoundedWidth
+  - hasBoundedHeight
+  - hasInfiniteWidth
+  - hasInfiniteHeight
+
+গুরুত্বপূর্ণ methods:
+  - constrain()
+  - constrainWidth()
+  - constrainHeight()
+  - loosen()
+  - deflate()
+  - enforce()
+  - tighten()
+
+C. MediaQuery
+
+Application-এর current media environment সম্পর্কে তথ্য দেয়।
+
+গুরুত্বপূর্ণ properties:
+  - size
+  - padding
+  - viewInsets
+  - devicePixelRatio
+  - orientation
+  - textScaler
+  - platformBrightness
+
+গুরুত্বপূর্ণ methods:
+  - MediaQuery.of()
+  - MediaQuery.sizeOf()
+  - MediaQuery.paddingOf()
+  - MediaQuery.viewInsetsOf()
+  - MediaQuery.orientationOf()
+
+D. GridView.count
+
+নির্দিষ্ট column সংখ্যায় grid তৈরি করে।
+
+গুরুত্বপূর্ণ properties:
+  - crossAxisCount
+  - children
+  - mainAxisSpacing
+  - crossAxisSpacing
+  - childAspectRatio
+  - padding
+  - scrollDirection
+  - physics
+  - shrinkWrap
+
+================================================================================
+05. RELATED API REFERENCE
+================================================================================
+
+A. Breakpoint
+
+Responsive layout পরিবর্তনের জন্য নির্ধারিত width value।
+
+এই উদাহরণে:
+  - 600 pixels
+  - 840 pixels
+
+B. BuildContext
+
+Widget tree-এর বর্তমান অবস্থান নির্দেশ করে।
+
+গুরুত্বপূর্ণ methods:
+  - findAncestorWidgetOfExactType()
+  - findAncestorStateOfType()
+  - dependOnInheritedWidgetOfExactType()
+
+C. Padding
+
+Child-এর চারপাশে spacing তৈরি করে।
+
+গুরুত্বপূর্ণ properties:
+  - padding
+  - child
+
+D. Column
+
+Children-কে vertical direction-এ সাজায়।
+
+গুরুত্বপূর্ণ properties:
+  - children
+  - mainAxisAlignment
+  - mainAxisSize
+  - crossAxisAlignment
+  - spacing
+
+E. Expanded
+
+Row, Column অথবা Flex-এর available remaining space ব্যবহার করে।
+
+গুরুত্বপূর্ণ properties:
+  - flex
+  - child
+
+F. GridView
+
+Scrollable grid layout তৈরি করে।
+
+গুরুত্বপূর্ণ properties:
+  - gridDelegate
+  - children
+  - itemBuilder
+  - itemCount
+  - padding
+  - controller
+  - physics
+  - shrinkWrap
+
+G. Card
+
+Material card surface তৈরি করে।
+
+গুরুত্বপূর্ণ properties:
+  - color
+  - elevation
+  - shape
+  - margin
+  - child
+  - clipBehavior
+
+================================================================================
+06. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+1. Compact breakpoint 600 থেকে 500 করুন।
+
+2. Medium breakpoint 840 থেকে 900 করুন।
+
+3. Compact layout-এ single-column GridView তৈরি করুন।
+
+4. Medium layout-এ দুইটি column তৈরি করুন।
+
+5. Expanded layout-এ চারটি column তৈরি করুন।
+
+6. Expanded layout-এ NavigationRail যোগ করুন।
+
+7. Compact layout-এ BottomNavigationBar যোগ করুন।
+
+8. MediaQuery.sizeOf(context) এবং LayoutBuilder-এর
+   constraints.maxWidth তুলনা করুন।
+
+9. Desktop window ছোট এবং বড় করে পরীক্ষা করুন।
+
+10. Tablet landscape ও portrait mode-এ পরীক্ষা করুন।
+
+11. Long text এবং বড় content দিয়ে overflow পরীক্ষা করুন।
+
+12. Available width অনুযায়ী master-detail layout তৈরি করুন।
+
+================================================================================
+07. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+Responsive Layout:
+  - LayoutBuilder
+  - BoxConstraints
+  - MediaQuery
+  - OrientationBuilder
+
+Layout:
+  - Row
+  - Column
+  - Expanded
+  - Flexible
+  - Wrap
+  - Padding
+  - SizedBox
+  - Center
+
+Grid:
+  - GridView
+  - SliverGrid
+  - SliverGridDelegateWithFixedCrossAxisCount
+  - SliverGridDelegateWithMaxCrossAxisExtent
+
+Navigation:
+  - NavigationBar
+  - NavigationRail
+  - NavigationDrawer
+
+Application:
+  - MaterialApp
+  - Scaffold
+
+================================================================================
+08. PRACTICE TASKS
+================================================================================
+
+1. Compact, Medium এবং Expanded width class শনাক্ত করুন।
+
+2. 600 pixels breakpoint ব্যবহার করে Compact layout তৈরি করুন।
+
+3. 840 pixels breakpoint ব্যবহার করে Expanded layout তৈরি করুন।
+
+4. Compact layout-এ একটি column প্রদর্শন করুন।
+
+5. Medium layout-এ দুটি column প্রদর্শন করুন।
+
+6. Expanded layout-এ তিনটি column প্রদর্শন করুন।
+
+7. প্রতিটি layout-এ আলাদা navigation pattern ব্যবহার করুন।
+
+8. LayoutBuilder দিয়ে available width প্রদর্শন করুন।
+
+9. Desktop window resize করে layout পরিবর্তন পর্যবেক্ষণ করুন।
+
+10. একই tablet-এ window size পরিবর্তন করে বিভিন্ন layout পরীক্ষা করুন।
 
 ================================================================================
 */

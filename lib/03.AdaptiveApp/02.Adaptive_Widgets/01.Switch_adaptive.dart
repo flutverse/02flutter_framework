@@ -1,29 +1,45 @@
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() {
+  runApp(const MyApp());
+}
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class MyApp extends StatefulWidget {
+  const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() {
+    return _MyAppState();
+  }
+}
+
+class _MyAppState extends State<MyApp> {
+  bool isEnabled = true;
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false,
       home: Scaffold(
-        appBar: AppBar(
-          title: const Text('Switch.adaptive'),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
-        ),
+        appBar: AppBar(title: const Text('Switch.adaptive')),
         body: Center(
-          child: Switch.adaptive(
-            value: true,
-            onChanged: (value) {},
-            activeColor: Colors.green,
-            activeTrackColor: Colors.green.shade200,
-            inactiveThumbColor: Colors.grey,
-            inactiveTrackColor: Colors.grey.shade300,
-            applyCupertinoTheme: true,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Switch.adaptive(
+                value: isEnabled,
+                onChanged: (value) {
+                  setState(() {
+                    isEnabled = value;
+                  });
+                },
+                activeColor: Colors.teal,
+                activeTrackColor: Colors.teal.shade200,
+                inactiveThumbColor: Colors.grey,
+                inactiveTrackColor: Colors.grey.shade300,
+                applyCupertinoTheme: true,
+              ),
+              Text(isEnabled ? 'Switch is ON' : 'Switch is OFF'),
+            ],
           ),
         ),
       ),
@@ -33,144 +49,299 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Switch.adaptive)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Switch.adaptive ]
-
-📌 Switch.adaptive-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - এই উইজেটটি platform-aware toggle control তৈরি করে, Android ও iOS-এ স্বাভাবিক UI pattern ধরে রাখা সহজ করে।
-
-2. প্যারামিটার ম্যাপিং:
-   - অ্যাডাপ্টিভ UI-তে platform, viewport, input, navigation, theme, ও interaction context অনুযায়ী widget-কে কনফিগার করতে হয়।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Switch adaptive)
+01. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   App shell ➔ platform/layout decision ➔ ... ➔ [ 🎯 Switch adaptive ]
+এই উদাহরণে Switch.adaptive ব্যবহার করে একটি platform-adaptive Switch তৈরি
+করা হয়েছে।
 
-📌 Switch adaptive-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Switch adaptive কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `value`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onChanged`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `activeColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `activeTrackColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `inactiveThumbColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `inactiveTrackColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `applyCupertinoTheme`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Switch adaptive-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+Switch পরিবর্তন করলে তার state এবং Text update হয়।
 
 ================================================================================
-🇧🇩 3. SWITCH ADAPTIVE – API / CONFIGURATION REFERENCE
+02. CODE BREAKDOWN
 ================================================================================
 
-Switch adaptive:
-  // 1. package: এই ফাইলে ব্যবহৃত named argument
-  // 2. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 3. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. value: এই ফাইলে ব্যবহৃত named argument
-  // 5. onChanged: এই ফাইলে ব্যবহৃত named argument
-  // 6. activeColor: এই ফাইলে ব্যবহৃত named argument
-  // 7. activeTrackColor: এই ফাইলে ব্যবহৃত named argument
-  // 8. inactiveThumbColor: এই ফাইলে ব্যবহৃত named argument
-  // 9. inactiveTrackColor: এই ফাইলে ব্যবহৃত named argument
-  // 10. applyCupertinoTheme: এই ফাইলে ব্যবহৃত named argument
-  // 11. Widget: এই ফাইলে ব্যবহৃত named argument
+1. MyApp
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+   - StatefulWidget থেকে তৈরি।
+   - Switch-এর state পরিবর্তনের জন্য StatefulWidget ব্যবহার করা হয়েছে।
+
+2. _MyAppState
+
+   - Switch-এর state সংরক্ষণ করে।
+
+3. bool isEnabled = true;
+
+   - Switch-এর বর্তমান value সংরক্ষণ করে।
+   - true হলে ON।
+   - false হলে OFF।
+
+4. Switch.adaptive()
+
+   - Platform অনুযায়ী adaptive Switch তৈরি করে।
+
+5. value
+
+   - Switch-এর বর্তমান state নির্ধারণ করে।
+   - এখানে isEnabled ব্যবহার করা হয়েছে।
+
+6. onChanged
+
+   - Switch পরিবর্তন হলে callback চালু হয়।
+   - নতুন Boolean value প্রদান করে।
+
+7. setState()
+
+   - State পরিবর্তনের পরে Widget rebuild করে।
+
+8. activeColor
+
+   - Active অবস্থায় Switch thumb-এর color নির্ধারণ করে।
+
+9. activeTrackColor
+
+   - Active অবস্থায় Switch track-এর color নির্ধারণ করে।
+
+10. inactiveThumbColor
+
+    - Inactive অবস্থায় Switch thumb-এর color নির্ধারণ করে।
+
+11. inactiveTrackColor
+
+    - Inactive অবস্থায় Switch track-এর color নির্ধারণ করে।
+
+12. applyCupertinoTheme
+
+    - Cupertino theme-এর Switch styling প্রয়োগ করা হবে কি না নির্ধারণ করে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+03. LEARNING TOPIC – SWITCH.ADAPTIVE
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+Switch.adaptive হলো Flutter-এর adaptive Switch constructor।
+
+এটি platform অনুযায়ী উপযুক্ত Switch appearance তৈরি করে।
+
+সাধারণত:
+
+  Android:
+    - Material-style Switch।
+
+  iOS:
+    - Cupertino-style Switch।
+
+Adaptive Widget-এর উদ্দেশ্য:
+
+  - Platform অনুযায়ী পরিচিত UI behavior বজায় রাখা।
+  - একই application-এ platform-appropriate appearance প্রদান করা।
+  - আলাদা platform-specific Switch implementation লেখার প্রয়োজন কমানো।
+
+Switch এবং Switch.adaptive:
+
+Switch:
+  - Material Switch Widget।
+  - Material Design appearance ব্যবহার করে।
+
+Switch.adaptive:
+  - Platform-aware Switch তৈরি করে।
+  - Platform অনুযায়ী Material অথবা Cupertino-style appearance ব্যবহার করে।
+
+State Management:
+
+Switch নিজে application-এর state সংরক্ষণ করে না।
+
+এর state parent Widget দ্বারা নিয়ন্ত্রিত হয়।
+
+দুটি গুরুত্বপূর্ণ property:
+
+  value:
+    - বর্তমান state নির্ধারণ করে।
+
+  onChanged:
+    - State পরিবর্তনের callback।
+
+onChanged null হলে Switch disabled থাকে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+04. MAIN API REFERENCE
 ================================================================================
 
-📌 A. Basic use
-   - `Switch adaptive`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. Switch.adaptive()
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `package, backgroundColor, foregroundColor, value, onChanged` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+   Constructor:
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+     Switch.adaptive({
+       Key? key,
+       required bool value,
+       required ValueChanged<bool>? onChanged,
+       Color? activeColor,
+       Color? activeTrackColor,
+       Color? inactiveThumbColor,
+       Color? inactiveTrackColor,
+       bool applyCupertinoTheme = true,
+       ...
+     })
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+   Important Properties:
 
-📌 G. Important Related Widgets / APIs:
-   - Switch adaptive, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+   value
+     - Switch-এর বর্তমান Boolean state।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Switch adaptive-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+   onChanged
+     - Value পরিবর্তনের callback।
+     - নতুন Boolean value প্রদান করে।
+     - null হলে Switch disabled।
+
+   activeColor
+     - Active thumb-এর color।
+
+   activeTrackColor
+     - Active track-এর color।
+
+   inactiveThumbColor
+     - Inactive thumb-এর color।
+
+   inactiveTrackColor
+     - Inactive track-এর color।
+
+   applyCupertinoTheme
+     - Cupertino theme-এর styling প্রয়োগ নিয়ন্ত্রণ করে।
+
+2. Switch
+
+   - Material Switch Widget।
+   - Material Design appearance ব্যবহার করে।
+
+3. ValueChanged<bool>
+
+   - Boolean value গ্রহণকারী callback type।
+
+   Example:
+
+     onChanged: (value) {
+       print(value);
+     }
+
+================================================================================
+05. RELATED API REFERENCE
+================================================================================
+
+1. Switch
+
+   - Material Switch Widget।
+
+2. Switch.adaptive
+
+   - Platform-adaptive Switch constructor।
+
+3. CupertinoSwitch
+
+   - Cupertino-style Switch Widget।
+
+4. ValueChanged<bool>
+
+   - Boolean value পরিবর্তনের callback type।
+
+5. setState()
+
+   - StatefulWidget-এর State পরিবর্তনের পরে rebuild করে।
+
+6. StatefulWidget
+
+   - পরিবর্তনশীল state ধারণকারী Widget তৈরি করতে ব্যবহৃত হয়।
+
+7. State<T>
+
+   - StatefulWidget-এর mutable state সংরক্ষণ করে।
+
+================================================================================
+06. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+A. Basic Switch
+
+   Switch.adaptive(
+     value: true,
+     onChanged: (value) {
+       print(value);
+     },
+   )
+
+B. Disabled Switch
+
+   Switch.adaptive(
+     value: true,
+     onChanged: null,
+   )
+
+C. Active Color
+
+   Switch.adaptive(
+     value: true,
+     onChanged: (value) {},
+     activeColor: Colors.teal,
+   )
+
+D. Platform-specific Appearance
+
+   - Android-এ adaptive Switch-এর Material appearance পরীক্ষা করুন।
+   - iOS-এ adaptive Switch-এর Cupertino appearance পরীক্ষা করুন।
+
+E. Theme Configuration
+
+   - applyCupertinoTheme true এবং false করে পরীক্ষা করুন।
+   - Cupertino theme থাকলে Switch-এর appearance পর্যবেক্ষণ করুন।
+
+F. Important Notes
+
+   - Switch.adaptive একটি Widget constructor।
+   - Switch-এর state Boolean।
+   - value এবং onChanged একসঙ্গে কাজ করে।
+   - onChanged null হলে Switch disabled হয়।
+   - setState() দিয়ে state পরিবর্তন করলে UI rebuild হয়।
+   - Adaptive appearance এবং Responsive layout আলাদা বিষয়।
+
+================================================================================
+07. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+1. Switch
+   - Material Switch Widget।
+
+2. CupertinoSwitch
+   - Cupertino Switch Widget।
+
+3. Switch.adaptive
+   - Adaptive Switch constructor।
+
+4. StatefulWidget
+   - Stateful Widget-এর base class।
+
+5. State<T>
+   - Widget-এর mutable state ধারণ করে।
+
+6. ValueChanged<bool>
+   - Boolean callback type।
+
+7. ThemeData
+   - Material Theme configuration।
+
+8. CupertinoThemeData
+   - Cupertino Theme configuration।
+
+================================================================================
+08. PRACTICE TASKS
+================================================================================
+
+1. Switch.adaptive ব্যবহার করে একটি ON/OFF Switch তৈরি করুন।
+2. Switch পরিবর্তন হলে Text update করুন।
+3. activeColor পরিবর্তন করুন।
+4. activeTrackColor পরিবর্তন করুন।
+5. inactiveThumbColor এবং inactiveTrackColor পরিবর্তন করুন।
+6. onChanged null করে disabled Switch তৈরি করুন।
+7. applyCupertinoTheme true এবং false করে পরীক্ষা করুন।
+8. Android এবং iOS-এ Switch-এর appearance তুলনা করুন।
+9. Switch এবং Switch.adaptive-এর পার্থক্য লিখুন।
 
 ================================================================================
 */

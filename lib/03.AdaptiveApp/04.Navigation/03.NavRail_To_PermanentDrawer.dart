@@ -1,167 +1,447 @@
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() {
+  runApp(const MyApp());
+}
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return const MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text('NavRail to permanent drawer'),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
+      home: NavRailToPermanentDrawerExample(),
+    );
+  }
+}
+
+class NavRailToPermanentDrawerExample extends StatefulWidget {
+  const NavRailToPermanentDrawerExample({super.key});
+
+  @override
+  State<NavRailToPermanentDrawerExample> createState() =>
+      _NavRailToPermanentDrawerExampleState();
+}
+
+class _NavRailToPermanentDrawerExampleState
+    extends State<NavRailToPermanentDrawerExample> {
+  int selectedIndex = 0;
+
+  final List<String> titles = const ['Home', 'Favorites', 'Settings'];
+
+  final List<IconData> icons = const [
+    Icons.home_outlined,
+    Icons.star_outline,
+    Icons.settings_outlined,
+  ];
+
+  final List<Widget> pages = const [
+    Center(child: Text('Home Page', style: TextStyle(fontSize: 24))),
+    Center(child: Text('Favorites Page', style: TextStyle(fontSize: 24))),
+    Center(child: Text('Settings Page', style: TextStyle(fontSize: 24))),
+  ];
+
+  void selectPage(int index) {
+    setState(() {
+      selectedIndex = index;
+    });
+
+    Navigator.of(context).maybePop();
+  }
+
+  Widget buildNavigationDrawer() {
+    return NavigationDrawer(
+      selectedIndex: selectedIndex,
+      onDestinationSelected: selectPage,
+      children: [
+        const Padding(
+          padding: EdgeInsets.fromLTRB(28, 24, 16, 12),
+          child: Text('Application Menu', style: TextStyle(fontSize: 18)),
         ),
-        body: Center(
-          child: Drawer(
-            child: ListView(
-              padding: EdgeInsets.zero,
-              children: const <Widget>[
-                DrawerHeader(child: Text('Menu')),
-                ListTile(leading: Icon(Icons.home), title: Text('Home')),
-                ListTile(leading: Icon(Icons.star), title: Text('Favorites')),
-              ],
-            ),
+        for (int i = 0; i < titles.length; i++)
+          NavigationDrawerDestination(
+            icon: Icon(icons[i]),
+            label: Text(titles[i]),
           ),
-        ),
-      ),
+      ],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final bool isWideScreen = constraints.maxWidth >= 800;
+
+        return Scaffold(
+          appBar: AppBar(title: const Text('NavRail to Permanent Drawer')),
+          drawer: isWideScreen ? null : buildNavigationDrawer(),
+          body: Row(
+            children: [
+              if (isWideScreen)
+                SizedBox(width: 280, child: buildNavigationDrawer()),
+              Expanded(child: pages[selectedIndex]),
+            ],
+          ),
+        );
+      },
     );
   }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: NavRail to permanent drawer)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 NavRail to permanent drawer ]
-
-📌 NavRail to permanent drawer-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - এই উদাহরণটি permanent drawer-র মাধ্যমে navigation hierarchy স্পষ্ট করে, desktop/large-screen experience উন্নত করে।
-
-2. প্যারামিটার ম্যাপিং:
-   - অ্যাডাপ্টিভ UI-তে platform, viewport, input, navigation, theme, ও interaction context অনুযায়ী widget-কে কনফিগার করতে হয়।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: NavRail To PermanentDrawer)
+01. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   App shell ➔ platform/layout decision ➔ ... ➔ [ 🎯 NavRail To PermanentDrawer ]
+এই উদাহরণে screen width অনুযায়ী NavigationDrawer-এর অবস্থান পরিবর্তন করা হয়েছে।
 
-📌 NavRail To PermanentDrawer-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+Mobile:
+  - Scaffold.drawer
+  - NavigationDrawer
+  - Modal navigation drawer
 
-1. উদ্দেশ্য (Purpose):
-   - NavRail To PermanentDrawer কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
+Tablet/Desktop:
+  - Row
+  - SizedBox
+  - NavigationDrawer
+  - Permanent side navigation
 
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `leading`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - NavRail To PermanentDrawer-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+উভয় layout একই selectedIndex state ব্যবহার করে।
 
 ================================================================================
-🇧🇩 3. NAVRAIL TO PERMANENTDRAWER – API / CONFIGURATION REFERENCE
+02. CODE BREAKDOWN
 ================================================================================
 
-NavRail To PermanentDrawer:
-  // 1. package: এই ফাইলে ব্যবহৃত named argument
-  // 2. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 3. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. padding: এই ফাইলে ব্যবহৃত named argument
-  // 5. leading: এই ফাইলে ব্যবহৃত named argument
-  // 6. Widget: এই ফাইলে ব্যবহৃত named argument
+1. StatefulWidget
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+   Navigation selection পরিবর্তনের জন্য StatefulWidget ব্যবহার করা হয়েছে।
+
+2. selectedIndex
+
+   বর্তমানে নির্বাচিত navigation destination-এর index সংরক্ষণ করে।
+
+3. titles
+
+   Navigation item-এর title সংরক্ষণ করে।
+
+4. icons
+
+   Navigation item-এর icon সংরক্ষণ করে।
+
+5. pages
+
+   প্রতিটি navigation item-এর সংশ্লিষ্ট page widget-এর list।
+
+6. selectPage()
+
+   Navigation destination নির্বাচন করলে selectedIndex পরিবর্তন করে।
+
+7. NavigationDrawer
+
+   Navigation drawer তৈরি করে।
+
+8. selectedIndex
+
+   কোন destination নির্বাচিত তা নির্ধারণ করে।
+
+9. onDestinationSelected
+
+   Destination নির্বাচন করলে callback চালু হয়।
+
+10. LayoutBuilder
+
+    Available width অনুযায়ী layout পরিবর্তন করে।
+
+11. Scaffold.drawer
+
+    Mobile layout-এ modal drawer প্রদর্শন করে।
+
+12. SizedBox
+
+    Desktop layout-এ drawer-এর width নির্ধারণ করে।
+
+13. Row
+
+    Permanent drawer এবং page content পাশাপাশি রাখে।
+
+14. Expanded
+
+    Main content-এর জন্য অবশিষ্ট space ব্যবহার করে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+03. LEARNING TOPIC / WIDGET FOCUSED EXPLANATION
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+NavigationRail to Permanent Drawer কী?
+
+এটি responsive navigation pattern, যেখানে screen size অনুযায়ী
+navigation component ও layout পরিবর্তন করা হয়।
+
+Mobile Layout:
+
+  Scaffold
+    ├── AppBar
+    ├── Drawer
+    │    └── NavigationDrawer
+    └── Body
+
+Mobile-এ drawer সাধারণত প্রয়োজন অনুযায়ী খোলা হয়।
+এটি content-এর উপর overlay হিসেবে প্রদর্শিত হয়।
+
+Desktop Layout:
+
+  Scaffold
+    ├── AppBar
+    └── Body
+         └── Row
+              ├── Permanent NavigationDrawer
+              └── Main Content
+
+Desktop-এ navigation drawer সবসময় দৃশ্যমান থাকে।
+এটি main content-এর পাশে অবস্থান করে।
+
+Permanent Drawer:
+
+Flutter-এ PermanentDrawer নামে আলাদা কোনো built-in widget নেই।
+
+একটি NavigationDrawer-কে Row বা অন্য suitable layout-এর মধ্যে
+রেখে স্থায়ীভাবে প্রদর্শন করা যায়।
+
+NavigationDrawer বনাম Drawer:
+
+Drawer:
+  Scaffold-এর drawer property-তে ব্যবহৃত হয়।
+  সাধারণত modal navigation panel।
+
+NavigationDrawer:
+  Material navigation destination প্রদর্শনের widget।
+  Modal অথবা permanent উভয় layout-এ ব্যবহার করা যায়।
+
+NavigationRail:
+  Compact side navigation component।
+  সাধারণত icon ও label দিয়ে navigation দেখায়।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+04. MAIN API REFERENCE
 ================================================================================
 
-📌 A. Basic use
-   - `NavRail To PermanentDrawer`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+A. NavigationDrawer
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `package, backgroundColor, foregroundColor, padding, leading` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+Material navigation drawer widget।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+গুরুত্বপূর্ণ properties:
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+- selectedIndex
+- onDestinationSelected
+- children
+- backgroundColor
+- elevation
+- shadowColor
+- surfaceTintColor
+- indicatorColor
+- indicatorShape
+- tilePadding
 
-📌 G. Important Related Widgets / APIs:
-   - NavRail To PermanentDrawer, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+B. NavigationDrawerDestination
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে NavRail To PermanentDrawer-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+NavigationDrawer-এর destination widget।
+
+গুরুত্বপূর্ণ properties:
+
+- icon
+- selectedIcon
+- label
+- enabled
+
+C. Drawer
+
+Scaffold-এর modal drawer widget।
+
+গুরুত্বপূর্ণ properties:
+
+- child
+- backgroundColor
+- elevation
+- shadowColor
+- surfaceTintColor
+- shape
+- width
+- semanticLabel
+- clipBehavior
+- alignment
+
+D. DrawerHeader
+
+Drawer-এর header section তৈরি করে।
+
+গুরুত্বপূর্ণ properties:
+
+- child
+- decoration
+- margin
+- padding
+- duration
+- curve
+
+E. NavigationRail
+
+Side navigation widget।
+
+গুরুত্বপূর্ণ properties:
+
+- selectedIndex
+- destinations
+- onDestinationSelected
+- labelType
+- leading
+- trailing
+- extended
+- minWidth
+- minExtendedWidth
+- indicatorColor
+- useIndicator
+
+================================================================================
+05. RELATED API REFERENCE
+================================================================================
+
+A. Scaffold
+
+Application-এর basic Material layout structure।
+
+গুরুত্বপূর্ণ properties:
+
+- appBar
+- body
+- drawer
+- endDrawer
+- drawerScrimColor
+- drawerEdgeDragWidth
+- drawerEnableOpenDragGesture
+- bottomNavigationBar
+
+B. LayoutBuilder
+
+Parent constraints অনুযায়ী responsive layout তৈরি করে।
+
+গুরুত্বপূর্ণ callback values:
+
+- context
+- constraints
+
+C. BoxConstraints
+
+গুরুত্বপূর্ণ properties:
+
+- minWidth
+- maxWidth
+- minHeight
+- maxHeight
+
+D. Row
+
+Children-কে horizontal direction-এ সাজায়।
+
+E. Expanded
+
+Row বা Column-এর অবশিষ্ট space ব্যবহার করে।
+
+F. SizedBox
+
+Width ও height নির্ধারণ করে।
+
+G. Navigator
+
+Navigation route পরিচালনা করে।
+
+গুরুত্বপূর্ণ methods:
+
+- pop()
+- maybePop()
+- push()
+- pushReplacement()
+
+H. StatefulWidget
+
+State পরিবর্তনযোগ্য widget তৈরি করে।
+
+================================================================================
+06. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+1. Permanent drawer-এর width 280 থেকে 320 করুন।
+
+2. Mobile drawer-এর backgroundColor পরিবর্তন করুন।
+
+3. NavigationDrawer-এর indicatorColor পরিবর্তন করুন।
+
+4. NavigationDrawer-এর মধ্যে DrawerHeader যোগ করুন।
+
+5. NavigationDrawer-এর মধ্যে Divider যোগ করুন।
+
+6. Navigation destination-এর সংখ্যা বাড়ান।
+
+7. Desktop layout-এ NavigationRail ব্যবহার করে তুলনা করুন।
+
+8. Breakpoint 800 থেকে 1000 করে পরীক্ষা করুন।
+
+9. End drawer ব্যবহার করে পরীক্ষা করুন।
+
+10. Modal ও permanent navigation-এর পার্থক্য পর্যবেক্ষণ করুন।
+
+================================================================================
+07. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+Navigation:
+  - NavigationDrawer
+  - NavigationDrawerDestination
+  - NavigationRail
+  - NavigationRailDestination
+
+Drawer:
+  - Drawer
+  - DrawerHeader
+  - UserAccountsDrawerHeader
+
+Layout:
+  - Scaffold
+  - LayoutBuilder
+  - Row
+  - Expanded
+  - SizedBox
+  - Padding
+
+State:
+  - StatefulWidget
+  - State
+  - setState()
+
+Navigation:
+  - Navigator
+  - BuildContext
+
+================================================================================
+08. PRACTICE TASKS
+================================================================================
+
+1. Mobile-এ modal NavigationDrawer তৈরি করুন।
+
+2. Desktop-এ permanent NavigationDrawer তৈরি করুন।
+
+3. Breakpoint 800 থেকে 1000 করুন।
+
+4. NavigationDrawer-এ পাঁচটি destination যোগ করুন।
+
+5. প্রতিটি destination-এর জন্য আলাদা page content তৈরি করুন।
+
+6. Selected destination-এর indicatorColor পরিবর্তন করুন।
+
+7. DrawerHeader যোগ করে profile section তৈরি করুন।
+
+8. NavigationDrawer এবং NavigationRail-এর পার্থক্য লিখুন।
 
 ================================================================================
 */

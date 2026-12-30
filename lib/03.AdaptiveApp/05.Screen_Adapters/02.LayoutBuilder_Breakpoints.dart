@@ -1,180 +1,600 @@
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() {
+  runApp(const MyApp());
+}
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return const MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text('LayoutBuilder breakpoints'),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
-        ),
-        body: Center(
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final double width = constraints.maxWidth;
-              return Container(
-                padding: const EdgeInsets.all(20),
-                color: width < 450
-                    ? Colors.red.shade100
-                    : Colors.green.shade100,
-                child: Text(
-                  width < 450
-                      ? 'Mobile breakpoint'
-                      : 'Tablet/Desktop breakpoint',
-                  style: const TextStyle(fontSize: 18),
-                ),
-              );
-            },
+      home: LayoutBuilderBreakpointsExample(),
+    );
+  }
+}
+
+class LayoutBuilderBreakpointsExample extends StatelessWidget {
+  const LayoutBuilderBreakpointsExample({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('LayoutBuilder Breakpoints')),
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final double width = constraints.maxWidth;
+
+          if (width < 600) {
+            return buildCompactLayout();
+          } else if (width < 840) {
+            return buildMediumLayout();
+          } else {
+            return buildExpandedLayout();
+          }
+        },
+      ),
+    );
+  }
+
+  Widget buildCompactLayout() {
+    return Column(
+      children: [
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(16),
+          color: Colors.teal.shade100,
+          child: const Text(
+            'Compact Layout (< 600 px)',
+            style: TextStyle(fontSize: 20),
           ),
         ),
-      ),
+        const Expanded(
+          child: Center(
+            child: Text(
+              'Single Column Content',
+              style: TextStyle(fontSize: 22),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget buildMediumLayout() {
+    return Column(
+      children: [
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(16),
+          color: Colors.teal.shade200,
+          child: const Text(
+            'Medium Layout (600–839 px)',
+            style: TextStyle(fontSize: 20),
+          ),
+        ),
+        const Expanded(
+          child: Row(
+            children: [
+              Expanded(
+                child: Center(
+                  child: Text('First Column', style: TextStyle(fontSize: 20)),
+                ),
+              ),
+              VerticalDivider(width: 1),
+              Expanded(
+                child: Center(
+                  child: Text('Second Column', style: TextStyle(fontSize: 20)),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget buildExpandedLayout() {
+    return Column(
+      children: [
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(16),
+          color: Colors.teal.shade300,
+          child: const Text(
+            'Expanded Layout (≥ 840 px)',
+            style: TextStyle(fontSize: 20),
+          ),
+        ),
+        const Expanded(
+          child: Row(
+            children: [
+              Expanded(
+                child: Center(
+                  child: Text('First Column', style: TextStyle(fontSize: 20)),
+                ),
+              ),
+              VerticalDivider(width: 1),
+              Expanded(
+                child: Center(
+                  child: Text('Second Column', style: TextStyle(fontSize: 20)),
+                ),
+              ),
+              VerticalDivider(width: 1),
+              Expanded(
+                child: Center(
+                  child: Text('Third Column', style: TextStyle(fontSize: 20)),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: LayoutBuilder breakpoints)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 LayoutBuilder breakpoints ]
-
-📌 LayoutBuilder breakpoints-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - এই উদাহরণটি breakpoint-aware layout logic দেখায়, screen size অনুযায়ী UI element-র arrangement পরিবর্তন করে।
-
-2. প্যারামিটার ম্যাপিং:
-   - অ্যাডাপ্টিভ UI-তে platform, viewport, input, navigation, theme, ও interaction context অনুযায়ী widget-কে কনফিগার করতে হয়।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: LayoutBuilder Breakpoints)
+01. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   App shell ➔ platform/layout decision ➔ ... ➔ [ 🎯 LayoutBuilder Breakpoints ]
+এই উদাহরণে LayoutBuilder ব্যবহার করে responsive breakpoint তৈরি করা হয়েছে।
 
-📌 LayoutBuilder Breakpoints-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+Compact:
+  Width < 600 pixels
+  Layout: Single Column
 
-1. উদ্দেশ্য (Purpose):
-   - LayoutBuilder Breakpoints কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
+Medium:
+  Width >= 600 এবং < 840 pixels
+  Layout: Two Columns
 
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `builder`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `fontSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
+Expanded:
+  Width >= 840 pixels
+  Layout: Three Columns
 
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
+Layout Structure:
 
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
+  MaterialApp
+    └── Scaffold
+         ├── AppBar
+         └── LayoutBuilder
+              ├── Compact Layout
+              │    └── Column
+              │         ├── Header
+              │         └── Content
+              │
+              ├── Medium Layout
+              │    └── Column
+              │         ├── Header
+              │         └── Row
+              │              ├── First Column
+              │              └── Second Column
+              │
+              └── Expanded Layout
+                   └── Column
+                        ├── Header
+                        └── Row
+                             ├── First Column
+                             ├── Second Column
+                             └── Third Column
 
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - LayoutBuilder Breakpoints-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+Window resize করলে LayoutBuilder নতুন constraints পায় এবং
+উপযুক্ত layout rebuild করে।
 
 ================================================================================
-🇧🇩 3. LAYOUTBUILDER BREAKPOINTS – API / CONFIGURATION REFERENCE
+02. CODE BREAKDOWN
 ================================================================================
 
-LayoutBuilder Breakpoints:
-  // 1. package: এই ফাইলে ব্যবহৃত named argument
-  // 2. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 3. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. builder: এই ফাইলে ব্যবহৃত named argument
-  // 5. padding: এই ফাইলে ব্যবহৃত named argument
-  // 6. color: এই ফাইলে ব্যবহৃত named argument
-  // 7. style: এই ফাইলে ব্যবহৃত named argument
-  // 8. fontSize: এই ফাইলে ব্যবহৃত named argument
-  // 9. Widget: এই ফাইলে ব্যবহৃত named argument
+1. main()
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+   Application-এর entry point।
+
+2. MyApp
+
+   Root application widget।
+
+3. LayoutBuilderBreakpointsExample
+
+   Responsive layout-এর মূল widget।
+
+4. Scaffold
+
+   Material page structure তৈরি করে।
+
+5. LayoutBuilder
+
+   Parent-এর constraints অনুযায়ী layout তৈরি করে।
+
+6. builder
+
+   LayoutBuilder-এর callback।
+   এখানে BuildContext এবং BoxConstraints পাওয়া যায়।
+
+7. constraints.maxWidth
+
+   Parent-এর maximum available width প্রদান করে।
+
+8. width
+
+   Available width সংরক্ষণ করে।
+
+9. Conditional Statements
+
+   Width অনুযায়ী Compact, Medium অথবা Expanded layout নির্বাচন করে।
+
+10. buildCompactLayout()
+
+    Single-column layout তৈরি করে।
+
+11. buildMediumLayout()
+
+    Two-column layout তৈরি করে।
+
+12. buildExpandedLayout()
+
+    Three-column layout তৈরি করে।
+
+13. Column
+
+    Children-কে vertical direction-এ সাজায়।
+
+14. Row
+
+    Children-কে horizontal direction-এ সাজায়।
+
+15. Expanded
+
+    Row অথবা Column-এর অবশিষ্ট available space ব্যবহার করে।
+
+16. Container
+
+    Header-এর width, padding এবং background color নির্ধারণ করে।
+
+17. VerticalDivider
+
+    পাশাপাশি থাকা column-এর মধ্যে vertical divider তৈরি করে।
+
+18. Center
+
+    Child widget-কে center-এ রাখে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – TEXTSTYLE
+03. LEARNING TOPIC / LAYOUTBUILDER BREAKPOINTS
 ================================================================================
 
-TextStyle:
-  // এই ফাইলে শনাক্ত companion/configuration type: TextStyle
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+LayoutBuilder কী?
+
+LayoutBuilder হলো Flutter-এর একটি widget, যা parent থেকে পাওয়া
+BoxConstraints ব্যবহার করে child layout তৈরি করতে সাহায্য করে।
+
+এর প্রধান কাজ:
+  - Available width এবং height অনুযায়ী layout পরিবর্তন।
+  - Responsive breakpoint implement করা।
+  - Different screen sizes-এ widget arrangement পরিবর্তন।
+  - Parent constraints অনুযায়ী child widget তৈরি করা।
+
+Breakpoint কী?
+
+Breakpoint হলো নির্দিষ্ট width value, যেখানে UI layout পরিবর্তিত হয়।
+
+উদাহরণ:
+
+  Compact:
+    Width < 600
+
+  Medium:
+    Width >= 600 এবং < 840
+
+  Expanded:
+    Width >= 840
+
+Breakpoint-এর ব্যবহার:
+
+Compact:
+  - Single column
+  - Compact navigation
+  - Limited content arrangement
+
+Medium:
+  - Two-column layout
+  - NavigationRail
+  - More content visibility
+
+Expanded:
+  - Three-column বা multi-pane layout
+  - Permanent navigation
+  - Master-detail arrangement
+
+LayoutBuilder বনাম MediaQuery:
+
+LayoutBuilder:
+  - Parent-এর constraints প্রদান করে।
+  - Local available space অনুযায়ী layout তৈরি করে।
+  - Nested responsive layout-এর জন্য উপযোগী।
+
+MediaQuery:
+  - Current view-এর media information প্রদান করে।
+  - Screen size, padding, orientation এবং text scaling সম্পর্কে তথ্য দেয়।
+  - View-level responsive decision-এর জন্য উপযোগী।
+
+উদাহরণ:
+
+  MediaQuery.sizeOf(context).width
+
+  বর্তমান view-এর logical width প্রদান করে।
+
+  constraints.maxWidth
+
+  LayoutBuilder-এর parent থেকে পাওয়া maximum width প্রদান করে।
+
+গুরুত্বপূর্ণ পার্থক্য:
+
+LayoutBuilder-এর width সবসময় পুরো screen width হবে না।
+
+উদাহরণ:
+
+  Screen width = 1200 px
+  Parent Container width = 500 px
+
+  LayoutBuilder constraints.maxWidth = 500 px
+
+এখানে LayoutBuilder Compact layout নির্বাচন করবে।
+
+Nested LayoutBuilder:
+
+একটি LayoutBuilder-এর ভিতরে আরেকটি LayoutBuilder ব্যবহার করা যায়।
+
+Inner LayoutBuilder তার নিজস্ব parent-এর constraints পায়।
+তাই outer এবং inner layout-এর width আলাদা হতে পারে।
+
+Responsive Design Decision:
+
+Device type দেখে breakpoint নির্বাচন না করে available space
+দেখে layout নির্বাচন করা উচিত।
+
+একই tablet portrait অবস্থায় Compact এবং landscape অবস্থায়
+Medium বা Expanded layout ব্যবহার করতে পারে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+04. MAIN API REFERENCE
 ================================================================================
 
-📌 A. Basic use
-   - `LayoutBuilder Breakpoints`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+A. LayoutBuilder
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `package, backgroundColor, foregroundColor, builder, padding` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+Parent constraints অনুযায়ী child widget তৈরি করে।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+Constructor:
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+LayoutBuilder({
+  Key? key,
+  required Widget Function(
+    BuildContext context,
+    BoxConstraints constraints,
+  ) builder,
+})
 
-📌 G. Important Related Widgets / APIs:
-   - LayoutBuilder Breakpoints, TextStyle, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+গুরুত্বপূর্ণ property:
+  - builder
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে LayoutBuilder Breakpoints-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+B. BoxConstraints
+
+Widget-এর minimum এবং maximum dimensions নির্ধারণ করে।
+
+গুরুত্বপূর্ণ properties:
+  - minWidth
+  - maxWidth
+  - minHeight
+  - maxHeight
+  - biggest
+  - smallest
+  - hasBoundedWidth
+  - hasBoundedHeight
+  - hasInfiniteWidth
+  - hasInfiniteHeight
+
+গুরুত্বপূর্ণ methods:
+  - constrain()
+  - constrainWidth()
+  - constrainHeight()
+  - loosen()
+  - deflate()
+  - enforce()
+  - tighten()
+
+C. BuildContext
+
+Widget tree-এর বর্তমান অবস্থান নির্দেশ করে।
+
+গুরুত্বপূর্ণ properties:
+  - widget
+  - mounted
+
+গুরুত্বপূর্ণ methods:
+  - findAncestorWidgetOfExactType()
+  - findAncestorStateOfType()
+  - dependOnInheritedWidgetOfExactType()
+
+================================================================================
+05. RELATED API REFERENCE
+================================================================================
+
+A. MediaQuery
+
+Current view-এর media information প্রদান করে।
+
+গুরুত্বপূর্ণ properties:
+  - size
+  - padding
+  - viewInsets
+  - devicePixelRatio
+  - orientation
+  - textScaler
+  - platformBrightness
+
+গুরুত্বপূর্ণ methods:
+  - MediaQuery.of()
+  - MediaQuery.sizeOf()
+  - MediaQuery.paddingOf()
+  - MediaQuery.viewInsetsOf()
+  - MediaQuery.orientationOf()
+
+B. Row
+
+Children-কে horizontal direction-এ সাজায়।
+
+গুরুত্বপূর্ণ properties:
+  - children
+  - mainAxisAlignment
+  - mainAxisSize
+  - crossAxisAlignment
+  - spacing
+
+C. Column
+
+Children-কে vertical direction-এ সাজায়।
+
+গুরুত্বপূর্ণ properties:
+  - children
+  - mainAxisAlignment
+  - mainAxisSize
+  - crossAxisAlignment
+  - spacing
+
+D. Expanded
+
+Flex layout-এর অবশিষ্ট space ব্যবহার করে।
+
+গুরুত্বপূর্ণ properties:
+  - flex
+  - child
+
+E. Flexible
+
+Flex layout-এর মধ্যে child-এর space flexibility নির্ধারণ করে।
+
+গুরুত্বপূর্ণ properties:
+  - flex
+  - fit
+  - child
+
+F. Container
+
+Padding, alignment, decoration এবং dimensions নির্ধারণ করে।
+
+গুরুত্বপূর্ণ properties:
+  - width
+  - height
+  - padding
+  - margin
+  - color
+  - decoration
+  - alignment
+  - constraints
+  - child
+
+G. OrientationBuilder
+
+Orientation অনুযায়ী layout পরিবর্তন করতে সাহায্য করে।
+
+গুরুত্বপূর্ণ property:
+  - builder
+
+H. VerticalDivider
+
+Vertical divider তৈরি করে।
+
+গুরুত্বপূর্ণ properties:
+  - width
+  - thickness
+  - indent
+  - endIndent
+  - color
+
+================================================================================
+06. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+1. Compact breakpoint 600 থেকে 500 করুন।
+
+2. Medium breakpoint 840 থেকে 900 করুন।
+
+3. Compact layout-এ BottomNavigationBar যোগ করুন।
+
+4. Medium layout-এ NavigationRail যোগ করুন।
+
+5. Expanded layout-এ permanent navigation যোগ করুন।
+
+6. Nested LayoutBuilder ব্যবহার করে পরীক্ষা করুন।
+
+7. MediaQuery.sizeOf(context).width এবং constraints.maxWidth
+   তুলনা করুন।
+
+8. Parent Container-এর width পরিবর্তন করে layout পরীক্ষা করুন।
+
+9. Row-এর পরিবর্তে Wrap ব্যবহার করে পরীক্ষা করুন।
+
+10. Expanded-এর পরিবর্তে Flexible ব্যবহার করে পরীক্ষা করুন।
+
+11. Tablet portrait এবং landscape orientation-এ পরীক্ষা করুন।
+
+12. Desktop window ছোট ও বড় করে responsive behavior পর্যবেক্ষণ করুন।
+
+================================================================================
+07. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+Responsive:
+  - LayoutBuilder
+  - BoxConstraints
+  - MediaQuery
+  - OrientationBuilder
+
+Layout:
+  - Row
+  - Column
+  - Expanded
+  - Flexible
+  - Wrap
+  - Container
+  - SizedBox
+  - Padding
+  - Center
+
+Navigation:
+  - NavigationBar
+  - NavigationRail
+  - NavigationDrawer
+
+Application:
+  - MaterialApp
+  - Scaffold
+
+================================================================================
+08. PRACTICE TASKS
+================================================================================
+
+1. LayoutBuilder ব্যবহার করে available width প্রদর্শন করুন।
+
+2. 600 pixels breakpoint দিয়ে Compact layout তৈরি করুন।
+
+3. 840 pixels breakpoint দিয়ে Expanded layout তৈরি করুন।
+
+4. Compact layout-এ single-column content তৈরি করুন।
+
+5. Medium layout-এ two-column content তৈরি করুন।
+
+6. Expanded layout-এ three-column content তৈরি করুন।
+
+7. Parent Container-এর width পরিবর্তন করে responsive behavior পরীক্ষা করুন।
+
+8. Nested LayoutBuilder তৈরি করুন।
+
+9. LayoutBuilder এবং MediaQuery-এর পার্থক্য লিখুন।
+
+10. একটি responsive dashboard তৈরি করুন।
 
 ================================================================================
 */

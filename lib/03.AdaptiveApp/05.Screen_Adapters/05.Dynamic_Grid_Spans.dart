@@ -11,29 +11,31 @@ class RootApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(
-          title: const Text('Dynamic grid spans'),
+          title: const Text('Dynamic Grid Spans'),
           backgroundColor: Colors.deepPurple,
           foregroundColor: Colors.white,
         ),
-        body: Center(
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final int columns = constraints.maxWidth > 700 ? 3 : 2;
-              return GridView.count(
-                crossAxisCount: columns,
-                mainAxisSpacing: 12,
-                crossAxisSpacing: 12,
-                padding: const EdgeInsets.all(16),
-                children: List.generate(
-                  6,
-                  (index) => Container(
-                    color: Colors.teal.shade100,
-                    alignment: Alignment.center,
-                    child: Text('Item ${index + 1}'),
-                  ),
+        body: GridView(
+          padding: const EdgeInsets.all(16),
+          gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+            maxCrossAxisExtent: 250,
+            mainAxisSpacing: 12,
+            crossAxisSpacing: 12,
+            childAspectRatio: 1,
+          ),
+          children: List.generate(
+            12,
+            (index) => Container(
+              color: Colors.teal.shade100,
+              alignment: Alignment.center,
+              child: Text(
+                'Item ${index + 1}',
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
                 ),
-              );
-            },
+              ),
+            ),
           ),
         ),
       ),
@@ -43,144 +45,347 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Dynamic grid spans)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Dynamic grid spans ]
-
-📌 Dynamic grid spans-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - এই উদাহরণটি grid column count-কে device width অনুযায়ী dynamically সেট করে, adaptive content layout তৈরি করে।
-
-2. প্যারামিটার ম্যাপিং:
-   - অ্যাডাপ্টিভ UI-তে platform, viewport, input, navigation, theme, ও interaction context অনুযায়ী widget-কে কনফিগার করতে হয়।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Dynamic Grid Spans)
+01. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   App shell ➔ platform/layout decision ➔ ... ➔ [ 🎯 Dynamic Grid Spans ]
+এই উদাহরণে SliverGridDelegateWithMaxCrossAxisExtent ব্যবহার করে
+dynamic grid তৈরি করা হয়েছে।
 
-📌 Dynamic Grid Spans-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+- Grid item-এর সর্বোচ্চ cross-axis extent: 250 logical pixels।
+- Screen width অনুযায়ী column সংখ্যা পরিবর্তিত হবে।
+- Grid item-এর aspect ratio: 1:1।
+- Horizontal এবং vertical spacing: 12 pixels।
 
-1. উদ্দেশ্য (Purpose):
-   - Dynamic Grid Spans কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `builder`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `crossAxisCount`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `mainAxisSpacing`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `crossAxisSpacing`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `alignment`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Dynamic Grid Spans-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+এখানে নির্দিষ্ট column সংখ্যা দেওয়া হয়নি।
+Flutter available width অনুযায়ী column সংখ্যা নির্ধারণ করে।
 
 ================================================================================
-🇧🇩 3. DYNAMIC GRID SPANS – API / CONFIGURATION REFERENCE
+02. CODE BREAKDOWN
 ================================================================================
 
-Dynamic Grid Spans:
-  // 1. package: এই ফাইলে ব্যবহৃত named argument
-  // 2. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 3. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. builder: এই ফাইলে ব্যবহৃত named argument
-  // 5. crossAxisCount: এই ফাইলে ব্যবহৃত named argument
-  // 6. mainAxisSpacing: এই ফাইলে ব্যবহৃত named argument
-  // 7. crossAxisSpacing: এই ফাইলে ব্যবহৃত named argument
-  // 8. padding: এই ফাইলে ব্যবহৃত named argument
-  // 9. color: এই ফাইলে ব্যবহৃত named argument
-  // 10. alignment: এই ফাইলে ব্যবহৃত named argument
-  // 11. Widget: এই ফাইলে ব্যবহৃত named argument
+1. MaterialApp
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+   - Application-এর Material Design environment তৈরি করে।
+
+2. Scaffold
+
+   - AppBar এবং body-এর মতো standard page structure প্রদান করে।
+
+3. GridView
+
+   - Children-কে scrollable grid layout-এ প্রদর্শন করে।
+   - এখানে 12টি item তৈরি করা হয়েছে।
+
+4. SliverGridDelegateWithMaxCrossAxisExtent
+
+   - প্রতিটি grid tile-এর maximum cross-axis extent নির্ধারণ করে।
+   - Available width অনুযায়ী column সংখ্যা নির্ধারণে সাহায্য করে।
+
+5. maxCrossAxisExtent
+
+   - একটি grid tile-এর cross-axis direction-এ সর্বোচ্চ extent নির্ধারণ করে।
+   - Vertical grid-এ এটি সাধারণত item-এর সর্বোচ্চ width।
+
+6. mainAxisSpacing
+
+   - Main axis বরাবর grid item-এর মধ্যবর্তী spacing নির্ধারণ করে।
+   - Vertical grid-এ এটি vertical spacing।
+
+7. crossAxisSpacing
+
+   - Cross axis বরাবর grid item-এর মধ্যবর্তী spacing নির্ধারণ করে।
+   - Vertical grid-এ এটি horizontal spacing।
+
+8. childAspectRatio
+
+   - Grid tile-এর width ও height-এর অনুপাত নির্ধারণ করে।
+   - 1 হলে tile square হয়।
+
+9. List.generate
+
+   - 12টি grid item তৈরি করে।
+   - প্রতিটি item-এর জন্য আলাদা index পাওয়া যায়।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+03. LEARNING TOPIC / DYNAMIC GRID SPANS
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 Dynamic Grid Layout কী?
+
+Dynamic Grid Layout হলো এমন একটি responsive layout technique
+যেখানে available screen width অনুযায়ী grid item-এর সংখ্যা
+এবং আকার পরিবর্তিত হয়।
+
+উদাহরণ:
+
+- Mobile: কম সংখ্যক column।
+- Tablet: তুলনামূলক বেশি column।
+- Desktop: আরও বেশি column।
+
+📌 Dynamic Grid Spans কি Flutter Widget?
+
+না।
+
+Dynamic Grid Spans কোনো নির্দিষ্ট Flutter Widget, Class বা Enum নয়।
+এটি responsive grid layout তৈরির একটি ধারণা।
+
+Flutter-এর GridView এবং SliverGridDelegate ব্যবহার করে
+এই ধরনের layout তৈরি করা যায়।
+
+📌 1. Cross Axis এবং Main Axis
+
+Vertical Grid-এর ক্ষেত্রে:
+
+- Main Axis = Vertical direction।
+- Cross Axis = Horizontal direction।
+
+Horizontal Grid-এর ক্ষেত্রে:
+
+- Main Axis = Horizontal direction।
+- Cross Axis = Vertical direction।
+
+📌 2. maxCrossAxisExtent
+
+এটি প্রতিটি grid tile-এর সর্বোচ্চ cross-axis extent নির্ধারণ করে।
+
+উদাহরণ:
+
+maxCrossAxisExtent: 250
+
+এর অর্থ:
+- প্রতিটি tile-এর cross-axis extent সর্বোচ্চ 250।
+- Available width বেশি হলে অতিরিক্ত column তৈরি হতে পারে।
+- Available width কম হলে column সংখ্যা কমে যায়।
+
+📌 3. Grid Item Width
+
+Vertical grid-এর ক্ষেত্রে item width সাধারণত নির্ভর করে:
+
+- Available grid width
+- Column সংখ্যা
+- crossAxisSpacing
+
+📌 4. childAspectRatio
+
+childAspectRatio হলো:
+
+Width / Height
+
+উদাহরণ:
+
+| Aspect Ratio | Tile Shape |
+|---|---|
+| 1.0 | Square |
+| 1.5 | Wide |
+| 0.75 | Tall |
+| 2.0 | Extra Wide |
+
+📌 5. GridView.count এবং GridView.extent
+
+GridView.count:
+- নির্দিষ্ট crossAxisCount ব্যবহার করে।
+- Column সংখ্যা আগে থেকেই নির্ধারিত থাকে।
+
+GridView.extent:
+- সর্বোচ্চ cross-axis extent অনুযায়ী grid তৈরি করে।
+- Available space অনুযায়ী column সংখ্যা পরিবর্তিত হয়।
+
+📌 6. SliverGridDelegateWithMaxCrossAxisExtent
+
+এটি GridView-এর gridDelegate হিসেবে ব্যবহৃত হয়।
+
+এর মাধ্যমে:
+- Maximum tile extent নির্ধারণ করা যায়।
+- Main axis spacing নির্ধারণ করা যায়।
+- Cross axis spacing নির্ধারণ করা যায়।
+- Child aspect ratio নির্ধারণ করা যায়।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+04. MAIN API REFERENCE
 ================================================================================
 
-📌 A. Basic use
-   - `Dynamic Grid Spans`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. GridView
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `package, backgroundColor, foregroundColor, builder, crossAxisCount` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+   Constructor:
+   GridView({
+     Key? key,
+     Axis scrollDirection = Axis.vertical,
+     bool reverse = false,
+     ScrollController? controller,
+     bool? primary,
+     ScrollPhysics? physics,
+     bool shrinkWrap = false,
+     EdgeInsetsGeometry? padding,
+     required SliverGridDelegate gridDelegate,
+     List<Widget> children = const <Widget>[],
+     // Additional parameters
+   })
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+   Important Properties:
+   - scrollDirection
+   - reverse
+   - controller
+   - primary
+   - physics
+   - shrinkWrap
+   - padding
+   - gridDelegate
+   - children
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. GridView.count
 
-📌 G. Important Related Widgets / APIs:
-   - Dynamic Grid Spans, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+   - নির্দিষ্ট column সংখ্যা ব্যবহার করে grid তৈরি করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Dynamic Grid Spans-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+   Important Parameters:
+   - crossAxisCount
+   - mainAxisSpacing
+   - crossAxisSpacing
+   - childAspectRatio
+   - children
+
+3. GridView.extent
+
+   - Maximum cross-axis extent ব্যবহার করে grid তৈরি করে।
+
+   Important Parameters:
+   - maxCrossAxisExtent
+   - mainAxisSpacing
+   - crossAxisSpacing
+   - childAspectRatio
+   - children
+
+4. SliverGridDelegateWithMaxCrossAxisExtent
+
+   Constructor:
+   SliverGridDelegateWithMaxCrossAxisExtent({
+     required double maxCrossAxisExtent,
+     double mainAxisSpacing = 0.0,
+     double crossAxisSpacing = 0.0,
+     double childAspectRatio = 1.0,
+     double? mainAxisExtent,
+   })
+
+   Important Properties:
+   - maxCrossAxisExtent
+   - mainAxisSpacing
+   - crossAxisSpacing
+   - childAspectRatio
+   - mainAxisExtent
+
+5. SliverGridDelegateWithFixedCrossAxisCount
+
+   - নির্দিষ্ট column সংখ্যা ব্যবহার করে grid layout তৈরি করে।
+
+   Important Properties:
+   - crossAxisCount
+   - mainAxisSpacing
+   - crossAxisSpacing
+   - childAspectRatio
+   - mainAxisExtent
+
+================================================================================
+05. RELATED API REFERENCE
+================================================================================
+
+1. LayoutBuilder
+
+   - Parent constraints অনুযায়ী responsive layout তৈরি করে।
+
+2. BoxConstraints
+
+   - Minimum এবং maximum width ও height নির্ধারণ করে।
+
+3. SliverGridDelegate
+
+   - Grid-এর layout configuration নির্ধারণ করে।
+
+4. SliverGridDelegateWithMaxCrossAxisExtent
+
+   - Maximum tile extent অনুযায়ী grid layout তৈরি করে।
+
+5. SliverGridDelegateWithFixedCrossAxisCount
+
+   - Fixed column count অনুযায়ী grid layout তৈরি করে।
+
+6. GridView.builder
+
+   - বড় বা dynamic grid efficiently তৈরি করতে সাহায্য করে।
+
+7. GridView.count
+
+   - Fixed column count-এর grid তৈরি করে।
+
+8. GridView.extent
+
+   - Maximum cross-axis extent অনুযায়ী grid তৈরি করে।
+
+================================================================================
+06. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+A. Maximum Extent Practice
+
+   - maxCrossAxisExtent: 150 ব্যবহার করুন।
+   - maxCrossAxisExtent: 200 ব্যবহার করুন।
+   - maxCrossAxisExtent: 300 ব্যবহার করুন।
+   - Column সংখ্যার পরিবর্তন পর্যবেক্ষণ করুন।
+
+B. Spacing Practice
+
+   - mainAxisSpacing পরিবর্তন করুন।
+   - crossAxisSpacing পরিবর্তন করুন।
+   - Grid item-এর মধ্যবর্তী দূরত্ব পর্যবেক্ষণ করুন।
+
+C. Aspect Ratio Practice
+
+   - childAspectRatio: 1.0 ব্যবহার করুন।
+   - childAspectRatio: 1.5 ব্যবহার করুন।
+   - childAspectRatio: 0.75 ব্যবহার করুন।
+
+D. GridView Comparison
+
+   - GridView.count দিয়ে fixed-column grid তৈরি করুন।
+   - GridView.extent দিয়ে dynamic-column grid তৈরি করুন।
+   - দুইটির পার্থক্য পর্যবেক্ষণ করুন।
+
+E. Dynamic Grid Practice
+
+   - Mobile, Tablet এবং Desktop-এ পরীক্ষা করুন।
+   - Browser window resize করে দেখুন।
+   - বিভিন্ন width-এ grid item-এর পরিবর্তন পর্যবেক্ষণ করুন।
+
+================================================================================
+07. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- GridView
+- SliverGridDelegate
+- SliverGridDelegateWithMaxCrossAxisExtent
+- SliverGridDelegateWithFixedCrossAxisCount
+- SliverGrid
+- SliverChildListDelegate
+- SliverChildBuilderDelegate
+- LayoutBuilder
+- BoxConstraints
+- Container
+- Card
+- AspectRatio
+- Padding
+
+================================================================================
+08. PRACTICE TASKS
+================================================================================
+
+1. Dynamic Grid Layout কী ব্যাখ্যা করুন।
+2. Main Axis এবং Cross Axis-এর পার্থক্য লিখুন।
+3. maxCrossAxisExtent কীভাবে কাজ করে?
+4. GridView.count এবং GridView.extent-এর পার্থক্য লিখুন।
+5. maxCrossAxisExtent: 200 দিয়ে grid তৈরি করুন।
+6. childAspectRatio পরিবর্তন করে পরীক্ষা করুন।
+7. mainAxisSpacing এবং crossAxisSpacing পরিবর্তন করুন।
+8. GridView.builder দিয়ে একই grid তৈরি করুন।
+9. Mobile, Tablet এবং Desktop-এ পরীক্ষা করুন।
+10. একটি responsive product gallery তৈরি করুন।
 
 ================================================================================
 */

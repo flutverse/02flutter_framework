@@ -9,56 +9,106 @@ class RootApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text('Context menu right click'),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
-        ),
-        body: Center(
-          child: Builder(
-            builder: (context) {
-              return GestureDetector(
-                onSecondaryTapUp: (details) {
-                  showMenu<String>(
-                    context: context,
-                    position: RelativeRect.fromLTRB(
-                      details.globalPosition.dx,
-                      details.globalPosition.dy,
-                      details.globalPosition.dx,
-                      details.globalPosition.dy,
-                    ),
-                    items: const <PopupMenuEntry<String>>[
-                      PopupMenuItem<String>(
-                        value: 'open',
-                        child: ListTile(
-                          leading: Icon(Icons.open_in_new),
-                          title: Text('Open'),
-                        ),
-                      ),
-                      PopupMenuItem<String>(
-                        value: 'rename',
-                        child: ListTile(
-                          leading: Icon(Icons.edit),
-                          title: Text('Rename'),
-                        ),
-                      ),
-                    ],
-                  );
-                },
-                child: Container(
-                  width: 220,
-                  height: 120,
-                  decoration: BoxDecoration(
-                    color: Colors.cyan.shade100,
-                    borderRadius: BorderRadius.circular(18),
-                  ),
-                  alignment: Alignment.center,
-                  child: const Text('Right-click here'),
-                ),
-              );
-            },
+      home: const ContextMenuPage(),
+    );
+  }
+}
+
+class ContextMenuPage extends StatefulWidget {
+  const ContextMenuPage({super.key});
+
+  @override
+  State<ContextMenuPage> createState() => _ContextMenuPageState();
+}
+
+class _ContextMenuPageState extends State<ContextMenuPage> {
+  String message = 'Right-click or long-press the box.';
+
+  Future<void> showContextMenu(BuildContext context, Offset position) async {
+    final selectedValue = await showMenu<String>(
+      context: context,
+      position: RelativeRect.fromLTRB(
+        position.dx,
+        position.dy,
+        MediaQuery.sizeOf(context).width - position.dx,
+        MediaQuery.sizeOf(context).height - position.dy,
+      ),
+      items: const [
+        PopupMenuItem<String>(
+          value: 'open',
+          child: ListTile(
+            leading: Icon(Icons.open_in_new),
+            title: Text('Open'),
           ),
+        ),
+        PopupMenuItem<String>(
+          value: 'rename',
+          child: ListTile(leading: Icon(Icons.edit), title: Text('Rename')),
+        ),
+        PopupMenuItem<String>(
+          value: 'delete',
+          child: ListTile(leading: Icon(Icons.delete), title: Text('Delete')),
+        ),
+      ],
+    );
+
+    if (!mounted || selectedValue == null) return;
+
+    setState(() {
+      switch (selectedValue) {
+        case 'open':
+          message = 'Open action selected.';
+          break;
+        case 'rename':
+          message = 'Rename action selected.';
+          break;
+        case 'delete':
+          message = 'Delete action selected.';
+          break;
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Context Menu - Right Click'),
+        backgroundColor: Colors.teal,
+        foregroundColor: Colors.white,
+      ),
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            GestureDetector(
+              onSecondaryTapUp: (details) {
+                showContextMenu(context, details.globalPosition);
+              },
+              onLongPressStart: (details) {
+                showContextMenu(context, details.globalPosition);
+              },
+              child: Container(
+                width: 240,
+                height: 140,
+                decoration: BoxDecoration(
+                  color: Colors.teal.shade100,
+                  borderRadius: BorderRadius.circular(18),
+                ),
+                alignment: Alignment.center,
+                child: const Text(
+                  'Right-click or Long-press here',
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            ),
+            const SizedBox(height: 24),
+            Text(
+              message,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 16),
+            ),
+          ],
         ),
       ),
     );
@@ -67,148 +117,393 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Context menu right click)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Context menu right click ]
-
-📌 Context menu right click-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - এই উদাহরণটি right-click context menu ব্যবহার করে, desktop interaction flow-কে touch-friendly UI-র সঙ্গে সংযুক্ত করে।
-
-2. প্যারামিটার ম্যাপিং:
-   - অ্যাডাপ্টিভ UI-তে platform, viewport, input, navigation, theme, ও interaction context অনুযায়ী widget-কে কনফিগার করতে হয়।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Context Menu RightClick)
+01. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   App shell ➔ platform/layout decision ➔ ... ➔ [ 🎯 Context Menu RightClick ]
-
-📌 Context Menu RightClick-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Context Menu RightClick কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `builder`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onSecondaryTapUp`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `context`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `position`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `items`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `value`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `leading`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Context Menu RightClick-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+এই উদাহরণে:
+- Desktop-এ Right-click করলে context menu দেখা যায়।
+- Mobile-এ Long-press করলে context menu দেখা যায়।
+- Open, Rename এবং Delete নির্বাচন করলে message পরিবর্তিত হয়।
+- Menu নির্বাচন না করে বাইরে click করলে কোনো action সম্পন্ন হয় না।
 
 ================================================================================
-🇧🇩 3. CONTEXT MENU RIGHTCLICK – API / CONFIGURATION REFERENCE
+02. CODE BREAKDOWN
 ================================================================================
 
-Context Menu RightClick:
-  // 1. package: এই ফাইলে ব্যবহৃত named argument
-  // 2. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 3. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. builder: এই ফাইলে ব্যবহৃত named argument
-  // 5. onSecondaryTapUp: এই ফাইলে ব্যবহৃত named argument
-  // 6. context: এই ফাইলে ব্যবহৃত named argument
-  // 7. position: এই ফাইলে ব্যবহৃত named argument
-  // 8. items: এই ফাইলে ব্যবহৃত named argument
-  // 9. value: এই ফাইলে ব্যবহৃত named argument
-  // 10. leading: এই ফাইলে ব্যবহৃত named argument
-  // 11. width: এই ফাইলে ব্যবহৃত named argument
-  // 12. height: এই ফাইলে ব্যবহৃত named argument
-  // 13. decoration: এই ফাইলে ব্যবহৃত named argument
-  // 14. color: এই ফাইলে ব্যবহৃত named argument
+1. StatefulWidget
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+ContextMenuPage একটি StatefulWidget।
+
+কারণ:
+- Menu থেকে action নির্বাচন করলে message পরিবর্তন হয়।
+- setState() দিয়ে UI update করা হয়।
+
+2. showContextMenu()
+
+এই method context menu প্রদর্শন করে।
+
+Parameters:
+- context: বর্তমান BuildContext।
+- position: Menu প্রদর্শনের global screen position।
+
+3. showMenu<String>()
+
+showMenu<String>(
+  context: context,
+  position: ...,
+  items: [...],
+)
+
+- showMenu() একটি Material popup menu প্রদর্শন করে।
+- String দিয়ে menu selection-এর return type নির্ধারণ করা হয়েছে।
+- Future<String?> return করে।
+- User কোনো item নির্বাচন করলে তার value return হয়।
+- Menu dismiss হলে null return হতে পারে।
+
+4. RelativeRect.fromLTRB()
+
+RelativeRect.fromLTRB(
+  position.dx,
+  position.dy,
+  screenWidth - position.dx,
+  screenHeight - position.dy,
+)
+
+- Menu-এর position নির্ধারণ করে।
+- চারটি মান হলো left, top, right এবং bottom।
+- Position screen-এর global coordinate থেকে নেওয়া হয়েছে।
+
+5. PopupMenuItem
+
+প্রতিটি menu item-এর জন্য:
+- value: নির্বাচিত item শনাক্ত করে।
+- child: Menu item-এর UI তৈরি করে।
+
+6. GestureDetector
+
+onSecondaryTapUp:
+- সাধারণত mouse-এর right-click gesture শনাক্ত করে।
+
+onLongPressStart:
+- Long-press gesture শুরু হলে callback চালায়।
+- Mobile-এ context menu খোলার জন্য ব্যবহার করা হয়েছে।
+
+7. TapUpDetails / LongPressStartDetails
+
+details.globalPosition:
+- Screen-এর global coordinate প্রদান করে।
+- Menu কোথায় প্রদর্শিত হবে তা নির্ধারণে ব্যবহৃত হয়।
+
+8. mounted
+
+if (!mounted || selectedValue == null) return;
+
+- Widget এখনও tree-তে আছে কি না পরীক্ষা করে।
+- Widget dispose হয়ে গেলে setState() চালানো থেকে বিরত রাখে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – BOXDECORATION
+03. LEARNING TOPIC – CONTEXT MENU RIGHT CLICK
 ================================================================================
 
-BoxDecoration:
-  // এই ফাইলে শনাক্ত companion/configuration type: BoxDecoration
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+Context Menu কী?
+
+Context Menu হলো এমন একটি popup menu, যেখানে ব্যবহারকারীর বর্তমান
+selection বা interaction অনুযায়ী বিভিন্ন action প্রদর্শিত হয়।
+
+উদাহরণ:
+- Open
+- Rename
+- Delete
+- Copy
+- Paste
+- Share
+
+Desktop Interaction:
+- Mouse Right-click করে menu খোলা হয়।
+- Menu সাধারণত pointer-এর অবস্থানের কাছে প্রদর্শিত হয়।
+
+Mobile Interaction:
+- Long-press করে context menu খোলা যায়।
+- Touch interface-এ right-click থাকে না।
+
+Context Menu-এর প্রধান তিনটি অংশ:
+
+1. Gesture Detection:
+   - ব্যবহারকারী কীভাবে menu খুলবে তা শনাক্ত করে।
+
+2. Menu Presentation:
+   - Menu কোথায় এবং কীভাবে প্রদর্শিত হবে তা নির্ধারণ করে।
+
+3. Action Handling:
+   - কোন menu item নির্বাচন করা হয়েছে তা অনুযায়ী কাজ করে।
+
+Context Menu Flow:
+
+User Gesture
+     ↓
+GestureDetector
+     ↓
+showContextMenu()
+     ↓
+showMenu()
+     ↓
+PopupMenuItem
+     ↓
+Selected Value
+     ↓
+Action Execution
+
+গুরুত্বপূর্ণ:
+- GestureDetector gesture শনাক্ত করে, নিজে context menu তৈরি করে না।
+- showMenu() Material popup menu তৈরি করে।
+- Context menu-এর action application-এর business logic অনুযায়ী বাস্তবায়ন করতে হয়।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+04. MAIN API REFERENCE
 ================================================================================
 
-📌 A. Basic use
-   - `Context Menu RightClick`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+A. GestureDetector
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `package, backgroundColor, foregroundColor, builder, onSecondaryTapUp` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+Purpose:
+  বিভিন্ন pointer gesture শনাক্ত করে।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+প্রাসঙ্গিক Callbacks:
+  - onSecondaryTap
+  - onSecondaryTapDown
+  - onSecondaryTapUp
+  - onLongPress
+  - onLongPressStart
+  - onLongPressEnd
+  - onTap
+  - onDoubleTap
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+B. showMenu<T>()
 
-📌 G. Important Related Widgets / APIs:
-   - Context Menu RightClick, BoxDecoration, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+Purpose:
+  Material popup menu প্রদর্শন করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Context Menu RightClick-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+প্রধান Parameters:
+  - context
+  - position
+  - items
+  - initialValue
+  - elevation
+  - shape
+  - color
+  - constraints
+  - clipBehavior
+  - useRootNavigator
+  - routeSettings
+  - popUpAnimationStyle
+  - semanticLabel
+
+Return:
+  Future<T?>
+
+C. PopupMenuItem<T>
+
+Purpose:
+  Popup menu-এর একটি selectable item তৈরি করে।
+
+প্রধান Properties:
+  - value
+  - child
+  - enabled
+  - height
+  - padding
+  - textStyle
+  - mouseCursor
+
+D. PopupMenuEntry<T>
+
+Purpose:
+  Popup menu-এর entry-এর base class।
+
+Related Implementations:
+  - PopupMenuItem
+  - PopupMenuDivider
+  - CheckedPopupMenuItem
+
+E. RelativeRect
+
+Purpose:
+  একটি rectangle-এর চারপাশের relative distance প্রকাশ করে।
+
+প্রধান Constructors:
+  - RelativeRect.fromLTRB()
+  - RelativeRect.fromSize()
+  - RelativeRect.fromRect()
+
+প্রধান Properties:
+  - left
+  - top
+  - right
+  - bottom
+
+================================================================================
+05. RELATED API REFERENCE
+================================================================================
+
+A. TapUpDetails
+
+Purpose:
+  Tap-up gesture-এর তথ্য প্রদান করে।
+
+প্রধান Properties:
+  - globalPosition
+  - localPosition
+
+B. LongPressStartDetails
+
+Purpose:
+  Long-press শুরু হওয়ার তথ্য প্রদান করে।
+
+প্রধান Properties:
+  - globalPosition
+  - localPosition
+
+C. Offset
+
+Purpose:
+  2D coordinate প্রকাশ করে।
+
+প্রধান Properties:
+  - dx
+  - dy
+  - distance
+  - direction
+
+D. PopupMenuButton<T>
+
+Purpose:
+  Button-এর মাধ্যমে popup menu প্রদর্শন করে।
+
+প্রধান Properties:
+  - itemBuilder
+  - onSelected
+  - onCanceled
+  - initialValue
+  - tooltip
+  - icon
+  - child
+
+E. PopupMenuDivider
+
+Purpose:
+  Popup menu-এর item-গুলোর মধ্যে divider তৈরি করে।
+
+F. ContextMenuController
+
+Purpose:
+  Flutter-এর context menu display এবং hide নিয়ন্ত্রণ করে।
+
+প্রধান Methods:
+  - show()
+  - remove()
+
+G. ContextMenuRegion
+
+Purpose:
+  Context menu প্রদর্শনের জন্য region তৈরি করে।
+
+H. MediaQuery
+
+Purpose:
+  Screen size এবং অন্যান্য media information প্রদান করে।
+
+প্রাসঙ্গিক API:
+  - MediaQuery.sizeOf(context)
+
+================================================================================
+06. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+A. Right-click Gesture
+
+GestureDetector(
+  onSecondaryTapUp: (details) {
+    // Open context menu
+  },
+  child: ...
+)
+
+B. Long-press Gesture
+
+GestureDetector(
+  onLongPressStart: (details) {
+    // Open context menu
+  },
+  child: ...
+)
+
+C. PopupMenuButton
+
+PopupMenuButton<String>(
+  onSelected: (value) {
+    // Handle selected item
+  },
+  itemBuilder: (context) => [
+    const PopupMenuItem(
+      value: 'edit',
+      child: Text('Edit'),
+    ),
+    const PopupMenuItem(
+      value: 'delete',
+      child: Text('Delete'),
+    ),
+  ],
+)
+
+D. PopupMenuDivider
+
+PopupMenuItem<String>(
+  value: 'open',
+  child: Text('Open'),
+),
+const PopupMenuDivider(),
+PopupMenuItem<String>(
+  value: 'delete',
+  child: Text('Delete'),
+),
+
+E. Menu Cancellation
+
+showMenu() থেকে null পাওয়া গেলে বুঝতে হবে কোনো menu item নির্বাচন করা হয়নি।
+
+================================================================================
+07. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+1. GestureDetector
+2. showMenu()
+3. PopupMenuButton
+4. PopupMenuItem
+5. PopupMenuEntry
+6. PopupMenuDivider
+7. CheckedPopupMenuItem
+8. RelativeRect
+9. Offset
+10. TapUpDetails
+11. LongPressStartDetails
+12. ContextMenuController
+13. ContextMenuRegion
+14. MediaQuery
+15. BuildContext
+
+================================================================================
+08. PRACTICE TASKS
+================================================================================
+
+1. Right-click করে Open action তৈরি করুন।
+2. Long-press করে একই menu প্রদর্শন করুন।
+3. Rename action-এর জন্য TextField ব্যবহার করুন।
+4. Delete action-এর আগে confirmation dialog দেখান।
+5. Menu-তে Copy এবং Paste option যুক্ত করুন।
+6. PopupMenuDivider দিয়ে menu group তৈরি করুন।
+7. PopupMenuButton দিয়ে আলাদা context menu তৈরি করুন।
+8. Mouse pointer-এর অবস্থান অনুযায়ী menu প্রদর্শন করুন।
+9. Mobile ও Desktop interaction তুলনা করুন।
+10. একটি file manager-এর মতো context menu তৈরি করুন।
 
 ================================================================================
 */

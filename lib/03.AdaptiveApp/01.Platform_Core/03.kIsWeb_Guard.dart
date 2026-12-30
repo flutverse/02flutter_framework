@@ -1,33 +1,20 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() {
+  runApp(const MyApp());
+}
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false,
       home: Scaffold(
-        appBar: AppBar(
-          title: const Text('kIsWeb'),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
-        ),
+        appBar: AppBar(title: const Text('kIsWeb')),
         body: Center(
-          child: Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: kIsWeb ? Colors.blue.shade100 : Colors.green.shade100,
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: Text(
-              kIsWeb ? 'Web build detected' : 'Native build detected',
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-            ),
-          ),
+          child: Text(kIsWeb ? 'Web Build Detected' : 'Native Build Detected'),
         ),
       ),
     );
@@ -36,144 +23,312 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: kIsWeb)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 kIsWeb ]
-
-📌 kIsWeb-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - এই উদাহরণটি Web/native runtime সম্পর্কিত branching দেখায়, platform-sensitive behavior কাস্টমাইজ করতে সাহায্য করে।
-
-2. প্যারামিটার ম্যাপিং:
-   - অ্যাডাপ্টিভ UI-তে platform, viewport, input, navigation, theme, ও interaction context অনুযায়ী widget-কে কনফিগার করতে হয়।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: kIsWeb Guard)
+01. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   App shell ➔ platform/layout decision ➔ ... ➔ [ 🎯 kIsWeb Guard ]
+এই উদাহরণে kIsWeb ব্যবহার করে Application Web build কি না পরীক্ষা করা হয়েছে।
 
-📌 kIsWeb Guard-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - kIsWeb Guard কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `decoration`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `borderRadius`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `fontSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `fontWeight`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - kIsWeb Guard-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+kIsWeb:
+  - Web build হলে true প্রদান করে।
+  - Web build না হলে false প্রদান করে।
 
 ================================================================================
-🇧🇩 3. KISWEB GUARD – API / CONFIGURATION REFERENCE
+02. CODE BREAKDOWN
 ================================================================================
 
-kIsWeb Guard:
-  // 1. package: এই ফাইলে ব্যবহৃত named argument
-  // 2. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 3. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. padding: এই ফাইলে ব্যবহৃত named argument
-  // 5. decoration: এই ফাইলে ব্যবহৃত named argument
-  // 6. color: এই ফাইলে ব্যবহৃত named argument
-  // 7. borderRadius: এই ফাইলে ব্যবহৃত named argument
-  // 8. style: এই ফাইলে ব্যবহৃত named argument
-  // 9. fontSize: এই ফাইলে ব্যবহৃত named argument
-  // 10. fontWeight: এই ফাইলে ব্যবহৃত named argument
-  // 11. Widget: এই ফাইলে ব্যবহৃত named argument
+1. foundation.dart
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+   import 'package:flutter/foundation.dart';
+
+   - Flutter-এর foundation library import করে।
+   - kIsWeb এই library-তে সংজ্ঞায়িত।
+
+2. main()
+
+   - Dart application-এর entry point।
+   - runApp() দিয়ে MyApp চালু করে।
+
+3. MyApp
+
+   - StatelessWidget থেকে তৈরি একটি custom Widget।
+
+4. MaterialApp
+
+   - Material Design application তৈরি করে।
+
+5. Scaffold
+
+   - একটি Material Design page structure প্রদান করে।
+
+6. Center
+
+   - Child widget-কে মাঝখানে রাখে।
+
+7. kIsWeb
+
+   - Web build হলে true।
+   - অন্য build হলে false।
+
+8. Conditional Expression
+
+   kIsWeb ? 'Web Build Detected' : 'Native Build Detected'
+
+   - kIsWeb true হলে প্রথম Text প্রদর্শিত হয়।
+   - false হলে দ্বিতীয় Text প্রদর্শিত হয়।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – BOXDECORATION
+03. LEARNING TOPIC – kIsWeb GUARD
 ================================================================================
 
-BoxDecoration:
-  // এই ফাইলে শনাক্ত companion/configuration type: BoxDecoration
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+kIsWeb হলো Flutter foundation library-এর একটি Boolean constant।
+
+এটি ব্যবহার করে Application Web platform-এর জন্য build করা হয়েছে
+কি না তা শনাক্ত করা যায়।
+
+Declaration:
+
+  const bool kIsWeb = bool.fromEnvironment('dart.library.js_util');
+
+মূল বৈশিষ্ট্য:
+
+1. এটি Widget নয়।
+2. এটি Class নয়।
+3. এটি Enum নয়।
+4. এটি Boolean constant।
+5. এটি compile-time platform detection-এর জন্য ব্যবহৃত হয়।
+6. এটি runtime-এ পরিবর্তন করা যায় না।
+
+Return Value:
+
+  true
+    - Application Web-এর জন্য build করা হয়েছে।
+
+  false
+    - Application Web-এর জন্য build করা হয়নি।
+
+Important Difference:
+
+kIsWeb:
+  - Web build শনাক্ত করে।
+
+defaultTargetPlatform:
+  - Flutter framework-এর target platform শনাক্ত করে।
+  - যেমন Android, iOS, Windows, Linux, macOS।
+
+Platform.operatingSystem:
+  - dart:io-এর মাধ্যমে native operating system শনাক্ত করে।
+  - Web application-এ ব্যবহারযোগ্য নয়।
+
+কখন kIsWeb ব্যবহার করবেন?
+
+- Web-specific code চালানোর জন্য।
+- Browser-specific behavior নিয়ন্ত্রণ করতে।
+- Web এবং native implementation আলাদা করতে।
+- Web-এর জন্য উপযুক্ত UI বা functionality নির্বাচন করতে।
+
+Important Note:
+
+kIsWeb শুধু Web build শনাক্ত করে।
+এটি Chrome, Firefox বা অন্য Browser-এর নাম শনাক্ত করে না।
+
+এটি Screen Size বা Device Type-ও শনাক্ত করে না।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+04. MAIN API REFERENCE
 ================================================================================
 
-📌 A. Basic use
-   - `kIsWeb Guard`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. kIsWeb
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `package, backgroundColor, foregroundColor, padding, decoration` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+   Library:
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+     package:flutter/foundation.dart
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+   Type:
 
-📌 G. Important Related Widgets / APIs:
-   - kIsWeb Guard, BoxDecoration, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+     bool
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে kIsWeb Guard-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+   Value:
+
+     true / false
+
+   Usage:
+
+     if (kIsWeb) {
+       // Web-specific code
+     } else {
+       // Non-web code
+     }
+
+   বৈশিষ্ট্য:
+
+     - Compile-time constant।
+     - Read-only।
+     - Web build শনাক্ত করে।
+
+2. defaultTargetPlatform
+
+   Library:
+
+     package:flutter/foundation.dart
+
+   Type:
+
+     TargetPlatform
+
+   Usage:
+
+     defaultTargetPlatform == TargetPlatform.android
+
+   কাজ:
+
+     - Flutter-এর target platform প্রদান করে।
+
+3. TargetPlatform
+
+   Library:
+
+     package:flutter/foundation.dart
+
+   Type:
+
+     Enum
+
+   Values:
+
+     TargetPlatform.android
+     TargetPlatform.fuchsia
+     TargetPlatform.iOS
+     TargetPlatform.linux
+     TargetPlatform.macOS
+     TargetPlatform.windows
+
+================================================================================
+05. RELATED API REFERENCE
+================================================================================
+
+1. kIsWeb
+
+   - Web build শনাক্ত করে।
+
+2. defaultTargetPlatform
+
+   - Flutter target platform প্রদান করে।
+
+3. TargetPlatform
+
+   - Flutter-এর platform enum।
+
+4. debugDefaultTargetPlatformOverride
+
+   - Debugging এবং testing-এর সময় target platform override করতে ব্যবহৃত হয়।
+
+5. Platform
+
+   Library:
+
+     dart:io
+
+   Important Properties:
+
+     Platform.isAndroid
+     Platform.isIOS
+     Platform.isLinux
+     Platform.isMacOS
+     Platform.isWindows
+     Platform.operatingSystem
+
+   Important:
+
+     - dart:io Web application-এ সরাসরি ব্যবহার করা যায় না।
+     - Web-compatible code-এর জন্য kIsWeb ব্যবহার করা যায়।
+
+================================================================================
+06. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+A. Basic Condition
+
+   if (kIsWeb) {
+     print('Running on Web');
+   } else {
+     print('Running on Native');
+   }
+
+B. Conditional Expression
+
+   final platformName = kIsWeb ? 'Web' : 'Native';
+
+   print(platformName);
+
+C. Platform Detection
+
+   if (kIsWeb) {
+     print('Web Build');
+   } else if (defaultTargetPlatform == TargetPlatform.android) {
+     print('Android');
+   } else if (defaultTargetPlatform == TargetPlatform.iOS) {
+     print('iOS');
+   } else {
+     print('Other Platform');
+   }
+
+D. kIsWeb এবং defaultTargetPlatform
+
+   kIsWeb:
+     - Application Web build কি না শনাক্ত করে।
+
+   defaultTargetPlatform:
+     - Flutter-এর target platform শনাক্ত করে।
+
+   মনে রাখবেন:
+     - Web application-এ defaultTargetPlatform-এর value browser বা
+       Flutter configuration অনুযায়ী ভিন্ন হতে পারে।
+     - Web শনাক্ত করার জন্য kIsWeb ব্যবহার করুন।
+
+E. Important Notes
+
+   - kIsWeb একটি constant, Widget নয়।
+   - এটি পরিবর্তন করা যায় না।
+   - এটি Browser-এর নাম শনাক্ত করে না।
+   - এটি Responsive Design-এর বিকল্প নয়।
+   - Web-compatible application তৈরি করতে dart:io import ব্যবহারে সতর্ক থাকুন।
+
+================================================================================
+07. IMPORTANT RELATED CLASSES AND APIs
+================================================================================
+
+1. kIsWeb
+   - Web build detection constant।
+
+2. TargetPlatform
+   - Platform Enum।
+
+3. defaultTargetPlatform
+   - Flutter target platform getter।
+
+4. debugDefaultTargetPlatformOverride
+   - Debug platform override property।
+
+5. Platform
+   - dart:io-এর operating system information class।
+
+6. LayoutBuilder
+   - Available layout constraints অনুযায়ী UI তৈরি করে।
+
+7. MediaQuery
+   - Screen এবং display-related information প্রদান করে।
+
+================================================================================
+08. PRACTICE TASKS
+================================================================================
+
+1. kIsWeb ব্যবহার করে Web এবং Native build শনাক্ত করুন।
+2. Conditional Expression ব্যবহার করে platform message দেখান।
+3. defaultTargetPlatform ব্যবহার করে Android ও iOS শনাক্ত করুন।
+4. kIsWeb এবং defaultTargetPlatform-এর পার্থক্য লিখুন।
+5. dart:io Platform-এর সঙ্গে kIsWeb-এর পার্থক্য বুঝুন।
+6. Web এবং Native-এর জন্য আলাদা Text প্রদর্শন করুন।
+7. Web এবং Native build-এ উদাহরণটি পরীক্ষা করুন।
 
 ================================================================================
 */

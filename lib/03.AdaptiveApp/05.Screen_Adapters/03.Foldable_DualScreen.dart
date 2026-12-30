@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-
+import 'dart:ui' show DisplayFeatureType;
+import 'package:flutter/material.dart';
 void main() => runApp(const RootApp());
 
 class RootApp extends StatelessWidget {
@@ -7,37 +8,124 @@ class RootApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return const MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text('Foldable dual screen'),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
-        ),
-        body: Center(
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final bool isDual = constraints.maxWidth > 900;
-              return Row(
-                children: <Widget>[
-                  Expanded(
-                    child: Container(
-                      color: Colors.blue.shade100,
-                      child: const Center(child: Text('Primary panel')),
-                    ),
-                  ),
-                  if (isDual)
-                    Expanded(
-                      child: Container(
-                        color: Colors.orange.shade100,
-                        child: const Center(child: Text('Secondary panel')),
-                      ),
-                    ),
-                ],
-              );
-            },
+      home: FoldableDualScreenPage(),
+    );
+  }
+}
+
+class FoldableDualScreenPage extends StatelessWidget {
+  const FoldableDualScreenPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Foldable Dual Screen'),
+        backgroundColor: Colors.deepPurple,
+        foregroundColor: Colors.white,
+      ),
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final displayFeatures = MediaQuery.displayFeaturesOf(context);
+
+        final separatingFeatures = displayFeatures.where((feature) {
+            return (feature.type == DisplayFeatureType.hinge ||
+                    feature.type == DisplayFeatureType.fold) &&
+                (feature.bounds.width > 0 || feature.bounds.height > 0);
+          }).toList();
+
+          final separatingFeature = separatingFeatures.isNotEmpty
+              ? separatingFeatures.first
+              : null;
+
+          if (separatingFeature != null) {
+            return _buildDualScreenLayout(separatingFeature.bounds);
+          }
+
+          if (constraints.maxWidth >= 900) {
+            return _buildWideLayout();
+          }
+
+          return _buildSingleScreenLayout();
+        },
+      ),
+    );
+  }
+
+  Widget _buildDualScreenLayout(Rect featureBounds) {
+    final bool isVertical = featureBounds.height > featureBounds.width;
+
+    return Row(
+      children: [
+        Expanded(
+          child: _buildPanel(
+            title: 'Primary Panel',
+            description: 'Main content area',
+            color: Colors.blue.shade100,
           ),
+        ),
+        if (!isVertical) SizedBox(height: featureBounds.height),
+        Expanded(
+          child: _buildPanel(
+            title: 'Secondary Panel',
+            description: 'Additional content area',
+            color: Colors.orange.shade100,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildWideLayout() {
+    return Row(
+      children: [
+        Expanded(
+          child: _buildPanel(
+            title: 'Primary Panel',
+            description: 'Main content area',
+            color: Colors.blue.shade100,
+          ),
+        ),
+        Expanded(
+          child: _buildPanel(
+            title: 'Secondary Panel',
+            description: 'Additional content area',
+            color: Colors.orange.shade100,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildSingleScreenLayout() {
+    return _buildPanel(
+      title: 'Single Screen',
+      description: 'Content displayed on one screen',
+      color: Colors.teal.shade100,
+    );
+  }
+
+  Widget _buildPanel({
+    required String title,
+    required String description,
+    required Color color,
+  }) {
+    return Container(
+      width: double.infinity,
+      color: color,
+      child: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              title,
+              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 8),
+            Text(description),
+          ],
         ),
       ),
     );
@@ -46,134 +134,288 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Foldable dual screen)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Foldable dual screen ]
-
-📌 Foldable dual screen-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - এই উদাহরণটি dual-screen/foldable device-এ adaptive split-layout ধারণা তুলে ধরে, screen space-র সর্বোচ্চ ব্যবহার নিশ্চিত করে।
-
-2. প্যারামিটার ম্যাপিং:
-   - অ্যাডাপ্টিভ UI-তে platform, viewport, input, navigation, theme, ও interaction context অনুযায়ী widget-কে কনফিগার করতে হয়।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Foldable DualScreen)
+01. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   App shell ➔ platform/layout decision ➔ ... ➔ [ 🎯 Foldable DualScreen ]
+এই উদাহরণে তিন ধরনের layout দেখানো হয়েছে:
 
-📌 Foldable DualScreen-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+1. Foldable device-এর separating display feature পাওয়া গেলে dual-panel layout।
+2. সাধারণ বড় screen হলে দুইটি panel।
+3. ছোট screen হলে single-panel layout।
 
-1. উদ্দেশ্য (Purpose):
-   - Foldable DualScreen কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `builder`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Foldable DualScreen-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+গুরুত্বপূর্ণ:
+এই উদাহরণটি foldable display feature শনাক্ত করার ধারণা শেখায়।
+এটি hinge-এর সঠিক অবস্থান অনুযায়ী দুইটি display region-এর
+নির্ভুল geometry তৈরি করে না। বাস্তব foldable layout-এর জন্য
+DisplayFeature.bounds অনুযায়ী panel-এর position ও size হিসাব করতে হবে।
 
 ================================================================================
-🇧🇩 3. FOLDABLE DUALSCREEN – API / CONFIGURATION REFERENCE
+02. CODE BREAKDOWN
 ================================================================================
 
-Foldable DualScreen:
-  // 1. package: এই ফাইলে ব্যবহৃত named argument
-  // 2. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 3. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. builder: এই ফাইলে ব্যবহৃত named argument
-  // 5. color: এই ফাইলে ব্যবহৃত named argument
-  // 6. Widget: এই ফাইলে ব্যবহৃত named argument
+1. MediaQuery.displayFeaturesOf(context)
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+   - বর্তমান Flutter view-এর display features পাওয়া যায়।
+   - Fold, hinge এবং অন্যান্য display feature সম্পর্কে তথ্য দেয়।
+
+2. DisplayFeature
+
+   - Display-এর বিশেষ বৈশিষ্ট্য প্রকাশ করে।
+   - এর মাধ্যমে feature-এর type, bounds এবং state জানা যায়।
+
+3. DisplayFeatureType
+
+   - Display feature-এর ধরন নির্ধারণ করে।
+   - hinge: দুইটি display region-এর মধ্যে physical separating area।
+   - fold: Foldable display-এর folding area।
+
+4. feature.bounds
+
+   - Display feature-এর অবস্থান ও আকার প্রকাশ করে।
+   - Rect type-এর value প্রদান করে।
+   - left, top, right, bottom, width এবং height পাওয়া যায়।
+
+5. LayoutBuilder
+
+   - Parent থেকে পাওয়া layout constraints অনুযায়ী layout নির্বাচন করে।
+   - এখানে সাধারণ screen-এর width পরীক্ষা করা হয়েছে।
+
+6. _buildDualScreenLayout()
+
+   - Foldable display feature পাওয়া গেলে dual-panel layout তৈরি করে।
+
+7. _buildWideLayout()
+
+   - বড় screen-এর জন্য দুইটি panel তৈরি করে।
+
+8. _buildSingleScreenLayout()
+
+   - ছোট screen-এর জন্য একটি panel তৈরি করে।
+
+9. _buildPanel()
+
+   - Reusable panel UI তৈরি করে।
+   - title, description এবং color গ্রহণ করে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+03. LEARNING TOPIC / FOLDABLE DUAL-SCREEN EXPLANATION
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 Foldable Dual-Screen কী?
+
+Foldable device এমন একটি device যার display ভাঁজ করা যায়।
+কিছু device-এ hinge বা fold area-এর কারণে display একাধিক
+অঞ্চলে বিভক্ত হতে পারে।
+
+উদাহরণ:
+
+- একটি panel-এ document list।
+- অন্য panel-এ selected document details।
+- একটি panel-এ email list।
+- অন্য panel-এ email content।
+
+📌 Foldable এবং Large Screen-এর পার্থক্য
+
+Large Screen:
+- শুধু screen width বেশি হতে পারে।
+- কোনো hinge বা fold feature থাকা বাধ্যতামূলক নয়।
+
+Foldable Screen:
+- Display-তে hinge বা fold feature থাকতে পারে।
+- Content layout করার সময় feature-এর অবস্থান বিবেচনা করতে হয়।
+
+📌 DisplayFeature কী?
+
+Flutter-এর DisplayFeature class display-এর বিশেষ physical
+বা logical feature সম্পর্কে তথ্য দেয়।
+
+এর গুরুত্বপূর্ণ তথ্য:
+
+- bounds: feature-এর অবস্থান ও আকার।
+- type: feature-এর ধরন।
+- state: feature-এর বর্তমান অবস্থা।
+
+📌 Hinge এবং Fold
+
+Hinge:
+- Display-এর দুইটি অংশের মধ্যে separating area হতে পারে।
+- এই অঞ্চলের উপর গুরুত্বপূর্ণ content রাখা উচিত নয়।
+
+Fold:
+- Display-এর ভাঁজ হওয়ার অঞ্চল নির্দেশ করে।
+- Layout তৈরির সময় এই অঞ্চল বিবেচনা করা প্রয়োজন।
+
+📌 Adaptive Layout Decision
+
+একটি adaptive application সাধারণত:
+
+1. Display features পরীক্ষা করে।
+2. Hinge বা fold আছে কি না নির্ধারণ করে।
+3. Display region অনুযায়ী content সাজায়।
+4. Foldable feature না থাকলে সাধারণ responsive layout ব্যবহার করে।
+
+📌 গুরুত্বপূর্ণ বিষয়
+
+`LayoutBuilder` শুধু parent constraints জানায়।
+এটি নিজে থেকে hinge বা fold শনাক্ত করতে পারে না।
+
+`MediaQuery.displayFeaturesOf(context)` display features
+সম্পর্কে তথ্য দেয়।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+04. MAIN API REFERENCE
 ================================================================================
 
-📌 A. Basic use
-   - `Foldable DualScreen`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. MediaQuery.displayFeaturesOf(BuildContext context)
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `package, backgroundColor, foregroundColor, builder, color` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+   - বর্তমান view-এর display features প্রদান করে।
+   - Return type: List<DisplayFeature>
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+2. DisplayFeature
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+   - Display-এর feature সম্পর্কে তথ্য রাখে।
+   - গুরুত্বপূর্ণ properties:
+     - bounds
+     - type
+     - state
 
-📌 G. Important Related Widgets / APIs:
-   - Foldable DualScreen, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. DisplayFeatureType
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Foldable DualScreen-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+   - Display feature-এর ধরন নির্দেশ করে।
+   - গুরুত্বপূর্ণ values:
+     - hinge
+     - fold
+     - cutout
+
+4. DisplayFeatureState
+
+   - Display feature-এর অবস্থা নির্দেশ করে।
+   - Values:
+     - unknown
+     - posturespecific values depending on SDK
+
+5. Rect
+
+   - Rectangle-এর অবস্থান ও আকার প্রকাশ করে।
+   - গুরুত্বপূর্ণ properties:
+     - left
+     - top
+     - right
+     - bottom
+     - width
+     - height
+
+6. LayoutBuilder
+
+   - Parent constraints অনুযায়ী widget তৈরি করে।
+   - Important property:
+     - builder
+
+7. BoxConstraints
+
+   - Parent-এর দেওয়া minimum ও maximum size constraints প্রকাশ করে।
+   - গুরুত্বপূর্ণ properties:
+     - minWidth
+     - maxWidth
+     - minHeight
+     - maxHeight
+
+================================================================================
+05. RELATED API REFERENCE
+================================================================================
+
+1. MediaQuery
+
+   - View-এর size, orientation, padding এবং display features
+     সম্পর্কে তথ্য দেয়।
+
+2. MediaQueryData
+
+   - MediaQuery-এর মাধ্যমে পাওয়া view configuration data।
+
+3. DisplayFeature
+
+   - Hinge, fold এবং cutout-এর মতো display feature প্রকাশ করে।
+
+4. DisplayFeatureType
+
+   - Display feature-এর category নির্ধারণ করে।
+
+5. DisplayFeatureState
+
+   - Display feature-এর state প্রকাশ করে।
+
+6. SafeArea
+
+   - System UI-এর কারণে content যেন বাধাগ্রস্ত না হয়
+     তা নিশ্চিত করতে সাহায্য করে।
+
+7. LayoutBuilder
+
+   - Parent constraints অনুযায়ী adaptive layout তৈরি করে।
+
+================================================================================
+06. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+A. Basic Practice
+
+   - উদাহরণটি রান করুন।
+   - Primary Panel এবং Secondary Panel পর্যবেক্ষণ করুন।
+   - ছোট ও বড় window-তে পরীক্ষা করুন।
+
+B. Display Feature Practice
+
+   - MediaQuery.displayFeaturesOf(context) থেকে পাওয়া
+     প্রতিটি DisplayFeature-এর type এবং bounds পরীক্ষা করুন।
+   - Emulator বা supported foldable device-এ পরীক্ষা করুন।
+
+C. Master-Detail Practice
+
+   - Primary Panel-এ item list তৈরি করুন।
+   - Secondary Panel-এ selected item-এর details দেখান।
+
+D. Hinge-aware Layout Practice
+
+   - feature.bounds ব্যবহার করে display-এর দুই পাশের
+     available regions নির্ধারণ করুন।
+   - Hinge-এর জায়গায় content প্রদর্শন করবেন না।
+
+E. Fallback Practice
+
+   - Foldable device না থাকলে single-screen layout দেখান।
+   - বড় screen হলে দুইটি panel দেখান।
+
+================================================================================
+07. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- MediaQuery
+- MediaQueryData
+- DisplayFeature
+- DisplayFeatureType
+- DisplayFeatureState
+- Rect
+- LayoutBuilder
+- BoxConstraints
+- SafeArea
+- Row
+- Column
+- Expanded
+- Container
+
+================================================================================
+08. PRACTICE TASKS
+================================================================================
+
+1. DisplayFeature কী এবং কেন ব্যবহার করা হয় ব্যাখ্যা করুন।
+2. Hinge ও Fold-এর পার্থক্য লিখুন।
+3. MediaQuery.displayFeaturesOf(context) ব্যবহার করুন।
+4. DisplayFeature.bounds-এর properties পরীক্ষা করুন।
+5. একটি Master-Detail dual-panel layout তৈরি করুন।
+6. Hinge-এর অবস্থান বিবেচনা করে content layout করুন।
+7. Foldable feature না থাকলে responsive fallback তৈরি করুন।
+8. Emulator বা supported foldable device-এ layout পরীক্ষা করুন।
 
 ================================================================================
 */

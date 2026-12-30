@@ -1,25 +1,49 @@
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() {
+  runApp(const MyApp());
+}
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class MyApp extends StatefulWidget {
+  const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() {
+    return _MyAppState();
+  }
+}
+
+class _MyAppState extends State<MyApp> {
+  double progressValue = 0.7;
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false,
       home: Scaffold(
-        appBar: AppBar(
-          title: const Text('ProgressIndicator.adaptive'),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
-        ),
+        appBar: AppBar(title: const Text('ProgressIndicator.adaptive')),
         body: Center(
-          child: CircularProgressIndicator.adaptive(
-            value: 0.7,
-            backgroundColor: Colors.grey.shade300,
-            valueColor: const AlwaysStoppedAnimation<Color>(Colors.deepPurple),
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                CircularProgressIndicator.adaptive(
+                  value: progressValue,
+                  backgroundColor: Colors.grey.shade300,
+                  valueColor: const AlwaysStoppedAnimation<Color>(Colors.teal),
+                ),
+                const SizedBox(height: 20),
+                Text('Progress: ${(progressValue * 100).toInt()}%'),
+                Slider.adaptive(
+                  value: progressValue,
+                  onChanged: (value) {
+                    setState(() {
+                      progressValue = value;
+                    });
+                  },
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -29,134 +53,290 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: ProgressIndicator.adaptive)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 ProgressIndicator.adaptive ]
-
-📌 ProgressIndicator.adaptive-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - এই উইজেটটি platform-aware progress indicator প্রদর্শন করে, দীর্ঘ-running task-এ ব্যবহারকারীর জন্য feedback সংযোজন করে।
-
-2. প্যারামিটার ম্যাপিং:
-   - অ্যাডাপ্টিভ UI-তে platform, viewport, input, navigation, theme, ও interaction context অনুযায়ী widget-কে কনফিগার করতে হয়।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: ProgressIndicator adaptive)
+01. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   App shell ➔ platform/layout decision ➔ ... ➔ [ 🎯 ProgressIndicator adaptive ]
+এই উদাহরণে CircularProgressIndicator.adaptive ব্যবহার করে progress
+দেখানো হয়েছে।
 
-📌 ProgressIndicator adaptive-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - ProgressIndicator adaptive কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `value`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `valueColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - ProgressIndicator adaptive-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+Slider সরালে progress value পরিবর্তিত হয়।
 
 ================================================================================
-🇧🇩 3. PROGRESSINDICATOR ADAPTIVE – API / CONFIGURATION REFERENCE
+02. CODE BREAKDOWN
 ================================================================================
 
-ProgressIndicator adaptive:
-  // 1. package: এই ফাইলে ব্যবহৃত named argument
-  // 2. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 3. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. value: এই ফাইলে ব্যবহৃত named argument
-  // 5. valueColor: এই ফাইলে ব্যবহৃত named argument
-  // 6. Widget: এই ফাইলে ব্যবহৃত named argument
+1. MyApp
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+   - StatefulWidget থেকে তৈরি।
+   - Progress-এর পরিবর্তনশীল value পরিচালনা করে।
+
+2. _MyAppState
+
+   - progressValue সংরক্ষণ করে।
+   - UI rebuild পরিচালনা করে।
+
+3. double progressValue = 0.7;
+
+   - প্রাথমিক progress value 0.7।
+   - অর্থাৎ 70% progress।
+
+4. CircularProgressIndicator.adaptive
+
+   - Platform অনুযায়ী adaptive circular progress indicator তৈরি করে।
+
+5. value
+
+   - Progress-এর বর্তমান অবস্থান নির্ধারণ করে।
+   - 0.0 থেকে 1.0 পর্যন্ত value ব্যবহার করা হয়।
+
+6. backgroundColor
+
+   - Progress indicator-এর background track-এর color।
+
+7. valueColor
+
+   - Progress অংশের color নির্ধারণ করে।
+   - এখানে AlwaysStoppedAnimation ব্যবহার করা হয়েছে।
+
+8. Slider.adaptive
+
+   - Progress value পরিবর্তন করার জন্য ব্যবহৃত হয়েছে।
+
+9. setState()
+
+   - নতুন progress value অনুযায়ী UI rebuild করে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+03. LEARNING TOPIC – PROGRESS INDICATOR ADAPTIVE
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+Progress Indicator হলো Flutter-এর একটি feedback Widget।
+
+কোনো কাজ চলমান আছে অথবা কতটুকু সম্পন্ন হয়েছে তা ব্যবহারকারীকে
+জানাতে এটি ব্যবহার করা হয়।
+
+উদাহরণ:
+
+- File download
+- File upload
+- Data loading
+- Form submission
+- Network request
+- Background processing
+
+Progress Indicator-এর দুটি প্রধান ধরন:
+
+1. CircularProgressIndicator
+   - Circular বা বৃত্তাকার progress দেখায়।
+
+2. LinearProgressIndicator
+   - Horizontal বা সরলরৈখিক progress দেখায়।
+
+Adaptive Constructor:
+
+CircularProgressIndicator.adaptive()
+
+- Platform অনুযায়ী adaptive appearance নির্বাচন করে।
+- Material ও Cupertino platform-এর উপযোগী presentation দেয়।
+
+LinearProgressIndicator
+
+- Material Design-এর linear progress indicator।
+- এর adaptive constructor নেই।
+
+Determinate Progress:
+
+  value: 0.7
+
+- Progress-এর পরিমাণ নির্দিষ্ট থাকে।
+- এখানে 70% progress দেখানো হয়।
+- value অবশ্যই 0.0 থেকে 1.0-এর মধ্যে হতে হবে।
+
+Indeterminate Progress:
+
+  value: null
+
+- Progress-এর নির্দিষ্ট পরিমাণ জানা নেই।
+- Indicator চলমান animation দেখায়।
+- সাধারণত loading operation-এর সময় ব্যবহার করা হয়।
+
+State Management:
+
+- Progress Indicator নিজে application-এর progress state সংরক্ষণ করে না।
+- Parent Widget value নিয়ন্ত্রণ করে।
+- setState() দিয়ে value পরিবর্তন করলে UI rebuild হয়।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+04. MAIN API REFERENCE
 ================================================================================
 
-📌 A. Basic use
-   - `ProgressIndicator adaptive`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. CircularProgressIndicator.adaptive()
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `package, backgroundColor, foregroundColor, value, valueColor` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+   Constructor:
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+     CircularProgressIndicator.adaptive({
+       Key? key,
+       double? value,
+       Color? backgroundColor,
+       Color? color,
+       Animation<Color?>? valueColor,
+       double? strokeWidth,
+       ...
+     })
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+   Important Properties:
 
-📌 G. Important Related Widgets / APIs:
-   - ProgressIndicator adaptive, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+   value
+     - Progress-এর বর্তমান পরিমাণ।
+     - null হলে indeterminate progress।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে ProgressIndicator adaptive-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+   backgroundColor
+     - Background track-এর color।
+
+   valueColor
+     - Progress অংশের animated color।
+
+   color
+     - Progress indicator-এর color নির্ধারণ করে।
+
+   strokeWidth
+     - Circular indicator-এর রেখার পুরুত্ব।
+
+2. LinearProgressIndicator
+
+   - Horizontal progress indicator।
+   - Material Design-এর Widget।
+
+   Important Properties:
+
+   value
+     - Progress-এর পরিমাণ।
+
+   backgroundColor
+     - Background track-এর color।
+
+   valueColor
+     - Progress অংশের color animation।
+
+   minHeight
+     - Indicator-এর minimum height।
+
+3. AlwaysStoppedAnimation<Color>
+
+   - নির্দিষ্ট color প্রদানকারী Animation।
+   - Color পরিবর্তন না হলেও Animation interface ব্যবহার করে।
+
+================================================================================
+05. RELATED API REFERENCE
+================================================================================
+
+1. CircularProgressIndicator
+   - Material circular progress indicator।
+
+2. CircularProgressIndicator.adaptive
+   - Adaptive circular progress indicator constructor।
+
+3. LinearProgressIndicator
+   - Horizontal progress indicator।
+
+4. AlwaysStoppedAnimation<T>
+   - স্থির value প্রদানকারী Animation।
+
+5. Animation<T>
+   - Animated value-এর interface।
+
+6. StatefulWidget
+   - Mutable state ধারণকারী Widget তৈরি করে।
+
+7. State<T>
+   - StatefulWidget-এর state সংরক্ষণ করে।
+
+8. setState()
+   - State পরিবর্তনের পরে Widget rebuild করে।
+
+9. Slider
+   - Numeric value নির্বাচন করার Widget।
+
+================================================================================
+06. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+A. Basic Circular Progress
+
+   CircularProgressIndicator.adaptive()
+
+B. Determinate Progress
+
+   CircularProgressIndicator.adaptive(
+     value: 0.7,
+   )
+
+C. Indeterminate Progress
+
+   CircularProgressIndicator.adaptive(
+     value: null,
+   )
+
+D. Custom Background
+
+   CircularProgressIndicator.adaptive(
+     value: 0.5,
+     backgroundColor: Colors.grey,
+   )
+
+E. Custom Progress Color
+
+   CircularProgressIndicator.adaptive(
+     value: 0.5,
+     valueColor: const AlwaysStoppedAnimation<Color>(
+       Colors.teal,
+     ),
+   )
+
+F. Linear Progress
+
+   LinearProgressIndicator(
+     value: 0.7,
+   )
+
+G. Important Notes
+
+   - value null হলে indeterminate progress দেখায়।
+   - নির্দিষ্ট value দিলে determinate progress দেখায়।
+   - Determinate value 0.0 থেকে 1.0-এর মধ্যে হতে হবে।
+   - valueColor একটি Animation<Color?> গ্রহণ করে।
+   - AlwaysStoppedAnimation নির্দিষ্ট color স্থিরভাবে প্রদান করে।
+   - CircularProgressIndicator.adaptive adaptive presentation দেয়।
+   - LinearProgressIndicator Material Widget।
+
+================================================================================
+07. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+1. CircularProgressIndicator
+2. CircularProgressIndicator.adaptive
+3. LinearProgressIndicator
+4. AlwaysStoppedAnimation
+5. Animation
+6. StatefulWidget
+7. State<T>
+8. Slider
+9. ValueChanged
+
+================================================================================
+08. PRACTICE TASKS
+================================================================================
+
+1. CircularProgressIndicator.adaptive তৈরি করুন।
+2. value: 0.5 দিয়ে 50% progress দেখান।
+3. value: null দিয়ে indeterminate progress দেখান।
+4. backgroundColor পরিবর্তন করুন।
+5. valueColor ব্যবহার করে progress color পরিবর্তন করুন।
+6. strokeWidth পরিবর্তন করে পরীক্ষা করুন।
+7. LinearProgressIndicator তৈরি করুন।
+8. Slider ব্যবহার করে progress পরিবর্তন করুন।
+9. Circular ও Linear progress indicator-এর পার্থক্য লিখুন।
+10. Android এবং iOS-এ adaptive indicator পরীক্ষা করুন।
 
 ================================================================================
 */

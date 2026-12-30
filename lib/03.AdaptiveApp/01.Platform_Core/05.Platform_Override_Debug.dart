@@ -1,27 +1,31 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() {
+  runApp(const MyApp());
+}
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false,
       home: Scaffold(
-        appBar: AppBar(
-          title: const Text('Theme platform override'),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
-        ),
+        appBar: AppBar(title: const Text('Platform Override Debug')),
         body: Center(
           child: Theme(
-            data: Theme.of(context).copyWith(
-              platform: TargetPlatform.android,
-            ),
-            child: const Text(
-              'Android-style platform behavior for this subtree',
+            data: Theme.of(context).copyWith(platform: TargetPlatform.android),
+            child: Builder(
+              builder: (context) {
+                return Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text('Theme Platform: ${Theme.of(context).platform}'),
+                    Text('Default Platform: $defaultTargetPlatform'),
+                  ],
+                );
+              },
             ),
           ),
         ),
@@ -32,132 +36,311 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: ThemeData.platform)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 ThemeData.platform ]
-
-📌 ThemeData.platform-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - এই উদাহরণটি adaptive UI debugging-এ platform override ব্যবহারের ধারণা দেখায়, responsive logic পরীক্ষা করা সহজ করে।
-
-2. প্যারামিটার ম্যাপিং:
-   - অ্যাডাপ্টিভ UI-তে platform, viewport, input, navigation, theme, ও interaction context অনুযায়ী widget-কে কনফিগার করতে হয়।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Platform Override Debug)
+01. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   App shell ➔ platform/layout decision ➔ ... ➔ [ 🎯 Platform Override Debug ]
+এই উদাহরণে ThemeData.platform ব্যবহার করে একটি নির্দিষ্ট Theme subtree-এর
+জন্য Android platform নির্ধারণ করা হয়েছে।
 
-📌 Platform Override Debug-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Platform Override Debug কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onPressed`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Platform Override Debug-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+এখানে debugDefaultTargetPlatformOverride পরিবর্তন করা হয়নি।
 
 ================================================================================
-🇧🇩 3. PLATFORM OVERRIDE DEBUG – API / CONFIGURATION REFERENCE
+02. CODE BREAKDOWN
 ================================================================================
 
-Platform Override Debug:
-  // 1. package: এই ফাইলে ব্যবহৃত named argument
-  // 2. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 3. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. onPressed: এই ফাইলে ব্যবহৃত named argument
-  // 5. Widget: এই ফাইলে ব্যবহৃত named argument
+1. foundation.dart
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+   - Flutter foundation library import করে।
+   - defaultTargetPlatform এবং TargetPlatform এখানে সংজ্ঞায়িত।
+
+2. material.dart
+
+   - Material Design widgets এবং ThemeData ব্যবহার করার জন্য।
+
+3. MaterialApp
+
+   - Material application তৈরি করে।
+
+4. Theme.of(context)
+
+   - বর্তমান context-এর ThemeData প্রদান করে।
+
+5. copyWith()
+
+   - বিদ্যমান ThemeData থেকে পরিবর্তিত ThemeData তৈরি করে।
+
+6. platform: TargetPlatform.android
+
+   - নতুন ThemeData-এর platform Android নির্ধারণ করে।
+
+7. Theme
+
+   - Child subtree-এর জন্য নতুন ThemeData সরবরাহ করে।
+
+8. Builder
+
+   - Theme-এর নিচে নতুন BuildContext তৈরি করে।
+   - এই context দিয়ে পরিবর্তিত Theme access করা যায়।
+
+9. defaultTargetPlatform
+
+   - Flutter framework-এর default target platform প্রদান করে।
+   - ThemeData.platform পরিবর্তন করলে এই value পরিবর্তিত হয় না।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+03. LEARNING TOPIC – PLATFORM OVERRIDE DEBUG
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+Platform Override বলতে Flutter application-এর platform behavior পরীক্ষা
+করার জন্য নির্দিষ্ট platform configuration ব্যবহার করাকে বোঝায়।
+
+Flutter-এ platform-related behavior নিয়ন্ত্রণের দুটি গুরুত্বপূর্ণ উপায়:
+
+1. ThemeData.platform
+2. debugDefaultTargetPlatformOverride
+
+A. ThemeData.platform
+
+   - ThemeData-এর একটি property।
+   - নির্দিষ্ট Theme subtree-এর platform নির্ধারণ করে।
+   - Material এবং Cupertino widget-এর কিছু adaptive behavior প্রভাবিত করতে পারে।
+   - পুরো Flutter application-এর defaultTargetPlatform পরিবর্তন করে না।
+
+Example:
+
+   Theme(
+     data: Theme.of(context).copyWith(
+       platform: TargetPlatform.iOS,
+     ),
+     child: const Text('iOS Theme Platform'),
+   )
+
+B. debugDefaultTargetPlatformOverride
+
+   - Flutter foundation library-এর debug-only global override property।
+   - Debugging এবং testing-এর সময় default target platform পরিবর্তন করতে ব্যবহৃত হয়।
+   - Application-এর বিভিন্ন অংশে platform-dependent behavior পরীক্ষা করা যায়।
+   - এটি production platform detection-এর বিকল্প নয়।
+
+Example:
+
+   debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+
+   // Perform platform-dependent tests.
+
+   debugDefaultTargetPlatformOverride = null;
+
+C. গুরুত্বপূর্ণ পার্থক্য
+
+   ThemeData.platform:
+     - Theme configuration-এর অংশ।
+     - নির্দিষ্ট subtree-তে প্রভাব ফেলে।
+
+   debugDefaultTargetPlatformOverride:
+     - Global debug override।
+     - defaultTargetPlatform-এর ফলাফল প্রভাবিত করে।
+
+   defaultTargetPlatform:
+     - Flutter framework-এর target platform getter।
+     - বর্তমান default target platform প্রদান করে।
+
+D. Important Notes
+
+   - ThemeData.platform পরিবর্তন করলে dart:io Platform পরিবর্তিত হয় না।
+   - debugDefaultTargetPlatformOverride শুধু debugging/testing-এর জন্য।
+   - Global override ব্যবহার করলে test শেষে null করে reset করতে হবে।
+   - ThemeData.platform এবং actual device operating system একই বিষয় নয়।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+04. MAIN API REFERENCE
 ================================================================================
 
-📌 A. Basic use
-   - `Platform Override Debug`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. ThemeData.platform
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `package, backgroundColor, foregroundColor, onPressed, Widget` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+   Type:
+     TargetPlatform?
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+   কাজ:
+     - Theme-এর target platform নির্ধারণ করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+   Example:
 
-📌 G. Important Related Widgets / APIs:
-   - Platform Override Debug, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+     ThemeData(
+       platform: TargetPlatform.android,
+     )
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Platform Override Debug-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+   অথবা:
+
+     Theme.of(context).copyWith(
+       platform: TargetPlatform.iOS,
+     )
+
+2. debugDefaultTargetPlatformOverride
+
+   Library:
+     package:flutter/foundation.dart
+
+   Type:
+     TargetPlatform?
+
+   কাজ:
+     - Debugging এবং testing-এর সময় default target platform override করে।
+
+   Example:
+
+     debugDefaultTargetPlatformOverride = TargetPlatform.android;
+
+     debugDefaultTargetPlatformOverride = null;
+
+3. defaultTargetPlatform
+
+   Library:
+     package:flutter/foundation.dart
+
+   Type:
+     TargetPlatform
+
+   কাজ:
+     - Flutter-এর default target platform প্রদান করে।
+
+4. TargetPlatform
+
+   Type:
+     Enum
+
+   Values:
+
+     TargetPlatform.android
+     TargetPlatform.fuchsia
+     TargetPlatform.iOS
+     TargetPlatform.linux
+     TargetPlatform.macOS
+     TargetPlatform.windows
+
+================================================================================
+05. RELATED API REFERENCE
+================================================================================
+
+1. Theme
+
+   - ThemeData সরবরাহ করে।
+   - Theme.of(context) দিয়ে Theme access করা যায়।
+
+2. ThemeData
+
+   - Material Theme configuration class।
+   - platform property ধারণ করে।
+
+3. Theme.of(context)
+
+   - নিকটবর্তী ThemeData প্রদান করে।
+
+4. Theme.maybeOf(context)
+
+   - Theme পাওয়া গেলে ThemeData প্রদান করে।
+   - না থাকলে null প্রদান করে।
+
+5. defaultTargetPlatform
+
+   - Flutter framework-এর default target platform প্রদান করে।
+
+6. debugDefaultTargetPlatformOverride
+
+   - Debugging/testing-এর জন্য global platform override।
+
+7. TargetPlatform
+
+   - Flutter platform Enum।
+
+8. kIsWeb
+
+   - Application Web build কি না শনাক্ত করে।
+
+================================================================================
+06. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+A. Theme Platform Override
+
+   Theme(
+     data: Theme.of(context).copyWith(
+       platform: TargetPlatform.iOS,
+     ),
+     child: const Text('iOS Platform Theme'),
+   )
+
+B. Read Theme Platform
+
+   final platform = Theme.of(context).platform;
+
+   print(platform);
+
+C. Read Default Platform
+
+   print(defaultTargetPlatform);
+
+D. Debug Platform Override
+
+   debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+
+   // Test platform-dependent behavior.
+
+   debugDefaultTargetPlatformOverride = null;
+
+E. Safe Testing Practice
+
+   - Global override ব্যবহার করলে test শেষে reset করুন।
+   - Test-এর মধ্যে exception হলেও reset নিশ্চিত করতে cleanup ব্যবহার করুন।
+   - Production application-এ debug override ব্যবহার করবেন না।
+
+F. Important Notes
+
+   - ThemeData.platform এবং defaultTargetPlatform আলাদা।
+   - ThemeData.platform একটি Theme-specific configuration।
+   - debugDefaultTargetPlatformOverride একটি global debug override।
+   - dart:io Platform actual operating system-এর তথ্য দেয়।
+   - Platform override actual operating system পরিবর্তন করে না।
+
+================================================================================
+07. IMPORTANT RELATED CLASSES AND APIs
+================================================================================
+
+1. Theme
+   - Theme configuration সরবরাহকারী Widget।
+
+2. ThemeData
+   - Material Theme configuration class।
+
+3. TargetPlatform
+   - Flutter platform Enum।
+
+4. defaultTargetPlatform
+   - Flutter target platform getter।
+
+5. debugDefaultTargetPlatformOverride
+   - Debug platform override property।
+
+6. BuildContext
+   - Widget tree-এর অবস্থান নির্দেশ করে।
+
+7. Builder
+   - নতুন BuildContext প্রদান করে।
+
+8. kIsWeb
+   - Web build detection constant।
+
+================================================================================
+08. PRACTICE TASKS
+================================================================================
+
+1. ThemeData.platform ব্যবহার করে Android platform নির্ধারণ করুন।
+2. ThemeData.platform ব্যবহার করে iOS platform নির্ধারণ করুন।
+3. Theme.of(context).platform দিয়ে platform দেখান।
+4. defaultTargetPlatform-এর value দেখান।
+5. ThemeData.platform এবং defaultTargetPlatform-এর পার্থক্য লিখুন।
+6. debugDefaultTargetPlatformOverride ব্যবহার করে platform override করুন।
+7. Override শেষে null করে reset করুন।
+8. Theme subtree override এবং global debug override-এর পার্থক্য পরীক্ষা করুন।
 
 ================================================================================
 */

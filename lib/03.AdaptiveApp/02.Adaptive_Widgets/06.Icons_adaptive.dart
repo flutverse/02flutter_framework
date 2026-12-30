@@ -1,25 +1,25 @@
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() {
+  runApp(const MyApp());
+}
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false,
       home: Scaffold(
-        appBar: AppBar(
-          title: const Text('Icon.adaptive'),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
-        ),
+        appBar: AppBar(title: const Text('Icons.adaptive')),
         body: Center(
-          child: Icon(
-            Icons.adaptive.share,
-            color: Colors.deepPurple,
-            size: 40,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.adaptive.share, color: Colors.teal, size: 40),
+              SizedBox(width: 20),
+              Icon(Icons.share, color: Colors.teal, size: 40),
+            ],
           ),
         ),
       ),
@@ -29,134 +29,336 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Icon.adaptive)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Icon.adaptive ]
-
-📌 Icon.adaptive-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - এই উইজেটটি platform-aware icon selection নীতি প্রদর্শন করে, একই ধারণাকে বিভিন্ন OS-এ উপযুক্ত icon-তে রূপান্তর করে।
-
-2. প্যারামিটার ম্যাপিং:
-   - অ্যাডাপ্টিভ UI-তে platform, viewport, input, navigation, theme, ও interaction context অনুযায়ী widget-কে কনফিগার করতে হয়।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Icons adaptive)
+01. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   App shell ➔ platform/layout decision ➔ ... ➔ [ 🎯 Icons adaptive ]
+এই উদাহরণে দুটি Icon পাশাপাশি দেখানো হয়েছে।
 
-📌 Icons adaptive-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+প্রথম Icon:
+  Icons.adaptive.share
 
-1. উদ্দেশ্য (Purpose):
-   - Icons adaptive কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
+দ্বিতীয় Icon:
+  Icons.share
 
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `size`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Icons adaptive-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+প্রথমটি platform-adaptive icon data ব্যবহার করে।
+দ্বিতীয়টি নির্দিষ্ট Material share icon ব্যবহার করে।
 
 ================================================================================
-🇧🇩 3. ICONS ADAPTIVE – API / CONFIGURATION REFERENCE
+02. CODE BREAKDOWN
 ================================================================================
 
-Icons adaptive:
-  // 1. package: এই ফাইলে ব্যবহৃত named argument
-  // 2. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 3. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. color: এই ফাইলে ব্যবহৃত named argument
-  // 5. size: এই ফাইলে ব্যবহৃত named argument
-  // 6. Widget: এই ফাইলে ব্যবহৃত named argument
+1. MyApp
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+   - StatelessWidget থেকে তৈরি।
+   - Application-এর UI তৈরি করে।
+
+2. MaterialApp
+
+   - Material application-এর root Widget।
+
+3. Scaffold
+
+   - Application screen-এর basic visual structure তৈরি করে।
+
+4. Center
+
+   - Child-কে screen-এর মাঝখানে রাখে।
+
+5. Row
+
+   - দুটি Icon পাশাপাশি প্রদর্শন করে।
+
+6. Icons.adaptive.share
+
+   - Platform অনুযায়ী উপযুক্ত share IconData প্রদান করে।
+
+7. Icons.share
+
+   - Material share IconData প্রদান করে।
+
+8. color
+
+   - Icon-এর color নির্ধারণ করে।
+
+9. size
+
+   - Icon-এর size নির্ধারণ করে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+03. LEARNING TOPIC – ICONS.ADAPTIVE
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+Icon হলো Flutter-এর একটি visual Widget।
+
+এটি বিভিন্ন action, object, feature অথবা information বোঝাতে
+ছোট graphical symbol প্রদর্শন করে।
+
+উদাহরণ:
+
+- Share
+- Search
+- Settings
+- Home
+- Delete
+- Favorite
+- Notifications
+
+Icon এবং IconData:
+
+Icon:
+  - একটি Widget।
+  - Screen-এ icon render করে।
+
+IconData:
+  - Icon-এর graphical data নির্দেশ করে।
+  - কোন glyph প্রদর্শন করতে হবে তা নির্ধারণ করে।
+
+Icons:
+  - Material icon constants-এর collection।
+
+Icons.adaptive:
+  - Platform-adaptive icon data-এর collection।
+  - কিছু নির্দিষ্ট icon-এর জন্য platform অনুযায়ী উপযুক্ত IconData দেয়।
+
+Icons.adaptive এবং Icons:
+
+Icons.share:
+  - Material share icon।
+
+Icons.adaptive.share:
+  - Platform অনুযায়ী adaptive share icon।
+
+গুরুত্বপূর্ণ:
+
+- সব Icon-এর adaptive counterpart নেই।
+- Icons.adaptive ব্যবহার করলেই পুরো application adaptive হয় না।
+- এটি responsive layout তৈরি করে না।
+- Adaptive icon data ব্যবহার করলেও Icon Widget দিয়ে সেটি প্রদর্শন করতে হয়।
+
+IconTheme:
+
+- একটি subtree-এর Icon-এর default styling নির্ধারণ করে।
+- IconThemeData ব্যবহার করে color, size, opacity ইত্যাদি কনফিগার করা যায়।
+
+Accessibility:
+
+- অর্থবহ Icon-এর জন্য semanticLabel ব্যবহার করা যায়।
+- শুধু decorative Icon হলে প্রয়োজন অনুযায়ী excludeFromSemantics ব্যবহার করা যায়।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+04. MAIN API REFERENCE
 ================================================================================
 
-📌 A. Basic use
-   - `Icons adaptive`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. Icon()
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `package, backgroundColor, foregroundColor, color, size` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+   Constructor:
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+     Icon(
+       IconData? icon, {
+       Key? key,
+       double? size,
+       double? fill,
+       double? weight,
+       double? grade,
+       double? opticalSize,
+       Color? color,
+       List<Shadow>? shadows,
+       String? semanticLabel,
+       TextDirection? textDirection,
+       bool? applyTextScaling,
+       BlendMode? blendMode,
+       bool? applyColorFilter,
+     })
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+   Important Properties:
 
-📌 G. Important Related Widgets / APIs:
-   - Icons adaptive, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+   icon
+     - প্রদর্শনযোগ্য IconData।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Icons adaptive-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+   size
+     - Icon-এর logical size।
+
+   color
+     - Icon-এর color।
+
+   fill
+     - Variable icon font-এর fill variation।
+
+   weight
+     - Variable icon font-এর weight variation।
+
+   grade
+     - Variable icon font-এর grade variation।
+
+   opticalSize
+     - Variable icon font-এর optical size variation।
+
+   semanticLabel
+     - Screen reader-এর জন্য অর্থবহ label।
+
+   shadows
+     - Icon-এর shadow নির্ধারণ করে।
+
+   textDirection
+     - Icon-এর text direction নির্ধারণ করে।
+
+   applyTextScaling
+     - Text scaling Icon-এর উপর প্রয়োগ হবে কি না নির্ধারণ করে।
+
+2. Icons
+
+   - Material icon constants-এর collection।
+
+   উদাহরণ:
+
+     Icons.home
+     Icons.search
+     Icons.settings
+     Icons.share
+     Icons.favorite
+     Icons.delete
+
+3. Icons.adaptive
+
+   - Platform-adaptive IconData collection।
+
+   উদাহরণ:
+
+     Icons.adaptive.share
+     Icons.adaptive.more
+     Icons.adaptive.arrow_back
+
+4. IconTheme
+
+   - Icon-এর default theme configuration প্রদান করে।
+
+5. IconThemeData
+
+   - IconTheme-এর styling data সংরক্ষণ করে।
+
+================================================================================
+05. RELATED API REFERENCE
+================================================================================
+
+1. Icon
+   - Icon প্রদর্শনের Widget।
+
+2. IconData
+   - Icon-এর graphical data।
+
+3. Icons
+   - Material icon constants।
+
+4. Icons.adaptive
+   - Adaptive icon data collection।
+
+5. IconTheme
+   - Icon-এর inherited theme প্রদান করে।
+
+6. IconThemeData
+   - Icon styling configuration।
+
+7. IconButton
+   - Clickable Icon button।
+
+8. ImageIcon
+   - ImageProvider থেকে icon প্রদর্শন করে।
+
+9. Material
+   - Material visual surface প্রদান করে।
+
+10. Semantics
+    - Accessibility information প্রদান করে।
+
+================================================================================
+06. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+A. Basic Icon
+
+   Icon(
+     Icons.home,
+     size: 40,
+     color: Colors.teal,
+   )
+
+B. Adaptive Icon
+
+   Icon(
+     Icons.adaptive.share,
+     size: 40,
+   )
+
+C. Custom Size
+
+   Icon(
+     Icons.settings,
+     size: 60,
+   )
+
+D. Custom Color
+
+   Icon(
+     Icons.favorite,
+     color: Colors.red,
+   )
+
+E. Semantic Label
+
+   Icon(
+     Icons.search,
+     semanticLabel: 'Search',
+   )
+
+F. Icon Theme
+
+   IconTheme(
+     data: const IconThemeData(
+       color: Colors.teal,
+       size: 40,
+     ),
+     child: const Icon(Icons.home),
+   )
+
+G. Important Notes
+
+   - Icon Widget IconData গ্রহণ করে।
+   - Icons হলো Material icon constants-এর collection।
+   - Icons.adaptive হলো adaptive IconData collection।
+   - সব Material icon-এর adaptive version নেই।
+   - Icon-এর size logical pixel-এ নির্ধারিত হয়।
+   - IconTheme-এর মাধ্যমে default icon styling নির্ধারণ করা যায়।
+   - semanticLabel accessibility-এর জন্য গুরুত্বপূর্ণ।
+
+================================================================================
+07. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+1. Icon
+2. IconData
+3. Icons
+4. IconTheme
+5. IconThemeData
+6. IconButton
+7. ImageIcon
+8. Semantics
+9. Material
+10. TextDirection
+
+================================================================================
+08. PRACTICE TASKS
+================================================================================
+
+1. একটি সাধারণ Icon তৈরি করুন।
+2. Icons.adaptive.share ব্যবহার করুন।
+3. Icons.share-এর সঙ্গে তুলনা করুন।
+4. Icon-এর size পরিবর্তন করুন।
+5. Icon-এর color পরিবর্তন করুন।
+6. semanticLabel ব্যবহার করুন।
+7. IconTheme ব্যবহার করে একাধিক Icon-এর styling নির্ধারণ করুন।
+8. IconButton-এর মধ্যে Icon ব্যবহার করুন।
+9. Icons এবং Icons.adaptive-এর পার্থক্য লিখুন।
+10. Android ও iOS-এ adaptive icon পরীক্ষা করুন।
 
 ================================================================================
 */

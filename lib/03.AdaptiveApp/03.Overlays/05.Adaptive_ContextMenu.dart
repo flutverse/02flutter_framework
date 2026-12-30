@@ -1,64 +1,117 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() {
+  runApp(const MyApp());
+}
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text('Adaptive context menu'),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
-        ),
-        body: Center(
-          child: GestureDetector(
-            onLongPress: () {
-              final RenderBox box = context.findRenderObject() as RenderBox;
-              final Offset offset = box.localToGlobal(Offset.zero);
-              final RelativeRect position = RelativeRect.fromLTRB(
-                offset.dx,
-                offset.dy,
-                offset.dx + box.size.width,
-                offset.dy + box.size.height,
-              );
+    return MaterialApp(home: const ContextMenuExample());
+  }
+}
 
-              showMenu<String>(
-                context: context,
-                position: position,
-                items: const <PopupMenuEntry<String>>[
-                  PopupMenuItem<String>(
-                    value: 'copy',
-                    child: ListTile(
-                      leading: Icon(Icons.copy),
-                      title: Text('Copy'),
-                    ),
-                  ),
-                  PopupMenuItem<String>(
-                    value: 'share',
-                    child: ListTile(
-                      leading: Icon(Icons.share),
-                      title: Text('Share'),
-                    ),
-                  ),
-                ],
-              );
-            },
+class ContextMenuExample extends StatelessWidget {
+  const ContextMenuExample({super.key});
+
+  void showMaterialContextMenu(
+    BuildContext context,
+    Offset globalPosition,
+  ) async {
+    final RenderBox overlay =
+        Overlay.of(context).context.findRenderObject() as RenderBox;
+
+    final RelativeRect position = RelativeRect.fromRect(
+      Rect.fromPoints(globalPosition, globalPosition),
+      Offset.zero & overlay.size,
+    );
+
+    final String? selectedAction = await showMenu<String>(
+      context: context,
+      position: position,
+      items: const [
+        PopupMenuItem<String>(
+          value: 'copy',
+          child: ListTile(leading: Icon(Icons.copy), title: Text('Copy')),
+        ),
+        PopupMenuItem<String>(
+          value: 'share',
+          child: ListTile(leading: Icon(Icons.share), title: Text('Share')),
+        ),
+      ],
+    );
+
+    if (selectedAction != null && context.mounted) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('$selectedAction selected')));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final TargetPlatform platform = Theme.of(context).platform;
+
+    if (platform == TargetPlatform.iOS || platform == TargetPlatform.macOS) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Cupertino Context Menu')),
+        body: Center(
+          child: CupertinoContextMenu(
+            actions: [
+              CupertinoContextMenuAction(
+                trailingIcon: CupertinoIcons.doc_on_doc,
+                child: const Text('Copy'),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+              ),
+              CupertinoContextMenuAction(
+                trailingIcon: CupertinoIcons.share,
+                child: const Text('Share'),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+              ),
+            ],
             child: Container(
               width: 220,
               height: 120,
+              alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: Colors.indigo.shade100,
+                color: CupertinoColors.systemGrey5,
                 borderRadius: BorderRadius.circular(18),
               ),
-              alignment: Alignment.center,
-              child: const Text('Long-press for menu'),
+              child: const Text('Touch and hold'),
             ),
           ),
+        ),
+      );
+    }
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Material Context Menu')),
+      body: Center(
+        child: Builder(
+          builder: (context) {
+            return GestureDetector(
+              onLongPressStart: (details) {
+                showMaterialContextMenu(context, details.globalPosition);
+              },
+              child: Container(
+                width: 220,
+                height: 120,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: Colors.teal.shade100,
+                  borderRadius: BorderRadius.circular(18),
+                ),
+                child: const Text('Long-press for menu'),
+              ),
+            );
+          },
         ),
       ),
     );
@@ -67,148 +120,361 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Adaptive context menu)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Adaptive context menu ]
-
-📌 Adaptive context menu-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - এই উদাহরণটি adaptive context menu-র ধারণা প্রকাশ করে, desktop ও touch device-এ context-sensitive action provide করে।
-
-2. প্যারামিটার ম্যাপিং:
-   - অ্যাডাপ্টিভ UI-তে platform, viewport, input, navigation, theme, ও interaction context অনুযায়ী widget-কে কনফিগার করতে হয়।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Adaptive ContextMenu)
+01. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   App shell ➔ platform/layout decision ➔ ... ➔ [ 🎯 Adaptive ContextMenu ]
+এই উদাহরণে platform অনুযায়ী দুটি Context Menu দেখানো হয়েছে।
 
-📌 Adaptive ContextMenu-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+Material platform:
+  - GestureDetector
+  - onLongPressStart
+  - showMenu()
+  - PopupMenuItem
 
-1. উদ্দেশ্য (Purpose):
-   - Adaptive ContextMenu কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onLongPress`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `context`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `position`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `items`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `value`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `leading`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `decoration`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Adaptive ContextMenu-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+Cupertino platform:
+  - CupertinoContextMenu
+  - CupertinoContextMenuAction
 
 ================================================================================
-🇧🇩 3. ADAPTIVE CONTEXTMENU – API / CONFIGURATION REFERENCE
+02. CODE BREAKDOWN
 ================================================================================
 
-Adaptive ContextMenu:
-  // 1. package: এই ফাইলে ব্যবহৃত named argument
-  // 2. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 3. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. onLongPress: এই ফাইলে ব্যবহৃত named argument
-  // 5. context: এই ফাইলে ব্যবহৃত named argument
-  // 6. position: এই ফাইলে ব্যবহৃত named argument
-  // 7. items: এই ফাইলে ব্যবহৃত named argument
-  // 8. value: এই ফাইলে ব্যবহৃত named argument
-  // 9. leading: এই ফাইলে ব্যবহৃত named argument
-  // 10. width: এই ফাইলে ব্যবহৃত named argument
-  // 11. height: এই ফাইলে ব্যবহৃত named argument
-  // 12. decoration: এই ফাইলে ব্যবহৃত named argument
-  // 13. color: এই ফাইলে ব্যবহৃত named argument
-  // 14. borderRadius: এই ফাইলে ব্যবহৃত named argument
+1. TargetPlatform
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+   Theme.of(context).platform ব্যবহার করে বর্তমান platform জানা যায়।
+
+2. GestureDetector
+
+   onLongPressStart callback ব্যবহার করে long-press interaction শনাক্ত করা হয়।
+
+3. details.globalPosition
+
+   ব্যবহারকারীর long-press করার global screen position পাওয়া যায়।
+
+4. Overlay
+
+   Popup menu প্রদর্শনের জন্য overlay-এর RenderBox পাওয়া হয়।
+
+5. RelativeRect
+
+   Global position-কে overlay-এর relative position হিসেবে প্রকাশ করে।
+
+6. showMenu()
+
+   নির্দিষ্ট position-এ Material popup menu প্রদর্শন করে।
+
+7. PopupMenuItem
+
+   Menu-এর প্রতিটি selectable item তৈরি করে।
+
+8. CupertinoContextMenu
+
+   iOS-style context menu প্রদর্শন করে।
+
+9. CupertinoContextMenuAction
+
+   Cupertino context menu-এর প্রতিটি action তৈরি করে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – BOXDECORATION
+03. LEARNING TOPIC / WIDGET FOCUSED EXPLANATION
 ================================================================================
 
-BoxDecoration:
-  // এই ফাইলে শনাক্ত companion/configuration type: BoxDecoration
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+Context Menu কী?
+
+Context Menu হলো এমন একটি menu, যা নির্দিষ্ট UI element-এর
+উপর user interaction করলে সংশ্লিষ্ট action প্রদর্শন করে।
+
+উদাহরণ:
+  - Copy
+  - Share
+  - Delete
+  - Edit
+  - Select
+
+প্রধান বৈশিষ্ট্য:
+
+1. Context-sensitive actions
+   নির্দিষ্ট content বা element-এর জন্য প্রয়োজনীয় action দেখায়।
+
+2. User interaction
+   Long press, right-click অথবা platform-specific gesture দিয়ে
+   context menu খোলা যায়।
+
+3. Platform behavior
+   Material ও Cupertino platform-এ menu-এর visual behavior আলাদা।
+
+4. Menu positioning
+   Material popup menu নির্দিষ্ট screen position-এ দেখানো যায়।
+
+5. Action handling
+   Menu item নির্বাচন করলে সংশ্লিষ্ট callback চালানো যায়।
+
+গুরুত্বপূর্ণ পার্থক্য:
+
+- showMenu() একটি Material function।
+- PopupMenuItem একটি Material widget।
+- CupertinoContextMenu একটি Cupertino widget।
+- CupertinoContextMenuAction একটি Cupertino widget।
+- Flutter-এর built-in AdaptiveContextMenu নামে কোনো widget নেই।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+04. MAIN API REFERENCE
 ================================================================================
 
-📌 A. Basic use
-   - `Adaptive ContextMenu`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+A. showMenu<T>()
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `package, backgroundColor, foregroundColor, onLongPress, context` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+Material popup menu প্রদর্শনের function।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+গুরুত্বপূর্ণ parameters:
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+- context:
+  Menu প্রদর্শনের BuildContext।
 
-📌 G. Important Related Widgets / APIs:
-   - Adaptive ContextMenu, BoxDecoration, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+- position:
+  Menu কোথায় প্রদর্শিত হবে তা নির্ধারণ করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Adaptive ContextMenu-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+- items:
+  PopupMenuEntry<T> item-এর list।
+
+- initialValue:
+  শুরুতে নির্বাচিত value।
+
+- elevation:
+  Menu-এর shadow elevation।
+
+- shadowColor:
+  Menu shadow-এর color।
+
+- surfaceTintColor:
+  Menu surface tint।
+
+- backgroundColor:
+  Menu background color।
+
+- constraints:
+  Menu-এর size constraints।
+
+- clipBehavior:
+  Menu content clipping behavior।
+
+- useRootNavigator:
+  Root Navigator ব্যবহার করবে কি না।
+
+- routeSettings:
+  Popup route-এর settings।
+
+- popUpAnimationStyle:
+  Menu animation configuration।
+
+- requestFocus:
+  Menu প্রদর্শনের সময় focus request করবে কি না।
+
+Return:
+  Future<T?> 
+
+B. PopupMenuItem<T>
+
+Material popup menu-এর selectable item।
+
+গুরুত্বপূর্ণ properties:
+
+- value
+- child
+- enabled
+- height
+- padding
+- textStyle
+- labelTextStyle
+- mouseCursor
+
+C. PopupMenuEntry<T>
+
+Popup menu-এর entry-এর base class।
+
+Related widgets:
+
+- PopupMenuItem
+- PopupMenuDivider
+- PopupMenuButton
+
+D. CupertinoContextMenu
+
+iOS-style context menu widget।
+
+গুরুত্বপূর্ণ parameters:
+
+- child:
+  Context menu-এর মূল widget।
+
+- actions:
+  Menu action-এর list।
+
+- previewBuilder:
+  Preview widget তৈরি করার callback।
+
+- enableHapticFeedback:
+  Haptic feedback চালু করবে কি না।
+
+E. CupertinoContextMenuAction
+
+Cupertino context menu-এর action widget।
+
+গুরুত্বপূর্ণ parameters:
+
+- child
+- onPressed
+- isDefaultAction
+- isDestructiveAction
+- trailingIcon
+- displayArrow
+
+================================================================================
+05. RELATED API REFERENCE
+================================================================================
+
+A. GestureDetector
+
+Gesture শনাক্ত করার widget।
+
+গুরুত্বপূর্ণ callbacks:
+
+- onLongPress
+- onLongPressStart
+- onLongPressEnd
+- onTap
+- onDoubleTap
+- onSecondaryTap
+
+B. BuildContext
+
+Widget tree-এর বর্তমান অবস্থান নির্দেশ করে।
+
+C. RenderBox
+
+Render object-এর size ও coordinate সম্পর্কিত তথ্য দেয়।
+
+গুরুত্বপূর্ণ properties/methods:
+
+- size
+- localToGlobal()
+- globalToLocal()
+
+D. Offset
+
+দুটি coordinate value প্রকাশ করে:
+
+- dx
+- dy
+
+E. RelativeRect
+
+চারপাশের edge থেকে relative position প্রকাশ করে।
+
+F. Overlay
+
+Popup ও floating UI প্রদর্শনের জন্য ব্যবহৃত হয়।
+
+G. TargetPlatform
+
+Flutter-এর platform enum।
+
+গুরুত্বপূর্ণ values:
+
+- android
+- iOS
+- linux
+- macOS
+- windows
+- fuchsia
+
+================================================================================
+06. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+1. showMenu() বনাম PopupMenuButton
+
+   showMenu():
+   নিজে function call করে menu প্রদর্শন করতে হয়।
+
+   PopupMenuButton:
+   Menu button widget-এর মাধ্যমে popup menu প্রদর্শন করে।
+
+2. Material বনাম Cupertino
+
+   Material:
+   showMenu(), PopupMenuItem।
+
+   Cupertino:
+   CupertinoContextMenu, CupertinoContextMenuAction।
+
+3. Context Menu বনাম Dropdown Menu
+
+   Context Menu:
+   নির্দিষ্ট content-এর সঙ্গে সম্পর্কিত action দেখায়।
+
+   Dropdown Menu:
+   সাধারণত কোনো button বা control থেকে option দেখায়।
+
+4. Desktop interaction
+
+   Desktop application-এ right-click context menu তৈরি করতে
+   onSecondaryTapDown ব্যবহার করা যায়।
+
+5. Accessibility
+
+   Context menu-এর action স্পষ্টভাবে নামকরণ করুন।
+   প্রয়োজনীয় keyboard ও accessibility interaction বিবেচনা করুন।
+
+================================================================================
+07. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+Material:
+  - showMenu()
+  - PopupMenuButton
+  - PopupMenuItem
+  - PopupMenuDivider
+  - PopupMenuEntry
+
+Cupertino:
+  - CupertinoContextMenu
+  - CupertinoContextMenuAction
+
+Interaction:
+  - GestureDetector
+  - InkWell
+
+Positioning:
+  - BuildContext
+  - RenderBox
+  - Offset
+  - RelativeRect
+  - Overlay
+
+Platform:
+  - TargetPlatform
+  - ThemeData
+  - Theme.of()
+
+================================================================================
+08. PRACTICE TASKS
+================================================================================
+
+1. Long-press করলে Copy ও Share menu দেখান।
+
+2. নতুন Delete action যোগ করুন।
+
+3. Menu থেকে নির্বাচিত action SnackBar-এ দেখান।
+
+4. CupertinoContextMenu-তে তিনটি action যোগ করুন।
+
+5. Material context menu-এর backgroundColor পরিবর্তন করুন।
+
+6. Desktop-এ right-click করলে context menu দেখান।
+
+7. Context menu-এর position পরিবর্তন করে পরীক্ষা করুন।
+
+8. Material ও Cupertino context menu-এর আচরণ তুলনা করুন।
 
 ================================================================================
 */

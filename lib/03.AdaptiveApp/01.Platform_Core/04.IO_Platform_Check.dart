@@ -1,37 +1,29 @@
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() {
+  runApp(const MyApp());
+}
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false,
       home: Scaffold(
-        appBar: AppBar(
-          title: const Text('Platform.isX'),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
-        ),
+        appBar: AppBar(title: const Text('IO Platform Check')),
         body: Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              Text(
-                'isAndroid: ${Platform.isAndroid}',
-                style: const TextStyle(fontSize: 16),
-              ),
-              Text(
-                'isIOS: ${Platform.isIOS}',
-                style: const TextStyle(fontSize: 16),
-              ),
-              Text(
-                'isLinux: ${Platform.isLinux}',
-                style: const TextStyle(fontSize: 16),
-              ),
+            children: [
+              Text('Operating System: ${Platform.operatingSystem}'),
+              Text('Android: ${Platform.isAndroid}'),
+              Text('iOS: ${Platform.isIOS}'),
+              Text('Linux: ${Platform.isLinux}'),
+              Text('macOS: ${Platform.isMacOS}'),
+              Text('Windows: ${Platform.isWindows}'),
             ],
           ),
         ),
@@ -42,144 +34,325 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Platform.isX)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Platform.isX ]
-
-📌 Platform.isX-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - এই উদাহরণটি OS-level feature detection ব্যবহার করে, ডিভাইসের platform অনুযায়ী logic কাস্টমাইজ করার পদ্ধতি ব্যাখ্যা করে।
-
-2. প্যারামিটার ম্যাপিং:
-   - অ্যাডাপ্টিভ UI-তে platform, viewport, input, navigation, theme, ও interaction context অনুযায়ী widget-কে কনফিগার করতে হয়।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: IO Platform Check)
+01. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   App shell ➔ platform/layout decision ➔ ... ➔ [ 🎯 IO Platform Check ]
+এই উদাহরণে dart:io-এর Platform class ব্যবহার করে Native Operating System
+শনাক্ত করা হয়েছে।
 
-📌 IO Platform Check-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - IO Platform Check কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `dart`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `mainAxisSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `isAndroid`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `fontSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `isIOS`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `isLinux`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - IO Platform Check-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+গুরুত্বপূর্ণ:
+  - এই উদাহরণ Android, iOS, Windows, macOS এবং Linux-এর মতো Native platform-এর
+    জন্য তৈরি।
+  - Web application-এর জন্য dart:io Platform ব্যবহার করা যাবে না।
 
 ================================================================================
-🇧🇩 3. IO PLATFORM CHECK – API / CONFIGURATION REFERENCE
+02. CODE BREAKDOWN
 ================================================================================
 
-IO Platform Check:
-  // 1. dart: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. mainAxisSize: এই ফাইলে ব্যবহৃত named argument
-  // 6. isAndroid: এই ফাইলে ব্যবহৃত named argument
-  // 7. style: এই ফাইলে ব্যবহৃত named argument
-  // 8. fontSize: এই ফাইলে ব্যবহৃত named argument
-  // 9. isIOS: এই ফাইলে ব্যবহৃত named argument
-  // 10. isLinux: এই ফাইলে ব্যবহৃত named argument
-  // 11. Widget: এই ফাইলে ব্যবহৃত named argument
+1. import 'dart:io';
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+   - Dart-এর Input/Output library import করে।
+   - Platform class এই library-তে সংজ্ঞায়িত।
+
+2. import 'package:flutter/material.dart';
+
+   - Flutter Material Design widgets ব্যবহার করার জন্য।
+
+3. main()
+
+   - Application-এর entry point।
+   - runApp() দিয়ে MyApp চালু করে।
+
+4. MyApp
+
+   - StatelessWidget থেকে তৈরি custom Widget।
+
+5. MaterialApp
+
+   - Material Design application তৈরি করে।
+
+6. Scaffold
+
+   - Application page-এর basic structure প্রদান করে।
+
+7. Center
+
+   - Child widget-কে মাঝখানে রাখে।
+
+8. Column
+
+   - একাধিক child widget vertically সাজায়।
+
+9. Platform.operatingSystem
+
+   - বর্তমান Operating System-এর নাম String হিসেবে প্রদান করে।
+
+10. Platform.isAndroid / isIOS / isLinux
+
+   - সংশ্লিষ্ট Operating System শনাক্ত করে।
+   - Boolean value প্রদান করে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – TEXTSTYLE
+03. LEARNING TOPIC – IO PLATFORM CHECK
 ================================================================================
 
-TextStyle:
-  // এই ফাইলে শনাক্ত companion/configuration type: TextStyle
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+Platform হলো dart:io library-এর একটি class।
+
+এর মাধ্যমে Dart application-এর Native Operating System এবং
+কিছু operating-system-related information জানা যায়।
+
+Platform class-এর ব্যবহার:
+
+1. Operating System শনাক্ত করা।
+2. OS-specific functionality নির্বাচন করা।
+3. Native file system বা process-related কাজের উপযোগী logic নির্ধারণ করা।
+4. Platform অনুযায়ী আলাদা implementation ব্যবহার করা।
+
+Boolean Platform Properties:
+
+  Platform.isAndroid
+  Platform.isFuchsia
+  Platform.isIOS
+  Platform.isLinux
+  Platform.isMacOS
+  Platform.isWindows
+
+প্রতিটি property Boolean value প্রদান করে।
+
+Example:
+
+  if (Platform.isAndroid) {
+    print('Android Device');
+  }
+
+Operating System Name:
+
+  Platform.operatingSystem
+
+সম্ভাব্য values:
+
+  android
+  fuchsia
+  ios
+  linux
+  macos
+  windows
+
+Platform এবং TargetPlatform-এর পার্থক্য:
+
+Platform:
+  - dart:io library-এর Class।
+  - Native Operating System-এর তথ্য প্রদান করে।
+  - Web-এ ব্যবহারযোগ্য নয়।
+
+TargetPlatform:
+  - Flutter foundation library-এর Enum।
+  - Flutter UI-এর target platform নির্দেশ করে।
+  - Material ও Cupertino adaptive behavior-এ ব্যবহৃত হয়।
+
+kIsWeb এবং Platform:
+
+  kIsWeb:
+    - Application Web build কি না শনাক্ত করে।
+    - package:flutter/foundation.dart
+
+  Platform:
+    - Native Operating System শনাক্ত করে।
+    - dart:io
+
+গুরুত্বপূর্ণ:
+Web-compatible application-এ dart:io import করলে compile-time সমস্যা
+হতে পারে। শুধু if (kIsWeb) দিয়ে Platform access ঘিরে রাখলেই সব ক্ষেত্রে
+সমস্যার সমাধান হয় না। প্রয়োজনে conditional imports ব্যবহার করতে হয়।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+04. MAIN API REFERENCE
 ================================================================================
 
-📌 A. Basic use
-   - `IO Platform Check`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. Platform Class
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `dart, package, backgroundColor, foregroundColor, mainAxisSize` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+   Library:
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+     dart:io
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+   Important Static Properties:
 
-📌 G. Important Related Widgets / APIs:
-   - IO Platform Check, TextStyle, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+     Platform.operatingSystem
+       - Operating System-এর নাম String হিসেবে প্রদান করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে IO Platform Check-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+     Platform.operatingSystemVersion
+       - Operating System version information প্রদান করে।
+
+     Platform.isAndroid
+       - Android হলে true।
+
+     Platform.isFuchsia
+       - Fuchsia হলে true।
+
+     Platform.isIOS
+       - iOS হলে true।
+
+     Platform.isLinux
+       - Linux হলে true।
+
+     Platform.isMacOS
+       - macOS হলে true।
+
+     Platform.isWindows
+       - Windows হলে true।
+
+     Platform.numberOfProcessors
+       - Available logical processor-এর সংখ্যা প্রদান করে।
+
+     Platform.localHostname
+       - Local machine-এর hostname প্রদান করে।
+
+     Platform.pathSeparator
+       - Operating System-এর path separator প্রদান করে।
+
+     Platform.environment
+       - Environment variables-এর Map প্রদান করে।
+
+   Important Static Methods:
+
+     Platform.environment
+       - Environment variables access করার জন্য ব্যবহৃত property।
+
+     Platform.executable
+       - Current Dart executable-এর path প্রদান করে।
+
+     Platform.resolvedExecutable
+       - Resolved Dart executable-এর path প্রদান করে।
+
+     Platform.script
+       - Current script-এর URI প্রদান করে।
+
+     Platform.version
+       - Dart runtime version information প্রদান করে।
+
+================================================================================
+05. RELATED API REFERENCE
+================================================================================
+
+1. kIsWeb
+
+   Library:
+     package:flutter/foundation.dart
+
+   - Application Web build কি না শনাক্ত করে।
+
+2. TargetPlatform
+
+   Library:
+     package:flutter/foundation.dart
+
+   - Flutter target platform-এর Enum।
+
+3. defaultTargetPlatform
+
+   - Flutter-এর current target platform প্রদান করে।
+
+4. debugDefaultTargetPlatformOverride
+
+   - Debugging এবং testing-এর সময় Flutter target platform override করতে ব্যবহৃত।
+
+5. Platform
+
+   Library:
+     dart:io
+
+   - Native Operating System information প্রদান করে।
+
+6. Conditional Imports
+
+   - Platform অনুযায়ী আলাদা Dart implementation import করতে ব্যবহৃত হয়।
+   - Web ও Native-এর জন্য আলাদা implementation তৈরিতে সহায়ক।
+
+================================================================================
+06. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+A. Operating System Name
+
+   print(Platform.operatingSystem);
+
+B. Android Check
+
+   if (Platform.isAndroid) {
+     print('Running on Android');
+   }
+
+C. Windows Check
+
+   if (Platform.isWindows) {
+     print('Running on Windows');
+   }
+
+D. Multiple Platform Check
+
+   if (Platform.isAndroid || Platform.isIOS) {
+     print('Running on Mobile');
+   } else if (Platform.isWindows ||
+       Platform.isLinux ||
+       Platform.isMacOS) {
+     print('Running on Desktop');
+   }
+
+E. Operating System Version
+
+   print(Platform.operatingSystemVersion);
+
+F. Important Notes
+
+   - Platform হলো Class, Widget নয়।
+   - Platform-এর অনেক তথ্য static property হিসেবে পাওয়া যায়।
+   - Platform.isX Boolean value প্রদান করে।
+   - Platform.operatingSystem String প্রদান করে।
+   - dart:io Web-compatible নয়।
+   - Flutter UI adaptation-এর জন্য TargetPlatform ব্যবহার করা যেতে পারে।
+   - Responsive layout-এর জন্য MediaQuery বা LayoutBuilder ব্যবহার করুন।
+
+================================================================================
+07. IMPORTANT RELATED CLASSES AND APIs
+================================================================================
+
+1. Platform
+   - dart:io Operating System information class।
+
+2. TargetPlatform
+   - Flutter platform Enum।
+
+3. defaultTargetPlatform
+   - Flutter target platform getter।
+
+4. kIsWeb
+   - Web build detection constant।
+
+5. Directory
+   - Directory-related file system operations।
+
+6. File
+   - File-related operations।
+
+7. Process
+   - External process execution এবং management।
+
+8. FileSystemEntity
+   - File system entity-এর base class।
+
+================================================================================
+08. PRACTICE TASKS
+================================================================================
+
+1. Platform.operatingSystem ব্যবহার করে OS-এর নাম দেখান।
+2. Platform.isAndroid ব্যবহার করে Android শনাক্ত করুন।
+3. Platform.isWindows ব্যবহার করে Windows শনাক্ত করুন।
+4. Android এবং iOS-কে Mobile হিসেবে শনাক্ত করুন।
+5. Windows, Linux এবং macOS-কে Desktop হিসেবে শনাক্ত করুন।
+6. Platform.operatingSystemVersion প্রদর্শন করুন।
+7. Platform এবং TargetPlatform-এর পার্থক্য লিখুন।
+8. kIsWeb এবং Platform-এর ব্যবহার তুলনা করুন।
+9. Web-compatible application-এ dart:io ব্যবহারের সীমাবদ্ধতা ব্যাখ্যা করুন।
 
 ================================================================================
 */

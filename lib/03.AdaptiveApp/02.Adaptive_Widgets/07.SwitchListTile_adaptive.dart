@@ -1,28 +1,39 @@
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() {
+  runApp(const MyApp());
+}
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class MyApp extends StatefulWidget {
+  const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() {
+    return _MyAppState();
+  }
+}
+
+class _MyAppState extends State<MyApp> {
+  bool isEnabled = true;
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false,
       home: Scaffold(
-        appBar: AppBar(
-          title: const Text('SwitchListTile.adaptive'),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
-        ),
+        appBar: AppBar(title: const Text('SwitchListTile.adaptive')),
         body: Center(
           child: SwitchListTile.adaptive(
-            value: true,
-            onChanged: (value) {},
-            title: const Text('Adaptive sync'),
-            subtitle: const Text('Platform-aware setting'),
+            value: isEnabled,
+            onChanged: (value) {
+              setState(() {
+                isEnabled = value;
+              });
+            },
+            title: const Text('Adaptive Sync'),
+            subtitle: const Text('Enable or disable synchronization'),
             secondary: const Icon(Icons.sync),
-            activeColor: Colors.green,
+            activeColor: Colors.teal,
+            selected: isEnabled,
           ),
         ),
       ),
@@ -32,140 +43,358 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: SwitchListTile.adaptive)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 SwitchListTile.adaptive ]
-
-📌 SwitchListTile.adaptive-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - এই উইজেটটি adaptive list tile-র মধ্যে toggle control রাখে, সেটিংস প্যানেলে ergonomic UX তৈরি করে।
-
-2. প্যারামিটার ম্যাপিং:
-   - অ্যাডাপ্টিভ UI-তে platform, viewport, input, navigation, theme, ও interaction context অনুযায়ী widget-কে কনফিগার করতে হয়।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: SwitchListTile adaptive)
+01. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   App shell ➔ platform/layout decision ➔ ... ➔ [ 🎯 SwitchListTile adaptive ]
+এই উদাহরণে SwitchListTile.adaptive ব্যবহার করে একটি adaptive setting তৈরি
+করা হয়েছে।
 
-📌 SwitchListTile adaptive-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - SwitchListTile adaptive কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `value`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onChanged`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `subtitle`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `secondary`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `activeColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - SwitchListTile adaptive-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+Switch অথবা পুরো ListTile-এ tap করলে setting-এর state পরিবর্তিত হয়।
 
 ================================================================================
-🇧🇩 3. SWITCHLISTTILE ADAPTIVE – API / CONFIGURATION REFERENCE
+02. CODE BREAKDOWN
 ================================================================================
 
-SwitchListTile adaptive:
-  // 1. package: এই ফাইলে ব্যবহৃত named argument
-  // 2. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 3. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. value: এই ফাইলে ব্যবহৃত named argument
-  // 5. onChanged: এই ফাইলে ব্যবহৃত named argument
-  // 6. subtitle: এই ফাইলে ব্যবহৃত named argument
-  // 7. secondary: এই ফাইলে ব্যবহৃত named argument
-  // 8. activeColor: এই ফাইলে ব্যবহৃত named argument
-  // 9. Widget: এই ফাইলে ব্যবহৃত named argument
+1. MyApp
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+   - StatefulWidget থেকে তৈরি।
+   - Switch-এর পরিবর্তনশীল state পরিচালনা করে।
+
+2. _MyAppState
+
+   - isEnabled variable-এর মাধ্যমে state সংরক্ষণ করে।
+
+3. bool isEnabled = true;
+
+   - Switch-এর প্রাথমিক state true।
+   - অর্থাৎ Switch ON অবস্থায় থাকে।
+
+4. SwitchListTile.adaptive()
+
+   - Switch এবং ListTile একসঙ্গে প্রদর্শন করে।
+   - Platform অনুযায়ী adaptive Switch appearance ব্যবহার করে।
+
+5. value
+
+   - Switch-এর বর্তমান state নির্ধারণ করে।
+
+6. onChanged
+
+   - Switch পরিবর্তিত হলে callback চালু হয়।
+   - নতুন Boolean value প্রদান করে।
+
+7. setState()
+
+   - State পরিবর্তন করে এবং UI rebuild করে।
+
+8. title
+
+   - ListTile-এর প্রধান Text প্রদর্শন করে।
+
+9. subtitle
+
+   - Title-এর নিচে অতিরিক্ত Text প্রদর্শন করে।
+
+10. secondary
+
+    - Tile-এর শুরুতে একটি Icon বা অন্য Widget প্রদর্শন করে।
+
+11. activeColor
+
+    - Active Switch-এর color নির্ধারণ করে।
+
+12. selected
+
+    - ListTile selected appearance নির্ধারণ করে।
+    - এটি Switch-এর ON/OFF state পরিবর্তন করে না।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+03. LEARNING TOPIC – SWITCHLISTTILE.ADAPTIVE
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+SwitchListTile হলো Flutter-এর একটি combined input Widget।
+
+এটি Switch এবং ListTile একত্রে ব্যবহার করে।
+
+সাধারণ ব্যবহার:
+
+- Application settings
+- Notification settings
+- Auto synchronization
+- Dark mode settings
+- Privacy settings
+- Location services
+- Background data settings
+
+Widget Structure:
+
+  SwitchListTile
+    ├── secondary
+    ├── title
+    ├── subtitle
+    └── Switch
+
+SwitchListTile.adaptive:
+
+- Platform অনুযায়ী adaptive Switch appearance ব্যবহার করে।
+- Title ও subtitle প্রদর্শন করতে পারে।
+- Secondary Widget প্রদর্শন করতে পারে।
+- পুরো tile tap করে Switch পরিবর্তন করা যায়।
+
+SwitchListTile এবং Switch.adaptive:
+
+Switch.adaptive:
+  - শুধু Switch control তৈরি করে।
+
+SwitchListTile.adaptive:
+  - Switch-এর সঙ্গে title, subtitle ও secondary Widget যুক্ত করে।
+
+Important Properties:
+
+value:
+  - Switch ON/OFF state।
+
+onChanged:
+  - State পরিবর্তনের callback।
+
+selected:
+  - ListTile-এর selected appearance নির্ধারণ করে।
+  - Switch-এর value-এর সঙ্গে স্বয়ংক্রিয়ভাবে সংযুক্ত নয়।
+
+controlAffinity:
+  - Tile-এর মধ্যে Switch-এর অবস্থান নির্ধারণ করে।
+
+Accessibility:
+
+SwitchListTile পুরো tile-কে একটি interactive semantic entity হিসেবে
+উপস্থাপন করে।
+
+তাই title ও subtitle-এর মধ্যে আলাদা interactive control রাখলে
+semantic ও interaction conflict হতে পারে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+04. MAIN API REFERENCE
 ================================================================================
 
-📌 A. Basic use
-   - `SwitchListTile adaptive`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. SwitchListTile.adaptive()
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `package, backgroundColor, foregroundColor, value, onChanged` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+   Constructor:
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+     SwitchListTile.adaptive({
+       Key? key,
+       required bool value,
+       required ValueChanged<bool>? onChanged,
+       Color? activeColor,
+       Color? activeTrackColor,
+       Color? inactiveThumbColor,
+       Color? inactiveTrackColor,
+       Widget? title,
+       Widget? subtitle,
+       Widget? secondary,
+       bool selected = false,
+       ListTileControlAffinity controlAffinity =
+           ListTileControlAffinity.platform,
+       EdgeInsetsGeometry? contentPadding,
+       bool isThreeLine = false,
+       bool dense = false,
+       bool? autofocus,
+       bool? isSemanticButton,
+       ...
+     })
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+   Important Properties:
 
-📌 G. Important Related Widgets / APIs:
-   - SwitchListTile adaptive, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+   value
+     - Switch-এর বর্তমান Boolean state।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে SwitchListTile adaptive-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+   onChanged
+     - State পরিবর্তনের callback।
+     - null হলে Switch disabled থাকে।
+
+   title
+     - Main title Widget।
+
+   subtitle
+     - Additional description Widget।
+
+   secondary
+     - Leading বা trailing secondary Widget।
+
+   selected
+     - ListTile-এর selected appearance নির্ধারণ করে।
+
+   controlAffinity
+     - Switch-এর অবস্থান নির্ধারণ করে।
+
+   activeColor
+     - Active Switch-এর thumb color নির্ধারণ করে।
+
+   activeTrackColor
+     - Active Switch-এর track color নির্ধারণ করে।
+
+   inactiveThumbColor
+     - Inactive Switch-এর thumb color নির্ধারণ করে।
+
+   inactiveTrackColor
+     - Inactive Switch-এর track color নির্ধারণ করে।
+
+   contentPadding
+     - Tile-এর content-এর চারপাশে padding নির্ধারণ করে।
+
+   isThreeLine
+     - Tile-এর তিন লাইনের layout configuration নির্ধারণ করে।
+
+   dense
+     - Compact ListTile layout নির্ধারণ করে।
+
+   autofocus
+     - Switch-এর জন্য autofocus configuration।
+
+2. SwitchListTile
+
+   - Material SwitchListTile Widget।
+
+3. SwitchListTile.adaptive
+
+   - Adaptive SwitchListTile constructor।
+
+================================================================================
+05. RELATED API REFERENCE
+================================================================================
+
+1. SwitchListTile
+   - Switch ও ListTile একত্রে প্রদর্শন করে।
+
+2. SwitchListTile.adaptive
+   - Adaptive SwitchListTile constructor।
+
+3. Switch
+   - Material Switch Widget।
+
+4. Switch.adaptive
+   - Adaptive Switch constructor।
+
+5. ListTile
+   - Standard ListTile Widget।
+
+6. ListTileControlAffinity
+   - ListTile-এর control position নির্ধারণ করে।
+
+7. ValueChanged<bool>
+   - Boolean value গ্রহণকারী callback type।
+
+8. ListTileTheme
+   - ListTile-এর theme configuration।
+
+9. ListTileThemeData
+   - ListTile-এর styling configuration।
+
+10. StatefulWidget
+    - Mutable state ধারণকারী Widget তৈরি করে।
+
+11. State<T>
+    - StatefulWidget-এর state সংরক্ষণ করে।
+
+12. setState()
+    - State পরিবর্তনের পরে Widget rebuild করে।
+
+================================================================================
+06. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+A. Basic SwitchListTile
+
+   SwitchListTile.adaptive(
+     value: true,
+     onChanged: (value) {},
+     title: const Text('Enable Setting'),
+   )
+
+B. Title and Subtitle
+
+   SwitchListTile.adaptive(
+     value: true,
+     onChanged: (value) {},
+     title: const Text('Notifications'),
+     subtitle: const Text('Receive notifications'),
+   )
+
+C. Secondary Icon
+
+   SwitchListTile.adaptive(
+     value: true,
+     onChanged: (value) {},
+     title: const Text('Sync'),
+     secondary: const Icon(Icons.sync),
+   )
+
+D. Disabled Switch
+
+   SwitchListTile.adaptive(
+     value: false,
+     onChanged: null,
+     title: const Text('Disabled Setting'),
+   )
+
+E. Custom Active Color
+
+   SwitchListTile.adaptive(
+     value: true,
+     onChanged: (value) {},
+     activeColor: Colors.teal,
+     activeTrackColor: Colors.teal.shade200,
+     title: const Text('Custom Switch'),
+   )
+
+F. Control Affinity
+
+   SwitchListTile.adaptive(
+     value: true,
+     onChanged: (value) {},
+     title: const Text('Settings'),
+     controlAffinity: ListTileControlAffinity.leading,
+   )
+
+G. Important Notes
+
+   - SwitchListTile একটি combined Widget।
+   - value ও onChanged দিয়ে Switch control পরিচালিত হয়।
+   - selected Switch-এর value পরিবর্তন করে না।
+   - controlAffinity Switch-এর position নির্ধারণ করে।
+   - secondary একটি Widget গ্রহণ করে।
+   - onChanged null হলে Switch disabled থাকে।
+   - Adaptive constructor platform অনুযায়ী appearance নির্বাচন করে।
+
+================================================================================
+07. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+1. SwitchListTile
+2. SwitchListTile.adaptive
+3. Switch
+4. Switch.adaptive
+5. ListTile
+6. ListTileControlAffinity
+7. ListTileTheme
+8. ListTileThemeData
+9. ValueChanged<bool>
+10. StatefulWidget
+11. State<T>
+
+================================================================================
+08. PRACTICE TASKS
+================================================================================
+
+1. SwitchListTile.adaptive ব্যবহার করে একটি setting তৈরি করুন।
+2. Switch ON/OFF করুন।
+3. Title ও subtitle পরিবর্তন করুন।
+4. Secondary Icon পরিবর্তন করুন।
+5. activeColor পরিবর্তন করুন।
+6. activeTrackColor পরিবর্তন করুন।
+7. selected true ও false করে পরীক্ষা করুন।
+8. controlAffinity পরিবর্তন করে Switch-এর position পরীক্ষা করুন।
+9. onChanged null করে disabled Switch তৈরি করুন।
+10. Switch.adaptive ও SwitchListTile.adaptive-এর পার্থক্য লিখুন।
 
 ================================================================================
 */

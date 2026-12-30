@@ -1,165 +1,506 @@
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() {
+  runApp(const MyApp());
+}
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text('AdaptiveScaffold'),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
-        ),
-        body: Center(
-          child: Scaffold(
-            appBar: AppBar(title: const Text('Adaptive Scaffold')),
-            body: const Center(child: Text('Responsive navigation scaffold')),
-            floatingActionButton: FloatingActionButton(
-              onPressed: () {},
-              child: const Icon(Icons.add),
-            ),
+    return const MaterialApp(home: AdaptiveScaffoldExample());
+  }
+}
+
+class AdaptiveScaffoldExample extends StatefulWidget {
+  const AdaptiveScaffoldExample({super.key});
+
+  @override
+  State<AdaptiveScaffoldExample> createState() =>
+      _AdaptiveScaffoldExampleState();
+}
+
+class _AdaptiveScaffoldExampleState extends State<AdaptiveScaffoldExample> {
+  int selectedIndex = 0;
+
+  final List<Widget> pages = const [
+    Center(child: Text('Home Page', style: TextStyle(fontSize: 24))),
+    Center(child: Text('Search Page', style: TextStyle(fontSize: 24))),
+    Center(child: Text('Profile Page', style: TextStyle(fontSize: 24))),
+  ];
+
+  final List<NavigationDestination> destinations = const [
+    NavigationDestination(
+      icon: Icon(Icons.home_outlined),
+      selectedIcon: Icon(Icons.home),
+      label: 'Home',
+    ),
+    NavigationDestination(icon: Icon(Icons.search), label: 'Search'),
+    NavigationDestination(
+      icon: Icon(Icons.person_outline),
+      selectedIcon: Icon(Icons.person),
+      label: 'Profile',
+    ),
+  ];
+
+  final List<NavigationRailDestination> railDestinations = const [
+    NavigationRailDestination(
+      icon: Icon(Icons.home_outlined),
+      selectedIcon: Icon(Icons.home),
+      label: Text('Home'),
+    ),
+    NavigationRailDestination(icon: Icon(Icons.search), label: Text('Search')),
+    NavigationRailDestination(
+      icon: Icon(Icons.person_outline),
+      selectedIcon: Icon(Icons.person),
+      label: Text('Profile'),
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final bool isWideScreen = constraints.maxWidth >= 600;
+
+        return Scaffold(
+          appBar: AppBar(title: const Text('Adaptive Scaffold')),
+          body: Row(
+            children: [
+              if (isWideScreen)
+                NavigationRail(
+                  selectedIndex: selectedIndex,
+                  onDestinationSelected: (index) {
+                    setState(() {
+                      selectedIndex = index;
+                    });
+                  },
+                  labelType: NavigationRailLabelType.all,
+                  destinations: railDestinations,
+                ),
+              Expanded(child: pages[selectedIndex]),
+            ],
           ),
-        ),
-      ),
+          bottomNavigationBar: isWideScreen
+              ? null
+              : NavigationBar(
+                  selectedIndex: selectedIndex,
+                  onDestinationSelected: (index) {
+                    setState(() {
+                      selectedIndex = index;
+                    });
+                  },
+                  destinations: destinations,
+                ),
+          floatingActionButton: FloatingActionButton(
+            onPressed: () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Floating Action Button pressed')),
+              );
+            },
+            child: const Icon(Icons.add),
+          ),
+        );
+      },
     );
   }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: AdaptiveScaffold)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 AdaptiveScaffold ]
-
-📌 AdaptiveScaffold-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - এই উদাহরণটি adaptive scaffold-কে সহজভাবে ব্যাখ্যা করে, app layout-কে বিভিন্ন screen size অনুযায়ী উপযোগী করে।
-
-2. প্যারামিটার ম্যাপিং:
-   - অ্যাডাপ্টিভ UI-তে platform, viewport, input, navigation, theme, ও interaction context অনুযায়ী widget-কে কনফিগার করতে হয়।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Adaptive Scaffold)
+01. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   App shell ➔ platform/layout decision ➔ ... ➔ [ 🎯 Adaptive Scaffold ]
+এই উদাহরণে screen width অনুযায়ী navigation layout পরিবর্তন করা হয়েছে।
 
-📌 Adaptive Scaffold-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+Mobile:
+  - NavigationBar
+  - Bottom navigation
 
-1. উদ্দেশ্য (Purpose):
-   - Adaptive Scaffold কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
+Tablet/Desktop:
+  - NavigationRail
+  - Side navigation
 
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `floatingActionButton`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onPressed`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Adaptive Scaffold-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+LayoutBuilder ব্যবহার করে available width পরীক্ষা করা হয়েছে।
 
 ================================================================================
-🇧🇩 3. ADAPTIVE SCAFFOLD – API / CONFIGURATION REFERENCE
+02. CODE BREAKDOWN
 ================================================================================
 
-Adaptive Scaffold:
-  // 1. package: এই ফাইলে ব্যবহৃত named argument
-  // 2. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 3. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. floatingActionButton: এই ফাইলে ব্যবহৃত named argument
-  // 5. onPressed: এই ফাইলে ব্যবহৃত named argument
-  // 6. Widget: এই ফাইলে ব্যবহৃত named argument
+1. StatefulWidget
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+   Navigation selection পরিবর্তন হওয়ার কারণে StatefulWidget ব্যবহার করা হয়েছে।
+
+2. selectedIndex
+
+   বর্তমানে কোন navigation item selected আছে তা সংরক্ষণ করে।
+
+3. pages
+
+   প্রতিটি navigation item-এর সংশ্লিষ্ট page widget-এর list।
+
+4. destinations
+
+   NavigationBar-এর জন্য NavigationDestination-এর list।
+
+5. railDestinations
+
+   NavigationRail-এর জন্য NavigationRailDestination-এর list।
+
+6. LayoutBuilder
+
+   Parent থেকে পাওয়া constraints ব্যবহার করে responsive layout তৈরি করে।
+
+7. constraints.maxWidth
+
+   Available width পরীক্ষা করে।
+
+8. NavigationRail
+
+   Wide screen-এ side navigation দেখায়।
+
+9. NavigationBar
+
+   Narrow screen-এ bottom navigation দেখায়।
+
+10. onDestinationSelected
+
+    User navigation item নির্বাচন করলে selectedIndex পরিবর্তন করে।
+
+11. setState()
+
+    State পরিবর্তনের পর UI rebuild করে।
+
+12. Expanded
+
+    Row-এর অবশিষ্ট horizontal space ব্যবহার করে।
+
+13. FloatingActionButton
+
+    একটি floating action button প্রদর্শন করে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+03. LEARNING TOPIC / WIDGET FOCUSED EXPLANATION
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+Adaptive Scaffold কী?
+
+Adaptive Scaffold হলো এমন একটি application layout pattern,
+যেখানে screen size বা platform অনুযায়ী application-এর
+navigation এবং layout পরিবর্তন করা হয়।
+
+গুরুত্বপূর্ণ বিষয়:
+
+Flutter Material library-তে AdaptiveScaffold নামে
+কোনো built-in widget নেই।
+
+নিজস্ব adaptive scaffold তৈরি করতে সাধারণত ব্যবহার করা হয়:
+
+- Scaffold
+- LayoutBuilder
+- NavigationBar
+- NavigationRail
+- Drawer
+- MediaQuery
+
+Responsive Navigation:
+
+1. Mobile
+
+   ছোট screen-এ bottom navigation ব্যবহার করা সুবিধাজনক।
+
+2. Tablet
+
+   বেশি জায়গা থাকলে NavigationRail ব্যবহার করা যায়।
+
+3. Desktop
+
+   NavigationRail অথবা permanent NavigationDrawer ব্যবহার করা যায়।
+
+Breakpoint:
+
+এই উদাহরণে 600 logical pixels breakpoint হিসেবে ব্যবহার করা হয়েছে।
+
+constraints.maxWidth < 600:
+  NavigationBar
+
+constraints.maxWidth >= 600:
+  NavigationRail
+
+এটি একটি উদাহরণভিত্তিক breakpoint; সব application-এর জন্য
+একই breakpoint ব্যবহার করা বাধ্যতামূলক নয়।
+
+Adaptive বনাম Responsive:
+
+Responsive:
+  Available screen space অনুযায়ী layout-এর size ও arrangement পরিবর্তন করে।
+
+Adaptive:
+  Screen size, platform ও interaction pattern অনুযায়ী
+  উপযুক্ত UI component নির্বাচন করে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+04. MAIN API REFERENCE
 ================================================================================
 
-📌 A. Basic use
-   - `Adaptive Scaffold`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+A. Scaffold
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `package, backgroundColor, foregroundColor, floatingActionButton, onPressed` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+Material application-এর basic visual layout structure।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+গুরুত্বপূর্ণ properties:
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+- appBar
+- body
+- floatingActionButton
+- floatingActionButtonLocation
+- floatingActionButtonAnimator
+- persistentFooterButtons
+- drawer
+- endDrawer
+- bottomNavigationBar
+- bottomSheet
+- backgroundColor
+- resizeToAvoidBottomInset
+- primary
+- extendBody
+- extendBodyBehindAppBar
+- drawerScrimColor
+- drawerEdgeDragWidth
+- drawerEnableOpenDragGesture
+- endDrawerEnableOpenDragGesture
 
-📌 G. Important Related Widgets / APIs:
-   - Adaptive Scaffold, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+B. LayoutBuilder
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Adaptive Scaffold-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+Parent constraints অনুযায়ী widget build করে।
+
+গুরুত্বপূর্ণ properties:
+
+- builder
+
+Builder callback-এর গুরুত্বপূর্ণ values:
+
+- context
+- constraints
+
+BoxConstraints-এর গুরুত্বপূর্ণ properties:
+
+- maxWidth
+- maxHeight
+- minWidth
+- minHeight
+
+C. NavigationBar
+
+Material bottom navigation component।
+
+গুরুত্বপূর্ণ properties:
+
+- selectedIndex
+- destinations
+- onDestinationSelected
+- backgroundColor
+- elevation
+- height
+- indicatorColor
+- indicatorShape
+- labelBehavior
+- animationDuration
+- surfaceTintColor
+
+D. NavigationDestination
+
+NavigationBar-এর destination widget।
+
+গুরুত্বপূর্ণ properties:
+
+- icon
+- selectedIcon
+- label
+- tooltip
+- enabled
+
+E. NavigationRail
+
+Material side navigation component।
+
+গুরুত্বপূর্ণ properties:
+
+- selectedIndex
+- destinations
+- onDestinationSelected
+- labelType
+- leading
+- trailing
+- backgroundColor
+- elevation
+- groupAlignment
+- extended
+- minWidth
+- minExtendedWidth
+- indicatorColor
+- indicatorShape
+- useIndicator
+- selectedIconTheme
+- unselectedIconTheme
+- selectedLabelTextStyle
+- unselectedLabelTextStyle
+
+F. NavigationRailDestination
+
+NavigationRail-এর destination widget।
+
+গুরুত্বপূর্ণ properties:
+
+- icon
+- selectedIcon
+- label
+- indicatorShape
+- padding
+
+================================================================================
+05. RELATED API REFERENCE
+================================================================================
+
+A. NavigationDrawer
+
+Material navigation drawer widget।
+
+B. NavigationDrawerDestination
+
+NavigationDrawer-এর destination widget।
+
+C. MediaQuery
+
+Screen size এবং device-related information পাওয়া যায়।
+
+গুরুত্বপূর্ণ properties:
+
+- size
+- devicePixelRatio
+- padding
+- viewInsets
+- orientation
+
+D. Expanded
+
+Row বা Column-এর available space ব্যবহার করে।
+
+গুরুত্বপূর্ণ properties:
+
+- flex
+- child
+
+E. State Management
+
+StatefulWidget-এর গুরুত্বপূর্ণ methods:
+
+- createState()
+- setState()
+- build()
+
+F. ScaffoldMessenger
+
+SnackBar এবং Material banner প্রদর্শনের জন্য ব্যবহৃত হয়।
+
+G. FloatingActionButton
+
+Primary floating action প্রদর্শন করে।
+
+গুরুত্বপূর্ণ properties:
+
+- onPressed
+- child
+- tooltip
+- backgroundColor
+- foregroundColor
+- elevation
+- shape
+- mini
+
+================================================================================
+06. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+1. Breakpoint পরিবর্তন করুন।
+
+   600 থেকে 800 logical pixels করে পরীক্ষা করুন।
+
+2. NavigationRail extended করুন।
+
+   extended: true ব্যবহার করে label এবং icon পাশাপাশি দেখুন।
+
+3. NavigationRail labelType পরিবর্তন করুন।
+
+   NavigationRailLabelType.none
+   NavigationRailLabelType.selected
+   NavigationRailLabelType.all
+
+4. NavigationBar labelBehavior পরিবর্তন করুন।
+
+5. NavigationDrawer ব্যবহার করে desktop navigation তৈরি করুন।
+
+6. MediaQuery দিয়ে screen orientation পরীক্ষা করুন।
+
+7. Navigation item বাড়িয়ে নতুন page যুক্ত করুন।
+
+8. Navigation selection-এর জন্য আলাদা controller তৈরি করে পরীক্ষা করুন।
+
+================================================================================
+07. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+Layout:
+  - Scaffold
+  - LayoutBuilder
+  - Row
+  - Column
+  - Expanded
+  - SizedBox
+  - MediaQuery
+
+Navigation:
+  - NavigationBar
+  - NavigationDestination
+  - NavigationRail
+  - NavigationRailDestination
+  - NavigationDrawer
+  - NavigationDrawerDestination
+
+Action:
+  - FloatingActionButton
+  - ScaffoldMessenger
+  - SnackBar
+
+State:
+  - StatefulWidget
+  - State
+  - setState()
+
+Configuration:
+  - BoxConstraints
+  - NavigationRailLabelType
+  - NavigationDestinationLabelBehavior
+
+================================================================================
+08. PRACTICE TASKS
+================================================================================
+
+1. তিনটি navigation item-এর পরিবর্তে পাঁচটি item তৈরি করুন।
+
+2. Mobile-এ NavigationBar এবং desktop-এ NavigationRail দেখান।
+
+3. Breakpoint 600 থেকে 768 করুন।
+
+4. NavigationRail-এ extended mode চালু করুন।
+
+5. NavigationBar-এর indicatorColor পরিবর্তন করুন।
+
+6. NavigationDrawer দিয়ে একটি নতুন desktop layout তৈরি করুন।
+
+7. প্রতিটি navigation item-এর জন্য আলাদা page তৈরি করুন।
+
+8. FloatingActionButton চাপলে SnackBar দেখান।
 
 ================================================================================
 */

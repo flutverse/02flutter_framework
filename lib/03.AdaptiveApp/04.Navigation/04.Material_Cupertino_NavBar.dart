@@ -1,31 +1,86 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() {
+  runApp(const MyApp());
+}
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text('Material/Cupertino nav bar'),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
-        ),
-        body: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              AppBar(title: const Text('Material AppBar')),
-              const SizedBox(height: 12),
-              CupertinoNavigationBar(middle: const Text('Cupertino NavBar')),
-            ],
+      home: const AdaptiveNavBarExample(),
+    );
+  }
+}
+
+class AdaptiveNavBarExample extends StatelessWidget {
+  const AdaptiveNavBarExample({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final TargetPlatform platform = Theme.of(context).platform;
+
+    if (platform == TargetPlatform.iOS || platform == TargetPlatform.macOS) {
+      return const CupertinoNavBarPage();
+    }
+
+    return const MaterialNavBarPage();
+  }
+}
+
+class MaterialNavBarPage extends StatelessWidget {
+  const MaterialNavBarPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Material AppBar'),
+        actions: [
+          IconButton(
+            onPressed: () {},
+            icon: const Icon(Icons.search),
+            tooltip: 'Search',
           ),
+          IconButton(
+            onPressed: () {},
+            icon: const Icon(Icons.more_vert),
+            tooltip: 'More options',
+          ),
+        ],
+      ),
+      body: const Center(
+        child: Text('Material Navigation Bar', style: TextStyle(fontSize: 22)),
+      ),
+    );
+  }
+}
+
+class CupertinoNavBarPage extends StatelessWidget {
+  const CupertinoNavBarPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return CupertinoPageScaffold(
+      navigationBar: CupertinoNavigationBar(
+        middle: const Text('Cupertino Navigation Bar'),
+        leading: CupertinoButton(
+          padding: EdgeInsets.zero,
+          onPressed: () {},
+          child: const Icon(CupertinoIcons.back),
         ),
+        trailing: CupertinoButton(
+          padding: EdgeInsets.zero,
+          onPressed: () {},
+          child: const Icon(CupertinoIcons.search),
+        ),
+      ),
+      child: const Center(
+        child: Text('Cupertino Navigation Bar', style: TextStyle(fontSize: 22)),
       ),
     );
   }
@@ -33,136 +88,497 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Material/Cupertino nav bar)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Material/Cupertino nav bar ]
-
-📌 Material/Cupertino nav bar-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - এই উদাহরণটি একই অ্যাপে Material এবং Cupertino navigation pattern একসাথে প্রদর্শন করে, দুই platform-র stylistic difference ব্যাখ্যা করে।
-
-2. প্যারামিটার ম্যাপিং:
-   - অ্যাডাপ্টিভ UI-তে platform, viewport, input, navigation, theme, ও interaction context অনুযায়ী widget-কে কনফিগার করতে হয়।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Material Cupertino NavBar)
+01. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   CupertinoApp ➔ CupertinoPageScaffold ➔ ... ➔ [ 🎯 Material Cupertino NavBar ]
+এই উদাহরণে platform অনুযায়ী Material ও Cupertino navigation bar
+নির্বাচন করা হয়েছে।
 
-📌 Material Cupertino NavBar-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+Android / Windows / Linux:
+  MaterialApp
+    └── Scaffold
+         ├── AppBar
+         └── Body
 
-1. উদ্দেশ্য (Purpose):
-   - Material Cupertino NavBar কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
+iOS / macOS:
+  MaterialApp
+    └── CupertinoPageScaffold
+         ├── CupertinoNavigationBar
+         └── Child
 
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `mainAxisSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `middle`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
+Material Navigation Bar:
+  - AppBar
+  - IconButton
+  - Material design
 
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
+Cupertino Navigation Bar:
+  - CupertinoNavigationBar
+  - CupertinoButton
+  - iOS design
 
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Material Cupertino NavBar-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+Theme.of(context).platform ব্যবহার করে বর্তমান platform শনাক্ত করা হয়েছে।
 
 ================================================================================
-🇧🇩 3. MATERIAL CUPERTINO NAVBAR – API / CONFIGURATION REFERENCE
+02. CODE BREAKDOWN
 ================================================================================
 
-Material Cupertino NavBar:
-  // 1. package: এই ফাইলে ব্যবহৃত named argument
-  // 2. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 3. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. mainAxisSize: এই ফাইলে ব্যবহৃত named argument
-  // 5. height: এই ফাইলে ব্যবহৃত named argument
-  // 6. middle: এই ফাইলে ব্যবহৃত named argument
-  // 7. Widget: এই ফাইলে ব্যবহৃত named argument
+1. main()
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+   Application-এর entry point।
+   runApp() দিয়ে MyApp widget চালু করে।
+
+2. MyApp
+
+   Application-এর root widget।
+
+3. MaterialApp
+
+   Material application-এর configuration এবং navigation environment
+   তৈরি করে।
+
+4. AdaptiveNavBarExample
+
+   Platform অনুযায়ী উপযুক্ত navigation page নির্বাচন করে।
+
+5. Theme.of(context).platform
+
+   বর্তমান application theme-এর TargetPlatform value প্রদান করে।
+
+6. TargetPlatform.iOS
+
+   iOS platform শনাক্ত করে।
+
+7. TargetPlatform.macOS
+
+   macOS platform শনাক্ত করে।
+
+8. MaterialNavBarPage
+
+   Material navigation interface তৈরি করে।
+
+9. Scaffold
+
+   Material page-এর basic visual structure তৈরি করে।
+
+10. AppBar
+
+    Material application-এর উপরের navigation এবং action bar তৈরি করে।
+
+11. actions
+
+    AppBar-এর ডান পাশে action widgets প্রদর্শন করে।
+
+12. IconButton
+
+    Search এবং More options action প্রদর্শন করে।
+
+13. CupertinoNavBarPage
+
+    Cupertino navigation interface তৈরি করে।
+
+14. CupertinoPageScaffold
+
+    Cupertino page-এর basic visual structure তৈরি করে।
+
+15. navigationBar
+
+    Cupertino page-এর navigation bar নির্ধারণ করে।
+
+16. CupertinoNavigationBar
+
+    iOS-style navigation bar তৈরি করে।
+
+17. middle
+
+    Navigation bar-এর মাঝখানে title প্রদর্শন করে।
+
+18. leading
+
+    Navigation bar-এর বাম পাশে widget প্রদর্শন করে।
+
+19. trailing
+
+    Navigation bar-এর ডান পাশে widget প্রদর্শন করে।
+
+20. CupertinoButton
+
+    Cupertino-style button তৈরি করে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+03. LEARNING TOPIC / WIDGET FOCUSED EXPLANATION
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+Material AppBar কী?
+
+AppBar হলো Material Design-এর top application bar।
+
+এটি সাধারণত Scaffold-এর appBar property-তে ব্যবহার করা হয়।
+
+প্রধান কাজ:
+  - Page title প্রদর্শন।
+  - Navigation action প্রদর্শন।
+  - Search বা অন্যান্য action রাখা।
+  - Leading icon বা back button প্রদর্শন।
+  - Application-এর top-level navigation support করা।
+
+CupertinoNavigationBar কী?
+
+CupertinoNavigationBar হলো iOS-style navigation bar।
+
+এটি সাধারণত CupertinoPageScaffold-এর navigationBar property-তে
+ব্যবহার করা হয়।
+
+প্রধান কাজ:
+  - iOS-style page title প্রদর্শন।
+  - Leading navigation action প্রদর্শন।
+  - Trailing action প্রদর্শন।
+  - Cupertino visual design অনুসরণ করা।
+
+Material AppBar বনাম CupertinoNavigationBar:
+
+Material AppBar:
+  - Material Design অনুসরণ করে।
+  - Scaffold-এর appBar property-তে ব্যবহৃত হয়।
+  - actions property ব্যবহার করে একাধিক action রাখা যায়।
+  - Material widgets-এর সঙ্গে কাজ করে।
+
+CupertinoNavigationBar:
+  - iOS visual design অনুসরণ করে।
+  - CupertinoPageScaffold-এর navigationBar property-তে ব্যবহৃত হয়।
+  - leading, middle এবং trailing ব্যবহার করে layout তৈরি করে।
+  - Cupertino widgets-এর সঙ্গে কাজ করে।
+
+Platform Adaptive Navigation:
+
+Adaptive navigation বলতে platform অনুযায়ী উপযুক্ত UI pattern
+নির্বাচন করাকে বোঝায়।
+
+উদাহরণ:
+
+  Android  → Material AppBar
+  Windows  → Material AppBar
+  Linux    → Material AppBar
+  iOS      → CupertinoNavigationBar
+  macOS    → CupertinoNavigationBar
+
+গুরুত্বপূর্ণ বিষয়:
+
+Theme.of(context).platform application-এর configured platform
+অনুসারে value দেয়।
+
+এটি সবসময় physical device-এর platform শনাক্ত করার সমান নয়।
+
+MaterialApp-এর পরিবর্তে সম্পূর্ণ Cupertino application তৈরি করতে
+CupertinoApp ব্যবহার করা যায়।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+04. MAIN API REFERENCE
 ================================================================================
 
-📌 A. Basic use
-   - `Material Cupertino NavBar`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+A. AppBar
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `package, backgroundColor, foregroundColor, mainAxisSize, height` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+Material Design top application bar।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+গুরুত্বপূর্ণ properties:
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+- leading
+- automaticallyImplyLeading
+- title
+- actions
+- flexibleSpace
+- bottom
+- elevation
+- scrolledUnderElevation
+- shadowColor
+- surfaceTintColor
+- backgroundColor
+- foregroundColor
+- iconTheme
+- actionsIconTheme
+- primary
+- centerTitle
+- excludeHeaderSemantics
+- titleSpacing
+- toolbarOpacity
+- bottomOpacity
+- toolbarHeight
+- leadingWidth
+- toolbarTextStyle
+- titleTextStyle
+- systemOverlayStyle
+- shape
+- clipBehavior
+- notificationPredicate
+- forceMaterialTransparency
 
-📌 G. Important Related Widgets / APIs:
-   - Material Cupertino NavBar, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+B. CupertinoNavigationBar
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Material Cupertino NavBar-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+iOS-style navigation bar।
+
+গুরুত্বপূর্ণ properties:
+
+- leading
+- automaticallyImplyLeading
+- automaticallyImplyMiddle
+- previousPageTitle
+- middle
+- trailing
+- border
+- backgroundColor
+- brightness
+- padding
+- transitionBetweenRoutes
+- heroTag
+- bottom
+- brightness
+- automaticBackgroundVisibility
+- enableBackgroundFilterBlur
+- largeTitle
+
+C. CupertinoSliverNavigationBar
+
+Large-title সহ sliver-based Cupertino navigation bar।
+
+গুরুত্বপূর্ণ properties:
+
+- leading
+- automaticallyImplyLeading
+- automaticallyImplyTitle
+- previousPageTitle
+- middle
+- largeTitle
+- trailing
+- border
+- backgroundColor
+- brightness
+- padding
+- transitionBetweenRoutes
+- heroTag
+- bottom
+- stretch
+- alwaysShowMiddle
+- largeExpanded
+- largeTitleTextStyle
+- middleTextStyle
+
+D. CupertinoPageScaffold
+
+Cupertino page layout তৈরি করে।
+
+গুরুত্বপূর্ণ properties:
+
+- navigationBar
+- backgroundColor
+- resizeToAvoidBottomInset
+- child
+
+================================================================================
+05. RELATED API REFERENCE
+================================================================================
+
+A. MaterialApp
+
+Material application-এর root widget।
+
+গুরুত্বপূর্ণ properties:
+
+- home
+- routes
+- initialRoute
+- onGenerateRoute
+- theme
+- darkTheme
+- themeMode
+- debugShowCheckedModeBanner
+- builder
+- locale
+- supportedLocales
+
+B. CupertinoApp
+
+Cupertino application-এর root widget।
+
+গুরুত্বপূর্ণ properties:
+
+- home
+- routes
+- initialRoute
+- onGenerateRoute
+- theme
+- builder
+- locale
+- supportedLocales
+- debugShowCheckedModeBanner
+
+C. Scaffold
+
+Material page structure তৈরি করে।
+
+গুরুত্বপূর্ণ properties:
+
+- appBar
+- body
+- drawer
+- endDrawer
+- floatingActionButton
+- bottomNavigationBar
+- bottomSheet
+- backgroundColor
+- resizeToAvoidBottomInset
+
+D. CupertinoPageScaffold
+
+Cupertino page structure তৈরি করে।
+
+গুরুত্বপূর্ণ properties:
+
+- navigationBar
+- backgroundColor
+- resizeToAvoidBottomInset
+- child
+
+E. TargetPlatform
+
+Flutter-এর supported target platform নির্দেশ করে।
+
+গুরুত্বপূর্ণ enum values:
+
+- android
+- fuchsia
+- iOS
+- linux
+- macOS
+- windows
+
+F. Theme
+
+Material application-এর theme access করতে ব্যবহৃত হয়।
+
+গুরুত্বপূর্ণ properties:
+
+- platform
+- colorScheme
+- appBarTheme
+- iconTheme
+- textTheme
+
+G. IconButton
+
+Material icon-based button।
+
+গুরুত্বপূর্ণ properties:
+
+- icon
+- onPressed
+- tooltip
+- iconSize
+- color
+- padding
+- alignment
+- constraints
+
+H. CupertinoButton
+
+Cupertino-style button।
+
+গুরুত্বপূর্ণ properties:
+
+- child
+- onPressed
+- color
+- disabledColor
+- padding
+- borderRadius
+- minSize
+- pressedOpacity
+- alignment
+
+================================================================================
+06. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+1. AppBar-এর title পরিবর্তন করুন।
+
+2. AppBar-এর centerTitle true এবং false করে পরীক্ষা করুন।
+
+3. AppBar-এর backgroundColor পরিবর্তন করুন।
+
+4. AppBar-এর leading property ব্যবহার করে custom icon যোগ করুন।
+
+5. AppBar-এর actions-এ তিনটি IconButton যোগ করুন।
+
+6. CupertinoNavigationBar-এর middle পরিবর্তন করুন।
+
+7. CupertinoNavigationBar-এর leading এবং trailing পরিবর্তন করুন।
+
+8. CupertinoNavigationBar-এর backgroundColor পরিবর্তন করুন।
+
+9. CupertinoNavigationBar-এর border পরিবর্তন করে দেখুন।
+
+10. CupertinoSliverNavigationBar ব্যবহার করে large title তৈরি করুন।
+
+11. MaterialApp-এর পরিবর্তে CupertinoApp ব্যবহার করে আলাদা
+    application তৈরি করুন।
+
+12. Android এবং iOS platform অনুযায়ী navigation bar পরীক্ষা করুন।
+
+================================================================================
+07. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+Material:
+  - AppBar
+  - Scaffold
+  - MaterialApp
+  - IconButton
+  - PreferredSizeWidget
+  - AppBarTheme
+  - NavigationToolbar
+
+Cupertino:
+  - CupertinoNavigationBar
+  - CupertinoSliverNavigationBar
+  - CupertinoPageScaffold
+  - CupertinoApp
+  - CupertinoButton
+  - CupertinoNavigationBarBackButton
+
+Platform:
+  - TargetPlatform
+  - Theme
+  - ThemeData
+  - BuildContext
+
+Layout:
+  - Center
+  - Column
+  - SizedBox
+  - Padding
+  - SafeArea
+
+================================================================================
+08. PRACTICE TASKS
+================================================================================
+
+1. Material AppBar তৈরি করে title প্রদর্শন করুন।
+
+2. AppBar-এর leading property দিয়ে back button তৈরি করুন।
+
+3. AppBar-এর actions property দিয়ে Search এবং Settings button যোগ করুন।
+
+4. CupertinoNavigationBar তৈরি করে middle title প্রদর্শন করুন।
+
+5. CupertinoNavigationBar-এর leading এবং trailing ব্যবহার করুন।
+
+6. Android platform-এ Material AppBar প্রদর্শন করুন।
+
+7. iOS platform-এ CupertinoNavigationBar প্রদর্শন করুন।
+
+8. MaterialApp এবং CupertinoApp-এর পার্থক্য লিখুন।
+
+9. AppBar এবং CupertinoNavigationBar-এর পার্থক্য লিখুন।
+
+10. CupertinoSliverNavigationBar ব্যবহার করে একটি large-title page তৈরি করুন।
 
 ================================================================================
 */
