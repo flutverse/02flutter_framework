@@ -13,26 +13,22 @@ import 'package:flutter/material.dart';
     00. Basic Structure
 
 উদ্দেশ্য:
-    Flutter Application কোথা থেকে শুরু হয় এবং কীভাবে Root Widget
-    Flutter Framework-এ দেওয়া হয় তা জানা।
+    Flutter Application কোথা থেকে শুরু হয় এবং কীভাবে প্রথম Widget
+    প্রদর্শনের জন্য Flutter Framework-এ দেওয়া হয় তা জানা।
 
 সম্পর্কিত লাইব্রেরি:
     dart:core
     package:flutter/widgets.dart
     package:flutter/material.dart
-    package:flutter/cupertino.dart
 
 ================================================================================
 1. সম্পূর্ণ কার্যকর কোড (COMPLETE RUNNABLE CODE)
 ================================================================================
+
 */
 
 void main() {
-  runApp(
-    Container(
-      color: Colors.teal,
-    ),
-  );
+  runApp(Container(color: Colors.teal));
 }
 
 /*
@@ -42,29 +38,29 @@ void main() {
 
 📌 ENTRY POINT:
 
-    Entry Point হলো Application-এর শুরু হওয়ার নির্দিষ্ট স্থান।
+    Entry Point হলো একটি Application-এর শুরু হওয়ার নির্দিষ্ট স্থান।
+
     Dart Application-এর Entry Point হলো main() Function।
 
-📌 main() FUNCTION:
+📌 MAIN() FUNCTION:
 
     - main() হলো Dart Program-এর Entry Point।
-    - Application চালু হলে Dart Runtime main() Function execute করে।
-    - Flutter Application-এ সাধারণত main() থেকে runApp() call করা হয়।
-    - main() একটি Dart Function; এটি কোনো Widget নয়।
+    - Application চালু হলে Dart Runtime প্রথমে main() Function execute করে।
+    - Flutter Application-এর ক্ষেত্রে সাধারণত main() থেকে runApp() call করা হয়।
+    - main() একটি Function, কোনো Widget নয়।
 
-📌 runApp() FUNCTION:
+📌 RUNAPP() FUNCTION:
 
-    - runApp() হলো Flutter Framework-এর Function।
+    - runApp() হলো Flutter Framework-এর একটি Function।
     - এটি একটি Widget গ্রহণ করে।
-    - প্রদত্ত Widget-কে Widget Tree-এর Root হিসেবে attach করে।
+    - প্রদত্ত Widget-কে Application-এর Root Widget হিসেবে স্থাপন করে।
     - runApp() নিজে কোনো Widget বা Class নয়।
 
 📌 ROOT WIDGET:
 
     - Root Widget হলো Widget Tree-এর প্রথম Widget।
-    - runApp() যে Widget গ্রহণ করে সেটিই Root Widget।
-    - MaterialApp, CupertinoApp, WidgetsApp অথবা অন্য উপযুক্ত Widget
-      Root হিসেবে ব্যবহার করা যায়।
+    - runApp() যে Widget গ্রহণ করে সেটিই Root Widget হয়।
+    - Root Widget থেকেই Application-এর Widget Tree তৈরি হয়।
 
 📌 EXECUTION FLOW:
 
@@ -80,10 +76,7 @@ void main() {
      Root Widget
          |
          v
-     Widget Tree
-         |
-         v
-     Flutter UI
+    Flutter UI Rendering
 
 ================================================================================
 3. BASIC SYNTAX
@@ -95,8 +88,11 @@ void main() {
       // Application-এর শুরু
     }
 
-    void   = Function কোনো Value Return করে না।
-    main() = Dart Application-এর Entry Point।
+    ব্যাখ্যা:
+
+    void       = Function কোনো Value Return করে না।
+    main()     = Application-এর Entry Point।
+    { }        = Function-এর Body।
 
 📌 B. runApp() FUNCTION
 
@@ -104,8 +100,10 @@ void main() {
       Widget(),
     );
 
-    runApp() = Flutter Framework-এর Function।
-    Widget() = Root হিসেবে ব্যবহৃত Widget।
+    ব্যাখ্যা:
+
+    runApp()   = Flutter Framework-এর Function।
+    Widget()   = Root হিসেবে ব্যবহৃত Widget।
 
 📌 C. main() এবং runApp() একসাথে
 
@@ -126,7 +124,7 @@ void main() {
     import 'package:flutter/material.dart';
 
     - Flutter Material Design Library Import করে।
-    - Material এবং Widgets API ব্যবহার করতে সাহায্য করে।
+    - Container এবং Colors-এর মতো Widget ও API ব্যবহার করতে সাহায্য করে।
 
 📌 MAIN FUNCTION
 
@@ -181,9 +179,8 @@ void main() {
     কাজ:
         Dart Application-এর Execution শুরু করে।
 
-    নোট:
-        Dart-এর main() Function চাইলে Command-line Arguments-ও গ্রহণ
-        করতে পারে। এই Flutter উদাহরণে সেগুলো ব্যবহার করা হয়নি।
+    গুরুত্বপূর্ণ:
+        main() কোনো Flutter Widget বা Class নয়।
 
 -------------------------------------------------------------------------------
 
@@ -192,11 +189,8 @@ void main() {
     ধরন:
         Flutter Framework Function
 
-    Library:
-        package:flutter/widgets.dart
-
     Syntax:
-        void runApp(Widget app)
+        runApp(Widget app)
 
     Return Type:
         void
@@ -209,7 +203,12 @@ void main() {
         Default Value: নেই
 
     কাজ:
-        প্রদত্ত Widget-কে Flutter Widget Tree-এর Root হিসেবে attach করে।
+        প্রদত্ত Widget-কে Flutter Application-এর Root হিসেবে স্থাপন করে।
+
+    গুরুত্বপূর্ণ:
+        - runApp() একটি Widget গ্রহণ করে।
+        - যেকোনো উপযুক্ত Flutter Widget Root Widget হতে পারে।
+        - runApp() কোনো Widget Class নয়।
 
 -------------------------------------------------------------------------------
 
@@ -222,206 +221,95 @@ void main() {
         package:flutter/widgets.dart
 
     কাজ:
-        Flutter UI তৈরির মৌলিক ভিত্তি।
-        Flutter-এর UI Element-গুলো Widget দিয়ে গঠিত হয়।
+        Flutter-এর UI তৈরির মৌলিক ভিত্তি।
 
-    উদাহরণ:
-        Text
-        Container
-        Center
-        Row
-        Column
-        MaterialApp
-        CupertinoApp
+    গুরুত্বপূর্ণ:
+        - Flutter-এর অধিকাংশ UI Element Widget দিয়ে তৈরি হয়।
+        - runApp() এর Parameter Type হলো Widget।
+        - Container, Text, Row, Column ইত্যাদি Widget-এর উদাহরণ।
 
 -------------------------------------------------------------------------------
 
-📌 D. MaterialApp
+📌 D. Container
 
     ধরন:
         Widget Class
+
+    Library:
+        package:flutter/widgets.dart
+
+    Constructor:
+
+        Container({
+          Key? key,
+          AlignmentGeometry? alignment,
+          EdgeInsetsGeometry? padding,
+          Color? color,
+          Decoration? decoration,
+          Decoration? foregroundDecoration,
+          double? width,
+          double? height,
+          BoxConstraints? constraints,
+          EdgeInsetsGeometry? margin,
+          Matrix4? transform,
+          AlignmentGeometry? transformAlignment,
+          Widget? child,
+          Clip clipBehavior = Clip.none,
+        })
+
+    কাজ:
+        একটি Box তৈরি করে যার মাধ্যমে Size, Color, Padding, Margin,
+        Alignment, Decoration ইত্যাদি নির্ধারণ করা যায়।
+
+    গুরুত্বপূর্ণ:
+        Container-এর বিস্তারিত Properties ও Constructor পরবর্তী
+        Container Widget Lesson-এ আলোচনা করা হবে।
+
+-------------------------------------------------------------------------------
+
+📌 E. Colors
+
+    ধরন:
+        Class
 
     Library:
         package:flutter/material.dart
 
-    Constructor:
-        MaterialApp({
-          Key? key,
-          GlobalKey<NavigatorState>? navigatorKey,
-          Widget? home,
-          Map<String, WidgetBuilder> routes = const <String, WidgetBuilder>{},
-          String? initialRoute,
-          RouteFactory? onGenerateRoute,
-          ThemeData? theme,
-          ThemeData? darkTheme,
-          ThemeMode themeMode = ThemeMode.system,
-          String? title,
-          bool debugShowCheckedModeBanner = true,
-        })
-
     কাজ:
-        Material Design ভিত্তিক Flutter Application-এর প্রয়োজনীয়
-        configuration ও navigation infrastructure প্রদান করে।
+        Flutter-এর তৈরি বিভিন্ন Color Constant ব্যবহার করতে সাহায্য করে।
 
-    গুরুত্বপূর্ণ:
-        এটি সাধারণত runApp()-এর Root Widget হিসেবে ব্যবহৃত হয়।
-        এখানে দেখানো Constructor Parameter-গুলো নির্বাচিত গুরুত্বপূর্ণ
-        Parameter; সম্পূর্ণ API তালিকা নয়।
+    উদাহরণ:
 
--------------------------------------------------------------------------------
-
-📌 E. CupertinoApp
-
-    ধরন:
-        Widget Class
-
-    Library:
-        package:flutter/cupertino.dart
-
-    কাজ:
-        iOS-style Flutter Application-এর configuration ও navigation
-        infrastructure প্রদান করে।
-
-    গুরুত্বপূর্ণ:
-        এটি runApp()-এর Root Widget হিসেবে ব্যবহার করা যায়।
-
--------------------------------------------------------------------------------
-
-📌 F. WidgetsApp
-
-    ধরন:
-        Widget Class
-
-    Library:
-        package:flutter/widgets.dart
-
-    কাজ:
-        Material বা Cupertino Design System ছাড়াই Flutter Application-এর
-        প্রয়োজনীয় low-level infrastructure প্রদান করে।
-
-    গুরুত্বপূর্ণ:
-        এটি MaterialApp ও CupertinoApp-এর তুলনায় low-level application
-        Widget।
-
--------------------------------------------------------------------------------
-
-📌 G. WidgetsFlutterBinding.ensureInitialized()
-
-    ধরন:
-        Static Method
-
-    Library:
-        package:flutter/widgets.dart
-
-    Syntax:
-        WidgetsFlutterBinding.ensureInitialized()
-
-    Return Type:
-        WidgetsBinding
-
-    Parameters:
-        নেই।
-
-    কাজ:
-        Flutter Framework-এর Binding initialize হয়েছে কি না নিশ্চিত করে।
-
-    কখন প্রয়োজন:
-        runApp() call করার আগে Plugin বা Platform Channel-নির্ভর
-        initialization করতে হলে এটি প্রয়োজন হতে পারে।
-
-    নোট:
-        সাধারণ Flutter Application-এ শুধু runApp() call করার জন্য
-        আলাদাভাবে এটি লিখতে হয় না।
+        Colors.teal
+        Colors.red
+        Colors.green
+        Colors.black
+        Colors.white
 
 ================================================================================
-6. ROOT WIDGET EXAMPLES
-================================================================================
-
-📌 A. Container as Root Widget
-
-    void main() {
-      runApp(
-        Container(
-          color: Colors.teal,
-        ),
-      );
-    }
-
-📌 B. MaterialApp as Root Widget
-
-    void main() {
-      runApp(
-        const MaterialApp(
-          home: Scaffold(
-            body: Center(
-              child: Text('Hello Flutter'),
-            ),
-          ),
-        ),
-      );
-    }
-
-📌 C. Separate Root Widget Class
-
-    void main() {
-      runApp(const MyApp());
-    }
-
-    class MyApp extends StatelessWidget {
-      const MyApp({super.key});
-
-      @override
-      Widget build(BuildContext context) {
-        return const MaterialApp(
-          home: Scaffold(
-            body: Center(
-              child: Text('Hello Flutter'),
-            ),
-          ),
-        );
-      }
-    }
-
-📌 D. Different Root Application Widgets
-
-    // Material Design Application
-    runApp(const MaterialApp());
-
-    // iOS-style Application
-    runApp(const CupertinoApp());
-
-    // Low-level Widgets Application
-    runApp(
-      const WidgetsApp(
-        color: Color(0xFF008577),
-        home: Placeholder(),
-      ),
-    );
-
-================================================================================
-7. IMPORTANT NOTES
+6. IMPORTANT NOTES
 ================================================================================
 
     1. Dart Application-এর Execution main() Function থেকে শুরু হয়।
 
-    2. Flutter UI চালু করতে সাধারণত runApp() ব্যবহার করা হয়।
+    2. Flutter Application-এর UI চালু করতে সাধারণত runApp() ব্যবহার করা হয়।
 
     3. runApp() একটি Widget গ্রহণ করে।
 
-    4. main() এবং runApp() দুটি আলাদা Function।
+    4. runApp() কোনো Widget বা Class নয়।
 
-    5. MaterialApp বা CupertinoApp ব্যবহার করা সব ক্ষেত্রে বাধ্যতামূলক নয়।
+    5. main() এবং runApp() দুটি আলাদা Function।
 
-    6. runApp() সরাসরি Container বা Text-এর মতো Widget-ও গ্রহণ করতে পারে।
+    6. Root Widget হিসেবে Container, Text অথবা অন্য উপযুক্ত Widget ব্যবহার
+       করা যায়।
 
-    7. WidgetsFlutterBinding.ensureInitialized() সব Application-এ
-       বাধ্যতামূলক নয়।
+    7. MaterialApp বা CupertinoApp ব্যবহার করা সব ক্ষেত্রে বাধ্যতামূলক নয়।
 
-    8. Container-এর বিস্তারিত Properties ও Constructor তার নিজস্ব
-       Widget Lesson-এ আলোচনা করা হবে।
+    8. Container-এর Properties এই Lesson-এর মূল বিষয় নয়।
+       এগুলো Container Widget-এর নিজস্ব Lesson-এ বিস্তারিত আলোচনা করা হবে।
 
 ================================================================================
-8. PRACTICE
+7. PRACTICE
 ================================================================================
 
     1. একটি main() Function লিখুন।
@@ -432,11 +320,9 @@ void main() {
 
     4. Container-এর Color পরিবর্তন করুন।
 
-    5. MaterialApp-কে Root Widget হিসেবে ব্যবহার করুন।
+    5. main() এবং runApp()-এর কাজের পার্থক্য লিখুন।
 
-    6. main() এবং runApp()-এর কাজের পার্থক্য লিখুন।
-
-    7. Root Widget কী তা ব্যাখ্যা করুন।
+    6. Root Widget কী তা ব্যাখ্যা করুন।
 
 ================================================================================
 END OF LESSON
