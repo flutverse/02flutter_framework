@@ -1,17 +1,21 @@
 import 'package:flutter/material.dart';
-// import 'package:flutter_framework/01.MatApp/02.Layout/02.Linear/Widget/05.Flex.dart';
 
 /*
 ================================================================================
-🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+🇧🇩 01. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
+
+বিষয়:
+    MaterialApp
+
+উদ্দেশ্য:
+    Flutter-এর Material Design ভিত্তিক একটি সাধারণ Application তৈরি করা।
 */
 
 void main() {
-  runApp(
-    MyApp(),
-  );
+  runApp(const MyApp());
 }
+
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
@@ -20,62 +24,214 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       home: Scaffold(
         appBar: AppBar(title: const Text('MaterialApp')),
-        body: const Center(child: Text('Hello, Material!')),
+        body: const Center(child: Text('My first MaterialApp')),
       ),
     );
   }
 }
+
 /*
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: MaterialApp)
+🇧🇩 02. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   [ 🎯 MaterialApp ] ➔ Scaffold ➔ AppBar / Center / Text
+1. import 'package:flutter/material.dart';
 
-📌 MaterialApp-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+   - Flutter-এর Material library import করা হয়েছে।
+   - MaterialApp, Scaffold, AppBar, Text এবং অন্যান্য Material Widget
+     ব্যবহার করার জন্য এটি প্রয়োজন।
 
-1. উদ্দেশ্য (Purpose):
-   - গুগল মেটেরিয়াল ডিজাইন রুট অ্যাপ্লিকেশন উইজেট।
-   - থিম, নেভিগেশন, লোকেল, মিডিয়া কুয়েরি, ডিবাগ ব্যানার প্রভৃতি সেট করে।
-   - WidgetsApp-এর উপর ভিত্তি করে তৈরি এবং Material Design-এর সুবিধা যোগ করে।
-   - home, routes, initialRoute ও onGenerateRoute দিয়ে স্ক্রিন নেভিগেশন পরিচালনা করে।
+2. void main()
 
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - home: স্ক্রিনের প্রধান কনটেন্ট (সাধারণত Scaffold)।
-   - theme / darkTheme / themeMode: লাইট/ডার্ক থিম ও মেটেরিয়াল ৩ কালার সীড।
-   - title: টাস্ক সুইচারে অ্যাপের শিরোনাম।
-   - routes / initialRoute / onGenerateRoute: রুট নেভিগেশন।
-   - debugShowCheckedModeBanner: ডিবাগ ব্যানার দেখান বা লুকাতে।
+   - Dart program-এর entry point।
+   - Flutter application এখান থেকে শুরু হয়।
 
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - রুট অ্যাপ উইজেট, পুরো অ্যাপের প্রশাসক।
-   - - Material widgets-এর typography, color, interaction ও page transition-এর জন্য উপযুক্ত theme সরবরাহ করে।
-   - - MaterialApp নিজে Scaffold, AppBar, Drawer বা BottomNavigationBar তৈরি করে না; এগুলো আলাদা Material widgets।
-   - ThemeData, Localizations, MediaQuery স্বয়ংক্রিয়ভাবে সরবরাহ করে।
+3. runApp(const MyApp());
 
-4. Child Relationship:
-   - সাধারণত MaterialApp অ্যাপের root widget হিসেবে থাকে, তবে Flutter-এর widget tree-তে এটি অন্য widget-এর child হিসেবেও রাখা সম্ভব।
-   - home-এ যেকোনো Widget দেওয়া যায়; Scaffold ব্যবহার করলে appBar, body ও floatingActionButton-এর মতো অংশ সাজানো যায়।
+   - MyApp-কে application-এর root widget হিসেবে চালু করে।
 
-5. State Management:
-   - MaterialApp নিজে কোনো স্টেট রক্ষণাবেক্ষণ করে না।
-   - প্যারেন্ট রি-বিল্ড হলে whole app tree রিবিল্ড হয়।
+4. class MyApp extends StatelessWidget
 
-6. গুরুত্বপূর্ণ বিষয়:
-   - MaterialApp দিয়ে Android, iOS, web ও desktop-এ Material Design UI তৈরি করা যায়।
-   - darkTheme এবং themeMode ব্যবহার করে লাইট/ডার্ক মোড تبدিল করা যায়।
-   - debugShowCheckedModeBanner false লিখলে ডিবাগ লুকায়ে যায়।
+   - MyApp একটি StatelessWidget।
+   - এটি নিজে কোনো পরিবর্তনশীল UI state পরিচালনা করে না।
 
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - MaterialApp কনস্ট্রাক্টরের গুরুত্বপূর্ণ প্যারামিটারগুলি শিখা।
-   - theme, darkTheme, themeMode দিয়ে থিম কাস্টমাইজ করা।
-   - routes / initialRoute দিয়ে নেভিগেশন সেটআপ করা।
-   - home-এ Scaffold যুক্ত করে পেজ কাঠামো তৈরি করা।
+5. const MyApp({super.key});
+
+   - MyApp-এর const constructor।
+   - super.key দিয়ে parent Widget-এর key গ্রহণ করা হয়।
+
+6. Widget build(BuildContext context)
+
+   - MyApp-এর UI তৈরি করে।
+   - build() একটি Widget return করে।
+
+7. MaterialApp(...)
+
+   - Material Design ভিত্তিক application root widget।
+   - Theme, Navigation, Localization এবং অন্যান্য application-level
+     configuration পরিচালনা করে।
+
+8. home: Scaffold(...)
+
+   - Application-এর প্রথম screen নির্ধারণ করে।
+   - Scaffold একটি Material page structure সরবরাহ করে।
+
+9. appBar: AppBar(...)
+
+   - Screen-এর উপরের application bar তৈরি করে।
+
+10. body: Center(...)
+
+    - Scaffold-এর মূল content নির্ধারণ করে।
+    - Center তার child-কে মাঝখানে রাখে।
+
+11. Text(...)
+
+    - Screen-এ লেখা প্রদর্শন করে।
+
 
 ================================================================================
-🇧🇩 3. MATERIALAPP – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 03. LEARNING TOPIC: MATERIALAPP
 ================================================================================
+
+📌 MaterialApp কী?
+
+   - MaterialApp হলো Flutter-এর Material Design ভিত্তিক application
+     root widget।
+   - এটি সাধারণত Flutter application-এর root position-এ ব্যবহার করা হয়।
+   - এটি WidgetsApp-এর উপর ভিত্তি করে তৈরি।
+   - Application-এর Theme, Navigation, Localization এবং অন্যান্য
+     configuration পরিচালনা করে।
+
+📌 MaterialApp-এর প্রধান কাজ:
+
+   1. Application-এর root হিসেবে কাজ করা।
+   2. Material Theme সরবরাহ করা।
+   3. Light ও Dark Theme configure করা।
+   4. Route এবং Navigation পরিচালনা করা।
+   5. Application title নির্ধারণ করা।
+   6. Localization configuration সরবরাহ করা।
+   7. Debugging options configure করা।
+   8. Scroll behavior configure করা।
+   9. Application-level builder সরবরাহ করা।
+
+📌 Widget Hierarchy:
+
+   MyApp
+     └── MaterialApp
+           └── Scaffold
+                 ├── AppBar
+                 │     └── Text
+                 └── Body
+                       └── Center
+                             └── Text
+
+📌 MaterialApp-এর সাথে WidgetsApp-এর সম্পর্ক:
+
+   WidgetsApp
+       └── MaterialApp
+
+   - WidgetsApp হলো Flutter-এর low-level application widget।
+   - MaterialApp WidgetsApp-এর infrastructure ব্যবহার করে।
+   - MaterialApp অতিরিক্ত Material Design সুবিধা সরবরাহ করে।
+
+📌 MaterialApp নিজে কী তৈরি করে?
+
+   MaterialApp নিজে সরাসরি নিচের Widget তৈরি করে না:
+
+   - Scaffold
+   - AppBar
+   - Drawer
+   - BottomNavigationBar
+   - FloatingActionButton
+
+   এগুলো আলাদা Material Widget।
+   MaterialApp এগুলো ব্যবহার করার জন্য প্রয়োজনীয় Material
+   application configuration সরবরাহ করে।
+
+📌 Theme:
+
+   MaterialApp-এর মাধ্যমে Application-এর Theme নির্ধারণ করা যায়।
+
+   গুরুত্বপূর্ণ Properties:
+
+   - theme
+   - darkTheme
+   - themeMode
+
+   ThemeMode-এর Values:
+
+   - ThemeMode.light
+   - ThemeMode.dark
+   - ThemeMode.system
+
+   ThemeMode.system হলো default value।
+
+📌 Material 3:
+
+   - Flutter-এর আধুনিক Material Design system হলো Material 3।
+   - useMaterial3 দিয়ে Material 3 ব্যবহার নিয়ন্ত্রণ করা যায়।
+   - বর্তমান Flutter version-গুলোতে এর default true।
+   - ColorScheme.fromSeed() দিয়ে seed color থেকে ColorScheme
+     তৈরি করা যায়।
+
+📌 Navigation:
+
+   MaterialApp-এর মাধ্যমে route configuration করা যায়।
+
+   গুরুত্বপূর্ণ Properties:
+
+   - home
+   - routes
+   - initialRoute
+   - onGenerateRoute
+   - onUnknownRoute
+   - navigatorKey
+
+📌 Localization:
+
+   MaterialApp-এর মাধ্যমে application-এর ভাষা ও অঞ্চল configure করা যায়।
+
+   গুরুত্বপূর্ণ Properties:
+
+   - locale
+   - supportedLocales
+   - localizationsDelegates
+   - localeResolutionCallback
+   - localeListResolutionCallback
+
+📌 State Management:
+
+   - MaterialApp একটি StatefulWidget।
+   - এর নিজস্ব internal state রয়েছে।
+   - তবে এটি Provider, BLoC, Riverpod বা অন্য কোনো
+     application state management solution-এর বিকল্প নয়।
+
+📌 গুরুত্বপূর্ণ বিষয়:
+
+   - MaterialApp সাধারণত application-এর root widget।
+   - home এবং routes দিয়ে application-এর screen নির্ধারণ করা যায়।
+   - theme এবং darkTheme দিয়ে theme configuration করা যায়।
+   - themeMode দিয়ে কোন theme ব্যবহার হবে তা নির্ধারণ করা যায়।
+   - debugShowCheckedModeBanner false করলে Debug banner লুকানো যায়।
+   - MaterialApp-এর home এবং initialRoute একসঙ্গে ব্যবহার করার ক্ষেত্রে
+     navigation configuration সম্পর্কে সতর্ক থাকতে হবে।
+
+📌 শেখার লক্ষ্য:
+
+   - MaterialApp-এর কাজ বোঝা।
+   - ThemeData ব্যবহার করা।
+   - Material 3 এবং ColorScheme বোঝা।
+   - Light ও Dark Theme configure করা।
+   - Route এবং Navigation সম্পর্কে ধারণা পাওয়া।
+   - Localization configuration বোঝা।
+
+
+================================================================================
+🇧🇩 04. MAIN API REFERENCE
+================================================================================
+
+📌 A. MaterialApp Constructor-এর গুরুত্বপূর্ণ Properties
 
 MaterialApp(
   // 1. key
@@ -88,228 +244,256 @@ MaterialApp(
   // Default: null
   navigatorKey: null,
 
-  // 3. home
+  // 3. scaffoldMessengerKey
+  // Type: GlobalKey<ScaffoldMessengerState>?
+  // Default: null
+  scaffoldMessengerKey: null,
+
+  // 4. home
   // Type: Widget?
   // Default: null
-  // Values: Any Widget (Scaffold, Center, Text, etc.)
   home: null,
 
-  // 4. routes
-  // Type: Map<String, WidgetBuilder>?
+  // 5. routes
+  // Type: Map<String, WidgetBuilder>
   // Default: const <String, WidgetBuilder>{}
-  // Values: {'/': (context) => Home(), '/about': (context) => About()}
   routes: const <String, WidgetBuilder>{},
 
-  // 5. initialRoute
+  // 6. initialRoute
   // Type: String?
-  // Default: null (uses '/')
+  // Default: null
   initialRoute: null,
 
-  // 6. onGenerateRoute
+  // 7. onGenerateRoute
   // Type: RouteFactory?
   // Default: null
   onGenerateRoute: null,
 
-  // 7. onUnknownRoute
+  // 8. onGenerateInitialRoutes
+  // Type: InitialRouteListFactory?
+  // Default: Navigator.defaultGenerateInitialRoutes
+  onGenerateInitialRoutes: Navigator.defaultGenerateInitialRoutes,
+
+  // 9. onUnknownRoute
   // Type: RouteFactory?
   // Default: null
   onUnknownRoute: null,
 
-  // 8. onGenerateInitialRoutes
-  // Type: InitialRouteListFactory?
-  // Default: null
-  onGenerateInitialRoutes: null,
-
-  // 9. navigatorObservers
-  // Type: List<NavigatorObserver>?
+  // 10. navigatorObservers
+  // Type: List<NavigatorObserver>
   // Default: const <NavigatorObserver>[]
   navigatorObservers: const <NavigatorObserver>[],
 
-  // 10. builder
+  // 11. builder
   // Type: TransitionBuilder?
   // Default: null
-  // Values: (context, child) => Widget
   builder: null,
 
-  // 11. title
+  // 12. title
   // Type: String
   // Default: ''
-  // Values: Any String
   title: '',
 
-  // 12. onGenerateTitle
+  // 13. onGenerateTitle
   // Type: GenerateAppTitle?
   // Default: null
   onGenerateTitle: null,
 
-  // 13. color
+  // 14. color
   // Type: Color?
   // Default: null
-  // Values: Any Color (e.g., Color(0xFFFFFFFF))
   color: null,
 
-  // 14. theme
+  // 15. theme
   // Type: ThemeData?
-  // Default: null (uses ThemeData.fallback())
+  // Default: null
   theme: null,
 
-  // 15. darkTheme
+  // 16. darkTheme
   // Type: ThemeData?
   // Default: null
   darkTheme: null,
 
-  // 16. themeMode
-  // Type: ThemeMode?
+  // 17. highContrastTheme
+  // Type: ThemeData?
+  // Default: null
+  highContrastTheme: null,
+
+  // 18. highContrastDarkTheme
+  // Type: ThemeData?
+  // Default: null
+  highContrastDarkTheme: null,
+
+  // 19. themeMode
+  // Type: ThemeMode
   // Default: ThemeMode.system
   // Values: ThemeMode.light, ThemeMode.dark, ThemeMode.system
   themeMode: ThemeMode.system,
 
-  // 17. locale
+  // 20. themeAnimationDuration
+  // Type: Duration
+  // Default: Duration(milliseconds: 200)
+  themeAnimationDuration: const Duration(milliseconds: 200),
+
+  // 21. themeAnimationCurve
+  // Type: Curve
+  // Default: Curves.linear
+  themeAnimationCurve: Curves.linear,
+
+  // 22. locale
   // Type: Locale?
   // Default: null
   locale: null,
 
-  // 18. localizationsDelegates
+  // 23. localizationsDelegates
   // Type: Iterable<LocalizationsDelegate<dynamic>>?
   // Default: null
   localizationsDelegates: null,
 
-  // 19. localeListResolutionCallback
+  // 24. localeListResolutionCallback
   // Type: LocaleListResolutionCallback?
   // Default: null
   localeListResolutionCallback: null,
 
-  // 20. localeResolutionCallback
+  // 25. localeResolutionCallback
   // Type: LocaleResolutionCallback?
   // Default: null
   localeResolutionCallback: null,
 
-  // 21. supportedLocales
+  // 26. supportedLocales
   // Type: Iterable<Locale>
   // Default: const <Locale>[Locale('en', 'US')]
   supportedLocales: const <Locale>[Locale('en', 'US')],
 
-  // 22. showPerformanceOverlay
+  // 27. showPerformanceOverlay
   // Type: bool
   // Default: false
   showPerformanceOverlay: false,
 
-  // 23. checkerboardRasterCacheImages
+  // 28. checkerboardRasterCacheImages
   // Type: bool
   // Default: false
   checkerboardRasterCacheImages: false,
 
-  // 24. checkerboardOffscreenLayers
+  // 29. checkerboardOffscreenLayers
   // Type: bool
   // Default: false
   checkerboardOffscreenLayers: false,
 
-  // 25. showSemanticsDebugger
+  // 30. showSemanticsDebugger
   // Type: bool
   // Default: false
   showSemanticsDebugger: false,
 
-  // 26. debugShowCheckedModeBanner
+  // 31. debugShowMaterialGrid
+  // Type: bool
+  // Default: false
+  debugShowMaterialGrid: false,
+
+  // 32. debugShowCheckedModeBanner
   // Type: bool
   // Default: true
   debugShowCheckedModeBanner: true,
 
-  // 27. restorationScopeId
+  // 33. restorationScopeId
   // Type: String?
   // Default: null
   restorationScopeId: null,
 
-  // 28. scrollBehavior
+  // 34. scrollBehavior
   // Type: ScrollBehavior?
   // Default: null
   scrollBehavior: null,
 
+  // 35. shortcuts
+  // Type: Map<ShortcutActivator, Intent>?
+  // Default: null
+  shortcuts: null,
+
+  // 36. actions
+  // Type: Map<Type, Action<Intent>>?
+  // Default: null
+  actions: null,
 );
 
 
-================================================================================
-🇧🇩 4. THEMEDATA – ALL MAIN PROPERTIES WITH DEFAULT VALUES
-================================================================================
+📌 B. ThemeData Constructor-এর গুরুত্বপূর্ণ Properties
 
 ThemeData(
   // 1. brightness
   // Type: Brightness?
   // Default: Brightness.light
-  // Values: Brightness.light, Brightness.dark
   brightness: Brightness.light,
 
-  // 2. primaryColor
+  // 2. colorScheme
+  // Type: ColorScheme?
+  // Default: null
+  colorScheme: null,
+
+  // 3. colorSchemeSeed
   // Type: Color?
-  // Default: Colors.blue
-  // Values: Colors.blue, Colors.red, Colors.green, etc.
-  primaryColor: Colors.blue,
+  // Default: null
+  colorSchemeSeed: null,
 
-  // 3. primaryColorLight
-  // Type: Color?
-  // Default: Color(0xFF86A8FF)
-  primaryColorLight: const Color(0xFF86A8FF),
-
-  // 4. primaryColorDark
-  // Type: Color?
-  // Default: Color(0xFF2A56C2)
-  primaryColorDark: const Color(0xFF2A56C2),
-
-  // 5. colorScheme
-  // Type: ColorScheme
-  // Default: ColorScheme.light()
-  // Values: ColorScheme.light(), ColorScheme.dark(), ColorScheme.fromSeed(seed: Colors.blue)
-  colorScheme: const ColorScheme.light(),
-
-  // 6. useMaterial3
-  // Type: bool
-  // Default: true (Flutter 3.16 and later)
-  // Values: true, false
+  // 4. useMaterial3
+  // Type: bool?
+  // Default: true in current Flutter versions
   useMaterial3: true,
 
-  // 7. scaffoldBackgroundColor
+  // 5. scaffoldBackgroundColor
   // Type: Color?
-  // Default: null (falls back to colorScheme.surface)
+  // Default: null
   scaffoldBackgroundColor: null,
 
-  // 8. appBarTheme
+  // 6. appBarTheme
   // Type: AppBarTheme?
   // Default: null
   appBarTheme: null,
 
-  // 9. textTheme
+  // 7. textTheme
   // Type: TextTheme?
   // Default: null
   textTheme: null,
 
-  // 10. iconTheme
+  // 8. primaryTextTheme
+  // Type: TextTheme?
+  // Default: null
+  primaryTextTheme: null,
+
+  // 9. iconTheme
   // Type: IconThemeData?
   // Default: null
   iconTheme: null,
 
-  // 11. primaryIconTheme
+  // 10. primaryIconTheme
   // Type: IconThemeData?
   // Default: null
   primaryIconTheme: null,
 
-  // 12. inputDecorationTheme
-  // Type: InputDecorationTheme?
+  // 11. inputDecorationTheme
+  // Type: InputDecorationThemeData?
   // Default: null
   inputDecorationTheme: null,
 
-  // 13. elevatedButtonTheme
+  // 12. elevatedButtonTheme
   // Type: ElevatedButtonThemeData?
   // Default: null
   elevatedButtonTheme: null,
 
-  // 14. textButtonTheme
+  // 13. textButtonTheme
   // Type: TextButtonThemeData?
   // Default: null
   textButtonTheme: null,
 
-  // 15. outlinedButtonTheme
+  // 14. outlinedButtonTheme
   // Type: OutlinedButtonThemeData?
   // Default: null
   outlinedButtonTheme: null,
+
+  // 15. cardTheme
+  // Type: CardThemeData?
+  // Default: null
+  cardTheme: null,
 
   // 16. dialogTheme
   // Type: DialogThemeData?
@@ -326,77 +510,328 @@ ThemeData(
   // Default: null
   bottomAppBarTheme: null,
 
-  // 19. cardTheme
-  // Type: CardThemeData?
-  // Default: null
-  cardTheme: null,
-
-  // 20. fontFamily
+  // 19. fontFamily
   // Type: String?
   // Default: null
   fontFamily: null,
 );
 
 
+📌 C. ThemeMode Enum
+
+enum ThemeMode {
+  system,
+  light,
+  dark,
+}
+
+   - system: Device-এর system theme অনুসরণ করে।
+   - light: Light theme ব্যবহার করে।
+   - dark: Dark theme ব্যবহার করে।
+
+
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 05. RELATED API REFERENCE
 ================================================================================
 
-📌 A. Basic MaterialApp with Scaffold
+📌 A. ThemeData
+
+   কাজ:
+       - Application-এর Material theme নির্ধারণ করে।
+
+   গুরুত্বপূর্ণ Properties:
+       - brightness
+       - colorScheme
+       - colorSchemeSeed
+       - useMaterial3
+       - scaffoldBackgroundColor
+       - appBarTheme
+       - textTheme
+       - iconTheme
+       - fontFamily
+
+📌 B. ColorScheme
+
+   কাজ:
+       - Material component-এর জন্য বিভিন্ন semantic color নির্ধারণ করে।
+
+   গুরুত্বপূর্ণ Constructors:
+
+       ColorScheme.fromSeed({
+         required Color seedColor,
+         Brightness brightness = Brightness.light,
+       })
+
+       ColorScheme.light()
+
+       ColorScheme.dark()
+
+📌 C. ThemeMode
+
+   কাজ:
+       - Application-এর কোন Theme ব্যবহার হবে তা নির্ধারণ করে।
+
+   Values:
+       - ThemeMode.system
+       - ThemeMode.light
+       - ThemeMode.dark
+
+📌 D. Theme
+
+   গুরুত্বপূর্ণ Methods:
+
+       Theme.of(context)
+
+   কাজ:
+       - বর্তমান BuildContext থেকে ThemeData সংগ্রহ করে।
+
+📌 E. Navigator
+
+   কাজ:
+       - Application-এর route navigation পরিচালনা করে।
+
+   গুরুত্বপূর্ণ Methods:
+
+       Navigator.push()
+       Navigator.pop()
+       Navigator.pushNamed()
+       Navigator.popUntil()
+       Navigator.pushReplacement()
+
+📌 F. ScaffoldMessenger
+
+   কাজ:
+       - SnackBar এবং MaterialBanner প্রদর্শন পরিচালনা করে।
+
+   গুরুত্বপূর্ণ Methods:
+
+       ScaffoldMessenger.of(context).showSnackBar()
+       ScaffoldMessenger.of(context).showMaterialBanner()
+       ScaffoldMessenger.of(context).hideCurrentSnackBar()
+
+📌 G. Locale
+
+   কাজ:
+       - Application-এর ভাষা ও অঞ্চল নির্ধারণ করে।
+
+   Example:
+
+       const Locale('bn', 'BD')
+
+📌 H. WidgetsApp
+
+   কাজ:
+       - Flutter-এর low-level application root widget।
+
+📌 I. Scaffold
+
+   কাজ:
+       - Material Design screen-এর basic visual structure তৈরি করে।
+
+   গুরুত্বপূর্ণ Properties:
+
+       - appBar
+       - body
+       - drawer
+       - endDrawer
+       - floatingActionButton
+       - bottomNavigationBar
+
+
+================================================================================
+🇧🇩 06. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Basic MaterialApp
 
 MaterialApp(
-  home: Scaffold(
-    appBar: AppBar(title: const Text('Home')),
-    body: const Center(child: Text('Hello Material')),
+  home: const Scaffold(
+    body: Center(
+      child: Text('Hello Material'),
+    ),
   ),
 );
+
 
 📌 B. MaterialApp with Theme
 
 MaterialApp(
   theme: ThemeData(
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: Colors.teal,
+    ),
     useMaterial3: true,
-    colorSchemeSeed: Colors.deepPurple,
-    scaffoldBackgroundColor: Colors.grey[100],
   ),
-  home: const Scaffold(body: Center(child: Text('Themed App'))),
+  home: const Scaffold(
+    body: Center(
+      child: Text('Themed App'),
+    ),
+  ),
 );
 
-📌 C. MaterialApp with darkTheme and themeMode
+
+📌 C. MaterialApp with Dark Theme
 
 MaterialApp(
+  theme: ThemeData(
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: Colors.teal,
+      brightness: Brightness.light,
+    ),
+    useMaterial3: true,
+  ),
+  darkTheme: ThemeData(
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: Colors.teal,
+      brightness: Brightness.dark,
+    ),
+    useMaterial3: true,
+  ),
   themeMode: ThemeMode.dark,
-  darkTheme: ThemeData.dark(),
-  home: const Scaffold(body: Center(child: Text('Dark Mode'))),
+  home: const Scaffold(
+    body: Center(
+      child: Text('Dark Mode'),
+    ),
+  ),
 );
 
-📌 D. MaterialApp with routes
+
+📌 D. MaterialApp with Routes
 
 MaterialApp(
   initialRoute: '/',
   routes: {
-    '/': (context) => const Scaffold(body: Center(child: Text('Home'))),
-    '/profile': (context) => const Scaffold(body: Center(child: Text('Profile'))),
+    '/': (context) => const Scaffold(
+          body: Center(
+            child: Text('Home Page'),
+          ),
+        ),
+    '/profile': (context) => const Scaffold(
+          body: Center(
+            child: Text('Profile Page'),
+          ),
+        ),
   },
 );
 
-📌 G. Important Related Widgets:
+
+📌 E. MaterialApp with Builder
+
+MaterialApp(
+  builder: (context, child) {
+    return child ?? const SizedBox.shrink();
+  },
+  home: const Scaffold(
+    body: Center(
+      child: Text('Builder Example'),
+    ),
+  ),
+);
+
+
+📌 F. MaterialApp with Bangla Locale
+
+MaterialApp(
+  locale: const Locale('bn', 'BD'),
+  supportedLocales: const [
+    Locale('en', 'US'),
+    Locale('bn', 'BD'),
+  ],
+  home: const Scaffold(
+    body: Center(
+      child: Text('বাংলা অ্যাপ্লিকেশন'),
+    ),
+  ),
+);
+
+
+📌 G. Hide Debug Banner
+
+MaterialApp(
+  debugShowCheckedModeBanner: false,
+  home: const Scaffold(
+    body: Center(
+      child: Text('No Debug Banner'),
+    ),
+  ),
+);
+
+
+================================================================================
+🇧🇩 07. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+📌 Application Widgets:
    - MaterialApp
    - WidgetsApp
    - CupertinoApp
-   - Scaffold
-   - ThemeData
-   - AppBar
-   - Navigator
 
-📌 H. Practice Tasks:
-   1. Create a MaterialApp with home set to a Scaffold.
-   2. Add a ThemeData with colorSchemeSeed and useMaterial3: true.
-   3. Set darkTheme and themeMode to ThemeMode.dark.
-   4. Add initialRoute and two routes, then navigate between them.
-   5. Hide the debug banner with debugShowCheckedModeBanner: false.
-   6. Change scaffoldBackgroundColor via ThemeData.
-   7. Compare MaterialApp vs CupertinoApp side-by-side.
+📌 Theme:
+   - Theme
+   - ThemeData
+   - ColorScheme
+   - ThemeMode
+   - Brightness
+
+📌 Navigation:
+   - Navigator
+   - NavigatorState
+   - NavigatorObserver
+   - Route
+   - RouteSettings
+   - Page
+
+📌 Screen Structure:
+   - Scaffold
+   - AppBar
+   - Drawer
+   - FloatingActionButton
+   - BottomNavigationBar
+
+📌 Localization:
+   - Locale
+   - Localizations
+   - LocalizationsDelegate
+
+📌 Messaging:
+   - ScaffoldMessenger
+   - SnackBar
+   - MaterialBanner
+
+📌 Core Classes:
+   - Widget
+   - StatelessWidget
+   - StatefulWidget
+   - BuildContext
+
+
+================================================================================
+🇧🇩 08. PRACTICE TASKS
+================================================================================
+
+1. একটি সাধারণ MaterialApp তৈরি করো।
+
+2. MaterialApp-এর home property-তে Scaffold ব্যবহার করো।
+
+3. Scaffold-এর মধ্যে AppBar এবং Center যোগ করো।
+
+4. ThemeData ব্যবহার করে একটি Teal ColorScheme তৈরি করো।
+
+5. useMaterial3 true এবং false করে পার্থক্য পরীক্ষা করো।
+
+6. একটি Light Theme এবং একটি Dark Theme তৈরি করো।
+
+7. themeMode ব্যবহার করে Dark Theme চালু করো।
+
+8. routes ব্যবহার করে Home এবং Profile Page তৈরি করো।
+
+9. initialRoute ব্যবহার করে নির্দিষ্ট Page থেকে Application শুরু করো।
+
+10. debugShowCheckedModeBanner false করে পরীক্ষা করো।
+
+11. supportedLocales-এ English এবং Bangla যোগ করো।
+
+12. WidgetsApp এবং MaterialApp-এর মধ্যে পার্থক্য লেখো।
 
 ================================================================================
 */

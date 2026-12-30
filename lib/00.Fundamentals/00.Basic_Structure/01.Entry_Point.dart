@@ -38,16 +38,17 @@ void main() {
 
 📌 ENTRY POINT:
 
-    Entry Point হলো একটি Application-এর শুরু হওয়ার নির্দিষ্ট স্থান।
+    Entry Point হলো একটি Application-এর Execution শুরু হওয়ার নির্দিষ্ট স্থান।
 
-    Dart Application-এর Entry Point হলো main() Function।
+    - Dart Application-এর Entry Point হলো main() Function।
+    - Flutter Application-এর Execution-ও main() Function থেকে শুরু হয়।
 
 📌 MAIN() FUNCTION:
 
-    - main() হলো Dart Program-এর Entry Point।
-    - Application চালু হলে Dart Runtime প্রথমে main() Function execute করে।
-    - Flutter Application-এর ক্ষেত্রে সাধারণত main() থেকে runApp() call করা হয়।
-    - main() একটি Function, কোনো Widget নয়।
+    - main() হলো Dart Program-এর Entry Point Function।
+    - Application চালু হলে Dart Runtime main() Function Execute করে।
+    - Flutter Application-এর ক্ষেত্রে সাধারণত main() থেকে runApp() Call করা হয়।
+    - main() একটি Function, কোনো Widget বা Class নয়।
 
 📌 RUNAPP() FUNCTION:
 
@@ -91,8 +92,10 @@ void main() {
     ব্যাখ্যা:
 
     void       = Function কোনো Value Return করে না।
-    main()     = Application-এর Entry Point।
+    main()     = Function-এর নাম এবং Application-এর Entry Point।
     { }        = Function-এর Body।
+
+-------------------------------------------------------------------------------
 
 📌 B. runApp() FUNCTION
 
@@ -103,7 +106,9 @@ void main() {
     ব্যাখ্যা:
 
     runApp()   = Flutter Framework-এর Function।
-    Widget()   = Root হিসেবে ব্যবহৃত Widget।
+    Widget()   = Application-এর Root হিসেবে ব্যবহৃত Widget।
+
+-------------------------------------------------------------------------------
 
 📌 C. main() এবং runApp() একসাথে
 
@@ -115,32 +120,47 @@ void main() {
       );
     }
 
+    ব্যাখ্যা:
+
+    - main() Function থেকে runApp() Call করা হয়েছে।
+    - runApp() একটি Container Widget গ্রহণ করেছে।
+    - Container এখানে Application-এর Root Widget।
+
 ================================================================================
 4. CODE BREAKDOWN
 ================================================================================
 
-📌 IMPORT STATEMENT
+📌 A. IMPORT STATEMENT
 
     import 'package:flutter/material.dart';
 
     - Flutter Material Design Library Import করে।
     - Container এবং Colors-এর মতো Widget ও API ব্যবহার করতে সাহায্য করে।
+    - Material Library-এর মাধ্যমে Flutter-এর অনেক প্রয়োজনীয় API পাওয়া যায়।
 
-📌 MAIN FUNCTION
+-------------------------------------------------------------------------------
+
+📌 B. MAIN FUNCTION
 
     void main() {
 
     - main() Function ঘোষণা করে।
-    - Application-এর Execution এখান থেকে শুরু হয়।
+    - Dart Application-এর Execution এখান থেকে শুরু হয়।
+    - Flutter Application-এর Entry Point হিসেবে কাজ করে।
 
-📌 RUNAPP FUNCTION
+-------------------------------------------------------------------------------
+
+📌 C. RUNAPP FUNCTION
 
       runApp(
 
-    - runApp() Function Call করে।
+    - Flutter Framework-এর runApp() Function Call করে।
     - এর ভিতরে একটি Widget পাঠানো হয়।
+    - প্রদত্ত Widget-কে Root হিসেবে স্থাপন করে।
 
-📌 CONTAINER WIDGET
+-------------------------------------------------------------------------------
+
+📌 D. CONTAINER WIDGET
 
         Container(
           color: Colors.teal,
@@ -150,13 +170,25 @@ void main() {
     - color Property দিয়ে Background Color নির্ধারণ করা হয়।
     - এখানে Container Root Widget হিসেবে ব্যবহৃত হয়েছে।
 
-📌 FUNCTION CLOSING
+-------------------------------------------------------------------------------
+
+📌 E. FUNCTION CLOSING
 
       );
     }
 
     - ); দিয়ে runApp() Function Call শেষ হয়।
     - } দিয়ে main() Function শেষ হয়।
+
+-------------------------------------------------------------------------------
+
+📌 F. EXECUTION SEQUENCE
+
+    1. Dart Runtime main() Function Execute করে।
+    2. main() থেকে runApp() Call হয়।
+    3. runApp() Container Widget গ্রহণ করে।
+    4. Container Application-এর Root Widget হয়।
+    5. Flutter Framework UI তৈরি ও প্রদর্শনের কাজ শুরু করে।
 
 ================================================================================
 5. CLASS, FUNCTION & RELATED API REFERENCE
@@ -166,6 +198,9 @@ void main() {
 
     ধরন:
         Dart Function
+
+    Library:
+        dart:core
 
     Syntax:
         void main()
@@ -180,7 +215,10 @@ void main() {
         Dart Application-এর Execution শুরু করে।
 
     গুরুত্বপূর্ণ:
-        main() কোনো Flutter Widget বা Class নয়।
+        - main() Dart Language-এর Entry Point।
+        - এটি কোনো Flutter Widget বা Class নয়।
+        - dart:core Library Automatically Available।
+          তাই এটি আলাদাভাবে Import করতে হয় না।
 
 -------------------------------------------------------------------------------
 
@@ -188,6 +226,9 @@ void main() {
 
     ধরন:
         Flutter Framework Function
+
+    Library:
+        package:flutter/widgets.dart
 
     Syntax:
         runApp(Widget app)
@@ -200,14 +241,13 @@ void main() {
         Name: app
         Type: Widget
         Required: Yes
-        Default Value: নেই
 
     কাজ:
         প্রদত্ত Widget-কে Flutter Application-এর Root হিসেবে স্থাপন করে।
 
     গুরুত্বপূর্ণ:
         - runApp() একটি Widget গ্রহণ করে।
-        - যেকোনো উপযুক্ত Flutter Widget Root Widget হতে পারে।
+        - উপযুক্ত Flutter Widget Root Widget হিসেবে ব্যবহার করা যায়।
         - runApp() কোনো Widget Class নয়।
 
 -------------------------------------------------------------------------------
@@ -221,10 +261,10 @@ void main() {
         package:flutter/widgets.dart
 
     কাজ:
-        Flutter-এর UI তৈরির মৌলিক ভিত্তি।
+        Flutter UI তৈরির মৌলিক ভিত্তি।
 
     গুরুত্বপূর্ণ:
-        - Flutter-এর অধিকাংশ UI Element Widget দিয়ে তৈরি হয়।
+        - Flutter UI Widget দিয়ে তৈরি হয়।
         - runApp() এর Parameter Type হলো Widget।
         - Container, Text, Row, Column ইত্যাদি Widget-এর উদাহরণ।
 
@@ -238,31 +278,12 @@ void main() {
     Library:
         package:flutter/widgets.dart
 
-    Constructor:
-
-        Container({
-          Key? key,
-          AlignmentGeometry? alignment,
-          EdgeInsetsGeometry? padding,
-          Color? color,
-          Decoration? decoration,
-          Decoration? foregroundDecoration,
-          double? width,
-          double? height,
-          BoxConstraints? constraints,
-          EdgeInsetsGeometry? margin,
-          Matrix4? transform,
-          AlignmentGeometry? transformAlignment,
-          Widget? child,
-          Clip clipBehavior = Clip.none,
-        })
-
     কাজ:
         একটি Box তৈরি করে যার মাধ্যমে Size, Color, Padding, Margin,
         Alignment, Decoration ইত্যাদি নির্ধারণ করা যায়।
 
     গুরুত্বপূর্ণ:
-        Container-এর বিস্তারিত Properties ও Constructor পরবর্তী
+        Container-এর বিস্তারিত Constructor ও Properties তার নিজস্ব
         Container Widget Lesson-এ আলোচনা করা হবে।
 
 -------------------------------------------------------------------------------
@@ -305,7 +326,9 @@ void main() {
 
     7. MaterialApp বা CupertinoApp ব্যবহার করা সব ক্ষেত্রে বাধ্যতামূলক নয়।
 
-    8. Container-এর Properties এই Lesson-এর মূল বিষয় নয়।
+    8. dart:core Library Automatically Available; আলাদাভাবে Import করতে হয় না।
+
+    9. Container-এর Properties এই Lesson-এর মূল বিষয় নয়।
        এগুলো Container Widget-এর নিজস্ব Lesson-এ বিস্তারিত আলোচনা করা হবে।
 
 ================================================================================
@@ -323,6 +346,8 @@ void main() {
     5. main() এবং runApp()-এর কাজের পার্থক্য লিখুন।
 
     6. Root Widget কী তা ব্যাখ্যা করুন।
+
+    7. Flutter Application-এর Execution Flow লিখুন।
 
 ================================================================================
 END OF LESSON

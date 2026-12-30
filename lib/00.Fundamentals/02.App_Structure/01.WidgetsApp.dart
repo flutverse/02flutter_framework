@@ -1,14 +1,19 @@
 import 'package:flutter/material.dart';
-// import 'package:flutter_framework/01.MatApp/02.Layout/02.Linear/Widget/05.Flex.dart';
 
 /*
 ================================================================================
-🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+🇧🇩 01. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
+
+বিষয়:
+    WidgetsApp
+
+উদ্দেশ্য:
+    Flutter-এর একটি সাধারণ WidgetsApp তৈরি করা।
 */
 
 void main() {
-  runApp(MyApp());
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -17,69 +22,157 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return WidgetsApp(
-      color: const Color(0xFFFFFFFF),
+      color: Colors.teal,
       builder: (context, child) {
-        return Text('Widget App');
+        return  Center(child: Text('My first WidgetsApp'));
+        
       },
     );
   }
 }
+
 /*
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: WidgetsApp)
+🇧🇩 02. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   [ 🎯 WidgetsApp ] ➔ Scaffold ➔ Center ➔ Text
+1. import 'package:flutter/material.dart';
 
-📌 WidgetsApp-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+   - Flutter-এর Material library import করা হয়েছে।
+   - WidgetsApp, StatelessWidget, Widget, BuildContext এবং অন্যান্য API
+     ব্যবহার করার জন্য এটি প্রয়োজন।
 
-1. উদ্দেশ্য (Purpose):
-   - ফ্লাটার অ্যাপের সবচেয়ে লো-লেভেল (low-level) রুট অ্যাপ্লিকেশন উইজেট।
-   - MaterialApp ও CupertinoApp উভয়ই এই WidgetsApp-এর উপর ভিত্তি করে তৈরি।
-   - WidgetsBinding, Navigator, Theme, Locale, Media Query প্রভৃতি সেট করে।
-   - builder দিয়ে সরাসরি UI রেন্ডার করা যায়।
+2. void main()
 
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - color: অ্যাপের primary color হিসেবে ব্যবহৃত হয়; Android task switcher-এ
-     অ্যাপের রঙ চিহ্নিত করতেও এটি ব্যবহৃত হয়। এটি screen background নয়।
-   - builder: BuildContext ও nullable child গ্রহণ করে Widget return করে।
-     child-এ Navigator-এর UI থাকতে পারে; সেটি বাদ দিলে route content দেখা নাও যেতে পারে।
-   - title: টাস্ক সুইচারে অ্যাপের শিরোনাম।
-   - initialRoute / routes / onGenerateRoute: নেভিগেশন পরিচালনা।
-   - theme / darkTheme / themeMode: থিম সেটিং।
+   - Dart program-এর entry point।
+   - Flutter application এখান থেকে শুরু হয়।
 
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - লো-লেভেল রুট উইজেট।
-   - builder দিয়ে Navigator child-কে wrapper Widget-এর মধ্যে রাখা যায়।
-   - builder থেকে child বাদ দিলে Navigator-এর route UI হারিয়ে যেতে পারে।
-   - color অ্যাপের primary color নির্ধারণে ব্যবহৃত হয়।
-   - Locale, Directionality, MediaQuery স্বয়ংক্রিয়ভাবে সেট হয়।
+3. runApp(const MyApp());
 
-4. Child Relationship:
-   - WidgetsApp একটি Widget এবং সাধারণত application root হিসেবে ব্যবহার করা হয়।
-   - এটি builder, home অথবা route configuration-এর মাধ্যমে application UI সরবরাহ করে।
-   - প্রযুক্তিগতভাবে এটি অন্য Widget-এর child হিসেবেও বসানো সম্ভব, তবে সাধারণ
-     application structure-এ root position-ই উপযুক্ত।
+   - MyApp widget-কে Flutter-এর root widget হিসেবে চালু করে।
 
-5. State Management:
-   - WidgetsApp নিজে কোনো স্টেট রক্ষণাবেক্ষণ করে না।
-   - প্যারেন্ট রি-বিল্ড হলে builder আবার কল হয়।
+4. class MyApp extends StatelessWidget
 
-6. গুরুত্বপূর্ণ বিষয়:
-   - color প্রোপার্টি স্ক্রিন ব্যাকগ্রাউন্ড রঙ নয়, টাস্ক সুইচার কার্ডের ব্র্যান্ড কালার।
-   - builder রাউটিং বাইপাস করে সরাসরি UI প্রদান করে।
-   - Flutter 3.x-এ WidgetsApp এখনও সক্রিয় এবং MaterialApp/CupertinoApp এর ভিত্তি।
+   - MyApp একটি StatelessWidget।
+   - এটি নিজে কোনো পরিবর্তনশীল UI state পরিচালনা করে না।
 
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - WidgetsApp-এর ভূমিকা এবং MaterialApp/CupertinoApp-এর সাথে সম্পর্ক বোঝা।
-   - color প্রোপার্টির প্রকৃত অর্থ বোঝা।
-   - builder দিয়ে সরাসরি UI রেন্ডার করা।
-   - initialRoute, routes, onGenerateRoute দিয়ে নেভিগেশন পরিচালনা করা।
+5. Widget build(BuildContext context)
+
+   - MyApp-এর UI তৈরি করে।
+   - build() একটি Widget return করে।
+
+6. WidgetsApp(...)
+
+   - Flutter application-এর low-level root widget।
+   - Navigation, localization এবং অন্যান্য মৌলিক application সুবিধা
+     configure করতে ব্যবহার করা হয়।
+
+7. color: Colors.teal
+
+   - অ্যাপের primary color নির্ধারণ করে।
+   - এটি screen background color নয়।
+
+8. builder: (context, child)
+
+   - application-এর Navigator child-কে গ্রহণ করে।
+   - এখানে child ব্যবহার না করে সরাসরি নিজের UI return করা হয়েছে।
+
+9. Directionality(...)
+
+   - Text-এর reading direction নির্ধারণ করে।
+   - এখানে TextDirection.ltr ব্যবহার করা হয়েছে।
+
+10. Center(...)
+
+    - child widget-কে নিজের available জায়গার মাঝখানে রাখে।
+
+11. Text(...)
+
+    - স্ক্রিনে একটি Text widget প্রদর্শন করে।
+
 
 ================================================================================
-🇧🇩 3. WIDGETSAPP – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 03. LEARNING TOPIC: WIDGETSAPP
 ================================================================================
+
+📌 WidgetsApp কী?
+
+   - WidgetsApp হলো Flutter-এর একটি low-level application root widget।
+   - এটি Material Design বা Cupertino Design-এর নির্দিষ্ট UI style
+     সরাসরি সরবরাহ করে না।
+   - Application-এর মৌলিক infrastructure এবং configuration পরিচালনা করে।
+
+📌 WidgetsApp-এর প্রধান কাজ:
+
+   1. Application-এর root হিসেবে কাজ করা।
+   2. Navigator এবং route configuration পরিচালনা করা।
+   3. Localization configuration সরবরাহ করা।
+   4. Supported locale নির্ধারণ করা।
+   5. Application title নির্ধারণ করা।
+   6. Application-level builder সরবরাহ করা।
+   7. Keyboard shortcuts এবং actions configure করা।
+   8. Debugging ও restoration-এর কিছু সুবিধা configure করা।
+
+📌 WidgetsApp-এর সাথে অন্য App Widget-এর সম্পর্ক:
+
+   WidgetsApp
+       ├── MaterialApp
+       └── CupertinoApp
+
+   - MaterialApp হলো Material Design ভিত্তিক application widget।
+   - CupertinoApp হলো iOS-style application widget।
+   - উভয় widget-ই WidgetsApp-এর infrastructure ব্যবহার করে।
+
+📌 WidgetsApp বনাম MaterialApp:
+
+   WidgetsApp:
+       - Low-level application configuration।
+       - নিজে Material Design component সরবরাহ করে না।
+       - প্রয়োজন অনুযায়ী widget ও navigation configure করতে হয়।
+
+   MaterialApp:
+       - Material Design ভিত্তিক application setup।
+       - ThemeData, Scaffold, Material component ইত্যাদির সুবিধা দেয়।
+
+📌 WidgetsApp-এর color:
+
+   - color হলো application-এর primary color।
+   - এটি screen-এর background color নয়।
+   - Android task switcher-এ application-এর color হিসেবে ব্যবহৃত হয়।
+
+📌 WidgetsApp-এর builder:
+
+   - Type: TransitionBuilder?
+   - দুটি parameter গ্রহণ করে:
+       1. BuildContext context
+       2. Widget? child
+   - একটি Widget return করে।
+   - child সাধারণত Navigator-এর UI ধারণ করতে পারে।
+   - child বাদ দিলে route-based UI প্রদর্শিত নাও হতে পারে।
+
+📌 গুরুত্বপূর্ণ বিষয়:
+
+   - builder ব্যবহার না করলে WidgetsApp-এর নিজস্ব navigation structure
+     ব্যবহার করা যায়।
+   - builder ব্যবহার করলে child-কে প্রয়োজন অনুযায়ী wrapper widget-এর
+     মধ্যে রাখতে হয়।
+   - builder থেকে সরাসরি অন্য Widget return করলে Navigator-এর child
+     প্রদর্শিত হবে না, যদি সেটিকে ব্যবহার না করা হয়।
+   - WidgetsApp নিজে MaterialApp-এর মতো Material theme সরবরাহ করে না।
+
+📌 শেখার লক্ষ্য:
+
+   - WidgetsApp-এর কাজ বোঝা।
+   - MaterialApp ও CupertinoApp-এর সাথে সম্পর্ক বোঝা।
+   - builder এবং child-এর ভূমিকা বোঝা।
+   - Navigation ও localization configuration সম্পর্কে ধারণা পাওয়া।
+
+
+================================================================================
+🇧🇩 04. MAIN API REFERENCE: WIDGETSAPP
+================================================================================
+
+📌 WidgetsApp Constructor-এর গুরুত্বপূর্ণ Properties:
 
 WidgetsApp(
   // 1. key
@@ -95,18 +188,16 @@ WidgetsApp(
   // 3. home
   // Type: Widget?
   // Default: null
-  // Values: Any Widget (Scaffold, Center, Text, etc.)
   home: null,
 
   // 4. routes
-  // Type: Map<String, WidgetBuilder>?
+  // Type: Map<String, WidgetBuilder>
   // Default: const <String, WidgetBuilder>{}
-  // Values: {'/': (context) => Home(), '/about': (context) => About()}
   routes: const <String, WidgetBuilder>{},
 
   // 5. initialRoute
   // Type: String?
-  // Default: null (uses '/')
+  // Default: null
   initialRoute: null,
 
   // 6. onGenerateRoute
@@ -114,31 +205,29 @@ WidgetsApp(
   // Default: null
   onGenerateRoute: null,
 
-  // 7. onUnknownRoute
+  // 7. onGenerateInitialRoutes
+  // Type: InitialRouteListFactory?
+  // Default: Navigator.defaultGenerateInitialRoutes
+  onGenerateInitialRoutes: Navigator.defaultGenerateInitialRoutes,
+
+  // 8. onUnknownRoute
   // Type: RouteFactory?
   // Default: null
   onUnknownRoute: null,
 
-  // 8. onGenerateInitialRoutes
-  // Type: InitialRouteListFactory?
-  // Default: null
-  onGenerateInitialRoutes: null,
-
   // 9. navigatorObservers
-  // Type: List<NavigatorObserver>?
+  // Type: List<NavigatorObserver>
   // Default: const <NavigatorObserver>[]
   navigatorObservers: const <NavigatorObserver>[],
 
   // 10. builder
   // Type: TransitionBuilder?
   // Default: null
-  // Values: (context, child) => Widget
   builder: null,
 
   // 11. title
   // Type: String
   // Default: ''
-  // Values: Any String
   title: '',
 
   // 12. onGenerateTitle
@@ -147,10 +236,9 @@ WidgetsApp(
   onGenerateTitle: null,
 
   // 13. color
-  // Type: Color?
-  // Default: null
-  // Values: Any Color (e.g., Color(0xFFFFFFFF))
-  color: null,
+  // Type: Color
+  // Required
+  color: Colors.teal,
 
   // 14. locale
   // Type: Locale?
@@ -180,7 +268,6 @@ WidgetsApp(
   // 19. showPerformanceOverlay
   // Type: bool
   // Default: false
-  // Values: true, false
   showPerformanceOverlay: false,
 
   // 20. checkerboardRasterCacheImages
@@ -198,18 +285,18 @@ WidgetsApp(
   // Default: false
   showSemanticsDebugger: false,
 
-  // 23. debugShowCheckedModeBanner
+  // 23. debugShowWidgetInspector
+  // Type: bool
+  // Default: false
+  debugShowWidgetInspector: false,
+
+  // 24. debugShowCheckedModeBanner
   // Type: bool
   // Default: true
   debugShowCheckedModeBanner: true,
 
-  // 24. inspectorSelectButtonBuilder
-  // Type: InspectorSelectButtonBuilder?
-  // Default: null
-  inspectorSelectButtonBuilder: null,
-
   // 25. shortcuts
-  // Type: Map<LogicalKeySet, Intent>?
+  // Type: Map<ShortcutActivator, Intent>?
   // Default: null
   shortcuts: null,
 
@@ -222,118 +309,247 @@ WidgetsApp(
   // Type: String?
   // Default: null
   restorationScopeId: null,
-
-  // 28. useInheritedMediaQuery
-  // Type: bool
-  // Default: false
-  useInheritedMediaQuery: false,
 );
 
 
-================================================================================
-🇧🇩 4. NAVIGATOR – ALL MAIN PROPERTIES WITH DEFAULT VALUES
-================================================================================
+📌 WidgetsApp-এর গুরুত্বপূর্ণ Methods:
 
-Navigator(
-  // 1. key
-  // Type: GlobalKey<NavigatorState>?
-  // Default: null
-  key: null,
+   - createState()
+       WidgetsApp-এর State তৈরি করে।
 
-  // 2. pages
-  // Type: List<Page<dynamic>>
-  // Default: const <Page<dynamic>>[]
-  pages: const <Page<dynamic>>[],
+   - createElement()
+       Widget-এর Element তৈরি করে।
 
-  // 3. onDidRemovePage
-  // Type: void Function(Page<Object?> page)?
-  // Default: null
-  // কাজ: একটি Page Navigator থেকে remove হলে notification দেয়।
-  onDidRemovePage: null,
+   - toDiagnosticsNode()
+       Debugging-এর জন্য diagnostic information তৈরি করে।
 
-  // 4. initialRoute
-  // Type: String?
-  // Default: null
-  initialRoute: null,
+   - toString()
+       Widget-এর String representation return করে।
 
-  // 5. onGenerateRoute
-  // Type: RouteFactory?
-  // Default: null
-  onGenerateRoute: null,
-
-  // 6. onUnknownRoute
-  // Type: RouteFactory?
-  // Default: null
-  onUnknownRoute: null,
-
-  // 7. observers
-  // Type: List<NavigatorObserver>?
-  // Default: const <NavigatorObserver>[]
-  observers: const <NavigatorObserver>[],
-
-  // 8. restorationScopeId
-  // Type: String?
-  // Default: null
-  restorationScopeId: null,
-);
+   Note:
+       এগুলো Widget base class-এর inherited API।
 
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 05. RELATED API REFERENCE
 ================================================================================
 
-📌 A. Basic WidgetsApp with builder
+📌 A. TransitionBuilder
+
+   Syntax:
+
+   Widget Function(BuildContext context, Widget? child)
+
+   কাজ:
+       - WidgetsApp-এর builder callback-এর type।
+       - BuildContext এবং nullable child গ্রহণ করে।
+       - একটি Widget return করে।
+
+📌 B. WidgetBuilder
+
+   Syntax:
+
+   Widget Function(BuildContext context)
+
+   কাজ:
+       - Route তৈরি করার সময় widget return করে।
+       - routes property-তে ব্যবহার করা হয়।
+
+📌 C. RouteFactory
+
+   Syntax:
+
+   Route<dynamic>? Function(RouteSettings settings)
+
+   কাজ:
+       - Route তৈরি করার জন্য callback।
+       - onGenerateRoute এবং onUnknownRoute-এ ব্যবহার করা হয়।
+
+📌 D. Navigator
+
+   কাজ:
+       - Application-এর route এবং page navigation পরিচালনা করে।
+
+   গুরুত্বপূর্ণ Properties:
+       - key
+       - pages
+       - onDidRemovePage
+       - initialRoute
+       - onGenerateRoute
+       - onUnknownRoute
+       - observers
+       - restorationScopeId
+
+📌 E. Locale
+
+   কাজ:
+       - Application-এর ভাষা ও অঞ্চল নির্ধারণে ব্যবহৃত হয়।
+
+   Example:
+
+   const Locale('bn', 'BD')
+
+   এখানে:
+       - bn = বাংলা ভাষা
+       - BD = বাংলাদেশ
+
+📌 F. LocalizationsDelegate
+
+   কাজ:
+       - Application-এর localization resource load করতে ব্যবহৃত হয়।
+
+📌 G. NavigatorObserver
+
+   কাজ:
+       - Navigator-এর route পরিবর্তন পর্যবেক্ষণ করে।
+
+📌 H. ShortcutActivator
+
+   কাজ:
+       - Keyboard shortcut নির্ধারণ করতে ব্যবহৃত হয়।
+
+📌 I. Intent
+
+   কাজ:
+       - Keyboard বা অন্য input action-এর উদ্দেশ্য প্রকাশ করে।
+
+📌 J. Action
+
+   কাজ:
+       - Intent-এর বিপরীতে নির্দিষ্ট কাজ সম্পাদন করে।
+
+
+================================================================================
+🇧🇩 06. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. WidgetsApp with Home
 
 WidgetsApp(
-  color: Colors.white,
-  builder: (context, child) => const Center(child: Text('Hello')),
-);
-
-📌 B. WidgetsApp with routes
-
-WidgetsApp(
-  color: Colors.white,
-  initialRoute: '/',
-  routes: {
-    '/': (context) => const Text('Home'),
-    '/about': (context) => const Text('About'),
-  },
-);
-
-📌 C. WidgetsApp with home
-
-WidgetsApp(
-  color: Colors.white,
-  home: const Scaffold(
-    body: Center(child: Text('Home Page')),
+  color: Colors.teal,
+  home: const Center(
+    child: Text('Home Page'),
   ),
 );
 
-📌 D. WidgetsApp with debugShowCheckedModeBanner false
+
+📌 B. WidgetsApp with Routes
 
 WidgetsApp(
-  color: Colors.white,
-  debugShowCheckedModeBanner: false,
-  builder: (context, child) => const Center(child: Text('No Banner')),
+  color: Colors.teal,
+  initialRoute: '/',
+  routes: {
+    '/': (context) => const Center(
+          child: Text('Home Page'),
+        ),
+    '/about': (context) => const Center(
+          child: Text('About Page'),
+        ),
+  },
 );
 
-📌 G. Important Related Widgets:
+
+📌 C. WidgetsApp with Builder
+
+WidgetsApp(
+  color: Colors.teal,
+  builder: (context, child) {
+    return const Directionality(
+      textDirection: TextDirection.ltr,
+      child: Center(
+        child: Text('WidgetsApp Builder'),
+      ),
+    );
+  },
+);
+
+
+📌 D. WidgetsApp with Bangla Locale
+
+WidgetsApp(
+  color: Colors.teal,
+  locale: const Locale('bn', 'BD'),
+  supportedLocales: const [
+    Locale('en', 'US'),
+    Locale('bn', 'BD'),
+  ],
+  builder: (context, child) {
+    return child ?? const SizedBox.shrink();
+  },
+);
+
+
+📌 E. Hide Debug Banner
+
+WidgetsApp(
+  color: Colors.teal,
+  debugShowCheckedModeBanner: false,
+  home: const Center(
+    child: Text('No Debug Banner'),
+  ),
+);
+
+
+================================================================================
+🇧🇩 07. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+📌 Application Widgets:
    - WidgetsApp
    - MaterialApp
    - CupertinoApp
-   - Navigator
-   - Scaffold
-   - MediaQuery
-   - Directionality
 
-📌 H. Practice Tasks:
-   1. Create a minimal WidgetsApp with color and builder.
-   2. Add two routes and navigate between them.
-   3. Set debugShowCheckedModeBanner to false.
-   4. Use initialRoute to start on a specific page.
-   5. Wrap a Scaffold inside builder.
-   6. Compare WidgetsApp vs MaterialApp (Material adds theme + Material components).
-   7. Set supportedLocales and locale for Bangla.
+📌 Navigation:
+   - Navigator
+   - NavigatorState
+   - NavigatorObserver
+   - Route
+   - RouteSettings
+   - Page
+
+📌 Localization:
+   - Locale
+   - Localizations
+   - LocalizationsDelegate
+
+📌 Core Widgets:
+   - Widget
+   - StatelessWidget
+   - StatefulWidget
+   - Directionality
+   - MediaQuery
+   - Builder
+
+📌 Keyboard:
+   - Shortcuts
+   - Actions
+   - Intent
+   - Action
+
+
+================================================================================
+🇧🇩 08. PRACTICE TASKS
+================================================================================
+
+1. একটি সাধারণ WidgetsApp তৈরি করো।
+
+2. WidgetsApp-এর color property-তে Colors.teal ব্যবহার করো।
+
+3. builder ব্যবহার করে Center-এর মধ্যে Text প্রদর্শন করো।
+
+4. home property ব্যবহার করে একটি Home Page তৈরি করো।
+
+5. routes ব্যবহার করে দুটি route তৈরি করো।
+
+6. initialRoute ব্যবহার করে নির্দিষ্ট route থেকে application শুরু করো।
+
+7. debugShowCheckedModeBanner false করে পরীক্ষা করো।
+
+8. supportedLocales-এ English এবং Bangla যোগ করো।
+
+9. WidgetsApp ও MaterialApp-এর মধ্যে পার্থক্য লেখো।
+
+10. builder-এর child parameter ব্যবহার করে Navigator-এর UI সংরক্ষণ করো।
 
 ================================================================================
 */
