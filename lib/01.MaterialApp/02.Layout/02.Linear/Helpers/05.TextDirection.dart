@@ -14,11 +14,11 @@ class TextDirectionPracticeApp extends StatelessWidget {
   Widget _buildRow() {
     return Row(
       children: [
-        Container(width: 60, height: 60, color: Colors.deepPurple),
+        Container(width: 60, height: 60, color: Colors.teal),
         const SizedBox(width: 10),
-        Container(width: 60, height: 60, color: Colors.orange),
+        Container(width: 60, height: 60, color: Colors.teal),
         const SizedBox(width: 10),
-        Container(width: 60, height: 60, color: Colors.green),
+        Container(width: 60, height: 60, color: Colors.teal),
       ],
     );
   }
