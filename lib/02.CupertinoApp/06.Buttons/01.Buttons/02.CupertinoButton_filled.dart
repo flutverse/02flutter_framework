@@ -1,38 +1,47 @@
 // File: 02.CupertinoButton_filled.dart
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+
 void main() => runApp(const FilledButtonApp());
+
 class FilledButtonApp extends StatelessWidget {
   const FilledButtonApp({super.key});
   @override
   Widget build(BuildContext context) => const CupertinoApp(
     debugShowCheckedModeBanner: false,
-    theme: const CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
-    home: FilledButtonPage());
+    theme: CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
+    home: FilledButtonPage(),
+  );
 }
+
 class FilledButtonPage extends StatelessWidget {
   const FilledButtonPage({super.key});
   @override
   Widget build(BuildContext context) => CupertinoPageScaffold(
     navigationBar: const CupertinoNavigationBar(middle: Text('Filled Button')),
-    child: SafeArea(child: Center(
-      child: CupertinoButton.filled(
-        onPressed: () => showCupertinoDialog<void>(
-          context: context,
-          builder: (dialogContext) => CupertinoAlertDialog(
-            title: const Text('Saved'),
-            content: const Text('The filled button was pressed.'),
-            actions: [CupertinoDialogAction(
-              onPressed: () => Navigator.pop(dialogContext),
-              child: const Text('OK'))],
+    child: SafeArea(
+      child: Center(
+        child: CupertinoButton.filled(
+          onPressed: () => showCupertinoDialog<void>(
+            context: context,
+            builder: (dialogContext) => CupertinoAlertDialog(
+              title: const Text('Saved'),
+              content: const Text('The filled button was pressed.'),
+              actions: [
+                CupertinoDialogAction(
+                  onPressed: () => Navigator.pop(dialogContext),
+                  child: const Text('OK'),
+                ),
+              ],
+            ),
           ),
+          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
+          minimumSize: const Size(44, 44),
+          pressedOpacity: 0.7,
+          borderRadius: BorderRadius.circular(12),
+          child: const Text('Save'),
         ),
-        padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
-        minSize: 44,
-        pressedOpacity: 0.7,
-        borderRadius: BorderRadius.circular(12),
-        child: const Text('Save'),
       ),
-    )),
+    ),
   );
 }
 /*

@@ -1,5 +1,5 @@
 // File: 02.Switch.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 void main() => runApp(const MaterialSwitchApp());
 class MaterialSwitchApp extends StatelessWidget {
   const MaterialSwitchApp({super.key});

@@ -1,5 +1,5 @@
 // File: 02.Page_Background_Decor.dart
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 void main() => runApp(const RootApp());
 

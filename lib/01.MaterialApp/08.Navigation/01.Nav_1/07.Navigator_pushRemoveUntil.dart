@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const PushAndRemoveUntilLessonApp());
 
@@ -24,7 +24,7 @@ class PushAndRemoveUntilHomePage extends StatelessWidget {
             onPressed: () {
               Navigator.of(context).pushAndRemoveUntil<void>(
                 MaterialPageRoute<void>(
-                  builder: (_) => const Scaffold(
+                  builder: (_) =>  Scaffold(
                     appBar: AppBar(title: Text('New root flow page')),
                     body: Center(
                       child: Text('Previous routes above the first route were removed.'),

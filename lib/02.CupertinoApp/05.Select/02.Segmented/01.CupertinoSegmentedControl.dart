@@ -1,12 +1,12 @@
 // File: 01.CupertinoSegmentedControl.dart
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 void main() => runApp(const SegmentedApp());
 class SegmentedApp extends StatelessWidget {
   const SegmentedApp({super.key});
   @override
   Widget build(BuildContext context) => const CupertinoApp(
     debugShowCheckedModeBanner: false,
-    theme: const CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
+    theme: CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
     home: SegmentedPage());
 }
 class SegmentedPage extends StatefulWidget {
@@ -33,7 +33,7 @@ class _SegmentedPageState extends State<SegmentedPage> {
           padding: const EdgeInsets.symmetric(horizontal: 8),
         ),
         const SizedBox(height: 20),
-        Text('Selected period: ' + _period),
+        Text('Selected period: $_period'),
       ]),
     ))),
   );

@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /*
 ================================================================================
@@ -31,7 +31,7 @@ class SweepGradientPracticeApp extends StatelessWidget {
                   Color(0xFF80CBC4),
                   Color(0xFF009688),
                   Color(0xFF00695C),
-                  Colors.teal.shade200,
+                  Colors.teal,
                 ],
                 stops: [0.0, 0.33, 0.66, 1.0],
                 center: Alignment.center,

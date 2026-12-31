@@ -1,5 +1,5 @@
 // File: 03.Slider.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 void main() => runApp(const MaterialSliderApp());
 class MaterialSliderApp extends StatelessWidget {
   const MaterialSliderApp({super.key});
@@ -21,13 +21,13 @@ class _MaterialSliderPageState extends State<MaterialSliderPage> {
     body: Center(child: Padding(
       padding: const EdgeInsets.all(24),
       child: Column(mainAxisSize: MainAxisSize.min, children: [
-        Text('Value: ' + (_value * 100).round().toString() + '%'),
+        Text('Value: ${(_value * 100).round()}%'),
         Slider(
           value: _value,
           min: 0,
           max: 1,
           divisions: 10,
-          label: (_value * 100).round().toString() + '%',
+          label: '${(_value * 100).round()}%',
           activeColor: Colors.teal,
           onChanged: (value) => setState(() => _value = value),
         ),

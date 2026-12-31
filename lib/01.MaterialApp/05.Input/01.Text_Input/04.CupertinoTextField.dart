@@ -1,5 +1,4 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/services.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 void main() => runApp(const CupertinoTextFieldPracticeApp());
 

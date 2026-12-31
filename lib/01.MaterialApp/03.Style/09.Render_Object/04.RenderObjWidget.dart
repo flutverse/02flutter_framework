@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /*
 ================================================================================
@@ -76,12 +76,10 @@ class SolidBoxWidget extends LeafRenderObjectWidget {
 
 class RenderSolidBox extends RenderBox {
   RenderSolidBox({
-    required Color color,
-    required double width,
-    required double height,
-  })  : _color = color,
-        _width = width,
-        _height = height;
+    required this._color,
+    required this._width,
+    required this._height,
+  });
 
   Color _color;
   double _width;

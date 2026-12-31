@@ -1,5 +1,5 @@
 // File: 03.CupertinoSliverRefreshControl.dart
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 void main() => runApp(const RootApp());
 
@@ -9,7 +9,7 @@ class RootApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => const CupertinoApp(
         debugShowCheckedModeBanner: false,
-        theme: const CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
+        theme: CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
         home: RefreshPage(),
       );
 }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(const MyApp());
@@ -67,7 +67,7 @@ platform-adaptive modal dialog দেখানো হয়েছে।
 
 1. Import
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Material এবং adaptive dialog API ব্যবহারের জন্য Material library import করা হয়েছে।
 

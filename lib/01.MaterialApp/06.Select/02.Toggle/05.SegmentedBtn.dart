@@ -1,5 +1,5 @@
 // File: 05.SegmentedBtn.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 enum ViewMode { list, grid, compact }
 void main() => runApp(const SegmentedBtnApp());
 class SegmentedBtnApp extends StatelessWidget {
@@ -35,7 +35,7 @@ class _SegmentedBtnPageState extends State<SegmentedBtnPage> {
         showSelectedIcon: true,
       ),
       const SizedBox(height: 20),
-      Text('Selected: ' + _selected.first.name),
+      Text('Selected: ${_selected.first.name}'),
     ])),
   );
 }

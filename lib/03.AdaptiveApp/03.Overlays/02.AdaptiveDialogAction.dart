@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(const MyApp());
@@ -75,7 +75,7 @@ class MyApp extends StatelessWidget {
 
 1. Import
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Material এবং adaptive dialog সম্পর্কিত API ব্যবহারের জন্য।
 

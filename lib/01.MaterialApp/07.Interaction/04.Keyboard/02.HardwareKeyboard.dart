@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
 
 void main() => runApp(const HardwareKeyboardLessonApp());
 
@@ -7,10 +8,10 @@ class HardwareKeyboardLessonApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        theme: ThemeData(colorSchemeSeed: Colors.teal),
-        debugShowCheckedModeBanner: false,
-        home: HardwareKeyboardLessonPage(),
-      );
+    theme: ThemeData(colorSchemeSeed: Colors.teal),
+    debugShowCheckedModeBanner: false,
+    home: HardwareKeyboardLessonPage(),
+  );
 }
 
 class HardwareKeyboardLessonPage extends StatefulWidget {
@@ -57,7 +58,9 @@ class _HardwareKeyboardLessonPageState
               children: [
                 Text(_lastKey),
                 const SizedBox(height: 12),
-                Text('Currently pressed: ${pressedKeys.isEmpty ? 'None' : pressedKeys}'),
+                Text(
+                  'Currently pressed: ${pressedKeys.isEmpty ? 'None' : pressedKeys}',
+                ),
                 const SizedBox(height: 12),
                 OutlinedButton(
                   onPressed: _focusNode.requestFocus,

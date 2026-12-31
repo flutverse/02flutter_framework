@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/foundation.dart';
 
 /*
@@ -62,11 +62,11 @@ class AndroidHomePage extends StatelessWidget {
 🇧🇩 02. CODE BREAKDOWN
 ================================================================================
 
-1. import 'package:flutter/material.dart';
+1. import 'package:material_ui/material_ui.dart';
 
    - Material Design-এর Widget এবং API ব্যবহার করার জন্য।
 
-2. import 'package:flutter/cupertino.dart';
+2. import 'package:cupertino_ui/cupertino_ui.dart';
 
    - Cupertino Design-এর Widget এবং API ব্যবহার করার জন্য।
 

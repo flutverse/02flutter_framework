@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /*
 ================================================================================
@@ -70,10 +70,9 @@ class CircleRenderWidget extends LeafRenderObjectWidget {
 
 class RenderCircle extends RenderBox {
   RenderCircle({
-    required Color color,
-    required double diameter,
-  })  : _color = color,
-        _diameter = diameter;
+    required this._color,
+    required this._diameter,
+  });
 
   Color _color;
   double _diameter;

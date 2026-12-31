@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter/rendering.dart';
 
 /*
 ================================================================================
@@ -46,10 +47,7 @@ class BorderBoxWidget extends SingleChildRenderObjectWidget {
 
   @override
   RenderObject createRenderObject(BuildContext context) {
-    return RenderBorderBox(
-      color: color,
-      borderWidth: borderWidth,
-    );
+    return RenderBorderBox(color: color, borderWidth: borderWidth);
   }
 
   @override
@@ -64,11 +62,7 @@ class BorderBoxWidget extends SingleChildRenderObjectWidget {
 }
 
 class RenderBorderBox extends RenderProxyBox {
-  RenderBorderBox({
-    required Color color,
-    required double borderWidth,
-  })  : _color = color,
-        _borderWidth = borderWidth;
+  RenderBorderBox({required this._color, required this._borderWidth});
 
   Color _color;
   double _borderWidth;

@@ -1,12 +1,12 @@
 // File: 01.CupertinoPageRoute.dart
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 void main() => runApp(const PageRouteApp());
 class PageRouteApp extends StatelessWidget {
   const PageRouteApp({super.key});
   @override
   Widget build(BuildContext context) => const CupertinoApp(
     debugShowCheckedModeBanner: false,
-    theme: const CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
+    theme: CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
     home: RouteHomePage());
 }
 class RouteHomePage extends StatelessWidget {

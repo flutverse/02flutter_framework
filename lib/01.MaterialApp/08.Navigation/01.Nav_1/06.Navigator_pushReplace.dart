@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const PushReplacementLessonApp());
 
@@ -23,7 +23,7 @@ class PushReplacementHomePage extends StatelessWidget {
           child: ElevatedButton(
             onPressed: () => Navigator.of(context).pushReplacement(
               MaterialPageRoute<void>(
-                builder: (_) => const Scaffold(
+                builder: (_) =>  Scaffold(
                   appBar: AppBar(title: Text('Replacement page')),
                   body: Center(child: Text('The previous route was replaced.')),
                 ),

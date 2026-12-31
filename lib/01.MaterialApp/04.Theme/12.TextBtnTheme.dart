@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const TextButtonThemePracticeApp());
 
@@ -28,7 +28,7 @@ class TextButtonThemePracticeApp extends StatelessWidget {
       ),
       home: Scaffold(
         appBar: AppBar(title: const Text('TextButtonTheme Practice')),
-        body: const Center(
+        body:  Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [

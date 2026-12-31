@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(const MyApp());
@@ -33,7 +33,7 @@ class _MyAppState extends State<MyApp> {
             title: const Text('Adaptive Sync'),
             subtitle: const Text('Enable or disable synchronization'),
             secondary: const Icon(Icons.sync),
-            activeColor: Colors.teal,
+            activeThumbColor: Colors.teal,
             selected: isEnabled,
           ),
         ),

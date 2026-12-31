@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(const MyApp());
@@ -55,7 +55,7 @@ class MyApp extends StatelessWidget {
    - Dart-এর Input/Output library import করে।
    - Platform class এই library-তে সংজ্ঞায়িত।
 
-2. import 'package:flutter/material.dart';
+2. import 'package:material_ui/material_ui.dart';
 
    - Flutter Material Design widgets ব্যবহার করার জন্য।
 

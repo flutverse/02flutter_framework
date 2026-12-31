@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /*
 ================================================================================
@@ -78,12 +78,10 @@ class ColoredBoxRenderWidget extends LeafRenderObjectWidget {
 
 class RenderColoredBox extends RenderBox {
   RenderColoredBox({
-    required Color color,
-    required double width,
-    required double height,
-  })  : _color = color,
-        _width = width,
-        _height = height;
+    required this._color,
+    required this._width,
+    required this._height,
+  });
 
   Color _color;
   double _width;

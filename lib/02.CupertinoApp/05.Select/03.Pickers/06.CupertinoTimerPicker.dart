@@ -1,5 +1,5 @@
 // File: 06.CupertinoTimerPicker.dart
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 void main() => runApp(const TimerPickerApp());
 class TimerPickerApp extends StatelessWidget {
   const TimerPickerApp({super.key});
@@ -19,8 +19,7 @@ class _TimerPickerPageState extends State<TimerPickerPage> {
   Widget build(BuildContext context) => CupertinoPageScaffold(
     navigationBar: const CupertinoNavigationBar(middle: Text('Timer Picker')),
     child: SafeArea(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-      Text('Duration: ' + _duration.inMinutes.toString() + ' min ' +
-        (_duration.inSeconds % 60).toString() + ' sec'),
+      Text('Duration: ${_duration.inMinutes} min ${_duration.inSeconds % 60} sec'),
       CupertinoTimerPicker(
         mode: CupertinoTimerPickerMode.hms,
         initialTimerDuration: _duration,

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /*
 ================================================================================
@@ -24,7 +24,7 @@ class IntrinsicWidthPracticeApp extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: const [
                 ColoredBox(
-                  color: const Color(0xFF00695C),
+                  color: Color(0xFF00695C),
                   child: Padding(
                     padding: EdgeInsets.all(8),
                     child: Text(
@@ -44,7 +44,7 @@ class IntrinsicWidthPracticeApp extends StatelessWidget {
                   ),
                 ),
                 ColoredBox(
-                  color: const Color(0xFF80CBC4),
+                  color: Color(0xFF80CBC4),
                   child: Padding(
                     padding: EdgeInsets.all(8),
                     child: Text('Width'),

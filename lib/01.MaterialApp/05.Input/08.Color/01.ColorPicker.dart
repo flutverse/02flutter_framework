@@ -1,5 +1,5 @@
 import 'package:flex_color_picker/flex_color_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const ColorPickerPracticeApp());
 
@@ -20,7 +20,8 @@ class ColorPickerPracticePage extends StatefulWidget {
   const ColorPickerPracticePage({super.key});
 
   @override
-  State<ColorPickerPracticePage> createState() => _ColorPickerPracticePageState();
+  State<ColorPickerPracticePage> createState() =>
+      _ColorPickerPracticePageState();
 }
 
 class _ColorPickerPracticePageState extends State<ColorPickerPracticePage> {
@@ -43,7 +44,8 @@ class _ColorPickerPracticePageState extends State<ColorPickerPracticePage> {
             child: Text(
               'Selected color',
               style: TextStyle(
-                color: ThemeData.estimateBrightnessForColor(_selectedColor) ==
+                color:
+                    ThemeData.estimateBrightnessForColor(_selectedColor) ==
                         Brightness.dark
                     ? Colors.white
                     : Colors.black,
@@ -86,7 +88,7 @@ class _ColorPickerPracticePageState extends State<ColorPickerPracticePage> {
                 },
               ).showPickerDialog(context);
 
-              if (!mounted) return;
+              if (!context.mounted) return;
 
               if (confirmed) {
                 ScaffoldMessenger.of(context).showSnackBar(

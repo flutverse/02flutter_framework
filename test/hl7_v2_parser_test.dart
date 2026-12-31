@@ -31,7 +31,7 @@ class Hl7V2Parser {
     };
     final pid = fields['PID']!;
     final obx = fields['OBX']!;
-    final name = obx.length > 4 ? obx[4].split('^') : const <String>[];
+    final name = obx.length > 3 ? obx[3].split('^') : const <String>[];
     final patientName = pid.length > 5 ? pid[5].split('^').join(' ') : '';
     return [
       Hl7V2Result(

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /*
 ================================================================================
@@ -33,7 +33,7 @@ class DefaultTextStylePracticeApp extends StatelessWidget {
                 const Text('Second Text'),
                 const Text(
                   'Custom Dark Teal Text',
-                  style: TextStyle(color: Colors.teal.shade900),
+                  style: TextStyle(color: Colors.amber),
                 ),
               ],
             ),

@@ -1,38 +1,47 @@
 // File: 03.CupertinoButton_tinted.dart
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+
 void main() => runApp(const TintedButtonApp());
+
 class TintedButtonApp extends StatelessWidget {
   const TintedButtonApp({super.key});
   @override
   Widget build(BuildContext context) => const CupertinoApp(
     debugShowCheckedModeBanner: false,
-    theme: const CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
-    home: TintedButtonPage());
+    theme: CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
+    home: TintedButtonPage(),
+  );
 }
+
 class TintedButtonPage extends StatelessWidget {
   const TintedButtonPage({super.key});
   @override
   Widget build(BuildContext context) => CupertinoPageScaffold(
     navigationBar: const CupertinoNavigationBar(middle: Text('Tinted Button')),
-    child: SafeArea(child: Center(
-      child: CupertinoButton.tinted(
-        onPressed: () => showCupertinoDialog<void>(
-          context: context,
-          builder: (dialogContext) => CupertinoAlertDialog(
-            title: const Text('Action'),
-            content: const Text('Tinted button pressed.'),
-            actions: [CupertinoDialogAction(
-              onPressed: () => Navigator.pop(dialogContext),
-              child: const Text('Close'))],
+    child: SafeArea(
+      child: Center(
+        child: CupertinoButton.tinted(
+          onPressed: () => showCupertinoDialog<void>(
+            context: context,
+            builder: (dialogContext) => CupertinoAlertDialog(
+              title: const Text('Action'),
+              content: const Text('Tinted button pressed.'),
+              actions: [
+                CupertinoDialogAction(
+                  onPressed: () => Navigator.pop(dialogContext),
+                  child: const Text('Close'),
+                ),
+              ],
+            ),
           ),
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+          minimumSize: const Size(44, 44),
+          pressedOpacity: 0.75,
+          borderRadius: BorderRadius.circular(14),
+          child: const Text('Learn more'),
         ),
-        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-        minSize: 44,
-        pressedOpacity: 0.75,
-        borderRadius: BorderRadius.circular(14),
-        child: const Text('Learn more'),
       ),
-    )),
+    ),
   );
 }
 /*

@@ -1,19 +1,19 @@
 // File: 02.Nested_CupertinoTabView_Routing.dart
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 void main() => runApp(const NestedTabsApp());
 class NestedTabsApp extends StatelessWidget {
   const NestedTabsApp({super.key});
   @override
   Widget build(BuildContext context) => const CupertinoApp(
     debugShowCheckedModeBanner: false,
-    theme: const CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
+    theme: CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
     home: NestedTabsPage());
 }
 class NestedTabsPage extends StatelessWidget {
   const NestedTabsPage({super.key});
   @override
   Widget build(BuildContext context) => CupertinoTabScaffold(
-    tabBar: const CupertinoTabBar(items: [
+    tabBar:  CupertinoTabBar(items: [
       BottomNavigationBarItem(icon: Icon(CupertinoIcons.house), label: 'Home'),
       BottomNavigationBarItem(icon: Icon(CupertinoIcons.star_fill), label: 'Favorites'),
     ]),
@@ -41,7 +41,7 @@ class DetailPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => CupertinoPageScaffold(
     navigationBar: const CupertinoNavigationBar(middle: Text('Detail')),
-    child: Center(child: Text('Detail inside tab ' + tabIndex.toString())),
+    child: Center(child: Text('Detail inside tab $tabIndex')),
   );
 }
 /*

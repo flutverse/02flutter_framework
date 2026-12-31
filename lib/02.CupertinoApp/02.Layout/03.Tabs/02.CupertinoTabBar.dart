@@ -1,5 +1,5 @@
 // File: 02.CupertinoTabBar.dart
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 void main() => runApp(const RootApp());
 

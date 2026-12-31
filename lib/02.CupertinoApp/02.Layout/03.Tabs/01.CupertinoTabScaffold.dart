@@ -1,5 +1,5 @@
 // File: 01.CupertinoTabScaffold.dart
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 void main() => runApp(const RootApp());
 
@@ -7,7 +7,7 @@ class RootApp extends StatelessWidget {
   const RootApp({super.key});
 
   @override
-  Widget build(BuildContext context) => const CupertinoApp(
+  Widget build(BuildContext context) =>  CupertinoApp(
         debugShowCheckedModeBanner: false,
         theme: CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
         home: CupertinoTabScaffold(

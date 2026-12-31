@@ -1,12 +1,12 @@
 // File: 02.CupertinoSlidingSegmentedControl.dart
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 void main() => runApp(const SlidingSegmentedApp());
 class SlidingSegmentedApp extends StatelessWidget {
   const SlidingSegmentedApp({super.key});
   @override
   Widget build(BuildContext context) => const CupertinoApp(
     debugShowCheckedModeBanner: false,
-    theme: const CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
+    theme: CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
     home: SlidingSegmentedPage());
 }
 class SlidingSegmentedPage extends StatefulWidget {
@@ -33,7 +33,7 @@ class _SlidingSegmentedPageState extends State<SlidingSegmentedPage> {
           padding: const EdgeInsets.all(3),
         ),
         const SizedBox(height: 20),
-        Text('Selected: ' + ['News', 'Trending', 'Saved'][_selected]),
+        Text('Selected: ${['News', 'Trending', 'Saved'][_selected]}'),
       ]),
     ))),
   );

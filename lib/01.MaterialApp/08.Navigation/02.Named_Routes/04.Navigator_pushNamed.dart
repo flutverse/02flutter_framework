@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const PushNamedLessonApp());
 
@@ -36,7 +36,7 @@ class PushNamedDetailsPage extends StatelessWidget {
   const PushNamedDetailsPage({super.key});
 
   @override
-  Widget build(BuildContext context) => const Scaffold(
+  Widget build(BuildContext context) =>  Scaffold(
         appBar: AppBar(title: Text('Details')),
         body: Center(child: Text('Opened with pushNamed')),
       );

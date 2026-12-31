@@ -1,5 +1,5 @@
 // File: 04.CupertinoDatePicker_time.dart
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 void main() => runApp(const TimeOnlyApp());
 class TimeOnlyApp extends StatelessWidget {
   const TimeOnlyApp({super.key});
@@ -19,8 +19,7 @@ class _TimeOnlyPageState extends State<TimeOnlyPage> {
   Widget build(BuildContext context) => CupertinoPageScaffold(
     navigationBar: const CupertinoNavigationBar(middle: Text('Time Picker')),
     child: SafeArea(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-      Text('Selected time: ' + _selected.hour.toString().padLeft(2, '0') +
-        ':' + _selected.minute.toString().padLeft(2, '0')),
+      Text('Selected time: ${_selected.hour.toString().padLeft(2, '0')}:${_selected.minute.toString().padLeft(2, '0')}'),
       SizedBox(
         height: 200,
         child: CupertinoDatePicker(

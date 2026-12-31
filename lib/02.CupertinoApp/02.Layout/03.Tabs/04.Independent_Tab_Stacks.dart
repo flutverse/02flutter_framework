@@ -1,5 +1,5 @@
 // File: 04.Independent_Tab_Stacks.dart
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 void main() => runApp(const RootApp());
 
@@ -7,7 +7,7 @@ class RootApp extends StatelessWidget {
   const RootApp({super.key});
 
   @override
-  Widget build(BuildContext context) => const CupertinoApp(
+  Widget build(BuildContext context) =>  CupertinoApp(
         debugShowCheckedModeBanner: false,
         theme: CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
         home: IndependentTabsPage(),
@@ -39,7 +39,7 @@ class _IndependentTabsPageState extends State<IndependentTabsPage> {
   @override
   Widget build(BuildContext context) => CupertinoTabScaffold(
         controller: _tabController,
-        tabBar: const CupertinoTabBar(
+        tabBar:  CupertinoTabBar(
           items: [
             BottomNavigationBarItem(
               icon: Icon(CupertinoIcons.house),

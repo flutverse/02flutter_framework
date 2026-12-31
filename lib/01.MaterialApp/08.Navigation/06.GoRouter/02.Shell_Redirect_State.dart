@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 final ValueNotifier<bool> _signedIn = ValueNotifier<bool>(false);
@@ -121,7 +121,7 @@ class ShellSettingsPage extends StatelessWidget {
   const ShellSettingsPage({super.key});
 
   @override
-  Widget build(BuildContext context) => const Scaffold(
+  Widget build(BuildContext context) =>  Scaffold(
         appBar: AppBar(title: Text('Shell Settings')),
         body: Center(child: Text('This tab keeps its own navigation branch.')),
       );

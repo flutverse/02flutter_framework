@@ -1,7 +1,5 @@
-import 'dart:typed_data';
-
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const FilePickerPracticeApp());
 
@@ -68,9 +66,9 @@ class _FilePickerPracticePageState extends State<FilePickerPracticePage> {
     } catch (error) {
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Could not read file: $error')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Could not read file: $error')));
     }
   }
 
@@ -116,7 +114,7 @@ class _FilePickerPracticePageState extends State<FilePickerPracticePage> {
                           title: Text(file.name),
                           subtitle: Text(
                             '${file.extension ?? 'Unknown type'} • '
-                            length == null ? 'Size unavailable' : '$length bytes',
+                            '${length == null ? 'Size unavailable' : '$length bytes'}',
                           ),
                           trailing: IconButton(
                             tooltip: 'Read file',

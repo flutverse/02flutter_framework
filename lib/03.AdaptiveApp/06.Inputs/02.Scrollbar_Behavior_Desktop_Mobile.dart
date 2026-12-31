@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const RootApp());
 
@@ -78,7 +78,7 @@ class ScrollbarBehaviorPage extends StatelessWidget {
 1. Import
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 - foundation.dart থেকে defaultTargetPlatform ব্যবহার করা হয়েছে।
 - material.dart থেকে Material UI এবং Scrollbar API ব্যবহার করা হয়েছে।

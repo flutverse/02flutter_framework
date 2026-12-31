@@ -1,6 +1,5 @@
 // File: 01.CupertinoIcons.dart
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart' show Icon;
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 void main() => runApp(const CupertinoIconApp());
 

@@ -1,6 +1,5 @@
 // File: 01.CupertinoPageScaffold.dart
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 void main() => runApp(const RootApp());
 

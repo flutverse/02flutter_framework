@@ -1,12 +1,12 @@
 // File: 01.CupertinoButton.dart
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 void main() => runApp(const ButtonApp());
 class ButtonApp extends StatelessWidget {
   const ButtonApp({super.key});
   @override
   Widget build(BuildContext context) => const CupertinoApp(
     debugShowCheckedModeBanner: false,
-    theme: const CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
+    theme: CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
     home: ButtonPage());
 }
 class ButtonPage extends StatelessWidget {
@@ -33,8 +33,7 @@ class ButtonPage extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
         color: CupertinoColors.systemTeal,
         disabledColor: CupertinoColors.systemGrey3,
-        minSize: 44,
-        pressedOpacity: 0.6,
+        pressedOpacity: 0.6, minimumSize: Size(44, 44),
         borderRadius: BorderRadius.circular(12),
         child: const Text('Publish'),
       ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /*
 ================================================================================
@@ -81,7 +81,7 @@ class SelectableTextPracticeApp extends StatelessWidget {
 📌 মনে রাখবে:
 SelectableText একটি StatefulWidget। এটি নিজেই selection state পরিচালনা করে।
 ================================================================================
-*/
+
 🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION
 ================================================================================
 

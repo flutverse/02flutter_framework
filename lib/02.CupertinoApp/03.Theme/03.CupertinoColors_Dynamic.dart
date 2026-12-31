@@ -1,5 +1,5 @@
 // File: 03.CupertinoColors_Dynamic.dart
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 void main() => runApp(const DynamicColorApp());
 

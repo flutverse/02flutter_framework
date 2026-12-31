@@ -1,5 +1,5 @@
 // File: 01.CupertinoPicker.dart
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 void main() => runApp(const PickerApp());
 class PickerApp extends StatelessWidget {
   const PickerApp({super.key});
@@ -34,7 +34,7 @@ class _PickerPageState extends State<PickerPage> {
             children: _items.map((item) => Center(child: Text(item))).toList(),
           ),
         ),
-        Text('Selected: ' + _items[_selected]),
+        Text('Selected: ${_items[_selected]}'),
       ],
     ))),
   );

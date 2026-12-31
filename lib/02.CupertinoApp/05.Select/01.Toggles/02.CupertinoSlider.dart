@@ -1,12 +1,12 @@
 // File: 02.CupertinoSlider.dart
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 void main() => runApp(const SliderApp());
 class SliderApp extends StatelessWidget {
   const SliderApp({super.key});
   @override
   Widget build(BuildContext context) => const CupertinoApp(
     debugShowCheckedModeBanner: false,
-    theme: const CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
+    theme: CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
     home: SliderPage());
 }
 class SliderPage extends StatefulWidget {
@@ -23,7 +23,7 @@ class _SliderPageState extends State<SliderPage> {
     child: SafeArea(child: Center(child: Padding(
       padding: const EdgeInsets.all(24),
       child: Column(mainAxisSize: MainAxisSize.min, children: [
-        Text('Volume: ' + (_volume * 100).round().toString() + '%'),
+        Text('Volume: ${(_volume * 100).round()}%'),
         const SizedBox(height: 16),
         CupertinoSlider(
           value: _volume, min: 0, max: 1, divisions: 10,

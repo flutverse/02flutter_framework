@@ -1,12 +1,12 @@
 // File: 02.iOS_Swipe_Back_Gesture.dart
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 void main() => runApp(const SwipeBackApp());
 class SwipeBackApp extends StatelessWidget {
   const SwipeBackApp({super.key});
   @override
   Widget build(BuildContext context) => const CupertinoApp(
     debugShowCheckedModeBanner: false,
-    theme: const CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
+    theme: CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
     home: SwipeHomePage());
 }
 class SwipeHomePage extends StatelessWidget {

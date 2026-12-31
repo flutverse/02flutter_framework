@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 /*
 ================================================================================
@@ -37,7 +37,7 @@ class MyApp extends StatelessWidget {
 🇧🇩 02. CODE BREAKDOWN
 ================================================================================
 
-1. import 'package:flutter/cupertino.dart';
+1. import 'package:cupertino_ui/cupertino_ui.dart';
 
    - Flutter-এর Cupertino library import করা হয়েছে।
    - CupertinoApp, CupertinoPageScaffold, CupertinoNavigationBar,

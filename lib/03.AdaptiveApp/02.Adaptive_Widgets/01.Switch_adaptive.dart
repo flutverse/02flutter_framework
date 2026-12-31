@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(const MyApp());
@@ -33,7 +33,7 @@ class _MyAppState extends State<MyApp> {
                     isEnabled = value;
                   });
                 },
-                activeColor: Colors.teal,
+                activeThumbColor: Colors.teal,
                 activeTrackColor: Colors.teal.shade200,
                 inactiveThumbColor: Colors.grey,
                 inactiveTrackColor: Colors.grey.shade300,

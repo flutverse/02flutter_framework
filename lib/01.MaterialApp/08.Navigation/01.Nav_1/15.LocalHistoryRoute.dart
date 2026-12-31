@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const LocalHistoryRouteLessonApp());
 
@@ -7,10 +7,10 @@ class LocalHistoryRouteLessonApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        theme: ThemeData(colorSchemeSeed: Colors.teal),
-        debugShowCheckedModeBanner: false,
-        home: LocalHistoryRoutePage(),
-      );
+    theme: ThemeData(colorSchemeSeed: Colors.teal),
+    debugShowCheckedModeBanner: false,
+    home: LocalHistoryRoutePage(),
+  );
 }
 
 class LocalHistoryRoutePage extends StatefulWidget {
@@ -21,7 +21,6 @@ class LocalHistoryRoutePage extends StatefulWidget {
 }
 
 class _LocalHistoryRoutePageState extends State<LocalHistoryRoutePage> {
-  LocalHistoryEntry? _entry;
   bool _panelVisible = false;
 
   void _showPanel() {
@@ -32,14 +31,12 @@ class _LocalHistoryRoutePageState extends State<LocalHistoryRoutePage> {
         if (!mounted) return;
         setState(() {
           _panelVisible = false;
-          _entry = null;
         });
       },
     );
 
     ModalRoute.of(context)?.addLocalHistoryEntry(entry);
     setState(() {
-      _entry = entry;
       _panelVisible = true;
     });
   }

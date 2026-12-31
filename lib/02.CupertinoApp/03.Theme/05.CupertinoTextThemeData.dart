@@ -1,5 +1,5 @@
 // File: 05.CupertinoTextThemeData.dart
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 void main() => runApp(const TextThemeApp());
 

@@ -1,12 +1,12 @@
 // File: 01.showCupertinoDialog.dart
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 void main() => runApp(const DialogFunctionApp());
 class DialogFunctionApp extends StatelessWidget {
   const DialogFunctionApp({super.key});
   @override
   Widget build(BuildContext context) => const CupertinoApp(
     debugShowCheckedModeBanner: false,
-    theme: const CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
+    theme: CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
     home: DialogFunctionPage());
 }
 class DialogFunctionPage extends StatelessWidget {

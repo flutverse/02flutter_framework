@@ -1,5 +1,5 @@
 import 'package:dynamic_color/dynamic_color.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /*
 ================================================================================
@@ -16,13 +16,15 @@ class DynamicColorPracticeApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return DynamicColorBuilder(
       builder: (lightDynamic, darkDynamic) {
-        final lightScheme = lightDynamic ??
+        final lightScheme =
+            lightDynamic ??
             ColorScheme.fromSeed(
               seedColor: Colors.teal,
               brightness: Brightness.light,
             );
 
-        final darkScheme = darkDynamic ??
+        final darkScheme =
+            darkDynamic ??
             ColorScheme.fromSeed(
               seedColor: Colors.teal,
               brightness: Brightness.dark,
@@ -30,14 +32,8 @@ class DynamicColorPracticeApp extends StatelessWidget {
 
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          theme: ThemeData(
-            useMaterial3: true,
-            colorScheme: lightScheme,
-          ),
-          darkTheme: ThemeData(
-            useMaterial3: true,
-            colorScheme: darkScheme,
-          ),
+          theme: ThemeData(useMaterial3: true, colorScheme: lightScheme),
+          darkTheme: ThemeData(useMaterial3: true, colorScheme: darkScheme),
           home: Builder(
             builder: (context) {
               final scheme = Theme.of(context).colorScheme;
@@ -54,9 +50,7 @@ class DynamicColorPracticeApp extends StatelessWidget {
                         color: scheme.primaryContainer,
                         child: Text(
                           'Device dynamic color',
-                          style: TextStyle(
-                            color: scheme.onPrimaryContainer,
-                          ),
+                          style: TextStyle(color: scheme.onPrimaryContainer),
                         ),
                       ),
                       const SizedBox(height: 16),

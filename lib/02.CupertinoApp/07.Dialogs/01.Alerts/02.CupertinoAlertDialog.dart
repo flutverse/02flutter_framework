@@ -1,12 +1,12 @@
 // File: 02.CupertinoAlertDialog.dart
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 void main() => runApp(const AlertDialogApp());
 class AlertDialogApp extends StatelessWidget {
   const AlertDialogApp({super.key});
   @override
   Widget build(BuildContext context) => const CupertinoApp(
     debugShowCheckedModeBanner: false,
-    theme: const CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
+    theme: CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
     home: AlertDialogPage());
 }
 class AlertDialogPage extends StatelessWidget {

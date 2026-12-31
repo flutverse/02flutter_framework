@@ -1,5 +1,5 @@
 // File: 03.CupertinoDatePicker_date.dart
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 void main() => runApp(const DateOnlyApp());
 class DateOnlyApp extends StatelessWidget {
   const DateOnlyApp({super.key});
@@ -19,9 +19,7 @@ class _DateOnlyPageState extends State<DateOnlyPage> {
   Widget build(BuildContext context) => CupertinoPageScaffold(
     navigationBar: const CupertinoNavigationBar(middle: Text('Date Picker')),
     child: SafeArea(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-      Text('Selected: ' + _selected.year.toString() + '-' +
-        _selected.month.toString().padLeft(2, '0') + '-' +
-        _selected.day.toString().padLeft(2, '0')),
+      Text('Selected: ${_selected.year}-${_selected.month.toString().padLeft(2, '0')}-${_selected.day.toString().padLeft(2, '0')}'),
       SizedBox(
         height: 220,
         child: CupertinoDatePicker(

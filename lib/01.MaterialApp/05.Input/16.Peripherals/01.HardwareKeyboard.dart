@@ -1,5 +1,6 @@
 // File: 01.HardwareKeyboard.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
 
 void main() => runApp(const HardwareKeyboardPracticeApp());
 
@@ -8,16 +9,20 @@ class HardwareKeyboardPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MaterialApp(
     theme: ThemeData(colorSchemeSeed: Colors.teal),
-    debugShowCheckedModeBanner: false, home: HardwareKeyboardPracticePage());
+    debugShowCheckedModeBanner: false,
+    home: HardwareKeyboardPracticePage(),
+  );
 }
 
 class HardwareKeyboardPracticePage extends StatefulWidget {
   const HardwareKeyboardPracticePage({super.key});
   @override
-  State<HardwareKeyboardPracticePage> createState() => _HardwareKeyboardPracticePageState();
+  State<HardwareKeyboardPracticePage> createState() =>
+      _HardwareKeyboardPracticePageState();
 }
 
-class _HardwareKeyboardPracticePageState extends State<HardwareKeyboardPracticePage> {
+class _HardwareKeyboardPracticePageState
+    extends State<HardwareKeyboardPracticePage> {
   late final FocusNode _focusNode;
   String _lastKey = 'No key pressed';
   String _modifiers = 'None';
@@ -53,35 +58,42 @@ class _HardwareKeyboardPracticePageState extends State<HardwareKeyboardPracticeP
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('Hardware Keyboard')),
-    body: Center(child: Padding(
-      padding: const EdgeInsets.all(24),
-      child: Column(mainAxisSize: MainAxisSize.min, children: [
-        KeyboardListener(
-          focusNode: _focusNode,
-          autofocus: true,
-          onKeyEvent: _handleKeyEvent,
-          child: Container(
-            width: 280,
-            padding: const EdgeInsets.all(24),
-            decoration: BoxDecoration(
-              color: Colors.teal.shade50,
-              border: Border.all(color: Colors.teal),
-              borderRadius: BorderRadius.circular(12),
+    body: Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            KeyboardListener(
+              focusNode: _focusNode,
+              autofocus: true,
+              onKeyEvent: _handleKeyEvent,
+              child: Container(
+                width: 280,
+                padding: const EdgeInsets.all(24),
+                decoration: BoxDecoration(
+                  color: Colors.teal.shade50,
+                  border: Border.all(color: Colors.teal),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Text(
+                  'Press a hardware keyboard key',
+                  textAlign: TextAlign.center,
+                ),
+              ),
             ),
-            child: const Text('Press a hardware keyboard key',
-              textAlign: TextAlign.center),
-          ),
+            const SizedBox(height: 20),
+            Text('Last key: $_lastKey'),
+            Text('Modifiers: $_modifiers'),
+            const SizedBox(height: 16),
+            FilledButton(
+              onPressed: _focusNode.requestFocus,
+              child: const Text('Focus keyboard listener'),
+            ),
+          ],
         ),
-        const SizedBox(height: 20),
-        Text('Last key: $_lastKey'),
-        Text('Modifiers: $_modifiers'),
-        const SizedBox(height: 16),
-        FilledButton(
-          onPressed: _focusNode.requestFocus,
-          child: const Text('Focus keyboard listener'),
-        ),
-      ]),
-    )),
+      ),
+    ),
   );
 }
 

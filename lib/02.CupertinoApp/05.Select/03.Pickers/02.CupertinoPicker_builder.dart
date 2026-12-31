@@ -1,5 +1,5 @@
 // File: 02.CupertinoPicker_builder.dart
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 void main() => runApp(const BuilderPickerApp());
 class BuilderPickerApp extends StatelessWidget {
   const BuilderPickerApp({super.key});
@@ -29,7 +29,7 @@ class _BuilderPickerPageState extends State<BuilderPickerPage> {
             childCount: 12,
             onSelectedItemChanged: (index) => setState(() => _selected = index),
             itemBuilder: (context, index) => Center(
-              child: Text('Month ' + (index + 1).toString()),
+              child: Text('Month ${index + 1}'),
             ),
             selectionOverlay: const CupertinoPickerDefaultSelectionOverlay(
               capStartEdge: false,
@@ -37,7 +37,7 @@ class _BuilderPickerPageState extends State<BuilderPickerPage> {
             ),
           ),
         ),
-        Text('Selected month: ' + (_selected + 1).toString()),
+        Text('Selected month: ${_selected + 1}'),
       ],
     ))),
   );

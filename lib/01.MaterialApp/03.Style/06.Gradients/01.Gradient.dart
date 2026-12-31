@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /*
 ================================================================================
@@ -25,9 +25,9 @@ class GradientPracticeApp extends StatelessWidget {
             decoration: BoxDecoration(
               gradient: const LinearGradient(
                 colors: [
-                  Colors.teal.shade200,
                   Colors.teal,
-                  Colors.teal.shade900,
+                  Colors.teal,
+                  Colors.teal,
                 ],
                 stops: [0.0, 0.55, 1.0],
                 begin: Alignment.topLeft,

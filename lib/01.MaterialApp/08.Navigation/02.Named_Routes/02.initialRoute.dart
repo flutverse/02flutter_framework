@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const InitialRouteLessonApp());
 
@@ -30,7 +30,7 @@ class InitialRouteDashboardPage extends StatelessWidget {
   const InitialRouteDashboardPage({super.key});
 
   @override
-  Widget build(BuildContext context) => const Scaffold(
+  Widget build(BuildContext context) =>  Scaffold(
         appBar: AppBar(title: Text('Initial route')),
         body: Center(child: Text('App starts at /dashboard')),
       );
