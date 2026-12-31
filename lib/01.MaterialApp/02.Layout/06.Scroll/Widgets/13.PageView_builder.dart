@@ -323,7 +323,8 @@ PageView.builder(
   itemCount: pages.length,
   findChildIndexCallback: (key) {
     final valueKey = key as ValueKey<String>;
-    return pages.indexWhere((page) => page.id == valueKey.value);
+    final index = pages.indexWhere((page) => page.id == valueKey.value);
+    return index == -1 ? null : index;
   },
   itemBuilder: (context, index) {
     final page = pages[index];
