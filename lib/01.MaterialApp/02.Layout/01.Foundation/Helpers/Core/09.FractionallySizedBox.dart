@@ -14,6 +14,7 @@ class FractionallySizedBoxPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('FractionallySizedBox Practice')),
@@ -22,7 +23,7 @@ class FractionallySizedBoxPracticeApp extends StatelessWidget {
             widthFactor: 0.8,
             heightFactor: 0.5,
             alignment: Alignment.center,
-            child: ColoredBox(color: Colors.deepPurple),
+            child: ColoredBox(color: Colors.teal),
           ),
         ),
       ),
