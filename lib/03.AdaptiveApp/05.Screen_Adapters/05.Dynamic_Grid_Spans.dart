@@ -12,7 +12,7 @@ class RootApp extends StatelessWidget {
       home: Scaffold(
         appBar: AppBar(
           title: const Text('Dynamic Grid Spans'),
-          backgroundColor: Colors.deepPurple,
+          backgroundColor: Colors.teal,
           foregroundColor: Colors.white,
         ),
         body: GridView(
