@@ -167,11 +167,18 @@ EditableText({
   StrutStyle? strutStyle,
   TextAlign textAlign = TextAlign.start,
   TextDirection? textDirection,
+  Locale? locale,
+  TextScaler? textScaler,
+  TextHeightBehavior? textHeightBehavior,
+  TextWidthBasis textWidthBasis = TextWidthBasis.parent,
   bool autofocus = false,
   bool? showCursor,
+  bool showSelectionHandles = false,
   String obscuringCharacter = '•',
   bool obscureText = false,
-  bool autocorrect = true,
+  bool? autocorrect,
+  SmartDashesType? smartDashesType,
+  SmartQuotesType? smartQuotesType,
   bool enableSuggestions = true,
   int? maxLines = 1,
   int? minLines,
@@ -180,30 +187,50 @@ EditableText({
   ValueChanged<String>? onChanged,
   VoidCallback? onEditingComplete,
   ValueChanged<String>? onSubmitted,
+  AppPrivateCommandCallback? onAppPrivateCommand,
+  SelectionChangedCallback? onSelectionChanged,
+  VoidCallback? onSelectionHandleTapped,
+  Object groupId = EditableText,
+  TapRegionCallback? onTapOutside,
+  TapRegionUpCallback? onTapUpOutside,
   List<TextInputFormatter>? inputFormatters,
+  MouseCursor? mouseCursor,
+  bool rendererIgnoresPointer = false,
   required Color cursorColor,
   required Color backgroundCursorColor,
   double cursorWidth = 2.0,
   double? cursorHeight,
   Radius? cursorRadius,
+  bool cursorOpacityAnimates = false,
+  Offset? cursorOffset,
+  bool paintCursorAboveText = false,
   Color? selectionColor,
   bool? enableInteractiveSelection,
   TextSelectionControls? selectionControls,
   GestureTapCallback? onTap,
   ScrollController? scrollController,
   ScrollPhysics? scrollPhysics,
+  ScrollBehavior? scrollBehavior,
+  Color? autocorrectionTextRectColor,
   EdgeInsets scrollPadding = const EdgeInsets.all(20.0),
   TextInputType? keyboardType,
   TextInputAction? textInputAction,
   TextCapitalization textCapitalization = TextCapitalization.none,
   Brightness? keyboardAppearance,
-  Iterable<String>? autofillHints,
+  Iterable<String>? autofillHints = const <String>[],
+  AutofillClient? autofillClient,
   String? restorationId,
   Clip clipBehavior = Clip.hardEdge,
+  @Deprecated('Use stylusHandwritingEnabled instead') bool scribbleEnabled = true,
+  bool stylusHandwritingEnabled = EditableText.defaultStylusHandwritingEnabled,
+  bool enableIMEPersonalizedLearning = true,
+  ContentInsertionConfiguration? contentInsertionConfiguration,
   EditableTextContextMenuBuilder? contextMenuBuilder,
-  TextMagnifierConfiguration? magnifierConfiguration,
+  TextMagnifierConfiguration magnifierConfiguration = TextMagnifierConfiguration.disabled,
   UndoHistoryController? undoController,
   SpellCheckConfiguration? spellCheckConfiguration,
+  List<Locale>? hintLocales,
+  bool? enableInlinePrediction,
 })
 
 📌 Note:
@@ -246,8 +273,8 @@ EditableText({
 12. obscuringCharacter → String
     - Default '•'।
 
-13. autocorrect → bool
-    - Default true।
+13. autocorrect → bool?
+    - Null হলে autofill hints অনুযায়ী platform-appropriate autocorrect behavior infer করে।
 
 14. enableSuggestions → bool
     - Default true।
@@ -281,6 +308,21 @@ EditableText({
 
 24. selectionControls → TextSelectionControls?
     - Selection toolbar/handles implementation।
+
+25. onSelectionChanged → SelectionChangedCallback?
+    - Selection/caret change callback।
+
+26. onSelectionHandleTapped → VoidCallback?
+    - Selection handle tap callback।
+
+27. onTapOutside/onTapUpOutside
+    - Focused field-এর বাইরে pointer down/up callback।
+
+28. cursorOpacityAnimates → bool
+    - Cursor blink opacity animate হবে কি না; default false।
+
+29. stylusHandwritingEnabled → bool
+    - Stylus handwriting support enable করে।
 
 25. keyboardType/textInputAction
     - Keyboard layout/action।
