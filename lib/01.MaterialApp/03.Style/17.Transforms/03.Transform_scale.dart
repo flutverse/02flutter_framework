@@ -92,10 +92,10 @@ class _TransformScalePageState extends State<TransformScalePage> {
    - এটি আলাদা Widget class নয়; Transform widget-এর constructor।
 
 📌 Important behavior:
-   1. scale দিলে X/Y দুটো axis-এ একই factor apply হয়।
-   2. scaleX ও scaleY আলাদা factor দেয়।
-   3. scale null হলে scaleX/scaleY-এর default factor 1.0।
-   4. scale দেওয়া থাকলে সেটিই scaleX/scaleY-এর উপর precedence পায়।
+   1. scale, scaleX, scaleY-এর মধ্যে অন্তত একটি non-null হতে হবে।
+   2. scale non-null হলে scaleX ও scaleY অবশ্যই null রাখতে হবে।
+   3. scale দিলে X/Y দুটো axis-এ একই factor apply হয়।
+   4. scale null হলে scaleX ও scaleY আলাদা factor দেয়; unspecified axis-এর factor 1.0।
    5. Alignment default center।
    6. origin optional local offset।
    7. transformHitTests default true।
@@ -156,10 +156,10 @@ Transform.scale({
 8. child → Widget?
    - Scale হওয়া child subtree।
 
-📌 Precedence:
-   - scale non-null হলে scaleX/scaleY-এর বদলে uniform factor হিসেবে ব্যবহৃত হয়।
-   - scale null হলে scaleX ও scaleY independent factor হয়।
-   - কোনোটিই না দিলে factor 1.0।
+📌 Parameter constraints:
+   - scale, scaleX, scaleY-এর মধ্যে অন্তত একটি non-null হতে হবে।
+   - scale non-null হলে scaleX ও scaleY null থাকতে হবে; একসঙ্গে দিলে assertion হয়।
+   - scale null হলে scaleX/scaleY independent; unspecified axis 1.0।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
