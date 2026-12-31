@@ -5,7 +5,9 @@ class DialogActionApp extends StatelessWidget {
   const DialogActionApp({super.key});
   @override
   Widget build(BuildContext context) => const CupertinoApp(
-    debugShowCheckedModeBanner: false, home: DialogActionPage());
+    debugShowCheckedModeBanner: false,
+    theme: const CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
+    home: DialogActionPage());
 }
 class DialogActionPage extends StatelessWidget {
   const DialogActionPage({super.key});
