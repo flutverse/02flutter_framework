@@ -94,6 +94,9 @@ const AlignmentDirectional(double start, double y)
    - Vertical alignment fraction।
    - -1.0 top, 0.0 center, +1.0 bottom।
 
+3. hashCode → int
+   - AlignmentDirectional value-এর hash code দেয়।
+
 ================================================================================
 🇧🇩 5. METHODS
 ================================================================================
@@ -101,20 +104,12 @@ const AlignmentDirectional(double start, double y)
 1. resolve(TextDirection? direction) → Alignment
    - Direction অনুযায়ী start/end-কে physical x coordinate-এ convert করে।
 
-2. alongSize(Size other) → Offset
-   - Size-এর মধ্যে alignment point-এর Offset নির্ধারণ করে।
-
-3. alongOffset(Offset other) → Offset
-   - দেওয়া Offset-এর বরাবর alignment fraction-এর Offset নির্ধারণ করে।
-
-4. withinRect(Rect rect) → Offset
-   - নির্দিষ্ট Rect-এর মধ্যে alignment point ফেরত দেয়।
-
-5. inscribe(Size size, Rect rect) → Rect
-   - নির্দিষ্ট Rect-এর মধ্যে given Size-কে alignment অনুযায়ী position করে।
-
-6. add(AlignmentGeometry other) → AlignmentGeometry
+2. add(AlignmentGeometry other) → AlignmentGeometry
    - অন্য AlignmentGeometry-এর সঙ্গে যোগ করে।
+   - Alignment ও AlignmentDirectional মিশিয়ে যোগ করলে result resolve() করতে হয়।
+
+3. toString() → String
+   - AlignmentDirectional-এর string representation দেয়।
 
 ================================================================================
 🇧🇩 6. OPERATORS AND STATIC METHOD
@@ -138,6 +133,8 @@ AlignmentDirectional.lerp(
   double t,
 )
    - দুই AlignmentDirectional-এর মধ্যে linear interpolation করে।
+   - a বা b null হলে AlignmentDirectional.center থেকে অন্য alignment-এ
+     interpolation করে।
 
 ================================================================================
 🇧🇩 7. RELATED CLASSES AND WIDGETS
