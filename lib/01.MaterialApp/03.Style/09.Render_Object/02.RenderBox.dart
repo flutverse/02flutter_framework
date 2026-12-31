@@ -24,7 +24,7 @@ class RenderBoxPracticeApp extends StatelessWidget {
               const Text('Custom RenderBox'),
               const SizedBox(height: 16),
               const ColoredBoxRenderWidget(
-                color: Colors.deepPurple,
+                color: Colors.teal,
                 width: 220,
                 height: 100,
               ),
