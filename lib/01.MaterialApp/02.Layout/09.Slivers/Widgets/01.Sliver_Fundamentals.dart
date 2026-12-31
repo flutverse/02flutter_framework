@@ -175,19 +175,19 @@ CustomScrollView({
 ================================================================================
 
 SliverChildBuilderDelegate(
-  IndexedWidgetBuilder builder, {
+  NullableIndexedWidgetBuilder builder, {
+  ChildIndexGetter? findChildIndexCallback,
   int? childCount,
   bool addAutomaticKeepAlives = true,
   bool addRepaintBoundaries = true,
   bool addSemanticIndexes = true,
-  SemanticIndexCallback? semanticIndexCallback,
+  SemanticIndexCallback semanticIndexCallback,
   int semanticIndexOffset = 0,
-  ChildIndexGetter? findChildIndexCallback,
 })
 
 1. builder
-   - Required IndexedWidgetBuilder।
-   - BuildContext ও index নিয়ে child তৈরি করে।
+   - Required NullableIndexedWidgetBuilder।
+   - BuildContext ও index নিয়ে child তৈরি করে; out-of-range হলে null ফেরত দিতে পারে।
 
 2. childCount
    - Default null।
@@ -206,7 +206,9 @@ SliverChildBuilderDelegate(
    - Child-এর জন্য semantic index wrapper যোগ করে।
 
 6. semanticIndexCallback
-   - Child-এর semantic index নির্ধারণ করে।
+   - Type: SemanticIndexCallback।
+   - Default: framework-এর built-in semantic index callback।
+   - Child-এর semantic index নির্ধারণ করে; null return করলে child index পায় না।
 
 7. semanticIndexOffset
    - Default 0।
