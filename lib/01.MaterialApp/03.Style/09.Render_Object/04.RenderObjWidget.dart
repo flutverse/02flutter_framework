@@ -22,7 +22,7 @@ class RenderObjectWidgetPracticeApp extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: const [
               SolidBoxWidget(
-                color: Colors.deepPurple,
+                color: Colors.teal,
                 width: 220,
                 height: 100,
               ),
