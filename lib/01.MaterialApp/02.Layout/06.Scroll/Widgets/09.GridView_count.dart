@@ -27,7 +27,7 @@ class GridViewCountPracticeApp extends StatelessWidget {
           children: List.generate(
             12,
             (index) => Card(
-              color: Colors.deepPurple.shade100,
+              color: Colors.teal.shade100,
               child: Center(child: Text('Grid item $index')),
             ),
           ),
