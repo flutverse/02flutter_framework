@@ -1,72 +1,51 @@
 // File: 03.CupertinoFormRow.dart
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const FormRowApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class FormRowApp extends StatelessWidget {
+  const FormRowApp({super.key});
+
+  @override
+  Widget build(BuildContext context) => const CupertinoApp(
+        debugShowCheckedModeBanner: false,
+        home: FormRowPage(),
+      );
+}
+
+class FormRowPage extends StatelessWidget {
+  const FormRowPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(
-          // 🏷️ title: অ্যাপ বারের শিরোনাম
-          // 🔹 Default: null
-          // 📋 All Options: [Widget?, null]
-          title: const Text('CupertinoFormRow Practice'),
-          // 🏷️ backgroundColor: অ্যাপ বারের রঙ
-          // 🔹 Default: ThemeData.primaryColor
-          // 📋 All Options: [Color?, null]
-          backgroundColor: CupertinoColors.systemOrange,
-          // 🏷️ foregroundColor: আইকন ও টেক্সটের রঙ
-          // 🔹 Default: null
-          // 📋 All Options: [Color?, null]
-          foregroundColor: Colors.white,
-        ),
-        body: Center(
-          child: Container(
-            width: 360,
-            padding: const EdgeInsets.all(20),
-            child: CupertinoFormSection(
-              header: const Text('Security'),
-              children: <Widget>[
+    return CupertinoPageScaffold(
+      navigationBar: const CupertinoNavigationBar(
+        middle: Text('CupertinoFormRow'),
+      ),
+      child: SafeArea(
+        child: ListView(
+          children: [
+            CupertinoFormSection(
+              header: const Text('SECURITY'),
+              children: const [
                 CupertinoFormRow(
-                  // 🏷️ prefix: রো-এর বাম পাশের লেবেল
-                  // 🔹 Default: null
-                  // 📋 All Options: [Widget?, null]
-                  prefix: const Text('Password'),
-                  // 🏷️ padding: রো-এর ভিতরের স্পেসিং
-                  // 🔹 Default: standard iOS padding
-                  // 📋 All Options: [EdgeInsetsGeometry?, null]
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 12,
-                  ),
-                  // 🏷️ helper: রো-এর নিচে সহায়ক টেক্সট
-                  // 🔹 Default: null
-                  // 📋 All Options: [Widget?, null]
-                  helper: const Text('Use at least 8 characters.'),
-                  // 🏷️ error: রো-এর নিচে এরর টেক্সট
-                  // 🔹 Default: null
-                  // 📋 All Options: [Widget?, null]
-                  error: const Text('Password is too short.'),
-                  // 🏷️ child: রো-এর ডান পাশে মূল উইজেট
-                  // 🔹 Default: required
-                  // 📋 All Options: [Widget]
-                  child: const Text(
-                    '••••••••',
-                    style: TextStyle(
-                      color: CupertinoColors.label,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
+                  prefix: Text('Password'),
+                  helper: Text('Use at least 8 characters.'),
+                  child: Text('••••••••'),
+                ),
+                CupertinoFormRow(
+                  prefix: Text('Recovery email'),
+                  helper: Text('Used to recover your account.'),
+                  child: Text('rafi@example.com'),
+                ),
+                CupertinoFormRow(
+                  prefix: Text('Verification'),
+                  error: Text('Verification is required.'),
+                  child: Text('Pending'),
                 ),
               ],
             ),
-          ),
+          ],
         ),
       ),
     );
@@ -75,148 +54,73 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: CupertinoFormRow)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 CupertinoFormRow ]
-
-📌 CupertinoFormRow-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - iOS ফর্মের ছোট্ট split row তৈরি করে, যেখানে prefix label, মূল value, helper ও error message একসাথে সুন্দরভাবে সাজানো হয়।
-
-2. প্যারামিটার ম্যাপিং:
-   - prefix, child, helper, error, padding ব্যবহার করে row-এ তথ্য, এরর ও সহায়ক নির্দেশনা readable এবং structuredভাবে দেখানো হয়।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: CupertinoFormRow)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   CupertinoApp ➔ CupertinoPageScaffold ➔ ... ➔ [ 🎯 CupertinoFormRow ]
-
-📌 CupertinoFormRow-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - CupertinoFormRow কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Default`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Options`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `header`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `prefix`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `horizontal`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `vertical`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - CupertinoFormRow-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+CupertinoFormRow ব্যবহার করে label, value, helper এবং error message-সহ form
+row দেখানো হয়েছে। Row-গুলো CupertinoFormSection-এর children হিসেবে রয়েছে।
 
 ================================================================================
-🇧🇩 3. CUPERTINOFORMROW – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-
-CupertinoFormRow:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. Default: এই ফাইলে ব্যবহৃত named argument
-  // 4. Options: এই ফাইলে ব্যবহৃত named argument
-  // 5. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 6. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 7. width: এই ফাইলে ব্যবহৃত named argument
-  // 8. padding: এই ফাইলে ব্যবহৃত named argument
-  // 9. header: এই ফাইলে ব্যবহৃত named argument
-  // 10. prefix: এই ফাইলে ব্যবহৃত named argument
-  // 11. horizontal: এই ফাইলে ব্যবহৃত named argument
-  // 12. vertical: এই ফাইলে ব্যবহৃত named argument
-  // 13. helper: এই ফাইলে ব্যবহৃত named argument
-  // 14. error: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+1. prefix বাম পাশে label দেখায়।
+2. child হলো row-এর মূল content এবং এটি required।
+3. helper child-এর সঙ্গে সহায়ক তথ্য দেখায়।
+4. error validation বা error state-এর তথ্য দেখায়।
+5. padding row-এর internal spacing নির্ধারণ করে।
+6. CupertinoFormSection একাধিক row-কে group করে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – THEMEDATA
+🇧🇩 3. LEARNING TOPIC – CUPERTINOFORMROW
 ================================================================================
-
-ThemeData:
-  // এই ফাইলে শনাক্ত companion/configuration type: ThemeData
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+CupertinoFormRow iOS-style form-এর একটি horizontal row। সাধারণত prefix-এ
+field label এবং child-এ input বা value রাখা হয়। helper ও error দিয়ে অতিরিক্ত
+নির্দেশনা এবং validation feedback দেখানো যায়। এটি নিজে FormField নয়; validation
+logic parent form বা child input-এর মাধ্যমে পরিচালিত হয়।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE
 ================================================================================
+- prefix: Widget?; row-এর leading label/content।
+- child: Widget; row-এর মূল content, required।
+- helper: Widget?; সহায়ক content।
+- error: Widget?; error content।
+- padding: EdgeInsetsGeometry?; row-এর padding।
+- isError: bool?; error appearance নিয়ন্ত্রণ করে।
 
-📌 A. Basic use
-   - `CupertinoFormRow`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+- CupertinoFormSection: form row-গুলো group করে।
+- CupertinoTextFormFieldRow: form row-এর মধ্যে text input ও validation।
+- CupertinoTextField: সাধারণ Cupertino input।
+- Form: একাধিক FormField-এর validation পরিচালনা করে।
+- FormField: field-এর value ও validation state পরিচালনা করে।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, Default, Options, backgroundColor` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+- prefix-এ Icon ও Text একসঙ্গে ব্যবহার করুন।
+- helper এবং error-এর visual difference পর্যবেক্ষণ করুন।
+- isError true/false করে appearance পরীক্ষা করুন।
+- child হিসেবে CupertinoSwitch বা CupertinoTextField ব্যবহার করুন।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+- CupertinoFormRow
+- CupertinoFormSection
+- CupertinoTextFormFieldRow
+- Form
+- FormField
+- CupertinoTextField
+- CupertinoSwitch
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
-
-📌 G. Important Related Widgets / APIs:
-   - CupertinoFormRow, ThemeData, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
-
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে CupertinoFormRow-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
-
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+1. Profile form-এর জন্য Name row তৈরি করুন।
+2. helper text যোগ করুন।
+3. error message পরিবর্তন করুন।
+4. isError true করে UI পরীক্ষা করুন।
 ================================================================================
 */
