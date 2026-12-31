@@ -41,7 +41,7 @@ class _TransformFlipPageState extends State<TransformFlipPage> {
                 width: 220,
                 height: 120,
                 decoration: BoxDecoration(
-                  color: Colors.deepPurple,
+                  color: Colors.teal,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 alignment: Alignment.center,
