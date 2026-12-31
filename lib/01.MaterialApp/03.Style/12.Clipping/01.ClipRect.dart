@@ -26,7 +26,7 @@ class ClipRectPracticeApp extends StatelessWidget {
               height: 180,
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [Colors.deepPurple, Colors.teal],
+                  colors: [Colors.teal, Colors.teal],
                 ),
               ),
               alignment: Alignment.center,
