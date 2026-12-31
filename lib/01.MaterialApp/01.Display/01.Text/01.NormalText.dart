@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 ================================================================================
 🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
+
 */
 
 void main() {
@@ -47,10 +48,44 @@ class TextPracticeApp extends StatelessWidget {
     );
   }
 }
+*/
 
 /*
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Text)
+🇧🇩 2. CODE BREAKDOWN (কোডের ধাপে ধাপে ব্যাখ্যা)
+================================================================================
+
+📌 কোডের ধাপে ধাপে ব্যাখ্যা (Code Breakdown):
+
+1. Import:
+   - material.dart ইমপোর্টের মাধ্যমে Material Design-এর Widget ও API ব্যবহার করা হয়েছে।
+
+2. Entry Point:
+   - main() থেকে runApp() কল করে TextPracticeApp চালু করা হয়েছে।
+
+3. Root Widget:
+   - TextPracticeApp একটি StatelessWidget।
+   - build() method একটি MaterialApp return করে।
+
+4. Application Structure:
+   - MaterialApp অ্যাপের Material ভিত্তিক কাঠামো তৈরি করে।
+   - Scaffold একটি সাধারণ page structure দেয়।
+   - AppBar পেজের শিরোনাম দেখায়।
+   - Center child-কে উপলব্ধ জায়গার মাঝখানে রাখে।
+   - Padding child-এর চারপাশে 20 logical pixels ফাঁকা জায়গা দেয়।
+
+5. Learning Widget:
+   - Text প্রদত্ত String দেখায়।
+   - textAlign, maxLines, overflow ও softWrap দিয়ে প্রদর্শন নিয়ন্ত্রণ করা হয়েছে।
+   - TextStyle দিয়ে font size, color, weight, spacing এবং decoration নির্ধারণ করা হয়েছে।
+
+6. Const Usage:
+   - অপরিবর্তিত Widget ও value-তে const ব্যবহার করা হয়েছে, যাতে অপ্রয়োজনীয় rebuild object তৈরি কমে।
+*/
+
+/*
+================================================================================
+🇧🇩 3. LEARNING TOPIC / WIDGET FOCUSED EXPLANATION (Text)
 ================================================================================
 
 📌 উইজেটটির অবস্থান (Widget Hierarchy):
@@ -113,9 +148,10 @@ class TextPracticeApp extends StatelessWidget {
    - TextStyle-এর মাধ্যমে Text Design করতে পারা।
    - বাস্তব Application-এ Text Widget ব্যবহার করতে পারা।
 */
+
 /*
 ================================================================================
-🇧🇩 3. TEXT WIDGET – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4. MAIN API REFERENCE – TEXT CONSTRUCTOR & PROPERTIES
 ================================================================================
 
 Text(
@@ -214,9 +250,10 @@ Text(
   selectionColor: null,
 );
 */
+
 /*
 ================================================================================
-🇧🇩 4. TEXTSTYLE – ALL MAIN PROPERTIES WITH DEFAULT VALUES
+🇧🇩 5. RELATED API REFERENCE – TEXTSTYLE
 ================================================================================
 
 TextStyle(
@@ -347,9 +384,10 @@ TextStyle(
   overflow: null,
 );
 */
+
 /*
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
 
 📌 A. Basic Text
@@ -394,8 +432,14 @@ Text(
   textAlign: TextAlign.center,
   textDirection: TextDirection.ltr,
 );
+*/
 
-📌 G. Important Related Widgets:
+/*
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+📌 গুরুত্বপূর্ণ Related Classes ও Widgets:
    - Text
    - TextStyle
    - RichText
@@ -404,8 +448,14 @@ Text(
    - DefaultTextStyle
    - TextField
    - TextFormField
+*/
 
-📌 H. Practice Tasks:
+/*
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+📌 অনুশীলন (Practice Tasks):
    1. Display Text with different font sizes.
    2. Apply all TextAlign values.
    3. Test all TextOverflow values.
