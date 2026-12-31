@@ -8,7 +8,8 @@ class RootApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: FoldableDualScreenPage(),
     );
@@ -109,7 +110,7 @@ class FoldableDualScreenPage extends StatelessWidget {
           child: _buildPanel(
             title: 'Primary Panel',
             description: 'Main content area',
-            color: Colors.blue.shade100,
+            color: Colors.teal.shade100,
           ),
         ),
         Expanded(
