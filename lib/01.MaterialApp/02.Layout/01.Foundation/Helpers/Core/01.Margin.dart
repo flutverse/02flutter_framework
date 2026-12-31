@@ -14,13 +14,14 @@ class MarginPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('Container Margin Practice')),
         body: Center(
           child: Container(
             margin: const EdgeInsets.all(24),
-            color: Colors.deepPurple.shade100,
+            color: Colors.teal.shade100,
             child: const Text('Margin'),
           ),
         ),
