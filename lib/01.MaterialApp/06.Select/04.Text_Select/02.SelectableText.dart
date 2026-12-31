@@ -4,7 +4,8 @@ void main() => runApp(const SelectableTextApp());
 class SelectableTextApp extends StatelessWidget {
   const SelectableTextApp({super.key});
   @override
-  Widget build(BuildContext context) => const MaterialApp(
+  Widget build(BuildContext context) => MaterialApp(
+    theme: ThemeData(colorSchemeSeed: Colors.teal),
     debugShowCheckedModeBanner: false, home: SelectableTextPage());
 }
 class SelectableTextPage extends StatefulWidget {
