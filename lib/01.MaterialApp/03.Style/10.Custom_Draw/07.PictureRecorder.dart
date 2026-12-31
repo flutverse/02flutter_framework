@@ -36,13 +36,13 @@ class _RecordedPicturePainter extends CustomPainter {
 
     recordingCanvas.drawRect(
       Offset.zero & size,
-      Paint()..color = Colors.deepPurple.shade50,
+      Paint()..color = Colors.teal.shade50,
     );
 
     recordingCanvas.drawCircle(
       Offset(size.width * 0.3, size.height * 0.5),
       42,
-      Paint()..color = Colors.deepPurple,
+      Paint()..color = Colors.teal,
     );
 
     recordingCanvas.drawRRect(
@@ -230,7 +230,7 @@ final recordingCanvas = Canvas(recorder);
 
 recordingCanvas.drawRect(
   const Rect.fromLTWH(0, 0, 100, 100),
-  Paint()..color = Colors.deepPurple,
+  Paint()..color = Colors.teal,
 );
 
 final picture = recorder.endRecording();
