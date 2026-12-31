@@ -16,6 +16,7 @@ class SweepGradientPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('SweepGradient Practice')),
@@ -27,10 +28,10 @@ class SweepGradientPracticeApp extends StatelessWidget {
               shape: BoxShape.circle,
               gradient: SweepGradient(
                 colors: [
-                  Colors.teal,
-                  Colors.teal,
-                  Colors.teal,
-                  Colors.teal,
+                  Colors.teal.shade200,
+                  Colors.teal.shade500,
+                  Colors.teal.shade800,
+                  Colors.teal.shade200,
                 ],
                 stops: [0.0, 0.33, 0.66, 1.0],
                 center: Alignment.center,
