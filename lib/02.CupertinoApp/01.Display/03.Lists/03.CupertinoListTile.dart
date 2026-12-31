@@ -1,55 +1,63 @@
 // File: 03.CupertinoListTile.dart
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const CupertinoTileApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class CupertinoTileApp extends StatelessWidget {
+  const CupertinoTileApp({super.key});
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
+  Widget build(BuildContext context) => const CupertinoApp(
     debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('CupertinoListTile Practice'),
-        backgroundColor: Colors.indigo,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: SizedBox(
-          width: 360,
-          child: CupertinoListTile(
-            // 🏷️ leading: row-এর শুরুতে icon
-            // 🔹 Default: null
-            // 📋 All Options: [Widget বা null]
-            leading: const Icon(CupertinoIcons.person_circle_fill),
-            // 🏷️ title: row-এর মূল তথ্য
-            // 🔹 Default: required
-            // 📋 All Options: [Widget]
-            title: const Text('Flutter Learner'),
-            // 🏷️ subtitle: title-এর নিচের সহায়ক তথ্য
-            // 🔹 Default: null
-            // 📋 All Options: [Widget বা null]
-            subtitle: const Text('Cupertino list row'),
-            // 🏷️ additionalInfo: trailing-এর আগের তথ্য
-            // 🔹 Default: null
-            // 📋 All Options: [Widget বা null]
-            additionalInfo: const Text('Active'),
-            // 🏷️ trailing: row-এর একেবারে শেষে widget
-            // 🔹 Default: null
-            // 📋 All Options: [Widget বা null]
-            trailing: const CupertinoListTileChevron(),
-            // 🏷️ onTap: row tap callback
-            // 🔹 Default: null
-            // 📋 All Options: [VoidCallback বা null]
-            onTap: () {},
-            // 🏷️ backgroundColor: স্বাভাবিক row background
-            // 🔹 Default: systemBackground
-            // 📋 All Options: [Color বা null]
-            backgroundColor: CupertinoColors.systemBackground,
+    home: CupertinoTilePage(),
+  );
+}
+
+class CupertinoTilePage extends StatelessWidget {
+  const CupertinoTilePage({super.key});
+
+  @override
+  Widget build(BuildContext context) => CupertinoPageScaffold(
+    navigationBar: const CupertinoNavigationBar(
+      middle: Text('Cupertino List Tile'),
+    ),
+    child: SafeArea(
+      child: ListView(
+        children: [
+          CupertinoListSection.insetGrouped(
+            header: const Text('ACCOUNT'),
+            children: [
+              CupertinoListTile(
+                leading: const Icon(CupertinoIcons.person_circle_fill),
+                title: const Text('Flutter Learner'),
+                subtitle: const Text('Account profile'),
+                additionalInfo: const Text('Active'),
+                trailing: const CupertinoListTileChevron(),
+                onTap: () {
+                  showCupertinoDialog<void>(
+                    context: context,
+                    builder: (context) => CupertinoAlertDialog(
+                      title: const Text('Profile'),
+                      content: const Text('Profile row tapped.'),
+                      actions: [
+                        CupertinoDialogAction(
+                          isDefaultAction: true,
+                          onPressed: () => Navigator.of(context).pop(),
+                          child: const Text('OK'),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+              const CupertinoListTile(
+                leading: Icon(CupertinoIcons.lock_fill),
+                title: Text('Privacy'),
+                trailing: CupertinoListTileChevron(),
+              ),
+            ],
           ),
-        ),
+        ],
       ),
     ),
   );
@@ -57,148 +65,168 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 আর্কিটেকচারাল সামারি (Learning Widget: CupertinoListTile)
-================================================================================
-📌 উইজেট ট্রি:
-   MaterialApp ➔ Scaffold ➔ AppBar ➔ Center ➔ SizedBox ➔ CupertinoListTile
-
-📌 মূল উদ্দেশ্য:
-   leading, title, subtitle, additionalInfo এবং trailing দিয়ে iOS-এর
-   Settings-ধাঁচের একটি interactive row দেখানো।
-
-📌 প্যারামিটার ম্যাপিং:
-   title আবশ্যিক মূল তথ্য, onTap interaction দেয় এবং backgroundColor স্বাভাবিক
-   অবস্থার row color নির্ধারণ করে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: CupertinoListTile)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   CupertinoApp ➔ CupertinoPageScaffold ➔ ... ➔ [ 🎯 CupertinoListTile ]
-
-📌 CupertinoListTile-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - CupertinoListTile কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `leading`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Default`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Options`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `subtitle`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `additionalInfo`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `trailing`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onTap`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - CupertinoListTile-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+CupertinoListTile দিয়ে iOS-style একটি list row তৈরি করা হয়েছে। এতে leading
+icon, title, subtitle, additionalInfo এবং trailing chevron দেখানো হয়েছে।
+প্রথম row-তে onTap callback দিয়ে Cupertino dialog খোলা হয়।
 
 ================================================================================
-🇧🇩 3. CUPERTINOLISTTILE – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-CupertinoListTile:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. width: এই ফাইলে ব্যবহৃত named argument
-  // 6. leading: এই ফাইলে ব্যবহৃত named argument
-  // 7. Default: এই ফাইলে ব্যবহৃত named argument
-  // 8. Options: এই ফাইলে ব্যবহৃত named argument
-  // 9. subtitle: এই ফাইলে ব্যবহৃত named argument
-  // 10. additionalInfo: এই ফাইলে ব্যবহৃত named argument
-  // 11. trailing: এই ফাইলে ব্যবহৃত named argument
-  // 12. onTap: এই ফাইলে ব্যবহৃত named argument
-  // 13. Widget: এই ফাইলে ব্যবহৃত named argument
+1. CupertinoListTile:
+   - Cupertino-style list row তৈরি করে।
+   - title আবশ্যিক; অন্য content slot ঐচ্ছিক।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+2. leading:
+   - row-এর শুরুতে icon বা অন্য widget দেখায়।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
-================================================================================
+3. title ও subtitle:
+   - title প্রধান তথ্য দেখায়।
+   - subtitle title-এর নিচে অতিরিক্ত তথ্য দেখায়।
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+4. additionalInfo:
+   - row-এর trailing অংশের আগে supplementary information দেখায়।
+
+5. trailing:
+   - row-এর শেষে chevron বা অন্য widget দেখায়।
+
+6. onTap:
+   - row tap করলে callback চালায়।
+   - callback null হলে row tap interaction সক্রিয় থাকে না।
+
+7. showCupertinoDialog:
+   - Cupertino-style dialog প্রদর্শন করে।
+   - Navigator.of(context).pop() dialog বন্ধ করে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 3. LEARNING TOPIC – CUPERTINOLISTTILE
 ================================================================================
 
-📌 A. Basic use
-   - `CupertinoListTile`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 মূল কাজ:
+CupertinoListTile হলো iOS-style list row widget। Settings, account এবং
+preferences screen-এ navigation বা action row তৈরি করতে ব্যবহার হয়।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, width` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+📌 Content arrangement:
+- leading: leading icon/avatar।
+- title: প্রধান label; required।
+- subtitle: অতিরিক্ত description।
+- additionalInfo: trailing-এর আগে supplementary value।
+- trailing: chevron, switch বা অন্য trailing widget।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+📌 Interaction:
+onTap callback দিয়ে row tap action নির্ধারণ করা যায়। callback-এর মধ্যে
+navigation, dialog বা অন্য action চালানো যায়।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+📌 Visual state:
+backgroundColor স্বাভাবিক অবস্থার row background এবং backgroundColorActivated
+activated/tap state-এর background নিয়ন্ত্রণ করতে পারে।
 
-📌 G. Important Related Widgets / APIs:
-   - CupertinoListTile, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+📌 গুরুত্বপূর্ণ:
+CupertinoListTile নিজে route push করে না। Navigation প্রয়োজন হলে onTap-এর
+মধ্যে Navigator বা Router API ব্যবহার করতে হবে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে CupertinoListTile-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+================================================================================
+🇧🇩 4. MAIN API REFERENCE – CUPERTINOLISTTILE
+================================================================================
+
+CupertinoListTile({
+  Key? key,
+  Widget? leading,
+  required Widget title,
+  Widget? subtitle,
+  Widget? additionalInfo,
+  Widget? trailing,
+  VoidCallback? onTap,
+  Color? backgroundColor,
+  Color? backgroundColorActivated,
+  EdgeInsetsGeometry padding = ...,
+  double leadingSize = ...,
+  double leadingToTitle = ...,
+})
+
+প্রধান parameters:
+- leading: row-এর শুরুতে widget।
+- title: প্রধান content; required।
+- subtitle: title-এর নিচের অতিরিক্ত content।
+- additionalInfo: trailing-এর আগে supplementary content।
+- trailing: row-এর শেষের widget।
+- onTap: tap callback।
+- backgroundColor: normal state background।
+- backgroundColorActivated: activated state background।
+- padding: row-এর ভিতরের padding।
+- leadingSize: leading widget-এর layout size।
+- leadingToTitle: leading ও title-এর মধ্যবর্তী spacing।
+
+নোট:
+Padding ও spacing-এর default value Flutter SDK version অনুযায়ী পরিবর্তিত
+হতে পারে। সম্পূর্ণ signature আপনার installed SDK-এর API reference-এ যাচাই করুন।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. CupertinoListTileChevron
+   - navigation-style row-এর trailing chevron indicator।
+
+2. CupertinoListSection
+   - related CupertinoListTile row-গুলোকে section-এ group করে।
+
+3. CupertinoListSection.insetGrouped
+   - inset grouped presentation তৈরি করে।
+
+4. CupertinoButton
+   - child ও onPressed দিয়ে Cupertino-style button তৈরি করে।
+
+5. Navigator
+   - push/pop দিয়ে route navigation নিয়ন্ত্রণ করে।
+
+6. showCupertinoDialog
+   - Cupertino-style dialog প্রদর্শন করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+A. leading বাদ দিয়ে একটি plain text row তৈরি করুন।
+
+B. subtitle ও additionalInfo আলাদা আলাদা পরিবর্তন করে layout দেখুন।
+
+C. trailing-এ CupertinoListTileChevron এবং CupertinoSwitch ব্যবহার করে
+   presentation তুলনা করুন।
+
+D. onTap callback দিয়ে dialog এবং নতুন route খোলার উদাহরণ তৈরি করুন।
+
+E. backgroundColor ও backgroundColorActivated পরিবর্তন করে tap feedback দেখুন।
+
+F. দীর্ঘ title ও subtitle দিয়ে ছোট screen-এ layout পরীক্ষা করুন।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- CupertinoListTile: Cupertino-style list row।
+- CupertinoListTileChevron: navigation chevron।
+- CupertinoListSection: grouped list section।
+- CupertinoSwitch: Cupertino-style switch।
+- CupertinoButton: Cupertino-style button।
+- CupertinoAlertDialog: Cupertino dialog।
+- Navigator: route navigation।
+- ListView: scrollable list।
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. leading icon, title ও subtitle দিয়ে একটি profile row তৈরি করুন।
+2. additionalInfo-তে account status দেখান।
+3. trailing-এ chevron যোগ করুন।
+4. onTap দিয়ে CupertinoAlertDialog খুলুন।
+5. onTap দিয়ে আলাদা page-এ navigate করুন।
+6. backgroundColorActivated পরিবর্তন করে tap feedback দেখুন।
+7. দীর্ঘ title ও subtitle দিয়ে responsive behavior পরীক্ষা করুন।
 
 ================================================================================
 */
