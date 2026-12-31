@@ -16,6 +16,7 @@ class AlignmentGeometryPracticeApp extends StatelessWidget {
     const AlignmentGeometry alignment = AlignmentDirectional.centerStart;
 
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('AlignmentGeometry Practice')),
@@ -25,7 +26,7 @@ class AlignmentGeometryPracticeApp extends StatelessWidget {
             child: Container(
               width: 240,
               height: 160,
-              color: Colors.deepPurple.shade100,
+              color: Colors.teal.shade100,
               child: Align(
                 alignment: alignment,
                 child: const Icon(Icons.place, size: 40),
