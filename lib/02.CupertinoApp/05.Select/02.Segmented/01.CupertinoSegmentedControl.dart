@@ -5,7 +5,9 @@ class SegmentedApp extends StatelessWidget {
   const SegmentedApp({super.key});
   @override
   Widget build(BuildContext context) => const CupertinoApp(
-    debugShowCheckedModeBanner: false, home: SegmentedPage());
+    debugShowCheckedModeBanner: false,
+    theme: const CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
+    home: SegmentedPage());
 }
 class SegmentedPage extends StatefulWidget {
   const SegmentedPage({super.key});
