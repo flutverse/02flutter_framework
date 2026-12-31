@@ -111,12 +111,12 @@ ButtonStyle({
   WidgetStateProperty<BorderSide?>? side,
   WidgetStateProperty<OutlinedBorder?>? shape,
   WidgetStateProperty<MouseCursor?>? mouseCursor,
-  WidgetStateProperty<VisualDensity?>? visualDensity,
-  WidgetStateProperty<MaterialTapTargetSize?>? tapTargetSize,
-  WidgetStateProperty<Duration?>? animationDuration,
-  WidgetStateProperty<bool?>? enableFeedback,
-  WidgetStateProperty<AlignmentGeometry?>? alignment,
-  WidgetStateProperty<InteractiveInkFeatureFactory?>? splashFactory,
+  VisualDensity? visualDensity,
+  MaterialTapTargetSize? tapTargetSize,
+  Duration? animationDuration,
+  bool? enableFeedback,
+  AlignmentGeometry? alignment,
+  InteractiveInkFeatureFactory? splashFactory,
 })
 
 - backgroundColor/foregroundColor: button surface ও content colors।
