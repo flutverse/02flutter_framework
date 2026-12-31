@@ -1,40 +1,37 @@
-// File: 07.GridView.dart
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const GridViewPracticeApp());
+
+class GridViewPracticeApp extends StatelessWidget {
+  const GridViewPracticeApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
-        appBar: AppBar(
-          title: const Text('07.GridView Practice'),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
-        ),
+        appBar: AppBar(title: const Text('GridView Practice')),
         body: GridView(
-          // 🏷️ gridDelegate: grid delegate
-          // 🔹 Default: required
-          // 📋 All Options: SliverGridDelegate
+          padding: const EdgeInsets.all(12),
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2,
             mainAxisSpacing: 8,
             crossAxisSpacing: 8,
             childAspectRatio: 1,
           ),
-
-          // 🏷️ children: list of children
-          // 🔹 Default: const <Widget>[]
-          // 📋 All Options: List<Widget>
-          children: List<Widget>.generate(
-            6,
+          children: List.generate(
+            12,
             (index) => Container(
               color: Colors.deepPurple.shade100,
-              child: Center(child: Text("Grid $index")),
+              alignment: Alignment.center,
+              child: Text('Grid item $index'),
             ),
           ),
         ),
@@ -45,21 +42,59 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: GridView)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ [ 🎯 GridView ]
 
-📌 GridView-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - দুই-dimensional scrollable grid layout তৈরি করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - gridDelegate, children
+1. MaterialApp ও Scaffold app structure তৈরি করে।
+2. GridView একটি scrollable two-dimensional grid তৈরি করে।
+3. padding content-এর চারপাশে 12 logical pixels spacing দেয়।
+4. gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(2) দুইটি column তৈরি করে।
+5. mainAxisSpacing row-এর মাঝে vertical gap তৈরি করে।
+6. crossAxisSpacing column-এর মাঝে horizontal gap তৈরি করে।
+7. childAspectRatio: 1 প্রতিটি tile-কে square ratio-তে রাখে।
+8. children list-এ 12টি Container grid cell হিসেবে দেখানো হয়েছে।
 
 ================================================================================
-Section 3: GridView – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – GRIDVIEW
 ================================================================================
+
+📌 GridView-এর কাজ:
+   - Children-কে two-dimensional grid-এ সাজিয়ে scrollable viewport তৈরি করে।
+   - Grid layout-এর geometry SliverGridDelegate দ্বারা নির্ধারিত হয়।
+   - GridView নিজে কোন delegate ব্যবহার করবে তা নির্ধারণ করে; delegate child-এর
+     cross-axis count/extent, spacing ও aspect ratio নির্ধারণ করে।
+
+📌 Widget type:
+   - GridView একটি BoxScrollView-এর subclass এবং StatelessWidget।
+   - gridDelegate required।
+   - children constructor-এ explicit widget list দেওয়া হয়।
+
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. scrollDirection default Axis.vertical।
+   2. reverse default false।
+   3. shrinkWrap default false।
+   4. padding default null; null হলে MediaQuery padding automatically apply হতে পারে।
+   5. gridDelegate required।
+   6. children default empty list।
+   7. gridDelegate-এর fixed count বা max extent strategy ব্যবহার করা যায়।
+   8. GridView নিজে scrollable; children list explicit হলে widgets আগে থেকেই তৈরি হয়।
+   9. Large/dynamic data-এর জন্য GridView.builder বেশি efficient।
+   10. shrinkWrap true হলে content অনুযায়ী viewport size নির্ধারিত হয়; layout cost বাড়তে পারে।
+
+📌 Axis:
+   - Vertical GridView: crossAxis হলো horizontal; crossAxisCount মানে column count।
+   - Horizontal GridView: crossAxis হলো vertical; crossAxisCount মানে row count।
+
+📌 শেখার লক্ষ্য:
+   - GridView ও SliverGridDelegate-এর সম্পর্ক বোঝা।
+   - Grid cell-এর count, spacing ও aspect ratio নিয়ন্ত্রণ করা।
+   - GridView ও GridView.builder-এর পার্থক্য বোঝা।
+   - Scroll constraints ও performance বিবেচনা করা।
+
+================================================================================
+🇧🇩 4. MAIN API REFERENCE – GRIDVIEW
+================================================================================
+
 GridView({
   Key? key,
   Axis scrollDirection = Axis.vertical,
@@ -69,175 +104,265 @@ GridView({
   ScrollPhysics? physics,
   bool shrinkWrap = false,
   EdgeInsetsGeometry? padding,
-  double? cacheExtent,
+  required SliverGridDelegate gridDelegate,
   bool addAutomaticKeepAlives = true,
   bool addRepaintBoundaries = true,
   bool addSemanticIndexes = true,
-  DragStartBehavior dragStartBehavior = DragStartBehavior.start,
-  ScrollViewKeyboardDismissBehavior keyboardDismissBehavior = ScrollViewKeyboardDismissBehavior.manual,
-  String? restorationId,
-  Clip clipBehavior = Clip.hardEdge,
-  required SliverGridDelegate gridDelegate,
+  double? cacheExtent, // Deprecated after Flutter 3.41.0-0.0.pre
+  ScrollCacheExtent? scrollCacheExtent,
   List<Widget> children = const <Widget>[],
   int? semanticChildCount,
+  DragStartBehavior dragStartBehavior = DragStartBehavior.start,
+  ScrollViewKeyboardDismissBehavior? keyboardDismissBehavior,
+  String? restorationId,
+  Clip clipBehavior = Clip.hardEdge,
+  HitTestBehavior hitTestBehavior = HitTestBehavior.opaque,
 })
 
-Section 4: SliverGridDelegateWithFixedCrossAxisCount – ALL MAIN PROPERTIES WITH DEFAULT VALUES
-================================================================================
-SliverGridDelegateWithFixedCrossAxisCount({
-  required int crossAxisCount,
-  double mainAxisSpacing = 0.0,
-  double crossAxisSpacing = 0.0,
-  double childAspectRatio = 1.0,
-})
+📌 Constructor Parameters:
 
-Section 5: EXTRA LEARNING (ADDITIONAL PRACTICE)
+1. scrollDirection → Axis
+   - Default Axis.vertical।
+   - Horizontal বা vertical scrolling নির্ধারণ করে।
+
+2. reverse → bool
+   - Default false।
+   - Scroll direction reverse করে।
+
+3. controller → ScrollController?
+   - Scroll position read, jump ও animate করে।
+
+4. primary → bool?
+   - Default null।
+   - PrimaryScrollController inherit করবে কি না নির্ধারণ করে।
+   - true হলে explicit controller দেওয়া যাবে না।
+
+5. physics → ScrollPhysics?
+   - Default null।
+   - Scroll interaction behavior নির্ধারণ করে।
+
+6. shrinkWrap → bool
+   - Default false।
+   - Scrollable viewport-এর main-axis size content অনুযায়ী নির্ধারণ করে কি না।
+
+7. padding → EdgeInsetsGeometry?
+   - Default null।
+   - Grid content-এর চারপাশে padding।
+   - Null হলে MediaQuery padding automatically apply হতে পারে।
+
+8. gridDelegate → SliverGridDelegate
+   - Required।
+   - Grid cell layout geometry নির্ধারণ করে।
+
+9. addAutomaticKeepAlives → bool
+   - Default true।
+   - Automatic keep-alive wrapper যোগ করে।
+
+10. addRepaintBoundaries → bool
+    - Default true।
+    - Child-এর repaint boundary wrapper যোগ করে।
+
+11. addSemanticIndexes → bool
+    - Default true।
+    - Child semantic index wrapper যোগ করে।
+
+12. cacheExtent → double?
+    - Deprecated after Flutter 3.41.0-0.0.pre।
+    - scrollCacheExtent ব্যবহার করো।
+
+13. scrollCacheExtent → ScrollCacheExtent?
+    - Viewport-এর আগে/পরে content cache area নির্ধারণ করে।
+
+14. children → List<Widget>
+    - Default const empty list।
+    - Explicit grid child widgets-এর list।
+
+15. semanticChildCount → int?
+    - Accessibility semantics-এ child count নির্ধারণ করে।
+
+16. dragStartBehavior → DragStartBehavior
+    - Default DragStartBehavior.start।
+
+17. keyboardDismissBehavior → ScrollViewKeyboardDismissBehavior?
+    - Scroll করার সময় keyboard dismiss behavior নির্ধারণ করে।
+
+18. restorationId → String?
+    - Scroll position restoration identifier।
+
+19. clipBehavior → Clip
+    - Default Clip.hardEdge।
+
+20. hitTestBehavior → HitTestBehavior
+    - Default HitTestBehavior.opaque।
+
 ================================================================================
-Snippets:
-  GridView(
-    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-      crossAxisCount: 3,
-      childAspectRatio: 1,
+🇧🇩 4.1 GRIDDELEGATE – MAIN IMPLEMENTATIONS
+================================================================================
+
+1. SliverGridDelegateWithFixedCrossAxisCount
+   - Cross axis-এ fixed number of columns/rows তৈরি করে।
+   - crossAxisCount required।
+
+2. SliverGridDelegateWithMaxCrossAxisExtent
+   - Cross axis-এ tile-এর maximum extent নির্ধারণ করে।
+   - Available space অনুযায়ী count হিসাব হয়।
+
+📌 Common parameters:
+   - mainAxisSpacing
+   - crossAxisSpacing
+   - childAspectRatio
+   - mainAxisExtent
+
+📌 childAspectRatio = cross-axis extent / main-axis extent।
+   - Vertical grid: width / height।
+   - Horizontal grid: height / width।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. GridView.builder
+   - Lazy child creation-এর জন্য।
+
+2. GridView.count
+   - Fixed crossAxisCount-এর জন্য।
+
+3. GridView.extent
+   - Maximum cross-axis extent-এর জন্য।
+
+4. GridView.custom
+   - Custom SliverChildDelegate-এর জন্য।
+
+5. SliverGridDelegate
+   - Grid cell layout strategy নির্ধারণ করে।
+
+6. SliverChildDelegate
+   - Grid child creation strategy নির্ধারণ করে।
+
+7. SliverGrid
+   - CustomScrollView-এর মধ্যে grid sliver তৈরি করে।
+
+8. CustomScrollView
+   - একাধিক sliver এক scrollable viewport-এ combine করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. GridView with fixed cross-axis count
+
+GridView(
+  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+    crossAxisCount: 3,
+    mainAxisSpacing: 8,
+    crossAxisSpacing: 8,
+  ),
+  children: List.generate(
+    30,
+    (index) => Card(child: Center(child: Text('Item $index'))),
+  ),
+);
+
+📌 B. GridView with maximum cross-axis extent
+
+GridView(
+  gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+    maxCrossAxisExtent: 160,
+    mainAxisSpacing: 8,
+    crossAxisSpacing: 8,
+  ),
+  children: List.generate(
+    30,
+    (index) => Card(child: Center(child: Text('Item $index'))),
+  ),
+);
+
+📌 C. Horizontal GridView
+
+SizedBox(
+  height: 300,
+  child: GridView(
+    scrollDirection: Axis.horizontal,
+    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+      crossAxisCount: 2,
+      mainAxisSpacing: 8,
+      crossAxisSpacing: 8,
     ),
-    children: [...],
-  )
+    children: List.generate(
+      20,
+      (index) => Card(child: Center(child: Text('Item $index'))),
+    ),
+  ),
+);
 
-Related widgets: GridView.count, GridView.builder, GridView.extent, GridView.custom
+📌 D. GridView with fixed main-axis extent
 
-Practice tasks:
-  1. 3 column grid তৈরি করুন।
-  2. mainAxisSpacing ও crossAxisSpacing পরিবর্তন করুন।
-================================================================================
-*/
+GridView(
+  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+    crossAxisCount: 2,
+    mainAxisExtent: 140,
+  ),
+  children: List.generate(
+    10,
+    (index) => Card(child: Center(child: Text('Item $index'))),
+  ),
+);
 
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: GridView)
-================================================================================
+📌 E. Scrollable grid inside a page
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 GridView ]
-
-📌 GridView-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - GridView কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `gridDelegate`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Default`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Options`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `crossAxisCount`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `mainAxisSpacing`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `crossAxisSpacing`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `childAspectRatio`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - GridView-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+SingleChildScrollView(
+  child: Column(
+    children: [
+      const Text('Grid section'),
+      GridView.count(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        crossAxisCount: 2,
+        children: const [
+          ColoredBox(color: Colors.teal),
+          ColoredBox(color: Colors.orange),
+          ColoredBox(color: Colors.deepPurple),
+          ColoredBox(color: Colors.green),
+        ],
+      ),
+    ],
+  ),
+);
 
 ================================================================================
-🇧🇩 3. GRIDVIEW – API / CONFIGURATION REFERENCE
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
 ================================================================================
 
-GridView:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. gridDelegate: এই ফাইলে ব্যবহৃত named argument
-  // 6. Default: এই ফাইলে ব্যবহৃত named argument
-  // 7. Options: এই ফাইলে ব্যবহৃত named argument
-  // 8. crossAxisCount: এই ফাইলে ব্যবহৃত named argument
-  // 9. mainAxisSpacing: এই ফাইলে ব্যবহৃত named argument
-  // 10. crossAxisSpacing: এই ফাইলে ব্যবহৃত named argument
-  // 11. childAspectRatio: এই ফাইলে ব্যবহৃত named argument
-  // 12. color: এই ফাইলে ব্যবহৃত named argument
-  // 13. Widget: এই ফাইলে ব্যবহৃত named argument
-  // 14. Snippets: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+- GridView
+- GridView.builder
+- GridView.count
+- GridView.extent
+- GridView.custom
+- SliverGridDelegate
+- SliverGridDelegateWithFixedCrossAxisCount
+- SliverGridDelegateWithMaxCrossAxisExtent
+- SliverChildDelegate
+- SliverChildBuilderDelegate
+- SliverGrid
+- CustomScrollView
+- ScrollController
+- ScrollPhysics
+- ScrollCacheExtent
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – SLIVERGRIDDELEGATE
+🇧🇩 8. PRACTICE TASKS
 ================================================================================
 
-SliverGridDelegate:
-  // এই ফাইলে শনাক্ত companion/configuration type: SliverGridDelegate
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
-
-================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-
-📌 A. Basic use
-   - `GridView`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
-
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, gridDelegate` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
-
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
-
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
-
-📌 G. Important Related Widgets / APIs:
-   - GridView, SliverGridDelegate, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
-
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে GridView-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+1. Create a GridView with two columns.
+2. Change crossAxisCount to three and four.
+3. Compare FixedCrossAxisCount and MaxCrossAxisExtent delegates.
+4. Change mainAxisSpacing and crossAxisSpacing separately.
+5. Change childAspectRatio and observe tile dimensions.
+6. Set mainAxisExtent and compare it with childAspectRatio.
+7. Change scrollDirection to horizontal and reinterpret crossAxisCount.
+8. Create a scrollable grid inside SingleChildScrollView.
+9. Compare GridView and GridView.builder.
+10. Replace deprecated cacheExtent with scrollCacheExtent.
 
 ================================================================================
 */
