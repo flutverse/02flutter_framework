@@ -24,7 +24,7 @@ class CustomScrollViewPracticeApp extends StatelessWidget {
               expandedHeight: 180,
               flexibleSpace: FlexibleSpaceBar(
                 title: Text('CustomScrollView'),
-                background: ColoredBox(color: Colors.deepPurple),
+                background: ColoredBox(color: Colors.teal),
               ),
             ),
             const SliverToBoxAdapter(
@@ -45,7 +45,7 @@ class CustomScrollViewPracticeApp extends StatelessWidget {
               delegate: SliverChildBuilderDelegate(
                 (context, index) {
                   return Card(
-                    color: Colors.deepPurple.shade100,
+                    color: Colors.teal.shade100,
                     child: Center(child: Text('Grid $index')),
                   );
                 },
