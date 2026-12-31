@@ -11,18 +11,6 @@ void main() => runApp(const MainAxisAlignmentPracticeApp());
 class MainAxisAlignmentPracticeApp extends StatelessWidget {
   const MainAxisAlignmentPracticeApp({super.key});
 
-  Widget _buildItems() {
-    return Row(
-      children: [
-        Container(width: 32, height: 32, color: Colors.deepPurple),
-        const SizedBox(width: 8),
-        Container(width: 32, height: 32, color: Colors.orange),
-        const SizedBox(width: 8),
-        Container(width: 32, height: 32, color: Colors.green),
-      ],
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
