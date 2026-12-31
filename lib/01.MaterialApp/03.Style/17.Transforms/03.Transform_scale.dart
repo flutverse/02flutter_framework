@@ -40,7 +40,7 @@ class _TransformScalePageState extends State<TransformScalePage> {
               child: Container(
                 width: 150,
                 height: 90,
-                color: Colors.deepPurple,
+                color: Colors.teal,
                 alignment: Alignment.center,
                 child: const Text(
                   'Scale',
