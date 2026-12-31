@@ -8,6 +8,7 @@ class OnUnknownRouteLessonApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MaterialApp(
         debugShowCheckedModeBanner: false,
+        theme: ThemeData(colorSchemeSeed: Colors.teal),
         initialRoute: '/',
         routes: {
           '/': (_) => const OnUnknownRouteHomePage(),
