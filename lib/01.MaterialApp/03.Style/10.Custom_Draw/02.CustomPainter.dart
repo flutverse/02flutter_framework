@@ -1,175 +1,293 @@
-// File: 02.CustomPainter.dart
 import 'package:flutter/material.dart';
-
-void main() => runApp(const RootApp());
-
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
-  @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('02.CustomPainter Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: CustomPaint(
-          size: const Size(240, 160),
-          painter: _StylePainter(),
-        ),
-      ),
-    ),
-  );
-}
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: CustomPaint)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 CustomPaint ]
-
-📌 CustomPaint-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - Canvas painting, Paint, Path ও CustomPainter-এর ভিত্তি দেখানো।
-
-2. প্যারামিটার ম্যাপিং:
-   - উদাহরণে বিষয়টির গুরুত্বপূর্ণ constructor বা rendering option-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-   - visual style, painting, layout এবং accessibility-এর সম্পর্ক ব্যাখ্যা করা হয়েছে।
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 */
 
-class _StylePainter extends CustomPainter {
+void main() => runApp(const CustomPainterPracticeApp());
+
+class CustomPainterPracticeApp extends StatelessWidget {
+  const CustomPainterPracticeApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('CustomPainter Practice')),
+        body: Center(
+          child: CustomPaint(
+            size: const Size(280, 180),
+            painter: _ShapePainter(color: Colors.deepPurple),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ShapePainter extends CustomPainter {
+  const _ShapePainter({required this.color});
+
+  final Color color;
+
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = Colors.deepPurple
+    final fillPaint = Paint()
+      ..color = color
       ..style = PaintingStyle.fill;
-    canvas.drawCircle(size.center(Offset.zero), size.shortestSide * 0.3, paint);
+
+    final strokePaint = Paint()
+      ..color = Colors.teal
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 5;
+
+    canvas.drawCircle(
+      Offset(size.width * 0.3, size.height * 0.5),
+      42,
+      fillPaint,
+    );
+
+    final path = Path()
+      ..moveTo(size.width * 0.55, size.height * 0.75)
+      ..lineTo(size.width * 0.75, size.height * 0.2)
+      ..lineTo(size.width * 0.95, size.height * 0.75)
+      ..close();
+
+    canvas.drawPath(path, strokePaint);
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant _ShapePainter oldDelegate) {
+    return oldDelegate.color != color;
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: CustomPainter)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 CustomPainter ]
-
-📌 CustomPainter-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - CustomPainter কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `size`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `painter`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - CustomPainter-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. _ShapePainter হলো CustomPainter-এর subclass।
+2. paint(Canvas canvas, Size size) drawing area ও Canvas গ্রহণ করে।
+3. fillPaint দিয়ে filled circle আঁকা হয়েছে।
+4. strokePaint দিয়ে outlined Path আঁকা হয়েছে।
+5. size.width/height ব্যবহার করায় drawing area অনুযায়ী geometry responsive।
+6. shouldRepaint() oldDelegate-এর সঙ্গে নতুন color compare করে।
+7. Color অপরিবর্তিত থাকলে unnecessary repaint এড়ানো হয়।
 
 ================================================================================
-🇧🇩 3. CUSTOMPAINTER – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – CUSTOMPAINTER
 ================================================================================
 
-CustomPainter:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. size: এই ফাইলে ব্যবহৃত named argument
-  // 6. painter: এই ফাইলে ব্যবহৃত named argument
-  // 7. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 CustomPainter কী?
+   - Canvas-এ custom drawing করার abstract class।
+   - CustomPaint widget-এর painter/foregroundPainter হিসেবে ব্যবহার হয়।
+   - এটি Widget নয়; painting ও repaint/semantics behavior define করে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 CustomPainter-এর কাজ:
+   1. Canvas-এ shapes, lines, text, images ও paths draw করা।
+   2. নতুন painter এলে repaint দরকার কি না জানানো।
+   3. Pointer hit testing customize করা।
+   4. Custom drawing-এর জন্য semantics nodes সরবরাহ করা।
+   5. Listenable repaint source-এর মাধ্যমে build ছাড়াই repaint trigger করা।
+
+📌 Important:
+   - paint() method-এ layout পরিবর্তন করা যায় না।
+   - Canvas drawing-এর coordinate system local painter size অনুযায়ী।
+   - shouldRepaint() false হলেও parent/ancestor repaint বা size change-এর কারণে paint call হতে পারে।
+   - Painter-এর constructor configuration immutable রাখা সুবিধাজনক।
+   - Animation হলে CustomPainter(repaint: listenable) ব্যবহার করা যায়।
+
+📌 শেখার লক্ষ্য:
+   - paint() ও Canvas ব্যবহার করা।
+   - shouldRepaint() সঠিকভাবে implement করা।
+   - hitTest ও semanticsBuilder-এর ভূমিকা বোঝা।
+   - Listenable repaint lifecycle বোঝা।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – PAINTINGSTYLE
+🇧🇩 4. MAIN API REFERENCE – CUSTOMPAINTER
 ================================================================================
 
-PaintingStyle:
-  // এই ফাইলে শনাক্ত companion/configuration type: PaintingStyle
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 Abstract constructor:
+
+CustomPainter({
+  Listenable? repaint,
+})
+
+1. repaint → Listenable?
+   - Optional repaint source।
+   - Listenable notify করলে CustomPainter repaint schedule করে।
+   - AnimationController বা ValueNotifier ব্যবহার করা যায়।
+
+📌 Abstract methods:
+
+2. paint(Canvas canvas, Size size) → void
+   - Required override।
+   - Canvas-এ custom drawing commands execute করে।
+
+3. shouldRepaint(covariant CustomPainter oldDelegate) → bool
+   - New painter-এর configuration old painter থেকে আলাদা হলে repaint দরকার কি না জানায়।
+
+📌 Optional methods:
+
+4. hitTest(Offset position) → bool?
+   - Pointer position painter-এর drawing area-তে hit করেছে কি না নির্ধারণ করে।
+   - null হলে default behavior ব্যবহৃত হয়।
+
+5. semanticsBuilder(Size size) → SemanticsBuilderCallback?
+   - Custom drawing-এর জন্য semantics nodes তৈরি করে।
+
+6. shouldRebuildSemantics(covariant CustomPainter oldDelegate) → bool
+   - Semantics configuration পরিবর্তিত হলে true ফেরত দেয়।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 CUSTOMPAINTER – LISTENABLE METHODS
 ================================================================================
 
-📌 A. Basic use
-   - `CustomPainter`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+CustomPainter repaint Listenable support করে।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, size` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+1. addListener(VoidCallback listener) → void
+   - Repaint notifications-এর listener add করে।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+2. removeListener(VoidCallback listener) → void
+   - Listener remove করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+3. dispose() → void
+   - Painter-এর Listenable subscription/resources release করে।
+   - CustomPainter নিজে dispose override করলে super.dispose() call করতে হবে।
 
-📌 G. Important Related Widgets / APIs:
-   - CustomPainter, PaintingStyle, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+📌 repaint Listenable dispose করা CustomPainter-এর দায়িত্ব নয়, যদি সেটি external owner-এর
+   resource হয়।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে CustomPainter-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+================================================================================
+🇧🇩 4.2 CUSTOMPAINTER – REPAINT DECISION
+================================================================================
+
+📌 shouldRepaint():
+
+@override
+bool shouldRepaint(covariant MyPainter oldDelegate) {
+  return oldDelegate.color != color ||
+      oldDelegate.strokeWidth != strokeWidth;
+}
+
+📌 Rules:
+   1. New painter configuration compare করো।
+   2. সব relevant drawing properties compare করো।
+   3. Immutable fields হলে comparison সহজ হয়।
+   4. Repaint source Listenable হলে animation value change-এ listener repaint trigger করে।
+   5. shouldRepaint() false মানে সব পরিস্থিতিতে paint() আর call হবে না—এমন নয়।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. CustomPaint
+   - CustomPainter-কে RenderCustomPaint-এর মাধ্যমে render করে।
+
+2. Canvas
+   - Drawing operations-এর surface।
+
+3. Paint
+   - Fill/stroke/color/blend configuration।
+
+4. Path
+   - Arbitrary geometry তৈরি করে।
+
+5. Offset
+   - Drawing coordinate/position।
+
+6. Size
+   - Painter-এর drawing area।
+
+7. Listenable
+   - Repaint notification source।
+
+8. AnimationController
+   - Animation value ও frame updates সরবরাহ করে।
+
+9. SemanticsBuilderCallback
+   - Custom painting-এর accessibility semantics তৈরি করে।
+
+10. HitTestResult
+    - Pointer hit-test information ধারণ করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Repaint on property change
+   - Painter-এর color, radius বা strokeWidth field compare করে shouldRepaint() return করো।
+
+📌 B. Animation-driven painter
+
+class AnimatedCirclePainter extends CustomPainter {
+  AnimatedCirclePainter(this.animation) : super(repaint: animation);
+
+  final Animation<double> animation;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final radius = 20 + animation.value * 40;
+    canvas.drawCircle(
+      size.center(Offset.zero),
+      radius,
+      Paint()..color = Colors.teal,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant AnimatedCirclePainter oldDelegate) {
+    return animation != oldDelegate.animation;
+  }
+}
+
+📌 C. Hit testing
+   - hitTest(position) override করে নির্দিষ্ট drawing shape-এর ভিতরে pointer hit হয়েছে কি না
+     পরীক্ষা করো।
+
+📌 D. Semantics
+   - semanticsBuilder() দিয়ে custom chart/diagram-এর meaningful accessibility labels তৈরি করো।
+
+📌 E. Performance
+   - paint() method-এ expensive object creation কমাও।
+   - Repaint source থাকলে শুধু প্রয়োজনীয় animation value update-এ repaint করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- CustomPainter
+- CustomPaint
+- RenderCustomPaint
+- Canvas
+- Paint
+- Path
+- Offset
+- Size
+- Listenable
+- Animation
+- AnimationController
+- SemanticsBuilderCallback
+- HitTestResult
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Draw a circle using Canvas.drawCircle().
+2. Draw a line and rectangle.
+3. Create a triangle using Path.
+4. Use PaintingStyle.fill and stroke.
+5. Add configurable color and strokeWidth.
+6. Implement shouldRepaint() by comparing painter fields.
+7. Use AnimationController as repaint Listenable.
+8. Implement hitTest() for a circle.
+9. Add semanticsBuilder() for a chart marker.
+10. Build a simple graph/diagram using CustomPainter.
 
 ================================================================================
 */
