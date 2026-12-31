@@ -1,185 +1,479 @@
-// File: 01.Sign_Canvas.dart
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
+import 'package:signature/signature.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const SignCanvasPracticeApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class SignCanvasPracticeApp extends StatelessWidget {
+  const SignCanvasPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('01.Sign Canvas Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Card(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.extension, size: 64, color: Colors.deepPurple),
-                const SizedBox(height: 12),
-                Text('01.Sign_Canvas', textAlign: TextAlign.center),
-                const SizedBox(height: 12),
-                OutlinedButton(
-                  onPressed: () {},
-                  child: const Text('Plugin integration point'),
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: SignCanvasPracticePage(),
+    );
+  }
+}
+
+class SignCanvasPracticePage extends StatefulWidget {
+  const SignCanvasPracticePage({super.key});
+
+  @override
+  State<SignCanvasPracticePage> createState() => _SignCanvasPracticePageState();
+}
+
+class _SignCanvasPracticePageState extends State<SignCanvasPracticePage> {
+  late final SignatureController _controller = SignatureController(
+    penStrokeWidth: 3,
+    penColor: Colors.black,
+    exportBackgroundColor: Colors.white,
+    exportPenColor: Colors.black,
+  );
+
+  Uint8List? _signatureBytes;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _saveSignature() async {
+    if (_controller.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please sign before saving')),
+      );
+      return;
+    }
+
+    final bytes = await _controller.toPngBytes();
+
+    if (!mounted || bytes == null) return;
+
+    setState(() => _signatureBytes = bytes);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Sign Canvas Practice')),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Container(
+            decoration: BoxDecoration(
+              border: Border.all(color: Colors.teal),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: Signature(
+              controller: _controller,
+              width: double.infinity,
+              height: 220,
+              backgroundColor: Colors.white,
+              placeholder: const Center(
+                child: Text(
+                  'Sign here',
+                  style: TextStyle(color: Colors.grey),
                 ),
-              ],
+              ),
             ),
           ),
-        ),
+          const SizedBox(height: 12),
+          AnimatedBuilder(
+            animation: _controller,
+            builder: (context, child) {
+              return Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  OutlinedButton.icon(
+                    onPressed: _controller.canUndo ? _controller.undo : null,
+                    icon: const Icon(Icons.undo),
+                    label: const Text('Undo'),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: _controller.canRedo ? _controller.redo : null,
+                    icon: const Icon(Icons.redo),
+                    label: const Text('Redo'),
+                  ),
+                  TextButton.icon(
+                    onPressed: _controller.clear,
+                    icon: const Icon(Icons.delete_outline),
+                    label: const Text('Clear'),
+                  ),
+                  FilledButton.icon(
+                    onPressed: _saveSignature,
+                    icon: const Icon(Icons.save),
+                    label: const Text('Save preview'),
+                  ),
+                ],
+              );
+            },
+          ),
+          if (_signatureBytes != null) ...[
+            const SizedBox(height: 20),
+            const Text(
+              'Exported PNG',
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 8),
+            Image.memory(_signatureBytes!, fit: BoxFit.contain),
+          ],
+        ],
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Card)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Card ]
-
-📌 Card-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - বর্তমান pubspec dependency না বদলে plugin integration-এর UI ও architectural boundary দেখানো।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর গুরুত্বপূর্ণ input, state, validation, callback ও accessibility parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Sign Canvas)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Sign Canvas ]
-
-📌 Sign Canvas-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Sign Canvas কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `mainAxisSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `size`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `textAlign`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onPressed`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Sign Canvas-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. SignatureController points, pen style ও canvas actions manage করে।
+2. Signature widget controller-এর drawing points render করে।
+3. width/height canvas dimensions define করে।
+4. backgroundColor live canvas background।
+5. placeholder empty canvas-এ instruction দেখায়।
+6. controller.canUndo/canRedo undo/redo availability জানায়।
+7. controller.clear() canvas clear করে।
+8. controller.toPngBytes() signature PNG bytes export করে।
+9. Image.memory() exported Uint8List preview দেখায়।
+10. SignatureController State.dispose()-এ dispose করা হয়েছে।
 
 ================================================================================
-🇧🇩 3. SIGN CANVAS – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – SIGNATURE
 ================================================================================
 
-Sign Canvas:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. padding: এই ফাইলে ব্যবহৃত named argument
-  // 6. mainAxisSize: এই ফাইলে ব্যবহৃত named argument
-  // 7. size: এই ফাইলে ব্যবহৃত named argument
-  // 8. color: এই ফাইলে ব্যবহৃত named argument
-  // 9. height: এই ফাইলে ব্যবহৃত named argument
-  // 10. textAlign: এই ফাইলে ব্যবহৃত named argument
-  // 11. onPressed: এই ফাইলে ব্যবহৃত named argument
-  // 12. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 Signature কী?
+   - signature package-এর Signature widget; touch, stylus বা pointer input দিয়ে signature আঁকতে দেয়।
+   - এটি StatefulWidget।
+   - SignatureController required; drawing points ও editing operations manage করে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Important behavior:
+   1. controller required।
+   2. width/height null হলে widget available maximum constraints নিতে পারে।
+   3. Row/Column/Flex-এর ভিতরে dimensions না দিলে Expanded/Flexible প্রয়োজন হতে পারে।
+   4. backgroundColor live canvas background।
+   5. placeholder canvas empty থাকলে show হয়।
+   6. dynamicPressureSupported pressure-aware stroke width support করে, device support থাকলে।
+   7. SignatureController.isEmpty/isNotEmpty দিয়ে drawing আছে কি না check করা যায়।
+   8. toPngBytes() no points থাকলে null return করে।
+   9. points export করে controller-এ পুনরায় initialize করা যায়।
+   10. Controller ChangeNotifier; owner State.dispose()-এ dispose করতে হবে।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
-================================================================================
-
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - Signature ও SignatureController relationship বোঝা।
+   - Draw/clear/undo/redo operations ব্যবহার করা।
+   - PNG/SVG export করা।
+   - Controller points persist/reconstruct করা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – SIGNATURE WIDGET
 ================================================================================
 
-📌 A. Basic use
-   - `Sign Canvas`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Package:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, padding` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+signature: ^6.4.0
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+📌 Import:
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+import 'package:signature/signature.dart';
 
-📌 G. Important Related Widgets / APIs:
-   - Sign Canvas, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+📌 Constructor:
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Sign Canvas-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+const Signature({
+  required SignatureController controller,
+  Key? key,
+  Color backgroundColor = Colors.grey,
+  bool dynamicPressureSupported = false,
+  double? width,
+  double? height,
+  Widget? placeholder,
+})
+
+1. controller → SignatureController
+   - Required; drawing state/controller।
+
+2. backgroundColor → Color
+   - Default Colors.grey।
+   - Canvas background color।
+
+3. dynamicPressureSupported → bool
+   - Default false।
+   - Device pressure support থাকলে dynamic stroke width।
+
+4. width → double?
+   - Canvas width; null হলে constraints অনুযায়ী।
+
+5. height → double?
+   - Canvas height; null হলে constraints অনুযায়ী।
+
+6. placeholder → Widget?
+   - Canvas empty থাকলে displayed widget।
+
+📌 Signature widget-এর নিজস্ব clear/undo/export methods নেই; controller ব্যবহার করো।
+
+================================================================================
+🇧🇩 4.1 SIGNATURECONTROLLER – CONSTRUCTOR
+================================================================================
+
+SignatureController({
+  List<Point>? points,
+  bool disabled = false,
+  Color penColor = Colors.black,
+  StrokeCap strokeCap = StrokeCap.butt,
+  StrokeJoin strokeJoin = StrokeJoin.miter,
+  double penStrokeWidth = 3.0,
+  Color? exportBackgroundColor,
+  Color? exportPenColor,
+  VoidCallback? onDrawStart,
+  VoidCallback? onDrawMove,
+  VoidCallback? onDrawEnd,
+})
+
+1. points → List<Point>?
+   - Existing signature points দিয়ে initialize করে।
+
+2. disabled → bool
+   - Default false; drawing interaction disable করে।
+
+3. penColor → Color
+   - Live drawing pen color।
+
+4. strokeCap → StrokeCap
+   - Stroke line end shape।
+
+5. strokeJoin → StrokeJoin
+   - Stroke segment join shape।
+
+6. penStrokeWidth → double
+   - Drawing line width।
+
+7. exportBackgroundColor → Color?
+   - Exported PNG background।
+
+8. exportPenColor → Color?
+   - Exported signature stroke color।
+
+9. onDrawStart/onDrawMove/onDrawEnd
+   - Drawing interaction callbacks।
+
+================================================================================
+🇧🇩 4.2 SIGNATURECONTROLLER – IMPORTANT PROPERTIES
+================================================================================
+
+1. canUndo → bool
+   - Undo action available কি না।
+
+2. canRedo → bool
+   - Redo action available কি না।
+
+3. isEmpty → bool
+   - Canvas empty কি না।
+
+4. isNotEmpty → bool
+   - Canvas-এ signature আছে কি না।
+
+5. disabled ↔ bool
+   - Drawing disabled/enabled state।
+
+6. points ↔ List<Point>
+   - Current signature 2D points।
+
+7. value ↔ List<Point>
+   - ValueNotifier current value।
+
+8. penColor → Color
+   - Current pen color; constructor-defined।
+
+9. penStrokeWidth → double
+   - Current pen stroke width।
+
+10. exportBackgroundColor → Color?
+    - PNG export background।
+
+11. exportPenColor → Color?
+    - PNG export pen color।
+
+12. onDrawStart/onDrawMove/onDrawEnd
+    - Drawing callbacks; getter/setter।
+
+13. defaultWidth/defaultHeight → int?
+    - Existing points থেকে estimated drawing bounds।
+
+14. minXValue/maxXValue/minYValue/maxYValue → double?
+    - Point bounds।
+
+================================================================================
+🇧🇩 4.3 SIGNATURECONTROLLER – IMPORTANT METHODS
+================================================================================
+
+1. clear() → void
+   - Canvas points/actions clear করে।
+
+2. undo() → void
+   - Last drawing action undo করে।
+
+3. redo() → void
+   - Last undone action restore করে।
+
+4. toPngBytes({int? height, int? width}) → Future<Uint8List?>
+   - PNG bytes export করে; empty canvas হলে null।
+
+5. toImage({int? width, int? height}) → Future<ui.Image?>
+   - Canvas ui.Image export করে।
+
+6. toRawSVG({
+     int? width,
+     int? height,
+     double minDistanceBetweenPoints = 3,
+   }) → String?
+   - Raw SVG string export করে।
+
+7. toSVG({...}) → SvgPicture?
+   - SVG widget export করে।
+
+8. pointsToStrokes(double minDistanceBetweenPoints)
+   → List<List<Point>>
+   - Points-কে strokes-এ group করে।
+
+9. pushCurrentStateToUndoStack() → void
+   - Current state undo stack-এ রাখে।
+
+10. dispose() → void
+    - ChangeNotifier resources release করে।
+
+================================================================================
+🇧🇩 4.4 POINT – DRAWING DATA
+================================================================================
+
+1. Point
+   - Signature path-এর 2D drawing point।
+   - SignatureController.points List<Point> হিসেবে return করে।
+   - Existing points দিয়ে SignatureController পুনরায় initialize করা যায়।
+
+📌 Point data application storage-এ persist করার আগে serialization format define করো।
+📌 PNG export image; points export editable/reconstructable drawing data।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. SignatureController
+   - Signature drawing state ও editing operations।
+
+2. Signature
+   - Signature canvas widget।
+
+3. Point
+   - 2D drawing point।
+
+4. ChangeNotifier
+   - Controller listener notification base class।
+
+5. ValueNotifier<List<Point>>
+   - Current drawing points state।
+
+6. Uint8List
+   - Exported PNG bytes।
+
+7. Image.memory
+   - Exported signature preview।
+
+8. StrokeCap
+   - Stroke endpoint shape।
+
+9. StrokeJoin
+   - Stroke segment join shape।
+
+10. SvgPicture
+    - flutter_svg SVG widget।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Basic controller
+
+final controller = SignatureController(
+  penStrokeWidth: 4,
+  penColor: Colors.black,
+  exportBackgroundColor: Colors.white,
+);
+
+📌 B. Clear canvas
+
+controller.clear();
+
+📌 C. Undo/redo
+
+controller.undo();
+controller.redo();
+
+📌 D. Export PNG
+
+final Uint8List? bytes = await controller.toPngBytes();
+
+📌 E. Export SVG
+
+final String? svg = controller.toRawSVG();
+
+📌 F. Restore existing points
+
+final savedPoints = controller.points;
+
+final restoredController = SignatureController(
+  points: savedPoints,
+);
+
+📌 G. Disable drawing
+
+controller.disabled = true;
+
+📌 H. Form validation
+   - FormField validator-এ controller.isEmpty check করে signature required rule implement করো।
+   - SignatureController নিজে FormField নয়।
+
+📌 I. Save data
+   - PNG bytes image preview/upload-এর জন্য।
+   - Points list editable signature reconstruction-এর জন্য।
+   - Sensitive signature data securely store/transmit করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Signature
+- SignatureController
+- Point
+- StrokeCap
+- StrokeJoin
+- ChangeNotifier
+- ValueNotifier<List<Point>>
+- Uint8List
+- Image.memory
+- SvgPicture
+- FormField
+- FormState
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and draw a signature.
+2. Clear the canvas.
+3. Test undo and redo.
+4. Change penColor and penStrokeWidth.
+5. Disable drawing using controller.disabled.
+6. Export signature as PNG bytes.
+7. Display exported bytes with Image.memory().
+8. Export signature as SVG.
+9. Save points and restore them into a new controller.
+10. Add a FormField validator that requires a non-empty signature.
 
 ================================================================================
 */
