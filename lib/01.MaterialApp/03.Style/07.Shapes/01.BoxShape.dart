@@ -25,8 +25,8 @@ class BoxShapePracticeApp extends StatelessWidget {
                 width: 220,
                 height: 100,
                 decoration: BoxDecoration(
-                  color: Colors.deepPurple.shade100,
-                  border: Border.all(color: Colors.deepPurple, width: 2),
+                  color: Colors.teal.shade100,
+                  border: Border.all(color: Colors.teal, width: 2),
                   shape: BoxShape.rectangle,
                   borderRadius: BorderRadius.circular(16),
                 ),
@@ -50,7 +50,7 @@ class BoxShapePracticeApp extends StatelessWidget {
                 width: 220,
                 height: 100,
                 decoration: const BoxDecoration(
-                  color: Colors.orange,
+                  color: Colors.teal,
                   shape: BoxShape.circle,
                 ),
                 alignment: Alignment.center,
@@ -193,7 +193,7 @@ BoxDecoration(
 📌 C. Circle
 
 const BoxDecoration(
-  color: Colors.deepPurple,
+  color: Colors.teal,
   shape: BoxShape.circle,
 );
 
