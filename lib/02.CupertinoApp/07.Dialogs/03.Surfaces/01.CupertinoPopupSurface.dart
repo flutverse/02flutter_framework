@@ -5,7 +5,8 @@ class PopupSurfaceApp extends StatelessWidget {
   const PopupSurfaceApp({super.key});
   @override
   Widget build(BuildContext context) => const CupertinoApp(
-    debugShowCheckedModeBanner: false, home: PopupSurfacePage());
+    debugShowCheckedModeBanner: false,
+    theme: CupertinoThemeData(primaryColor: CupertinoColors.systemTeal), home: PopupSurfacePage());
 }
 class PopupSurfacePage extends StatelessWidget {
   const PopupSurfacePage({super.key});
