@@ -19,7 +19,7 @@ class TablePracticeApp extends StatelessWidget {
         appBar: AppBar(title: const Text('Table Widget Practice')),
         body: Center(
           child: Table(
-            border: TableBorder.all(color: Colors.deepPurple),
+            border: TableBorder.all(color: Colors.teal),
             defaultVerticalAlignment: TableCellVerticalAlignment.middle,
             columnWidths: const {
               0: FixedColumnWidth(120),
@@ -27,7 +27,7 @@ class TablePracticeApp extends StatelessWidget {
             },
             children: const [
               TableRow(
-                decoration: BoxDecoration(color: Colors.deepPurple),
+                decoration: BoxDecoration(color: Colors.teal),
                 children: [
                   Padding(
                     padding: EdgeInsets.all(8),
