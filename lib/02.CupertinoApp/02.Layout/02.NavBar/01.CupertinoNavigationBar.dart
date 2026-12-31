@@ -1,105 +1,135 @@
 // File: 01.CupertinoNavigationBar.dart
 import 'package:flutter/cupertino.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const CupertinoNavigationBarApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class CupertinoNavigationBarApp extends StatelessWidget {
+  const CupertinoNavigationBarApp({super.key});
 
   @override
-  Widget build(BuildContext context) => const CupertinoApp(
-        debugShowCheckedModeBanner: false,
-        home: CupertinoPageScaffold(
-          navigationBar: CupertinoNavigationBar(
-            leading: CupertinoNavigationBarBackButton(),
-            middle: Text('Inbox'),
-            trailing: CupertinoButton(
-              padding: EdgeInsets.zero,
-              onPressed: _showAddMessage,
-              child: Icon(CupertinoIcons.plus),
-            ),
-            backgroundColor: CupertinoColors.systemGroupedBackground,
-            border: Border(
-              bottom: BorderSide(
-                color: CupertinoColors.separator,
-                width: 0.5,
-              ),
-            ),
+  Widget build(BuildContext context) {
+    return const CupertinoApp(
+      debugShowCheckedModeBanner: false,
+      home: NavigationBarPage(),
+    );
+  }
+}
+
+class NavigationBarPage extends StatelessWidget {
+  const NavigationBarPage({super.key});
+
+  void _showAddMessage(BuildContext context) {
+    showCupertinoDialog<void>(
+      context: context,
+      builder: (dialogContext) => CupertinoAlertDialog(
+        title: const Text('New message'),
+        content: const Text('The add action was pressed.'),
+        actions: [
+          CupertinoDialogAction(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: const Text('OK'),
           ),
-          child: SafeArea(
-            child: Center(
-              child: Text(
-                'Navigation bar with leading, middle and trailing.',
-                textAlign: TextAlign.center,
-              ),
-            ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return CupertinoPageScaffold(
+      navigationBar: CupertinoNavigationBar(
+        automaticallyImplyLeading: false,
+        leading: const Icon(CupertinoIcons.mail),
+        middle: const Text('Inbox'),
+        trailing: CupertinoButton(
+          padding: EdgeInsets.zero,
+          onPressed: () => _showAddMessage(context),
+          child: const Icon(CupertinoIcons.add),
+        ),
+        backgroundColor: CupertinoColors.systemGroupedBackground,
+        border: const Border(
+          bottom: BorderSide(
+            color: CupertinoColors.separator,
+            width: 0.5,
           ),
         ),
-      );
-
-  static void _showAddMessage() {}
+      ),
+      child: const SafeArea(
+        child: Center(
+          child: Text(
+            'Navigation bar with leading, middle and trailing.',
+            textAlign: TextAlign.center,
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 /*
 ================================================================================
 🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-CupertinoNavigationBar দিয়ে iOS-ধাঁচের navigation bar তৈরি করা হয়। উদাহরণে
-leading, middle ও trailing অংশ, background এবং নিচের border দেখানো হয়েছে।
+এই উদাহরণে CupertinoNavigationBar-এর leading, middle ও trailing অংশ দেখানো
+হয়েছে। ডান পাশের add button চাপলে একটি CupertinoAlertDialog খুলবে।
 
 ================================================================================
 🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-1. CupertinoApp হলো Cupertino application-এর root।
-2. CupertinoPageScaffold-এর navigationBar property-তে navigation bar বসে।
-3. leading বাম পাশের widget; এখানে back button।
-4. middle সাধারণত page title দেখায়।
-5. trailing ডান পাশে action widget দেখায়।
-6. backgroundColor ও border navigation bar-এর visual appearance নির্ধারণ করে।
+1. CupertinoApp হলো Cupertino application-এর root widget।
+2. CupertinoPageScaffold page-এর মূল কাঠামো তৈরি করে।
+3. navigationBar property-তে CupertinoNavigationBar বসানো হয়েছে।
+4. leading বাম পাশে, middle মাঝখানে এবং trailing ডান পাশে content দেখায়।
+5. CupertinoButton-এর onPressed callback dialog খোলে।
+6. dialogContext ব্যবহার করে Navigator.pop() dialog বন্ধ করে।
 
 ================================================================================
 🇧🇩 3. LEARNING TOPIC – CUPERTINONAVIGATIONBAR
 ================================================================================
-CupertinoNavigationBar হলো iOS-ধাঁচের top navigation bar। এটি সাধারণত
+CupertinoNavigationBar হলো iOS-ধাঁচের navigation bar। এটি সাধারণত
 CupertinoPageScaffold-এর navigationBar property-তে ব্যবহার করা হয়।
-leading, middle ও trailing প্রত্যেকটি Widget?; এগুলো navigation bar-এর
-বিভিন্ন অংশে content বসায়। Action বাস্তবে কাজ করাতে onPressed callback-এ
-প্রয়োজনীয় navigation বা state update লিখতে হয়।
+এটি PreferredSizeWidget-এর পরিবর্তে ObstructingPreferredSizeWidget
+interface implement করে, তাই page content-এর উপর bar-এর প্রভাবও জানাতে পারে।
 
 ================================================================================
 🇧🇩 4. MAIN API REFERENCE
 ================================================================================
-CupertinoNavigationBar-এর গুরুত্বপূর্ণ parameters:
+CupertinoNavigationBar-এর গুরুত্বপূর্ণ constructor parameters:
 
-- leading: Widget?; বাম পাশের content।
-- middle: Widget?; সাধারণত মাঝের title।
-- trailing: Widget?; ডান পাশের content।
+- leading: Widget?; বাম পাশের widget।
+- middle: Widget?; সাধারণত page title।
+- trailing: Widget?; ডান পাশের widget।
 - backgroundColor: Color?; navigation bar-এর background।
-- brightness: Brightness?; bar-এর উপর system overlay-এর brightness নির্দেশ করে।
-- border: Border?; navigation bar-এর নিচের border।
-- automaticallyImplyLeading: bool; উপযুক্ত route context-এ leading back button
-  স্বয়ংক্রিয়ভাবে দেখানো হবে কি না।
-- transitionBetweenRoutes: bool; route transition-এর সময় bar transition করবে কি না।
+- brightness: Brightness?; navigation bar-এর উপর system status-bar content-এর
+  brightness নির্ধারণ করে।
+- border: Border?; navigation bar-এর border।
+- padding: EdgeInsetsDirectional?; leading ও trailing-এর horizontal padding।
+- automaticallyImplyLeading: bool; route stack উপযুক্ত হলে leading back button
+  স্বয়ংক্রিয়ভাবে দেখাবে কি না।
+- transitionBetweenRoutes: bool; route transition-এর সময় navigation bar
+  transition করবে কি না।
 - heroTag: Object; route transition-এর Hero identity।
+- previousPageTitle: String?; স্বয়ংক্রিয় back button-এর আগের page title।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
 ================================================================================
-- CupertinoNavigationBarBackButton: Cupertino back button।
-- CupertinoButton: Cupertino-styled action button।
-- CupertinoPageScaffold: navigation bar ও page content-এর কাঠামো।
-- ObstructingPreferredSizeWidget: navigation bar-এর preferred size ও
-  content-এর উপর obstruction সম্পর্কিত interface।
-- Navigator: route navigation পরিচালনা করে।
+- CupertinoNavigationBarBackButton: Cupertino style-এর back button।
+- CupertinoButton: Cupertino style-এর action button।
+- CupertinoPageScaffold: navigation bar ও page content-এর scaffold।
+- ObstructingPreferredSizeWidget: preferred size এবং content obstruction
+  সম্পর্কে তথ্য দেয়।
+- showCupertinoDialog(): Cupertino dialog দেখায়।
+- Navigator.pop(): বর্তমান route বা dialog বন্ধ করে।
 
 ================================================================================
 🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
-- leading-এ back button-এর বদলে menu icon বসান।
-- middle-এ Text ছাড়াও logo বা অন্য widget ব্যবহার করে দেখুন।
-- trailing-এ একাধিক action প্রয়োজন হলে Row ব্যবহার করে layout পরীক্ষা করুন।
-- long title দিলে ছোট screen-এ overflow হয় কি না পরীক্ষা করুন।
-- onPressed callback-এ বাস্তব কাজ না থাকলে button-কে decorative demo হিসেবেই রাখুন।
+- leading-এ Icon-এর বদলে CupertinoNavigationBarBackButton ব্যবহার করুন।
+- middle-এ Text-এর বদলে অন্য widget বসিয়ে দেখুন।
+- trailing-এ একাধিক action দেখাতে Row ব্যবহার করুন এবং width পরীক্ষা করুন।
+- automaticallyImplyLeading true করে route stack-এ back button-এর আচরণ দেখুন।
+- long title দিয়ে ছোট screen-এ layout পরীক্ষা করুন।
 
 ================================================================================
 🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
@@ -108,17 +138,17 @@ CupertinoNavigationBar-এর গুরুত্বপূর্ণ parameters:
 - CupertinoNavigationBarBackButton
 - CupertinoButton
 - CupertinoPageScaffold
+- CupertinoAlertDialog
 - ObstructingPreferredSizeWidget
 - Navigator
-- CupertinoPageRoute
 
 ================================================================================
 🇧🇩 8. PRACTICE TASKS
 ================================================================================
-1. leading, middle ও trailing-এর content পরিবর্তন করুন।
-2. backgroundColor এবং border পরিবর্তন করে visual result দেখুন।
-3. trailing button দিয়ে একটি CupertinoAlertDialog খুলুন।
-4. Navigator দিয়ে আগের page-এ ফিরে যাওয়ার ব্যবস্থা করুন।
-5. ছোট screen-এ দীর্ঘ title-এর layout পরীক্ষা করুন।
+1. leading icon পরিবর্তন করুন।
+2. middle title পরিবর্তন করে alignment দেখুন।
+3. trailing-এ দ্বিতীয় action যোগ করুন।
+4. dialog-এর title ও message পরিবর্তন করুন।
+5. CupertinoPageRoute দিয়ে দ্বিতীয় page খুলে back navigation পরীক্ষা করুন।
 ================================================================================
 */
