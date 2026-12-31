@@ -149,8 +149,8 @@ class RenderCircle extends RenderBox {
 
 📌 Common examples:
    - Custom leaf RenderObject widgets।
-   - RawImage/RichText-এর মতো framework leaf render widgets (implementation ও SDK version
-     অনুযায়ী superclass যাচাই করো)।
+   - RawImage-এর মতো framework leaf render widget; প্রতিটি widget-এর superclass API docs
+     থেকে যাচাই করো।
 
 📌 শেখার লক্ষ্য:
    - Leaf widget-এর child-less nature বোঝা।
