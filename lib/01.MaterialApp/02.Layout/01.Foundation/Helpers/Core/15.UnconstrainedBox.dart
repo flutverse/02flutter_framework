@@ -1,168 +1,249 @@
-// File: 16.UnconstrainedBox.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const UnconstrainedBoxPracticeApp());
+
+class UnconstrainedBoxPracticeApp extends StatelessWidget {
+  const UnconstrainedBoxPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('16.UnconstrainedBox Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: UnconstrainedBox(
-          alignment: Alignment.center,
-          constrainedAxis: Axis.horizontal,
-          child: Container(width: 260, height: 100, color: Colors.deepPurple),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('UnconstrainedBox Practice')),
+        body: Center(
+          child: UnconstrainedBox(
+            alignment: Alignment.center,
+            child: Container(
+              width: 260,
+              height: 100,
+              color: Colors.deepPurple,
+            ),
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: UnconstrainedBox)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 UnconstrainedBox ]
-
-📌 UnconstrainedBox-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - একটি axis-এর imposed constraint সরিয়ে দেওয়া।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর layout, sizing, direction, child এবং callback parameter-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: UnconstrainedBox)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 UnconstrainedBox ]
-
-📌 UnconstrainedBox-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - UnconstrainedBox কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `alignment`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `constrainedAxis`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - UnconstrainedBox-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. MaterialApp অ্যাপের root widget।
+2. Scaffold একটি Material page structure তৈরি করে।
+3. Center UnconstrainedBox-কে available body space-এর মধ্যে রাখে।
+4. UnconstrainedBox child-এর উপর parent-এর maximum width ও height constraints
+   সরাসরি প্রয়োগ না করে loose/unconstrained constraints দেয়।
+5. Container নিজের width: 260 ও height: 100 অনুযায়ী size নেয়।
+6. alignment: Alignment.center child-কে UnconstrainedBox-এর মধ্যে position করে।
 
 ================================================================================
-🇧🇩 3. UNCONSTRAINEDBOX – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – UNCONSTRAINEDBOX
 ================================================================================
 
-UnconstrainedBox:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. alignment: এই ফাইলে ব্যবহৃত named argument
-  // 6. constrainedAxis: এই ফাইলে ব্যবহৃত named argument
-  // 7. width: এই ফাইলে ব্যবহৃত named argument
-  // 8. height: এই ফাইলে ব্যবহৃত named argument
-  // 9. color: এই ফাইলে ব্যবহৃত named argument
-  // 10. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 UnconstrainedBox-এর কাজ:
+   - Parent-এর দেওয়া constraints child-এর কাছে loosen বা নির্দিষ্ট axis-এ
+     সরিয়ে দেয়।
+   - Child নিজের natural size বা নিজস্ব constraints অনুযায়ী বড় হতে পারে।
+   - Parent-এর কাছে UnconstrainedBox-এর size এবং child-এর overflow আলাদা বিষয়।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 constrainedAxis:
+   - null: horizontal ও vertical—দুই axis-এই child-কে unconstrained করে।
+   - Axis.horizontal: horizontal axis constrained থাকে; vertical axis loosen হয়।
+   - Axis.vertical: vertical axis constrained থাকে; horizontal axis loosen হয়।
+
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. UnconstrainedBox একটি SingleChildRenderObjectWidget।
+   2. alignment-এর default Alignment.center।
+   3. constrainedAxis-এর default null।
+   4. textDirection optional; directional alignment resolve করতে ব্যবহৃত হয়।
+   5. clipBehavior-এর default Clip.none।
+   6. Child parent-এর available space ছাড়িয়ে গেলে overflow হতে পারে।
+   7. UnconstrainedBox নিজে child-কে scale বা resize করে না।
+   8. এটি layout problem-এর সাধারণ সমাধান নয়; অপ্রয়োজনে ব্যবহার করলে overflow
+      ও responsive layout সমস্যা তৈরি হতে পারে।
+
+📌 শেখার লক্ষ্য:
+   - Parent constraints loosen করা।
+   - constrainedAxis-এর আচরণ বোঝা।
+   - Overflow-এর কারণ ও clipBehavior বোঝা।
+   - UnconstrainedBox ও OverflowBox-এর পার্থক্য বোঝা।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 4. MAIN API REFERENCE – UNCONSTRAINEDBOX
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+UnconstrainedBox({
+  Key? key,
+  AlignmentGeometry alignment = Alignment.center,
+  Axis? constrainedAxis,
+  TextDirection? textDirection,
+  Clip clipBehavior = Clip.none,
+  Widget? child,
+})
+
+📌 Constructor Parameters:
+
+1. key
+   - Type: Key?
+   - Default: null
+   - Widget identity নির্ধারণে ব্যবহৃত হয়।
+
+2. alignment
+   - Type: AlignmentGeometry
+   - Default: Alignment.center
+   - Child-কে UnconstrainedBox-এর মধ্যে position করে।
+
+3. constrainedAxis
+   - Type: Axis?
+   - Default: null
+   - কোন axis-এ constraints বজায় থাকবে তা নির্ধারণ করে।
+
+4. textDirection
+   - Type: TextDirection?
+   - Default: null
+   - Directional alignment resolve করতে ব্যবহৃত হয়।
+
+5. clipBehavior
+   - Type: Clip
+   - Default: Clip.none
+   - Child overflow করলে clipping behavior নির্ধারণ করে।
+
+6. child
+   - Type: Widget?
+   - Default: null
+   - যে widget-কে loosened constraints দেওয়া হবে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 AXIS, ALIGNMENT AND CLIP – RELATED VALUES
 ================================================================================
 
-📌 A. Basic use
-   - `UnconstrainedBox`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+// Axis
+Axis.horizontal
+Axis.vertical
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, alignment` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+// Alignment
+Alignment.center
+Alignment.topLeft
+Alignment.bottomRight
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+// TextDirection
+TextDirection.ltr
+TextDirection.rtl
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+// Clip
+Clip.none
+Clip.hardEdge
+Clip.antiAlias
+Clip.antiAliasWithSaveLayer
 
-📌 G. Important Related Widgets / APIs:
-   - UnconstrainedBox, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে UnconstrainedBox-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+1. OverflowBox
+   - Child-কে parent constraints-এর বাইরে min/max dimensions দিয়ে layout করতে দেয়।
+
+2. LimitedBox
+   - Unbounded constraints-এর ক্ষেত্রে maximum dimensions সীমিত করতে পারে।
+
+3. ConstrainedBox
+   - Child-এর উপর additional BoxConstraints প্রয়োগ করে।
+
+4. SizedBox
+   - Fixed width ও height constraints তৈরি করে।
+
+5. FittedBox
+   - Child-কে available bounds-এর মধ্যে scale ও fit করে।
+
+6. AlignmentGeometry
+   - Alignment ও AlignmentDirectional-এর common base type।
+
+7. BoxConstraints
+   - Minimum ও maximum width/height constraints ধারণ করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Unconstrain both axes
+
+UnconstrainedBox(
+  child: Container(
+    width: 180,
+    height: 80,
+    color: Colors.teal,
+  ),
+);
+
+📌 B. Keep horizontal axis constrained
+
+UnconstrainedBox(
+  constrainedAxis: Axis.horizontal,
+  child: const Text('Child has loose vertical constraints'),
+);
+
+📌 C. Keep vertical axis constrained
+
+UnconstrainedBox(
+  constrainedAxis: Axis.vertical,
+  child: const Text('Child has loose horizontal constraints'),
+);
+
+📌 D. Align child
+
+UnconstrainedBox(
+  alignment: Alignment.bottomRight,
+  child: const Icon(Icons.star, size: 48),
+);
+
+📌 E. Clip overflow
+
+UnconstrainedBox(
+  clipBehavior: Clip.hardEdge,
+  child: Container(
+    width: 300,
+    height: 100,
+    color: Colors.teal,
+  ),
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- UnconstrainedBox
+- OverflowBox
+- LimitedBox
+- ConstrainedBox
+- BoxConstraints
+- Alignment
+- AlignmentDirectional
+- AlignmentGeometry
+- Clip
+- SizedBox
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Place a fixed-size Container inside UnconstrainedBox.
+2. Compare constrainedAxis: null and Axis.horizontal.
+3. Compare constrainedAxis: null and Axis.vertical.
+4. Make the child larger than its parent and observe overflow.
+5. Test Clip.none and Clip.hardEdge.
+6. Compare UnconstrainedBox with OverflowBox.
+7. Compare UnconstrainedBox with ConstrainedBox.
+8. Observe the effect of different Alignment values.
+9. Test the layout on a narrow screen.
 
 ================================================================================
 */
