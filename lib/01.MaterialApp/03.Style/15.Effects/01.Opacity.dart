@@ -1,181 +1,291 @@
-// File: 01.Opacity.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const OpacityPracticeApp());
+
+class OpacityPracticeApp extends StatelessWidget {
+  const OpacityPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('01.Opacity Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: OpacityPracticePage(),
+    );
+  }
+}
+
+class OpacityPracticePage extends StatefulWidget {
+  const OpacityPracticePage({super.key});
+
+  @override
+  State<OpacityPracticePage> createState() => _OpacityPracticePageState();
+}
+
+class _OpacityPracticePageState extends State<OpacityPracticePage> {
+  double _opacity = 0.6;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Opacity Practice')),
       body: Center(
-        child: Opacity(
-          // 🏷️ opacity: child-এর transparency নিয়ন্ত্রণ করে
-          // 🔹 Default: 1.0
-          // 📋 All Options: 0.0 - 1.0 double
-          opacity: 0.6,
-
-          // 🏷️ alwaysIncludeSemantics: opacity কম হলেও semantics tree-তে child রাখবে কিনা
-          // 🔹 Default: false
-          // 📋 All Options: true / false
-          alwaysIncludeSemantics: true,
-
-          child: Container(width: 220, height: 120, color: Colors.deepPurple),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Opacity(
+              opacity: _opacity,
+              alwaysIncludeSemantics: true,
+              child: Container(
+                width: 220,
+                height: 120,
+                color: Colors.deepPurple,
+                alignment: Alignment.center,
+                child: const Text(
+                  'Opacity',
+                  style: TextStyle(color: Colors.white, fontSize: 24),
+                ),
+              ),
+            ),
+            const SizedBox(height: 24),
+            Text('Opacity: ${_opacity.toStringAsFixed(2)}'),
+            Slider(
+              value: _opacity,
+              min: 0,
+              max: 1,
+              onChanged: (value) {
+                setState(() => _opacity = value);
+              },
+            ),
+          ],
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Opacity)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Opacity ]
-
-📌 Opacity-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - child-এর transparency নিয়ন্ত্রণ করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - opacity: 0.6 → 60% visible
-   - alwaysIncludeSemantics: true → semantics tree-তে child রাখে
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Opacity)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Opacity ]
-
-📌 Opacity-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Opacity কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `opacity`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Default`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Options`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `alwaysIncludeSemantics`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Opacity-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. Opacity একটি SingleChildRenderObjectWidget।
+2. opacity property 0.0 থেকে 1.0 পর্যন্ত transparency নির্ধারণ করে।
+3. 0.0 হলে child fully transparent; 1.0 হলে fully opaque।
+4. Slider setState() দিয়ে opacity update করে।
+5. alwaysIncludeSemantics true হলে opacity zero হলেও child semantics tree-তে থাকে।
+6. Opacity visual transparency দেয়; এটি নিজে child-এর hit testing বন্ধ করে না।
 
 ================================================================================
-🇧🇩 3. OPACITY – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – OPACITY
 ================================================================================
 
-Opacity:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. opacity: এই ফাইলে ব্যবহৃত named argument
-  // 6. Default: এই ফাইলে ব্যবহৃত named argument
-  // 7. Options: এই ফাইলে ব্যবহৃত named argument
-  // 8. alwaysIncludeSemantics: এই ফাইলে ব্যবহৃত named argument
-  // 9. width: এই ফাইলে ব্যবহৃত named argument
-  // 10. height: এই ফাইলে ব্যবহৃত named argument
-  // 11. color: এই ফাইলে ব্যবহৃত named argument
-  // 12. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 Opacity কী?
+   - Child widget subtree-এর visual opacity/transparency নিয়ন্ত্রণ করে।
+   - এটি SingleChildRenderObjectWidget।
+   - Underlying RenderObject হলো RenderOpacity।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Opacity values:
+   - 0.0: সম্পূর্ণ transparent।
+   - 0.5: 50% opacity।
+   - 1.0: সম্পূর্ণ opaque।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
-================================================================================
+📌 Important behavior:
+   1. opacity required; default value নেই।
+   2. Valid range 0.0–1.0।
+   3. alwaysIncludeSemantics default false।
+   4. opacity 0.0 হলে child paint হয় না।
+   5. opacity 0.0 হলেও child hit testing চালু থাকতে পারে।
+   6. IgnorePointer ব্যবহার করে interaction বন্ধ করা যায়।
+   7. Opacity 0.0/1.0 special-case optimize হতে পারে; intermediate opacity-তে offscreen buffer
+      দরকার হতে পারে।
+   8. শুধু একটি Color-এর transparency দরকার হলে Color.withValues(alpha: ...) বেশি efficient।
+   9. Fade animation-এর জন্য AnimatedOpacity ব্যবহার করা যায়।
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - Opacity value ও visual result বোঝা।
+   - Semantics ও hit testing-এর প্রভাব বোঝা।
+   - Opacity ও AnimatedOpacity-এর পার্থক্য বোঝা।
+   - Performance impact বোঝা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – OPACITY
 ================================================================================
 
-📌 A. Basic use
-   - `Opacity`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Constructor:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, opacity` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+const Opacity({
+  Key? key,
+  required double opacity,
+  bool alwaysIncludeSemantics = false,
+  Widget? child,
+})
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. key → Key?
+   - Widget identity নির্ধারণ করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. opacity → double
+   - Required।
+   - 0.0 থেকে 1.0 range-এ visual opacity নির্ধারণ করে।
 
-📌 G. Important Related Widgets / APIs:
-   - Opacity, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. alwaysIncludeSemantics → bool
+   - Default false।
+   - opacity 0.0 হলেও child-এর semantics information tree-তে রাখে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Opacity-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+4. child → Widget?
+   - Opacity apply হওয়া child subtree।
+
+================================================================================
+🇧🇩 4.1 OPACITY – IMPORTANT PROPERTIES
+================================================================================
+
+1. opacity → double
+   - Current opacity value।
+
+2. alwaysIncludeSemantics → bool
+   - Opacity zero হলেও semantics include করবে কি না।
+
+3. child → Widget?
+   - Child subtree।
+
+================================================================================
+🇧🇩 4.2 RELATED WIDGETS – ANIMATEDOPACITY / IGNOREPOINTER
+================================================================================
+
+📌 A. AnimatedOpacity
+
+AnimatedOpacity({
+  Key? key,
+  required double opacity,
+  Curve curve = Curves.linear,
+  required Duration duration,
+  VoidCallback? onEnd,
+  bool alwaysIncludeSemantics = false,
+  Widget? child,
+})
+
+   - Opacity value পরিবর্তনে implicit animation চালায়।
+
+📌 B. IgnorePointer
+
+IgnorePointer({
+  Key? key,
+  bool ignoring = true,
+  bool? ignoringSemantics,
+  Widget? child,
+})
+
+   - Child-এর pointer hit testing ignore করে।
+   - Opacity 0.0 হলেই interaction বন্ধ হয় না; প্রয়োজন হলে IgnorePointer ব্যবহার করো।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. RenderOpacity
+   - Opacity-এর RenderObject implementation।
+
+2. AnimatedOpacity
+   - Opacity implicit animation।
+
+3. FadeTransition
+   - Animation<double> দিয়ে opacity control করে।
+
+4. IgnorePointer
+   - Pointer hit testing বন্ধ করে।
+
+5. Visibility
+   - Child visibility/layout behavior control করে।
+
+6. Offstage
+   - Child layout করে কিন্তু paint/hit test/space behavior আলাদা।
+
+7. Color.withValues()
+   - Color-এর alpha channel পরিবর্তন করে।
+
+8. RepaintBoundary
+   - Repaint isolation boundary তৈরি করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Fully transparent
+
+Opacity(
+  opacity: 0,
+  child: const Text('Invisible'),
+);
+
+📌 B. Fully opaque
+
+Opacity(
+  opacity: 1,
+  child: const Text('Visible'),
+);
+
+📌 C. Ignore interaction when invisible
+
+IgnorePointer(
+  ignoring: _opacity == 0,
+  child: Opacity(
+    opacity: _opacity,
+    child: const MyButton(),
+  ),
+);
+
+📌 D. Animate opacity
+
+AnimatedOpacity(
+  opacity: isVisible ? 1 : 0,
+  duration: const Duration(milliseconds: 300),
+  child: const MyContent(),
+);
+
+📌 E. Single color transparency
+
+Container(
+  color: Colors.deepPurple.withValues(alpha: 0.4),
+);
+
+📌 F. Performance
+   - Large subtree-তে intermediate opacity layer expensive হতে পারে।
+   - শুধু color alpha change সম্ভব হলে পুরো subtree Opacity wrap করো না।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Opacity
+- RenderOpacity
+- AnimatedOpacity
+- FadeTransition
+- IgnorePointer
+- Visibility
+- Offstage
+- Color
+- Color.withValues()
+- RepaintBoundary
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and change opacity using Slider.
+2. Compare 0.0, 0.5 and 1.0.
+3. Test hit testing when opacity is zero.
+4. Compare alwaysIncludeSemantics true and false.
+5. Combine Opacity with IgnorePointer.
+6. Replace Opacity with AnimatedOpacity.
+7. Compare Opacity and Color.withValues(alpha:).
+8. Profile a large subtree with intermediate opacity.
+9. Build a fade-in/fade-out card.
+10. Explain the difference between visual transparency and visibility.
 
 ================================================================================
 */
