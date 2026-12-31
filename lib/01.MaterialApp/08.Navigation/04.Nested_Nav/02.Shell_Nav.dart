@@ -8,6 +8,7 @@ class ShellNavigationLessonApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => const MaterialApp(
         debugShowCheckedModeBanner: false,
+        theme: ThemeData(colorSchemeSeed: Colors.teal),
         home: ShellNavigationPage(),
       );
 }
