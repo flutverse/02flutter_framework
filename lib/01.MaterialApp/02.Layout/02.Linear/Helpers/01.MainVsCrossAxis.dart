@@ -33,9 +33,9 @@ class MainVsCrossAxisPracticeApp extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Container(width: 40, color: Colors.red),
-                      Container(width: 40, color: Colors.deepPurple),
-                      Container(width: 40, color: Colors.green),
+                      Container(width: 40, color: Colors.teal),
+                      Container(width: 40, color: Colors.teal),
+                      Container(width: 40, color: Colors.teal),
                     ],
                   ),
                 ),
@@ -50,9 +50,9 @@ class MainVsCrossAxisPracticeApp extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Container(height: 30, color: Colors.red),
-                      Container(height: 30, color: Colors.deepPurple),
-                      Container(height: 30, color: Colors.green),
+                      Container(height: 30, color: Colors.teal),
+                      Container(height: 30, color: Colors.teal),
+                      Container(height: 30, color: Colors.teal),
                     ],
                   ),
                 ),
@@ -234,7 +234,7 @@ SizedBox(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       Container(height: 40, color: Colors.teal),
-      Container(height: 40, color: Colors.deepPurple),
+      Container(height: 40, color: Colors.teal),
     ],
   ),
 );
