@@ -1,68 +1,82 @@
 import 'package:flutter/material.dart';
 
-void main() => runApp(const ThemeModePracticeApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class ThemeModePracticeApp extends StatefulWidget {
-  const ThemeModePracticeApp({super.key});
+void main() => runApp(const DarkLightSwitchApp());
+
+class DarkLightSwitchApp extends StatefulWidget {
+  const DarkLightSwitchApp({super.key});
 
   @override
-  State<ThemeModePracticeApp> createState() => _ThemeModePracticeAppState();
+  State<DarkLightSwitchApp> createState() => _DarkLightSwitchAppState();
 }
 
-class _ThemeModePracticeAppState extends State<ThemeModePracticeApp> {
-  ThemeMode _themeMode = ThemeMode.light;
-
-  void _toggleTheme() {
-    setState(() {
-      _themeMode =
-          _themeMode == ThemeMode.light ? ThemeMode.dark : ThemeMode.light;
-    });
-  }
+class _DarkLightSwitchAppState extends State<DarkLightSwitchApp> {
+  ThemeMode _themeMode = ThemeMode.system;
 
   @override
   Widget build(BuildContext context) {
+    final lightScheme = ColorScheme.fromSeed(
+      seedColor: Colors.teal,
+      brightness: Brightness.light,
+    );
+
+    final darkScheme = ColorScheme.fromSeed(
+      seedColor: Colors.teal,
+      brightness: Brightness.dark,
+    );
+
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      title: 'Dark Light Switch',
+      themeMode: _themeMode,
       theme: ThemeData(
         useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.teal,
-          brightness: Brightness.light,
-        ),
+        colorScheme: lightScheme,
       ),
       darkTheme: ThemeData(
         useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.teal,
-          brightness: Brightness.dark,
-        ),
+        colorScheme: darkScheme,
       ),
-      themeMode: _themeMode,
       home: Scaffold(
-        appBar: AppBar(
-          title: const Text('ThemeMode Practice'),
-          actions: [
-            IconButton(
-              tooltip: 'Toggle light/dark theme',
-              onPressed: _toggleTheme,
-              icon: Icon(
-                _themeMode == ThemeMode.dark
-                    ? Icons.light_mode
-                    : Icons.dark_mode,
-              ),
-            ),
-          ],
-        ),
+        appBar: AppBar(title: const Text('Dark / Light Switch')),
         body: Center(
-          child: Builder(
-            builder: (context) {
-              final brightness = Theme.of(context).brightness;
-
-              return Text(
-                brightness == Brightness.dark ? 'Dark Theme' : 'Light Theme',
-                style: Theme.of(context).textTheme.headlineMedium,
-              );
-            },
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text('Select theme mode'),
+              const SizedBox(height: 16),
+              SegmentedButton<ThemeMode>(
+                segments: const [
+                  ButtonSegment(
+                    value: ThemeMode.light,
+                    label: Text('Light'),
+                    icon: Icon(Icons.light_mode),
+                  ),
+                  ButtonSegment(
+                    value: ThemeMode.dark,
+                    label: Text('Dark'),
+                    icon: Icon(Icons.dark_mode),
+                  ),
+                  ButtonSegment(
+                    value: ThemeMode.system,
+                    label: Text('System'),
+                    icon: Icon(Icons.settings_brightness),
+                  ),
+                ],
+                selected: {_themeMode},
+                onSelectionChanged: (selection) {
+                  setState(() => _themeMode = selection.first);
+                },
+              ),
+              const SizedBox(height: 24),
+              Text('Selected: $_themeMode'),
+              Text('Brightness: ${Theme.of(context).brightness}'),
+            ],
           ),
         ),
       ),
@@ -75,47 +89,47 @@ class _ThemeModePracticeAppState extends State<ThemeModePracticeApp> {
 🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-1. StatefulWidget root-এ current ThemeMode রাখা হয়েছে।
-2. MaterialApp.theme light ThemeData provide করে।
-3. MaterialApp.darkTheme dark ThemeData provide করে।
-4. MaterialApp.themeMode current theme selection নির্ধারণ করে।
-5. IconButton press করলে setState() ThemeMode.light/dark toggle করে।
-6. Theme.of(context).brightness current resolved theme brightness জানায়।
-7. MaterialApp descendants theme change হলে rebuild হয়।
+1. _themeMode হলো StatefulWidget-এর selected ThemeMode state।
+2. theme property light ThemeData provide করে।
+3. darkTheme property dark ThemeData provide করে।
+4. themeMode কোন ThemeData apply হবে তা নির্ধারণ করে।
+5. SegmentedButton<ThemeMode> তিনটি enum value select করতে দেয়।
+6. onSelectionChanged setState() call করে MaterialApp rebuild করে।
+7. Theme.of(context).brightness current effective brightness দেখায়।
 
 ================================================================================
-🇧🇩 3. LEARNING TOPIC – THEMEMODE
+🇧🇩 3. LEARNING TOPIC – THEMEMODE AND RUNTIME THEME SWITCHING
 ================================================================================
 
 📌 ThemeMode কী?
-   - MaterialApp/CupertinoApp-এর theme selection enum।
-   - Light, dark বা platform system brightness অনুযায়ী theme choose করে।
+   - MaterialApp-এর lightTheme/darkTheme থেকে কোন theme active হবে তা নির্ধারণকারী enum।
+   - এটি Widget নয়; MaterialApp.themeMode property-তে ব্যবহার হয়।
 
 📌 ThemeMode values:
-   1. ThemeMode.system
-      - Platform brightness অনুযায়ী theme select করে।
-   2. ThemeMode.light
-      - MaterialApp.theme ব্যবহার করে।
-   3. ThemeMode.dark
-      - MaterialApp.darkTheme ব্যবহার করে; null হলে theme fallback হতে পারে।
+   1. ThemeMode.system: device brightness অনুসরণ করে।
+   2. ThemeMode.light: light theme force করে।
+   3. ThemeMode.dark: dark theme force করে।
+
+📌 Theme selection:
+   - theme: light/default ThemeData।
+   - darkTheme: dark ThemeData।
+   - themeMode: কোন theme active হবে।
+   - highContrastTheme/highContrastDarkTheme: supported high-contrast variants।
 
 📌 Important:
-   1. ThemeMode Widget নয়; enum value।
-   2. MaterialApp.theme light/default theme।
-   3. MaterialApp.darkTheme dark theme।
-   4. MaterialApp.themeMode selected theme determine করে।
-   5. themeMode default ThemeMode.system।
-   6. System mode-এ MediaQuery.platformBrightnessOf(context) platform brightness দেয়।
-   7. Theme.of(context).brightness resolved ThemeData brightness দেয়।
-   8. ThemeMode change করতে app root state update করতে হয়।
-   9. ThemeData.copyWith() দিয়ে existing theme customize করা যায়।
-   10. User preference persistence চাইলে app নিজে storage manage করে।
+   1. themeMode default ThemeMode.system।
+   2. darkTheme null হলে theme ব্যবহার হয়; আলাদা dark palette তৈরি হয় না।
+   3. theme null হলে MaterialApp framework fallback light theme ব্যবহার করে।
+   4. ThemeData.colorScheme.brightness ও ThemeData.brightness consistent রাখো।
+   5. Runtime switch করতে StatefulWidget/setState অথবা app state management ব্যবহার করা যায়।
+   6. User selection persist করতে shared_preferences/Hive/database ব্যবহার করা যেতে পারে।
+   7. MaterialApp theme transition themeAnimationDuration/themeAnimationCurve দিয়ে configure হয়।
 
 📌 শেখার লক্ষ্য:
-   - ThemeMode enum বোঝা।
-   - Light/dark ThemeData তৈরি করা।
-   - MaterialApp.themeMode control করা।
-   - State change দিয়ে runtime theme switch করা।
+   - ThemeMode enum values বোঝা।
+   - MaterialApp theme/darkTheme/themeMode configure করা।
+   - Runtime theme switching করা।
+   - Theme preference persist করার ধারণা বোঝা।
 
 ================================================================================
 🇧🇩 4. MAIN API REFERENCE – THEMEMODE
@@ -130,58 +144,80 @@ enum ThemeMode {
 }
 
 1. ThemeMode.system
-   - Platform brightness অনুযায়ী theme select করে।
+   - Default।
+   - Operating system brightness অনুসরণ করে।
 
 2. ThemeMode.light
-   - MaterialApp.theme ব্যবহার করে।
+   - Light theme force করে।
 
 3. ThemeMode.dark
-   - MaterialApp.darkTheme ব্যবহার করে।
-
-📌 ThemeMode-এর instance properties/methods নেই; এটি enum।
+   - Dark theme force করে।
 
 ================================================================================
-🇧🇩 4.1 MATERIALAPP – THEME PARAMETERS
+🇧🇩 4.1 MATERIALAPP – THEME PROPERTIES
 ================================================================================
 
 1. theme → ThemeData?
-   - Light/default theme configuration।
+   - Default null।
+   - App-এর light/default theme।
 
 2. darkTheme → ThemeData?
-   - Dark theme configuration।
+   - Default null।
+   - App-এর dark theme।
 
 3. themeMode → ThemeMode
    - Default ThemeMode.system।
-   - কোন ThemeData active হবে তা নির্ধারণ করে।
+   - Light/dark/system selection।
 
 4. highContrastTheme → ThemeData?
-   - High-contrast light theme configuration।
+   - Default null।
+   - High-contrast light theme।
 
 5. highContrastDarkTheme → ThemeData?
-   - High-contrast dark theme configuration।
+   - Default null।
+   - High-contrast dark theme।
 
-📌 Resolution:
-   - ThemeMode.light → theme
-   - ThemeMode.dark → darkTheme; null হলে theme fallback
-   - ThemeMode.system → platform brightness অনুযায়ী theme/darkTheme
+6. themeAnimationDuration → Duration
+   - Theme transition duration।
+
+7. themeAnimationCurve → Curve
+   - Theme transition animation curve।
+
+8. themeAnimationStyle → AnimationStyle?
+   - Theme transition animation configuration; available SDK অনুযায়ী।
 
 ================================================================================
-🇧🇩 4.2 BRIGHTNESS – RELATED ENUM
+🇧🇩 4.2 THEDATA – BRIGHTNESS AND COLORSCHEME
 ================================================================================
 
-enum Brightness {
-  dark,
-  light,
-}
+1. brightness → Brightness
+   - Theme-এর light/dark brightness।
 
-1. Brightness.light
-   - Light color/contrast assumptions।
+2. colorScheme → ColorScheme
+   - Semantic Material color roles।
 
-2. Brightness.dark
-   - Dark color/contrast assumptions।
+3. useMaterial3 → bool
+   - Material 3 component defaults enable করে।
 
-📌 ThemeMode.system platform brightness দেখে; Theme.of(context).brightness current theme-এর
-   resolved brightness জানায়।
+📌 Light theme:
+
+ThemeData(
+  brightness: Brightness.light,
+  colorScheme: ColorScheme.fromSeed(
+    seedColor: Colors.teal,
+    brightness: Brightness.light,
+  ),
+);
+
+📌 Dark theme:
+
+ThemeData(
+  brightness: Brightness.dark,
+  colorScheme: ColorScheme.fromSeed(
+    seedColor: Colors.teal,
+    brightness: Brightness.dark,
+  ),
+);
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
@@ -191,71 +227,63 @@ enum Brightness {
    - App-level theme configuration।
 
 2. ThemeData
-   - Theme visual configuration object।
+   - Visual theme configuration object।
 
 3. Theme
-   - Descendant theme data access।
+   - Inherited theme provider।
 
 4. ColorScheme
-   - Light/dark semantic color roles।
+   - Semantic color palette।
 
 5. Brightness
    - Light/dark brightness enum।
 
-6. MediaQuery.platformBrightnessOf
-   - Platform brightness access।
+6. ThemeMode
+   - System/light/dark selection enum।
 
-7. Theme.of(context).brightness
-   - Current resolved theme brightness।
+7. SegmentedButton
+   - Single/multiple option selection UI।
 
-8. StatefulWidget
-   - Runtime theme selection state রাখে।
+8. Switch
+   - Boolean theme toggle UI।
 
-9. setState()
-   - ThemeMode update হলে rebuild করে।
+9. WidgetsBindingObserver
+   - Platform brightness changes observe করতে পারে।
 
-10. SharedPreferences
-    - Optional external/local persistence package; Flutter core নয়।
+10. SharedPreferences/Hive
+    - User theme preference persist করতে পারে।
 
 ================================================================================
 🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
 
-📌 A. Light mode
+📌 A. Simple light/dark toggle
 
-MaterialApp(
-  theme: ThemeData.light(),
-  darkTheme: ThemeData.dark(),
-  themeMode: ThemeMode.light,
-);
+setState(() {
+  _themeMode = _themeMode == ThemeMode.light
+      ? ThemeMode.dark
+      : ThemeMode.light;
+});
 
-📌 B. Dark mode
+📌 B. System mode
 
-MaterialApp(
-  theme: ThemeData.light(),
-  darkTheme: ThemeData.dark(),
-  themeMode: ThemeMode.dark,
-);
+setState(() {
+  _themeMode = ThemeMode.system;
+});
 
-📌 C. System mode
+📌 C. Persist preference
+   - ThemeMode.name save করো।
+   - App startup-এ stored value read করে ThemeMode restore করো।
+   - Unknown stored value হলে safe fallback রাখো।
 
-MaterialApp(
-  theme: ThemeData.light(),
-  darkTheme: ThemeData.dark(),
-  themeMode: ThemeMode.system,
-);
+📌 D. Theme animation
+   - themeAnimationDuration ও themeAnimationCurve change করে transition compare করো।
 
-📌 D. Read current brightness
+📌 E. High contrast
+   - highContrastTheme ও highContrastDarkTheme configure করে accessibility test করো।
 
-final brightness = Theme.of(context).brightness;
-
-📌 E. Read platform brightness
-
-final platformBrightness = MediaQuery.platformBrightnessOf(context);
-
-📌 F. Persistence
-   - User preference save করতে app storage package ব্যবহার করতে পারে।
-   - App start-এর আগে saved ThemeMode load করে MaterialApp-এ provide করো।
+📌 F. Current brightness
+   - Theme.of(context).brightness read করে effective theme brightness দেখো।
 
 ================================================================================
 🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
@@ -267,25 +295,27 @@ final platformBrightness = MediaQuery.platformBrightnessOf(context);
 - Theme
 - ColorScheme
 - Brightness
-- MediaQuery
-- StatefulWidget
-- setState
-- SharedPreferences (external package)
+- SegmentedButton
+- ButtonSegment
+- Switch
+- WidgetsBindingObserver
+- SharedPreferences
+- Hive
 
 ================================================================================
 🇧🇩 8. PRACTICE TASKS
 ================================================================================
 
-1. Run the example and toggle light/dark.
-2. Change light/dark ColorScheme seed.
-3. Add a third System option and compare behavior.
-4. Read Theme.of(context).brightness.
-5. Read MediaQuery.platformBrightnessOf(context).
-6. Remove darkTheme and test ThemeMode.dark fallback.
-7. Add a local Theme widget and compare.
-8. Save a ThemeMode preference using storage.
-9. Restore saved preference during app startup.
-10. Explain ThemeMode versus Brightness.
+1. Run the example and switch Light/Dark/System.
+2. Change light and dark seed colors.
+3. Display Theme.of(context).brightness.
+4. Replace SegmentedButton with Switch.
+5. Persist selected ThemeMode.
+6. Restore saved theme on app startup.
+7. Compare system mode with forced light/dark mode.
+8. Configure themeAnimationDuration and themeAnimationCurve.
+9. Add high-contrast themes.
+10. Build a reusable theme controller for a MaterialApp.
 
 ================================================================================
 */
