@@ -1,28 +1,34 @@
-// File: 04.Scrollbar.dart
 import 'package:flutter/material.dart';
 
-// ============================================================================
-// Section 1: COMPLETE RUNNABLE EXAMPLE
-// ============================================================================
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const ScrollbarPracticeApp());
+
+class ScrollbarPracticeApp extends StatelessWidget {
+  const ScrollbarPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    theme: ThemeData(useMaterial3: true, colorSchemeSeed: Colors.deepPurple),
-    home: const ScrollbarDemo(),
-  );
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(useMaterial3: true),
+      home: const ScrollbarPracticePage(),
+    );
+  }
 }
 
-class ScrollbarDemo extends StatefulWidget {
-  const ScrollbarDemo({super.key});
+class ScrollbarPracticePage extends StatefulWidget {
+  const ScrollbarPracticePage({super.key});
+
   @override
-  State<ScrollbarDemo> createState() => _ScrollbarDemoState();
+  State<ScrollbarPracticePage> createState() => _ScrollbarPracticePageState();
 }
 
-class _ScrollbarDemoState extends State<ScrollbarDemo> {
+class _ScrollbarPracticePageState extends State<ScrollbarPracticePage> {
   final ScrollController _controller = ScrollController();
 
   @override
@@ -34,11 +40,7 @@ class _ScrollbarDemoState extends State<ScrollbarDemo> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('04.Scrollbar Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
+      appBar: AppBar(title: const Text('Scrollbar Practice')),
       body: Scrollbar(
         controller: _controller,
         thumbVisibility: true,
@@ -52,7 +54,7 @@ class _ScrollbarDemoState extends State<ScrollbarDemo> {
           itemBuilder: (context, index) => ListTile(
             leading: const Icon(Icons.article),
             title: Text('Item ${index + 1}'),
-            subtitle: Text('Scroll to see the scrollbar in action'),
+            subtitle: const Text('Scroll to see the scrollbar'),
           ),
         ),
       ),
@@ -62,287 +64,392 @@ class _ScrollbarDemoState extends State<ScrollbarDemo> {
 
 /*
 ================================================================================
-লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Scrollbar)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ [ 🎯 Scrollbar ] ➔ ListView.builder ➔ ListTile
+1. ScrollbarPracticePage একটি StatefulWidget।
+2. ScrollController ListView ও Scrollbar-এর মধ্যে shared করা হয়েছে।
+3. thumbVisibility: true scrollbar thumb সবসময় visible রাখে।
+4. trackVisibility: true scrollbar-এর track visible রাখে।
+5. interactive: true thumb drag করে scroll করতে দেয়।
+6. radius thumb-এর corner round করে।
+7. thickness scrollbar-এর cross-axis width নির্ধারণ করে।
+8. dispose() method-এ ScrollController dispose করা হয়েছে।
 
-📌 Scrollbar-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Scrollable content (ListView, GridView, CustomScrollView, SingleChildScrollView)-এর
-     পাশে একটি scrollbar thumb প্রদর্শন করে ব্যবহারকারীকে scroll position বুঝতে সাহায্য করে।
-   - scrollbar-এর thumb drag করে দ্রুত scroll করা যায় (interactive mode)।
-   - Material Design এবং Cupertino style-এর scrollbar support করে।
-
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - controller: ScrollController — scrollbar ও scrollable widget-এর মধ্যে sync রাখে (required for interactive/thumbVisibility)।
-   - thumbVisibility: true → scrollbar সবসময় visible থাকে (default: false, hover/scroll এ দেখা যায়)।
-   - trackVisibility: true → scrollbar-এর track (পেছনের রেখা) visible থাকে।
-   - interactive: true → thumb drag করে scroll করা যায়।
-   - thickness: 6.0 → scrollbar-এর প্রস্থ।
-   - radius: Radius.circular(8) → scrollbar thumb-এর corner radius।
-   - notificationPredicate: default → ScrollUpdateNotification; কোন notification-এ scrollbar দেখাবে তা নিয়ন্ত্রণ।
-   - scrollbarOrientation: null → auto; ScrollbarOrientation.left/right/top/bottom।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - Auto fade in/out animation (default behavior)।
-   - Interactive drag-to-scroll।
-   - Custom thickness, radius, color (via theme)।
-   - Material 3 support।
-
-4. Child Relationship:
-   - child: যেকোনো Scrollable widget (ListView, GridView, CustomScrollView, SingleChildScrollView)।
-   - controller অবশ্যই child-এর controller-এর সাথে match হতে হবে (same instance)।
-
-5. State Management:
-   - Scrollbar নিজে stateless; ScrollController-এর scroll offset listen করে।
-   - ScrollController dispose করতে হবে।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - controller না দিলে scrollbar automatic controller খুঁজে নেয় (primary scroll controller)।
-   - thumbVisibility: true হলে scrollbar সবসময় দেখা যায় (mobile-এ UX-এর জন্য সতর্ক হন)।
-   - interactive: true হলে thumb drag করা যায় — বড় list-এ সুবিধাজনক।
 ================================================================================
-*/
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – SCROLLBAR
+================================================================================
 
-/*
+📌 Scrollbar-এর কাজ:
+   - Scrollable content-এর current position ও scroll extent visual thumb দিয়ে দেখায়।
+   - Interactive scrollbar হলে thumb drag করে scroll position পরিবর্তন করা যায়।
+   - ListView, GridView, CustomScrollView ও SingleChildScrollView-এর সঙ্গে ব্যবহার হয়।
+
+📌 Widget type:
+   - Scrollbar একটি StatefulWidget।
+   - এটি নিজে scrollable নয়; child Scrollable-এর notification/metrics ব্যবহার করে।
+
+📌 Controller:
+   1. Scrollbar ও child scrollable-এ একই ScrollController দিতে হবে, যদি explicit
+      controller ব্যবহার করো।
+   2. Controller না দিলে inherited PrimaryScrollController থেকে controller পাওয়া যেতে পারে।
+   3. thumbVisibility true হলে scrollbar-এর scrollable position জানতে controller
+      প্রয়োজন; primary controller ব্যবহার না হলে explicit controller দাও।
+   4. Nested scrollable-এর জন্য আলাদা controller ব্যবহার করো।
+
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. child required।
+   2. thumbVisibility null হলে theme/platform default behavior ব্যবহার হয়।
+   3. trackVisibility null হলে theme/default behavior ব্যবহার হয়।
+   4. interactive null হলে theme/platform default behavior ব্যবহার হয়।
+   5. thickness ও radius null হলে ScrollbarThemeData/default style ব্যবহার হয়।
+   6. scrollbarOrientation null হলে scroll direction ও TextDirection অনুযায়ী placement হয়।
+   7. notificationPredicate default defaultScrollNotificationPredicate।
+   8. ScrollbarThemeData দিয়ে app-wide appearance configure করা যায়।
+   9. CupertinoScrollbar iOS-style scrollbar দেখায়।
+
+📌 Platform behavior:
+   - Mobile-এ scroll করার সময় thumb দেখা যায় এবং পরে fade হতে পারে।
+   - Desktop-এ pointer hover/scroll behavior অনুযায়ী scrollbar দেখা যায়।
+   - thumbVisibility true করলে thumb স্থায়ীভাবে visible থাকে।
+
+📌 শেখার লক্ষ্য:
+   - Scrollbar ও ScrollController synchronize করা।
+   - Thumb, track ও orientation configure করা।
+   - Interactive drag-to-scroll ব্যবহার করা।
+   - ScrollbarThemeData দিয়ে consistent styling করা।
+
 ================================================================================
-SCROLLBAR – ALL CONSTRUCTOR PARAMETERS WITH DEFAULT VALUES
+🇧🇩 4. MAIN API REFERENCE – SCROLLBAR
 ================================================================================
+
 Scrollbar({
   Key? key,
   required Widget child,
   ScrollController? controller,
-  bool? thumbVisibility,            // default: false (null → theme default)
-  bool? trackVisibility,           // default: false (null → theme default)
-  double? thickness,               // default: 8.0 (null → theme default)
-  Radius? radius,                  // default: null (theme default)
-  ScrollNotificationPredicate? notificationPredicate, // default: defaultScrollNotificationPredicate
-  bool? interactive,               // default: null (theme default)
-  ScrollbarOrientation? scrollbarOrientation, // default: null (auto)
+  bool? thumbVisibility,
+  bool? trackVisibility,
+  double? thickness,
+  Radius? radius,
+  ScrollNotificationPredicate notificationPredicate =
+      defaultScrollNotificationPredicate,
+  bool? interactive,
+  ScrollbarOrientation? scrollbarOrientation,
   WidgetStateProperty<Color?>? trackColor,
   WidgetStateProperty<Color?>? trackBorderColor,
   WidgetStateProperty<Color?>? thumbColor,
   OutlinedBorder? trackShape,
   OutlinedBorder? thumbShape,
-  double? crossAxisMargin,         // default: 0.0
-  double? mainAxisMargin,          // default: 0.0
-  double? minThumbLength,           // default: 18.0
-  bool? fadeDuration,              // handled via animation
+  double? crossAxisMargin,
+  double? mainAxisMargin,
+  double? minThumbLength,
 })
-================================================================================
-*/
 
-/*
+📌 Constructor Parameters:
+
+1. key → Key?
+   - Widget identity নির্ধারণ করে।
+
+2. child → Widget
+   - Required।
+   - Scrollable child widget।
+
+3. controller → ScrollController?
+   - Scroll position/metrics observe ও control করার controller।
+
+4. thumbVisibility → bool?
+   - true হলে thumb সবসময় visible থাকে।
+   - null হলে theme/platform default behavior।
+
+5. trackVisibility → bool?
+   - true হলে scrollbar track visible থাকে।
+   - null হলে theme/default behavior।
+
+6. thickness → double?
+   - Scrollbar-এর cross-axis thickness।
+   - null হলে theme/default thickness।
+
+7. radius → Radius?
+   - Thumb-এর corner radius।
+   - null হলে theme/default radius।
+
+8. notificationPredicate → ScrollNotificationPredicate
+   - কোন ScrollNotification scrollbar গ্রহণ করবে তা নির্ধারণ করে।
+   - Default defaultScrollNotificationPredicate।
+
+9. interactive → bool?
+   - true হলে thumb drag করে scroll করা যায়।
+   - null হলে theme/platform default behavior।
+
+10. scrollbarOrientation → ScrollbarOrientation?
+    - Scrollbar কোন edge-এ থাকবে তা নির্ধারণ করে।
+
+11. trackColor → WidgetStateProperty<Color?>?
+    - Track-এর state-dependent color।
+
+12. trackBorderColor → WidgetStateProperty<Color?>?
+    - Track border-এর state-dependent color।
+
+13. thumbColor → WidgetStateProperty<Color?>?
+    - Thumb-এর state-dependent color।
+
+14. trackShape → OutlinedBorder?
+    - Track shape customize করে।
+
+15. thumbShape → OutlinedBorder?
+    - Thumb shape customize করে।
+
+16. crossAxisMargin → double?
+    - Scrollbar-এর cross-axis edge margin।
+
+17. mainAxisMargin → double?
+    - Scrollbar-এর main-axis start/end margin।
+
+18. minThumbLength → double?
+    - Thumb-এর minimum length।
+
+📌 Important:
+   - Scrollbar constructor-এ fadeDuration parameter নেই।
+   - Fade behavior Scrollbar-এর internal animation/theme/platform behavior দ্বারা
+     পরিচালিত হয়।
+
 ================================================================================
-SCROLLCONTROLLER – ALL MAIN PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4.1 SCROLLBARORIENTATION – ENUM VALUES
 ================================================================================
+
+1. ScrollbarOrientation.left
+   - Vertical scrollbar বাম পাশে।
+
+2. ScrollbarOrientation.right
+   - Vertical scrollbar ডান পাশে।
+
+3. ScrollbarOrientation.top
+   - Horizontal scrollbar উপরে।
+
+4. ScrollbarOrientation.bottom
+   - Horizontal scrollbar নিচে।
+
+📌 Orientation scroll direction-এর সঙ্গে compatible হতে হবে।
+
+================================================================================
+🇧🇩 4.2 SCROLLCONTROLLER – CONSTRUCTOR, PROPERTIES AND METHODS
+================================================================================
+
 ScrollController({
   double initialScrollOffset = 0.0,
   bool keepScrollOffset = true,
   String? debugLabel,
-  double? viewportDimension,       // internal
-  ScrollPosition? initialPosition, // internal
+  ScrollControllerCallback? onAttach,
+  ScrollControllerCallback? onDetach,
 })
 
-Main properties / methods:
-  - offset: double (current scroll offset)
-  - position: ScrollPosition (current position)
-  - positions: Iterable<ScrollPosition>
-  - hasClients: bool
-  - jumpTo(double value)
-  - animateTo(double offset, {required Duration duration, required Curve curve})
-  - dispose()
-  - addListener(VoidCallback)
-  - removeListener(VoidCallback)
+📌 Constructor Parameters:
 
-Common ScrollPhysics:
-  - AlwaysScrollableScrollPhysics()
-  - NeverScrollableScrollPhysics()
-  - BouncingScrollPhysics()
-  - ClampingScrollPhysics()
-================================================================================
-EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
+1. initialScrollOffset → double
+   - Default 0.0।
+   - Initial scroll offset।
 
-A. Minimal usage:
-   Scrollbar(
-     child: ListView.builder(
-       itemCount: 30,
-       itemBuilder: (c, i) => ListTile(title: Text('Item $i')),
-     ),
-   )
+2. keepScrollOffset → bool
+   - Default true।
+   - PageStorage-এ scroll offset save/restore করে।
 
-B. Always-visible + interactive:
-   Scrollbar(
-     thumbVisibility: true,
-     interactive: true,
-     thickness: 8,
-     radius: Radius.circular(4),
-     child: ListView(...),
-   )
+3. debugLabel → String?
+   - Debugging-এর জন্য controller label।
 
-C. Custom colors (Material 3):
-   Scrollbar(
-     thumbColor: WidgetStateProperty.all(Colors.deepPurple),
-     trackColor: WidgetStateProperty.all(Colors.deepPurple.shade50),
-     child: ListView(...),
-   )
+4. onAttach → ScrollControllerCallback?
+   - ScrollPosition attach হলে callback।
 
-D. Horizontal scrollbar:
-   Scrollbar(
-     scrollbarOrientation: ScrollbarOrientation.bottom,
-     child: ListView(
-       scrollDirection: Axis.horizontal,
-       children: [...],
-     ),
-   )
+5. onDetach → ScrollControllerCallback?
+   - ScrollPosition detach হলে callback।
 
-📌 Related Widgets:
-   - ListView, GridView, CustomScrollView, SingleChildScrollView
-   - ScrollController, ScrollPhysics
-   - CupertinoScrollbar (iOS style)
+📌 Properties:
 
-📌 Practice Tasks:
-   1. thumbVisibility true/false এর মধ্যে পার্থক্য দেখুন।
-   2. interactive: true দিয়ে thumb drag করে scroll করুন।
-   3. ScrollController-এর animateTo দিয়ে programmatic scroll করুন।
-   4. Horizontal ListView-এ scrollbar যোগ করুন।
-   5. Material 3 theme color দিয়ে scrollbar customize করুন।
+1. offset → double
+   - Attached position-এর current scroll offset।
+   - একাধিক position থাকলে read করা যায় না।
 
-================================================================================
-*/
+2. position → ScrollPosition
+   - Single attached scroll position।
+   - hasClients check করা উচিত।
 
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Scrollbar)
-================================================================================
+3. positions → Iterable<ScrollPosition>
+   - Attached scroll positions-এর iterable।
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Scrollbar ]
+4. hasClients → bool
+   - অন্তত একটি ScrollPosition attach আছে কি না।
 
-📌 Scrollbar-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+5. initialScrollOffset → double
+   - Initial offset value।
 
-1. উদ্দেশ্য (Purpose):
-   - Scrollbar কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
+6. keepScrollOffset → bool
+   - PageStorage-এ offset preserve করবে কি না।
 
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `useMaterial3`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `controller`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `thumbVisibility`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `trackVisibility`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `interactive`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `radius`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `thickness`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `itemCount`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
+📌 Methods:
 
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
+1. jumpTo(double value) → void
+   - Animation ছাড়া scroll position পরিবর্তন করে।
 
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
+2. animateTo(
+     double offset, {
+       required Duration duration,
+       required Curve curve,
+     }
+   ) → Future<void>
+   - নির্দিষ্ট offset-এ animate করে।
 
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
+3. attach(ScrollPosition position) → void
+   - ScrollPosition attach করে; সাধারণত Scrollable internally করে।
 
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
+4. detach(ScrollPosition position) → void
+   - ScrollPosition detach করে; সাধারণত Scrollable internally করে।
 
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Scrollbar-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+5. dispose() → void
+   - Controller resources release করে।
+
+6. addListener(VoidCallback listener) / removeListener(...)
+   - Scroll position পরিবর্তন observe করে।
 
 ================================================================================
-🇧🇩 3. SCROLLBAR – API / CONFIGURATION REFERENCE
+🇧🇩 5. RELATED API REFERENCE
 ================================================================================
 
-Scrollbar:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. useMaterial3: এই ফাইলে ব্যবহৃত named argument
-  // 4. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 6. controller: এই ফাইলে ব্যবহৃত named argument
-  // 7. thumbVisibility: এই ফাইলে ব্যবহৃত named argument
-  // 8. trackVisibility: এই ফাইলে ব্যবহৃত named argument
-  // 9. interactive: এই ফাইলে ব্যবহৃত named argument
-  // 10. radius: এই ফাইলে ব্যবহৃত named argument
-  // 11. thickness: এই ফাইলে ব্যবহৃত named argument
-  // 12. itemCount: এই ফাইলে ব্যবহৃত named argument
-  // 13. itemBuilder: এই ফাইলে ব্যবহৃত named argument
-  // 14. leading: এই ফাইলে ব্যবহৃত named argument
+1. ScrollbarTheme
+   - Descendant Scrollbar-এর common style configure করে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+2. ScrollbarThemeData
+   - Thumb, track, thickness, radius ও interaction style configure করে।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – THEMEDATA
-================================================================================
+3. ScrollController
+   - Scroll position read ও control করে।
 
-ThemeData:
-  // এই ফাইলে শনাক্ত companion/configuration type: ThemeData
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+4. ScrollPosition
+   - Current scroll offset ও metrics ধারণ করে।
+
+5. ScrollMetrics
+   - Scroll extent ও viewport dimension সরবরাহ করে।
+
+6. ScrollNotification
+   - Scroll update notification সরবরাহ করে।
+
+7. CupertinoScrollbar
+   - iOS-style scrollbar।
+
+8. ListView / GridView / CustomScrollView
+   - Scrollable child widgets।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
 
-📌 A. Basic use
-   - `Scrollbar`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 A. Minimal usage
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, useMaterial3, backgroundColor, foregroundColor` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+Scrollbar(
+  child: ListView.builder(
+    itemCount: 30,
+    itemBuilder: (context, index) {
+      return ListTile(title: Text('Item $index'));
+    },
+  ),
+);
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+📌 B. Always-visible and interactive
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+Scrollbar(
+  thumbVisibility: true,
+  trackVisibility: true,
+  interactive: true,
+  thickness: 8,
+  radius: const Radius.circular(4),
+  child: ListView.builder(
+    itemCount: 50,
+    itemBuilder: (context, index) {
+      return ListTile(title: Text('Item $index'));
+    },
+  ),
+);
 
-📌 G. Important Related Widgets / APIs:
-   - Scrollbar, ThemeData, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+📌 C. Custom colors
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Scrollbar-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+Scrollbar(
+  thumbColor: WidgetStateProperty.all(Colors.deepPurple),
+  trackColor: WidgetStateProperty.all(Colors.deepPurple.shade50),
+  child: ListView(
+    children: const [
+      ListTile(title: Text('One')),
+      ListTile(title: Text('Two')),
+    ],
+  ),
+);
+
+📌 D. Horizontal scrollbar
+
+Scrollbar(
+  scrollbarOrientation: ScrollbarOrientation.bottom,
+  child: SizedBox(
+    height: 100,
+    child: ListView(
+      scrollDirection: Axis.horizontal,
+      children: const [
+        SizedBox(width: 120, child: ColoredBox(color: Colors.teal)),
+        SizedBox(width: 120, child: ColoredBox(color: Colors.orange)),
+      ],
+    ),
+  ),
+);
+
+📌 E. Programmatic scrolling
+
+if (_controller.hasClients) {
+  _controller.animateTo(
+    0,
+    duration: const Duration(milliseconds: 300),
+    curve: Curves.easeInOut,
+  );
+}
+
+📌 F. App-wide scrollbar theme
+
+ThemeData(
+  scrollbarTheme: ScrollbarThemeData(
+    thumbVisibility: const WidgetStatePropertyAll(true),
+    thickness: const WidgetStatePropertyAll(6),
+    radius: const Radius.circular(8),
+  ),
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Scrollbar
+- ScrollbarTheme
+- ScrollbarThemeData
+- ScrollbarOrientation
+- ScrollController
+- ScrollPosition
+- ScrollMetrics
+- ScrollNotification
+- ScrollPhysics
+- CupertinoScrollbar
+- ListView
+- GridView
+- CustomScrollView
+- SingleChildScrollView
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Add Scrollbar to a ListView.
+2. Compare thumbVisibility true and false.
+3. Enable trackVisibility.
+4. Drag the thumb with interactive true.
+5. Change thickness and radius.
+6. Place a horizontal scrollbar at the bottom.
+7. Use a shared ScrollController for Scrollbar and ListView.
+8. Animate the controller to the top.
+9. Customize thumb and track colors.
+10. Configure ScrollbarThemeData for the whole app.
 
 ================================================================================
 */
