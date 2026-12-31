@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'dart:ui' as ui;
 
 /*
 ================================================================================
@@ -6,9 +7,7 @@ import 'package:flutter/material.dart';
 ================================================================================
 */
 
-void main() {
-  runApp(const RepaintBoundaryPracticeApp());
-}
+void main() => runApp(const RepaintBoundaryPracticeApp());
 
 class RepaintBoundaryPracticeApp extends StatelessWidget {
   const RepaintBoundaryPracticeApp({super.key});
@@ -18,28 +17,12 @@ class RepaintBoundaryPracticeApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
-        appBar: AppBar(
-          title: const Text('RepaintBoundary Widget Practice'),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
-        ),
+        appBar: AppBar(title: const Text('RepaintBoundary Practice')),
         body: Center(
           child: RepaintBoundary(
-            key: const ValueKey('repaint-boundary-demo'),
-            child: Container(
-              width: 200,
-              height: 200,
-              decoration: BoxDecoration(
-                color: Colors.deepPurple,
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: const Center(
-                child: Icon(
-                  Icons.speed,
-                  size: 80,
-                  color: Colors.white,
-                ),
-              ),
+            child: CustomPaint(
+              size: const Size(240, 160),
+              painter: _StaticChartPainter(),
             ),
           ),
         ),
@@ -48,172 +31,250 @@ class RepaintBoundaryPracticeApp extends StatelessWidget {
   }
 }
 
+class _StaticChartPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = Colors.deepPurple
+      ..strokeWidth = 5
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round;
+
+    final path = Path()
+      ..moveTo(12, size.height * 0.75)
+      ..lineTo(size.width * 0.3, size.height * 0.45)
+      ..lineTo(size.width * 0.55, size.height * 0.6)
+      ..lineTo(size.width * 0.85, size.height * 0.2);
+
+    canvas.drawPath(path, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant _StaticChartPainter oldDelegate) => false;
+}
+
 /*
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: RepaintBoundary)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 RepaintBoundary ] ➔ Container ➔ Center ➔ Icon
-
-📌 RepaintBoundary-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - একটি subtree-এর repaint operation কে isolate করা যাতে parent widget rebuild হলে সেটি re-paint না হয়।
-   - Rendering performance উন্নত করার জন্য layer boundary তৈরি করা।
-   - Complex widget subtree কে একটি окреম layer-এ promote করা।
-   - Raster cache ব্যবহারের সুযোগ তৈরি করা (complex UI কে texture হিসেবে cache করা)।
-
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - child: Widget (required) - যে widget subtree কে isolate করা হবে।
-   - key: Key? - Optional key for identification and widget tree diffing.
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - Repaint Isolation
-   - Layer Promotion
-   - Raster Cache Integration
-   - Performance Optimization
-   - Subtree Boundary
-
-4. Child Relationship:
-   - RepaintBoundary একটি Single Child Widget (exactly one child required)।
-   - এর child property মাধ্যমে nested widget tree accept করে।
-   - Child subtree তার নিজস্ব Layer-এ render হয়।
-
-5. State Management:
-   - RepaintBoundary নিজে কোনো state manage করে না।
-   - এটি RenderRepaintBoundary render object তৈরি করে।
-   - Parent rebuild হলে child subtree re-paint হয় না (যদি child-এর কোনো intrinsic change না থাকে)।
-
-6. গুরুত্বপূর্ণ বিষয় (Important Notes):
-   - Overuse করলে memory overhead বেড়ে যেতে পারে (প্রতিটি boundary একটি layer তৈরি করে)।
-   - Complex static content (maps, charts, heavy graphics) এর জন্য ভালো।
-   - RenderRepaintBoundary হলো underlying render object (companion render class)।
-   - debugPaintLayerBordersEnabled = true দিয়ে layer boundaries visualize করা যায়।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - RepaintBoundary কখন এবং কেন ব্যবহার করা উচিত।
-   - Child parameter এর মাধ্যমে widget subtree isolate করা।
-   - Layer promotion এবং raster cache-এর সম্পর্ক বোঝা।
-   - Performance profiling এ RepaintBoundary-এর প্রভাব দেখা।
+1. RepaintBoundary একটি SingleChildRenderObjectWidget।
+2. এটি child subtree-এর চারপাশে একটি repaint boundary তৈরি করে।
+3. CustomPaint chart-এর drawing পরিচালনা করে।
+4. RepaintBoundary child-এর layer আলাদা করে রাখে, যাতে parent-এর unrelated repaint-এ
+   child subtree অকারণে repaint না হয়।
+5. Child নিজে dirty হলে boundary-এর ভেতরের content repaint হতে পারে।
+6. RepaintBoundary নিজে State management বা widget rebuild বন্ধ করে না।
 
 ================================================================================
-🇧🇩 3. REPAINTBOUNDARY – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – REPAINTBOUNDARY
 ================================================================================
 
-RepaintBoundary({
-  // 1. child
-  // Type: Widget
-  // Required: Yes
-  // The widget subtree that will be isolated in its own layer.
-  // This subtree will not be repainted when ancestors repaint.
-  required Widget child,
+📌 RepaintBoundary কী?
+   - একটি widget, যা child subtree-এর জন্য আলাদা compositing/repaint boundary তৈরি করে।
+   - এটি repaint propagation isolate করতে সাহায্য করে।
+   - Underlying RenderObject হলো RenderRepaintBoundary।
 
-  // 2. key
-  // Type: Key?
-  // Default: null
-  // Optional key for widget identification and tree diffing.
-  // Useful for preserving state when the boundary moves in the tree.
+📌 Repaint isolation:
+   - Parent repaint হলে boundary-এর cached layer পুনরায় composite হতে পারে; child-এর paint
+     আবার চালানো প্রয়োজন নাও হতে পারে।
+   - Boundary-এর ভেতরের child markNeedsPaint() হলে subtree repaint হয়।
+   - এটি build বা layout boundary নয়; child rebuild/layout এখনও হতে পারে।
+
+📌 Raster cache:
+   - RepaintBoundary নিজে সবসময় raster cache guarantee করে না।
+   - Engine complex/static layer cache করার সিদ্ধান্ত নিতে পারে।
+   - CheckerboardRasterCacheImages দিয়ে cached images visualize করা যায়।
+
+📌 কখন ব্যবহার করবে?
+   1. Expensive custom painting subtree বারবার parent repaint-এর কারণে repaint হলে।
+   2. Animated ও static content আলাদা repaint region-এ রাখতে হলে।
+   3. RenderRepaintBoundary.toImage() দিয়ে subtree capture করতে হলে।
+
+📌 কখন এড়িয়ে চলবে?
+   - প্রতিটি ছোট widget-এর চারপাশে অকারণে boundary দিলে layer/memory/compositing overhead বাড়তে পারে।
+   - Profiling ছাড়া শুধু performance বাড়বে ভেবে ব্যবহার করো না।
+
+📌 শেখার লক্ষ্য:
+   - Repaint ও rebuild-এর পার্থক্য বোঝা।
+   - RepaintBoundary-এর repaint isolation বোঝা।
+   - Layer/raster cache-এর সম্পর্ক বোঝা।
+   - RenderRepaintBoundary দিয়ে image capture করা।
+
+================================================================================
+🇧🇩 4. MAIN API REFERENCE – REPAINTBOUNDARY
+================================================================================
+
+📌 Constructor:
+
+const RepaintBoundary({
   Key? key,
+  required Widget child,
 })
 
-*/
-/*
-================================================================================
-🇧🇩 4. RENDERREPAINTBOUNDARY – COMPANION RENDER OBJECT
-================================================================================
+1. key → Key?
+   - Widget identity নির্ধারণ করে।
+   - Key widget/Element matching-এ সাহায্য করে; এটি RepaintBoundary-এর বিশেষ state-preservation
+     API নয়।
 
-RenderRepaintBoundary হলো RepaintBoundary-এর underlying RenderObject class:
+2. child → Widget
+   - Required।
+   - যে subtree-এর চারপাশে repaint boundary তৈরি হবে।
 
-RenderRepaintBoundary(
-  // 1. child
-  // Type: RenderBox?
-  // The render object child that will be isolated.
-  RenderBox? child,
-
-  // 2. debugLabel
-  // Type: String?
-  // Default: null
-  // Debug label for identifying this boundary in dev tools.
-  String? debugLabel,
-)
-
-Key RenderRepaintBoundary Properties:
-- layer: ContainerLayer? - The layer this boundary creates/owns.
-- paintBounds: Rect - The bounding box for painting.
-- semanticBounds: Rect - The bounding box for semantics.
-- debugNeedsPaint: bool - Whether this boundary needs repainting.
-- isRepaintBoundary: bool - Always true for this class.
-
-Methods:
-- void markNeedsPaint() - Marks the boundary as needing repaint.
-- void dispose() - Cleans up the layer when boundary is removed.
-- void attach(PipelineOwner owner) - Attaches to pipeline owner.
-- void detach() - Detaches from pipeline owner.
+📌 RepaintBoundary-এর নিজস্ব public properties/methods নেই; এটি RenderRepaintBoundary তৈরি করে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 RENDERREPAINTBOUNDARY – IMPORTANT API
 ================================================================================
 
-📌 A. Basic RepaintBoundary
+📌 RenderRepaintBoundary:
+   - RenderProxyBox-এর subclass।
+   - isRepaintBoundary true।
+   - Child RenderBox-এর repaint boundary তৈরি করে।
 
-RepaintBoundary(
-  child: MyComplexStaticWidget(),
-)
+📌 Important properties:
 
-📌 B. RepaintBoundary with Key (for state preservation)
+1. isRepaintBoundary → bool
+   - Always true।
 
-RepaintBoundary(
-  key: const ValueKey('chart-container'),
-  child: ExpensiveChartWidget(data: chartData),
-)
+2. layer → OffsetLayer?
+   - Boundary-এর compositing layer।
 
-📌 C. Nested RepaintBoundaries (use sparingly)
+3. debugNeedsPaint → bool
+   - Debug mode-এ repaint প্রয়োজন কি না।
 
-RepaintBoundary(
-  child: Column(
-    children: [
-      RepaintBoundary(key: const ValueKey('header'), child: HeaderWidget()),
-      RepaintBoundary(key: const ValueKey('list'), child: LongListWidget()),
-      RepaintBoundary(key: const ValueKey('footer'), child: FooterWidget()),
-    ],
-  ),
-)
+4. debugSymmetricPaintCount → int
+   - Debug mode-এ symmetric paint count।
 
-📌 D. RepaintBoundary with CustomPaint (raster cache demo)
+5. debugAsymmetricPaintCount → int
+   - Debug mode-এ asymmetric paint count।
 
-RepaintBoundary(
-  child: CustomPaint(
-    size: const Size(300, 300),
-    painter: ComplexChartPainter(data: largeDataset),
-  ),
-)
+📌 Image capture methods:
 
-📌 E. Performance Overlay to verify
+6. toImage({
+     double pixelRatio = 1.0,
+   }) → Future<ui.Image>
+   - Boundary-এর current painted output raster image হিসেবে capture করে।
+   - pixelRatio output resolution নির্ধারণ করে।
 
-MaterialApp(
-  showPerformanceOverlay: true, // Enable to see repaint regions
-  checkerboardRasterCacheImages: true, // Visualize cached layers
-  checkerboardOffscreenLayers: true, // Visualize offscreen layers
-  home: MyApp(),
-)
+7. toImageSync({
+     double pixelRatio = 1.0,
+   }) → ui.Image
+   - Synchronous image capture।
+   - UI thread-এ expensive হতে পারে।
 
-📌 F. Important Related Widgets/Classes:
-   - RepaintBoundary
-   - RenderRepaintBoundary
-   - CustomPaint
-   - CustomPainter
-   - Layer
-   - ContainerLayer
-   - PictureLayer
-   - PerformanceOverlay
+📌 toImage() call করার আগে boundary-এর paint সম্পন্ন হয়েছে নিশ্চিত করতে হবে।
 
-📌 G. Practice Tasks:
-   1. Wrap a complex static chart in RepaintBoundary and measure frame time.
-   2. Compare repaint behavior with and without RepaintBoundary using PerformanceOverlay.
-   3. Use debugPaintLayerBordersEnabled to visualize layer boundaries.
-   4. Implement a list where only changed items repaint using keyed RepaintBoundaries.
-   5. Test raster cache by enabling checkerboardRasterCacheImages.
+================================================================================
+🇧🇩 4.2 REPAINTBOUNDARY – DEBUGGING AND CAPTURE
+================================================================================
+
+📌 Debug flags:
+   - debugRepaintRainbowEnabled
+   - debugPaintLayerBordersEnabled
+   - checkerboardRasterCacheImages
+   - checkerboardOffscreenLayers
+
+📌 Example capture flow:
+
+final boundary = context.findRenderObject()
+    as RenderRepaintBoundary;
+
+final image = await boundary.toImage(pixelRatio: 2.0);
+
+try {
+  // Use image bytes or display the image.
+} finally {
+  image.dispose();
+}
+
+📌 এই context অবশ্যই সংশ্লিষ্ট RepaintBoundary-এর descendant context হতে হবে।
+📌 Capture-এর আগে boundary-এর painting complete হয়েছে তা নিশ্চিত করো।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. RenderRepaintBoundary
+   - RepaintBoundary-এর RenderObject implementation।
+
+2. RenderProxyBox
+   - Single-child RenderBox proxy base class।
+
+3. Layer
+   - Compositing tree-এর base layer class।
+
+4. OffsetLayer
+   - Offset-aware compositing layer।
+
+5. CustomPaint
+   - CustomPainter দিয়ে drawing করে।
+
+6. CustomPainter
+   - Canvas painting ও repaint behavior define করে।
+
+7. PictureLayer
+   - Recorded drawing picture ধারণ করে।
+
+8. PerformanceOverlay
+   - Frame rendering performance visualize করে।
+
+9. RepaintBoundary.toImage()
+   - Boundary subtree raster image হিসেবে capture করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Separate static and animated content
+   - Static chart RepaintBoundary-এর ভিতরে রাখো।
+   - Animated counter/controls boundary-এর বাইরে রাখো।
+
+📌 B. Compare repaint
+   - RepaintBoundary ছাড়া এবং boundary-সহ একই screen profile করো।
+   - DevTools repaint tracking দিয়ে actual difference দেখো।
+
+📌 C. Capture as image
+   - GlobalKey দিয়ে RepaintBoundary identify করো।
+   - RenderRepaintBoundary.toImage() call করো।
+   - ImageByteFormat.png দিয়ে PNG bytes তৈরি করতে পারো।
+
+📌 D. Performance hints
+   - RepaintBoundary build/layout বন্ধ করে না।
+   - Layer count ও memory usage বাড়তে পারে।
+   - Raster cache automatic guarantee নয়।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- RepaintBoundary
+- RenderRepaintBoundary
+- RenderProxyBox
+- OffsetLayer
+- Layer
+- PictureLayer
+- CustomPaint
+- CustomPainter
+- PerformanceOverlay
+- GlobalKey
+- ui.Image
+- ImageByteFormat
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the static chart example.
+2. Add a changing counter outside the boundary.
+3. Compare repaint behavior with and without RepaintBoundary.
+4. Add a RepaintBoundary around a complex CustomPaint.
+5. Inspect layer borders in debug mode.
+6. Enable checkerboardRasterCacheImages.
+7. Capture a boundary using toImage().
+8. Convert captured image to PNG bytes.
+9. Dispose the captured ui.Image.
+10. Profile before and after adding a boundary.
 
 ================================================================================
 */
