@@ -52,7 +52,8 @@ class _RefreshPageState extends State<RefreshPage> {
                 child: CupertinoActivityIndicator.partiallyRevealed(
                   radius: 12,
                   progress: (pulledExtent / refreshTriggerPullDistance)
-                      .clamp(0.0, 1.0),
+                      .clamp(0.0, 1.0)
+                      .toDouble(),
                 ),
               ),
             ),
