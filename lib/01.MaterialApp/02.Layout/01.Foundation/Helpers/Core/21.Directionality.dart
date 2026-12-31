@@ -14,6 +14,7 @@ class DirectionalityPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('Directionality Practice')),
@@ -22,7 +23,7 @@ class DirectionalityPracticeApp extends StatelessWidget {
             textDirection: TextDirection.rtl,
             child: Container(
               padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 16, 12),
-              color: Colors.deepPurple.shade100,
+              color: Colors.teal.shade100,
               child: const Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
