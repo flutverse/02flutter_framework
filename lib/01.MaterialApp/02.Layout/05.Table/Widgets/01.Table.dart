@@ -109,7 +109,7 @@ class TablePracticeApp extends StatelessWidget {
 
 Table({
   Key? key,
-  List<TableColumnWidth>? columnWidths,
+  Map<int, TableColumnWidth>? columnWidths,
   TableColumnWidth defaultColumnWidth = const FlexColumnWidth(),
   TextDirection? textDirection,
   TableBorder? border,
