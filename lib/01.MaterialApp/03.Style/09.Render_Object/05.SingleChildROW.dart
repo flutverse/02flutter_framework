@@ -19,7 +19,7 @@ class SingleChildRenderObjectWidgetPracticeApp extends StatelessWidget {
         appBar: AppBar(title: const Text('SingleChildRenderObjectWidget')),
         body: const Center(
           child: BorderBoxWidget(
-            color: Colors.deepPurple,
+            color: Colors.teal,
             borderWidth: 3,
             child: Padding(
               padding: EdgeInsets.all(24),
