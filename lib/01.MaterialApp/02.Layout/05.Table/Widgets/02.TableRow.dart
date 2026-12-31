@@ -1,5 +1,11 @@
 import 'package:flutter/material.dart';
 
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
+
 void main() => runApp(const TableRowPracticeApp());
 
 class TableRowPracticeApp extends StatelessWidget {
@@ -10,22 +16,40 @@ class TableRowPracticeApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
-        appBar: AppBar(title: const Text('TableRow Widget Practice')),
-        body:  Center(
+        appBar: AppBar(title: const Text('TableRow Practice')),
+        body: Center(
           child: Table(
             border: TableBorder.all(color: Colors.deepPurple),
             children: const [
               TableRow(
-                decoration: BoxDecoration(color: Color.fromARGB(255, 87, 61, 126)),
+                decoration: BoxDecoration(color: Colors.deepPurple),
                 children: [
-                  Padding(padding: EdgeInsets.all(8), child: Text('Header 1')),
-                  Padding(padding: EdgeInsets.all(8), child: Text('Header 2')),
+                  Padding(
+                    padding: EdgeInsets.all(8),
+                    child: Text(
+                      'Header 1',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.all(8),
+                    child: Text(
+                      'Header 2',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ),
                 ],
               ),
               TableRow(
                 children: [
-                  Padding(padding: EdgeInsets.all(8), child: Text('Cell A')),
-                  Padding(padding: EdgeInsets.all(8), child: Text('Cell B')),
+                  Padding(
+                    padding: EdgeInsets.all(8),
+                    child: Text('Cell A'),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.all(8),
+                    child: Text('Cell B'),
+                  ),
                 ],
               ),
             ],
@@ -38,94 +62,181 @@ class TableRowPracticeApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: TableRow)
+🇧🇩 2. CLASS OVERVIEW – TABLEROW
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ Center ➔ Table ➔ [ 🎯 TableRow ]
+📌 TableRow কী?
+   - TableRow হলো Table-এর একটি horizontal row configuration।
+   - এটি Widget নয়; Table-এর children list-এ row configuration হিসেবে ব্যবহৃত হয়।
+   - TableRow-এর প্রতিটি child একটি cell-এর content হিসেবে কাজ করে।
 
-📌 TableRow-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Table-এর জন্য একটি horizontal row configuration তৈরি করে; row-এর প্রতিটি
-     child একটি cell হিসেবে কাজ করে। TableRow নিজে Widget নয়।
-
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - key: row-কে শনাক্ত করার LocalKey।
-   - decoration: row-এর background decoration।
-   - children: row-এর cell Widget তালিকা; default const empty list।
-   - onEnter এবং onExit TableRow-এর property নয়।
-
-================================================================================
-🇧🇩 3. TABLEROW – ALL PROPERTIES WITH DEFAULT VALUES
-================================================================================
-
-TableRow(
-  // 1. key
-  // Type: LocalKey?
-  // Default: null
-  // Values: LocalKey object
-  key: null,
-
-  // 2. decoration
-  // Type: Decoration?
-  // Default: null
-  // Values: BoxDecoration(), ShapeDecoration(), etc.
-  decoration: null,
-
-  // 3. children
-  // Type: List<Widget>
-  // Default: const <Widget>[]
-  // Values: Any list of Widget
-  // Table-এর মধ্যে ব্যবহার করলে row খালি রাখা যাবে না।
-  // সব TableRow-তে সমান সংখ্যক child থাকতে হবে।
-  children: const <Widget>[],
-);
+📌 গুরুত্বপূর্ণ নিয়ম:
+   1. একই Table-এর সব TableRow-তে সমান সংখ্যক child থাকতে হবে।
+   2. TableRow-এর children list empty হতে পারবে না।
+   3. TableRow-এর children যেকোনো Widget হতে পারে।
+   4. Table cell-এর vertical alignment আলাদাভাবে নিয়ন্ত্রণ করতে TableCell ব্যবহার
+      করা যায়।
+   5. decoration পুরো row-এর background decoration নির্ধারণ করে।
+   6. key হলো LocalKey; Table rebuild হলে row identity ধরে রাখতে সাহায্য করে।
 
 ================================================================================
-🇧🇩 4. TABLE & TABLECOLUMNWIDTH – ALL MAIN PROPERTIES
+🇧🇩 3. CONSTRUCTOR
 ================================================================================
 
-// Table
-// - children: List<TableRow>
-// - columnWidths: Map<int, TableColumnWidth>?
-// - defaultColumnWidth: TableColumnWidth (default const FlexColumnWidth())
-// - textDirection: TextDirection?
-// - border: TableBorder?
-// - defaultVerticalAlignment: TableCellVerticalAlignment (default top)
-// - textBaseline: TextBaseline? (required for baseline alignment)
-// - Every TableRow must contain the same number of children.
+const TableRow({
+  LocalKey? key,
+  Decoration? decoration,
+  List<Widget> children = const <Widget>[],
+})
 
-// TableColumnWidth (abstract)
-// Implementations: FixedColumnWidth, FlexColumnWidth, FractionColumnWidth, IntrinsicColumnWidth, MaxColumnWidth, MinColumnWidth
+📌 Constructor Parameters:
+
+1. key
+   - Type: LocalKey?
+   - Default: null
+   - Table-এর মধ্যে row identity নির্ধারণ করে।
+
+2. decoration
+   - Type: Decoration?
+   - Default: null
+   - পুরো row-এর background বা decoration নির্ধারণ করে।
+
+3. children
+   - Type: List<Widget>
+   - Default: const <Widget>[]
+   - Row-এর cell content widgets-এর list।
+   - Table-এর মধ্যে ব্যবহার করলে empty list দেওয়া যাবে না।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. PROPERTIES
 ================================================================================
 
-📌 A. TableRow with decoration
+1. key → LocalKey?
+   - Row-এর identity।
+
+2. decoration → Decoration?
+   - Row-এর background decoration।
+
+3. children → List<Widget>
+   - Row-এর cell content widgets।
+
+📌 TableRow-এর নিজস্ব custom method বা mutable state নেই।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Table
+   - TableRow configuration-গুলোকে rows হিসেবে render করে।
+
+2. TableCell
+   - Table-এর একটি cell-এর vertical alignment override করে।
+
+3. TableCellVerticalAlignment
+   - Cell-এর top, middle, bottom, baseline বা fill alignment নির্ধারণ করে।
+
+4. TableBorder
+   - Table-এর outer ও inner border নির্ধারণ করে।
+
+5. Decoration / BoxDecoration
+   - TableRow-এর background decoration তৈরি করে।
+
+6. TableColumnWidth
+   - Table-এর column width strategy নির্ধারণ করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. TableRow with background decoration
+
 Table(
   children: const [
     TableRow(
       decoration: BoxDecoration(color: Color(0xFFEEEEEE)),
-      children: [Text('A'), Text('B')],
+      children: [
+        Padding(
+          padding: EdgeInsets.all(8),
+          child: Text('A'),
+        ),
+        Padding(
+          padding: EdgeInsets.all(8),
+          child: Text('B'),
+        ),
+      ],
     ),
     TableRow(
-      children: [Text('C'), Text('D')],
+      children: [
+        Padding(
+          padding: EdgeInsets.all(8),
+          child: Text('C'),
+        ),
+        Padding(
+          padding: EdgeInsets.all(8),
+          child: Text('D'),
+        ),
+      ],
     ),
   ],
 );
 
-📌 Important Related Widgets:
-   - Table
-   - TableCell
-   - DataTable
+📌 B. TableCell with custom vertical alignment
 
-📌 H. Practice Tasks:
-   1. Create a Table with a TableRow containing 3 cells.
-   2. Add background decoration to a row.
-   3. Keep the same number of cells in every row.
-   4. Combine multiple TableRows in a Table.
+Table(
+  children: const [
+    TableRow(
+      children: [
+        TableCell(
+          verticalAlignment: TableCellVerticalAlignment.middle,
+          child: Text('Centered cell'),
+        ),
+        Text('Default cell'),
+      ],
+    ),
+  ],
+);
+
+📌 C. Stable row keys
+
+Table(
+  children: [
+    TableRow(
+      key: const ValueKey('header-row'),
+      children: const [
+        Text('Name'),
+        Text('Value'),
+      ],
+    ),
+  ],
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- TableRow
+- Table
+- TableCell
+- TableCellVerticalAlignment
+- TableBorder
+- TableColumnWidth
+- Decoration
+- BoxDecoration
+- LocalKey
+- ValueKey
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a TableRow with two cells.
+2. Add a background BoxDecoration.
+3. Give every row the same number of children.
+4. Use Padding inside each cell.
+5. Use TableCell to change vertical alignment.
+6. Add a ValueKey to a TableRow.
+7. Combine multiple TableRow objects inside Table.
+8. Compare TableRow with DataRow used by DataTable.
 
 ================================================================================
 */
