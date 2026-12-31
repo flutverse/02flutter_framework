@@ -1,179 +1,373 @@
-// File: 07.Structured_Data.dart
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+class RegistrationData {
+  const RegistrationData({
+    required this.firstName,
+    required this.age,
+    required this.email,
+  });
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+  final String firstName;
+  final int age;
+  final String email;
+
+  Map<String, Object> toJson() {
+    return {
+      'firstName': firstName,
+      'age': age,
+      'email': email,
+    };
+  }
+
+  String toJsonString() => jsonEncode(toJson());
+}
+
+void main() => runApp(const StructuredDataPracticeApp());
+
+class StructuredDataPracticeApp extends StatelessWidget {
+  const StructuredDataPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('07.Structured Data Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Form(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextFormField(
-                decoration: const InputDecoration(labelText: 'First name'),
-                onSaved: (value) {},
-              ),
-              TextFormField(
-                decoration: const InputDecoration(labelText: 'Age'),
-                keyboardType: TextInputType.number,
-                onSaved: (value) {},
-              ),
-            ],
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: StructuredDataPracticePage(),
+    );
+  }
+}
+
+class StructuredDataPracticePage extends StatefulWidget {
+  const StructuredDataPracticePage({super.key});
+
+  @override
+  State<StructuredDataPracticePage> createState() =>
+      _StructuredDataPracticePageState();
+}
+
+class _StructuredDataPracticePageState
+    extends State<StructuredDataPracticePage> {
+  final _formKey = GlobalKey<FormState>();
+
+  String _firstName = '';
+  String _ageText = '';
+  String _email = '';
+
+  RegistrationData? _result;
+
+  void _createStructuredData() {
+    final form = _formKey.currentState;
+    if (form == null || !form.validate()) return;
+
+    form.save();
+
+    final data = RegistrationData(
+      firstName: _firstName,
+      age: int.parse(_ageText),
+      email: _email,
+    );
+
+    setState(() => _result = data);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Structured Form Data')),
+      body: ListView(
+        padding: const EdgeInsets.all(20),
+        children: [
+          Form(
+            key: _formKey,
+            child: Column(
+              children: [
+                TextFormField(
+                  decoration: const InputDecoration(
+                    labelText: 'First name',
+                    border: OutlineInputBorder(),
+                  ),
+                  validator: (value) {
+                    return value == null || value.trim().isEmpty
+                        ? 'First name is required'
+                        : null;
+                  },
+                  onSaved: (value) => _firstName = value!.trim(),
+                ),
+                const SizedBox(height: 12),
+                TextFormField(
+                  keyboardType: TextInputType.number,
+                  decoration: const InputDecoration(
+                    labelText: 'Age',
+                    border: OutlineInputBorder(),
+                  ),
+                  validator: (value) {
+                    final age = int.tryParse(value ?? '');
+                    if (age == null) return 'Enter a valid age';
+                    if (age < 1 || age > 120) return 'Age must be 1–120';
+                    return null;
+                  },
+                  onSaved: (value) => _ageText = value!.trim(),
+                ),
+                const SizedBox(height: 12),
+                TextFormField(
+                  keyboardType: TextInputType.emailAddress,
+                  decoration: const InputDecoration(
+                    labelText: 'Email',
+                    border: OutlineInputBorder(),
+                  ),
+                  validator: (value) {
+                    final email = value?.trim() ?? '';
+                    if (email.isEmpty) return 'Email is required';
+                    if (!email.contains('@')) return 'Enter a valid email';
+                    return null;
+                  },
+                  onSaved: (value) => _email = value!.trim(),
+                ),
+                const SizedBox(height: 16),
+                FilledButton(
+                  onPressed: _createStructuredData,
+                  child: const Text('Create data object'),
+                ),
+              ],
+            ),
           ),
-        ),
+          if (_result != null) ...[
+            const SizedBox(height: 24),
+            const Text(
+              'Structured model',
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+            Text(_result!.toJsonString()),
+          ],
+        ],
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Form)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Form ]
-
-📌 Form-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - form input থেকে structured data model তৈরির ভিত্তি দেখানো।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর গুরুত্বপূর্ণ input, state, validation, callback ও accessibility parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Structured Data)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Structured Data ]
-
-📌 Structured Data-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Structured Data কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `mainAxisSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `decoration`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `labelText`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onSaved`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `keyboardType`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Structured Data-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. RegistrationData immutable model class individual form values group করে।
+2. Form-এর TextFormField widgets raw text input নেয়।
+3. validator প্রতিটি value validate করে।
+4. onSaved callback values parent State-এ collect করে।
+5. FormState.validate() fail হলে model তৈরি হয় না।
+6. FormState.save() success হলে onSaved callbacks execute হয়।
+7. int.parse() age string-কে integer-এ convert করে; validator আগে parseability নিশ্চিত করে।
+8. RegistrationData.toJson() typed Map তৈরি করে।
+9. jsonEncode() Map-কে JSON string-এ convert করে।
 
 ================================================================================
-🇧🇩 3. STRUCTURED DATA – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – STRUCTURED FORM DATA
 ================================================================================
 
-Structured Data:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. mainAxisSize: এই ফাইলে ব্যবহৃত named argument
-  // 6. decoration: এই ফাইলে ব্যবহৃত named argument
-  // 7. labelText: এই ফাইলে ব্যবহৃত named argument
-  // 8. onSaved: এই ফাইলে ব্যবহৃত named argument
-  // 9. keyboardType: এই ফাইলে ব্যবহৃত named argument
-  // 10. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 Structured Data কী?
+   - Related form values-কে named fields-সহ model object বা Map-এ organize করা।
+   - Flutter-এর আলাদা Widget/Class নয়; এটি application data modeling concept।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Data flow:
+   1. TextFormField user input নেয়।
+   2. FormField.validator input check করে।
+   3. FormState.validate() all fields validate করে।
+   4. FormState.save() onSaved callbacks run করে।
+   5. Values typed model object-এ assign হয়।
+   6. Model toJson() Map তৈরি করে।
+   7. jsonEncode() JSON string তৈরি করে।
+   8. Repository/API layer model serialize করে data send করতে পারে।
+
+📌 Important:
+   1. UI input value সাধারণত String হিসেবে আসে।
+   2. Numeric/date/boolean fields প্রয়োজন অনুযায়ী parse/convert করো।
+   3. Model class named fields দেয়; positional list-এর তুলনায় readable।
+   4. Model immutable রাখলে accidental mutation কমে।
+   5. Validation ও data parsing আলাদা responsibility।
+   6. Invalid input parse করার আগে validate করো।
+   7. JSON serialization API/storage contract অনুযায়ী করো।
+   8. Sensitive data JSON/log output-এ expose করো না।
+   9. Nested data-এর জন্য nested model class ব্যবহার করা যায়।
+   10. Backend schema ও client model field names consistent রাখো।
+
+📌 শেখার লক্ষ্য:
+   - Form values model object-এ collect করা।
+   - String থেকে typed value parse করা।
+   - toJson() ও jsonEncode() ব্যবহার করা।
+   - UI/form ও data model আলাদা রাখা।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – STRUCTURED_DATA
+🇧🇩 4. MAIN API REFERENCE – REGISTRATIONDATA MODEL
 ================================================================================
 
-Structured_Data:
-  // এই ফাইলে শনাক্ত companion/configuration type: Structured_Data
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 Model constructor:
+
+RegistrationData({
+  required String firstName,
+  required int age,
+  required String email,
+})
+
+1. firstName → String
+   - User first name।
+
+2. age → int
+   - Parsed numeric age।
+
+3. email → String
+   - Normalized email address।
+
+📌 Properties:
+1. firstName → String
+2. age → int
+3. email → String
+
+📌 Model methods:
+
+1. toJson() → Map<String, Object>
+   - Model fields named key/value pairs-এ convert করে।
+
+2. toJsonString() → String
+   - toJson() result jsonEncode() দিয়ে JSON string করে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 FORM-TO-MODEL – IMPORTANT FLUTTER API
 ================================================================================
 
-📌 A. Basic use
-   - `Structured Data`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. FormState.validate() → bool
+   - Model creation-এর আগে validation করে।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, mainAxisSize` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+2. FormState.save() → void
+   - FormField.onSaved callbacks execute করে।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+3. FormFieldSetter<T>
+   - void Function(T? newValue)
+   - Form value model field-এ collect করতে ব্যবহার হয়।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+4. TextFormField.onSaved
+   - Current text value callback-এ দেয়।
 
-📌 G. Important Related Widgets / APIs:
-   - Structured Data, Structured_Data, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+5. TextFormField.validator
+   - Model conversion-এর আগে input validate করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Structured Data-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+6. GlobalKey<FormState>
+   - FormState access করে।
+
+================================================================================
+🇧🇩 4.2 JSON SERIALIZATION – DART API
+================================================================================
+
+1. jsonEncode(Object? object) → String
+   - Dart Map/List/value JSON string-এ encode করে।
+
+2. jsonDecode(String source) → dynamic
+   - JSON string Dart Map/List/value-এ decode করে।
+
+3. Map<String, Object?>
+   - Nullable mixed values-এর typed key/value structure।
+
+4. Map<String, Object>
+   - Non-null mixed values-এর typed key/value structure।
+
+📌 JSON encode করার আগে model field types ও nullability API contract অনুযায়ী নির্ধারণ করো।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Form
+   - Form fields group করে।
+
+2. FormState
+   - Validate/save/reset methods।
+
+3. FormField<T>
+   - Individual field state।
+
+4. TextFormField
+   - Text input with validation/save callbacks।
+
+5. FormFieldSetter<T>
+   - Save callback typedef।
+
+6. RegistrationData
+   - Example immutable data model।
+
+7. Map<K, V>
+   - Key/value structured data।
+
+8. jsonEncode/jsonDecode
+   - JSON serialization/deserialization।
+
+9. int.tryParse()
+   - Safe numeric parsing।
+
+10. Repository/API service
+    - Model data persist/send করে; app architecture-এর অংশ।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Model to Map
+
+final Map<String, Object> json = data.toJson();
+
+📌 B. Map to JSON string
+
+final String jsonText = jsonEncode(json);
+
+📌 C. JSON string to Map
+
+final decoded = jsonDecode(jsonText) as Map<String, dynamic>;
+
+📌 D. Numeric parsing
+
+final age = int.tryParse(ageText);
+
+📌 E. Nullable field
+   - Optional model field-এর জন্য String? / int? ব্যবহার করো।
+   - JSON map-এ null include হবে কি না API contract অনুযায়ী ঠিক করো।
+
+📌 F. Nested model
+   - Address/department-এর মতো related fields separate class-এ রাখো।
+   - Parent model-এর toJson() nested model.toJson() call করতে পারে।
+
+📌 G. Data normalization
+   - Text trim/lowercase/canonicalize করার নিয়ম domain অনুযায়ী ঠিক করো।
+   - Email comparison-এর আগে server/backend policy follow করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND APIs
+================================================================================
+
+- RegistrationData
+- Form
+- FormState
+- FormField<T>
+- TextFormField
+- FormFieldSetter<T>
+- GlobalKey<FormState>
+- Map<K, V>
+- jsonEncode
+- jsonDecode
+- int.tryParse
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and enter valid data.
+2. Add phone number to RegistrationData.
+3. Add optional address field.
+4. Convert age from String to int safely.
+5. Add a nested Address model.
+6. Implement RegistrationData.fromJson().
+7. Encode the model using jsonEncode().
+8. Decode JSON back into a model.
+9. Add model equality/hashCode.
+10. Explain why form input values should be converted into a typed model before API submission.
 
 ================================================================================
 */
