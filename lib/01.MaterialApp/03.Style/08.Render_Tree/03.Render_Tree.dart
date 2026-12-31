@@ -21,7 +21,7 @@ class RenderTreePracticeApp extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.all(24),
             child: DecoratedBox(
-              decoration: const BoxDecoration(color: Colors.deepPurple),
+              decoration: const BoxDecoration(color: Colors.teal.shade700),
               child: const Padding(
                 padding: EdgeInsets.all(20),
                 child: Text(
