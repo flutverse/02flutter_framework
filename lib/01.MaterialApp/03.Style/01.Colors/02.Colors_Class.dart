@@ -1,172 +1,269 @@
-// File: 02.Colors_Class.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const ColorsClassPracticeApp());
+
+class ColorsClassPracticeApp extends StatelessWidget {
+  const ColorsClassPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('02.Colors Class Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: ColoredBox(
-          color: Colors.deepPurple.shade100,
-          child: const Padding(
-            padding: EdgeInsets.all(24),
-            child: Text(
-              "Color palette",
-              style: TextStyle(color: Colors.deepPurple, fontSize: 24),
-            ),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Colors Class Practice')),
+        body: GridView.builder(
+          padding: const EdgeInsets.all(12),
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 3,
+            mainAxisSpacing: 10,
+            crossAxisSpacing: 10,
           ),
+          itemCount: Colors.primaries.length,
+          itemBuilder: (context, index) {
+            final color = Colors.primaries[index];
+
+            return ColoredBox(
+              color: color.shade500,
+              child: Center(
+                child: Text(
+                  'Primary $index',
+                  style: const TextStyle(color: Colors.white),
+                ),
+              ),
+            );
+          },
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: ColoredBox)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 ColoredBox ]
-
-📌 ColoredBox-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - Color, Material palette ও ColorScheme-এর ব্যবহার দেখানো।
-
-2. প্যারামিটার ম্যাপিং:
-   - উদাহরণে বিষয়টির গুরুত্বপূর্ণ constructor বা rendering option-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-   - visual style, painting, layout এবং accessibility-এর সম্পর্ক ব্যাখ্যা করা হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Colors Class)
+🇧🇩 2. COLORS CLASS – CONCEPT
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Colors Class ]
+📌 Colors class কী?
+   - Flutter Material library-এর predefined Color ও ColorSwatch constants-এর collection।
+   - এটি abstract final class; instance তৈরি করার জন্য নয়।
+   - Colors.red, Colors.teal, Colors.black54 ইত্যাদি static constant সরবরাহ করে।
 
-📌 Colors Class-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+📌 Color palette:
+   1. Primary swatches:
+      - MaterialColor type।
+      - সাধারণ shade: 50, 100, 200, 300, 400, 500, 600, 700, 800, 900।
+      - 50 সবচেয়ে light; 900 সবচেয়ে dark।
+      - Base swatch color সাধারণত shade500।
 
-1. উদ্দেশ্য (Purpose):
-   - Colors Class কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
+   2. Accent swatches:
+      - MaterialAccentColor type।
+      - Shade: 100, 200, 400, 700।
 
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `fontSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
+   3. Blacks and whites:
+      - Common opacity-সহ black/white constants।
+      - যেমন black54 = black with 54% opacity।
 
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Colors Class-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+📌 Important:
+   - Colors.blue সরাসরি একটি Color হিসেবে ব্যবহার করা যায়।
+   - Colors.blue.shade400 বা Colors.blue[400] দিয়ে নির্দিষ্ট shade নেওয়া যায়।
+   - Colors.primaries grey বাদে Material primary swatches দেয়।
+   - Colors.accents Material accent swatches দেয়।
+   - Material component-এর semantic color-এর জন্য Theme.of(context).colorScheme
+     ব্যবহার করা উত্তম।
 
 ================================================================================
-🇧🇩 3. COLORS CLASS – API / CONFIGURATION REFERENCE
+🇧🇩 3. COLORS CLASS – STATIC CONSTANTS AND GETTERS
 ================================================================================
 
-Colors Class:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. color: এই ফাইলে ব্যবহৃত named argument
-  // 6. padding: এই ফাইলে ব্যবহৃত named argument
-  // 7. style: এই ফাইলে ব্যবহৃত named argument
-  // 8. fontSize: এই ফাইলে ব্যবহৃত named argument
-  // 9. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 A. Primary color swatches – MaterialColor
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+1. Colors.red
+2. Colors.pink
+3. Colors.purple
+4. Colors.deepPurple
+5. Colors.indigo
+6. Colors.blue
+7. Colors.lightBlue
+8. Colors.cyan
+9. Colors.teal
+10. Colors.green
+11. Colors.lightGreen
+12. Colors.lime
+13. Colors.yellow
+14. Colors.amber
+15. Colors.orange
+16. Colors.deepOrange
+17. Colors.brown
+18. Colors.grey
+19. Colors.blueGrey
+
+📌 B. Accent color swatches – MaterialAccentColor
+
+1. Colors.redAccent
+2. Colors.pinkAccent
+3. Colors.purpleAccent
+4. Colors.deepPurpleAccent
+5. Colors.indigoAccent
+6. Colors.blueAccent
+7. Colors.lightBlueAccent
+8. Colors.cyanAccent
+9. Colors.tealAccent
+10. Colors.greenAccent
+11. Colors.lightGreenAccent
+12. Colors.limeAccent
+13. Colors.yellowAccent
+14. Colors.amberAccent
+15. Colors.orangeAccent
+16. Colors.deepOrangeAccent
+
+📌 C. Black constants – Color
+
+1. Colors.black
+2. Colors.black87
+3. Colors.black54
+4. Colors.black45
+5. Colors.black38
+6. Colors.black26
+7. Colors.black12
+
+📌 D. White constants – Color
+
+1. Colors.white
+2. Colors.white70
+3. Colors.white60
+4. Colors.white54
+5. Colors.white38
+6. Colors.white30
+7. Colors.white24
+8. Colors.white12
+9. Colors.white10
+
+📌 E. Transparent
+
+1. Colors.transparent
+   - Fully transparent Color।
+
+📌 F. Collection constants
+
+1. Colors.primaries → List<MaterialColor>
+   - Material primary color swatches; grey বাদে।
+
+2. Colors.accents → List<MaterialAccentColor>
+   - Material accent color swatches।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – TEXTSTYLE
+🇧🇩 4. MATERIALCOLOR AND MATERIALACCENTCOLOR – SHADE ACCESS
 ================================================================================
 
-TextStyle:
-  // এই ফাইলে শনাক্ত companion/configuration type: TextStyle
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 A. MaterialColor
+
+MaterialColor
+   - Primary color swatch।
+   - Colors.red, Colors.teal ইত্যাদি এর উদাহরণ।
+
+   Available shade accessors:
+   - shade50
+   - shade100
+   - shade200
+   - shade300
+   - shade400
+   - shade500
+   - shade600
+   - shade700
+   - shade800
+   - shade900
+
+📌 B. MaterialAccentColor
+
+MaterialAccentColor
+   - Accent color swatch।
+   - Colors.redAccent, Colors.tealAccent ইত্যাদি এর উদাহরণ।
+
+   Available shade accessors:
+   - shade100
+   - shade200
+   - shade400
+   - shade700
+
+📌 C. Index access
+
+final Color selected = Colors.teal[400]!;
+
+   - ColorSwatch index access nullable Color ফেরত দিতে পারে; valid shade-এর ক্ষেত্রে
+     null assertion ব্যবহার করা যায়।
+
+📌 D. Base color
+
+final Color base = Colors.teal;
+final Color shade = Colors.teal.shade500;
+
+   - MaterialColor swatch নিজেও Color; এটি shade500-এর সমতুল্য।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 5. EXTRA LEARNING AND PRACTICE
 ================================================================================
 
-📌 A. Basic use
-   - `Colors Class`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 A. Use a base color
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, color` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+ColoredBox(
+  color: Colors.teal,
+  child: const Text('Teal'),
+);
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+📌 B. Use a primary shade
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+ColoredBox(
+  color: Colors.teal.shade100,
+  child: const Text('Light teal'),
+);
 
-📌 G. Important Related Widgets / APIs:
-   - Colors Class, TextStyle, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+📌 C. Use an accent shade
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Colors Class-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+ColoredBox(
+  color: Colors.tealAccent.shade200,
+  child: const Text('Teal accent'),
+);
+
+📌 D. Use a swatch list
+
+final List<MaterialColor> palettes = Colors.primaries;
+
+📌 E. Use black/white opacity constants
+
+Container(
+  color: Colors.black54,
+  child: const Text(
+    'Text on translucent black',
+    style: TextStyle(color: Colors.white),
+  ),
+);
+
+📌 F. Prefer semantic theme colors
+
+final scheme = Theme.of(context).colorScheme;
+
+Container(
+  color: scheme.primaryContainer,
+  child: Text(
+    'Primary container',
+    style: TextStyle(color: scheme.onPrimaryContainer),
+  ),
+);
+
+📌 Practice Tasks:
+   1. Display all Colors.primaries swatches.
+   2. Display all Colors.accents swatches.
+   3. Compare shade50, shade500 and shade900.
+   4. Compare accent shades 100, 200, 400 and 700.
+   5. Compare black54, black87 and white70.
+   6. Use Colors.transparent to test transparent backgrounds.
+   7. Compare absolute Colors constants with ColorScheme semantic roles.
 
 ================================================================================
 */
