@@ -36,9 +36,7 @@ class WidgetTreePracticeApp extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 FilledButton(
-                  onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Example button tapped')),
-                  ),
+                  onPressed: () => debugPrint('Example button tapped'),
                   child: const Text('Example button'),
                 ),
               ],
