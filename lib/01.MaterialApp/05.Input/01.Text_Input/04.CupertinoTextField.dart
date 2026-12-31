@@ -130,13 +130,14 @@ CupertinoTextField({
   FocusNode? focusNode,
   UndoHistoryController? undoController,
   BoxDecoration? decoration,
-  EdgeInsetsGeometry padding = const EdgeInsets.all(6.0),
+  EdgeInsetsGeometry padding = const EdgeInsets.all(7.0),
   String? placeholder,
   TextStyle? placeholderStyle,
   Widget? prefix,
   OverlayVisibilityMode prefixMode = OverlayVisibilityMode.always,
   Widget? suffix,
   OverlayVisibilityMode suffixMode = OverlayVisibilityMode.always,
+  CrossAxisAlignment crossAxisAlignment = CrossAxisAlignment.center,
   OverlayVisibilityMode clearButtonMode = OverlayVisibilityMode.never,
   String? clearButtonSemanticLabel,
   TextAlign textAlign = TextAlign.start,
@@ -157,12 +158,17 @@ CupertinoTextField({
   ValueChanged<String>? onChanged,
   VoidCallback? onEditingComplete,
   ValueChanged<String>? onSubmitted,
+  TapRegionCallback? onTapOutside,
+  TapRegionCallback? onTapUpOutside,
   List<TextInputFormatter>? inputFormatters,
   bool enabled = true,
   double cursorWidth = 2.0,
   double? cursorHeight,
   Radius cursorRadius = const Radius.circular(2.0),
+  bool cursorOpacityAnimates = true,
   Color? cursorColor,
+  BoxHeightStyle? selectionHeightStyle,
+  BoxWidthStyle? selectionWidthStyle,
   Brightness? keyboardAppearance,
   EdgeInsets scrollPadding = const EdgeInsets.all(20.0),
   DragStartBehavior dragStartBehavior = DragStartBehavior.start,
@@ -171,8 +177,16 @@ CupertinoTextField({
   GestureTapCallback? onTap,
   ScrollController? scrollController,
   ScrollPhysics? scrollPhysics,
-  Iterable<String>? autofillHints,
+  Iterable<String>? autofillHints = const <String>[],
+  ContentInsertionConfiguration? contentInsertionConfiguration,
+  Clip clipBehavior = Clip.hardEdge,
   String? restorationId,
+  bool stylusHandwritingEnabled = EditableText.defaultStylusHandwritingEnabled,
+  bool enableIMEPersonalizedLearning = true,
+  bool? enableInlinePrediction,
+  EditableTextContextMenuBuilder? contextMenuBuilder,
+  SpellCheckConfiguration? spellCheckConfiguration,
+  TextMagnifierConfiguration? magnifierConfiguration,
   ...
 })
 
@@ -259,6 +273,8 @@ CupertinoTextField({
 
 📌 clearButtonMode default OverlayVisibilityMode.never।
 📌 prefixMode/suffixMode default OverlayVisibilityMode.always।
+📌 padding default EdgeInsets.all(7.0)।
+📌 cursorOpacityAnimates default true।
 
 ================================================================================
 🇧🇩 4.2 CUPERTINOTEXTFIELD – IMPORTANT CALLBACKS
