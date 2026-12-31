@@ -1,5 +1,4 @@
-import 'dart:typed_data';
-import 'dart:ui' show FragmentShader, ImageFilter, TileMode;
+import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
 
