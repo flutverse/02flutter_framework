@@ -10,6 +10,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       home: Scaffold(
         appBar: AppBar(title: const Text('Adaptive Dialog Actions')),
         body: Center(
