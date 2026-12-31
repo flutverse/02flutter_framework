@@ -24,8 +24,8 @@ class RadialGradientPracticeApp extends StatelessWidget {
             decoration: const BoxDecoration(
               gradient: RadialGradient(
                 colors: [
-                  Colors.orange,
-                  Colors.deepPurple,
+                  Colors.teal,
+                  Colors.teal,
                   Colors.black,
                 ],
                 stops: [0.0, 0.55, 1.0],
@@ -205,7 +205,7 @@ const RadialGradient({
 RadialGradient(
   center: Alignment.center,
   radius: 0.8,
-  colors: [Colors.white, Colors.blue],
+  colors: [Colors.white, Colors.teal],
 )
 
 📌 Two-point conical gradient:
@@ -215,7 +215,7 @@ RadialGradient(
   radius: 0.8,
   focal: Alignment.topLeft,
   focalRadius: 0.15,
-  colors: [Colors.yellow, Colors.deepPurple],
+  colors: [Colors.yellow, Colors.teal],
 )
 
 📌 focal ও focalRadius ব্যবহার করে gradient focus-কে center থেকে সরানো যায়।
@@ -259,7 +259,7 @@ RadialGradient(
 📌 A. Centered radial gradient
 
 const RadialGradient(
-  colors: [Colors.yellow, Colors.deepPurple],
+  colors: [Colors.yellow, Colors.teal],
   center: Alignment.center,
   radius: 0.8,
 );
@@ -267,7 +267,7 @@ const RadialGradient(
 📌 B. Top-left radial gradient
 
 const RadialGradient(
-  colors: [Colors.orange, Colors.deepPurple],
+  colors: [Colors.teal, Colors.teal],
   center: Alignment.topLeft,
   radius: 0.8,
 );
@@ -282,14 +282,14 @@ const RadialGradient(
 📌 D. Repeated radial gradient
 
 const RadialGradient(
-  colors: [Colors.teal, Colors.deepPurple],
+  colors: [Colors.teal, Colors.teal],
   tileMode: TileMode.repeated,
 );
 
 📌 E. Focal gradient
 
 const RadialGradient(
-  colors: [Colors.yellow, Colors.deepPurple],
+  colors: [Colors.yellow, Colors.teal],
   center: Alignment.center,
   focal: Alignment.topLeft,
   focalRadius: 0.15,
@@ -298,7 +298,7 @@ const RadialGradient(
 📌 F. Rotate gradient
 
 const RadialGradient(
-  colors: [Colors.teal, Colors.deepPurple],
+  colors: [Colors.teal, Colors.teal],
   transform: GradientRotation(0.785398),
 );
 
