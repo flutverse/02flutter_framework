@@ -8,6 +8,7 @@ class RootApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: const TouchVsMouseHoverPage(),
     );
@@ -58,10 +59,10 @@ class _TouchVsMouseHoverPageState extends State<TouchVsMouseHoverPage> {
               padding: const EdgeInsets.all(24),
               decoration: BoxDecoration(
                 color: isTapped
-                    ? Colors.orange.shade200
+                    ? Colors.teal.shade300
                     : isHovered
                     ? Colors.teal.shade200
-                    : Colors.purple.shade100,
+                    : Colors.teal.shade100,
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Column(
