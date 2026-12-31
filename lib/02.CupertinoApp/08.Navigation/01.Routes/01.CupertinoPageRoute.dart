@@ -5,7 +5,9 @@ class PageRouteApp extends StatelessWidget {
   const PageRouteApp({super.key});
   @override
   Widget build(BuildContext context) => const CupertinoApp(
-    debugShowCheckedModeBanner: false, home: RouteHomePage());
+    debugShowCheckedModeBanner: false,
+    theme: const CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
+    home: RouteHomePage());
 }
 class RouteHomePage extends StatelessWidget {
   const RouteHomePage({super.key});
