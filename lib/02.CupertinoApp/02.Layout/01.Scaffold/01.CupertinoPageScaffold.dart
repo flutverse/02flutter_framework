@@ -12,7 +12,7 @@ class RootApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         theme: const CupertinoThemeData(
           brightness: Brightness.light,
-          primaryColor: CupertinoColors.activeBlue,
+          primaryColor: CupertinoColors.systemTeal,
         ),
         home: CupertinoPageScaffold(
           navigationBar: const CupertinoNavigationBar(
