@@ -35,145 +35,141 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: GestureDetector)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 GestureDetector ]
-
-📌 GestureDetector-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - tap, long press ও pan gesture ধরানো।
-2. প্যারামিটার ম্যাপিং:
-   - event, callback, focus, gesture, action এবং accessibility parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: GestureDetector)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 GestureDetector ]
-
-📌 GestureDetector-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - GestureDetector কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onTap`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onDoubleTap`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onLongPress`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onPanUpdate`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - GestureDetector-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+- `GestureDetector` child widget-এর উপর pointer gesture শনাক্ত করে।
+- `onTap`: একবার tap হলে callback চলে।
+- `onDoubleTap`: double tap হলে callback চলে।
+- `onLongPress`: দীর্ঘক্ষণ press করলে callback চলে।
+- `onPanUpdate`: pan gesture চলাকালে pointer-এর delta পাওয়া যায়।
+- `details.delta`: আগের pointer অবস্থান থেকে বর্তমান অবস্থানের পরিবর্তন।
 
 ================================================================================
-🇧🇩 3. GESTUREDETECTOR – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – GESTUREDETECTOR
 ================================================================================
+`GestureDetector` হলো gesture-recognition widget। এটি নিজে দৃশ্যমান UI আঁকে না; child widget-এর interaction শনাক্ত করে callback চালায়।
 
-GestureDetector:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. onTap: এই ফাইলে ব্যবহৃত named argument
-  // 6. onDoubleTap: এই ফাইলে ব্যবহৃত named argument
-  // 7. onLongPress: এই ফাইলে ব্যবহৃত named argument
-  // 8. onPanUpdate: এই ফাইলে ব্যবহৃত named argument
-  // 9. width: এই ফাইলে ব্যবহৃত named argument
-  // 10. height: এই ফাইলে ব্যবহৃত named argument
-  // 11. color: এই ফাইলে ব্যবহৃত named argument
-  // 12. Widget: এই ফাইলে ব্যবহৃত named argument
+ব্যবহার:
+- custom card, tile বা container-এ tap/long-press interaction যোগ করা।
+- drag/pan interaction-এর pointer movement পাওয়া।
+- একাধিক gesture recognizer-এর মধ্যে Flutter-এর gesture arena অনুযায়ী gesture resolve করা।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+গুরুত্বপূর্ণ:
+- শুধু gesture callback যোগ করলেই child-এর visual feedback তৈরি হয় না। Material ripple চাইলে `InkWell` বা `InkResponse` বিবেচনা করুন।
+- `behavior` দিয়ে hit-test behavior নির্ধারণ করা যায়। `opaque` ও `translucent`-এর ক্ষেত্রে child/parent hit testing-এর পার্থক্য বুঝুন।
+- `onPan...` এবং `onHorizontalDrag...` / `onVerticalDrag...` একই axis-এ একসঙ্গে ব্যবহার করলে gesture recognizer conflict হতে পারে।
+- Accessibility-এর জন্য semantic action ও উপযুক্ত control ব্যবহার নিশ্চিত করুন।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 4. MAIN API REFERENCE
 ================================================================================
+GestureDetector({
+  Key? key,
+  Widget? child,
+  GestureTapDownCallback? onTapDown,
+  GestureTapUpCallback? onTapUp,
+  GestureTapCallback? onTap,
+  GestureTapCancelCallback? onTapCancel,
+  GestureTapDownCallback? onSecondaryTapDown,
+  GestureTapUpCallback? onSecondaryTapUp,
+  GestureTapCallback? onSecondaryTap,
+  GestureTapCancelCallback? onSecondaryTapCancel,
+  GestureTapDownCallback? onTertiaryTapDown,
+  GestureTapUpCallback? onTertiaryTapUp,
+  GestureTapCallback? onTertiaryTap,
+  GestureTapCancelCallback? onTertiaryTapCancel,
+  GestureTapDownCallback? onDoubleTapDown,
+  GestureTapCallback? onDoubleTap,
+  GestureTapCancelCallback? onDoubleTapCancel,
+  GestureLongPressCallback? onLongPress,
+  GestureLongPressStartCallback? onLongPressStart,
+  GestureLongPressMoveUpdateCallback? onLongPressMoveUpdate,
+  GestureLongPressUpCallback? onLongPressUp,
+  GestureLongPressEndCallback? onLongPressEnd,
+  GestureDragDownCallback? onVerticalDragDown,
+  GestureDragStartCallback? onVerticalDragStart,
+  GestureDragUpdateCallback? onVerticalDragUpdate,
+  GestureDragEndCallback? onVerticalDragEnd,
+  GestureDragCancelCallback? onVerticalDragCancel,
+  GestureDragDownCallback? onHorizontalDragDown,
+  GestureDragStartCallback? onHorizontalDragStart,
+  GestureDragUpdateCallback? onHorizontalDragUpdate,
+  GestureDragEndCallback? onHorizontalDragEnd,
+  GestureDragCancelCallback? onHorizontalDragCancel,
+  GestureDragDownCallback? onPanDown,
+  GestureDragStartCallback? onPanStart,
+  GestureDragUpdateCallback? onPanUpdate,
+  GestureDragEndCallback? onPanEnd,
+  GestureDragCancelCallback? onPanCancel,
+  GestureScaleStartCallback? onScaleStart,
+  GestureScaleUpdateCallback? onScaleUpdate,
+  GestureScaleEndCallback? onScaleEnd,
+  HitTestBehavior? behavior,
+  bool excludeFromSemantics = false,
+  DragStartBehavior dragStartBehavior = DragStartBehavior.start,
+  bool trackpadScrollCausesScale = false,
+  bool trackpadScrollToScale = false,
+  Set<PointerDeviceKind>? supportedDevices,
+  bool? trackpadScrollToScale,
+})
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+প্রধান parameter:
+- `child`: যে widget-এর interaction শনাক্ত হবে।
+- `onTap`: tap callback।
+- `onDoubleTap`: double-tap callback।
+- `onLongPress`: long-press callback।
+- `onPanUpdate`: pan চলাকালে `DragUpdateDetails` দেয়।
+- `behavior`: `HitTestBehavior` দিয়ে hit-test পদ্ধতি নির্ধারণ করে।
+- `excludeFromSemantics`: gesture detector-এর semantic contribution বাদ দেয় কি না।
+- `dragStartBehavior`: drag শুরু হওয়ার reference behavior।
+- `supportedDevices`: কোন pointer device kind gesture-এ অংশ নেবে তা সীমিত করে।
+
+Callback ও type:
+- `GestureTapCallback`: সাধারণত `void Function()`।
+- `GestureDragUpdateCallback`: `DragUpdateDetails` গ্রহণ করে।
+- `DragUpdateDetails.delta`: `Offset`; pointer movement-এর পরিবর্তন।
+- `HitTestBehavior`: `deferToChild`, `opaque`, `translucent` enum value।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 5. RELATED API REFERENCE
 ================================================================================
+- `GestureDetector`: gesture recognition।
+- `GestureRecognizer`: gesture শনাক্ত করার ভিত্তিগত API।
+- `DragUpdateDetails`: drag/pan update-এর তথ্য।
+- `HitTestBehavior`: pointer hit-test policy।
+- `PointerDeviceKind`: touch, mouse, stylus ইত্যাদি device kind।
+- `InkWell`: Material ripple-সহ সাধারণ tap interaction।
+- `Listener`: raw pointer event শোনে; উচ্চস্তরের gesture recognition করে না।
 
-📌 A. Basic use
-   - `GestureDetector`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+1. `onTapDown`, `onTapUp` ও `onTapCancel` দিয়ে tap lifecycle পর্যবেক্ষণ করুন।
+2. `behavior: HitTestBehavior.opaque` ও `translucent` তুলনা করুন।
+3. Pan callback-এ `details.delta` ব্যবহার করে একটি movable box তৈরি করুন।
+4. `GestureDetector` ও `InkWell`-এর feedback তুলনা করুন।
+5. Nested detector-এ parent ও child gesture কীভাবে resolve হয় পরীক্ষা করুন।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, onTap` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+- `DragUpdateDetails`
+- `TapDownDetails`
+- `LongPressStartDetails`
+- `HitTestBehavior`
+- `PointerDeviceKind`
+- `InkWell`
+- `Listener`
+- `RawGestureDetector`
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
-
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
-
-📌 G. Important Related Widgets / APIs:
-   - GestureDetector, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
-
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে GestureDetector-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+1. Tap, double tap এবং long press-এর জন্য আলাদা message দেখান।
+2. Pan gesture দিয়ে একটি box সরান।
+3. HitTestBehavior-এর তিনটি value পরীক্ষা করুন।
+4. একই child-এ GestureDetector ও InkWell ব্যবহার করে পার্থক্য লিখুন।
+5. Nested gesture detector তৈরি করে gesture arena-এর ফলাফল পর্যবেক্ষণ করুন।
 
 ================================================================================
 */
