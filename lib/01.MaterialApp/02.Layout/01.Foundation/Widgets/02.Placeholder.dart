@@ -14,13 +14,14 @@ class PlaceholderPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('Placeholder Practice')),
         body: Center(
           child: UnconstrainedBox(
             child: Placeholder(
-              color: Colors.deepPurple,
+              color: Colors.teal,
               strokeWidth: 2,
               fallbackWidth: 240,
               fallbackHeight: 140,
@@ -185,7 +186,7 @@ const UnconstrainedBox(
 📌 D. Placeholder with child
 
 Placeholder(
-  color: Colors.deepPurple,
+  color: Colors.teal,
   child: const Center(
     child: Text('Future content'),
   ),
