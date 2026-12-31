@@ -27,9 +27,9 @@ class MainAxisSizePracticeApp extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.max,
                   children: [
-                    Container(width: 60, height: 60, color: Colors.deepPurple),
+                    Container(width: 60, height: 60, color: Colors.teal),
                     const SizedBox(width: 12),
-                    Container(width: 60, height: 60, color: Colors.orange),
+                    Container(width: 60, height: 60, color: Colors.teal),
                   ],
                 ),
               ),
@@ -40,9 +40,9 @@ class MainAxisSizePracticeApp extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Container(width: 60, height: 60, color: Colors.green),
+                    Container(width: 60, height: 60, color: Colors.teal),
                     const SizedBox(width: 12),
-                    Container(width: 60, height: 60, color: Colors.blue),
+                    Container(width: 60, height: 60, color: Colors.teal),
                   ],
                 ),
               ),
