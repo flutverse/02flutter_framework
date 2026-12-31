@@ -70,7 +70,7 @@ class ThemeDataPracticeApp extends StatelessWidget {
 7. TextTheme ও AppBarTheme component-specific appearance control করে।
 
 ================================================================================
-🇧🇩 3. LEARNING TOPIC – TH EME DATA
+🇧🇩 3. LEARNING TOPIC – THEMEDATA
 ================================================================================
 
 📌 ThemeData কী?
