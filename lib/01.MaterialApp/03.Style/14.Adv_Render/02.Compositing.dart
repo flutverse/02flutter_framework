@@ -107,8 +107,8 @@ const RepaintBoundary({
    - Repaint boundary-এর মধ্যে থাকা subtree।
 
 📌 RepaintBoundary-এর নিজস্ব public methods নেই।
-📌 Snapshot নিতে descendant context থেকে RenderRepaintBoundary পাওয়া যায় এবং তার toImage()
-   method ব্যবহার করা যায়।
+📌 Snapshot নিতে RepaintBoundary widget-এ GlobalKey attach করো; key.currentContext-এর
+   findRenderObject() থেকে RenderRepaintBoundary নিয়ে তার toImage() method ব্যবহার করো।
 
 ================================================================================
 🇧🇩 4.1 TRANSFORM – MAIN CONSTRUCTOR
