@@ -309,7 +309,7 @@ const InkWell({
 
 Material(
   child: InkWell(
-    onTap: () {},
+    onTap: () => debugPrint('InkWell example 1 tapped'),
     child: const Padding(
       padding: EdgeInsets.all(20),
       child: Text('Tap me'),
@@ -320,7 +320,7 @@ Material(
 📌 B. Rounded ripple
 
 InkWell(
-  onTap: () {},
+  onTap: () => debugPrint('InkWell example 2 tapped'),
   borderRadius: BorderRadius.circular(16),
   child: const SizedBox(
     width: 200,
@@ -332,7 +332,7 @@ InkWell(
 📌 C. Custom shape
 
 InkWell(
-  onTap: () {},
+  onTap: () => debugPrint('InkWell example 3 tapped'),
   customBorder: const CircleBorder(),
   child: const SizedBox(
     width: 120,
@@ -355,7 +355,7 @@ Material(
   child: Ink(
     decoration: BoxDecoration(color: Colors.teal.shade100),
     child: InkWell(
-      onTap: () {},
+      onTap: () => debugPrint('InkWell example 4 tapped'),
       child: const Padding(
         padding: EdgeInsets.all(20),
         child: Text('Ripple over decoration'),
