@@ -5,7 +5,8 @@ class PickerApp extends StatelessWidget {
   const PickerApp({super.key});
   @override
   Widget build(BuildContext context) => const CupertinoApp(
-    debugShowCheckedModeBanner: false, home: PickerPage());
+    debugShowCheckedModeBanner: false,
+    theme: CupertinoThemeData(primaryColor: CupertinoColors.systemTeal), home: PickerPage());
 }
 class PickerPage extends StatefulWidget {
   const PickerPage({super.key});
