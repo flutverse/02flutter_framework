@@ -13,8 +13,8 @@ class ColorIntroApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const Color primaryColor = Colors.deepPurple;
-    final Color lightColor = Colors.deepPurple.shade100;
+    const Color primaryColor = Colors.teal;
+    final Color lightColor = Colors.teal.shade100;
 
     return MaterialApp(
       debugShowCheckedModeBanner: false,
@@ -112,8 +112,8 @@ Colors
    - Example:
        Colors.red
        Colors.green
-       Colors.blue
-       Colors.deepPurple
+       Colors.teal
+       Colors.teal
        Colors.teal
        Colors.transparent
        Colors.black
@@ -130,10 +130,10 @@ color.withValues(alpha: 0.5)
 📌 D. Color swatches
 
 1. MaterialColor
-   - Primary shade swatch; যেমন Colors.deepPurple।
+   - Primary shade swatch; যেমন Colors.teal।
 
 2. MaterialAccentColor
-   - Accent shade swatch; যেমন Colors.deepPurpleAccent।
+   - Accent shade swatch; যেমন Colors.tealAccent।
 
 📌 E. ColorScheme
 
@@ -154,7 +154,7 @@ ColorScheme
 
 📌 Shade:
    - MaterialColor-এর shade বিভিন্ন light/dark tone দেয়।
-   - যেমন Colors.deepPurple.shade100 থেকে shade900।
+   - যেমন Colors.teal.shade100 থেকে shade900।
 
 📌 Contrast:
    - Text ও background-এর contrast পর্যাপ্ত রাখো।
@@ -213,7 +213,7 @@ Container(
 );
 
 📌 Practice Tasks:
-   1. Colors.red, Colors.teal ও Colors.deepPurple দিয়ে ColoredBox তৈরি করো।
+   1. Colors.red, Colors.teal ও Colors.teal দিয়ে ColoredBox তৈরি করো।
    2. একই MaterialColor-এর shade100, shade500 ও shade900 compare করো।
    3. Alpha 0.2, 0.5 ও 1.0 দিয়ে transparency পরীক্ষা করো।
    4. Text ও background color-এর contrast compare করো।
