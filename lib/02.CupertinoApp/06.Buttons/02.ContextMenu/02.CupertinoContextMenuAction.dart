@@ -69,8 +69,7 @@ preview এখানে API শেখানোর জন্য দেখান�
 - onPressed: VoidCallback?; action callback।
 - isDefaultAction: bool; default action appearance।
 - isDestructiveAction: bool; destructive appearance।
-- trailingIcon: IconData?; trailing icon।
-- trailingIcon: IconData?; action-এর trailing icon।
+- trailingIcon: IconData?; action-এর ডান পাশে optional icon।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
