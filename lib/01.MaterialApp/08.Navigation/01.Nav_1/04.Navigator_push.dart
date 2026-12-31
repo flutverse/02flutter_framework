@@ -15,15 +15,17 @@ class RootApp extends StatelessWidget {
         backgroundColor: Colors.teal,
         foregroundColor: Colors.white,
       ),
-      body: Center(
-        child: ElevatedButton(
-          onPressed: () => Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (context) =>
-                  const Scaffold(body: Center(child: Text('Pushed route'))),
+      body: Builder(
+        builder: (context) => Center(
+          child: ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) =>
+                    const Scaffold(body: Center(child: Text('Pushed route'))),
+              ),
             ),
+            child: const Text('Push route'),
           ),
-          child: const Text('Push route'),
         ),
       ),
     ),
