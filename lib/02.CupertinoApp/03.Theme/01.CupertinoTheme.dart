@@ -119,13 +119,17 @@ CupertinoTheme:
 - CupertinoTheme(data: CupertinoThemeData, child: Widget): নির্দিষ্ট subtree-তে
   Cupertino theme প্রয়োগ করে।
 - CupertinoTheme.of(BuildContext context): বর্তমান context-এর theme data দেয়।
-- CupertinoTheme.maybeOf(BuildContext context): theme পাওয়া গেলে data দেয়,
-  না থাকলে null ফেরত দেয়।
+- CupertinoTheme.brightnessOf(BuildContext context) → Brightness: Cupertino widget-এর
+  effective brightness দেয়।
+- CupertinoTheme.maybeBrightnessOf(BuildContext context) → Brightness?: effective
+  brightness দেয়; নির্ধারণ করা না গেলে null।
 
 CupertinoApp-এর সংশ্লিষ্ট parameter:
-- theme: CupertinoThemeData?; app-এর default Cupertino theme।
-- darkTheme: CupertinoThemeData?; dark brightness-এর theme।
-- themeMode: ThemeMode; theme ও darkTheme-এর মধ্যে কোনটি সক্রিয় হবে তা নির্ধারণ করে।
+- theme: CupertinoThemeData?; app-এর top-level Cupertino theme।
+
+📌 CupertinoApp-এর MaterialApp-এর মতো darkTheme বা themeMode parameter নেই।
+   CupertinoThemeData.brightness null থাকলে effective brightness system/MediaQuery
+   থেকে নির্ধারিত হয়; আলাদা light/dark configuration নিজে manage করতে হয়।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
@@ -136,8 +140,7 @@ CupertinoThemeData-এর গুরুত্বপূর্ণ properties:
 - scaffoldBackgroundColor: Color; CupertinoPageScaffold-এর background।
 - textTheme: CupertinoTextThemeData; Cupertino text styles।
 - barBackgroundColor: Color; navigation bar-এর background।
-- applyThemeToAll: bool; theme-এর প্রভাব সব Cupertino widget-এ প্রয়োগের
-  আচরণ নিয়ন্ত্রণ করে।
+- applyThemeToAll: bool; supported Cupertino widgets-এ theme প্রয়োগের আচরণ নিয়ন্ত্রণ করে।
 
 অন্যান্য:
 - CupertinoTheme.of(context): theme data access।
@@ -164,7 +167,7 @@ CupertinoThemeData-এর গুরুত্বপূর্ণ properties:
 - CupertinoTextThemeData
 - CupertinoColors
 - BuildContext
-- ThemeMode
+- Brightness
 
 ================================================================================
 🇧🇩 8. PRACTICE TASKS
