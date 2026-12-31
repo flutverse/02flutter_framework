@@ -5,7 +5,8 @@ class TimeOnlyApp extends StatelessWidget {
   const TimeOnlyApp({super.key});
   @override
   Widget build(BuildContext context) => const CupertinoApp(
-    debugShowCheckedModeBanner: false, home: TimeOnlyPage());
+    debugShowCheckedModeBanner: false,
+    theme: CupertinoThemeData(primaryColor: CupertinoColors.systemTeal), home: TimeOnlyPage());
 }
 class TimeOnlyPage extends StatefulWidget {
   const TimeOnlyPage({super.key});
