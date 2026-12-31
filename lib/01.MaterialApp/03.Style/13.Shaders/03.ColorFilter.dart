@@ -14,6 +14,7 @@ class ColorFilterPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('ColorFilter Practice')),
@@ -198,7 +199,7 @@ const ColorFilter.matrix([
 📌 A. Mode filter
 
 const ColorFilter.mode(
-  Colors.red,
+  Colors.teal,
   BlendMode.srcATop,
 );
 
