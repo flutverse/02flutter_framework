@@ -23,9 +23,21 @@ class StackPracticeApp extends StatelessWidget {
             fit: StackFit.loose,
             clipBehavior: Clip.hardEdge,
             children: [
-              Container(width: 250, height: 250, color: Colors.teal),
-              Container(width: 170, height: 170, color: Colors.teal),
-              Container(width: 90, height: 90, color: Colors.teal),
+              Container(
+                width: 250,
+                height: 250,
+                color: Colors.teal.shade200,
+              ),
+              Container(
+                width: 170,
+                height: 170,
+                color: Colors.teal.shade400,
+              ),
+              Container(
+                width: 90,
+                height: 90,
+                color: Colors.teal.shade700,
+              ),
               const Icon(Icons.star, color: Colors.white, size: 36),
             ],
           ),
