@@ -25,19 +25,19 @@ class ColumnPracticeApp extends StatelessWidget {
               Container(
                 width: 100,
                 height: 60,
-                color: Colors.red,
+                color: Colors.teal,
                 child: const Center(child: Text('One')),
               ),
               Container(
                 width: 100,
                 height: 60,
-                color: Colors.green,
+                color: Colors.teal.shade300,
                 child: const Center(child: Text('Two')),
               ),
               Container(
                 width: 100,
                 height: 60,
-                color: Colors.blue,
+                color: Colors.teal.shade700,
                 child: const Center(child: Text('Three')),
               ),
             ],
@@ -332,9 +332,9 @@ Column(
 SingleChildScrollView(
   child: Column(
     children: [
-      Container(height: 300, color: Colors.red),
-      Container(height: 300, color: Colors.green),
-      Container(height: 300, color: Colors.blue),
+      Container(height: 300, color: Colors.teal),
+      Container(height: 300, color: Colors.teal.shade300),
+      Container(height: 300, color: Colors.teal.shade700),
     ],
   ),
 );
