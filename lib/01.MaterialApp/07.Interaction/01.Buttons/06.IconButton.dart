@@ -1,163 +1,156 @@
-// File: 06.IconButton.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const IconButtonPracticeApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class IconButtonPracticeApp extends StatelessWidget {
+  const IconButtonPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('06.IconButton Practice'),
-        backgroundColor: Colors.teal,
-        foregroundColor: Colors.white,
-      ),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
+      home: const IconButtonPracticePage(),
+    );
+  }
+}
+
+class IconButtonPracticePage extends StatefulWidget {
+  const IconButtonPracticePage({super.key});
+
+  @override
+  State<IconButtonPracticePage> createState() => _IconButtonPracticePageState();
+}
+
+class _IconButtonPracticePageState extends State<IconButtonPracticePage> {
+  bool _favorite = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('IconButton Practice')),
       body: Center(
-        child: IconButton(
-          onPressed: () => debugPrint('Button pressed'),
-          tooltip: 'Settings',
-          icon: const Icon(Icons.settings),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            IconButton(
+              tooltip: _favorite ? 'Remove favorite' : 'Add favorite',
+              isSelected: _favorite,
+              selectedIcon: const Icon(Icons.favorite),
+              icon: const Icon(Icons.favorite_border),
+              onPressed: () => setState(() => _favorite = !_favorite),
+            ),
+            const SizedBox(height: 12),
+            Text(_favorite ? 'Added to favorites' : 'Not a favorite'),
+            const SizedBox(height: 12),
+            IconButton.filled(
+              tooltip: 'Settings',
+              onPressed: () {},
+              icon: const Icon(Icons.settings),
+            ),
+          ],
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: IconButton)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 IconButton ]
-
-📌 IconButton-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - icon-based compact action তৈরি করা।
-2. প্যারামিটার ম্যাপিং:
-   - event, callback, focus, gesture, action এবং accessibility parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: IconButton)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 IconButton ]
-
-📌 IconButton-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - IconButton কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onPressed`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `tooltip`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `icon`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - IconButton-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+IconButton দিয়ে favorite state toggle এবং একটি filled settings icon action
+দেখানো হয়েছে।
 
 ================================================================================
-🇧🇩 3. ICONBUTTON – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-
-IconButton:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. onPressed: এই ফাইলে ব্যবহৃত named argument
-  // 6. tooltip: এই ফাইলে ব্যবহৃত named argument
-  // 7. icon: এই ফাইলে ব্যবহৃত named argument
-  // 8. Widget: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+1. icon required; button-এর visual icon।
+2. onPressed tap callback; null হলে button disabled।
+3. tooltip hover/accessibility hint দেয়।
+4. isSelected selected/unselected state জানায়।
+5. selectedIcon selected state-এ alternate icon দেখায়।
+6. setState() favorite state পরিবর্তন করে।
+7. IconButton.filled filled background variant দেখায়।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – ICONBUTTON
 ================================================================================
-
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
-
-================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-
-📌 A. Basic use
-   - `IconButton`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
-
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, onPressed` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
-
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
-
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
-
-📌 G. Important Related Widgets / APIs:
-   - IconButton, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
-
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে IconButton-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+- IconButton একটি compact icon-based Material action control।
+- AppBar action, toolbar, favorite, settings ও small utility action-এর জন্য উপযুক্ত।
+- icon ও onPressed required/optional behavior constructor অনুযায়ী নির্ধারিত।
+- Tooltip দেওয়া উচিত, যাতে icon-only action-এর অর্থ বোঝা যায়।
+- isSelected ও selectedIcon দিয়ে toggle-like icon state দেখানো যায়।
+- Filled, filledTonal ও outlined variants visual emphasis পরিবর্তন করে।
 
 ================================================================================
+🇧🇩 4. MAIN API REFERENCE
+================================================================================
+IconButton({Key? key, required Widget icon, VoidCallback? onPressed,
+  double? iconSize, VisualDensity? visualDensity,
+  EdgeInsetsGeometry? padding, AlignmentGeometry alignment = Alignment.center,
+  double? splashRadius, Color? color, Color? focusColor, Color? hoverColor,
+  Color? highlightColor, Color? splashColor, bool? isSelected,
+  Widget? selectedIcon, WidgetStateProperty<MouseCursor?>? mouseCursor,
+  FocusNode? focusNode, bool autofocus = false, String? tooltip,
+  bool enableFeedback = true, BoxConstraints? constraints,
+  ButtonStyle? style})
+
+- icon: Widget; required icon content।
+- onPressed: VoidCallback?; tap callback।
+- iconSize: double?; icon dimensions।
+- padding: EdgeInsetsGeometry?; touch target padding।
+- alignment: AlignmentGeometry; icon alignment।
+- splashRadius: double?; splash radius।
+- color: Color?; icon color।
+- isSelected: bool?; toggle selection state।
+- selectedIcon: Widget?; selected state icon।
+- tooltip: String?; action description।
+- focusNode/autofocus: keyboard focus।
+- style: ButtonStyle?; Material 3 visual style।
+
+Named constructors:
+- IconButton.filled(...)
+- IconButton.filledTonal(...)
+- IconButton.outlined(...)
+
+Static helper:
+- IconButton.styleFrom(...): ButtonStyle তৈরি করে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+- Icon: icon glyph widget।
+- IconThemeData: inherited icon defaults।
+- IconButtonThemeData: app-wide icon button style।
+- ButtonStyle: state-aware button styling।
+- Tooltip: action hint।
+- WidgetStateProperty: state-based property resolver।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+- filled, filledTonal ও outlined variants তুলনা করুন।
+- isSelected ও selectedIcon দিয়ে bookmark toggle করুন।
+- tooltip ও disabled state পরীক্ষা করুন।
+- constraints/padding দিয়ে tap target পরিবর্তন করুন।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+- IconButton
+- Icon
+- IconThemeData
+- IconButtonThemeData
+- ButtonStyle
+- Tooltip
+- FocusNode
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+1. Favorite IconButton তৈরি করুন।
+2. isSelected true/false অনুযায়ী icon পরিবর্তন করুন।
+3. একটি filledTonal settings action তৈরি করুন।
+4. Tooltip ও disabled state পরীক্ষা করুন।
 */
