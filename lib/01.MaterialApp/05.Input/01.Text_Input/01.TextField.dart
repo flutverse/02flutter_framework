@@ -143,6 +143,9 @@ TextField({
   MaterialStatesController? statesController,
   String obscuringCharacter = '•',
   bool obscureText = false,
+  bool? autocorrect,
+  SmartDashesType? smartDashesType,
+  SmartQuotesType? smartQuotesType,
   bool enableSuggestions = true,
   int? maxLines = 1,
   int? minLines,
@@ -152,17 +155,21 @@ TextField({
   ValueChanged<String>? onChanged,
   VoidCallback? onEditingComplete,
   ValueChanged<String>? onSubmitted,
+  AppPrivateCommandCallback? onAppPrivateCommand,
   List<TextInputFormatter>? inputFormatters,
   bool? enabled,
   bool? ignorePointers,
   double cursorWidth = 2.0,
   double? cursorHeight,
   Radius? cursorRadius,
+  bool? cursorOpacityAnimates,
   Color? cursorColor,
   Color? cursorErrorColor,
   Brightness? keyboardAppearance,
   EdgeInsets scrollPadding = const EdgeInsets.all(20),
   DragStartBehavior dragStartBehavior = DragStartBehavior.start,
+  BoxHeightStyle? selectionHeightStyle,
+  BoxWidthStyle? selectionWidthStyle,
   bool? enableInteractiveSelection,
   bool? selectAllOnFocus,
   TextSelectionControls? selectionControls,
@@ -174,7 +181,7 @@ TextField({
   InputCounterWidgetBuilder? buildCounter,
   ScrollController? scrollController,
   ScrollPhysics? scrollPhysics,
-  Iterable<String>? autofillHints,
+  Iterable<String>? autofillHints = const <String>[],
   ContentInsertionConfiguration? contentInsertionConfiguration,
   Clip clipBehavior = Clip.hardEdge,
   String? restorationId,
@@ -258,12 +265,16 @@ TextField({
 1. controller → TextEditingController?
 2. focusNode → FocusNode?
 3. undoController → UndoHistoryController?
-4. readOnly → bool
-5. obscureText → bool
-6. obscuringCharacter → String
-7. showCursor → bool?
-8. enabled → bool?
-9. ignorePointers → bool?
+4. statesController → MaterialStatesController?
+5. readOnly → bool
+6. obscureText → bool
+7. obscuringCharacter → String
+8. autocorrect → bool?
+9. smartDashesType → SmartDashesType
+10. smartQuotesType → SmartQuotesType
+11. showCursor → bool?
+12. enabled → bool?
+13. ignorePointers → bool?
 
 📌 Layout/text:
 10. decoration → InputDecoration?
@@ -291,13 +302,14 @@ TextField({
 28. cursorWidth → double
 29. cursorHeight → double?
 30. cursorRadius → Radius?
-31. cursorColor → Color?
-32. cursorErrorColor → Color?
-33. selectionHeightStyle → BoxHeightStyle
-34. selectionWidthStyle → BoxWidthStyle
-35. enableInteractiveSelection → bool?
-36. selectAllOnFocus → bool?
-37. selectionControls → TextSelectionControls?
+31. cursorOpacityAnimates → bool?
+32. cursorColor → Color?
+33. cursorErrorColor → Color?
+34. selectionHeightStyle → BoxHeightStyle?
+35. selectionWidthStyle → BoxWidthStyle?
+36. enableInteractiveSelection → bool?
+37. selectAllOnFocus → bool?
+38. selectionControls → TextSelectionControls?
 
 📌 Scroll/interaction:
 38. scrollPadding → EdgeInsets
