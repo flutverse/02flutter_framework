@@ -215,7 +215,7 @@ AspectRatio(
 
 📌 C. AspectRatio 4:3, 1:1
 
-AspectRatio(aspectRatio: 4 / 3, child: Container(color: Colors.red));
+AspectRatio(aspectRatio: 4 / 3, child: Container(color: Colors.teal.shade200));
 AspectRatio(aspectRatio: 1.0, child: Container(color: Colors.teal));
 
 📌 D. AspectRatio inside Column with width
