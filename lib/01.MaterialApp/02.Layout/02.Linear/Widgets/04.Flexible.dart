@@ -73,7 +73,7 @@ class FlexiblePracticeApp extends StatelessWidget {
    SizedBox নিজের width 100 রাখে।
 5. দ্বিতীয় Row-তে Flexible(fit: FlexFit.tight) ব্যবহার করা হয়েছে।
 6. Tight fit-এ child-কে allocated main-axis space পুরোটা নিতে হয়।
-7. দুই Row-তেই fixed orange Container-এর width 80; তাই Flexible-এর available
+7. দুই Row-তেই fixed teal Container-এর width 80; তাই Flexible-এর available
    remaining space তুলনা করা যায়।
 
 ================================================================================
@@ -263,7 +263,7 @@ Row(
     ),
     Flexible(
       fit: FlexFit.loose,
-      child: const SizedBox(
+      child: SizedBox(
         width: 100,
         height: 80,
         child: ColoredBox(color: Colors.teal.shade300),
