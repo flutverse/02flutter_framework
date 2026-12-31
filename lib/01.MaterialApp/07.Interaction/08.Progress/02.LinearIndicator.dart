@@ -11,7 +11,7 @@ class RootApp extends StatelessWidget {
     home: Scaffold(
       appBar: AppBar(
         title: const Text('02.LinearIndicator Practice'),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: Colors.teal,
         foregroundColor: Colors.white,
       ),
       body: Center(
@@ -23,11 +23,11 @@ class RootApp extends StatelessWidget {
           // 🏷️ backgroundColor: track color
           // 🔹 Default: null
           // 📋 All Options: [Color বা null]
-          backgroundColor: Colors.deepPurple.shade100,
+          backgroundColor: Colors.teal.shade100,
           // 🏷️ color: progress color
           // 🔹 Default: null
           // 📋 All Options: [Color বা null]
-          color: Colors.deepPurple,
+          color: Colors.teal,
           // 🏷️ minHeight: bar height
           // 🔹 Default: 4.0
           // 📋 All Options: [double বা null]
