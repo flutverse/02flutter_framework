@@ -158,20 +158,13 @@ class _Matrix4PracticePageState extends State<Matrix4PracticePage> {
 1. storage → Float64List
    - 16টি matrix value column-major order-এ রাখে।
 
-2. translation → Vector3
-   - Translation component।
-
-3. right / up / forward → Vector3
+2. right / up / forward → Vector3
    - Matrix basis vectors।
 
-4. determinant → double
-   - Matrix determinant।
+3. dimension → int
+   - Matrix dimension; Matrix4-এর ক্ষেত্রে 4।
 
-5. isIdentity → bool
-   - Identity matrix কি না।
-
-6. isZero → bool
-   - Zero matrix কি না।
+📌 getTranslation(), determinant(), isIdentity() ও isZero() হলো methods, properties নয়।
 
 ================================================================================
 🇧🇩 4.1 MATRIX4 – IMPORTANT MUTATION METHODS
