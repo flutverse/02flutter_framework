@@ -1,243 +1,371 @@
-// File: 11.ElevatedBtnTheme.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const ElevatedButtonThemePracticeApp());
+
+class ElevatedButtonThemePracticeApp extends StatelessWidget {
+  const ElevatedButtonThemePracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('11.ElevatedBtnTheme Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Theme(
-          data: ThemeData(
-            useMaterial3: true,
-            elevatedButtonTheme: ElevatedButtonThemeData(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.deepPurple,
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.all(16),
-                elevation: 6,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-              ),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
+        elevatedButtonTheme: ElevatedButtonThemeData(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: Colors.teal,
+            foregroundColor: Colors.white,
+            padding: const EdgeInsets.symmetric(
+              horizontal: 24,
+              vertical: 16,
+            ),
+            elevation: 4,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
             ),
           ),
+        ),
+      ),
+      home: Scaffold(
+        appBar: AppBar(title: const Text('ElevatedButtonTheme Practice')),
+        body: Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              ElevatedButton(onPressed: () {}, child: const Text('Elevated action')),
+              ElevatedButton(
+                onPressed: () {},
+                child: const Text('Primary action'),
+              ),
               const SizedBox(height: 12),
-              ElevatedButton(onPressed: () {}, child: const Text('Second action')),
+              ElevatedButton(
+                onPressed: () {},
+                child: const Text('Second action'),
+              ),
             ],
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 Section 2: লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: ElevatedButtonThemeData)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ Theme ➔ [ 🎯 ElevatedButtonThemeData ]
-
-📌 ElevatedButtonThemeData-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - ElevatedButton-এর default style ও color globally নির্ধারণ করা।
-2. প্যারামিটার ম্যাপিং:
-   - style: ButtonStyle (required-ish)
-   - ElevatedButton.styleFrom(...) helper দিয়ে backgroundColor, foregroundColor, padding, elevation, shape সেট করা যায়।
-================================================================================
-*/
-
-/*
-================================================================================
-Section 3: ElevatedButtonThemeData – ALL PROPERTIES WITH DEFAULT VALUES
-================================================================================
-- style: ButtonStyle? = null
-================================================================================
-*/
-
-/*
-================================================================================
-Section 4: ElevatedButton / ButtonStyle – ALL MAIN PROPERTIES WITH DEFAULT VALUES
-================================================================================
-- onPressed: VoidCallback? = null
-- onLongPress: VoidCallback? = null
-- style: ButtonStyle? = null
-- focusNode: FocusNode? = null
-- autofocus: bool = false
-- clipBehavior: Clip = Clip.none
-- statesController: MaterialStatesController? = null
-ButtonStyle properties (via ElevatedButton.styleFrom):
-- backgroundColor: Color? = null
-- foregroundColor: Color? = null
-- overlayColor: Color? = null
-- shadowColor: Color? = null
-- surfaceTintColor: Color? = null
-- elevation: double? = null
-- textStyle: TextStyle? = null
-- padding: EdgeInsetsGeometry? = null
-- minimumSize: Size? = null
-- maximumSize: Size? = null
-- side: BorderSide? = null
-- shape: OutlinedBorder? = null
-- mouseCursor: MouseCursor? = null
-- visualDensity: VisualDensity? = null
-- tapTargetSize: MaterialTapTargetSize? = null
-- animationDuration: Duration? = null
-- enableFeedback: bool? = null
-- alignment: AlignmentGeometry? = null
-================================================================================
-*/
-
-/*
-================================================================================
-Section 5: EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-🔗 Related: ThemeData, ButtonStyle, ElevatedButton
-📝 Practice Tasks:
-1. backgroundColor পরিবর্তন করে elevation বাড়ান।
-2. shape পরিবর্তন করে rounded/stadium করুন।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: ElevatedBtnTheme)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 ElevatedBtnTheme ]
-
-📌 ElevatedBtnTheme-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - ElevatedBtnTheme কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `data`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `useMaterial3`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `elevatedButtonTheme`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `elevation`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `shape`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `borderRadius`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - ElevatedBtnTheme-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. ElevatedButtonThemeData হলো ElevatedButton-এর shared ButtonStyle configuration।
+2. ThemeData.elevatedButtonTheme-এ app-wide style দেওয়া হয়েছে।
+3. ElevatedButton.styleFrom() common ButtonStyle তৈরি করার helper।
+4. backgroundColor/foregroundColor button surface ও text/icon color নির্ধারণ করে।
+5. padding button-এর content inset নির্ধারণ করে।
+6. elevation ও shape button-এর Material surface configure করে।
+7. ElevatedButton-এর explicit style inherited theme style override করতে পারে।
 
 ================================================================================
-🇧🇩 3. ELEVATEDBTNTHEME – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – ELEVATEDBUTTONTHEMEDATA
 ================================================================================
 
-ElevatedBtnTheme:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. data: এই ফাইলে ব্যবহৃত named argument
-  // 6. useMaterial3: এই ফাইলে ব্যবহৃত named argument
-  // 7. elevatedButtonTheme: এই ফাইলে ব্যবহৃত named argument
-  // 8. style: এই ফাইলে ব্যবহৃত named argument
-  // 9. padding: এই ফাইলে ব্যবহৃত named argument
-  // 10. elevation: এই ফাইলে ব্যবহৃত named argument
-  // 11. shape: এই ফাইলে ব্যবহৃত named argument
-  // 12. borderRadius: এই ফাইলে ব্যবহৃত named argument
-  // 13. mainAxisSize: এই ফাইলে ব্যবহৃত named argument
-  // 14. onPressed: এই ফাইলে ব্যবহৃত named argument
+📌 ElevatedButtonThemeData কী?
+   - Descendant ElevatedButton widgets-এর default ButtonStyle ধারণকারী immutable configuration।
+   - ThemeData.elevatedButtonTheme অথবা ElevatedButtonTheme widget-এর মাধ্যমে provide হয়।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Relationship:
+   - ElevatedButtonThemeData: theme configuration object।
+   - ElevatedButtonTheme: InheritedTheme widget।
+   - ElevatedButton: interactive button widget।
+   - ButtonStyle: button states অনুযায়ী visual properties resolve করে।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – ELEVATEDBTNTHEME
-================================================================================
+📌 Important:
+   1. ElevatedButtonThemeData-এর প্রধান property style।
+   2. style null হলে ElevatedButton framework/ThemeData defaults ব্যবহার করে।
+   3. ElevatedButton.styleFrom() সহজে ButtonStyle তৈরি করে।
+   4. ButtonStyle-এর properties WidgetStateProperty হতে পারে।
+   5. Disabled/hovered/focused/pressed states-এর জন্য state-based style configure করা যায়।
+   6. ElevatedButton onPressed null হলে disabled হয়।
 
-ElevatedBtnTheme:
-  // এই ফাইলে শনাক্ত companion/configuration type: ElevatedBtnTheme
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - ElevatedButtonThemeData ও ElevatedButtonTheme-এর পার্থক্য বোঝা।
+   - ThemeData.elevatedButtonTheme configure করা।
+   - ButtonStyle ও styleFrom() ব্যবহার করা।
+   - WidgetState-based button appearance বোঝা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – ELEVATEDBUTTONTHEMEDATA
 ================================================================================
 
-📌 A. Basic use
-   - `ElevatedBtnTheme`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Constructor:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, data` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+const ElevatedButtonThemeData({
+  ButtonStyle? style,
+})
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. style → ButtonStyle?
+   - Default null।
+   - Descendant ElevatedButton-এর default visual style।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+📌 Method:
 
-📌 G. Important Related Widgets / APIs:
-   - ElevatedBtnTheme, ElevatedBtnTheme, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+copyWith({ButtonStyle? style}) → ElevatedButtonThemeData
+   - নতুন style দিয়ে copy তৈরি করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে ElevatedBtnTheme-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+📌 Static method:
+
+ElevatedButtonThemeData.lerp(
+  ElevatedButtonThemeData? a,
+  ElevatedButtonThemeData? b,
+  double t,
+) → ElevatedButtonThemeData?
+   - দুইটি theme data-এর মধ্যে interpolation করে।
+
+================================================================================
+🇧🇩 4.1 ELEVATEDBUTTONTHEME – INHERITED WIDGET API
+================================================================================
+
+📌 Constructor:
+
+const ElevatedButtonTheme({
+  Key? key,
+  required ElevatedButtonThemeData data,
+  required Widget child,
+})
+
+1. data → ElevatedButtonThemeData
+   - Required।
+   - Descendant ElevatedButton-এর style configuration।
+
+2. child → Widget
+   - Required।
+   - যে subtree theme inherit করবে।
+
+📌 Static method:
+
+ElevatedButtonTheme.of(BuildContext context) → ElevatedButtonThemeData
+   - Nearest ElevatedButtonTheme ancestor-এর data ফেরত দেয়।
+
+================================================================================
+🇧🇩 4.2 ELEVATEDBUTTON – IMPORTANT CONSTRUCTOR PARAMETERS
+================================================================================
+
+ElevatedButton({
+  Key? key,
+  required Widget? child,
+  required VoidCallback? onPressed,
+  VoidCallback? onLongPress,
+  ValueChanged<bool>? onHover,
+  ValueChanged<bool>? onFocusChange,
+  ButtonStyle? style,
+  FocusNode? focusNode,
+  bool autofocus = false,
+  Clip clipBehavior = Clip.none,
+  WidgetStatesController? statesController,
+})
+
+1. child → Widget?
+   - Button content।
+
+2. onPressed → VoidCallback?
+   - Required parameter; null হলে disabled।
+
+3. onLongPress → VoidCallback?
+   - Long-press callback।
+
+4. onHover → ValueChanged<bool>?
+   - Hover state callback।
+
+5. onFocusChange → ValueChanged<bool>?
+   - Focus state callback।
+
+6. style → ButtonStyle?
+   - Local style; theme style override করে।
+
+7. focusNode → FocusNode?
+   - Keyboard focus node।
+
+8. autofocus → bool
+   - Default false।
+
+9. clipBehavior → Clip
+   - Default Clip.none।
+
+10. statesController → WidgetStatesController?
+    - Button states externally observe/control করার controller।
+
+================================================================================
+🇧🇩 4.3 ELEVATEDBUTTON.STYLEFROM – COMMON PARAMETERS
+================================================================================
+
+ElevatedButton.styleFrom({
+  Color? foregroundColor,
+  Color? backgroundColor,
+  Color? disabledForegroundColor,
+  Color? disabledBackgroundColor,
+  Color? shadowColor,
+  Color? surfaceTintColor,
+  double? elevation,
+  TextStyle? textStyle,
+  EdgeInsetsGeometry? padding,
+  Size? minimumSize,
+  Size? fixedSize,
+  Size? maximumSize,
+  BorderSide? side,
+  OutlinedBorder? shape,
+  MouseCursor? enabledMouseCursor,
+  MouseCursor? disabledMouseCursor,
+  VisualDensity? visualDensity,
+  MaterialTapTargetSize? tapTargetSize,
+  Duration? animationDuration,
+  bool? enableFeedback,
+  AlignmentGeometry? alignment,
+  InteractiveInkFeatureFactory? splashFactory,
+})
+
+📌 styleFrom() একটি helper; ButtonStyle object ফেরত দেয়।
+
+================================================================================
+🇧🇩 4.4 BUTTONSTYLE – IMPORTANT PROPERTIES
+================================================================================
+
+1. foregroundColor → WidgetStateProperty<Color?>?
+2. backgroundColor → WidgetStateProperty<Color?>?
+3. overlayColor → WidgetStateProperty<Color?>?
+4. shadowColor → WidgetStateProperty<Color?>?
+5. surfaceTintColor → WidgetStateProperty<Color?>?
+6. elevation → WidgetStateProperty<double?>?
+7. textStyle → WidgetStateProperty<TextStyle?>?
+8. padding → WidgetStateProperty<EdgeInsetsGeometry?>?
+9. minimumSize → WidgetStateProperty<Size?>?
+10. fixedSize → WidgetStateProperty<Size?>?
+11. maximumSize → WidgetStateProperty<Size?>?
+12. side → WidgetStateProperty<BorderSide?>?
+13. shape → WidgetStateProperty<OutlinedBorder?>?
+14. mouseCursor → WidgetStateProperty<MouseCursor?>?
+15. visualDensity → VisualDensity?
+16. tapTargetSize → MaterialTapTargetSize?
+17. animationDuration → Duration?
+18. enableFeedback → bool?
+19. alignment → AlignmentGeometry?
+20. splashFactory → InteractiveInkFeatureFactory?
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. ElevatedButton
+   - Raised Material action button।
+
+2. ElevatedButtonTheme
+   - Theme data descendant buttons-এ provide করে।
+
+3. ElevatedButtonThemeData
+   - ButtonStyle theme configuration।
+
+4. ButtonStyle
+   - State-based button appearance।
+
+5. ButtonStyleButton
+   - Material button family base implementation।
+
+6. WidgetStateProperty
+   - Widget states অনুযায়ী style value resolve করে।
+
+7. WidgetStatesController
+   - Button state externally manage/observe করে।
+
+8. FocusNode
+   - Keyboard focus management।
+
+9. OutlinedBorder
+   - Button shape।
+
+10. MaterialTapTargetSize
+    - Minimum interaction target sizing behavior।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Global button theme
+
+ThemeData(
+  elevatedButtonTheme: ElevatedButtonThemeData(
+    style: ElevatedButton.styleFrom(
+      backgroundColor: Colors.teal,
+      foregroundColor: Colors.white,
+    ),
+  ),
+);
+
+📌 B. Local button style
+
+ElevatedButton(
+  style: ElevatedButton.styleFrom(
+    padding: const EdgeInsets.all(20),
+    shape: const StadiumBorder(),
+  ),
+  onPressed: () {},
+  child: const Text('Local style'),
+);
+
+📌 C. State-based ButtonStyle
+
+ButtonStyle(
+  backgroundColor: WidgetStateProperty.resolveWith((states) {
+    if (states.contains(WidgetState.disabled)) return Colors.grey;
+    if (states.contains(WidgetState.pressed)) return Colors.teal.shade900;
+    return Colors.teal;
+  }),
+);
+
+📌 D. Local ElevatedButtonTheme
+
+ElevatedButtonTheme(
+  data: ElevatedButtonThemeData(
+    style: ElevatedButton.styleFrom(backgroundColor: Colors.teal),
+  ),
+  child: const MyButtonGroup(),
+);
+
+📌 E. Disabled state
+   - onPressed: null দিয়ে disabled style observe করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- ElevatedButton
+- ElevatedButtonTheme
+- ElevatedButtonThemeData
+- ButtonStyle
+- ButtonStyleButton
+- WidgetState
+- WidgetStateProperty
+- WidgetStatesController
+- FocusNode
+- OutlinedBorder
+- MaterialTapTargetSize
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and inspect themed buttons.
+2. Change backgroundColor and foregroundColor.
+3. Change padding and elevation.
+4. Use a StadiumBorder shape.
+5. Create disabled button styling.
+6. Use WidgetStateProperty for pressed/disabled colors.
+7. Create a local ElevatedButtonTheme.
+8. Override theme style on one button.
+9. Test keyboard focus and hover.
+10. Build a reusable button theme for an application.
 
 ================================================================================
 */
