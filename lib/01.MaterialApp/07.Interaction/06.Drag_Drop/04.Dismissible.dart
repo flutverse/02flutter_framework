@@ -1,169 +1,136 @@
-// File: 04.Dismissible.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const DismissibleLessonApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class DismissibleLessonApp extends StatelessWidget {
+  const DismissibleLessonApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('04.Dismissible Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Dismissible(
-          key: const ValueKey('item'),
-          direction: DismissDirection.horizontal,
-          onDismissed: (direction) {},
-          background: Container(color: Colors.red),
-          child: const ListTile(title: Text('Swipe to dismiss')),
+  Widget build(BuildContext context) => const MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: DismissibleLessonPage(),
+      );
+}
+
+class DismissibleLessonPage extends StatefulWidget {
+  const DismissibleLessonPage({super.key});
+
+  @override
+  State<DismissibleLessonPage> createState() => _DismissibleLessonPageState();
+}
+
+class _DismissibleLessonPageState extends State<DismissibleLessonPage> {
+  final List<String> _items = ['Study notes', 'Job circular', 'Lab resource'];
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: const Text('Dismissible')),
+        body: ListView(
+          children: _items.map((item) {
+            return Dismissible(
+              key: ValueKey(item),
+              direction: DismissDirection.horizontal,
+              background: Container(
+                color: Colors.teal,
+                alignment: Alignment.centerLeft,
+                padding: const EdgeInsets.only(left: 20),
+                child: const Icon(Icons.archive, color: Colors.white),
+              ),
+              secondaryBackground: Container(
+                color: Colors.red,
+                alignment: Alignment.centerRight,
+                padding: const EdgeInsets.only(right: 20),
+                child: const Icon(Icons.delete, color: Colors.white),
+              ),
+              onDismissed: (direction) {
+                setState(() => _items.remove(item));
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('$item dismissed')),
+                );
+              },
+              child: ListTile(title: Text(item)),
+            );
+          }).toList(),
         ),
-      ),
-    ),
-  );
+      );
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Dismissible)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Dismissible ]
-
-📌 Dismissible-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - swipe gesture দিয়ে item dismiss করা।
-2. প্যারামিটার ম্যাপিং:
-   - event, callback, focus, gesture, action এবং accessibility parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Dismissible)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Dismissible ]
-
-📌 Dismissible-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Dismissible কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `key`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `direction`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onDismissed`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `background`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Dismissible-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+List item swipe করলে Dismissible animation শেষে item list থেকে remove হয়।
+Unique ValueKey প্রতিটি item identify করে।
 
 ================================================================================
-🇧🇩 3. DISMISSIBLE – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-
-Dismissible:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. key: এই ফাইলে ব্যবহৃত named argument
-  // 6. direction: এই ফাইলে ব্যবহৃত named argument
-  // 7. onDismissed: এই ফাইলে ব্যবহৃত named argument
-  // 8. background: এই ফাইলে ব্যবহৃত named argument
-  // 9. color: এই ফাইলে ব্যবহৃত named argument
-  // 10. Widget: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+1. key প্রতিটি Dismissible-এর stable identity।
+2. direction কোন দিকে swipe allow হবে।
+3. background start-to-end swipe background।
+4. secondaryBackground end-to-start background।
+5. onDismissed animation শেষ হলে call হয়।
+6. Parent list থেকে dismissed item remove করা জরুরি।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – DISMISSIBLE
 ================================================================================
-
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+Dismissible swipe gesture দিয়ে child widget dismiss করে। এটি list item delete,
+archive বা remove action-এ ব্যবহার হয়। Dismiss animation শেষে parent data source
+থেকে item remove না করলে একই key-এর widget পুনরায় build হয়ে error হতে পারে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE
 ================================================================================
+Dismissible({
+  required Key key,
+  required Widget child,
+  Widget? background,
+  Widget? secondaryBackground,
+  ConfirmDismissCallback? confirmDismiss,
+  VoidCallback? onResize,
+  DismissDirectionCallback? onDismissed,
+  DismissDirection direction = DismissDirection.horizontal,
+  Duration resizeDuration = const Duration(milliseconds: 300),
+  Duration movementDuration = const Duration(milliseconds: 200),
+  double crossAxisEndOffset = 0.0,
+  DragStartBehavior dragStartBehavior = DragStartBehavior.start,
+  HitTestBehavior behavior = HitTestBehavior.opaque,
+})
 
-📌 A. Basic use
-   - `Dismissible`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+- DismissDirection: swipe direction enum।
+- ConfirmDismissCallback: dismiss allow/veto callback।
+- DismissUpdateDetails: drag progress details।
+- ListView: dismissible list layout।
+- ValueKey: stable item identity।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, key` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 6. EXTRA LEARNING
+================================================================================
+- confirmDismiss দিয়ে confirmation dialog দেখাও।
+- DismissDirection.endToStart দিয়ে single direction allow করো।
+- resizeDuration null করে resize animation compare করো।
+- Undo action দিয়ে item restore করো।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES
+================================================================================
+- Dismissible
+- DismissDirection
+- DismissUpdateDetails
+- ConfirmDismissCallback
+- ListView
+- ValueKey
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
-
-📌 G. Important Related Widgets / APIs:
-   - Dismissible, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
-
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Dismissible-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
-
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+1. List item swipe করে remove করো।
+2. confirmDismiss dialog যোগ করো।
+3. Archive ও Delete direction আলাদা করো।
+4. Undo SnackBar action যোগ করো।
 ================================================================================
 */
