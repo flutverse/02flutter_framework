@@ -44,7 +44,7 @@ class _OpacityPracticePageState extends State<OpacityPracticePage> {
               child: Container(
                 width: 220,
                 height: 120,
-                color: Colors.deepPurple,
+                color: Colors.teal,
                 alignment: Alignment.center,
                 child: const Text(
                   'Opacity',
@@ -251,7 +251,7 @@ AnimatedOpacity(
 📌 E. Single color transparency
 
 Container(
-  color: Colors.deepPurple.withValues(alpha: 0.4),
+  color: Colors.teal.withValues(alpha: 0.4),
 );
 
 📌 F. Performance
