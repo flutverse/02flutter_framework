@@ -90,8 +90,8 @@ class _IgnorePointerPageState extends State<IgnorePointerPage> {
    4. ignoring false হলে child স্বাভাবিকভাবে pointer event পায়।
    5. Default semantics behavior pointer-related semantic actions বাদ দেয়; অন্য
       semantic information বজায় থাকতে পারে।
-   6. ignoringSemantics parameter deprecated; নতুন code-এ ExcludeSemantics
-      দিয়ে semantics আলাদাভাবে নিয়ন্ত্রণ করো।
+   6. ignoringSemantics পুরোনো deprecated parameter; Flutter 3.50 থেকে এটি
+      সরানো হয়েছে। Semantics পুরোপুরি বাদ দিতে ExcludeSemantics ব্যবহার করো।
 
 📌 IgnorePointer ও AbsorbPointer:
    - IgnorePointer hit test-এ false ফেরত দিয়ে pointer event নিজের child-এর জন্য
@@ -112,7 +112,6 @@ class _IgnorePointerPageState extends State<IgnorePointerPage> {
 IgnorePointer({
   Key? key,
   bool ignoring = true,
-  @Deprecated('Use ExcludeSemantics instead.') bool? ignoringSemantics,
   Widget? child,
 })
 
@@ -127,12 +126,6 @@ IgnorePointer({
    - Type: bool
    - Default: true
    - true হলে child subtree pointer hit testing ignore করে।
-
-3. ignoringSemantics
-   - Type: bool?
-   - Deprecated: true
-   - পুরোনো semantics behavior নিয়ন্ত্রণ করত।
-   - নতুন code-এ semantics প্রয়োজন অনুযায়ী ExcludeSemantics ব্যবহার করো।
 
 4. child
    - Type: Widget?
@@ -170,8 +163,8 @@ AbsorbPointer({
 4. GestureDetector
    - Tap, drag ও অন্যান্য gesture recognize করে।
 
-5. IgnoreFocus
-   - Focus traversal ও focus interaction নিয়ন্ত্রণ করে।
+5. ExcludeFocus
+   - Child subtree-কে focus tree থেকে বাদ দেয়।
 
 6. Visibility
    - Child show/hide করে; pointer handling-এর চেয়ে broader behavior।
