@@ -73,18 +73,14 @@ X icon দেখায়। সাধারণত modal বা temporary page/surf
 CloseButton({
   Key? key,
   Color? color,
-  double? iconSize,
+  ButtonStyle? style,
   VoidCallback? onPressed,
-  MouseCursor? mouseCursor,
-  String? tooltip,
-  bool? enableFeedback,
 })
 
-- color: icon color।
-- iconSize: icon size।
-- onPressed: custom close callback; null হলে default maybePop।
-- tooltip: accessibility/hover label।
-- enableFeedback: interaction feedback।
+- color: icon-এর color; Material 3-এ style-এর iconColor প্রাধান্য পেতে পারে।
+- style: IconButton-এর ButtonStyle; icon button-এর visual/state style।
+- onPressed: custom close callback; null হলে Navigator.maybePop(context) চলে।
+- key: widget identity key।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
