@@ -5,7 +5,9 @@ class AlertDialogApp extends StatelessWidget {
   const AlertDialogApp({super.key});
   @override
   Widget build(BuildContext context) => const CupertinoApp(
-    debugShowCheckedModeBanner: false, home: AlertDialogPage());
+    debugShowCheckedModeBanner: false,
+    theme: const CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
+    home: AlertDialogPage());
 }
 class AlertDialogPage extends StatelessWidget {
   const AlertDialogPage({super.key});
