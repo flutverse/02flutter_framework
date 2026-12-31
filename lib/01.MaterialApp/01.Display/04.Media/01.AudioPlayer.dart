@@ -12,7 +12,12 @@ import 'package:audioplayers/audioplayers.dart';
 // Therefore use AssetSource('audio/sample.mp3') below.
 
 void main() {
-  runApp(const MaterialApp(home: AudioPage()));
+  runApp(
+    MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
+      home: const AudioPage(),
+    ),
+  );
 }
 
 /*
