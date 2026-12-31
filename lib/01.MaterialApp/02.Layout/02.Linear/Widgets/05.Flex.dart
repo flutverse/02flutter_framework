@@ -27,19 +27,19 @@ class FlexPracticeApp extends StatelessWidget {
               Container(
                 width: 70,
                 height: 70,
-                color: Colors.red,
+                color: Colors.teal,
                 child: const Center(child: Text('One')),
               ),
               Container(
                 width: 70,
                 height: 70,
-                color: Colors.green,
+                color: Colors.teal.shade300,
                 child: const Center(child: Text('Two')),
               ),
               Container(
                 width: 70,
                 height: 70,
-                color: Colors.blue,
+                color: Colors.teal.shade700,
                 child: const Center(child: Text('Three')),
               ),
             ],
@@ -283,9 +283,9 @@ Flex(
   direction: Axis.horizontal,
   crossAxisAlignment: CrossAxisAlignment.start,
   children: [
-    Container(width: 60, height: 60, color: Colors.red),
-    Container(width: 60, height: 100, color: Colors.green),
-    Container(width: 60, height: 80, color: Colors.blue),
+    Container(width: 60, height: 60, color: Colors.teal),
+    Container(width: 60, height: 100, color: Colors.teal.shade300),
+    Container(width: 60, height: 80, color: Colors.teal.shade700),
   ],
 );
 
@@ -296,11 +296,11 @@ Flex(
   children: [
     Expanded(
       flex: 1,
-      child: Container(height: 80, color: Colors.red),
+      child: Container(height: 80, color: Colors.teal),
     ),
     Expanded(
       flex: 2,
-      child: Container(height: 80, color: Colors.green),
+      child: Container(height: 80, color: Colors.teal.shade300),
     ),
   ],
 );
