@@ -122,7 +122,7 @@ class _NavigationDrawerPracticePageState
    - Drawer-এর মতো Scaffold.drawer-এ ব্যবহার করা যায়।
 
 📌 Widget type:
-   - NavigationDrawer একটি StatelessWidget।
+   - NavigationDrawer একটি StatefulWidget; destination selection parent-এর selectedIndex দিয়ে controlled হয়।
    - selectedIndex parent থেকে controlled হয়।
    - এটি NavigationDrawerDestination widgets-এর selected state নিজে manage করে না;
      parent callback-এর মাধ্যমে index update করে।
