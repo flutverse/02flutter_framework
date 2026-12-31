@@ -11,13 +11,13 @@ class RootApp extends StatelessWidget {
     home: Scaffold(
       appBar: AppBar(
         title: const Text('02.InkWell Practice'),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: Colors.teal,
         foregroundColor: Colors.white,
       ),
       body: Center(
         child: Material(
           child: InkWell(
-            onTap: () {},
+            onTap: () => debugPrint('InkWell tapped'),
             borderRadius: BorderRadius.circular(16),
             child: const Padding(
               padding: EdgeInsets.all(28),
