@@ -90,7 +90,7 @@ Shortcuts({
   Key? key,
   required Map<ShortcutActivator, Intent> shortcuts,
   required Widget child,
-  bool debugLabel = false,
+  String? debugLabel,
   bool includeSemantics = true,
 })
 
