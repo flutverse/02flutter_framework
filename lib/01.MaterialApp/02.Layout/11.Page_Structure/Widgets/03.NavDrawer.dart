@@ -1,161 +1,454 @@
-// File: 03.NavDrawer.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const NavigationDrawerPracticeApp());
+
+class NavigationDrawerPracticeApp extends StatelessWidget {
+  const NavigationDrawerPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('03.NavDrawer Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Drawer(
-          child: ListView(
-            children: const [
-              DrawerHeader(child: Text("Menu")),
-              ListTile(title: Text("Home")),
-            ],
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(useMaterial3: true),
+      home: const NavigationDrawerPracticePage(),
+    );
+  }
+}
+
+class NavigationDrawerPracticePage extends StatefulWidget {
+  const NavigationDrawerPracticePage({super.key});
+
+  @override
+  State<NavigationDrawerPracticePage> createState() =>
+      _NavigationDrawerPracticePageState();
+}
+
+class _NavigationDrawerPracticePageState
+    extends State<NavigationDrawerPracticePage> {
+  int _selectedIndex = 0;
+
+  static const List<String> _pageTitles = [
+    'Overview',
+    'Study',
+    'Resources',
+    'Profile',
+  ];
+
+  void _onDestinationSelected(int index) {
+    setState(() => _selectedIndex = index);
+    Navigator.pop(context);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('NavigationDrawer Practice')),
+      drawer: NavigationDrawer(
+        selectedIndex: _selectedIndex,
+        onDestinationSelected: _onDestinationSelected,
+        header: const Padding(
+          padding: EdgeInsets.fromLTRB(28, 24, 16, 12),
+          child: Text(
+            'Application Menu',
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
         ),
+        children: const [
+          NavigationDrawerDestination(
+            icon: Icon(Icons.dashboard_outlined),
+            selectedIcon: Icon(Icons.dashboard),
+            label: Text('Overview'),
+          ),
+          NavigationDrawerDestination(
+            icon: Icon(Icons.school_outlined),
+            selectedIcon: Icon(Icons.school),
+            label: Text('Study'),
+          ),
+          NavigationDrawerDestination(
+            icon: Icon(Icons.folder_outlined),
+            selectedIcon: Icon(Icons.folder),
+            label: Text('Resources'),
+          ),
+          Divider(indent: 28, endIndent: 28),
+          Padding(
+            padding: EdgeInsets.fromLTRB(28, 12, 16, 8),
+            child: Text('Account'),
+          ),
+          NavigationDrawerDestination(
+            icon: Icon(Icons.person_outline),
+            selectedIcon: Icon(Icons.person),
+            label: Text('Profile'),
+          ),
+        ],
       ),
-    ),
-  );
+      body: Center(
+        child: Text(
+          'Current page: ${_pageTitles[_selectedIndex]}',
+          style: const TextStyle(fontSize: 20),
+        ),
+      ),
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Drawer)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Drawer ]
-
-📌 Drawer-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - side navigation drawer তৈরি করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর layout, sizing, direction, child এবং callback parameter-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: NavDrawer)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 NavDrawer ]
-
-📌 NavDrawer-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - NavDrawer কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - NavDrawer-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. NavigationDrawerPracticePage selected destination index State-এ রাখে।
+2. Scaffold.drawer-এ NavigationDrawer দেওয়া হয়েছে।
+3. header drawer-এর উপরের heading area তৈরি করে।
+4. children list-এ NavigationDrawerDestination এবং custom Divider/Padding রাখা হয়েছে।
+5. selectedIndex current selected destination নির্ধারণ করে।
+6. onDestinationSelected selected destination-এর index ফেরত দেয়।
+7. _onDestinationSelected setState() দিয়ে index update করে এবং Navigator.pop()
+   দিয়ে drawer বন্ধ করে।
+8. AppBar Scaffold.drawer উপস্থিতি দেখে automatically menu button যোগ করে।
 
 ================================================================================
-🇧🇩 3. NAVDRAWER – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – NAVIGATIONDRAWER
 ================================================================================
 
-NavDrawer:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 NavigationDrawer-এর কাজ:
+   - Material 3 navigation drawer তৈরি করে।
+   - Primary application destinations এবং custom section headings/dividers দেখায়।
+   - Drawer-এর মতো Scaffold.drawer-এ ব্যবহার করা যায়।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Widget type:
+   - NavigationDrawer একটি StatelessWidget।
+   - selectedIndex parent থেকে controlled হয়।
+   - এটি NavigationDrawerDestination widgets-এর selected state নিজে manage করে না;
+     parent callback-এর মাধ্যমে index update করে।
+
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. children required।
+   2. children list-এ NavigationDrawerDestination ও custom widgets থাকতে পারে।
+   3. selectedIndex default 0।
+   4. selectedIndex null হলে কোনো destination selected থাকে না।
+   5. onDestinationSelected selected destination-এর group index ফেরত দেয়।
+   6. header drawer-এর উপরে এবং footer drawer-এর নিচে থাকে।
+   7. indicatorColor ও indicatorShape selected destination indicator configure করে।
+   8. tilePadding destination tile-এর horizontal padding নির্ধারণ করে।
+   9. Scaffold.drawer-এ থাকলে AppBar automatically menu button দেখাতে পারে।
+
+📌 selectedIndex:
+   - এটি children list-এর raw index নয়; NavigationDrawerDestination group-এর index।
+   - Custom heading/Divider children selectedIndex গণনায় destination হিসেবে ধরা হয় না।
+
+📌 Drawer বনাম NavigationDrawer:
+   - Drawer: একটি child widget নেয়; সাধারণত ListView + DrawerHeader + ListTile।
+   - NavigationDrawer: children list নেয়; NavigationDrawerDestination-এর জন্য
+     built-in selected indicator ও destination selection behavior দেয়।
+   - Material 3 app-এর জন্য NavigationDrawer preferred।
+
+📌 শেখার লক্ষ্য:
+   - Material 3 NavigationDrawer তৈরি করা।
+   - NavigationDrawerDestination ব্যবহার করা।
+   - selectedIndex ও onDestinationSelected পরিচালনা করা।
+   - Custom header/footer/section content যোগ করা।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 4. MAIN API REFERENCE – NAVIGATIONDRAWER
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+const NavigationDrawer({
+  Key? key,
+  required List<Widget> children,
+  Widget? header,
+  Widget? footer,
+  Color? backgroundColor,
+  Color? shadowColor,
+  Color? surfaceTintColor,
+  double? elevation,
+  Color? indicatorColor,
+  ShapeBorder? indicatorShape,
+  ValueChanged<int>? onDestinationSelected,
+  int? selectedIndex = 0,
+  EdgeInsetsGeometry tilePadding =
+      const EdgeInsets.symmetric(horizontal: 12.0),
+})
+
+📌 Constructor Parameters:
+
+1. key → Key?
+   - Widget identity নির্ধারণ করে।
+
+2. children → List<Widget>
+   - Required।
+   - NavigationDrawer-এর content list।
+   - NavigationDrawerDestination ও custom widgets থাকতে পারে।
+
+3. header → Widget?
+   - Drawer-এর উপরের header content।
+
+4. footer → Widget?
+   - Drawer-এর নিচের footer content।
+
+5. backgroundColor → Color?
+   - Drawer Material background color।
+
+6. shadowColor → Color?
+   - Drawer shadow color।
+
+7. surfaceTintColor → Color?
+   - Material 3 surface tint color।
+
+8. elevation → double?
+   - Drawer Material elevation।
+
+9. indicatorColor → Color?
+   - Selected destination indicator color।
+
+10. indicatorShape → ShapeBorder?
+    - Selected destination indicator shape।
+
+11. onDestinationSelected → ValueChanged<int>?
+    - Destination select হলে destination group-এর index callback।
+
+12. selectedIndex → int?
+    - Default 0।
+    - Current selected destination index।
+    - null হলে কোনো destination selected নয়।
+
+13. tilePadding → EdgeInsetsGeometry
+    - Default EdgeInsets.symmetric(horizontal: 12.0)।
+    - Destination tile-এর padding।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 NAVIGATIONDRAWERDESTINATION – CONSTRUCTOR
 ================================================================================
 
-📌 A. Basic use
-   - `NavDrawer`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+const NavigationDrawerDestination({
+  Key? key,
+  Color? backgroundColor,
+  required Widget icon,
+  Widget? selectedIcon,
+  required Widget label,
+  bool enabled = true,
+})
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, Widget` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+📌 Constructor Parameters:
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. key → Key?
+   - Widget identity নির্ধারণ করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. backgroundColor → Color?
+   - Destination-এর background color।
 
-📌 G. Important Related Widgets / APIs:
-   - NavDrawer, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. icon → Widget
+   - Required।
+   - Unselected state-এর icon।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে NavDrawer-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+4. selectedIcon → Widget?
+   - Selected state-এর icon।
+   - null হলে icon-ই ব্যবহার হয়।
+
+5. label → Widget
+   - Required।
+   - Destination-এর text label।
+
+6. enabled → bool
+   - Default true।
+   - Destination select করা যাবে কি না।
+
+================================================================================
+🇧🇩 4.2 NAVIGATIONDRAWERTHEMEDATA – IMPORTANT CONFIGURATION
+================================================================================
+
+NavigationDrawerThemeData({
+  double? tileHeight,
+  Color? backgroundColor,
+  double? elevation,
+  Color? shadowColor,
+  Color? surfaceTintColor,
+  Color? indicatorColor,
+  ShapeBorder? indicatorShape,
+  Size? indicatorSize,
+  WidgetStateProperty<TextStyle?>? labelTextStyle,
+  WidgetStateProperty<IconThemeData?>? iconTheme,
+})
+
+📌 Important Properties:
+   - tileHeight: Destination tile height।
+   - backgroundColor: Drawer background।
+   - elevation: Drawer elevation।
+   - shadowColor: Shadow color।
+   - surfaceTintColor: Surface tint।
+   - indicatorColor: Selected indicator color।
+   - indicatorShape: Selected indicator shape।
+   - indicatorSize: Indicator size।
+   - labelTextStyle: Selected/unselected label style।
+   - iconTheme: Destination icon theme।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Scaffold.drawer
+   - NavigationDrawer-কে start-side drawer হিসেবে দেখায়।
+
+2. Drawer
+   - Material 2-style navigation panel।
+
+3. NavigationDrawerDestination
+   - NavigationDrawer-এর selectable destination item।
+
+4. NavigationDrawerTheme
+   - Descendant NavigationDrawer-এর theme দেয়।
+
+5. NavigationDrawerThemeData
+   - NavigationDrawer visual configuration ধারণ করে।
+
+6. DrawerHeader
+   - Drawer-এর header widget; সাধারণত Drawer-এর সঙ্গে ব্যবহার হয়।
+
+7. ListTile
+   - Drawer-এর custom navigation row তৈরি করতে পারে।
+
+8. NavigationRail
+   - Medium/large layout-এর জন্য side navigation component।
+
+9. NavigationBar
+   - Bottom navigation component।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Basic NavigationDrawer
+
+NavigationDrawer(
+  selectedIndex: selectedIndex,
+  onDestinationSelected: (index) {
+    setState(() => selectedIndex = index);
+  },
+  children: const [
+    NavigationDrawerDestination(
+      icon: Icon(Icons.home_outlined),
+      selectedIcon: Icon(Icons.home),
+      label: Text('Home'),
+    ),
+    NavigationDrawerDestination(
+      icon: Icon(Icons.settings_outlined),
+      selectedIcon: Icon(Icons.settings),
+      label: Text('Settings'),
+    ),
+  ],
+);
+
+📌 B. Add a header and footer
+
+NavigationDrawer(
+  header: const Padding(
+    padding: EdgeInsets.all(24),
+    child: Text('Application'),
+  ),
+  footer: const Padding(
+    padding: EdgeInsets.all(16),
+    child: Text('Version 1.0'),
+  ),
+  children: const [
+    NavigationDrawerDestination(
+      icon: Icon(Icons.home_outlined),
+      label: Text('Home'),
+    ),
+  ],
+);
+
+📌 C. Add a section heading and divider
+
+NavigationDrawer(
+  children: const [
+    Padding(
+      padding: EdgeInsets.all(16),
+      child: Text('MAIN MENU'),
+    ),
+    NavigationDrawerDestination(
+      icon: Icon(Icons.home_outlined),
+      label: Text('Home'),
+    ),
+    Divider(),
+    Padding(
+      padding: EdgeInsets.all(16),
+      child: Text('ACCOUNT'),
+    ),
+    NavigationDrawerDestination(
+      icon: Icon(Icons.person_outline),
+      label: Text('Profile'),
+    ),
+  ],
+);
+
+📌 D. Disable a destination
+
+const NavigationDrawerDestination(
+  icon: Icon(Icons.lock_outline),
+  label: Text('Restricted'),
+  enabled: false,
+);
+
+📌 E. Customize indicator
+
+NavigationDrawer(
+  indicatorColor: Colors.deepPurple.shade100,
+  indicatorShape: RoundedRectangleBorder(
+    borderRadius: BorderRadius.circular(12),
+  ),
+  children: const [
+    NavigationDrawerDestination(
+      icon: Icon(Icons.home_outlined),
+      label: Text('Home'),
+    ),
+  ],
+);
+
+📌 F. Theme-wide NavigationDrawer style
+
+ThemeData(
+  navigationDrawerTheme: const NavigationDrawerThemeData(
+    tileHeight: 56,
+    indicatorColor: Colors.teal,
+  ),
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- NavigationDrawer
+- NavigationDrawerDestination
+- NavigationDrawerTheme
+- NavigationDrawerThemeData
+- Drawer
+- DrawerTheme
+- DrawerThemeData
+- Scaffold
+- ListTile
+- NavigationRail
+- NavigationBar
+- ValueChanged<int>
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a NavigationDrawer with three destinations.
+2. Update selectedIndex from onDestinationSelected.
+3. Display the selected page in Scaffold.body.
+4. Add a header and footer.
+5. Add custom section headings and dividers.
+6. Compare selectedIcon and icon.
+7. Disable a destination using enabled false.
+8. Customize indicatorColor and indicatorShape.
+9. Configure NavigationDrawerThemeData.
+10. Compare NavigationDrawer with the older Drawer widget.
 
 ================================================================================
 */
