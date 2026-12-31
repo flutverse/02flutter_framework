@@ -16,19 +16,20 @@ class ImageFilterPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('ImageFilter Practice')),
         body: Stack(
           fit: StackFit.expand,
           children: [
-            const DecoratedBox(
+            DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
+                    Colors.teal.shade200,
                     Colors.teal,
-                    Colors.teal,
-                    Colors.teal,
+                    Colors.teal.shade900,
                   ],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
