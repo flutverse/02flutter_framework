@@ -1,135 +1,47 @@
-// File: 02.TabBar.dart
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const TabBarPracticeApp());
+
+class TabBarPracticeApp extends StatelessWidget {
+  const TabBarPracticeApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text('02.TabBar Practice'),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
-        ),
-        body: DefaultTabController(
-          length: 3,
-          initialIndex: 0,
-          child: Column(
+      home: DefaultTabController(
+        length: 3,
+        child: Scaffold(
+          appBar: AppBar(
+            title: const Text('TabBar Practice'),
+            bottom: TabBar(
+              tabs: const [
+                Tab(icon: Icon(Icons.home), text: 'Home'),
+                Tab(icon: Icon(Icons.person), text: 'Profile'),
+                Tab(icon: Icon(Icons.settings), text: 'Settings'),
+              ],
+              isScrollable: false,
+              indicatorColor: Colors.deepPurple,
+              indicatorWeight: 3,
+              indicatorSize: TabBarIndicatorSize.tab,
+              labelColor: Colors.deepPurple,
+              unselectedLabelColor: Colors.grey,
+              indicatorAnimation: TabIndicatorAnimation.linear,
+              dividerColor: Colors.transparent,
+            ),
+          ),
+          body: const TabBarView(
             children: [
-              TabBar(
-                // 🏷️ tabs: Tab widget list
-                // 🔹 Default: required
-                // 📋 All Options: List<Widget>
-                tabs: const [
-                  Tab(icon: Icon(Icons.home), text: "Home"),
-                  Tab(icon: Icon(Icons.person), text: "Profile"),
-                  Tab(icon: Icon(Icons.settings), text: "Settings"),
-                ],
-
-                // 🏷️ controller: tab controller (null হলে DefaultTabController থেকে নেয়)
-                // 🔹 Default: null
-                // 📋 All Options: TabController?
-                controller: null,
-
-                // 🏷️ isScrollable: scrollable কিনা
-                // 🔹 Default: false
-                // 📋 All Options: true, false
-                isScrollable: false,
-
-                // 🏷️ indicatorColor: indicator-এর color
-                // 🔹 Default: null (theme থেকে)
-                // 📋 All Options: Color?
-                indicatorColor: Colors.deepPurple,
-
-                // 🏷️ indicatorWeight: indicator-এর thickness
-                // 🔹 Default: 2.0
-                // 📋 All Options: double
-                indicatorWeight: 3.0,
-
-                // 🏷️ indicatorPadding: indicator-এর padding
-                // 🔹 Default: EdgeInsets.zero
-                // 📋 All Options: EdgeInsetsGeometry
-                indicatorPadding: const EdgeInsets.symmetric(horizontal: 8),
-
-                // 🏷️ indicator: custom indicator decoration
-                // 🔹 Default: null
-                // 📋 All Options: Decoration?
-                indicator: null,
-
-                // 🏷️ indicatorSize: indicator size mode
-                // 🔹 Default: TabBarIndicatorSize.tab
-                // 📋 All Options: TabBarIndicatorSize.tab, TabBarIndicatorSize.label
-                indicatorSize: TabBarIndicatorSize.tab,
-
-                // 🏷️ labelColor: selected tab label color
-                // 🔹 Default: null
-                // 📋 All Options: Color?
-                labelColor: Colors.deepPurple,
-
-                // 🏷️ unselectedLabelColor: unselected tab color
-                // 🔹 Default: null
-                // 📋 All Options: Color?
-                unselectedLabelColor: Colors.grey,
-
-                // 🏷️ labelStyle: selected label style
-                // 🔹 Default: null
-                // 📋 All Options: TextStyle?
-                labelStyle: const TextStyle(fontWeight: FontWeight.bold),
-
-                // 🏷️ unselectedLabelStyle: unselected label style
-                // 🔹 Default: null
-                // 📋 All Options: TextStyle?
-                unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.normal),
-
-                // 🏷️ labelPadding: প্রতিটি tab-এর padding
-                // 🔹 Default: null
-                // 📋 All Options: EdgeInsetsGeometry?
-                labelPadding: const EdgeInsets.symmetric(horizontal: 16),
-
-                // 🏷️ mouseCursor: mouse cursor
-                // 🔹 Default: null
-                // 📋 All Options: MouseCursor?
-                mouseCursor: null,
-
-                // 🏷️ enableFeedback: tap feedback
-                // 🔹 Default: null
-                // 📋 All Options: bool?
-                enableFeedback: true,
-
-                // 🏷️ onTap: tab tap callback
-                // 🔹 Default: null
-                // 📋 All Options: ValueChanged<int>?
-                onTap: (index) {},
-
-                // 🏷️ splashFactory: splash effect factory
-                // 🔹 Default: null
-                // 📋 All Options: InteractiveInkFeatureFactory?
-                splashFactory: null,
-
-                // 🏷️ indicatorAnimation: indicator animation type
-                // 🔹 Default: TabIndicatorAnimation.normal
-                // 📋 All Options: TabIndicatorAnimation.normal, TabIndicatorAnimation.decelerate, TabIndicatorAnimation.elastic
-                indicatorAnimation: TabIndicatorAnimation.linear,
-
-                // 🏷️ dividerColor: tab bar divider color
-                // 🔹 Default: null
-                // 📋 All Options: Color?
-                dividerColor: Colors.transparent,
-              ),
-              const Expanded(
-                child: TabBarView(
-                  children: [
-                    Center(child: Text("Home")),
-                    Center(child: Text("Profile")),
-                    Center(child: Text("Settings")),
-                  ],
-                ),
-              ),
+              Center(child: Text('Home page')),
+              Center(child: Text('Profile page')),
+              Center(child: Text('Settings page')),
             ],
           ),
         ),
@@ -140,203 +52,375 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: TabBar)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ DefaultTabController ➔ Column ➔ [ 🎯 TabBar ]
 
-📌 TabBar-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - এক সারি tab button তৈরি করা যেখানে ক্লিক করলে TabBarView-এর
-     সংশ্লিষ্ট content দেখায়। indicator দিয়ে selected tab বোঝায়।
-
-2. প্যারামিটার ম্যাপিং:
-   - tabs, controller, isScrollable, indicatorColor, indicatorWeight, indicatorPadding,
-     indicator, indicatorSize, labelColor, unselectedLabelColor, labelStyle,
-     unselectedLabelStyle, labelPadding, mouseCursor, enableFeedback, onTap,
-     splashFactory, indicatorAnimation, dividerColor
+1. DefaultTabController length: 3 তিনটি tab-এর shared controller সরবরাহ করে।
+2. Scaffold-এর AppBar.bottom-এ TabBar রাখা হয়েছে।
+3. tabs list-এ তিনটি Tab widget রয়েছে।
+4. isScrollable: false হলে tabs available width ভাগ করে নেয়।
+5. indicatorColor ও indicatorWeight selected tab indicator-এর appearance নির্ধারণ করে।
+6. labelColor ও unselectedLabelColor selected/unselected label color নির্ধারণ করে।
+7. TabBarView-এর children list-এ একই সংখ্যক page রয়েছে।
+8. TabBar ও TabBarView একই DefaultTabController ব্যবহার করে।
 
 ================================================================================
-Section 3: TabBar – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – TABBAR
 ================================================================================
+
+📌 TabBar-এর কাজ:
+   - Material Design tab navigation controls-এর row তৈরি করে।
+   - Selected tab indicator, label style, scrollability ও interaction নিয়ন্ত্রণ করে।
+   - সাধারণত AppBar.bottom-এ এবং TabBarView-এর সঙ্গে ব্যবহার হয়।
+
+📌 Widget type:
+   - TabBar একটি StatefulWidget।
+   - এটি PreferredSizeWidget implement করে।
+   - এটি Material ancestor প্রয়োজন।
+
+📌 Controller:
+   1. controller দিলে সেটি selection/animation state পরিচালনা করে।
+   2. controller null হলে DefaultTabController ancestor থাকতে হবে।
+   3. TabController.length, TabBar.tabs.length ও TabBarView.children.length match করতে হবে।
+
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. tabs required।
+   2. isScrollable default false।
+   3. indicatorWeight default 2.0।
+   4. indicatorPadding default EdgeInsets.zero।
+   5. indicatorSize null হলে theme/default behavior ব্যবহার হয়।
+   6. indicator null হলে underline-style indicator ব্যবহার হয়।
+   7. indicator দেওয়া থাকলে indicatorColor ও indicatorWeight কার্যকর হয় না।
+   8. indicatorAnimation null হলে theme বা indicatorSize অনুযায়ী linear/elastic behavior হয়।
+   9. dividerColor ও dividerHeight tab bar-এর নিচের divider নিয়ন্ত্রণ করে।
+   10. onTap tab index callback দেয়; এটি নিজে TabController-এর selected state replace করে না।
+   11. scrollController scrollable TabBar-এর tab strip position control করতে পারে।
+
+📌 শেখার লক্ষ্য:
+   - TabBar ও TabBarView synchronize করা।
+   - Indicator ও label styling করা।
+   - Scrollable/non-scrollable tab layout তৈরি করা।
+   - Material 3 primary ও secondary TabBar বোঝা।
+
+================================================================================
+🇧🇩 4. MAIN API REFERENCE – TABBAR
+================================================================================
+
 TabBar({
   Key? key,
   required List<Widget> tabs,
   TabController? controller,
+  TabBarScrollController? scrollController,
   bool isScrollable = false,
+  EdgeInsetsGeometry? padding,
   Color? indicatorColor,
+  bool automaticIndicatorColorAdjustment = true,
   double indicatorWeight = 2.0,
   EdgeInsetsGeometry indicatorPadding = EdgeInsets.zero,
   Decoration? indicator,
-  TabBarIndicatorSize indicatorSize = TabBarIndicatorSize.tab,
+  TabBarIndicatorSize? indicatorSize,
+  Color? dividerColor,
+  double? dividerHeight,
   Color? labelColor,
-  Color? unselectedLabelColor,
   TextStyle? labelStyle,
-  TextStyle? unselectedLabelStyle,
   EdgeInsetsGeometry? labelPadding,
+  Color? unselectedLabelColor,
+  TextStyle? unselectedLabelStyle,
+  DragStartBehavior dragStartBehavior = DragStartBehavior.start,
+  WidgetStateProperty<Color?>? overlayColor,
   MouseCursor? mouseCursor,
   bool? enableFeedback,
   ValueChanged<int>? onTap,
+  TabValueChanged<bool>? onHover,
+  TabValueChanged<bool>? onFocusChange,
+  ScrollPhysics? physics,
   InteractiveInkFeatureFactory? splashFactory,
-  TabIndicatorAnimation indicatorAnimation = TabIndicatorAnimation.normal,
-  Color? dividerColor,
+  BorderRadius? splashBorderRadius,
+  TabAlignment? tabAlignment,
+  TextScaler? textScaler,
+  TabIndicatorAnimation? indicatorAnimation,
 })
 
-Section 4: TabController – ALL MAIN PROPERTIES WITH DEFAULT VALUES
-================================================================================
-TabController({
-  required int length,
-  required TickerProvider vsync,
-  int initialIndex = 0,
-  Duration animationDuration = const Duration(milliseconds: 300),
-})
-TabController.length, .index, .indexIsChanging, .previousIndex, .offset,
-.animateTo(index), .addListener(), .removeListener(), .dispose()
+📌 Constructor Parameters:
 
-Section 5: EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-Snippets:
-  TabBar(
-    isScrollable: true,
-    tabs: [Tab(text: "A"), Tab(text: "B")],
-  )
+1. key → Key?
+   - Widget identity নির্ধারণ করে।
 
-Related widgets: Tab, TabBarView, DefaultTabController, TabController
+2. tabs → List<Widget>
+   - Required।
+   - TabBar-এর tab widgets-এর list।
 
-Practice tasks:
-  1. Scrollable TabBar তৈরি করুন।
-  2. indicatorSize.label ব্যবহার করুন।
-================================================================================
-*/
+3. controller → TabController?
+   - Default null।
+   - Tab selection ও animation state পরিচালনা করে।
+   - null হলে DefaultTabController ancestor প্রয়োজন।
 
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: TabBar)
-================================================================================
+4. scrollController → TabBarScrollController?
+   - Scrollable tab strip-এর scroll position control করে।
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 TabBar ]
+5. isScrollable → bool
+   - Default false।
+   - true হলে tab strip horizontal scrollable হয়।
 
-📌 TabBar-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+6. padding → EdgeInsetsGeometry?
+   - TabBar-এর চারপাশে inset/padding দেয়।
 
-1. উদ্দেশ্য (Purpose):
-   - TabBar কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
+7. indicatorColor → Color?
+   - Selected tab indicator-এর color।
 
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `length`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `initialIndex`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `tabs`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Default`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Options`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `icon`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `text`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `controller`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
+8. automaticIndicatorColorAdjustment → bool
+   - Default true।
+   - Indicator ও tab background-এর contrast অনুযায়ী color adjustment করে।
 
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
+9. indicatorWeight → double
+   - Default 2.0।
+   - Underline indicator-এর thickness।
 
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
+10. indicatorPadding → EdgeInsetsGeometry
+    - Default EdgeInsets.zero।
+    - Indicator-এর চারপাশে padding।
 
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
+11. indicator → Decoration?
+    - Custom indicator decoration।
+    - দেওয়া হলে indicatorColor ও indicatorWeight উপেক্ষিত হয়।
 
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
+12. indicatorSize → TabBarIndicatorSize?
+    - Indicator পুরো tab নাকি label-এর width অনুসরণ করবে তা নির্ধারণ করে।
 
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - TabBar-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+13. dividerColor → Color?
+    - TabBar-এর নিচের divider color।
 
-================================================================================
-🇧🇩 3. TABBAR – API / CONFIGURATION REFERENCE
-================================================================================
+14. dividerHeight → double?
+    - TabBar-এর নিচের divider height।
 
-TabBar:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. length: এই ফাইলে ব্যবহৃত named argument
-  // 6. initialIndex: এই ফাইলে ব্যবহৃত named argument
-  // 7. tabs: এই ফাইলে ব্যবহৃত named argument
-  // 8. Default: এই ফাইলে ব্যবহৃত named argument
-  // 9. Options: এই ফাইলে ব্যবহৃত named argument
-  // 10. icon: এই ফাইলে ব্যবহৃত named argument
-  // 11. text: এই ফাইলে ব্যবহৃত named argument
-  // 12. controller: এই ফাইলে ব্যবহৃত named argument
-  // 13. isScrollable: এই ফাইলে ব্যবহৃত named argument
-  // 14. indicatorColor: এই ফাইলে ব্যবহৃত named argument
+15. labelColor → Color?
+    - Selected tab label color।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+16. labelStyle → TextStyle?
+    - Selected tab label text style।
+
+17. labelPadding → EdgeInsetsGeometry?
+    - প্রতিটি tab label-এর padding।
+
+18. unselectedLabelColor → Color?
+    - Unselected tab label color।
+
+19. unselectedLabelStyle → TextStyle?
+    - Unselected tab label text style।
+
+20. dragStartBehavior → DragStartBehavior
+    - Default DragStartBehavior.start।
+
+21. overlayColor → WidgetStateProperty<Color?>?
+    - Focus, hover ও splash state-এর overlay color নির্ধারণ করে।
+
+22. mouseCursor → MouseCursor?
+    - Mouse pointer tab-এর উপর থাকলে cursor নির্ধারণ করে।
+
+23. enableFeedback → bool?
+    - Acoustic/haptic feedback enable করবে কি না।
+
+24. onTap → ValueChanged<int>?
+    - Tab tap হলে tab index callback।
+
+25. onHover → TabValueChanged<bool>?
+    - Tab hover state পরিবর্তনে callback।
+
+26. onFocusChange → TabValueChanged<bool>?
+    - Tab focus state পরিবর্তনে callback।
+
+27. physics → ScrollPhysics?
+    - Scrollable TabBar-এর scroll behavior নির্ধারণ করে।
+
+28. splashFactory → InteractiveInkFeatureFactory?
+    - Tab tap-এর ink splash effect factory।
+
+29. splashBorderRadius → BorderRadius?
+    - Splash-এর clipping radius।
+
+30. tabAlignment → TabAlignment?
+    - TabBar-এর মধ্যে tabs-এর horizontal alignment।
+
+31. textScaler → TextScaler?
+    - Tab label text scaling behavior।
+
+32. indicatorAnimation → TabIndicatorAnimation?
+    - Selected indicator-এর animation behavior।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – DEFAULTTABCONTROLLER
+🇧🇩 4.1 TABBARINDICATORSIZE – ENUM VALUES
 ================================================================================
 
-DefaultTabController:
-  // এই ফাইলে শনাক্ত companion/configuration type: DefaultTabController
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+1. TabBarIndicatorSize.tab
+   - Indicator পুরো tab-এর bounds অনুসরণ করে।
+   - Default behavior।
+
+2. TabBarIndicatorSize.label
+   - Indicator শুধু tab label widget-এর bounds অনুসরণ করে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.2 TABINDICATORANIMATION – ENUM VALUES
 ================================================================================
 
-📌 A. Basic use
-   - `TabBar`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. TabIndicatorAnimation.linear
+   - Indicator linearভাবে animate করে।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, length` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+2. TabIndicatorAnimation.elastic
+   - Indicator elastic animation effect দেয়।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+📌 indicatorAnimation null হলে TabBarThemeData বা indicatorSize অনুযায়ী default
+   animation নির্বাচন করা হয়।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+================================================================================
+🇧🇩 4.3 TABALIGNMENT – ENUM VALUES
+================================================================================
 
-📌 G. Important Related Widgets / APIs:
-   - TabBar, DefaultTabController, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+1. TabAlignment.start
+   - Tabs শুরু থেকে align হয়।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে TabBar-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+2. TabAlignment.startOffset
+   - Scrollable tab bar-এর শুরুতে নির্দিষ্ট offset-সহ align হয়।
+
+3. TabAlignment.center
+   - Tabs center-এ align হয়।
+
+4. TabAlignment.fill
+   - Available width tabs-এর মধ্যে fill হয়।
+
+📌 সব alignment mode সব isScrollable configuration-এ ব্যবহার করা যায় না; SDK
+   assertion ও documentation অনুযায়ী উপযুক্ত combination বেছে নাও।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Tab
+   - Individual tab label/icon content তৈরি করে।
+
+2. TabBarView
+   - Selected tab অনুযায়ী page content দেখায়।
+
+3. TabController
+   - Tab selection ও animation state পরিচালনা করে।
+
+4. DefaultTabController
+   - Descendant TabBar/TabBarView-কে inherited controller দেয়।
+
+5. TabBarThemeData
+   - Descendant TabBar-এর common visual configuration দেয়।
+
+6. TabBar.secondary
+   - Content area-র মধ্যে secondary Material 3 tab bar তৈরি করে।
+
+7. TabBarScrollController
+   - Scrollable TabBar tab strip control করে।
+
+8. TabIndicatorAnimation
+   - Indicator animation behavior নির্ধারণ করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Scrollable TabBar
+
+TabBar(
+  isScrollable: true,
+  tabs: const [
+    Tab(text: 'One'),
+    Tab(text: 'Two'),
+    Tab(text: 'Three'),
+    Tab(text: 'Four'),
+  ],
+);
+
+📌 B. Label-sized indicator
+
+TabBar(
+  indicatorSize: TabBarIndicatorSize.label,
+  tabs: const [
+    Tab(text: 'Home'),
+    Tab(text: 'Profile'),
+  ],
+);
+
+📌 C. Custom indicator
+
+TabBar(
+  indicator: BoxDecoration(
+    color: Colors.deepPurple.shade100,
+    borderRadius: BorderRadius.circular(12),
+  ),
+  tabs: const [
+    Tab(text: 'One'),
+    Tab(text: 'Two'),
+  ],
+);
+
+📌 D. Elastic indicator
+
+TabBar(
+  indicatorAnimation: TabIndicatorAnimation.elastic,
+  tabs: const [
+    Tab(text: 'One'),
+    Tab(text: 'Two'),
+  ],
+);
+
+📌 E. TabBar.secondary
+
+TabBar.secondary(
+  tabs: const [
+    Tab(text: 'Overview'),
+    Tab(text: 'Details'),
+    Tab(text: 'Reviews'),
+  ],
+);
+
+📌 F. TabBar with onTap
+
+TabBar(
+  onTap: (index) {
+    debugPrint('Tapped tab: $index');
+  },
+  tabs: const [
+    Tab(text: 'Home'),
+    Tab(text: 'Profile'),
+  ],
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- TabBar
+- Tab
+- TabBarView
+- TabController
+- DefaultTabController
+- TabBarTheme
+- TabBarThemeData
+- TabBarIndicatorSize
+- TabIndicatorAnimation
+- TabAlignment
+- TabBarScrollController
+- ScrollPhysics
+- Material
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a TabBar with three tabs and matching TabBarView children.
+2. Change isScrollable to true.
+3. Compare TabBarIndicatorSize.tab and label.
+4. Create a custom indicator using BoxDecoration.
+5. Compare linear and elastic indicator animation.
+6. Change labelColor and unselectedLabelColor.
+7. Use dividerColor and dividerHeight.
+8. Add onTap, onHover and onFocusChange callbacks.
+9. Create a TabBar.secondary.
+10. Compare TabBarThemeData with direct TabBar properties.
 
 ================================================================================
 */
