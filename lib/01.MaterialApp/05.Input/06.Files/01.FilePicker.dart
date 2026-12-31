@@ -35,14 +35,14 @@ class _FilePickerPracticePageState extends State<FilePickerPracticePage> {
     });
 
     try {
-      final result = await FilePicker.platform.pickFiles(
+      final files = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: ['pdf', 'jpg', 'jpeg', 'png'],
       );
 
       if (!mounted) return;
 
-      setState(() => _selectedFiles = result?.files ?? <PlatformFile>[]);
+      setState(() => _selectedFiles = files);
     } catch (error) {
       if (!mounted) return;
 
@@ -107,12 +107,14 @@ class _FilePickerPracticePageState extends State<FilePickerPracticePage> {
                       itemBuilder: (context, index) {
                         final file = _selectedFiles[index];
 
+                        final length = file.lengthSync();
+
                         return ListTile(
                           leading: const Icon(Icons.insert_drive_file),
                           title: Text(file.name),
                           subtitle: Text(
                             '${file.extension ?? 'Unknown type'} • '
-                            '${file.size} bytes',
+                            length == null ? 'Size unavailable' : '$length bytes',
                           ),
                           trailing: IconButton(
                             tooltip: 'Read file',
@@ -197,16 +199,22 @@ import 'package:file_picker/file_picker.dart';
    - Cancel হলে empty List return করে।
 
 3. FilePicker.getDirectoryPath({...}) → Future<String?>
-   - Supported platform-এ directory path select করে।
+   - Supported platform-এ directory-এর local path select করে।
    - Web-এ supported নয়।
 
-4. FilePicker.pickDirectory({...}) → Future<String?>
-   - Directory selection API; platform support check করো।
+4. FilePicker.pickDirectory({...}) → Future<Uri?>
+   - Directory selection API; local directory Uri return করে; Web-এ supported নয়।
 
-5. FilePicker.saveFile({...}) → Future<String?>
-   - Save dialog open করে এবং selected destination/path return করে; platform behavior ভিন্ন হতে পারে।
+5. FilePicker.pickFileAndDirectoryPaths({...}) → Future<List<String>>
+   - এক dialog-এ files/directories select করার API; platform অনুযায়ী সীমাবদ্ধতা আছে।
 
-6. FilePicker.clearTemporaryFiles() → Future<bool?>
+6. FilePicker.saveFile({required String fileName, required Uint8List bytes, ...}) → Future<Uri?>
+   - Save dialog open করে এবং selected destination Uri return করে; cancel হলে null।
+
+7. FilePicker.saveFileFromStream({required String fileName, required Stream<Uint8List> data, ...}) → Future<Uri?>
+   - Stream থেকে chunks লিখে save dialog-এর মাধ্যমে file save করে।
+
+8. FilePicker.clearTemporaryFiles() → Future<void>
    - Android/iOS temporary files cleanup করে; সব platform support করে না।
 
 📌 Common picker parameters:
@@ -227,6 +235,7 @@ import 'package:file_picker/file_picker.dart';
    - Platform-specific window behavior; current package version অনুযায়ী options class ব্যবহার করো।
 
 📌 v13 migration:
+   - FilePicker-এর static methods ব্যবহার করো; FilePicker.platform API ব্যবহার করো না।
    - pickFiles() returns List<PlatformFile>; FilePickerResult ব্যবহার করো না।
    - Single file-এর জন্য pickFile()।
    - allowMultiple/withData/withReadStream parameters removed।
@@ -278,7 +287,8 @@ import 'package:file_picker/file_picker.dart';
 5. xFile → XFile
    - cross_file package-এর XFile representation।
 
-📌 size property v12+ এ removed; size-এর জন্য length() ব্যবহার করো।
+📌 size property v12+ এ removed; lengthSync() অথবা await length() ব্যবহার করো।
+📌 saveFile() returns Uri?; required fileName ও bytes দিতে হয়।
 
 ================================================================================
 🇧🇩 4.3 PLATFORMFILE – IMPORTANT METHODS
