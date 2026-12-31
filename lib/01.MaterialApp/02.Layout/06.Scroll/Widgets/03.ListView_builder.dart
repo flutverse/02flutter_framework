@@ -1,130 +1,36 @@
-// File: 03.ListView_builder.dart
-import 'package:flutter/material.dart';
 import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const ListViewBuilderPracticeApp());
+
+class ListViewBuilderPracticeApp extends StatelessWidget {
+  const ListViewBuilderPracticeApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
-        appBar: AppBar(
-          title: const Text('03.ListView builder Practice'),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
-        ),
-        body: Center(
-          child: ListView.builder(
-            // 🏷️ scrollDirection: scroll-এর দিক
-            // 🔹 Default: Axis.vertical
-            // 📋 All Options: Axis.vertical, Axis.horizontal
-            scrollDirection: Axis.vertical,
-
-            // 🏷️ reverse: scroll উল্টায়
-            // 🔹 Default: false
-            // 📋 All Options: true, false
-            reverse: false,
-
-            // 🏷️ controller: scroll controller
-            // 🔹 Default: null
-            // 📋 All Options: ScrollController?
-            controller: null,
-
-            // 🏷️ primary: primary scroll view
-            // 🔹 Default: null
-            // 📋 All Options: true, false, null
-            primary: null,
-
-            // 🏷️ physics: scroll physics
-            // 🔹 Default: null
-            // 📋 All Options: ScrollPhysics?
-            physics: const AlwaysScrollableScrollPhysics(),
-
-            // 🏷️ shrinkWrap: content অনুযায়ী size
-            // 🔹 Default: false
-            // 📋 All Options: true, false
-            shrinkWrap: false,
-
-            // 🏷️ padding: content padding
-            // 🔹 Default: null
-            // 📋 All Options: EdgeInsetsGeometry?
-            padding: const EdgeInsets.all(12),
-
-            // 🏷️ itemExtent: fixed item extent
-            // 🔹 Default: null
-            // 📋 All Options: double?
-            itemExtent: null,
-
-            // 🏷️ prototypeItem: prototype item
-            // 🔹 Default: null
-            // 📋 All Options: Widget?
-            prototypeItem: null,
-
-            // 🏷️ addAutomaticKeepAlives
-            // 🔹 Default: true
-            // 📋 All Options: true, false
-            addAutomaticKeepAlives: true,
-
-            // 🏷️ addRepaintBoundaries
-            // 🔹 Default: true
-            // 📋 All Options: true, false
-            addRepaintBoundaries: true,
-
-            // 🏷️ addSemanticIndexes
-            // 🔹 Default: true
-            // 📋 All Options: true, false
-            addSemanticIndexes: true,
-
-            // 🏷️ cacheExtent: cache extent
-            // 🔹 Default: null
-            // 📋 All Options: double?
-            cacheExtent: null,
-
-            // 🏷️ itemCount: item count
-            // 🔹 Default: null
-            // 📋 All Options: int?
-            itemCount: 12,
-
-            // 🏷️ itemBuilder: item builder callback
-            // 🔹 Default: required
-            // 📋 All Options: IndexedWidgetBuilder
-            itemBuilder: (context, index) =>
-                ListTile(title: Text("Builder item $index")),
-
-            // 🏷️ findChildIndexCallback
-            // 🔹 Default: null
-            // 📋 All Options: ChildIndexGetter?
-            findChildIndexCallback: null,
-
-            // 🏷️ semanticChildCount
-            // 🔹 Default: null
-            // 📋 All Options: int?
-            semanticChildCount: null,
-
-            // 🏷️ dragStartBehavior
-            // 🔹 Default: DragStartBehavior.start
-            // 📋 All Options: DragStartBehavior.start, DragStartBehavior.down
-            dragStartBehavior: DragStartBehavior.start,
-
-            // 🏷️ keyboardDismissBehavior
-            // 🔹 Default: ScrollViewKeyboardDismissBehavior.manual
-            // 📋 All Options: manual, onDrag
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.manual,
-
-            // 🏷️ restorationId
-            // 🔹 Default: null
-            // 📋 All Options: String?
-            restorationId: null,
-
-            // 🏷️ clipBehavior
-            // 🔹 Default: Clip.hardEdge
-            // 📋 All Options: Clip.none, Clip.hardEdge, Clip.antiAlias, Clip.antiAliasWithSaveLayer
-            clipBehavior: Clip.hardEdge,
-          ),
+        appBar: AppBar(title: const Text('ListView.builder Practice')),
+        body: ListView.builder(
+          padding: const EdgeInsets.all(12),
+          itemCount: 100,
+          itemExtent: 72,
+          itemBuilder: (context, index) {
+            return Card(
+              child: ListTile(
+                leading: CircleAvatar(child: Text('${index + 1}')),
+                title: Text('Builder item ${index + 1}'),
+                subtitle: const Text('Created when needed'),
+              ),
+            );
+          },
         ),
       ),
     );
@@ -133,24 +39,63 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: ListView.builder)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 ListView.builder ]
 
-📌 ListView.builder-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - শুধু প্রয়োজনীয় visible item lazily তৈরি করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - scrollDirection, reverse, controller, primary, physics, shrinkWrap, padding,
-     itemExtent, prototypeItem, addAutomaticKeepAlives, addRepaintBoundaries,
-     addSemanticIndexes, cacheExtent, itemCount, itemBuilder, findChildIndexCallback,
-     semanticChildCount, dragStartBehavior, keyboardDismissBehavior, restorationId, clipBehavior
+1. MaterialApp ও Scaffold app structure তৈরি করে।
+2. ListView.builder একটি lazy scrollable list তৈরি করে।
+3. itemCount: 100 মোট item সংখ্যা নির্ধারণ করে।
+4. itemBuilder প্রয়োজন অনুযায়ী প্রতিটি item-এর widget তৈরি করে।
+5. index হলো zero-based item index।
+6. itemExtent: 72 প্রতিটি item-এর main-axis extent 72 logical pixels করে।
+7. CircleAvatar ও ListTile প্রতিটি item-এর visual content তৈরি করে।
 
 ================================================================================
-Section 3: ListView.builder – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – LISTVIEW.BUILDER
 ================================================================================
+
+📌 ListView.builder-এর কাজ:
+   - ItemBuilder callback দিয়ে child on demand তৈরি করে।
+   - Large, dynamic বা infinite list-এর জন্য উপযোগী।
+   - Scroll viewport-এর visible ও cache area-র প্রয়োজন অনুযায়ী child তৈরি হয়।
+
+📌 Widget type:
+   - ListView.builder হলো ListView-এর named constructor।
+   - ListView একটি StatelessWidget; scrolling state Scrollable/ScrollPosition
+     দ্বারা পরিচালিত হয়।
+
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. itemBuilder required।
+   2. itemCount optional; নির্দিষ্ট করলে scroll extent estimate করা সহজ হয়।
+   3. itemBuilder-এর index zero-based।
+   4. NullableIndexedWidgetBuilder null ফেরত দিতে পারে; এতে list generation থেমে যায়,
+      তবে maximum scroll extent estimate সঠিক নাও হতে পারে।
+   5. findChildIndexCallback child reorder হলে existing child state সঠিক index-এ
+      map করতে সাহায্য করে।
+   6. itemExtent, prototypeItem ও itemExtentBuilder একসঙ্গে দেওয়া যাবে না।
+   7. itemExtent/prototypeItem/itemExtentBuilder scroll layout optimization-এ সাহায্য করে।
+   8. addAutomaticKeepAlives default true।
+   9. addRepaintBoundaries default true।
+   10. addSemanticIndexes default true।
+   11. cacheExtent deprecated; scrollCacheExtent ব্যবহার করো।
+
+📌 Performance:
+   - Large list-এ ListView(children: ...) না দিয়ে ListView.builder ব্যবহার করো।
+   - itemBuilder-এর মধ্যে expensive synchronous কাজ অকারণে করো না।
+   - itemCount নির্দিষ্ট করো, যদি item সংখ্যা জানা থাকে।
+   - Child reorder হতে পারে এবং state ধরে রাখতে হলে stable Key ও
+     findChildIndexCallback বিবেচনা করো।
+
+📌 শেখার লক্ষ্য:
+   - Lazy child creation বোঝা।
+   - itemBuilder ও itemCount ব্যবহার করা।
+   - Child identity ও state preservation বোঝা।
+   - Item extent optimization ব্যবহার করা।
+
+================================================================================
+🇧🇩 4. MAIN API REFERENCE – LISTVIEW.BUILDER
+================================================================================
+
 ListView.builder({
   Key? key,
   Axis scrollDirection = Axis.vertical,
@@ -161,173 +106,294 @@ ListView.builder({
   bool shrinkWrap = false,
   EdgeInsetsGeometry? padding,
   double? itemExtent,
+  ItemExtentBuilder? itemExtentBuilder,
   Widget? prototypeItem,
+  required NullableIndexedWidgetBuilder itemBuilder,
+  ChildIndexGetter? findChildIndexCallback,
+  int? itemCount,
   bool addAutomaticKeepAlives = true,
   bool addRepaintBoundaries = true,
   bool addSemanticIndexes = true,
-  double? cacheExtent,
-  required IndexedWidgetBuilder itemBuilder,
-  int? itemCount,
-  ChildIndexGetter? findChildIndexCallback,
+  double? cacheExtent, // Deprecated after Flutter 3.41.0-0.0.pre
+  ScrollCacheExtent? scrollCacheExtent,
   int? semanticChildCount,
   DragStartBehavior dragStartBehavior = DragStartBehavior.start,
-  ScrollViewKeyboardDismissBehavior keyboardDismissBehavior = ScrollViewKeyboardDismissBehavior.manual,
+  ScrollViewKeyboardDismissBehavior? keyboardDismissBehavior,
   String? restorationId,
   Clip clipBehavior = Clip.hardEdge,
+  HitTestBehavior hitTestBehavior = HitTestBehavior.opaque,
 })
 
-Section 4: ScrollController – ALL MAIN PROPERTIES WITH DEFAULT VALUES
-================================================================================
-ScrollController({
-  double initialScrollOffset = 0.0,
-  bool keepScrollOffset = true,
-  String? debugLabel,
-})
+📌 Constructor Parameters:
 
-Section 5: EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-Snippets:
-  ListView.builder(
-    itemCount: 1000,
-    itemBuilder: (context, index) => ListTile(title: Text("Item $index")),
-  )
+1. scrollDirection → Axis
+   - Default Axis.vertical।
+   - Horizontal বা vertical scrolling নির্ধারণ করে।
 
-Related widgets: ListView, ListView.separated, ListView.custom, GridView.builder
+2. reverse → bool
+   - Default false।
+   - Scroll direction reverse করে।
 
-Practice tasks:
-  1. 1000 item-এর lazy list তৈরি করুন।
-  2. infinite scroll pagination যোগ করুন।
-================================================================================
-*/
+3. controller → ScrollController?
+   - Scroll position read, jump ও animate করে।
 
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: ListView builder)
-================================================================================
+4. primary → bool?
+   - Default null।
+   - PrimaryScrollController inherit করবে কি না নির্ধারণ করে।
+   - true হলে explicit controller দেওয়া যাবে না।
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 ListView builder ]
+5. physics → ScrollPhysics?
+   - Default null।
+   - Scroll interaction behavior নির্ধারণ করে।
 
-📌 ListView builder-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+6. shrinkWrap → bool
+   - Default false।
+   - Scrollable viewport-এর main-axis size content অনুযায়ী নির্ধারণ করে কি না।
 
-1. উদ্দেশ্য (Purpose):
-   - ListView builder কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
+7. padding → EdgeInsetsGeometry?
+   - Default null।
+   - List content-এর চারপাশে padding দেয়।
 
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `scrollDirection`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Default`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Options`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `reverse`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `controller`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `primary`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `physics`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `shrinkWrap`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
+8. itemExtent → double?
+   - Default null।
+   - প্রতিটি child-এর fixed main-axis extent নির্ধারণ করে।
 
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
+9. itemExtentBuilder → ItemExtentBuilder?
+   - Default null।
+   - Index অনুযায়ী child-এর main-axis extent নির্ধারণ করে।
 
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
+10. prototypeItem → Widget?
+    - Default null।
+    - Prototype widget-এর main-axis extent সব child-এ প্রয়োগ করে।
 
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
+11. itemBuilder → NullableIndexedWidgetBuilder
+    - Required।
+    - BuildContext ও index নিয়ে child Widget? ফেরত দেয়।
 
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
+12. findChildIndexCallback → ChildIndexGetter?
+    - Default null।
+    - Key থেকে নতুন child index খুঁজে দেয়; child order বদলালে state mapping-এ সাহায্য করে।
 
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - ListView builder-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+13. itemCount → int?
+    - Default null।
+    - সর্বোচ্চ item count নির্ধারণ করে।
 
-================================================================================
-🇧🇩 3. LISTVIEW BUILDER – API / CONFIGURATION REFERENCE
-================================================================================
+14. addAutomaticKeepAlives → bool
+    - Default true।
+    - Automatic keep-alive wrapper যোগ করে।
 
-ListView builder:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. scrollDirection: এই ফাইলে ব্যবহৃত named argument
-  // 6. Default: এই ফাইলে ব্যবহৃত named argument
-  // 7. Options: এই ফাইলে ব্যবহৃত named argument
-  // 8. reverse: এই ফাইলে ব্যবহৃত named argument
-  // 9. controller: এই ফাইলে ব্যবহৃত named argument
-  // 10. primary: এই ফাইলে ব্যবহৃত named argument
-  // 11. physics: এই ফাইলে ব্যবহৃত named argument
-  // 12. shrinkWrap: এই ফাইলে ব্যবহৃত named argument
-  // 13. padding: এই ফাইলে ব্যবহৃত named argument
-  // 14. itemExtent: এই ফাইলে ব্যবহৃত named argument
+15. addRepaintBoundaries → bool
+    - Default true।
+    - Child-এর repaint boundary wrapper যোগ করে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+16. addSemanticIndexes → bool
+    - Default true।
+    - Child semantic index wrapper যোগ করে।
+
+17. cacheExtent → double?
+    - Deprecated after Flutter 3.41.0-0.0.pre।
+    - scrollCacheExtent ব্যবহার করো।
+
+18. scrollCacheExtent → ScrollCacheExtent?
+    - Viewport-এর আগে/পরে content cache area নির্ধারণ করে।
+
+19. semanticChildCount → int?
+    - Accessibility semantics-এ child count নির্ধারণ করে।
+
+20. dragStartBehavior → DragStartBehavior
+    - Default DragStartBehavior.start।
+
+21. keyboardDismissBehavior → ScrollViewKeyboardDismissBehavior?
+    - Scroll করার সময় keyboard dismiss behavior নির্ধারণ করে।
+
+22. restorationId → String?
+    - Scroll position restoration-এর identifier।
+
+23. clipBehavior → Clip
+    - Default Clip.hardEdge।
+
+24. hitTestBehavior → HitTestBehavior
+    - Default HitTestBehavior.opaque।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – SCROLLCONTROLLER
+🇧🇩 4.1 ITEMBUILDER – CALLBACK
 ================================================================================
 
-ScrollController:
-  // এই ফাইলে শনাক্ত companion/configuration type: ScrollController
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+NullableIndexedWidgetBuilder:
+
+Widget? Function(BuildContext context, int index)
+
+📌 Parameters:
+   1. context
+      - Current item-এর BuildContext।
+
+   2. index
+      - Current item-এর zero-based index।
+
+📌 Return:
+   - Widget?।
+   - null ফেরত দিলে builder পরবর্তী index তৈরি করা বন্ধ করতে পারে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.2 ITEMCOUNT AND FINDCHILDINDEXCALLBACK
 ================================================================================
 
-📌 A. Basic use
-   - `ListView builder`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. itemCount
+   - Known item count নির্ধারণ করে।
+   - Scroll extent estimate উন্নত করে।
+   - index valid range-এর মধ্যে রাখে।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, scrollDirection` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+2. findChildIndexCallback
+   - Signature: int? Function(Key key)
+   - Child key থেকে নতুন index ফেরত দেয়।
+   - Data reorder হলে existing child state preserve করতে সাহায্য করে।
+   - Stable Key ব্যবহার করা গুরুত্বপূর্ণ।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 4.3 ITEM EXTENT CONFIGURATION
+================================================================================
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+1. itemExtent
+   - সব child-এর main-axis extent একই fixed value।
 
-📌 G. Important Related Widgets / APIs:
-   - ListView builder, ScrollController, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+2. prototypeItem
+   - Prototype widget-এর main-axis extent সব child-এর জন্য ব্যবহার হয়।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে ListView builder-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+3. itemExtentBuilder
+   - Index অনুযায়ী child extent নির্ধারণ করে।
+   - Different item-এর extent ভিন্ন হতে পারে।
+   - List-এর বাইরে index চাইলে null ফেরত দিতে হবে।
+
+📌 একই সঙ্গে itemExtent, prototypeItem ও itemExtentBuilder-এর মধ্যে একটি মাত্র
+   ব্যবহার করা যাবে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. ListView
+   - Explicit children list-এর scrollable linear layout।
+
+2. ListView.separated
+   - Items-এর মাঝে separator তৈরি করে।
+
+3. ListView.custom
+   - Custom SliverChildDelegate ব্যবহার করে।
+
+4. SliverChildBuilderDelegate
+   - Builder callback দিয়ে child on demand তৈরি করে।
+
+5. ChildIndexGetter
+   - Key থেকে child index lookup করে।
+
+6. ScrollController
+   - Scroll position control করে।
+
+7. ScrollCacheExtent
+   - Viewport-এর cache area নির্ধারণ করে।
+
+8. AutomaticKeepAliveClientMixin
+   - Child subtree-এর state keep-alive করতে signal দেয়।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Large list
+
+ListView.builder(
+  itemCount: 1000,
+  itemBuilder: (context, index) {
+    return ListTile(title: Text('Item $index'));
+  },
+);
+
+📌 B. Infinite list pattern
+
+ListView.builder(
+  itemBuilder: (context, index) {
+    return ListTile(title: Text('Item $index'));
+  },
+);
+
+📌 C. Fixed item extent
+
+ListView.builder(
+  itemExtent: 64,
+  itemCount: 100,
+  itemBuilder: (context, index) {
+    return ListTile(title: Text('Item $index'));
+  },
+);
+
+📌 D. Prototype item
+
+ListView.builder(
+  prototypeItem: const ListTile(title: Text('Prototype item')),
+  itemCount: 100,
+  itemBuilder: (context, index) {
+    return ListTile(title: Text('Item $index'));
+  },
+);
+
+📌 E. Scroll cache extent
+
+ListView.builder(
+  scrollCacheExtent: const ScrollCacheExtent.viewport(1.0),
+  itemCount: 100,
+  itemBuilder: (context, index) {
+    return ListTile(title: Text('Item $index'));
+  },
+);
+
+📌 F. Preserve state when items reorder
+
+ListView.builder(
+  itemCount: items.length,
+  findChildIndexCallback: (key) {
+    final valueKey = key as ValueKey<String>;
+    return items.indexWhere((item) => item.id == valueKey.value);
+  },
+  itemBuilder: (context, index) {
+    final item = items[index];
+    return ListTile(
+      key: ValueKey(item.id),
+      title: Text(item.title),
+    );
+  },
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- ListView
+- ListView.builder
+- NullableIndexedWidgetBuilder
+- ChildIndexGetter
+- ItemExtentBuilder
+- SliverChildBuilderDelegate
+- ScrollController
+- ScrollPosition
+- ScrollCacheExtent
+- AutomaticKeepAliveClientMixin
+- ValueKey
+- ListTile
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Build a list of 100 items using ListView.builder.
+2. Compare builder with ListView(children: ...).
+3. Use itemCount and observe maximum scroll extent.
+4. Create an unbounded list by omitting itemCount.
+5. Use itemExtent and compare scroll performance.
+6. Use prototypeItem for equal-height items.
+7. Use itemExtentBuilder for variable-height items.
+8. Add stable ValueKey to each child.
+9. Reorder data and use findChildIndexCallback to preserve state.
+10. Replace deprecated cacheExtent with scrollCacheExtent.
 
 ================================================================================
 */
