@@ -137,8 +137,8 @@ CustomPainter({
    - Pointer position painter-এর drawing area-তে hit করেছে কি না নির্ধারণ করে।
    - null হলে default behavior ব্যবহৃত হয়।
 
-5. semanticsBuilder(Size size) → SemanticsBuilderCallback?
-   - Custom drawing-এর জন্য semantics nodes তৈরি করে।
+5. semanticsBuilder → SemanticsBuilderCallback?
+   - Custom drawing-এর জন্য semantics nodes তৈরি করার optional getter।
 
 6. shouldRebuildSemantics(covariant CustomPainter oldDelegate) → bool
    - Semantics configuration পরিবর্তিত হলে true ফেরত দেয়।
@@ -155,12 +155,8 @@ CustomPainter repaint Listenable support করে।
 2. removeListener(VoidCallback listener) → void
    - Listener remove করে।
 
-3. dispose() → void
-   - Painter-এর Listenable subscription/resources release করে।
-   - CustomPainter নিজে dispose override করলে super.dispose() call করতে হবে।
-
-📌 repaint Listenable dispose করা CustomPainter-এর দায়িত্ব নয়, যদি সেটি external owner-এর
-   resource হয়।
+📌 CustomPainter-এর নিজস্ব dispose() method নেই। repaint Listenable-এর lifecycle তার
+   নিজস্ব owner পরিচালনা করে।
 
 ================================================================================
 🇧🇩 4.2 CUSTOMPAINTER – REPAINT DECISION
