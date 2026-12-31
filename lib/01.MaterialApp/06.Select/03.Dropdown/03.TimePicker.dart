@@ -4,7 +4,8 @@ void main() => runApp(const SelectTimeApp());
 class SelectTimeApp extends StatelessWidget {
   const SelectTimeApp({super.key});
   @override
-  Widget build(BuildContext context) => const MaterialApp(
+  Widget build(BuildContext context) => MaterialApp(
+    theme: ThemeData(colorSchemeSeed: Colors.teal),
     debugShowCheckedModeBanner: false, home: SelectTimePage());
 }
 class SelectTimePage extends StatefulWidget {
