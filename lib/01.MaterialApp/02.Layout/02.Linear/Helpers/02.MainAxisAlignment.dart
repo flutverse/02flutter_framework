@@ -34,9 +34,9 @@ class MainAxisAlignmentPracticeApp extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: alignment,
                     children: [
-                      Container(width: 32, height: 32, color: Colors.deepPurple),
-                      Container(width: 32, height: 32, color: Colors.orange),
-                      Container(width: 32, height: 32, color: Colors.green),
+                      Container(width: 32, height: 32, color: Colors.teal),
+                      Container(width: 32, height: 32, color: Colors.teal),
+                      Container(width: 32, height: 32, color: Colors.teal),
                     ],
                   ),
                 ),
@@ -55,9 +55,9 @@ class MainAxisAlignmentPracticeApp extends StatelessWidget {
                   child: Column(
                     mainAxisAlignment: alignment,
                     children: [
-                      Container(width: 32, height: 24, color: Colors.deepPurple),
-                      Container(width: 32, height: 24, color: Colors.orange),
-                      Container(width: 32, height: 24, color: Colors.green),
+                      Container(width: 32, height: 24, color: Colors.teal),
+                      Container(width: 32, height: 24, color: Colors.teal),
+                      Container(width: 32, height: 24, color: Colors.teal),
                     ],
                   ),
                 ),
