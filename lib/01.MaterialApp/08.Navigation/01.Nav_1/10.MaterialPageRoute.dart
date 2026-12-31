@@ -102,7 +102,6 @@ MaterialPageRoute<T>({
   bool maintainState = true,
   bool fullscreenDialog = false,
   bool allowSnapshotting = true,
-  bool? barrierDismissible,
 })
 
 - builder: destination page builder।
