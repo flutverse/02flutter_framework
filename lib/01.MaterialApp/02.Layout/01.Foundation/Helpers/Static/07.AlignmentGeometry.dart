@@ -116,7 +116,7 @@ AlignmentGeometry-এর static constants:
    - AlignmentGeometry-এর string representation দেয়।
 
 ================================================================================
-🇧🇩 6. OPERATORS AND STATIC METHOD
+🇧🇩 7. OPERATORS AND STATIC METHOD
 ================================================================================
 
 📌 Operators:
@@ -140,7 +140,7 @@ AlignmentGeometry.lerp(
    - Mixed subtype হলে result resolve() করে concrete Alignment-এ convert করা যায়।
 
 ================================================================================
-🇧🇩 7. RELATED CLASSES AND WIDGETS
+🇧🇩 8. RELATED CLASSES AND WIDGETS
 ================================================================================
 
 - Alignment
@@ -154,7 +154,7 @@ AlignmentGeometry.lerp(
 - FractionallySizedBox
 
 ================================================================================
-🇧🇩 8. PRACTICE TASKS
+🇧🇩 9. PRACTICE TASKS
 ================================================================================
 
 1. AlignmentGeometry type variable-এ Alignment assign করো।
