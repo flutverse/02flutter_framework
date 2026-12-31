@@ -5,7 +5,9 @@ class ActionSheetApp extends StatelessWidget {
   const ActionSheetApp({super.key});
   @override
   Widget build(BuildContext context) => const CupertinoApp(
-    debugShowCheckedModeBanner: false, home: ActionSheetPage());
+    debugShowCheckedModeBanner: false,
+    theme: const CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
+    home: ActionSheetPage());
 }
 class ActionSheetPage extends StatelessWidget {
   const ActionSheetPage({super.key});
