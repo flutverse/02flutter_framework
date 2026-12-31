@@ -62,7 +62,7 @@ class IconThemeDataPracticeApp extends StatelessWidget {
 6. IconThemeData নিজে Widget নয়; IconTheme widget বা ThemeData-এর মাধ্যমে provide হয়।
 
 ================================================================================
-🇧🇩 3. LEARNING TOPIC – ICONTHMEDATA
+🇧🇩 3. LEARNING TOPIC – ICONTHEMEDATA
 ================================================================================
 
 📌 IconThemeData কী?
@@ -95,7 +95,7 @@ class IconThemeDataPracticeApp extends StatelessWidget {
    - copyWith/merge/lerp ব্যবহার করা।
 
 ================================================================================
-🇧🇩 4. MAIN API REFERENCE – ICONTHMEDATA
+🇧🇩 4. MAIN API REFERENCE – ICONTHEMEDATA
 ================================================================================
 
 📌 Constructor:
@@ -138,7 +138,7 @@ const IconThemeData({
    - Icon shadow effects।
 
 ================================================================================
-🇧🇩 4.1 ICONTHMEDATA – IMPORTANT METHODS
+🇧🇩 4.1 ICONTHEMEDATA – IMPORTANT METHODS
 ================================================================================
 
 1. copyWith({
