@@ -78,13 +78,19 @@ FloatingActionButton({
   double? disabledElevation,
   required VoidCallback? onPressed,
   MouseCursor? mouseCursor,
+  bool mini = false,
   ShapeBorder? shape,
   Clip clipBehavior = Clip.none,
   FocusNode? focusNode,
   bool autofocus = false,
   MaterialTapTargetSize? materialTapTargetSize,
   bool isExtended = false,
+  bool? enableFeedback,
 })
+
+- mini: bool; default false; legacy compact-size option. Prefer
+  FloatingActionButton.small() for an explicitly small FAB.
+- enableFeedback: bool?; controls platform interaction feedback.
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
