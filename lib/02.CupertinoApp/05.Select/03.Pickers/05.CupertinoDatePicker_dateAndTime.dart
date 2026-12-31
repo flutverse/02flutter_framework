@@ -5,7 +5,8 @@ class DateTimeApp extends StatelessWidget {
   const DateTimeApp({super.key});
   @override
   Widget build(BuildContext context) => const CupertinoApp(
-    debugShowCheckedModeBanner: false, home: DateTimePage());
+    debugShowCheckedModeBanner: false,
+    theme: CupertinoThemeData(primaryColor: CupertinoColors.systemTeal), home: DateTimePage());
 }
 class DateTimePage extends StatefulWidget {
   const DateTimePage({super.key});
