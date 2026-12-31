@@ -146,18 +146,15 @@ const MaterialColor(
     - Invalid key হলে null।
 
 📌 Inherited Color properties:
-   - a, r, g, b
-   - alpha, red, green, blue
-   - opacity
-   - colorSpace
+   - a, r, g, b: current floating-point channel getters।
+   - colorSpace: ColorSpace।
+   - alpha, red, green, blue, opacity: deprecated legacy getters।
+   - value: deprecated; toARGB32() ব্যবহার করো।
 
 📌 Inherited Color methods:
-   - withValues()
-   - withAlpha()
-   - withRed()
-   - withGreen()
-   - withBlue()
-   - withOpacity()
+   - withValues(): preferred channel update method।
+   - withAlpha(), withRed(), withGreen(), withBlue(): 8-bit channel updates।
+   - withOpacity(): deprecated; withValues(alpha: ...) ব্যবহার করো।
    - toARGB32()
    - computeLuminance()
 
