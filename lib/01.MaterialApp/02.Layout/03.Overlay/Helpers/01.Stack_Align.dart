@@ -6,9 +6,7 @@ import 'package:flutter/material.dart';
 ================================================================================
 */
 
-void main() {
-  runApp(const StackAlignApp());
-}
+void main() => runApp(const StackAlignApp());
 
 class StackAlignApp extends StatelessWidget {
   const StackAlignApp({super.key});
@@ -19,11 +17,15 @@ class StackAlignApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('Stack Alignment Practice')),
-        body:  Center(
+        body: Center(
           child: Stack(
             alignment: Alignment.center,
-            children: [
-              Container(width: 250, height: 200, color: Colors.blue),
+            children: const [
+              SizedBox(
+                width: 250,
+                height: 200,
+                child: ColoredBox(color: Colors.blue),
+              ),
               Icon(Icons.star, color: Colors.yellow, size: 50),
             ],
           ),
@@ -35,185 +37,203 @@ class StackAlignApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 2. LEARNING WIDGET FOCUSED EXPLANATION
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 Widget Hierarchy:
-   MaterialApp ➔ Scaffold ➔ Center ➔ Stack ➔ [Container, Icon]
-
-📌 Stack Alignment-এর মূল কাজ ও ভূমিকা:
-
-1. Purpose:
-   - Stack-এর children-কে নির্দিষ্ট স্থানে সাজানো।
-   - Non-positioned children-এর alignment নিয়ন্ত্রণ করা।
-   - Horizontal এবং Vertical positioning নির্ধারণ করা।
-
-2. Parameter Mapping:
-   - alignment: Stack-এর non-positioned children-এর অবস্থান নির্ধারণ করে।
-   - AlignmentGeometry: Alignment-এর মূল data type।
-   - Alignment: x এবং y coordinate ব্যবহার করে অবস্থান নির্ধারণ করে।
-   - AlignmentDirectional: TextDirection অনুযায়ী অবস্থান নির্ধারণ করে।
-
-3. Key Features:
-   - Top Alignment
-   - Center Alignment
-   - Bottom Alignment
-   - Left and Right Alignment
-   - Custom Alignment
-   - Directional Alignment
-
-4. Child Relationship:
-   - Stack-এর children List<Widget> হিসেবে থাকে।
-   - alignment শুধু non-positioned children-এর অবস্থান নির্ধারণ করে।
-   - Positioned children নিজস্ব top, right, bottom, left, width ও height
-     constraints অনুসরণ করে।
-
-5. Important Notes:
-   - Default alignment: AlignmentDirectional.topStart
-   - Alignment.center = মাঝখানে।
-   - Alignment.topLeft = উপরের বাম পাশে।
-   - Alignment.bottomRight = নিচের ডান পাশে।
-   - Alignment(0, 0) = Center।
-   - Alignment(-1, -1) = Top Left।
-   - Alignment(1, 1) = Bottom Right।
-   - Alignment coordinates may be outside -1.0 to 1.0; these can place
-     children beyond the Stack's corresponding edge.
-   - AlignmentDirectional uses Stack.textDirection when provided,
-     otherwise it uses the ambient Directionality.
-
-📌 Learning Objectives:
-   - Stack alignment বুঝতে পারা।
-   - Alignment-এর বিভিন্ন values ব্যবহার করা।
-   - Custom Alignment coordinate বুঝতে পারা।
-   - Positioned এবং non-positioned children-এর পার্থক্য বোঝা।
+1. MaterialApp ও Scaffold app structure তৈরি করে।
+2. Center Stack-কে body-এর মধ্যে রাখে।
+3. Stack-এর প্রথম child blue background এবং এটি Stack-এর size নির্ধারণে সাহায্য করে।
+4. দ্বিতীয় child হলো yellow Icon।
+5. alignment: Alignment.center non-positioned children-কে Stack-এর center-এ রাখে।
+6. এখানে কোনো Positioned child নেই; তাই সব children Stack alignment অনুসরণ করে।
 
 ================================================================================
-🇧🇩 3. STACK ALIGNMENT – ALL VALUES
+🇧🇩 3. LEARNING TOPIC – STACK ALIGNMENT
 ================================================================================
 
-Stack(
-  // 1. alignment
-  // Type: AlignmentGeometry
-  // Default: AlignmentDirectional.topStart
+📌 Stack alignment-এর কাজ:
+   - Stack-এর non-positioned children-কে নির্দিষ্ট জায়গায় position করে।
+   - alignment-এর type AlignmentGeometry; তাই Alignment ও AlignmentDirectional
+     দুটিই ব্যবহার করা যায়।
 
-  // Values:
-  // Alignment.topLeft
-  // Alignment.topCenter
-  // Alignment.topRight
-  // Alignment.centerLeft
-  // Alignment.center
-  // Alignment.centerRight
-  // Alignment.bottomLeft
-  // Alignment.bottomCenter
-  // Alignment.bottomRight
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. Stack-এর default alignment AlignmentDirectional.topStart।
+   2. alignment শুধু non-positioned children-এর জন্য প্রযোজ্য।
+   3. Positioned children top, right, bottom, left, width ও height অনুযায়ী position হয়।
+   4. Alignment custom x/y coordinate গ্রহণ করে।
+   5. AlignmentDirectional TextDirection অনুযায়ী start/end resolve করে।
+   6. Stack-এর size সাধারণত non-positioned children-এর layout থেকে নির্ধারিত হয়;
+      positioned children Stack-এর size নির্ধারণ করে না।
+   7. Alignment coordinate -1.0 থেকে +1.0-এর বাইরেও হতে পারে; এতে child Stack
+      bounds-এর বাইরে position হতে পারে।
 
-  alignment: Alignment.center,
-
-  children: [
-    Container(
-      width: 250,
-      height: 200,
-      color: Colors.blue,
-    ),
-    Icon(Icons.star),
-  ],
-);
+📌 শেখার লক্ষ্য:
+   - Non-positioned child align করা।
+   - Alignment ও AlignmentDirectional ব্যবহার করা।
+   - Custom coordinate বোঝা।
+   - Stack alignment ও Positioned-এর পার্থক্য বোঝা।
 
 ================================================================================
-🇧🇩 4. ALIGNMENT – CUSTOM COORDINATES
+🇧🇩 4. MAIN API REFERENCE – STACK.ALIGNMENT
 ================================================================================
 
-Alignment(
-  x,
-  y,
-)
+Stack({
+  AlignmentGeometry alignment = AlignmentDirectional.topStart,
+  TextDirection? textDirection,
+  ...
+})
 
-// x-axis: -1.0 = left edge, 0.0 = center, 1.0 = right edge
-// y-axis: -1.0 = top edge, 0.0 = center, 1.0 = bottom edge
-// Any double is allowed. Values outside -1.0 to 1.0 can place
-// the child beyond the corresponding edge.
+📌 alignment
+   - Type: AlignmentGeometry
+   - Default: AlignmentDirectional.topStart
+   - Non-positioned children-এর alignment নির্ধারণ করে।
 
-Stack(
-  alignment: Alignment(0.5, -0.5),
-  children: [
-    Container(
-      width: 250,
-      height: 200,
-      color: Colors.blue,
-    ),
-    Icon(Icons.star),
-  ],
-);
+📌 textDirection
+   - Type: TextDirection?
+   - Default: null
+   - AlignmentDirectional resolve করার direction।
+   - null হলে ambient Directionality থেকে নেয়।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 ALIGNMENT – PRESET VALUES AND COORDINATES
 ================================================================================
 
-📌 A. Top Left Alignment
+📌 Preset values:
+
+1. Alignment.topLeft       → (-1, -1)
+2. Alignment.topCenter     → ( 0, -1)
+3. Alignment.topRight      → ( 1, -1)
+4. Alignment.centerLeft    → (-1,  0)
+5. Alignment.center        → ( 0,  0)
+6. Alignment.centerRight   → ( 1,  0)
+7. Alignment.bottomLeft    → (-1,  1)
+8. Alignment.bottomCenter  → ( 0,  1)
+9. Alignment.bottomRight   → ( 1,  1)
+
+📌 Custom Alignment(x, y):
+   - x = -1 left, 0 center, +1 right।
+   - y = -1 top, 0 center, +1 bottom।
+   - Value range-এর বাইরে গেলে child Stack bounds-এর বাইরে যেতে পারে।
+
+📌 Directional examples:
+   - AlignmentDirectional.topStart
+   - AlignmentDirectional.centerEnd
+   - AlignmentDirectional.bottomStart
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Positioned
+   - Stack-এর child-কে top/right/bottom/left বা width/height দিয়ে position করে।
+
+2. Positioned.fill
+   - Stack-এর available area পুরো fill করে।
+
+3. PositionedDirectional
+   - start/end ব্যবহার করে direction-aware position নির্ধারণ করে।
+
+4. Align
+   - Single child-কে available area-এর মধ্যে position করে।
+
+5. AlignmentGeometry
+   - Alignment ও AlignmentDirectional-এর common base type।
+
+6. StackFit
+   - Non-positioned children-এর constraints কীভাবে দেওয়া হবে তা নিয়ন্ত্রণ করে।
+
+7. Directionality
+   - Ambient TextDirection সরবরাহ করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Top-left alignment
 
 Stack(
   alignment: Alignment.topLeft,
   children: [
     Container(width: 250, height: 200, color: Colors.blue),
-    Icon(Icons.star),
+    const Icon(Icons.star),
   ],
 );
 
-📌 B. Center Alignment
-
-Stack(
-  alignment: Alignment.center,
-  children: [
-    Container(width: 250, height: 200, color: Colors.blue),
-    Icon(Icons.star),
-  ],
-);
-
-📌 C. Bottom Right Alignment
+📌 B. Bottom-right alignment
 
 Stack(
   alignment: Alignment.bottomRight,
   children: [
     Container(width: 250, height: 200, color: Colors.blue),
-    Icon(Icons.star),
+    const Icon(Icons.star),
   ],
 );
 
-📌 D. Directional Alignment
+📌 C. Custom alignment
 
 Stack(
-  alignment: AlignmentDirectional.topStart,
+  alignment: const Alignment(0.5, -0.5),
   children: [
     Container(width: 250, height: 200, color: Colors.blue),
-    Icon(Icons.star),
+    const Icon(Icons.star),
   ],
 );
 
-📌 E. Custom Alignment
+📌 D. Directional alignment
+
+Directionality(
+  textDirection: TextDirection.rtl,
+  child: Stack(
+    alignment: AlignmentDirectional.topStart,
+    children: [
+      Container(width: 250, height: 200, color: Colors.blue),
+      const Icon(Icons.star),
+    ],
+  ),
+);
+
+📌 E. Positioned child ignores Stack alignment
 
 Stack(
-  alignment: Alignment(0.5, -0.5),
+  alignment: Alignment.center,
   children: [
     Container(width: 250, height: 200, color: Colors.blue),
-    Icon(Icons.star),
+    const Positioned(
+      top: 8,
+      right: 8,
+      child: Icon(Icons.close),
+    ),
   ],
 );
 
-📌 F. Important Related Classes:
-   - Stack
-   - Alignment
-   - AlignmentGeometry
-   - AlignmentDirectional
-   - Positioned
-   - FractionalOffset
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
 
-📌 G. Practice Tasks:
-   1. Apply all nine standard Alignment values.
-   2. Position an Icon at the top right.
-   3. Position a Text widget at the bottom center.
-   4. Experiment with custom x and y coordinates.
-   5. Compare Alignment and AlignmentDirectional.
-   6. Compare Positioned and Stack alignment.
+- Stack
+- AlignmentGeometry
+- Alignment
+- AlignmentDirectional
+- Positioned
+- Positioned.fill
+- PositionedDirectional
+- Align
+- StackFit
+- Directionality
+- TextDirection
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Apply all nine standard Alignment values to a Stack.
+2. Position an Icon at the top-right using alignment.
+3. Position a Text widget at the bottom-center.
+4. Experiment with custom x and y coordinates.
+5. Compare Alignment and AlignmentDirectional in LTR and RTL.
+6. Add a Positioned child and observe that Stack alignment does not position it.
+7. Compare Stack alignment with Align.
+8. Use PositionedDirectional for a start/end position.
 
 ================================================================================
 */
