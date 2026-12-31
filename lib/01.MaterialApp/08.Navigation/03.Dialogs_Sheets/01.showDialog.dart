@@ -8,16 +8,18 @@ class RootApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MaterialApp(
     debugShowCheckedModeBanner: false,
+    theme: ThemeData(colorSchemeSeed: Colors.teal),
     home: Scaffold(
       appBar: AppBar(
         title: const Text('01.showDialog Practice'),
         backgroundColor: Colors.teal,
         foregroundColor: Colors.white,
       ),
-      body: Center(
-        child: ElevatedButton(
-          onPressed: () => showDialog<void>(
-            context: context,
+      body: Builder(
+        builder: (context) => Center(
+          child: ElevatedButton(
+            onPressed: () => showDialog<void>(
+              context: context,
             builder: (context) => AlertDialog(
               title: const Text('Dialog'),
               content: const Text('Dialog content'),
@@ -29,7 +31,8 @@ class RootApp extends StatelessWidget {
               ],
             ),
           ),
-          child: const Text('Show dialog'),
+            child: const Text('Show dialog'),
+          ),
         ),
       ),
     ),
