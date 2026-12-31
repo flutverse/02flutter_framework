@@ -172,22 +172,22 @@ const LeafRenderObjectWidget({
 1. key → Key?
    - Widget identity নির্ধারণ করে।
 
-📌 Inherited abstract methods from RenderObjectWidget:
+📌 Inherited lifecycle methods from RenderObjectWidget:
 
 1. createElement() → LeafRenderObjectElement
-   - Leaf RenderObjectWidget-এর Element তৈরি করে।
+   - Leaf RenderObjectWidget-এর Element তৈরি করে; LeafRenderObjectWidget-এ implemented।
 
-2. createRenderObject(BuildContext context) → RenderObject
-   - Child-less RenderObject তৈরি করে।
+2. createRenderObject(BuildContext context) → RenderObject (protected)
+   - Child-less RenderObject তৈরি করে; subclass-কে implement করতে হয়।
 
 3. updateRenderObject(
      BuildContext context,
      covariant RenderObject renderObject,
-   ) → void
-   - Existing RenderObject-এর configuration update করে।
+   ) → void (protected)
+   - Existing RenderObject-এর configuration update করার hook; base implementation empty।
 
-4. didUnmountRenderObject(covariant RenderObject renderObject) → void
-   - Element unmount হলে optional cleanup hook।
+4. didUnmountRenderObject(covariant RenderObject renderObject) → void (protected)
+   - Element unmount হলে optional cleanup hook; default implementation empty।
 
 📌 LeafRenderObjectWidget-এ child/children parameter নেই।
 
