@@ -30,10 +30,10 @@ class FlexiblePracticeApp extends StatelessWidget {
                     child: SizedBox(
                       width: 100,
                       height: 80,
-                      child: Container(color: Colors.deepPurple),
+                      child: Container(color: Colors.teal),
                     ),
                   ),
-                  Container(width: 80, height: 80, color: Colors.orange),
+                  Container(width: 80, height: 80, color: Colors.teal.shade300),
                 ],
               ),
               const SizedBox(height: 24),
@@ -46,10 +46,10 @@ class FlexiblePracticeApp extends StatelessWidget {
                     child: SizedBox(
                       width: 100,
                       height: 80,
-                      child: Container(color: Colors.green),
+                      child: Container(color: Colors.teal.shade700),
                     ),
                   ),
-                  Container(width: 80, height: 80, color: Colors.orange),
+                  Container(width: 80, height: 80, color: Colors.teal.shade300),
                 ],
               ),
             ],
@@ -198,7 +198,7 @@ Row(
     ),
     Flexible(
       flex: 2,
-      child: Container(height: 80, color: Colors.green),
+      child: Container(height: 80, color: Colors.teal.shade700),
     ),
   ],
 );
@@ -215,7 +215,7 @@ Row(
         child: ColoredBox(color: Colors.teal),
       ),
     ),
-    Container(width: 80, height: 80, color: Colors.orange),
+    Container(width: 80, height: 80, color: Colors.teal.shade300),
   ],
 );
 
@@ -231,7 +231,7 @@ Row(
         child: ColoredBox(color: Colors.teal),
       ),
     ),
-    Container(width: 80, height: 80, color: Colors.orange),
+    Container(width: 80, height: 80, color: Colors.teal.shade300),
   ],
 );
 
@@ -248,7 +248,7 @@ Column(
     Container(
       height: 80,
       width: double.infinity,
-      color: Colors.orange,
+      color: Colors.teal.shade300,
     ),
   ],
 );
@@ -265,7 +265,7 @@ Row(
       child: const SizedBox(
         width: 100,
         height: 80,
-        child: ColoredBox(color: Colors.orange),
+        child: ColoredBox(color: Colors.teal.shade300),
       ),
     ),
   ],
