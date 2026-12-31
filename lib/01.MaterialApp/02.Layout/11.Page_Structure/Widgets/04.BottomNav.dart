@@ -344,7 +344,7 @@ BottomNavigationBar(
     BottomNavigationBarItem(
       icon: Icon(Icons.person),
       label: 'Profile',
-      backgroundColor: Colors.orange,
+      backgroundColor: Colors.teal,
     ),
   ],
 );
