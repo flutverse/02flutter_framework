@@ -1,175 +1,275 @@
-// File: 06.PathMetric.dart
 import 'package:flutter/material.dart';
-
-void main() => runApp(const RootApp());
-
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
-  @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('06.PathMetric Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: CustomPaint(
-          size: const Size(240, 160),
-          painter: _StylePainter(),
-        ),
-      ),
-    ),
-  );
-}
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: CustomPaint)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 CustomPaint ]
-
-📌 CustomPaint-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - Canvas painting, Paint, Path ও CustomPainter-এর ভিত্তি দেখানো।
-
-2. প্যারামিটার ম্যাপিং:
-   - উদাহরণে বিষয়টির গুরুত্বপূর্ণ constructor বা rendering option-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-   - visual style, painting, layout এবং accessibility-এর সম্পর্ক ব্যাখ্যা করা হয়েছে।
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 */
 
-class _StylePainter extends CustomPainter {
+void main() => runApp(const PathMetricPracticeApp());
+
+class PathMetricPracticeApp extends StatelessWidget {
+  const PathMetricPracticeApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('PathMetric Practice')),
+        body: Center(
+          child: CustomPaint(
+            size: const Size(300, 180),
+            painter: _PathMetricPainter(),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PathMetricPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()
+    final path = Path()
+      ..moveTo(20, size.height * 0.75)
+      ..cubicTo(
+        size.width * 0.2,
+        0,
+        size.width * 0.7,
+        size.height,
+        size.width - 20,
+        size.height * 0.25,
+      );
+
+    final fullPaint = Paint()
+      ..color = Colors.deepPurple.shade100
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 5;
+
+    final segmentPaint = Paint()
       ..color = Colors.deepPurple
-      ..style = PaintingStyle.fill;
-    canvas.drawCircle(size.center(Offset.zero), size.shortestSide * 0.3, paint);
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 5
+      ..strokeCap = StrokeCap.round;
+
+    canvas.drawPath(path, fullPaint);
+
+    final metrics = path.computeMetrics().toList();
+
+    for (final metric in metrics) {
+      final segment = metric.extractPath(
+        0,
+        metric.length * 0.65,
+      );
+      canvas.drawPath(segment, segmentPaint);
+
+      final tangent = metric.getTangentForOffset(
+        metric.length * 0.65,
+      );
+
+      if (tangent != null) {
+        canvas.drawCircle(
+          tangent.position,
+          6,
+          Paint()..color = Colors.teal,
+        );
+      }
+    }
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant _PathMetricPainter oldDelegate) => false;
 }
 
 /*
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: PathMetric)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 PathMetric ]
-
-📌 PathMetric-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - PathMetric কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `size`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `painter`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - PathMetric-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. Path তৈরি করে একটি cubic curve যোগ করা হয়েছে।
+2. path.computeMetrics() contour-এর measurement তৈরি করে।
+3. toList() lazy PathMetrics iterable-এর metrics materialize করে।
+4. metric.length পুরো contour-এর length দেয়।
+5. extractPath(0, length * 0.65) path-এর প্রথম 65% segment বের করে।
+6. getTangentForOffset() নির্দিষ্ট distance-এ Tangent ফেরত দেয়।
+7. tangent.position point এবং tangent.vector direction ব্যবহার করে marker/arrow আঁকা যায়।
 
 ================================================================================
-🇧🇩 3. PATHMETRIC – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – PATHMETRIC
 ================================================================================
 
-PathMetric:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. size: এই ফাইলে ব্যবহৃত named argument
-  // 6. painter: এই ফাইলে ব্যবহৃত named argument
-  // 7. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 PathMetric কী?
+   - একটি Path contour-এর measured geometry information।
+   - Path.computeMetrics() থেকে PathMetrics iterable-এর মাধ্যমে পাওয়া যায়।
+   - Contour-এর total length, closed state, tangent ও partial path extraction support করে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Important concepts:
+   1. একটি Path-এ একাধিক contour থাকতে পারে।
+   2. PathMetrics প্রতিটি contour-এর জন্য একটি PathMetric দেয়।
+   3. length logical pixel-এ contour length।
+   4. isClosed contour close() দিয়ে বন্ধ হয়েছে কি না জানায়।
+   5. getTangentForOffset(distance) নির্দিষ্ট distance-এ position ও direction দেয়।
+   6. extractPath(start,end) contour-এর partial segment তৈরি করে।
+   7. PathMetrics lazy; প্রয়োজন হলে toList() দিয়ে materialize করো।
+   8. PathMetric immutable measurement snapshot; Path পরিবর্তন করলে metrics আবার compute করো।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – PAINTINGSTYLE
-================================================================================
-
-PaintingStyle:
-  // এই ফাইলে শনাক্ত companion/configuration type: PaintingStyle
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - Path contour length measure করা।
+   - Path-এর অংশ extract করা।
+   - Tangent position ও direction পাওয়া।
+   - Path animation ও progress drawing তৈরি করা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – PATHMETRIC
 ================================================================================
 
-📌 A. Basic use
-   - `PathMetric`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 PathMetric constructor:
+   - Public constructor সাধারণত application code-এ ব্যবহার করা হয় না।
+   - Path.computeMetrics() থেকে PathMetric পাওয়া যায়।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, size` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+📌 Properties:
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. length → double
+   - Contour-এর total length in logical pixels।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. isClosed → bool
+   - Contour closed কি না।
 
-📌 G. Important Related Widgets / APIs:
-   - PathMetric, PaintingStyle, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+📌 Methods:
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে PathMetric-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+3. getTangentForOffset(double distance) → Tangent?
+   - Contour-এর start থেকে distance অনুযায়ী tangent ফেরত দেয়।
+   - Out-of-range/invalid position-এ null হতে পারে।
+
+4. extractPath(
+     double start,
+     double end, {
+       bool startWithMoveTo = true,
+     }
+   ) → Path
+   - Contour-এর start/end distance-এর মধ্যবর্তী segment Path হিসেবে ফেরত দেয়।
+   - startWithMoveTo true হলে extracted path moveTo দিয়ে শুরু হয়।
+
+================================================================================
+🇧🇩 4.1 TANGENT – RELATED API
+================================================================================
+
+📌 Tangent কী?
+   - Path-এর নির্দিষ্ট position-এ direction ও point ধারণ করে।
+
+1. position → Offset
+   - Path-এর নির্দিষ্ট distance-এর coordinate।
+
+2. vector → Offset
+   - Tangent direction vector।
+
+3. angle → double
+   - Tangent direction angle in radians।
+
+📌 getTangentForOffset() থেকে পাওয়া Tangent দিয়ে path-এর উপর arrow, marker বা rotated
+   object position করা যায়।
+
+================================================================================
+🇧🇩 4.2 PATHMETRICS – COLLECTION API
+================================================================================
+
+1. Path.computeMetrics({bool forceClosed = false}) → PathMetrics
+   - Path-এর প্রতিটি contour-এর PathMetric collection তৈরি করে।
+
+2. PathMetrics
+   - Iterable<PathMetric>।
+   - প্রতিটি contour-এর metric iterate করা যায়।
+   - Collection lazy; metrics iterate/materialize করার সময় compute হয়।
+
+📌 forceClosed:
+   - true হলে measurement-এর সময় open contour-কে closed হিসেবে treat করে।
+   - Original Path mutate করে না।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Path
+   - Contour/curve geometry তৈরি করে।
+
+2. PathMetrics
+   - PathMetric collection সরবরাহ করে।
+
+3. PathMetric
+   - একটি contour-এর measured geometry।
+
+4. Tangent
+   - Position ও direction vector।
+
+5. Offset
+   - 2D point/vector।
+
+6. CustomPainter
+   - Path ও PathMetric দিয়ে drawing করে।
+
+7. Canvas
+   - Extracted Path draw করে।
+
+8. AnimationController
+   - Path distance progress animate করতে পারে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Draw half of a path
+
+final metric = path.computeMetrics().first;
+final halfPath = metric.extractPath(0, metric.length / 2);
+
+📌 B. Get midpoint tangent
+
+final metric = path.computeMetrics().first;
+final tangent = metric.getTangentForOffset(metric.length / 2);
+
+📌 C. Move an object along a path
+   - Animation value 0.0–1.0 নাও।
+   - distance = metric.length * value হিসাব করো।
+   - getTangentForOffset(distance) দিয়ে position ও angle বের করো।
+
+📌 D. Multiple contours
+   - একই Path-এ moveTo() দিয়ে একাধিক contour তৈরি করো।
+   - computeMetrics() iterate করে প্রতিটি contour আলাদাভাবে measure করো।
+
+📌 E. Closed path
+   - close() ব্যবহার করে contour বন্ধ করো।
+   - isClosed ও length compare করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Path
+- PathMetric
+- PathMetrics
+- Tangent
+- Offset
+- CustomPainter
+- CustomPaint
+- Canvas
+- Animation
+- AnimationController
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a straight-line Path and read its length.
+2. Create a cubic curve and read its length.
+3. Extract 25%, 50% and 75% of a path.
+4. Get tangent at the start, middle and end.
+5. Draw a marker at tangent.position.
+6. Rotate an arrow using tangent.angle.
+7. Create multiple contours and iterate metrics.
+8. Compare open and closed contour length.
+9. Animate an object along a Path.
+10. Build a progress indicator using extractPath().
 
 ================================================================================
 */
