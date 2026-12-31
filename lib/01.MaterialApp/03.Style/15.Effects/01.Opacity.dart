@@ -176,11 +176,12 @@ AnimatedOpacity({
 IgnorePointer({
   Key? key,
   bool ignoring = true,
-  bool? ignoringSemantics,
   Widget? child,
 })
 
    - Child-এর pointer hit testing ignore করে।
+   - পুরোনো ignoringSemantics parameter Flutter 3.50 থেকে removed; semantics বাদ দিতে
+     ExcludeSemantics ব্যবহার করো।
    - Opacity 0.0 হলেই interaction বন্ধ হয় না; প্রয়োজন হলে IgnorePointer ব্যবহার করো।
 
 ================================================================================
