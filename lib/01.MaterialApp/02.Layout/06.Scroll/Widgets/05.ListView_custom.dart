@@ -186,7 +186,7 @@ SliverChildBuilderDelegate(
   bool addAutomaticKeepAlives = true,
   bool addRepaintBoundaries = true,
   bool addSemanticIndexes = true,
-  SemanticIndexCallback semanticIndexCallback = _kDefaultSemanticIndexCallback,
+  SemanticIndexCallback semanticIndexCallback,
   int semanticIndexOffset = 0,
 })
 
