@@ -1,188 +1,122 @@
+// File: 01.CupertinoTabController.dart
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-
-void main() => runApp(const RootApp());
-
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
-
+void main() => runApp(const TabControllerApp());
+class TabControllerApp extends StatelessWidget {
+  const TabControllerApp({super.key});
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text("CupertinoTabController"),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
-        ),
-        body: Center(
-          child: CupertinoTabScaffold(
-            controller: CupertinoTabController(initialIndex: 1),
-            tabBar: CupertinoTabBar(
-              items: const <BottomNavigationBarItem>[
-                BottomNavigationBarItem(
-                  icon: Icon(CupertinoIcons.home),
-                  label: 'Home',
-                ),
-                BottomNavigationBarItem(
-                  icon: Icon(CupertinoIcons.chat_bubble_2),
-                  label: 'Chat',
-                ),
-                BottomNavigationBarItem(
-                  icon: Icon(CupertinoIcons.settings),
-                  label: 'Settings',
-                ),
-              ],
-            ),
-            tabBuilder: (context, index) => Center(child: Text('Tab $index')),
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => const CupertinoApp(
+    debugShowCheckedModeBanner: false, home: TabControllerPage());
 }
-
+class TabControllerPage extends StatefulWidget {
+  const TabControllerPage({super.key});
+  @override
+  State<TabControllerPage> createState() => _TabControllerPageState();
+}
+class _TabControllerPageState extends State<TabControllerPage> {
+  late final CupertinoTabController _controller;
+  @override
+  void initState() {
+    super.initState();
+    _controller = CupertinoTabController(initialIndex: 1);
+  }
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+  @override
+  Widget build(BuildContext context) => CupertinoTabScaffold(
+    controller: _controller,
+    tabBar: const CupertinoTabBar(items: [
+      BottomNavigationBarItem(icon: Icon(CupertinoIcons.home), label: 'Home'),
+      BottomNavigationBarItem(icon: Icon(CupertinoIcons.chat_bubble_2), label: 'Chat'),
+      BottomNavigationBarItem(icon: Icon(CupertinoIcons.settings), label: 'Settings'),
+    ]),
+    tabBuilder: (context, index) => CupertinoTabView(
+      builder: (context) => CupertinoPageScaffold(
+        navigationBar: CupertinoNavigationBar(
+          middle: Text(['Home', 'Chat', 'Settings'][index]),
+        ),
+        child: Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Text('Current tab index: ' + index.toString()),
+          const SizedBox(height: 12),
+          CupertinoButton.filled(
+            onPressed: () => _controller.index = (index + 1) % 3,
+            child: const Text('Select next tab'),
+          ),
+        ])),
+      ),
+    ),
+  );
+}
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: CupertinoTabController)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 CupertinoTabController ]
-
-📌 CupertinoTabController-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - এই উইজেটটি Cupertino tab controller-সহ nested tab lifecycle নিয়ন্ত্রণ করে, বিভিন্ন Screen/Sectionকে একসাথে রাখে।
-
-2. প্যারামিটার ম্যাপিং:
-   - কনস্ট্রাক্টরের গুরুত্বপূর্ণ প্যারামিটারগুলো সঠিকভাবে সেট করে UI-র ভিজ্যুয়াল ও আচরণগত স্টেট কন্ট্রোল করা হয়।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: CupertinoTabController)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   CupertinoApp ➔ CupertinoPageScaffold ➔ ... ➔ [ 🎯 CupertinoTabController ]
-
-📌 CupertinoTabController-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - CupertinoTabController কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `controller`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `initialIndex`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `tabBar`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `items`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `icon`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `label`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `tabBuilder`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - এটি state, controller বা layout configuration-এর সঙ্গে সম্পর্কিত হতে পারে।
-   - Controller ব্যবহার করলে lifecycle শেষে `dispose()` করতে হবে; callback-এ state পরিবর্তন হলে parent rebuild হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - CupertinoTabController-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+CupertinoTabController দিয়ে CupertinoTabScaffold-এর selected tab programmatically
+পরিবর্তন করা হয়েছে। Controller initState-এ তৈরি এবং dispose-এ release হয়।
 
 ================================================================================
-🇧🇩 3. CUPERTINOTABCONTROLLER – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-
-CupertinoTabController:
-  // 1. package: এই ফাইলে ব্যবহৃত named argument
-  // 2. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 3. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. controller: এই ফাইলে ব্যবহৃত named argument
-  // 5. initialIndex: এই ফাইলে ব্যবহৃত named argument
-  // 6. tabBar: এই ফাইলে ব্যবহৃত named argument
-  // 7. items: এই ফাইলে ব্যবহৃত named argument
-  // 8. icon: এই ফাইলে ব্যবহৃত named argument
-  // 9. label: এই ফাইলে ব্যবহৃত named argument
-  // 10. tabBuilder: এই ফাইলে ব্যবহৃত named argument
-  // 11. Widget: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+1. CupertinoTabController(initialIndex: 1) দ্বিতীয় tab select করে শুরু করে।
+2. controller property controller-কে CupertinoTabScaffold-এ যুক্ত করে।
+3. controller.index বর্তমান tab index read/write করে।
+4. tabBar-এ tab icon ও label নির্ধারণ করা হয়েছে।
+5. tabBuilder index অনুযায়ী tab content তৈরি করে।
+6. dispose-এ controller release করা হয়েছে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – CUPERTINOTABCONTROLLER
+🇧🇩 3. LEARNING TOPIC – CUPERTINOTABCONTROLLER
 ================================================================================
-
-CupertinoTabController:
-  // এই ফাইলে শনাক্ত companion/configuration type: CupertinoTabController
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+CupertinoTabController হলো ChangeNotifier-ভিত্তিক controller, যা
+CupertinoTabScaffold-এর selected tab index নিয়ন্ত্রণ করে। এটি StatefulWidget-এর
+State-এ তৈরি করে lifecycle শেষে dispose করতে হয়। Controller ছাড়া scaffold
+নিজস্ব tab state-ও পরিচালনা করতে পারে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE
 ================================================================================
+- CupertinoTabController({int initialIndex = 0}): controller তৈরি করে।
+- index: int; selected tab index read/write।
+- addListener(): index পরিবর্তন observe করে।
+- removeListener(): listener সরায়।
+- dispose(): controller resource release করে।
 
-📌 A. Basic use
-   - `CupertinoTabController`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+- CupertinoTabScaffold: tab bar ও tab content host করে।
+- CupertinoTabBar: bottom tab navigation bar।
+- CupertinoTabView: প্রতিটি tab-এর নিজস্ব Navigator দেয়।
+- ChangeNotifier: listener notification mechanism।
+- State.initState()/dispose(): controller lifecycle।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `package, backgroundColor, foregroundColor, controller, initialIndex` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+- initialIndex 0 ও 2 দিয়ে পরীক্ষা করুন।
+- controller.addListener() দিয়ে tab change observe করুন।
+- tab switch button বাদ দিয়ে tab bar থেকে নির্বাচন করুন।
+- tab index valid range-এর মধ্যে রাখুন।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+- CupertinoTabController
+- CupertinoTabScaffold
+- CupertinoTabBar
+- CupertinoTabView
+- ChangeNotifier
+- BottomNavigationBarItem
+- State
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
-
-📌 G. Important Related Widgets / APIs:
-   - CupertinoTabController, CupertinoTabController, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
-
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে CupertinoTabController-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
-
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+1. চারটি tab তৈরি করুন।
+2. একটি button দিয়ে নির্দিষ্ট tab select করুন।
+3. listener দিয়ে selected index দেখান।
+4. controller dispose করার প্রয়োজন ব্যাখ্যা করুন।
 ================================================================================
 */
