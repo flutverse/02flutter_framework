@@ -30,7 +30,7 @@ class _TouchVsMouseHoverPageState extends State<TouchVsMouseHoverPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Touch vs Mouse Hover'),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: Colors.teal,
         foregroundColor: Colors.white,
       ),
       body: Center(
