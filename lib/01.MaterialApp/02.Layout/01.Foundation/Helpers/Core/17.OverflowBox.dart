@@ -100,6 +100,7 @@ OverflowBox({
   double? maxWidth,
   double? minHeight,
   double? maxHeight,
+  OverflowBoxFit fit = OverflowBoxFit.max,
   Widget? child,
 })
 
@@ -135,7 +136,12 @@ OverflowBox({
    - Default: null
    - Child-এর maximum height constraint।
 
-7. child
+7. fit
+   - Type: OverflowBoxFit
+   - Default: OverflowBoxFit.max
+   - Child overflow না করলে OverflowBox নিজে কীভাবে size নেবে তা নির্ধারণ করে।
+
+8. child
    - Type: Widget?
    - Default: null
    - যে widget-কে overflow constraints দেওয়া হবে।
