@@ -30,6 +30,8 @@ class _GeolocatorPracticePageState extends State<GeolocatorPracticePage> {
   Future<bool> _ensurePermission() async {
     final serviceEnabled = await Geolocator.isLocationServiceEnabled();
 
+    if (!mounted) return false;
+
     if (!serviceEnabled) {
       setState(() => _errorMessage = 'Enable location services on your device');
       return false;
@@ -37,8 +39,11 @@ class _GeolocatorPracticePageState extends State<GeolocatorPracticePage> {
 
     var permission = await Geolocator.checkPermission();
 
+    if (!mounted) return false;
+
     if (permission == LocationPermission.denied) {
       permission = await Geolocator.requestPermission();
+      if (!mounted) return false;
     }
 
     if (permission == LocationPermission.deniedForever) {
