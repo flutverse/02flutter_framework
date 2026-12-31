@@ -18,7 +18,8 @@ class AppBarPracticeApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       home: DefaultTabController(
         length: 2,
-        child: Scaffold(
+        child: Builder(
+          builder: (context) => Scaffold(
           appBar: AppBar(
             title: const Text('AppBar Practice'),
             leading: IconButton(
@@ -37,9 +38,11 @@ class AppBarPracticeApp extends StatelessWidget {
                 ),
               ),
               PopupMenuButton<String>(
-                onSelected: (value) => ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('Selected: $value')),
-              ),
+                onSelected: (value) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text('Selected: $value')),
+                  );
+                },
                 itemBuilder: (context) => const [
                   PopupMenuItem(value: 'settings', child: Text('Settings')),
                   PopupMenuItem(value: 'help', child: Text('Help')),
@@ -58,6 +61,7 @@ class AppBarPracticeApp extends StatelessWidget {
               Center(child: Text('Overview page')),
               Center(child: Text('Details page')),
             ],
+          ),
           ),
         ),
       ),
