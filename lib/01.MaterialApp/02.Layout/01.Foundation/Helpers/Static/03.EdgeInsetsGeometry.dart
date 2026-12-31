@@ -18,6 +18,7 @@ class EdgeInsetsGeometryPracticeApp extends StatelessWidget {
         EdgeInsetsDirectional.fromSTEB(24, 12, 8, 12);
 
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('EdgeInsetsGeometry Practice')),
