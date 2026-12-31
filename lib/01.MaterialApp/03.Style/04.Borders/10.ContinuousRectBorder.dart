@@ -125,7 +125,7 @@ const ContinuousRectangleBorder({
    - Corner radii।
 
 3. dimensions → EdgeInsetsGeometry
-   - BorderSide.width অনুযায়ী চারদিকে inset।
+   - BorderSide.strokeInset অনুযায়ী চারদিকে inset।
 
 4. preferPaintInterior → bool
    - ShapeBorder interior painting support করে কি না।
