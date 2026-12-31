@@ -25,19 +25,19 @@ class RowPracticeApp extends StatelessWidget {
               Container(
                 width: 80,
                 height: 80,
-                color: Colors.red,
+                color: Colors.teal,
                 child: const Center(child: Text('One')),
               ),
               Container(
                 width: 80,
                 height: 80,
-                color: Colors.green,
+                color: Colors.teal.shade300,
                 child: const Center(child: Text('Two')),
               ),
               Container(
                 width: 80,
                 height: 80,
-                color: Colors.blue,
+                color: Colors.teal.shade700,
                 child: const Center(child: Text('Three')),
               ),
             ],
