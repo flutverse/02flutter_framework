@@ -23,7 +23,7 @@ class RenderSliverPracticeApp extends StatelessWidget {
               expandedHeight: 160,
               flexibleSpace: FlexibleSpaceBar(
                 title: Text('RenderSliver Practice'),
-                background: ColoredBox(color: Colors.deepPurple),
+                background: ColoredBox(color: Colors.teal),
               ),
             ),
             const SliverToBoxAdapter(
