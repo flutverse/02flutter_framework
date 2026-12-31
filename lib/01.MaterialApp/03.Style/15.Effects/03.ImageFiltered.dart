@@ -1,190 +1,247 @@
-// File: 03.ImageFiltered.dart
-import 'dart:ui';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const ImageFilteredPracticeApp());
+
+class ImageFilteredPracticeApp extends StatelessWidget {
+  const ImageFilteredPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('03.ImageFiltered Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: ImageFiltered(
-          // 🏷️ imageFilter: child-এ প্রয়োগ করার ImageFilter
-          // 🔹 Default: required
-          // 📋 All Options: ImageFilter.blur, ImageFilter.dilate, ImageFilter.erode, ImageFilter.matrix
-          imageFilter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
-
-          // 🏷️ enabled: filter সক্রিয় কিনা
-          // 🔹 Default: true
-          // 📋 All Options: true / false
-          enabled: true,
-
-          child: Container(
-            width: 240,
-            height: 140,
-            color: Colors.deepPurple.shade100,
-            child: const Center(child: Text("Filtered image")),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('ImageFiltered Practice')),
+        body: Center(
+          child: ImageFiltered(
+            imageFilter: ui.ImageFilter.blur(
+              sigmaX: 5,
+              sigmaY: 5,
+            ),
+            enabled: true,
+            child: Image.network(
+              'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
+              width: 260,
+              height: 180,
+              fit: BoxFit.cover,
+            ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: ImageFiltered)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 ImageFiltered ]
-
-📌 ImageFiltered-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - child widget-এ image filter প্রয়োগ করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - imageFilter: ImageFilter.blur(sigmaX: 4, sigmaY: 4)
-   - enabled: true
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: ImageFiltered)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 ImageFiltered ]
-
-📌 ImageFiltered-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - ImageFiltered কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `dart`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `imageFilter`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Default`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Options`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `sigmaX`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `sigmaY`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `enabled`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - ImageFiltered-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. ImageFiltered একটি SingleChildRenderObjectWidget।
+2. imageFilter property-তে ImageFilter.blur() দেওয়া হয়েছে।
+3. sigmaX horizontal এবং sigmaY vertical blur strength নির্ধারণ করে।
+4. enabled true থাকায় child-এর rendered output filter হয়।
+5. Image.network child হিসেবে display হয়।
+6. ImageFiltered child-এর own output filter করে; পেছনের backdrop নয়।
 
 ================================================================================
-🇧🇩 3. IMAGEFILTERED – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – IMAGEFILTERED
 ================================================================================
 
-ImageFiltered:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. dart: এই ফাইলে ব্যবহৃত named argument
-  // 3. package: এই ফাইলে ব্যবহৃত named argument
-  // 4. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 6. imageFilter: এই ফাইলে ব্যবহৃত named argument
-  // 7. Default: এই ফাইলে ব্যবহৃত named argument
-  // 8. Options: এই ফাইলে ব্যবহৃত named argument
-  // 9. sigmaX: এই ফাইলে ব্যবহৃত named argument
-  // 10. sigmaY: এই ফাইলে ব্যবহৃত named argument
-  // 11. enabled: এই ফাইলে ব্যবহৃত named argument
-  // 12. width: এই ফাইলে ব্যবহৃত named argument
-  // 13. height: এই ফাইলে ব্যবহৃত named argument
-  // 14. color: এই ফাইলে ব্যবহৃত named argument
+📌 ImageFiltered কী?
+   - Child widget-এর rendered output-এ ImageFilter apply করে।
+   - এটি SingleChildRenderObjectWidget।
+   - Underlying RenderObject হলো RenderImageFiltered।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Important behavior:
+   1. imageFilter required।
+   2. enabled default true।
+   3. child optional।
+   4. enabled false হলে filter bypass হয় এবং child unfiltered render হয়।
+   5. Child-এর layout size পরিবর্তন হয় না; শুধু rendered output filter হয়।
+   6. ImageFilter.blur(), dilate(), erode(), matrix(), compose() ইত্যাদি ব্যবহার করা যায়।
+   7. ImageFiltered child-এর own output filter করে; BackdropFilter পেছনের already-painted content filter করে।
+   8. ImageFilter.blur() expensive হতে পারে; বড় subtree/area filter করার আগে profile করো।
+   9. Filter identity হলে enabled false করা performance-এর জন্য উপকারী হতে পারে।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
-================================================================================
-
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - ImageFilter ও ImageFiltered-এর পার্থক্য বোঝা।
+   - Blur/dilate/erode filters apply করা।
+   - enabled দিয়ে filter toggle করা।
+   - BackdropFilter-এর সঙ্গে পার্থক্য বোঝা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – IMAGEFILTERED
 ================================================================================
 
-📌 A. Basic use
-   - `ImageFiltered`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Constructor:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, dart, package, backgroundColor, foregroundColor` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+ImageFiltered({
+  Key? key,
+  required ImageFilter imageFilter,
+  bool enabled = true,
+  Widget? child,
+})
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. key → Key?
+   - Widget identity নির্ধারণ করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. imageFilter → ImageFilter
+   - Required।
+   - Child-এর rendered output-এ apply হওয়া filter।
 
-📌 G. Important Related Widgets / APIs:
-   - ImageFiltered, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. enabled → bool
+   - Default true।
+   - Filter apply হবে কি না।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে ImageFiltered-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+4. child → Widget?
+   - Filter apply হওয়া child subtree।
+
+================================================================================
+🇧🇩 4.1 IMAGEFILTERED – IMPORTANT PROPERTIES
+================================================================================
+
+1. imageFilter → ImageFilter
+   - Current image filter configuration।
+
+2. enabled → bool
+   - Filter operation enable/disable।
+
+3. child → Widget?
+   - Child subtree।
+
+================================================================================
+🇧🇩 4.2 IMAGEFILTER – COMMON FACTORIES
+================================================================================
+
+1. ImageFilter.blur({sigmaX, sigmaY, tileMode, bounds})
+   - Gaussian blur।
+
+2. ImageFilter.dilate({radiusX, radiusY})
+   - Pixel expansion/dilation।
+
+3. ImageFilter.erode({radiusX, radiusY})
+   - Pixel contraction/erosion।
+
+4. ImageFilter.matrix(Float64List matrix4, {filterQuality})
+   - Matrix transformation।
+
+5. ImageFilter.compose({required outer, required inner})
+   - দুইটি filter compose করে।
+
+6. ImageFilter.shader(FragmentShader shader)
+   - FragmentShader দিয়ে custom filter।
+
+📌 বিস্তারিত factory signatures: 13.Shaders/02.ImageFilter.dart।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. ImageFilter
+   - Raster image filter configuration।
+
+2. RenderImageFiltered
+   - ImageFiltered-এর RenderObject implementation।
+
+3. BackdropFilter
+   - Child-এর পিছনের content filter করে।
+
+4. ColorFiltered
+   - Child-এর color transformation apply করে।
+
+5. ShaderMask
+   - Child output-এ Shader blend করে।
+
+6. ClipRect
+   - Filtered child-এর paint bounds clip করে।
+
+7. RepaintBoundary
+   - Repaint isolation boundary তৈরি করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Blur
+
+ImageFiltered(
+  imageFilter: ui.ImageFilter.blur(
+    sigmaX: 10,
+    sigmaY: 10,
+  ),
+  child: const FlutterLogo(size: 120),
+);
+
+📌 B. Toggle filter
+
+ImageFiltered(
+  imageFilter: ui.ImageFilter.blur(sigmaX: 6, sigmaY: 6),
+  enabled: isBlurEnabled,
+  child: const MyContent(),
+);
+
+📌 C. Dilate
+
+ImageFiltered(
+  imageFilter: ui.ImageFilter.dilate(radiusX: 3, radiusY: 3),
+  child: const Text('Dilation'),
+);
+
+📌 D. Erode
+
+ImageFiltered(
+  imageFilter: ui.ImageFilter.erode(radiusX: 3, radiusY: 3),
+  child: const Text('Erosion'),
+);
+
+📌 E. Compose filters
+   - ImageFilter.compose() দিয়ে dilate + blur combine করো।
+
+📌 F. Compare with BackdropFilter
+   - ImageFiltered child-এর output filter করে।
+   - BackdropFilter child-এর পিছনের painted content filter করে।
+
+📌 G. Performance
+   - শুধু child blur দরকার হলে ImageFiltered ব্যবহার করো।
+   - BackdropFilter ব্যবহার করে অপ্রয়োজনীয় backdrop capture এড়িয়ে চলো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- ImageFiltered
+- RenderImageFiltered
+- ImageFilter
+- BackdropFilter
+- ColorFiltered
+- ShaderMask
+- FragmentShader
+- ClipRect
+- RepaintBoundary
+- CustomPaint
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and compare filtered/unfiltered image.
+2. Change sigmaX and sigmaY.
+3. Toggle enabled.
+4. Apply dilate and erode.
+5. Compose two filters.
+6. Apply ImageFilter.matrix().
+7. Compare ImageFiltered and BackdropFilter.
+8. Clip a large filtered child with ClipRect.
+9. Profile a large image blur.
+10. Build a blur toggle control.
 
 ================================================================================
 */
