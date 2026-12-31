@@ -1,75 +1,108 @@
-// File: 03.InteractiveViewer.dart
 import 'package:flutter/material.dart';
-import 'package:flutter/gestures.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const InteractiveViewerPracticeApp());
+
+class InteractiveViewerPracticeApp extends StatelessWidget {
+  const InteractiveViewerPracticeApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return const MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text('03.InteractiveViewer Practice'),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
-        ),
-        body: Center(
-          child: InteractiveViewer(
-            // 🏷️ boundaryMargin: boundary margin
-            // 🔹 Default: EdgeInsets.zero
-            // 📋 All Options: EdgeInsets
-            boundaryMargin: const EdgeInsets.all(20),
+      home: InteractiveViewerPracticePage(),
+    );
+  }
+}
 
-            // 🏷️ constrained: constrained to viewport
-            // 🔹 Default: true
-            // 📋 All Options: true, false
-            constrained: true,
+class InteractiveViewerPracticePage extends StatefulWidget {
+  const InteractiveViewerPracticePage({super.key});
 
-            // 🏷️ maxScale: maximum scale
-            // 🔹 Default: 2.5
-            // 📋 All Options: double
-            maxScale: 4.0,
+  @override
+  State<InteractiveViewerPracticePage> createState() =>
+      _InteractiveViewerPracticePageState();
+}
 
-            // 🏷️ minScale: minimum scale
-            // 🔹 Default: 0.8
-            // 📋 All Options: double
-            minScale: 0.5,
+class _InteractiveViewerPracticePageState
+    extends State<InteractiveViewerPracticePage> {
+  final TransformationController _transformationController =
+      TransformationController();
 
-            // 🏷️ panEnabled: pan enabled
-            // 🔹 Default: true
-            // 📋 All Options: true, false
-            panEnabled: true,
+  @override
+  void dispose() {
+    _transformationController.dispose();
+    super.dispose();
+  }
 
-            // 🏷️ scaleEnabled: scale enabled
-            // 🔹 Default: true
-            // 📋 All Options: true, false
-            scaleEnabled: true,
-
-            // 🏷️ scaleFactor: scale factor
-            // 🔹 Default: 200.0
-            // 📋 All Options: double
-            scaleFactor: 200.0,
-
-            // 🏷️ transformationController: transformation controller
-            // 🔹 Default: null
-            // 📋 All Options: TransformationController?
-            transformationController: null,
-
-            // 🏷️ child: zoomable/pannable child
-            // 🔹 Default: required
-            // 📋 All Options: Widget
-            child: Container(
-              width: 200,
-              height: 200,
-              color: Colors.deepPurple.shade100,
-              child: const Center(child: Text("Zoom me")),
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('InteractiveViewer Practice')),
+      body: Column(
+        children: [
+          Expanded(
+            child: Center(
+              child: InteractiveViewer(
+                transformationController: _transformationController,
+                constrained: false,
+                boundaryMargin: const EdgeInsets.all(100),
+                minScale: 0.5,
+                maxScale: 4,
+                panAxis: PanAxis.free,
+                child: SizedBox(
+                  width: 600,
+                  height: 600,
+                  child: Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: List.generate(
+                      36,
+                      (index) => SizedBox(
+                        width: 90,
+                        height: 90,
+                        child: ColoredBox(
+                          color: Colors.primaries[index % Colors.primaries.length],
+                          child: Center(
+                            child: Text(
+                              '$index',
+                              style: const TextStyle(color: Colors.white),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
             ),
           ),
-        ),
+          Padding(
+            padding: const EdgeInsets.all(12),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                ElevatedButton(
+                  onPressed: () {
+                    _transformationController.value = Matrix4.identity();
+                  },
+                  child: const Text('Reset'),
+                ),
+                ElevatedButton(
+                  onPressed: () {
+                    _transformationController.value =
+                        Matrix4.diagonal3Values(1.5, 1.5, 1);
+                  },
+                  child: const Text('Zoom 1.5x'),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -77,195 +110,377 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: InteractiveViewer)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 InteractiveViewer ]
 
-📌 InteractiveViewer-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - pinch-to-zoom ও pan করা যায় এমন interactive child তৈরি করা।
-   - image, map, chart zoom করার জন্য ব্যবহৃত।
-
-2. প্যারামিটার ম্যাপিং:
-   - alignPanAxis, boundaryMargin, constrained, maxScale, minScale, panEnabled,
-     scaleEnabled, scaleFactor, transformationController, child
+1. InteractiveViewerPracticePage একটি StatefulWidget।
+2. TransformationController child-এর current transformation matrix ধরে রাখে।
+3. constrained: false child-কে viewport-এর চেয়ে বড় size নিতে দেয়।
+4. boundaryMargin: EdgeInsets.all(100) child boundary-এর বাইরে অতিরিক্ত pan space দেয়।
+5. minScale ও maxScale zoom range নির্ধারণ করে।
+6. panAxis: PanAxis.free সব direction-এ pan করতে দেয়।
+7. Reset button Matrix4.identity() দিয়ে transformation reset করে।
+8. Zoom button Matrix4.diagonal3Values() দিয়ে scale matrix set করে।
+9. dispose() method-এ TransformationController dispose করা হয়েছে।
 
 ================================================================================
-Section 3: InteractiveViewer – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – INTERACTIVEVIEWER
 ================================================================================
+
+📌 InteractiveViewer-এর কাজ:
+   - Child widget-কে pan ও zoom interaction করতে দেয়।
+   - Touch pinch, mouse wheel এবং trackpad interaction support করে।
+   - Map, diagram, large canvas, floor plan ও image viewer-এর জন্য উপযোগী।
+
+📌 Widget type:
+   - InteractiveViewer একটি StatefulWidget।
+   - Child transformation internally পরিচালনা করে; external control-এর জন্য
+     TransformationController ব্যবহার করা যায়।
+
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. child constructor-এ child required।
+   2. builder constructor child on demand তৈরি করে।
+   3. panEnabled default true।
+   4. scaleEnabled default true।
+   5. panAxis default PanAxis.free।
+   6. minScale default 0.8।
+   7. maxScale default 2.5।
+   8. boundaryMargin default EdgeInsets.zero।
+   9. constrained default true; builder constructor-এ false।
+   10. clipBehavior default Clip.hardEdge।
+   11. scaleFactor mouse/pointer scroll scaling-এর sensitivity নিয়ন্ত্রণ করে; pinch zoom নয়।
+   12. trackpadScrollCausesScale default false।
+   13. transformationController optional; নিজে তৈরি করলে dispose করতে হবে।
+
+📌 Clipping ও gesture:
+   - clipBehavior: Clip.none হলে child viewport-এর বাইরে paint হতে পারে।
+   - কিন্তু InteractiveViewer-এর original viewport-এর বাইরে gesture receive হয় না।
+   - তাই Clip.none ব্যবহার করলে InteractiveViewer-এর size intended interactive area
+     অনুযায়ী নির্ধারণ করো।
+
+📌 Constraints:
+   - constrained true হলে child parent-এর normal constraints পায়।
+   - constrained false হলে child unconstrained layout পায়; বড় canvas-এর জন্য উপযোগী।
+   - বড় child-কে viewport-এ pan করে দেখাতে constrained false ব্যবহার করা যায়।
+
+📌 শেখার লক্ষ্য:
+   - Pan ও zoom interaction তৈরি করা।
+   - Boundary ও scale limit নিয়ন্ত্রণ করা।
+   - TransformationController দিয়ে matrix read/update করা।
+   - InteractiveViewer.builder-এর lazy viewport pattern বোঝা।
+
+================================================================================
+🇧🇩 4. MAIN API REFERENCE – INTERACTIVEVIEWER
+================================================================================
+
 InteractiveViewer({
   Key? key,
-  bool alignPanAxis = false,
+  Clip clipBehavior = Clip.hardEdge,
+  PanAxis panAxis = PanAxis.free,
   EdgeInsets boundaryMargin = EdgeInsets.zero,
   bool constrained = true,
   double maxScale = 2.5,
   double minScale = 0.8,
+  double interactionEndFrictionCoefficient = _kDrag,
+  GestureScaleEndCallback? onInteractionEnd,
+  GestureScaleStartCallback? onInteractionStart,
+  GestureScaleUpdateCallback? onInteractionUpdate,
+  bool panEnabled = true,
+  bool scaleEnabled = true,
+  double scaleFactor = kDefaultMouseScrollToScaleFactor,
+  TransformationController? transformationController,
+  Alignment? alignment,
+  bool trackpadScrollCausesScale = false,
+  required Widget child,
+})
+
+📌 Constructor Parameters:
+
+1. key → Key?
+   - Widget identity নির্ধারণ করে।
+
+2. clipBehavior → Clip
+   - Default Clip.hardEdge।
+   - Child viewport bounds-এর বাইরে paint হলে clipping behavior নির্ধারণ করে।
+
+3. panAxis → PanAxis
+   - Default PanAxis.free।
+   - Pan কোন axis-এ অনুমোদিত তা নির্ধারণ করে।
+
+4. boundaryMargin → EdgeInsets
+   - Default EdgeInsets.zero।
+   - Child-এর visible boundary-এর বাইরে pan margin নির্ধারণ করে।
+   - সব side finite অথবা সব side infinite হতে হবে; mixed infinite/finite নয়।
+
+5. constrained → bool
+   - Default true।
+   - Child normal parent constraints পাবে কি না।
+   - false হলে child unconstrained layout পায়।
+
+6. maxScale → double
+   - Default 2.5।
+   - Maximum zoom scale।
+   - minScale-এর সমান বা বড় হতে হবে।
+
+7. minScale → double
+   - Default 0.8।
+   - Minimum zoom scale।
+   - Finite এবং zero-এর চেয়ে বড় হতে হবে।
+
+8. interactionEndFrictionCoefficient → double
+   - Default framework drag coefficient।
+   - Gesture শেষ হওয়ার পর pan deceleration নিয়ন্ত্রণ করে।
+   - Positive finite value হতে হবে।
+
+9. onInteractionEnd → GestureScaleEndCallback?
+   - Pan/scale gesture শেষ হলে callback।
+
+10. onInteractionStart → GestureScaleStartCallback?
+    - Pan/scale gesture শুরু হলে callback।
+
+11. onInteractionUpdate → GestureScaleUpdateCallback?
+    - Pan/scale gesture update হলে callback।
+
+12. panEnabled → bool
+    - Default true।
+    - User panning enable/disable করে।
+
+13. scaleEnabled → bool
+    - Default true।
+    - User scaling enable/disable করে।
+
+14. scaleFactor → double
+    - Default kDefaultMouseScrollToScaleFactor।
+    - Mouse/pointer scroll থেকে scaling sensitivity নির্ধারণ করে।
+    - Pinch zoom-এর sensitivity নিয়ন্ত্রণ করে না।
+
+15. transformationController → TransformationController?
+    - Child transformation matrix externally read/update করতে দেয়।
+
+16. alignment → Alignment?
+    - Transformation-এর সময় child origin-এর alignment নির্ধারণ করে।
+
+17. trackpadScrollCausesScale → bool
+    - Default false।
+    - Trackpad scroll pan-এর বদলে scale করবে কি না।
+
+18. child → Widget
+    - Required।
+    - Pan/zoom হবে এমন widget।
+
+================================================================================
+🇧🇩 4.1 INTERACTIVEVIEWER.BUILDER – CONSTRUCTOR
+================================================================================
+
+InteractiveViewer.builder({
+  Key? key,
+  Clip clipBehavior = Clip.hardEdge,
+  PanAxis panAxis = PanAxis.free,
+  EdgeInsets boundaryMargin = EdgeInsets.zero,
+  double maxScale = 2.5,
+  double minScale = 0.8,
+  double interactionEndFrictionCoefficient = _kDrag,
+  GestureScaleEndCallback? onInteractionEnd,
+  GestureScaleStartCallback? onInteractionStart,
+  GestureScaleUpdateCallback? onInteractionUpdate,
   bool panEnabled = true,
   bool scaleEnabled = true,
   double scaleFactor = 200.0,
   TransformationController? transformationController,
-  Clip clipBehavior = Clip.hardEdge,
-  Widget? child,
+  Alignment? alignment,
+  bool trackpadScrollCausesScale = false,
+  required InteractiveViewerWidgetBuilder builder,
 })
 
-Section 4: TransformationController – ALL MAIN PROPERTIES WITH DEFAULT VALUES
-================================================================================
-TransformationController({
-  Matrix4? value,
-})
-TransformationController.value → Matrix4
-TransformationController.toScene(Offset) → Offset
-TransformationController.toSceneRect(Rect) → Rect
-TransformationController.addListener(VoidCallback) → void
-TransformationController.removeListener(VoidCallback) → void
-TransformationController.dispose() → void
+📌 পার্থক্য:
+   - child parameter নেই; builder required।
+   - constrained property নেই; internally false।
+   - viewport transformation অনুযায়ী child content on demand তৈরি করা যায়।
 
-Section 5: EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-Snippets:
-  InteractiveViewer(
-    minScale: 0.5,
-    maxScale: 4.0,
-    child: Image.asset("assets/photo.png"),
-  )
+📌 InteractiveViewerWidgetBuilder:
 
-Related widgets: GestureDetector, PhotoView, Transform, ZoomableImage
+Widget Function(
+  BuildContext context,
+  Quad viewport,
+)
 
-Practice tasks:
-  1. Image zoom করার InteractiveViewer তৈরি করুন।
-  2. transformationController দিয়ে reset button যোগ করুন।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: InteractiveViewer)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 InteractiveViewer ]
-
-📌 InteractiveViewer-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - InteractiveViewer কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `alignPanAxis`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Default`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Options`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `boundaryMargin`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `constrained`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `maxScale`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `minScale`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `panEnabled`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - InteractiveViewer-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+   - context: Current build context।
+   - viewport: Current visible viewport-এর child-coordinate Quad।
+   - Visible viewport অনুযায়ী প্রয়োজনীয় content build করতে ব্যবহার হয়।
 
 ================================================================================
-🇧🇩 3. INTERACTIVEVIEWER – API / CONFIGURATION REFERENCE
+🇧🇩 4.2 PANAXIS – ENUM VALUES
 ================================================================================
 
-InteractiveViewer:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. alignPanAxis: এই ফাইলে ব্যবহৃত named argument
-  // 6. Default: এই ফাইলে ব্যবহৃত named argument
-  // 7. Options: এই ফাইলে ব্যবহৃত named argument
-  // 8. boundaryMargin: এই ফাইলে ব্যবহৃত named argument
-  // 9. constrained: এই ফাইলে ব্যবহৃত named argument
-  // 10. maxScale: এই ফাইলে ব্যবহৃত named argument
-  // 11. minScale: এই ফাইলে ব্যবহৃত named argument
-  // 12. panEnabled: এই ফাইলে ব্যবহৃত named argument
-  // 13. scaleEnabled: এই ফাইলে ব্যবহৃত named argument
-  // 14. scaleFactor: এই ফাইলে ব্যবহৃত named argument
+1. PanAxis.free
+   - Horizontal ও vertical—দুই direction-এ freely pan করা যায়।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+2. PanAxis.horizontal
+   - শুধু horizontal pan।
+
+3. PanAxis.vertical
+   - শুধু vertical pan।
+
+4. PanAxis.aligned
+   - Horizontal অথবা vertical axis-এ pan করা যায়; diagonal pan নয়।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – TRANSFORMATIONCONTROLLER
+🇧🇩 4.3 TRANSFORMATIONCONTROLLER – PROPERTIES AND METHODS
 ================================================================================
 
-TransformationController:
-  // এই ফাইলে শনাক্ত companion/configuration type: TransformationController
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+TransformationController extends ValueNotifier<Matrix4>।
+
+📌 Constructor:
+
+TransformationController([Matrix4? value])
+
+1. value → Matrix4
+   - Current transformation matrix।
+   - Read/set করে child transformation নিয়ন্ত্রণ করা যায়।
+
+📌 Method:
+
+1. toScene(Offset viewportPoint) → Offset
+   - Viewport coordinate-এর point-কে transformed child scene coordinate-এ convert করে।
+
+2. dispose() → void
+   - Controller resource release করে।
+
+📌 Inherited ValueNotifier API:
+   - addListener()
+   - removeListener()
+   - notifyListeners()
+   - value
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 5. RELATED API REFERENCE
 ================================================================================
 
-📌 A. Basic use
-   - `InteractiveViewer`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. TransformationController
+   - Child transformation matrix control করে।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, alignPanAxis` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+2. Matrix4
+   - Translation, rotation ও scale transformation ধারণ করে।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+3. PanAxis
+   - Pan direction restriction নির্ধারণ করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+4. GestureScaleStartDetails
+   - Interaction শুরু হওয়ার details দেয়।
 
-📌 G. Important Related Widgets / APIs:
-   - InteractiveViewer, TransformationController, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+5. GestureScaleUpdateDetails
+   - Scale/pan update details দেয়।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে InteractiveViewer-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+6. GestureScaleEndDetails
+   - Interaction শেষ হওয়ার details দেয়।
+
+7. InteractiveViewer.builder
+   - Visible viewport অনুযায়ী child content build করে।
+
+8. Clip
+   - Child clipping behavior নির্ধারণ করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Basic pan and zoom
+
+InteractiveViewer(
+  child: Container(
+    width: 600,
+    height: 600,
+    color: Colors.teal,
+    child: const Center(child: Text('Pan and zoom')),
+  ),
+);
+
+📌 B. Disable pan
+
+InteractiveViewer(
+  panEnabled: false,
+  child: const FlutterLogo(size: 300),
+);
+
+📌 C. Disable scale
+
+InteractiveViewer(
+  scaleEnabled: false,
+  child: const FlutterLogo(size: 300),
+);
+
+📌 D. Restrict pan to horizontal
+
+InteractiveViewer(
+  panAxis: PanAxis.horizontal,
+  child: const FlutterLogo(size: 500),
+);
+
+📌 E. Allow pan outside child boundary
+
+InteractiveViewer(
+  boundaryMargin: const EdgeInsets.all(100),
+  child: const FlutterLogo(size: 300),
+);
+
+📌 F. Reset transformation
+
+transformationController.value = Matrix4.identity();
+
+📌 G. Convert viewport point to scene point
+
+final scenePoint = transformationController.toScene(
+  const Offset(100, 100),
+);
+
+📌 H. Listen to transformation changes
+
+transformationController.addListener(() {
+  debugPrint('${transformationController.value}');
+});
+
+📌 I. Use InteractiveViewer.builder
+
+InteractiveViewer.builder(
+  builder: (context, viewport) {
+    // Build only the content intersecting the visible viewport.
+    return const SizedBox(width: 2000, height: 2000);
+  },
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- InteractiveViewer
+- InteractiveViewerWidgetBuilder
+- TransformationController
+- Matrix4
+- PanAxis
+- Clip
+- Quad
+- Offset
+- GestureScaleStartDetails
+- GestureScaleUpdateDetails
+- GestureScaleEndDetails
+- ValueNotifier
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a large child and pan in all directions.
+2. Pinch to zoom in and out.
+3. Change minScale and maxScale.
+4. Disable pan and test scale.
+5. Disable scale and test pan.
+6. Compare all PanAxis values.
+7. Change boundaryMargin.
+8. Use constrained false with a large canvas.
+9. Reset transformation using TransformationController.
+10. Convert a viewport point using toScene().
+11. Test clipBehavior Clip.none and observe gesture boundary.
+12. Build a large diagram using InteractiveViewer.builder.
 
 ================================================================================
 */
