@@ -1,185 +1,487 @@
-// File: 02.Geolocator.dart
 import 'package:flutter/material.dart';
+import 'package:geolocator/geolocator.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const GeolocatorPracticeApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class GeolocatorPracticeApp extends StatelessWidget {
+  const GeolocatorPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('02.Geolocator Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Card(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.extension, size: 64, color: Colors.deepPurple),
-                const SizedBox(height: 12),
-                Text('02.Geolocator', textAlign: TextAlign.center),
-                const SizedBox(height: 12),
-                OutlinedButton(
-                  onPressed: () {},
-                  child: const Text('Plugin integration point'),
-                ),
-              ],
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: GeolocatorPracticePage(),
+    );
+  }
+}
+
+class GeolocatorPracticePage extends StatefulWidget {
+  const GeolocatorPracticePage({super.key});
+
+  @override
+  State<GeolocatorPracticePage> createState() => _GeolocatorPracticePageState();
+}
+
+class _GeolocatorPracticePageState extends State<GeolocatorPracticePage> {
+  Position? _position;
+  String? _errorMessage;
+  bool _isLoading = false;
+
+  Future<bool> _ensurePermission() async {
+    final serviceEnabled = await Geolocator.isLocationServiceEnabled();
+
+    if (!serviceEnabled) {
+      setState(() => _errorMessage = 'Enable location services on your device');
+      return false;
+    }
+
+    var permission = await Geolocator.checkPermission();
+
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+    }
+
+    if (permission == LocationPermission.deniedForever) {
+      setState(() {
+        _errorMessage = 'Location permission is permanently denied. Open app settings.';
+      });
+      return false;
+    }
+
+    if (permission == LocationPermission.denied ||
+        permission == LocationPermission.unableToDetermine) {
+      setState(() => _errorMessage = 'Location permission was not granted');
+      return false;
+    }
+
+    return true;
+  }
+
+  Future<void> _getCurrentPosition() async {
+    setState(() {
+      _isLoading = true;
+      _errorMessage = null;
+    });
+
+    try {
+      if (!await _ensurePermission()) return;
+
+      final position = await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.high,
+          timeLimit: Duration(seconds: 15),
+        ),
+      );
+
+      if (!mounted) return;
+
+      setState(() => _position = position);
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _errorMessage = error.toString());
+    } finally {
+      if (mounted) {
+        setState(() => _isLoading = false);
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Geolocator Practice')),
+      body: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            FilledButton.icon(
+              onPressed: _isLoading ? null : _getCurrentPosition,
+              icon: const Icon(Icons.my_location),
+              label: Text(_isLoading ? 'Getting location...' : 'Get current position'),
             ),
-          ),
+            const SizedBox(height: 16),
+            if (_position != null) ...[
+              Text('Latitude: ${_position!.latitude}'),
+              Text('Longitude: ${_position!.longitude}'),
+              Text('Accuracy: ${_position!.accuracy.toStringAsFixed(1)} m'),
+              Text('Timestamp: ${_position!.timestamp}'),
+            ],
+            if (_errorMessage != null)
+              Text(
+                _errorMessage!,
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+          ],
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Card)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Card ]
-
-📌 Card-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - বর্তমান pubspec dependency না বদলে plugin integration-এর UI ও architectural boundary দেখানো।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর গুরুত্বপূর্ণ input, state, validation, callback ও accessibility parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Geolocator)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Geolocator ]
-
-📌 Geolocator-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Geolocator কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `mainAxisSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `size`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `textAlign`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onPressed`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Geolocator-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. Geolocator package platform-specific location API provide করে।
+2. isLocationServiceEnabled() device location service check করে।
+3. checkPermission()/requestPermission() runtime permission flow handle করে।
+4. deniedForever হলে app settings guidance দেখানো হয়েছে।
+5. getCurrentPosition() LocationSettings অনুযায়ী current Position return করে।
+6. Position থেকে latitude, longitude, accuracy ও timestamp পড়া হয়েছে।
+7. timeLimit request timeout configure করে।
+8. try/catch platform/permission/timeout errors handle করে।
+9. Async result-এর পরে mounted check করা হয়েছে।
+10. Loading state duplicate request prevent করে।
 
 ================================================================================
-🇧🇩 3. GEOLOCATOR – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – GEOLOCATOR PLUGIN
 ================================================================================
 
-Geolocator:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. padding: এই ফাইলে ব্যবহৃত named argument
-  // 6. mainAxisSize: এই ফাইলে ব্যবহৃত named argument
-  // 7. size: এই ফাইলে ব্যবহৃত named argument
-  // 8. color: এই ফাইলে ব্যবহৃত named argument
-  // 9. height: এই ফাইলে ব্যবহৃত named argument
-  // 10. textAlign: এই ফাইলে ব্যবহৃত named argument
-  // 11. onPressed: এই ফাইলে ব্যবহৃত named argument
-  // 12. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 Geolocator কী?
+   - geolocator external Flutter plugin; platform location services access করে।
+   - Current/last-known location, continuous updates, permission checks, distance/bearing calculations দেয়।
+   - এটি Widget নয়; static API ও data/configuration classes provide করে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Important features:
+   1. Device location service enabled check।
+   2. Runtime permission check/request।
+   3. Current position।
+   4. Last known position।
+   5. Continuous position stream।
+   6. Distance and bearing between coordinates।
+   7. Location accuracy status।
+   8. App/location settings open।
+   9. Platform-specific LocationSettings।
+   10. Geocoding address lookup আলাদা geocoding package-এর কাজ।
+
+📌 Important:
+   - Location permission user control করে; granted মানেই precise location guarantee নয়।
+   - Android 12+ approximate permission grant করতে পারে।
+   - Background location-এর জন্য separate permission/foreground service requirements আছে।
+   - Web-এ secure context (HTTPS/localhost) ও browser permission প্রয়োজন।
+   - Location data sensitive; collect/store/share করার আগে clear purpose ও consent নিশ্চিত করো।
+
+📌 শেখার লক্ষ্য:
+   - Geolocator static methods বোঝা।
+   - Permission/service status handle করা।
+   - Current/stream location request করা।
+   - Platform-specific settings ও privacy requirements বোঝা।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 4. MAIN API REFERENCE – GEOLOCATOR
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 Package:
+
+geolocator: ^14.1.2
+
+📌 Import:
+
+import 'package:geolocator/geolocator.dart';
+
+📌 Important static methods:
+
+1. isLocationServiceEnabled() → Future<bool>
+   - Device location service enabled কি না।
+
+2. checkPermission() → Future<LocationPermission>
+   - Current permission status।
+
+3. requestPermission() → Future<LocationPermission>
+   - Runtime location permission request।
+
+4. getCurrentPosition({LocationSettings? locationSettings})
+   → Future<Position>
+   - Current device position request।
+
+5. getLastKnownPosition({...}) → Future<Position?>
+   - Last known cached position; null হতে পারে।
+
+6. getPositionStream({LocationSettings? locationSettings})
+   → Stream<Position>
+   - Continuous position updates।
+
+7. getLocationAccuracy() → Future<LocationAccuracyStatus>
+   - Granted accuracy full/reduced কি না।
+
+8. distanceBetween(
+     double startLatitude,
+     double startLongitude,
+     double endLatitude,
+     double endLongitude,
+   ) → double
+   - দুই coordinate-এর distance meters-এ।
+
+9. bearingBetween(
+     double startLatitude,
+     double startLongitude,
+     double endLatitude,
+     double endLongitude,
+   ) → double
+   - দুই coordinate-এর bearing degrees-এ।
+
+10. openAppSettings() → Future<bool>
+    - App settings open করে।
+
+11. openLocationSettings() → Future<bool>
+    - Device location settings open করে।
+
+📌 Note:
+   - Geolocator 13+ এ deprecated desiredAccuracy/forceAndroidLocationManager/timeLimit
+     arguments-এর পরিবর্তে LocationSettings ব্যবহার করো।
+   - Geocoding APIs এই package-এর অংশ নয়।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 LOCATIONPERMISSION – ENUM
 ================================================================================
 
-📌 A. Basic use
-   - `Geolocator`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. LocationPermission.denied
+   - Permission not granted; request করা যায়।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, padding` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+2. LocationPermission.deniedForever
+   - User permanently deny করেছে।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+3. LocationPermission.whileInUse
+   - App ব্যবহারকালে location access।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+4. LocationPermission.always
+   - Always/background permission।
 
-📌 G. Important Related Widgets / APIs:
-   - Geolocator, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+5. LocationPermission.unableToDetermine
+   - Permission status নির্ধারণ করা যায়নি।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Geolocator-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+================================================================================
+🇧🇩 4.2 LOCATIONACCURACY – ENUM
+================================================================================
+
+1. LocationAccuracy.lowest
+   - Lowest accuracy preference।
+
+2. LocationAccuracy.low
+   - Low accuracy।
+
+3. LocationAccuracy.medium
+   - Medium accuracy।
+
+4. LocationAccuracy.high
+   - High accuracy।
+
+5. LocationAccuracy.best
+   - Best available accuracy।
+
+6. LocationAccuracy.bestForNavigation
+   - Navigation use case-এর জন্য best accuracy preference।
+
+📌 Requested accuracy hardware/network capability ও permission-এর উপর নির্ভরশীল।
+
+================================================================================
+🇧🇩 4.3 LOCATIONSETTINGS – BASE CONFIGURATION
+================================================================================
+
+LocationSettings({
+  LocationAccuracy accuracy = LocationAccuracy.best,
+  int distanceFilter = 0,
+  Duration? timeLimit,
+})
+
+1. accuracy → LocationAccuracy
+   - Desired accuracy preference।
+
+2. distanceFilter → int
+   - Stream update-এর minimum movement distance in meters।
+
+3. timeLimit → Duration?
+   - Current position request timeout।
+
+📌 Platform-specific subclasses:
+
+1. AndroidSettings
+   - intervalDuration, forceLocationManager, foregroundNotificationConfig ইত্যাদি।
+
+2. AppleSettings
+   - activityType, pauseLocationUpdatesAutomatically, showBackgroundLocationIndicator ইত্যাদি।
+
+3. WebSettings
+   - maximumAge, timeout, enableHighAccuracy ইত্যাদি।
+
+================================================================================
+🇧🇩 4.4 POSITION – IMPORTANT PROPERTIES
+================================================================================
+
+1. latitude → double
+2. longitude → double
+3. timestamp → DateTime
+4. accuracy → double
+5. altitude → double
+6. altitudeAccuracy → double
+7. heading → double
+8. headingAccuracy → double
+9. speed → double
+10. speedAccuracy → double
+11. isMocked → bool
+
+📌 accuracy/altitudeAccuracy meters-এ; heading degrees-এ; speed meters/second-এ।
+
+================================================================================
+🇧🇩 4.5 LOCATIONACCURACYSTATUS – ENUM
+================================================================================
+
+1. LocationAccuracyStatus.precise
+   - Full/precise location access।
+
+2. LocationAccuracyStatus.reduced
+   - Approximate/reduced accuracy access।
+
+📌 Android 12+ এবং iOS-এ user approximate location grant করতে পারে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Geolocator
+   - Plugin static API।
+
+2. Position
+   - Coordinate/accuracy result model।
+
+3. LocationSettings
+   - Base request settings।
+
+4. AndroidSettings
+   - Android-specific location settings।
+
+5. AppleSettings
+   - iOS/macOS-specific location settings।
+
+6. WebSettings
+   - Browser geolocation settings।
+
+7. LocationPermission
+   - Permission status enum।
+
+8. LocationAccuracy
+   - Accuracy preference enum।
+
+9. LocationAccuracyStatus
+   - Precise/reduced status enum।
+
+10. LocationService
+    - Application-level service wrapper।
+
+11. Geocoding
+    - Coordinates/address conversion; separate package।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Current position
+
+final position = await Geolocator.getCurrentPosition(
+  locationSettings: const LocationSettings(
+    accuracy: LocationAccuracy.high,
+  ),
+);
+
+📌 B. Last known position
+
+final position = await Geolocator.getLastKnownPosition();
+
+📌 C. Continuous location stream
+
+final subscription = Geolocator.getPositionStream(
+  locationSettings: const LocationSettings(
+    accuracy: LocationAccuracy.high,
+    distanceFilter: 10,
+  ),
+).listen((position) {
+  debugPrint('${position.latitude}, ${position.longitude}');
+});
+
+// Later:
+await subscription.cancel();
+
+📌 D. Calculate distance
+
+final meters = Geolocator.distanceBetween(
+  startLatitude,
+  startLongitude,
+  endLatitude,
+  endLongitude,
+);
+
+📌 E. Calculate bearing
+
+final bearing = Geolocator.bearingBetween(
+  startLatitude,
+  startLongitude,
+  endLatitude,
+  endLongitude,
+);
+
+📌 F. Check precise/reduced accuracy
+
+final accuracyStatus = await Geolocator.getLocationAccuracy();
+
+📌 G. Open settings
+
+await Geolocator.openAppSettings();
+await Geolocator.openLocationSettings();
+
+📌 H. Android permissions
+   - ACCESS_COARSE_LOCATION for approximate location।
+   - ACCESS_FINE_LOCATION only when precise location is needed।
+   - Android 12+ approximate and precise permission together request করো।
+   - Background location/foreground service separate requirements।
+
+📌 I. iOS/macOS permissions
+   - Info.plist-এ NSLocationWhenInUseUsageDescription যোগ করো।
+   - Background tracking-এর জন্য UIBackgroundModes location ও permission requirements যাচাই করো।
+
+📌 J. Web permissions
+   - HTTPS/localhost secure context দরকার।
+   - Browser location permission handle করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND APIS
+================================================================================
+
+- Geolocator
+- Position
+- LocationSettings
+- AndroidSettings
+- AppleSettings
+- WebSettings
+- LocationPermission
+- LocationAccuracy
+- LocationAccuracyStatus
+- LocationServiceDisabledException
+- PermissionDeniedException
+- getCurrentPosition
+- getLastKnownPosition
+- getPositionStream
+- distanceBetween
+- bearingBetween
+- openAppSettings
+- openLocationSettings
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and request current location.
+2. Test service disabled and permission denied cases.
+3. Compare approximate and precise permission.
+4. Retrieve last known location.
+5. Listen to position stream and cancel subscription.
+6. Change LocationAccuracy and distanceFilter.
+7. Calculate distance between two coordinates.
+8. Calculate bearing between two coordinates.
+9. Check LocationAccuracyStatus.
+10. Explain why background location needs additional permission/configuration.
 
 ================================================================================
 */
