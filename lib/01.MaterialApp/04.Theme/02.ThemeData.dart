@@ -123,9 +123,9 @@ ThemeData({
   VisualDensity? visualDensity,
   TargetPlatform? platform,
   Color? scaffoldBackgroundColor,
-  AppBarThemeData? appBarTheme,
+  Object? appBarTheme,
   CardThemeData? cardTheme,
-  InputDecorationThemeData? inputDecorationTheme,
+  Object? inputDecorationTheme,
   ElevatedButtonThemeData? elevatedButtonTheme,
   TextButtonThemeData? textButtonTheme,
   OutlinedButtonThemeData? outlinedButtonTheme,
@@ -135,6 +135,8 @@ ThemeData({
 })
 
 📌 Note:
+   - appBarTheme parameter Object?; AppBarThemeData অথবা legacy AppBarTheme গ্রহণ করে।
+   - inputDecorationTheme parameter Object?; InputDecorationThemeData অথবা legacy InputDecorationTheme গ্রহণ করে।
    - ThemeData constructor-এ আরও অনেক color, typography, component theme ও platform parameters আছে।
    - এখানে frequently used parameters দেখানো হয়েছে; এটি complete constructor signature নয়।
 
@@ -230,11 +232,8 @@ ThemeData({
    - দুই ThemeData-এর মধ্যে interpolation করে।
    - t সাধারণত 0.0–1.0 range।
 
-3. localize({
-     required TextTheme? textTheme,
-     required CupertinoThemeData? cupertinoTheme,
-   }) → ThemeData
-   - Localized text/Cupertino theme configuration তৈরি করে।
+3. ThemeData.localize(ThemeData baseTheme, TextTheme localTextGeometry) → ThemeData
+   - baseTheme-এর সঙ্গে localTextGeometry merge করে localized ThemeData তৈরি করে।
 
 4. ThemeData.estimateBrightnessForColor(Color color) → Brightness
    - Color-এর luminance অনুযায়ী light/dark brightness estimate করে।
