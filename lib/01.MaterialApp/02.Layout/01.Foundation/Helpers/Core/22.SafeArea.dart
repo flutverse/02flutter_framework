@@ -14,6 +14,7 @@ class SafeAreaPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('SafeArea Practice')),
@@ -25,7 +26,7 @@ class SafeAreaPracticeApp extends StatelessWidget {
           minimum: const EdgeInsets.all(12),
           child: Container(
             width: double.infinity,
-            color: Colors.deepPurple.shade100,
+            color: Colors.teal.shade100,
             alignment: Alignment.center,
             child: const Text('Safe content'),
           ),
