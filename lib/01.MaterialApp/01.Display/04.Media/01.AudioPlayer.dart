@@ -45,11 +45,14 @@ class _AudioPageState extends State<AudioPage> {
       switch (player.state) {
         case PlayerState.playing:
           await player.pause();
+          break;
         case PlayerState.paused:
           await player.resume();
+          break;
         case PlayerState.stopped:
         case PlayerState.completed:
           await player.play(AssetSource('audio/sample.mp3'));
+          break;
         case PlayerState.disposed:
           return;
       }
