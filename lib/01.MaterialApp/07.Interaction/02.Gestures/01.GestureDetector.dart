@@ -110,7 +110,6 @@ GestureDetector({
   bool trackpadScrollCausesScale = false,
   bool trackpadScrollToScale = false,
   Set<PointerDeviceKind>? supportedDevices,
-  bool? trackpadScrollToScale,
 })
 
 প্রধান parameter:
