@@ -111,10 +111,8 @@ const ElevatedButtonThemeData({
    - Default null।
    - Descendant ElevatedButton-এর default visual style।
 
-📌 Method:
-
-copyWith({ButtonStyle? style}) → ElevatedButtonThemeData
-   - নতুন style দিয়ে copy তৈরি করে।
+📌 ElevatedButtonThemeData-এর সরাসরি copyWith() method নেই।
+   - style প্রয়োজনমতো ButtonStyle.merge() করে নতুন ElevatedButtonThemeData তৈরি করো।
 
 📌 Static method:
 
@@ -164,8 +162,8 @@ ElevatedButton({
   ButtonStyle? style,
   FocusNode? focusNode,
   bool autofocus = false,
-  Clip clipBehavior = Clip.none,
-  WidgetStatesController? statesController,
+  Clip? clipBehavior,
+  MaterialStatesController? statesController,
 })
 
 1. child → Widget?
@@ -209,6 +207,10 @@ ElevatedButton.styleFrom({
   Color? disabledBackgroundColor,
   Color? shadowColor,
   Color? surfaceTintColor,
+  Color? iconColor,
+  double? iconSize,
+  IconAlignment? iconAlignment,
+  Color? disabledIconColor,
   double? elevation,
   TextStyle? textStyle,
   EdgeInsetsGeometry? padding,
@@ -225,6 +227,8 @@ ElevatedButton.styleFrom({
   bool? enableFeedback,
   AlignmentGeometry? alignment,
   InteractiveInkFeatureFactory? splashFactory,
+  ButtonLayerBuilder? backgroundBuilder,
+  ButtonLayerBuilder? foregroundBuilder,
 })
 
 📌 styleFrom() একটি helper; ButtonStyle object ফেরত দেয়।
@@ -253,6 +257,11 @@ ElevatedButton.styleFrom({
 18. enableFeedback → bool?
 19. alignment → AlignmentGeometry?
 20. splashFactory → InteractiveInkFeatureFactory?
+21. iconColor → WidgetStateProperty<Color?>?
+22. iconSize → WidgetStateProperty<double?>?
+23. iconAlignment → IconAlignment?
+24. backgroundBuilder → ButtonLayerBuilder?
+25. foregroundBuilder → ButtonLayerBuilder?
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
@@ -276,8 +285,8 @@ ElevatedButton.styleFrom({
 6. WidgetStateProperty
    - Widget states অনুযায়ী style value resolve করে।
 
-7. WidgetStatesController
-   - Button state externally manage/observe করে।
+7. MaterialStatesController
+   - Button state externally manage/observe করে; এটি WidgetStatesController-এর Material alias।
 
 8. FocusNode
    - Keyboard focus management।
