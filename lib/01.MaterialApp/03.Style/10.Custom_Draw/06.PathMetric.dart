@@ -43,12 +43,12 @@ class _PathMetricPainter extends CustomPainter {
       );
 
     final fullPaint = Paint()
-      ..color = Colors.deepPurple.shade100
+      ..color = Colors.teal.shade100
       ..style = PaintingStyle.stroke
       ..strokeWidth = 5;
 
     final segmentPaint = Paint()
-      ..color = Colors.deepPurple
+      ..color = Colors.teal
       ..style = PaintingStyle.stroke
       ..strokeWidth = 5
       ..strokeCap = StrokeCap.round;
