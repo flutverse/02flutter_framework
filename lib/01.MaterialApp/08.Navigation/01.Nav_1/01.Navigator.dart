@@ -1,166 +1,253 @@
-// File: 01.Navigator.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const NavigatorLessonApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class NavigatorLessonApp extends StatelessWidget {
+  const NavigatorLessonApp({super.key});
+
   @override
   Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    theme: ThemeData(colorSchemeSeed: Colors.teal),
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('01.Navigator Practice'),
-        backgroundColor: Colors.teal,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Navigator(
-          onGenerateRoute: (settings) => MaterialPageRoute(
-            builder: (context) =>
-                const Scaffold(body: Center(child: Text('Navigator page'))),
-          ),
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(colorSchemeSeed: Colors.teal),
+        home: Navigator(
           initialRoute: '/',
+          onGenerateRoute: (settings) {
+            switch (settings.name) {
+              case '/':
+                return MaterialPageRoute<void>(
+                  settings: settings,
+                  builder: (_) => const NavigatorHomePage(),
+                );
+              case '/details':
+                return MaterialPageRoute<String>(
+                  settings: settings,
+                  builder: (_) => const NavigatorDetailsPage(),
+                );
+              default:
+                return MaterialPageRoute<void>(
+                  settings: settings,
+                  builder: (_) => const Scaffold(
+                    body: Center(child: Text('Unknown route')),
+                  ),
+                );
+            }
+          },
         ),
+      );
+}
+
+class NavigatorHomePage extends StatefulWidget {
+  const NavigatorHomePage({super.key});
+
+  @override
+  State<NavigatorHomePage> createState() => _NavigatorHomePageState();
+}
+
+class _NavigatorHomePageState extends State<NavigatorHomePage> {
+  String _result = 'No result returned';
+
+  Future<void> _openDetails() async {
+    final result = await Navigator.of(context).push<String>(
+      MaterialPageRoute<String>(
+        settings: const RouteSettings(name: '/details'),
+        builder: (_) => const NavigatorDetailsPage(),
       ),
-    ),
-  );
+    );
+
+    if (!mounted || result == null) return;
+    setState(() => _result = result);
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: const Text('Navigator Home')),
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(_result),
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: _openDetails,
+                child: const Text('Push details route'),
+              ),
+            ],
+          ),
+        ),
+      );
+}
+
+class NavigatorDetailsPage extends StatelessWidget {
+  const NavigatorDetailsPage({super.key});
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: const Text('Details Route')),
+        body: Center(
+          child: FilledButton(
+            onPressed: () => Navigator.of(context).pop('Details completed'),
+            child: const Text('Pop and return result'),
+          ),
+        ),
+      );
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Navigator)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Navigator ]
-
-📌 Navigator-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - imperative Navigator stack তৈরি করা।
-2. প্যারামিটার ম্যাপিং:
-   - route, navigator, dialog, overlay, settings এবং callback parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Navigator)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Navigator ]
-
-📌 Navigator-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Navigator কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onGenerateRoute`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `builder`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `initialRoute`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Navigator-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+Navigator একটি route stack পরিচালনা করে। এই example-এ onGenerateRoute দিয়ে
+home ও details route তৈরি করা হয়েছে। Details route থেকে pop করার সময় String
+result ফেরত পাঠানো হয়।
 
 ================================================================================
-🇧🇩 3. NAVIGATOR – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-
-Navigator:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. onGenerateRoute: এই ফাইলে ব্যবহৃত named argument
-  // 6. builder: এই ফাইলে ব্যবহৃত named argument
-  // 7. initialRoute: এই ফাইলে ব্যবহৃত named argument
-  // 8. Widget: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+1. MaterialApp-এর home-এ explicit Navigator widget তৈরি করা হয়েছে।
+2. initialRoute '/' দিয়ে প্রথম route নির্ধারণ করা হয়েছে।
+3. onGenerateRoute RouteSettings.name দেখে Route তৈরি করে।
+4. Navigator.of(context) nearest NavigatorState দেয়।
+5. push<String>() নতুন route stack-এর উপরে যোগ করে এবং Future<String?> দেয়।
+6. pop('Details completed') current route সরিয়ে result ফেরত পাঠায়।
+7. mounted check asynchronous navigation result-এর পরে State নিরাপদ রাখে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – MATERIALPAGEROUTE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – NAVIGATOR
 ================================================================================
+Navigator হলো StatefulWidget, যা Route-এর stack এবং navigation history পরিচালনা
+করে। নতুন page দেখাতে push, আগের page-এ ফিরতে pop এবং route replace/remove করতে
+Navigator-এর অন্যান্য API ব্যবহার করা হয়। MaterialApp সাধারণত root Navigator
+নিজে তৈরি করে; nested navigation flow-এর জন্য আলাদা Navigator ব্যবহার করা যায়।
 
-MaterialPageRoute:
-  // এই ফাইলে শনাক্ত companion/configuration type: MaterialPageRoute
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+Navigator-এর দুটি navigation model:
+- Imperative: push/pop/pushNamed-এর মাধ্যমে Route stack পরিবর্তন।
+- Declarative: pages list পরিবর্তনের মাধ্যমে route stack configure করা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE
 ================================================================================
+Navigator constructor:
+Navigator({
+  Key? key,
+  List<Page<dynamic>> pages = const <Page<dynamic>>[],
+  PopPageCallback? onPopPage, // deprecated; use onDidRemovePage
+  String? initialRoute,
+  RouteListFactory onGenerateInitialRoutes =
+      Navigator.defaultGenerateInitialRoutes,
+  RouteFactory? onGenerateRoute,
+  RouteFactory? onUnknownRoute,
+  TransitionDelegate transitionDelegate =
+      const DefaultTransitionDelegate<dynamic>(),
+  bool reportsRouteUpdateToEngine = false,
+  Clip clipBehavior = Clip.hardEdge,
+  List<NavigatorObserver> observers = const <NavigatorObserver>[],
+  bool requestFocus = true,
+  String? restorationScopeId,
+  TraversalEdgeBehavior routeTraversalEdgeBehavior =
+      kDefaultRouteTraversalEdgeBehavior,
+  TraversalEdgeBehavior routeDirectionalTraversalEdgeBehavior =
+      kDefaultRouteDirectionalTraversalEdgeBehavior,
+  DidRemovePageCallback? onDidRemovePage,
+})
 
-📌 A. Basic use
-   - `Navigator`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+Important constructor parameters:
+- pages: List<Page<dynamic>>; declarative route configuration।
+- initialRoute: String?; initial named route।
+- onGenerateInitialRoutes: RouteListFactory; initial route stack তৈরি করে।
+- onGenerateRoute: RouteFactory?; named route-এর Route তৈরি করে।
+- onUnknownRoute: RouteFactory?; unknown route fallback।
+- observers: List<NavigatorObserver>; navigation event observe করে।
+- transitionDelegate: TransitionDelegate; page-based route transition resolve করে।
+- restorationScopeId: String?; route history restoration enable করে।
+- onDidRemovePage: DidRemovePageCallback?; page-based route remove হলে callback।
+- onPopPage: PopPageCallback?; deprecated legacy page callback।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, onGenerateRoute` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+Static lookup/navigation methods:
+1. Navigator.of(BuildContext context, {bool rootNavigator = false})
+   → NavigatorState
+   - Nearest অথবা root NavigatorState দেয়।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+2. Navigator.maybeOf(BuildContext context, {bool rootNavigator = false})
+   → NavigatorState?
+   - Navigator না থাকলে null দেয়।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+3. Navigator.canPop(BuildContext context) → bool
+   - Current Navigator route pop করতে পারে কি না জানায়।
 
-📌 G. Important Related Widgets / APIs:
-   - Navigator, MaterialPageRoute, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+4. Navigator.push<T>(BuildContext context, Route<T> route)
+   → Future<T?>
+   - নতুন Route push করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Navigator-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+5. Navigator.pop<T extends Object?>(BuildContext context, [T? result])
+   → void
+   - Current Route pop করে এবং optional result ফেরত দেয়।
 
+6. Navigator.maybePop<T extends Object?>(BuildContext context, [T? result])
+   → Future<bool>
+   - Route-এর pop disposition বিবেচনা করে pop attempt করে।
+
+7. Navigator.pushReplacement<T, TO>(BuildContext context, Route<T> newRoute,
+   {TO? result}) → Future<T?>
+   - Current route replace করে।
+
+8. Navigator.pushAndRemoveUntil<T>(BuildContext context, Route<T> newRoute,
+   RoutePredicate predicate) → Future<T?>
+   - নতুন route push করে predicate false হওয়া পর্যন্ত আগের route remove করে।
+
+9. Navigator.popUntil(BuildContext context, RoutePredicate predicate) → void
+   - Predicate true হওয়া পর্যন্ত route pop করে।
+
+10. Navigator.pushNamed<T>(BuildContext context, String routeName,
+    {Object? arguments}) → Future<T?>
+    - Named route push করে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+- NavigatorState: Navigator widget-এর mutable state এবং instance navigation API।
+- Route<T>: Navigator stack-এর একটি navigation entry।
+- Page<T>: declarative navigation-এ Route configuration।
+- RouteSettings: route name ও arguments বহন করে।
+- RouteFactory: RouteSettings থেকে Route তৈরি করার callback type।
+- RoutePredicate: route remove/pop condition callback।
+- MaterialPageRoute<T>: Material page transition-সহ route।
+- NavigatorObserver: push/pop/replace event observe করে।
+- TransitionDelegate<T>: declarative route transition resolve করে।
+- PopScope<T>: route pop allow/block ও result observe করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+- NavigatorObserver দিয়ে didPush/didPop event log করুন।
+- pushReplacement দিয়ে current route replace করুন।
+- pushAndRemoveUntil দিয়ে login-এর পরে back stack clear করুন।
+- RouteSettings.arguments দিয়ে route data পাঠান।
+- nested Navigator দিয়ে tab-এর নিজস্ব navigation history তৈরি করুন।
+- pages API ব্যবহার করলে onDidRemovePage callback-এ pages list update করুন।
+- restorationScopeId দিয়ে state restoration configure করুন।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+- Navigator
+- NavigatorState
+- Route<T>
+- Page<T>
+- RouteSettings
+- MaterialPageRoute<T>
+- NavigatorObserver
+- TransitionDelegate<T>
+- PopScope<T>
+- Router<T>
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+1. তিনটি page তৈরি করে push/pop navigation করুন।
+2. Route থেকে String result ফেরত পাঠান।
+3. NavigatorObserver দিয়ে navigation event observe করুন।
+4. pushReplacement ও pushAndRemoveUntil-এর পার্থক্য পরীক্ষা করুন।
+5. একটি nested Navigator তৈরি করে আলাদা route history রাখুন।
+6. Named route ও imperative route navigation তুলনা করুন।
 ================================================================================
 */
