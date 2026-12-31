@@ -5,7 +5,9 @@ class FilledButtonApp extends StatelessWidget {
   const FilledButtonApp({super.key});
   @override
   Widget build(BuildContext context) => const CupertinoApp(
-    debugShowCheckedModeBanner: false, home: FilledButtonPage());
+    debugShowCheckedModeBanner: false,
+    theme: const CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
+    home: FilledButtonPage());
 }
 class FilledButtonPage extends StatelessWidget {
   const FilledButtonPage({super.key});
