@@ -104,8 +104,14 @@ class EdgeInsetsGeometryPracticeApp extends StatelessWidget {
    )
    - ViewPadding থেকে logical inset তৈরি করে।
 
-7. EdgeInsetsGeometry.only({...})
-   - নির্দিষ্ট edge inset তৈরি করে।
+7. EdgeInsetsGeometry.only({
+     double left = 0.0,
+     double right = 0.0,
+     double top = 0.0,
+     double bottom = 0.0,
+   })
+   - Physical left, right, top ও bottom inset তৈরি করে।
+   - এটি EdgeInsets ফেরত দেয়; start/end-এর জন্য directional() ব্যবহার করো।
 
 8. EdgeInsetsGeometry.symmetric({
      double vertical = 0.0,
