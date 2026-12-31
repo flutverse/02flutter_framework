@@ -1,11 +1,5 @@
 import 'package:flutter/material.dart';
 
-/*
-================================================================================
-🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
-================================================================================
-*/
-
 void main() => runApp(const TextFormFieldPracticeApp());
 
 class TextFormFieldPracticeApp extends StatelessWidget {
@@ -28,12 +22,19 @@ class TextFormFieldPracticePage extends StatefulWidget {
       _TextFormFieldPracticePageState();
 }
 
-class _TextFormFieldPracticePageState
-    extends State<TextFormFieldPracticePage> {
-  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  String _email = '';
+class _TextFormFieldPracticePageState extends State<TextFormFieldPracticePage> {
+  final _formKey = GlobalKey<FormState>();
+  final _emailController = TextEditingController();
 
-  void _submitForm() {
+  String? _savedEmail;
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
     final form = _formKey.currentState;
 
     if (form == null || !form.validate()) return;
@@ -41,7 +42,7 @@ class _TextFormFieldPracticePageState
     form.save();
 
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Saved email: $_email')),
+      SnackBar(content: Text('Saved: $_savedEmail')),
     );
   }
 
@@ -53,20 +54,19 @@ class _TextFormFieldPracticePageState
         padding: const EdgeInsets.all(20),
         child: Form(
           key: _formKey,
-          autovalidateMode: AutovalidateMode.onUserInteraction,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               TextFormField(
+                controller: _emailController,
                 decoration: const InputDecoration(
                   labelText: 'Email',
                   hintText: 'name@example.com',
-                  prefixIcon: Icon(Icons.email),
                   border: OutlineInputBorder(),
+                  prefixIcon: Icon(Icons.email),
                 ),
                 keyboardType: TextInputType.emailAddress,
                 textInputAction: TextInputAction.done,
-                autofillHints: const [AutofillHints.email],
                 validator: (value) {
                   final email = value?.trim() ?? '';
 
@@ -75,12 +75,12 @@ class _TextFormFieldPracticePageState
 
                   return null;
                 },
-                onSaved: (value) => _email = value?.trim() ?? '',
+                onSaved: (value) => _savedEmail = value?.trim(),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 16),
               FilledButton(
-                onPressed: _submitForm,
-                child: const Text('Validate and save'),
+                onPressed: _submit,
+                child: const Text('Validate and Save'),
               ),
             ],
           ),
@@ -95,247 +95,243 @@ class _TextFormFieldPracticePageState
 🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-1. Form widget descendant FormField-গুলোকে group করে।
+1. Form widget একাধিক FormField-এর state group করে।
 2. GlobalKey<FormState> দিয়ে FormState access করা হয়।
-3. TextFormField হলো FormField<String>-এর Material text input integration।
-4. validator value validate করে; null মানে valid, String মানে error message।
-5. FormState.validate() সব registered field validate করে।
-6. FormState.save() valid/registered fields-এর onSaved callback চালায়।
-7. autovalidateMode.onUserInteraction user interaction-এর পরে validation চালায়।
-8. TextFormField-এর onSaved callback validated email state-এ store করে।
+3. TextFormField TextField-কে FormField<String>-এর সঙ্গে integrate করে।
+4. validator invalid হলে error String, valid হলে null return করে।
+5. FormState.validate() সব descendant FormField validate করে।
+6. FormState.save() প্রতিটি FormField-এর onSaved callback call করে।
+7. TextEditingController input text access করে।
+8. Controller State.dispose()-এ dispose করা হয়েছে।
+9. Controller দেওয়া হয়েছে, তাই initialValue দেওয়া হয়নি।
+10. SnackBar saved value দেখায়।
 
 ================================================================================
 🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – TEXTFORMFIELD
 ================================================================================
 
 📌 TextFormField কী?
-   - Form integration-সহ Material text input widget।
-   - এটি FormField<String> ভিত্তিক StatefulWidget।
-   - TextField-এর input UI ব্যবহার করে এবং validator/onSaved/reset lifecycle Form-এর সঙ্গে connect করে।
+   - FormField<String> wrapper, যার ভিতরে TextField থাকে।
+   - Text input-এর সঙ্গে validation, save, reset ও autovalidation integrate করে।
+   - এটি StatefulWidget/FormField implementation-এর অংশ।
 
-📌 TextField বনাম TextFormField:
-   - TextField: standalone text input; built-in Form validator/save lifecycle নেই।
-   - TextFormField: FormField<String>; validator, onSaved, reset ও autovalidation support করে।
-
-📌 Important Form flow:
-   1. Form widget তৈরি করো।
-   2. GlobalKey<FormState> দিয়ে FormState access করো।
-   3. TextFormField-এ validator configure করো।
-   4. FormState.validate() call করো।
-   5. Validation pass হলে FormState.save() call করো।
-   6. FormState.reset() দিয়ে field values reset করো।
-
-📌 Important:
-   1. validator null ফেরত দিলে field valid।
-   2. validator non-null String ফেরত দিলে error দেখায়।
-   3. onSaved validate/save flow-তে execute হয়।
-   4. initialValue ও controller একসঙ্গে supply করা যায় না।
-   5. External TextEditingController দিলে owner-কে dispose করতে হবে।
-   6. autovalidateMode validation কখন run হবে তা নির্ধারণ করে।
-   7. forceErrorText দিয়ে externally controlled error দেখানো যায়।
-   8. FormState.validate() সব descendant FormField validate করে।
+📌 Important behavior:
+   1. Form ancestor থাকলে FormState দিয়ে একাধিক field validate/save/reset করা যায়।
+   2. Form ancestor বাধ্যতামূলক নয়; GlobalKey<FormFieldState> দিয়ে individual field control করা যায়।
+   3. validator valid হলে null, invalid হলে error message return করে।
+   4. onSaved FormState.save() call হলে execute হয়।
+   5. onReset field reset হলে call হয়।
+   6. autovalidateMode validation timing control করে।
+   7. forceErrorText externally error message set করতে পারে।
+   8. controller দিলে initialValue অবশ্যই null থাকতে হবে।
+   9. controller না দিলে initialValue internal controller initialize করে।
+   10. Lazy scrollable-এর মধ্যে field থাকলে controller-এর lifecycle scrolling parent-এর বাইরে manage করো।
 
 📌 শেখার লক্ষ্য:
-   - Form ও TextFormField connect করা।
-   - Validator লিখে input validation করা।
-   - FormState.validate/save/reset ব্যবহার করা।
-   - AutovalidateMode ও field lifecycle বোঝা।
+   - TextFormField ও TextField-এর পার্থক্য বোঝা।
+   - Form/FormState lifecycle বোঝা।
+   - validator/onSaved/onReset ব্যবহার করা।
+   - controller ও initialValue rules বোঝা।
 
 ================================================================================
 🇧🇩 4. MAIN API REFERENCE – TEXTFORMFIELD
 ================================================================================
 
-📌 Constructor-এর গুরুত্বপূর্ণ parameters:
+📌 Common constructor parameters:
 
 TextFormField({
   Key? key,
-  String? initialValue,
+  Object groupId = EditableText,
   TextEditingController? controller,
+  String? initialValue,
   FocusNode? focusNode,
-  InputDecoration decoration = const InputDecoration(),
+  InputDecoration? decoration = const InputDecoration(),
   TextInputType? keyboardType,
   TextInputAction? textInputAction,
-  TextCapitalization textCapitalization = TextCapitalization.none,
   TextStyle? style,
-  StrutStyle? strutStyle,
   TextAlign textAlign = TextAlign.start,
-  TextAlignVertical? textAlignVertical,
-  TextDirection? textDirection,
-  bool autofocus = false,
   bool readOnly = false,
+  bool? showCursor,
+  bool autofocus = false,
   bool obscureText = false,
-  String obscuringCharacter = '•',
-  bool autocorrect = true,
-  bool enableSuggestions = true,
   int? maxLines = 1,
   int? minLines,
   bool expands = false,
   int? maxLength,
   ValueChanged<String>? onChanged,
-  VoidCallback? onEditingComplete,
-  ValueChanged<String>? onFieldSubmitted,
   FormFieldSetter<String>? onSaved,
   FormFieldValidator<String>? validator,
-  bool enabled = true,
-  double cursorWidth = 2.0,
-  Color? cursorColor,
-  EdgeInsets scrollPadding = const EdgeInsets.all(20.0),
-  bool? enableInteractiveSelection,
-  Iterable<String>? autofillHints,
   AutovalidateMode? autovalidateMode,
-  String? restorationId,
   String? forceErrorText,
-  FormFieldErrorBuilder? errorBuilder,
-  // আরও TextField-related parameters আছে।
+  VoidCallback? onTap,
+  VoidCallback? onEditingComplete,
+  ValueChanged<String>? onFieldSubmitted,
+  ...
 })
 
 📌 Note:
-   - TextFormField TextField-এর অনেক input parameters inherit/forward করে।
-   - Full signature Flutter SDK version অনুযায়ী evolve করে; এখানে মূল Form/input parameters focus করা হয়েছে।
+   - TextFormField TextField-এর অনেক constructor parameter forward করে।
+   - এখানে FormField-specific ও commonly used parameters দেখানো হয়েছে; এটি full signature নয়।
 
-1. initialValue → String?
-   - Initial field value।
-   - controller দেওয়া থাকলে initialValue দেওয়া যাবে না।
+1. controller → TextEditingController?
+   - Text value/selection control করে।
 
-2. controller → TextEditingController?
-   - Text input/selection control করে।
+2. initialValue → String?
+   - Controller না থাকলে initial text set করে।
 
-3. focusNode → FocusNode?
-   - Keyboard focus control করে।
+3. validator → FormFieldValidator<String>?
+   - Input validate করে; invalid হলে error String, valid হলে null।
 
-4. decoration → InputDecoration
-   - Label, hint, icon, border, helper/error decoration।
+4. onSaved → FormFieldSetter<String>?
+   - FormState.save() হলে current value দেয়।
 
-5. keyboardType → TextInputType?
-   - Keyboard layout hint।
+5. onReset → VoidCallback?
+   - Form reset হলে callback।
 
-6. textInputAction → TextInputAction?
-   - Keyboard action button।
+6. autovalidateMode → AutovalidateMode?
+   - Validation কখন automatically run হবে।
 
-7. maxLines/minLines/expands
-   - Single/multiline layout।
+7. forceErrorText → String?
+   - External error message force করে; validator result override করতে পারে।
 
-8. obscureText → bool
-   - Password-style obscuring।
+8. decoration → InputDecoration?
+   - Label, hint, border, helper/error/counter configure করে।
 
-9. maxLength → int?
-   - Maximum input length।
+9. onChanged → ValueChanged<String>?
+   - Text change callback।
 
-10. onChanged → ValueChanged<String>?
-    - User input change callback।
-
-11. onFieldSubmitted → ValueChanged<String>?
-    - Keyboard submit callback।
-
-12. onSaved → FormFieldSetter<String>?
-    - FormState.save() call হলে field value callback।
-
-13. validator → FormFieldValidator<String>?
-    - Validation function; null মানে valid।
-
-14. enabled → bool
-    - Field enable/disable।
-
-15. autofillHints → Iterable<String>?
-    - Platform autofill hints।
-
-16. autovalidateMode → AutovalidateMode?
-    - Validation timing।
-
-17. restorationId → String?
-    - Restoration state identifier।
-
-18. forceErrorText → String?
-    - Externally forced error message।
-
-19. errorBuilder → FormFieldErrorBuilder?
-    - Custom error widget builder।
+10. enabled → bool?
+    - Field enabled/disabled।
 
 ================================================================================
-🇧🇩 4.1 FORM – IMPORTANT API
+🇧🇩 4.1 TEXTFORMFIELD – IMPORTANT FORM PROPERTIES
 ================================================================================
 
-📌 Form constructor:
+1. validator → FormFieldValidator<String>?
+2. onSaved → FormFieldSetter<String>?
+3. onReset → VoidCallback?
+4. autovalidateMode → AutovalidateMode?
+5. forceErrorText → String?
+6. initialValue → String?
+7. controller → TextEditingController?
+8. enabled → bool?
+9. decoration → InputDecoration?
+10. restorationId → String?
 
-Form({
-  Key? key,
-  required Widget child,
-  bool canPop = true,
-  PopInvokedCallback? onPopInvokedWithResult,
-  VoidCallback? onChanged,
-  AutovalidateMode? autovalidateMode,
-  bool skipDisabled = false,
-})
-
-📌 FormState important methods:
-
-1. validate() → bool
-   - Descendant FormField-গুলো validate করে।
-   - সব valid হলে true।
-
-2. save() → void
-   - Descendant field-এর onSaved callbacks চালায়।
-
-3. reset() → void
-   - Descendant fields initial state-এ reset করে।
-
-4. validateGranularly() → Set<FormFieldState<dynamic>>
-   - Invalid field states ফেরত দেয়।
-
-5. fields → Iterable<FormFieldState<dynamic>>
-   - Registered field states।
+📌 TextField থেকে inherited/forwarded properties:
+   - keyboardType, textInputAction, textCapitalization
+   - style, textAlign, textDirection, readOnly
+   - obscureText, maxLines, minLines, expands, maxLength
+   - inputFormatters, onChanged, onEditingComplete, onSubmitted
+   - focusNode, cursorColor, scrollController, scrollPhysics
+   - autofillHints, contextMenuBuilder, spellCheckConfiguration
+   - selectionControls, magnifierConfiguration, contentInsertionConfiguration
 
 ================================================================================
-🇧🇩 4.2 AUTOVALIDATEMODE – ENUM VALUES
+🇧🇩 4.2 AUTOVALIDATEMODE – ENUM
 ================================================================================
 
 1. AutovalidateMode.disabled
    - Automatic validation বন্ধ।
 
 2. AutovalidateMode.always
-   - প্রতিটি relevant rebuild/interaction-এ validation।
+   - Always automatically validate।
 
 3. AutovalidateMode.onUserInteraction
-   - User interaction শুরু হলে validation।
+   - User interaction-এর পরে validate।
 
 4. AutovalidateMode.onUnfocus
-   - Field focus হারালে validation।
+   - Field focus হারালে validate।
 
-📌 Form-level autovalidateMode field-level setting override/coordinate করতে পারে।
+📌 Default disabled।
+
+================================================================================
+🇧🇩 4.3 FORMFIELDSTATE – IMPORTANT PROPERTIES AND METHODS
+================================================================================
+
+📌 Important properties:
+
+1. value → T?
+   - Current field value।
+
+2. errorText → String?
+   - Current validation error।
+
+3. hasError → bool
+   - Error আছে কি না।
+
+4. isValid → bool
+   - Last validation result।
+
+📌 Important methods:
+
+1. didChange(T? value) → void
+   - Field value change notify করে।
+
+2. validate() → bool
+   - Field validator run করে।
+
+3. save() → void
+   - onSaved callback call করে।
+
+4. reset() → void
+   - Initial value-এ reset করে।
+
+5. setValue(T? value) → void
+   - Internal field value update করে।
+
+================================================================================
+🇧🇩 4.4 FORMSTATE – IMPORTANT METHODS
+================================================================================
+
+1. validate() → bool
+   - All descendant fields validate করে; সব valid হলে true।
+
+2. validateGranularly() → Set<FormFieldState<Object?>>
+   - Invalid fields-এর state set ফেরত দেয়।
+
+3. save() → void
+   - All descendant fields-এর onSaved callback call করে।
+
+4. reset() → void
+   - All descendant fields reset করে।
+
+5. saveAndValidate() → bool
+   - Current SDK-তে available হলে validate ও save sequence একসঙ্গে করে; API version যাচাই করো।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
 ================================================================================
 
 1. Form
-   - FormField widgets group করে।
+   - Multiple FormField-এর state group করে।
 
 2. FormState
-   - validate/save/reset methods দেয়।
+   - Form-level validate/save/reset methods।
 
-3. FormField<String>
-   - Generic form field base class।
+3. FormField<T>
+   - Generic form field base widget।
 
-4. FormFieldState<String>
+4. FormFieldState<T>
    - Individual field state।
 
 5. TextField
-   - Standalone editable text input।
+   - Underlying text input widget।
 
 6. TextEditingController
-   - Text/selection controller।
+   - Text value control করে।
 
 7. InputDecoration
-   - Field decoration।
+   - Text field decoration।
 
-8. FormFieldValidator<String>
-   - Validation callback type।
+8. AutovalidateMode
+   - Validation timing enum।
 
-9. FormFieldSetter<String>
-   - Save callback type।
+9. FormFieldValidator<T>
+   - Validation callback typedef।
 
-10. AutovalidateMode
-    - Automatic validation enum।
+10. FormFieldSetter<T>
+    - Save callback typedef।
 
 ================================================================================
 🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
@@ -343,32 +339,16 @@ Form({
 
 📌 A. Required validation
 
-validator: (value) {
-  if (value == null || value.trim().isEmpty) {
-    return 'This field is required';
-  }
-  return null;
-},
+TextFormField(
+  validator: (value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Required field';
+    }
+    return null;
+  },
+);
 
-📌 B. Email validation
-
-validator: (value) {
-  final email = value?.trim() ?? '';
-  if (!email.contains('@')) return 'Invalid email';
-  return null;
-},
-
-📌 C. Form submit
-
-if (_formKey.currentState!.validate()) {
-  _formKey.currentState!.save();
-}
-
-📌 D. Reset form
-
-_formKey.currentState!.reset();
-
-📌 E. Autovalidation
+📌 B. Autovalidation
 
 TextFormField(
   autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -376,46 +356,75 @@ TextFormField(
       value == null || value.isEmpty ? 'Required' : null,
 );
 
-📌 F. Force error
+📌 C. External error
 
 TextFormField(
-  forceErrorText: serverErrorMessage,
+  forceErrorText: hasServerError ? 'Email already exists' : null,
 );
 
-📌 G. Multiple fields
-   - একই Form-এর মধ্যে email/password/phone fields রাখো।
-   - একবার FormState.validate() দিয়ে সব validate করো।
+📌 D. Save/reset
+
+final formKey = GlobalKey<FormState>();
+
+Form(
+  key: formKey,
+  child: Column(
+    children: [
+      TextFormField(onSaved: (value) {}),
+      ElevatedButton(
+        onPressed: () {
+          if (formKey.currentState!.validate()) {
+            formKey.currentState!.save();
+          }
+        },
+        child: const Text('Save'),
+      ),
+      TextButton(
+        onPressed: () => formKey.currentState!.reset(),
+        child: const Text('Reset'),
+      ),
+    ],
+  ),
+);
+
+📌 E. Controller rule
+   - controller ও initialValue একসঙ্গে non-null দেওয়া যাবে না।
+   - Controller dispose করতে হবে।
+
+📌 F. TextField vs TextFormField
+   - TextField: direct editing।
+   - TextFormField: FormField integration ও validation lifecycle।
 
 ================================================================================
 🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
 ================================================================================
 
 - TextFormField
+- TextField
 - Form
 - FormState
-- FormField<String>
-- FormFieldState<String>
-- FormFieldValidator<String>
-- FormFieldSetter<String>
-- AutovalidateMode
+- FormField<T>
+- FormFieldState<T>
 - TextEditingController
 - InputDecoration
-- TextField
+- AutovalidateMode
+- FormFieldValidator<T>
+- FormFieldSetter<T>
 
 ================================================================================
 🇧🇩 8. PRACTICE TASKS
 ================================================================================
 
 1. Run the example and submit an empty email.
-2. Enter an invalid email and inspect the error.
-3. Enter a valid email and save the form.
-4. Add a password TextFormField.
-5. Add a phone field with digits-only formatter.
-6. Compare AutovalidateMode.disabled and onUserInteraction.
-7. Use FormState.validate(), save() and reset().
-8. Add forceErrorText for a server-side error.
-9. Add multiple fields to one Form.
-10. Build a complete registration form with field validation and save handling.
+2. Add email format validation.
+3. Add password confirmation validation.
+4. Use AutovalidateMode.onUserInteraction.
+5. Use forceErrorText for a simulated server error.
+6. Add a second TextFormField.
+7. Save all values with FormState.save().
+8. Reset all fields with FormState.reset().
+9. Compare controller and initialValue.
+10. Explain FormState versus FormFieldState.
 
 ================================================================================
 */
