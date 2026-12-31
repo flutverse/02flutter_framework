@@ -19,12 +19,15 @@ class PlaceholderPracticeApp extends StatelessWidget {
       home: Scaffold(
         appBar: AppBar(title: const Text('Placeholder Practice')),
         body: Center(
-          child: UnconstrainedBox(
-            child: Placeholder(
-              color: Colors.teal,
-              strokeWidth: 2,
-              fallbackWidth: 240,
-              fallbackHeight: 140,
+          child: SingleChildScrollView(
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Placeholder(
+                color: Colors.teal,
+                strokeWidth: 2,
+                fallbackWidth: 240,
+                fallbackHeight: 140,
+              ),
             ),
           ),
         ),
@@ -41,8 +44,8 @@ class PlaceholderPracticeApp extends StatelessWidget {
 1. MaterialApp অ্যাপের root widget।
 2. Scaffold একটি Material page structure তৈরি করে।
 3. Center Placeholder-কে page-এর কেন্দ্রে রাখে।
-4. UnconstrainedBox Placeholder-এর কাছে bounded width/height constraints
-   সরাসরি pass করে না।
+4. Nested SingleChildScrollView-এর vertical ও horizontal scroll direction
+   Placeholder-এর জন্য সংশ্লিষ্ট axis-এ unbounded constraints তৈরি করে।
 5. Placeholder fallbackWidth: 240 ও fallbackHeight: 140 ব্যবহার করে unbounded
    dimension-এ নিজের fallback size নির্ধারণ করে।
 6. color placeholder outline-এর রং নির্ধারণ করে।
@@ -66,6 +69,7 @@ class PlaceholderPracticeApp extends StatelessWidget {
    6. সংশ্লিষ্ট axis unbounded হলে fallbackWidth/fallbackHeight ব্যবহার হয়।
    7. child optional; child থাকলে Placeholder-এর drawing-এর উপর child render হয়।
    8. Placeholder-এর painter diagonal/cross lines দিয়ে unfinished area বোঝায়।
+   9. hashCode inherited Object property হিসেবে widget-এর hash code দেয়।
 
 📌 শেখার লক্ষ্য:
    - Development placeholder তৈরি করা।
@@ -117,6 +121,9 @@ Placeholder({
    - Type: Widget?
    - Default: null
    - Placeholder drawing-এর উপর render হওয়া optional child।
+
+📌 Inherited property:
+   - hashCode → int: Widget object-এর hash code দেয়।
 
 ================================================================================
 🇧🇩 4.1 PLACEHOLDER LAYOUT – RELATED IMPLEMENTATION
@@ -218,8 +225,7 @@ const Center(
 - SizedBox
 - CircularProgressIndicator
 - LinearProgressIndicator
-- PlaceholderDimensions
-- WidgetSpan
+- Axis
 
 ================================================================================
 🇧🇩 8. PRACTICE TASKS
