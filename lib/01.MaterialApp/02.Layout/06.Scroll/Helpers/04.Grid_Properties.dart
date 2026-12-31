@@ -28,7 +28,7 @@ class GridPropertiesPracticeApp extends StatelessWidget {
           itemCount: 30,
           itemBuilder: (context, index) {
             return Container(
-              color: Colors.deepPurple.shade100,
+              color: Colors.teal.shade100,
               alignment: Alignment.center,
               child: Text('Item $index'),
             );
@@ -408,8 +408,8 @@ GridView.count(
   crossAxisSpacing: 8,
   children: const [
     ColoredBox(color: Colors.teal),
-    ColoredBox(color: Colors.orange),
-    ColoredBox(color: Colors.deepPurple),
+    ColoredBox(color: Colors.teal),
+    ColoredBox(color: Colors.teal),
   ],
 );
 
@@ -421,8 +421,8 @@ GridView.extent(
   crossAxisSpacing: 8,
   children: const [
     ColoredBox(color: Colors.teal),
-    ColoredBox(color: Colors.orange),
-    ColoredBox(color: Colors.deepPurple),
+    ColoredBox(color: Colors.teal),
+    ColoredBox(color: Colors.teal),
   ],
 );
 
@@ -433,7 +433,7 @@ GridView.count(
   crossAxisCount: 2,
   children: const [
     ColoredBox(color: Colors.teal),
-    ColoredBox(color: Colors.orange),
+    ColoredBox(color: Colors.teal),
   ],
 );
 
