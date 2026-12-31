@@ -50,7 +50,7 @@ open হয়।
 2. routes map route builder provide করে।
 3. '/' root route হিসেবে define করা হয়েছে।
 4. '/dashboard' startup route।
-5. initialRoute navigation stack তৈরি করার সময় ব্যবহৃত হয়।
+5. initialRoute navigation stack তৈরি হওয়ার সময় ব্যবহৃত হয়; nested slash path intermediate route-ও তৈরি করতে পারে।
 
 ================================================================================
 🇧🇩 3. LEARNING TOPIC – INITIALROUTE
@@ -62,9 +62,10 @@ initialRoute app-এর প্রথম navigation location নির্ধা�
 🇧🇩 4. MAIN API REFERENCE
 ================================================================================
 MaterialApp.initialRoute → String?
-- Default null; null হলে home বা default '/' route behavior ব্যবহৃত হয়।
-- Non-null হলে initial named route generate করা হয়।
-- MaterialApp.routes / onGenerateRoute / onUnknownRoute initial route resolution-এ অংশ নেয়।
+- Default PlatformDispatcher.defaultRouteName; সাধারণত '/'; platform launch route এটি override করতে পারে।
+- Slash দিয়ে শুরু nested path (যেমন '/a/b') হলে default generator '/', '/a', '/a/b' route stack তৈরি করার চেষ্টা করে।
+- Intermediate route missing হলে skip হতে পারে; final route missing হলে initialRoute ignore হয়ে '/' fallback হয়।
+- initialRoute শুধু Navigator প্রথম তৈরি হওয়ার সময় ব্যবহৃত হয়; পরে বদলালে active stack update হয় না।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
