@@ -93,7 +93,7 @@ class TextThemePracticeApp extends StatelessWidget {
 📌 Important:
    1. TextTheme Widget নয়; এটি immutable configuration object।
    2. TextTheme constructor-এর সব styles optional এবং default null।
-   3. ThemeData/Ty pography থেকে default styles পাওয়া যায়।
+   3. ThemeData/Typography থেকে default styles পাওয়া যায়।
    4. TextTheme role names semantic; font size hardcode করে role name infer করো না।
    5. Custom TextStyle দিয়ে selected role override করা যায়।
    6. TextTheme.copyWith() নতুন object তৈরি করে।
