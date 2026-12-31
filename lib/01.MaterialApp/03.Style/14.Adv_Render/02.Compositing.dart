@@ -132,8 +132,9 @@ Transform({
    - Local coordinate system-এর pivot origin নির্ধারণ করে।
 
 3. alignment → AlignmentGeometry?
-   - Default null; effective default center।
+   - Default null।
    - Child bounds-এর relative pivot alignment।
+   - origin ও alignment দুটোই null হলে transform child-এর top-left origin থেকে apply হয়।
 
 4. transformHitTests → bool
    - Default true।
@@ -141,7 +142,8 @@ Transform({
 
 5. filterQuality → FilterQuality?
    - Default null।
-   - Transformed child sampling quality; null হলে filtering set করা হয় না।
+   - Non-null হলে transformed child intermediate image-এ rasterize করে filtering apply হয়;
+     null হলে এই extra filtering layer ব্যবহার হয় না।
 
 6. child → Widget?
    - Transform হওয়া child subtree।
