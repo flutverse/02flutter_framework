@@ -5,7 +5,9 @@ class SwitchApp extends StatelessWidget {
   const SwitchApp({super.key});
   @override
   Widget build(BuildContext context) => const CupertinoApp(
-    debugShowCheckedModeBanner: false, home: SwitchPage());
+    debugShowCheckedModeBanner: false,
+    theme: const CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
+    home: SwitchPage());
 }
 class SwitchPage extends StatefulWidget {
   const SwitchPage({super.key});
