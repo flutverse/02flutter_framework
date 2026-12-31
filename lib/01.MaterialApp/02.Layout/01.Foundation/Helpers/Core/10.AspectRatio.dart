@@ -14,13 +14,14 @@ class AspectRatioPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('AspectRatio Practice')),
         body: Center(
           child: AspectRatio(
             aspectRatio: 16 / 9,
-            child: ColoredBox(color: Colors.deepPurple),
+            child: ColoredBox(color: Colors.teal),
           ),
         ),
       ),
@@ -165,7 +166,7 @@ AspectRatio(
 
 AspectRatio(
   aspectRatio: 4 / 3,
-  child: const ColoredBox(color: Colors.deepPurple),
+  child: const ColoredBox(color: Colors.teal),
 );
 
 📌 D. Use actual video ratio
