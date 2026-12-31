@@ -1,38 +1,75 @@
-// File: 08.Route_Overlays.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const RouteOverlaysLessonApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class RouteOverlaysLessonApp extends StatelessWidget {
+  const RouteOverlaysLessonApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('08.Route Overlays Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Builder(
-          builder: (context) => TextButton(
-            onPressed: () {
-              final entry = OverlayEntry(
-                builder: (context) => const Positioned(
-                  top: 120,
-                  left: 80,
-                  child: Material(child: Text('Overlay')),
-                ),
-              );
-              Overlay.of(context).insert(entry);
-            },
-            child: const Text('Show overlay'),
+  Widget build(BuildContext context) => const MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: RouteOverlaysLessonPage(),
+      );
+}
+
+class RouteOverlaysLessonPage extends StatefulWidget {
+  const RouteOverlaysLessonPage({super.key});
+
+  @override
+  State<RouteOverlaysLessonPage> createState() => _RouteOverlaysLessonPageState();
+}
+
+class _RouteOverlaysLessonPageState extends State<RouteOverlaysLessonPage> {
+  OverlayEntry? _entry;
+
+  void _toggleOverlay() {
+    if (_entry != null) {
+      _entry!.remove();
+      _entry!.dispose();
+      _entry = null;
+      setState(() {});
+      return;
+    }
+
+    _entry = OverlayEntry(
+      builder: (context) => Positioned(
+        top: 120,
+        left: 24,
+        right: 24,
+        child: Material(
+          color: Colors.teal.shade100,
+          elevation: 8,
+          child: ListTile(
+            title: const Text('Overlay route layer'),
+            trailing: IconButton(
+              onPressed: _toggleOverlay,
+              icon: const Icon(Icons.close),
+            ),
           ),
         ),
       ),
-    ),
-  );
+    );
+    Overlay.of(context).insert(_entry!);
+    setState(() {});
+  }
+
+  @override
+  void dispose() {
+    _entry?.remove();
+    _entry?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: const Text('Route and Overlay')),
+        body: Center(
+          child: ElevatedButton(
+            onPressed: _toggleOverlay,
+            child: Text(_entry == null ? 'Show overlay' : 'Remove overlay'),
+          ),
+        ),
+      );
 }
 
 /*
