@@ -42,12 +42,12 @@ class MaterialNavBarPage extends StatelessWidget {
         title: const Text('Material AppBar'),
         actions: [
           IconButton(
-            onPressed: () {},
+            onPressed: () => debugPrint('Navigation action 1 pressed'),
             icon: const Icon(Icons.search),
             tooltip: 'Search',
           ),
           IconButton(
-            onPressed: () {},
+            onPressed: () => debugPrint('Navigation action 2 pressed'),
             icon: const Icon(Icons.more_vert),
             tooltip: 'More options',
           ),
@@ -70,12 +70,12 @@ class CupertinoNavBarPage extends StatelessWidget {
         middle: const Text('Cupertino Navigation Bar'),
         leading: CupertinoButton(
           padding: EdgeInsets.zero,
-          onPressed: () {},
+          onPressed: () => debugPrint('Navigation action 3 pressed'),
           child: const Icon(CupertinoIcons.back),
         ),
         trailing: CupertinoButton(
           padding: EdgeInsets.zero,
-          onPressed: () {},
+          onPressed: () => debugPrint('Navigation action 4 pressed'),
           child: const Icon(CupertinoIcons.search),
         ),
       ),
