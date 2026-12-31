@@ -19,7 +19,7 @@ class RenderObjectPracticeApp extends StatelessWidget {
         appBar: AppBar(title: const Text('RenderObject Practice')),
         body: Center(
           child: DecoratedBox(
-            decoration: const BoxDecoration(color: Colors.deepPurple),
+            decoration: const BoxDecoration(color: Colors.teal),
             child: const Padding(
               padding: EdgeInsets.all(24),
               child: Text(
