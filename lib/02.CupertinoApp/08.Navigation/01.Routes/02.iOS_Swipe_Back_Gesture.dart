@@ -5,7 +5,9 @@ class SwipeBackApp extends StatelessWidget {
   const SwipeBackApp({super.key});
   @override
   Widget build(BuildContext context) => const CupertinoApp(
-    debugShowCheckedModeBanner: false, home: SwipeHomePage());
+    debugShowCheckedModeBanner: false,
+    theme: const CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
+    home: SwipeHomePage());
 }
 class SwipeHomePage extends StatelessWidget {
   const SwipeHomePage({super.key});
