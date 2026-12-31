@@ -6,9 +6,7 @@ import 'package:flutter/material.dart';
 ================================================================================
 */
 
-void main() {
-  runApp(const InkPracticeApp());
-}
+void main() => runApp(const InkPracticeApp());
 
 class InkPracticeApp extends StatelessWidget {
   const InkPracticeApp({super.key});
@@ -21,15 +19,23 @@ class InkPracticeApp extends StatelessWidget {
         appBar: AppBar(title: const Text('Ink Widget Practice')),
         body: Center(
           child: Material(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16),
+            clipBehavior: Clip.antiAlias,
             child: Ink(
               decoration: BoxDecoration(
                 color: Colors.deepPurple.shade100,
                 borderRadius: BorderRadius.circular(16),
               ),
-              width: 200,
-              height: 100,
-              padding: const EdgeInsets.all(16),
-              child: const Center(child: Text("Ink background")),
+              child: InkWell(
+                onTap: () {},
+                borderRadius: BorderRadius.circular(16),
+                child: const SizedBox(
+                  width: 220,
+                  height: 110,
+                  child: Center(child: Text('Tap to see ink splash')),
+                ),
+              ),
             ),
           ),
         ),
@@ -40,139 +46,288 @@ class InkPracticeApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Ink)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ Center ➔ Material ➔ [ 🎯 Ink ]
-
-📌 Ink-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Material-এর মধ্যে decoration আঁকার জন্য Ink ব্যবহার করা।
-   - Ink splash/ripple decoration প্রদান করা।
-
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - decoration: Decoration - ink decoration।
-   - width/height: double - আকার।
-   - padding: EdgeInsetsGeometry - padding।
-   - child: Widget - child widget।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - Ink Decoration
-   - Ink Splash
-   - Material Integration
-
-4. Child Relationship:
-   - Ink একটি SingleChildRenderObjectWidget।
-   - child প্রদান করা যায়।
-
-5. State Management:
-   - Ink একটি StatelessWidget।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Material parent প্রয়োজন।
-   - InkResponse/InkWell-এর ink splash এখানে আঁকা হয়।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Ink decoration বোঝা।
-   - Material-এর মধ্যে ink ব্যবহার।
+1. Material ancestor ink features-এর painting surface সরবরাহ করে।
+2. Ink decoration সরাসরি Material-এর উপর paint করে।
+3. InkWell tap হলে splash/highlight একই Material surface-এ paint করে।
+4. InkWell-এর splash opaque Container-এর নিচে ঢাকা পড়ে না, কারণ Ink decoration Material-এর
+   ink layer-এ paint হয়।
+5. Material.clipBehavior rounded shape-এর বাইরে decoration ও splash clip করে।
+6. Ink নিজে gesture detect করে না; InkWell interaction handle করে।
 
 ================================================================================
-🇧🇩 3. INK – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – INK
 ================================================================================
 
-Ink(
-  // 1. decoration
-  // Type: Decoration?
-  // Default: null
-  decoration: null,
+📌 Ink কী?
+   - Material widget-এর উপর Decoration বা Image paint করার convenience widget।
+   - InkWell/InkResponse splash যেন opaque decoration-এর উপর visible থাকে তা নিশ্চিত করে।
+   - এটি StatefulWidget।
 
-  // 2. width
-  // Type: double?
-  // Default: null
-  width: null,
+📌 কেন Ink দরকার?
+   - Container/DecoratedBox নিজের child layer-এ opaque decoration paint করে।
+   - Material-এর ink splash Material surface-এ paint হয়।
+   - Opaque decoration splash-এর উপর paint হলে splash ঢেকে যেতে পারে।
+   - Ink decoration Material surface-এ paint হওয়ায় splash তার উপরে visible থাকে।
 
-  // 3. height
-  // Type: double?
-  // Default: null
-  height: null,
+📌 Important behavior:
+   1. Material ancestor প্রয়োজন।
+   2. decoration ও color একসঙ্গে দেওয়া উচিত নয়; একই decoration source-এর বিকল্প।
+   3. Ink নিজে tap/gesture handle করে না।
+   4. InkWell/InkResponse interaction যোগ করে।
+   5. Ink position Material-এর lifetime-এ change করা উচিত নয়, যদি না প্রতিটি frame-এ
+      LayoutChangedNotification dispatch হয়।
+   6. ListView/scrolling widgets এই notification স্বয়ংক্রিয়ভাবে dispatch করে।
+   7. SlideTransition-এর মতো animated movement-এর ক্ষেত্রে extra handling দরকার হতে পারে।
+   8. একই Material-এ একই জায়গায় একাধিক Ink থাকলে paint order নির্ভরযোগ্য নাও হতে পারে।
 
-  // 4. padding
-  // Type: EdgeInsetsGeometry?
-  // Default: null
-  padding: null,
+📌 শেখার লক্ষ্য:
+   - Material-এর উপর Ink decoration paint করা।
+   - InkWell splash visible রাখা।
+   - Ink.image() দিয়ে image paint করা।
+   - Clipping ও position limitation বোঝা।
 
-  // 5. margin
-  // Type: EdgeInsetsGeometry?
-  // Default: null
-  margin: null,
+================================================================================
+🇧🇩 4. MAIN API REFERENCE – INK
+================================================================================
 
-  // 6. color
-  // Type: Color?
-  // Default: null
-  color: null,
+📌 Constructor:
 
-  // 7. child
-  // Type: Widget?
-  // Default: null
-  child: null,
+Ink({
+  Key? key,
+  EdgeInsetsGeometry? padding,
+  Color? color,
+  Decoration? decoration,
+  double? width,
+  double? height,
+  Widget? child,
+})
+
+1. key → Key?
+   - Widget identity নির্ধারণ করে।
+
+2. padding → EdgeInsetsGeometry?
+   - Child-এর চারপাশে inner padding।
+
+3. color → Color?
+   - Simple solid ink color।
+   - decoration দেওয়া হলে color দেওয়া যাবে না।
+
+4. decoration → Decoration?
+   - Material surface-এ paint হওয়া Decoration।
+
+5. width → double?
+   - Ink decoration ও child-এর width।
+
+6. height → double?
+   - Ink decoration ও child-এর height।
+
+7. child → Widget?
+   - Ink decoration-এর উপর থাকা child subtree।
+
+================================================================================
+🇧🇩 4.1 INK.IMAGE – IMAGE CONSTRUCTOR
+================================================================================
+
+Ink.image({
+  Key? key,
+  EdgeInsetsGeometry? padding,
+  required ImageProvider<Object> image,
+  ImageErrorListener? onImageError,
+  ColorFilter? colorFilter,
+  BoxFit? fit,
+  AlignmentGeometry alignment = Alignment.center,
+  Rect? centerSlice,
+  ImageRepeat repeat = ImageRepeat.noRepeat,
+  bool matchTextDirection = false,
+  double? width,
+  double? height,
+  Widget? child,
+})
+
+1. image → ImageProvider<Object>
+   - Required image provider।
+
+2. onImageError → ImageErrorListener?
+   - Image loading error callback।
+
+3. colorFilter → ColorFilter?
+   - Image-এর উপর color filter।
+
+4. fit → BoxFit?
+   - Image scaling/cropping behavior।
+
+5. alignment → AlignmentGeometry
+   - Default Alignment.center।
+
+6. centerSlice → Rect?
+   - Nine-patch scaling region।
+
+7. repeat → ImageRepeat
+   - Default ImageRepeat.noRepeat।
+
+8. matchTextDirection → bool
+   - Default false।
+   - RTL/LTR direction অনুযায়ী image mirror করবে কি না।
+
+9. width/height → double?
+   - Image ও child-এর preferred dimensions।
+
+10. child → Widget?
+    - Image-এর উপর paint হওয়া child subtree; InkWell এখানে রাখা যায়।
+
+================================================================================
+🇧🇩 4.2 INK – IMPORTANT PROPERTIES AND STATE
+================================================================================
+
+1. decoration → Decoration?
+   - Material surface-এ paint হওয়া decoration।
+
+2. padding → EdgeInsetsGeometry?
+   - Child padding।
+
+3. width → double?
+   - Preferred width।
+
+4. height → double?
+   - Preferred height।
+
+5. child → Widget?
+   - Child subtree।
+
+6. createState() → State<Ink>
+   - Ink একটি StatefulWidget; state Material ink feature registration/lifecycle manage করে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Material
+   - Ink-এর painting surface সরবরাহ করে।
+
+2. InkWell
+   - Tap/hover/focus interaction ও splash/highlight তৈরি করে।
+
+3. InkResponse
+   - Flexible ink interaction ও splash তৈরি করে।
+
+4. InkDecoration
+   - Ink-এর decoration painting feature।
+
+5. InkFeature
+   - Material surface-এ ink effect-এর base class।
+
+6. MaterialInkController
+   - Material ink features manage করে।
+
+7. Decoration
+   - BoxDecoration/ShapeDecoration-এর base class।
+
+8. LayoutChangedNotification
+   - Moving Ink position update signal করে।
+
+9. ImageProvider
+   - Image source provider।
+
+10. ColorFilter
+    - Ink.image image color transform করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Solid color Ink
+
+Material(
+  child: Ink(
+    color: Colors.teal,
+    child: InkWell(
+      onTap: () {},
+      child: const Padding(
+        padding: EdgeInsets.all(20),
+        child: Text('Tap'),
+      ),
+    ),
+  ),
 );
 
+📌 B. Decoration Ink
+
+Material(
+  child: Ink(
+    decoration: BoxDecoration(
+      color: Colors.deepPurple,
+      borderRadius: BorderRadius.circular(16),
+    ),
+    child: InkWell(
+      onTap: () {},
+      borderRadius: BorderRadius.circular(16),
+      child: const SizedBox(
+        width: 200,
+        height: 100,
+        child: Center(child: Text('Decorated Ink')),
+      ),
+    ),
+  ),
+);
+
+📌 C. Image Ink
+
+Material(
+  child: Ink.image(
+    image: const AssetImage('assets/images/photo.jpg'),
+    fit: BoxFit.cover,
+    child: InkWell(
+      onTap: () {},
+      child: const SizedBox(
+        width: 240,
+        height: 140,
+      ),
+    ),
+  ),
+);
+
+📌 D. Clip Ink
+   - Material-এ clipBehavior set করো।
+   - শুধু Ink widget বাইরে ClipRRect wrap করলে Material surface-এর paint clip নাও হতে পারে।
+
+📌 E. Animated position
+   - Ink position Material-এর relative to stable রাখো।
+   - Animated movement হলে LayoutChangedNotification requirement বিবেচনা করো।
+
 ================================================================================
-🇧🇩 4. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
 ================================================================================
 
-📌 A. Basic Ink
-Material(child: Ink(child: Text("Hello")));
-
-📌 B. Ink with Decoration
-Ink(decoration: BoxDecoration(color: Colors.blue), child: Text("Ink"));
-
-📌 C. Important Related Widgets:
-   - Ink
-   - Material
-   - InkWell
-   - InkResponse
-
-📌 D. Practice Tasks:
-   1. Create Ink with BoxDecoration.
-   2. Set width/height.
-   3. Add padding.
-   4. Nest inside Material.
+- Ink
+- Ink.image
+- Material
+- MaterialInkController
+- InkDecoration
+- InkFeature
+- InkWell
+- InkResponse
+- LayoutChangedNotification
+- Decoration
+- ImageProvider
+- ColorFilter
 
 ================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 8. PRACTICE TASKS
 ================================================================================
 
-📌 A. Basic Ink
-   - Section 1-এর example রান করে clipping boundary পর্যবেক্ষণ করুন।
+1. Run the example and tap the Ink surface.
+2. Replace decoration with a solid color.
+3. Add a BoxDecoration with rounded corners.
+4. Compare Ink and Container around InkWell.
+5. Use Ink.image() with an asset image.
+6. Add an InkWell child to Ink.image().
+7. Clip Ink using Material.clipBehavior.
+8. Move Ink inside a scrolling ListView.
+9. Observe Ink position during an animated transition.
+10. Build an image card with visible ripple feedback.
 
-📌 B. Clip behavior comparison
-   - Clip.none, Clip.hardEdge এবং Clip.antiAlias তুলনা করুন।
-   - জটিল painting থাকলে Clip.antiAliasWithSaveLayer-এর প্রভাব দেখুন।
-
-📌 C. Custom geometry
-   - CustomClipper<Path> দিয়ে circle, rounded shape অথবা custom path তৈরি করুন।
-   - Widget-এর size বদলালে clip geometry ঠিক থাকে কি না যাচাই করুন।
-
-📌 D. Performance
-   - অপ্রয়োজনীয় clipping এড়িয়ে চলুন।
-   - বড় subtree-তে saveLayer-এর সম্ভাব্য performance cost বিবেচনা করুন।
-
-📌 G. Important Related APIs:
-   - Clip, CustomClipper, ClipPath, ClipRect, ClipRRect, ClipOval, Path, Canvas
-
-📌 H. Practice Tasks:
-   1. চার ধরনের Clip behavior পরীক্ষা করুন।
-   2. Child-এর আকার parent-এর বাইরে নিয়ে clipping পর্যবেক্ষণ করুন।
-   3. CustomClipper দিয়ে বৃত্তাকার clip তৈরি করুন।
-   4. Responsive size-এ clipping geometry ঠিক রাখুন।
-   5. ClipRect ও ClipRRect-এর পার্থক্য লিখুন।
-   6. Anti-aliasing-এর visual difference তুলনা করুন।
-   7. Card/avatar design-এ clipping ব্যবহার করুন।
+================================================================================
 */
