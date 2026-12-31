@@ -1,62 +1,67 @@
 import 'package:flutter/material.dart';
 
-void main() {
-  runApp(const MyApp());
-}
+void main() => runApp(const RadioAdaptiveLessonApp());
 
-class MyApp extends StatefulWidget {
-  const MyApp({super.key});
+class RadioAdaptiveLessonApp extends StatefulWidget {
+  const RadioAdaptiveLessonApp({super.key});
 
   @override
-  State<MyApp> createState() => _MyAppState();
+  State<RadioAdaptiveLessonApp> createState() => _RadioAdaptiveLessonAppState();
 }
 
-class _MyAppState extends State<MyApp> {
-  int selectedValue = 1;
+class _RadioAdaptiveLessonAppState extends State<RadioAdaptiveLessonApp> {
+  int _selectedValue = 1;
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(title: const Text('Radio.adaptive')),
-        body: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              RadioGroup<int>(
-                groupValue: selectedValue,
-                onChanged: (value) {
-                  if (value != null) setState(() => selectedValue = value);
-                },
-                child: const Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    RadioListTile<int>.adaptive(
-                      title: Text('Option 1'),
-                      value: 1,
-                      activeColor: Colors.teal,
-                    ),
-                    RadioListTile<int>.adaptive(
-                      title: Text('Option 2'),
-                      value: 2,
-                      activeColor: Colors.teal,
-                    ),
-                    RadioListTile<int>.adaptive(
-                      title: Text('Option 3'),
-                      value: 3,
-                      activeColor: Colors.teal,
-                    ),
-                  ],
+  Widget build(BuildContext context) => MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(colorSchemeSeed: Colors.teal),
+        home: Scaffold(
+          appBar: AppBar(title: const Text('Radio.adaptive')),
+          body: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                RadioGroup<int>(
+                  groupValue: _selectedValue,
+                  onChanged: (value) {
+                    if (value != null) {
+                      setState(() => _selectedValue = value);
+                    }
+                  },
+                  child: const Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Radio<int>.adaptive(value: 1),
+                          Text('Option 1'),
+                        ],
+                      ),
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Radio<int>.adaptive(value: 2),
+                          Text('Option 2'),
+                        ],
+                      ),
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Radio<int>.adaptive(value: 3),
+                          Text('Option 3'),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              Text('Selected Option: $selectedValue'),
-            ],
+                Text('Selected Option: $_selectedValue'),
+              ],
+            ),
           ),
         ),
-      ),
-    );
-  }
+      );
 }
 
 /*
@@ -64,7 +69,7 @@ class _MyAppState extends State<MyApp> {
 01. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 
-এই উদাহরণে RadioListTile.adaptive ব্যবহার করে তিনটি option তৈরি করা হয়েছে।
+এই উদাহরণে RadioGroup<int> এর ভিতরে Radio<int>.adaptive ব্যবহার করে তিনটি option তৈরি করা হয়েছে।
 
 একটি option নির্বাচন করলে অন্য option স্বয়ংক্রিয়ভাবে unselected হয়।
 
@@ -88,24 +93,24 @@ class _MyAppState extends State<MyApp> {
    - বর্তমানে নির্বাচিত option-এর value সংরক্ষণ করে।
    - প্রাথমিকভাবে Option 1 নির্বাচিত থাকে।
 
-4. RadioListTile<int>.adaptive()
+4. Radio<int>.adaptive()
 
-   - Radio button ও ListTile একসঙ্গে প্রদর্শন করে।
-   - Platform অনুযায়ী adaptive appearance ব্যবহার করে।
+   - Platform অনুযায়ী Material/Cupertino radio appearance নির্বাচন করে।
+   - RadioGroup ancestor selection state manage করে।
 
-5. title
+5. Row ও Text
 
-   - Radio option-এর পাশে Text প্রদর্শন করে।
+   - Radio option-এর label দেখায়।
 
 6. value
 
    - নির্দিষ্ট Radio option-এর নিজস্ব value।
 
-7. groupValue
+7. RadioGroup.groupValue
 
    - Radio group-এর বর্তমানে নির্বাচিত value।
 
-8. onChanged
+8. RadioGroup.onChanged
 
    - Radio option নির্বাচন করলে callback চালু হয়।
    - নতুন value প্রদান করে।
@@ -137,9 +142,9 @@ Radio হলো Flutter-এর একটি selection input Widget।
 
 Radio Group:
 
-একাধিক Radio একই group-এর অন্তর্ভুক্ত হলে তাদের groupValue একই থাকে।
+একাধিক Radio একই RadioGroup ancestor-এর অন্তর্ভুক্ত হয়।
 
-প্রতিটি Radio-এর value আলাদা হয়।
+প্রতিটি Radio-এর value আলাদা হয়; RadioGroup groupValue ও onChanged manage করে।
 
 উদাহরণ:
 
