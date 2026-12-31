@@ -23,8 +23,8 @@ class SliverFillViewportPracticeApp extends StatelessWidget {
               delegate: SliverChildBuilderDelegate(
                 (context, index) => Container(
                   color: index.isEven
-                      ? Colors.deepPurple
-                      : Colors.deepPurple.shade200,
+                      ? Colors.teal
+                      : Colors.teal.shade200,
                   alignment: Alignment.center,
                   child: Text(
                     'Page ${index + 1}',
@@ -196,9 +196,9 @@ SliverChildBuilderDelegate(
 SliverFillViewport(
   delegate: SliverChildListDelegate(
     const [
-      ColoredBox(color: Colors.red),
-      ColoredBox(color: Colors.green),
-      ColoredBox(color: Colors.blue),
+      ColoredBox(color: Colors.teal),
+      ColoredBox(color: Colors.teal),
+      ColoredBox(color: Colors.teal),
     ],
   ),
 );
