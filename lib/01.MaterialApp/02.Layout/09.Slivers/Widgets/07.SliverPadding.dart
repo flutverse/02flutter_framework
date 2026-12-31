@@ -1,213 +1,261 @@
-// File: 07.SliverPadding.dart
 import 'package:flutter/material.dart';
 
-// ============================================================================
-// Section 1: COMPLETE RUNNABLE EXAMPLE
-// ============================================================================
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const SliverPaddingPracticeApp());
+
+class SliverPaddingPracticeApp extends StatelessWidget {
+  const SliverPaddingPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-        debugShowCheckedModeBanner: false,
-        home: Scaffold(
-          appBar: AppBar(
-            title: const Text('07.SliverPadding Practice'),
-            backgroundColor: Colors.deepPurple,
-            foregroundColor: Colors.white,
-          ),
-          body: CustomScrollView(
-            slivers: [
-              const SliverAppBar(title: Text('Sliver'), pinned: true),
-              SliverPadding(
-                padding: const EdgeInsets.all(16),
-                sliver: SliverList(
-                  delegate: SliverChildBuilderDelegate(
-                    (context, index) => ListTile(title: Text('Item $index')),
-                    childCount: 8,
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        body: CustomScrollView(
+          slivers: [
+            const SliverAppBar(
+              title: Text('SliverPadding Practice'),
+              pinned: true,
+            ),
+            SliverPadding(
+              padding: const EdgeInsets.all(16),
+              sliver: SliverList(
+                delegate: SliverChildBuilderDelegate(
+                  (context, index) => Card(
+                    child: ListTile(title: Text('Item $index')),
                   ),
+                  childCount: 20,
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
-      );
+      ),
+    );
+  }
 }
 
 /*
 ================================================================================
-Section 2: LEARNING (Bengali + English)
-================================================================================
-উইজেট: SliverPadding
-
-1. উদ্দেশ্য (Purpose):
-   - Sliver-এর চারপাশে padding যোগ করে।
-
-2. প্রধান প্যারামিটার:
-   - padding: EdgeInsetsGeometry — padding value।
-   - sliver: Widget? — যে sliver-এ padding দিতে হবে।
-
-3. Companion classes: EdgeInsets, CustomScrollView।
-
-4. State management: StatelessWidget।
-================================================================================
-*/
-
-/*
-================================================================================
-Section 3: PARAMETER DICTIONARY (Type / Default / Values)
-================================================================================
-padding  : EdgeInsetsGeometry   | required | EdgeInsets.all, EdgeInsets.symmetric, ...
-sliver   : Widget?              | null     | any sliver widget
-key      : Key?                 | null     | any Key
-================================================================================
-*/
-
-/*
-================================================================================
-Section 4: COMPANION CLASSES
-================================================================================
-EdgeInsets, CustomScrollView, SliverList, SliverGrid
-================================================================================
-*/
-
-/*
-================================================================================
-Section 5: EXTRA LEARNING
-================================================================================
-- SliverPadding padding-এর ভেতরে sliver রাখে।
-- SliverList-এর ভেতরে padding দিলে scroll extent সমস্যা হতে পারে; SliverPadding ব্যবহার করুন।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: SliverPadding)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 SliverPadding ]
-
-📌 SliverPadding-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - SliverPadding কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `slivers`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `pinned`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `sliver`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `delegate`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `childCount`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `classes`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `management`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - SliverPadding-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. CustomScrollView sliver widgets-এর scrollable viewport তৈরি করে।
+2. SliverPadding একটি SliverList-কে wrap করে।
+3. EdgeInsets.all(16) চারপাশে 16 logical pixels padding যোগ করে।
+4. SliverList builder delegate দিয়ে item on demand তৈরি করে।
+5. Padding-এর main-axis অংশ scroll extent-এ যোগ হয়।
+6. SliverPadding-এর child অবশ্যই sliver widget হতে হবে।
 
 ================================================================================
-🇧🇩 3. SLIVERPADDING – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – SLIVERPADDING
 ================================================================================
 
-SliverPadding:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. slivers: এই ফাইলে ব্যবহৃত named argument
-  // 6. pinned: এই ফাইলে ব্যবহৃত named argument
-  // 7. padding: এই ফাইলে ব্যবহৃত named argument
-  // 8. sliver: এই ফাইলে ব্যবহৃত named argument
-  // 9. delegate: এই ফাইলে ব্যবহৃত named argument
-  // 10. childCount: এই ফাইলে ব্যবহৃত named argument
-  // 11. classes: এই ফাইলে ব্যবহৃত named argument
-  // 12. management: এই ফাইলে ব্যবহৃত named argument
-  // 13. key: এই ফাইলে ব্যবহৃত named argument
+📌 SliverPadding-এর কাজ:
+   - একটি sliver-এর চারপাশে sliver-aware padding যোগ করে।
+   - CustomScrollView-এর slivers list-এ Padding widget সরাসরি ব্যবহার করা যায় না;
+     SliverPadding ব্যবহার করতে হয়।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Widget type:
+   - SliverPadding একটি SingleChildRenderObjectWidget।
+   - এটি RenderSliverPadding তৈরি করে।
+   - একটি required sliver child গ্রহণ করে।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – SLIVERCHILDBUILDERDELEGATE
-================================================================================
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. padding required EdgeInsetsGeometry।
+   2. sliver required Widget; child অবশ্যই sliver widget হতে হবে।
+   3. EdgeInsets, EdgeInsetsDirectional বা অন্য EdgeInsetsGeometry ব্যবহার করা যায়।
+   4. Main-axis padding scroll extent-এ প্রভাব ফেলে।
+   5. Cross-axis padding child sliver-এর available cross-axis constraints কমায়।
+   6. একাধিক sliver group করতে SliverPadding-এর child হিসেবে অন্য sliver wrapper ব্যবহার
+      করা যায়; কিন্তু child হিসেবে সাধারণ box widget দেওয়া যাবে না।
 
-SliverChildBuilderDelegate:
-  // এই ফাইলে শনাক্ত companion/configuration type: SliverChildBuilderDelegate
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 Box Padding বনাম SliverPadding:
+   - Padding একটি box widget; সাধারণ box child-এর চারপাশে padding দেয়।
+   - SliverPadding একটি sliver; CustomScrollView.slivers-এ sliver child-এর চারপাশে
+     padding দেয়।
+
+📌 শেখার লক্ষ্য:
+   - SliverPadding ও Padding-এর পার্থক্য বোঝা।
+   - SliverList/SliverGrid-এর চারপাশে padding যোগ করা।
+   - Main-axis ও cross-axis padding-এর প্রভাব বোঝা।
+   - Sliver child requirement শনাক্ত করা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – SLIVERPADDING
 ================================================================================
 
-📌 A. Basic use
-   - `SliverPadding`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+SliverPadding({
+  Key? key,
+  required EdgeInsetsGeometry padding,
+  required Widget sliver,
+})
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, slivers` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+📌 Constructor Parameters:
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. key
+   - Type: Key?
+   - Default: null
+   - Widget identity নির্ধারণ করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. padding
+   - Type: EdgeInsetsGeometry
+   - Required।
+   - Sliver-এর চারপাশে inset/padding নির্ধারণ করে।
+   - EdgeInsets, EdgeInsetsDirectional ইত্যাদি ব্যবহার করা যায়।
 
-📌 G. Important Related Widgets / APIs:
-   - SliverPadding, SliverChildBuilderDelegate, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. sliver
+   - Type: Widget
+   - Required।
+   - যে sliver-কে padding-এর মধ্যে রাখা হবে।
+   - SliverList, SliverGrid, SliverToBoxAdapter ইত্যাদি হতে পারে।
+   - সাধারণ Container/Text সরাসরি দেওয়া যাবে না; প্রয়োজন হলে SliverToBoxAdapter দিয়ে wrap করো।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে SliverPadding-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+================================================================================
+🇧🇩 4.1 EDGEINSETSGEOMETRY – RELATED TYPES
+================================================================================
+
+1. EdgeInsets
+   - Physical top/right/bottom/left padding নির্ধারণ করে।
+
+2. EdgeInsetsDirectional
+   - start/end direction-aware padding নির্ধারণ করে।
+
+3. EdgeInsetsGeometry
+   - EdgeInsets ও EdgeInsetsDirectional-এর common abstract type।
+
+📌 Common constructors:
+   - EdgeInsets.all(double value)
+   - EdgeInsets.symmetric({double vertical = 0.0, double horizontal = 0.0})
+   - EdgeInsets.only({left, top, right, bottom})
+   - EdgeInsets.fromLTRB(left, top, right, bottom)
+   - EdgeInsetsDirectional.only({start, top, end, bottom})
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Padding
+   - Box widget-এর চারপাশে padding দেয়।
+
+2. CustomScrollView
+   - SliverPadding-সহ sliver widgets এক viewport-এ scroll করে।
+
+3. SliverList
+   - Lazy linear list তৈরি করে।
+
+4. SliverGrid
+   - Lazy grid তৈরি করে।
+
+5. SliverToBoxAdapter
+   - Normal box widget-কে sliver sequence-এ যুক্ত করে।
+
+6. SliverFillRemaining
+   - Remaining viewport space fill করে।
+
+7. RenderSliverPadding
+   - SliverPadding-এর render object।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Padding around SliverList
+
+SliverPadding(
+  padding: const EdgeInsets.symmetric(horizontal: 16),
+  sliver: SliverList(
+    delegate: SliverChildBuilderDelegate(
+      (context, index) => ListTile(title: Text('Item $index')),
+      childCount: 30,
+    ),
+  ),
+);
+
+📌 B. Padding around SliverGrid
+
+SliverPadding(
+  padding: const EdgeInsets.all(12),
+  sliver: SliverGrid(
+    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+      crossAxisCount: 2,
+      mainAxisSpacing: 8,
+      crossAxisSpacing: 8,
+    ),
+    delegate: SliverChildBuilderDelegate(
+      (context, index) => Card(child: Center(child: Text('$index'))),
+      childCount: 20,
+    ),
+  ),
+);
+
+📌 C. Directional padding
+
+SliverPadding(
+  padding: const EdgeInsetsDirectional.only(
+    start: 20,
+    end: 12,
+    top: 8,
+    bottom: 16,
+  ),
+  sliver: SliverList(
+    delegate: SliverChildListDelegate(
+      const [
+        ListTile(title: Text('One')),
+        ListTile(title: Text('Two')),
+      ],
+    ),
+  ),
+);
+
+📌 D. Padding around a box adapter
+
+SliverPadding(
+  padding: const EdgeInsets.all(16),
+  sliver: SliverToBoxAdapter(
+    child: Container(
+      height: 100,
+      color: Colors.teal,
+      child: const Center(child: Text('Header')),
+    ),
+  ),
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- SliverPadding
+- RenderSliverPadding
+- EdgeInsetsGeometry
+- EdgeInsets
+- EdgeInsetsDirectional
+- Padding
+- CustomScrollView
+- SliverList
+- SliverGrid
+- SliverToBoxAdapter
+- SliverFillRemaining
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Add all-side padding around a SliverList.
+2. Use horizontal-only padding.
+3. Add padding around a SliverGrid.
+4. Use EdgeInsetsDirectional for start/end padding.
+5. Compare Padding and SliverPadding.
+6. Place a normal Container inside SliverToBoxAdapter and wrap it with SliverPadding.
+7. Observe how main-axis padding changes scroll extent.
+8. Observe how cross-axis padding changes child width.
+9. Try nesting SliverPadding around another sliver wrapper.
+10. Build a page with consistent sliver section spacing.
 
 ================================================================================
 */
