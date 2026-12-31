@@ -1,177 +1,174 @@
-// File: 04.Typed_Code_Gen.dart
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
-void main() => runApp(const RootApp());
+final GoRouter _router = GoRouter(
+  routes: [
+    GoRoute(
+      path: '/',
+      builder: (context, state) => const TypedRouteHomePage(),
+    ),
+    GoRoute(
+      path: '/profile/:userId',
+      builder: (context, state) {
+        final route = ProfileRoute(
+          userId: state.pathParameters['userId']!,
+        );
+        return route.build(context, state);
+      },
+    ),
+  ],
+);
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const TypedCodeGenLessonApp());
+
+class TypedCodeGenLessonApp extends StatelessWidget {
+  const TypedCodeGenLessonApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('04.Typed Code Gen Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Card(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.route, size: 64, color: Colors.deepPurple),
-                const SizedBox(height: 12),
-                Text('04.Typed_Code_Gen'),
-                const SizedBox(height: 12),
-                const Text('Router 2.0 / deep-link architecture preview'),
-              ],
-            ),
+  Widget build(BuildContext context) => MaterialApp.router(
+        debugShowCheckedModeBanner: false,
+        routerConfig: _router,
+      );
+}
+
+@TypedGoRoute<ProfileRoute>(path: '/profile/:userId')
+class ProfileRoute extends GoRouteData {
+  const ProfileRoute({required this.userId});
+
+  final String userId;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return ProfilePage(userId: userId);
+  }
+}
+
+class TypedRouteHomePage extends StatelessWidget {
+  const TypedRouteHomePage({super.key});
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: const Text('Typed Routes')),
+        body: Center(
+          child: ElevatedButton(
+            onPressed: () => context.go('/profile/42'),
+            child: const Text('Open profile 42'),
           ),
         ),
-      ),
-    ),
-  );
+      );
+}
+
+class ProfilePage extends StatelessWidget {
+  const ProfilePage({super.key, required this.userId});
+
+  final String userId;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: const Text('Profile')),
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text('Typed user ID: $userId'),
+              const SizedBox(height: 12),
+              ElevatedButton(
+                onPressed: () => context.go('/'),
+                child: const Text('Home'),
+              ),
+            ],
+          ),
+        ),
+      );
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Router architecture)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Router architecture ]
-
-📌 Router architecture-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - declarative routing ও deep-link architecture-এর dependency-free preview দেখানো।
-2. প্যারামিটার ম্যাপিং:
-   - route, navigator, dialog, overlay, settings এবং callback parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Typed Code Gen)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Typed Code Gen ]
-
-📌 Typed Code Gen-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Typed Code Gen কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `mainAxisSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `size`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Typed Code Gen-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+ProfileRoute typed data class userId field ধরে রাখে। Runnable example-এ GoRoute
+builder ওই class তৈরি করে build() call করে। Code generation-এর annotation-ও
+দেখানো হয়েছে; generated helper এখনো এই file-এ ব্যবহার করা হয়নি।
 
 ================================================================================
-🇧🇩 3. TYPED CODE GEN – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-
-Typed Code Gen:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. padding: এই ফাইলে ব্যবহৃত named argument
-  // 6. mainAxisSize: এই ফাইলে ব্যবহৃত named argument
-  // 7. size: এই ফাইলে ব্যবহৃত named argument
-  // 8. color: এই ফাইলে ব্যবহৃত named argument
-  // 9. height: এই ফাইলে ব্যবহৃত named argument
-  // 10. Widget: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+1. @TypedGoRoute route class-এর path metadata define করে।
+2. ProfileRoute extends GoRouteData।
+3. userId required constructor parameter।
+4. build() destination page তৈরি করে।
+5. GoRouter route table runnable example-এ manual builder ব্যবহার করে।
+6. Code generation setup করলে builder generated location/go/push helpers তৈরি করে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 3. LEARNING TOPIC – TYPED ROUTE CODE GENERATION
 ================================================================================
-
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+go_router_builder typed route class থেকে strongly typed navigation helpers
+generate করে। Path/query parameters constructor field-এ define করলে ভুল বা
+missing parameter compile-time-এ ধরতে সুবিধা হয়। Generated file source code
+হিসেবে part directive দিয়ে যুক্ত হয়।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE
 ================================================================================
+- @TypedGoRoute<T extends GoRouteData>(path: ...)
+- GoRouteData.build(BuildContext context, GoRouterState state) → Widget
+- GoRouteData.redirect(BuildContext context, GoRouterState state) → String?
+- GoRouteData.location → String (generated helper)
+- GoRouteData.go(context) (generated helper)
+- GoRouteData.push<T>(context) (generated helper)
 
-📌 A. Basic use
-   - `Typed Code Gen`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+Code generation setup:
+1. source file-এ part directive যোগ করো:
+   part '04.Typed_Code_Gen.g.dart';
+2. GoRouteData class-এ generated mixin ব্যবহার করো:
+   class ProfileRoute extends GoRouteData with $ProfileRoute
+3. Generated route list দিয়ে router configure করো:
+   GoRouter(routes: $appRoutes)
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, padding` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+- go_router: runtime routing package।
+- go_router_builder: typed route generator।
+- build_runner: source code generation runner।
+- TypedGoRoute: route annotation।
+- GoRouteData: typed route data base।
+- GoRouterState: current route state।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 6. EXTRA LEARNING
+================================================================================
+Code generation চালানোর command:
+   dart run build_runner build
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+Watch mode:
+   dart run build_runner watch
 
-📌 G. Important Related Widgets / APIs:
-   - Typed Code Gen, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+Generated output update:
+   dart run build_runner build --delete-conflicting-outputs
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Typed Code Gen-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+Generated .g.dart file manually edit করবে না; source annotation পরিবর্তন করে
+builder আবার চালাবে।
 
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES
+================================================================================
+- GoRouteData
+- TypedGoRoute<T>
+- GoRouterState
+- GoRouter
+- GoRoute
+- go_router_builder
+- build_runner
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+1. ProfileRoute-এ required userId parameter যোগ করো।
+2. Query parameter হিসেবে tab যোগ করো।
+3. part directive ও generated mixin configure করো।
+4. build_runner দিয়ে generated navigation helpers তৈরি করো।
+5. Generated go() ও push() method ব্যবহার করো।
 ================================================================================
 */
