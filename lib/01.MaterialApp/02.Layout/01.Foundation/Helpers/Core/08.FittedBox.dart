@@ -14,6 +14,7 @@ class FittedBoxPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('FittedBox Practice')),
@@ -22,7 +23,7 @@ class FittedBoxPracticeApp extends StatelessWidget {
             width: 180,
             height: 100,
             child: ColoredBox(
-              color: Colors.deepPurple.shade100,
+              color: Colors.teal.shade100,
               child: const FittedBox(
                 fit: BoxFit.contain,
                 alignment: Alignment.center,
