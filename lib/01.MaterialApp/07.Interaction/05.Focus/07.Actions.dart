@@ -1,166 +1,149 @@
-// File: 07.Actions.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const ActionsLessonApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class ActionsLessonApp extends StatelessWidget {
+  const ActionsLessonApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('07.Actions Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
+  Widget build(BuildContext context) => const MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: ActionsLessonPage(),
+      );
+}
+
+class ActionsLessonPage extends StatefulWidget {
+  const ActionsLessonPage({super.key});
+
+  @override
+  State<ActionsLessonPage> createState() => _ActionsLessonPageState();
+}
+
+class _ActionsLessonPageState extends State<ActionsLessonPage> {
+  int _count = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Actions')),
       body: Center(
         child: Actions(
           actions: <Type, Action<Intent>>{
-            ActivateIntent: CallbackAction<ActivateIntent>(
-              onInvoke: (intent) => null,
+            IncrementIntent: CallbackAction<IncrementIntent>(
+              onInvoke: (intent) {
+                setState(() => _count++);
+                return null;
+              },
             ),
           },
-          child: const Text('Action target'),
+          child: Builder(
+            builder: (context) => Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text('Count: $_count'),
+                const SizedBox(height: 12),
+                ElevatedButton(
+                  onPressed: () => Actions.invoke(
+                    context,
+                    const IncrementIntent(),
+                  ),
+                  child: const Text('Run increment action'),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
+}
+
+class IncrementIntent extends Intent {
+  const IncrementIntent();
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Actions)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Actions ]
-
-📌 Actions-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - Intent-এর জন্য semantic action handler নির্ধারণ করা.
-2. প্যারামিটার ম্যাপিং:
-   - event, callback, focus, gesture, action এবং accessibility parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Actions)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Actions ]
-
-📌 Actions-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Actions কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `actions`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `ActivateIntent`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onInvoke`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Actions-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+Actions widget-এর মধ্যে IncrementIntent-এর জন্য CallbackAction register করা
+হয়েছে। Button Actions.invoke() দিয়ে সেই action চালায়।
 
 ================================================================================
-🇧🇩 3. ACTIONS – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-
-Actions:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. actions: এই ফাইলে ব্যবহৃত named argument
-  // 6. ActivateIntent: এই ফাইলে ব্যবহৃত named argument
-  // 7. onInvoke: এই ফাইলে ব্যবহৃত named argument
-  // 8. Widget: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+1. Actions actions map-এ Intent type অনুযায়ী Action register করে।
+2. CallbackAction callback execute করে।
+3. Actions.invoke(context, intent) matching action dispatch করে।
+4. Builder Actions-এর descendant context দেয়।
+5. setState counter update করে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – ACTIONS
 ================================================================================
-
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+Actions keyboard shortcut, accessibility command বা অন্য UI event থেকে আসা
+Intent-এর implementation resolve করে। এটি command pattern-এর Flutter
+implementation-এর অংশ। Intent command কী বোঝায়; Action command কীভাবে execute
+হবে তা নির্ধারণ করে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE
 ================================================================================
+Actions({
+  Key? key,
+  required Map<Type, Action<Intent>> actions,
+  bool? dispatcher,
+  bool? debugLabel,
+  required Widget child,
+})
 
-📌 A. Basic use
-   - `Actions`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+- actions: Intent type থেকে Action mapping।
+- dispatcher: action dispatch boundary configuration।
+- child: action scope subtree।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, actions` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+Static APIs:
+- Actions.invoke<T extends Intent>(BuildContext context, T intent, {bool nullOk = false})
+- Actions.maybeInvoke<T extends Intent>(BuildContext context, T intent)
+- Actions.find<T extends Intent>(BuildContext context, T intent)
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+CallbackAction<T extends Intent>({required Object? Function(T) onInvoke})
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+- Intent: semantic command।
+- Action<T>: command implementation base class।
+- CallbackAction<T>: callback-based implementation।
+- ContextAction<T>: BuildContext-aware action।
+- Shortcuts: key-to-intent mapping।
+- Focus: keyboard focus scope।
 
-📌 G. Important Related Widgets / APIs:
-   - Actions, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+================================================================================
+🇧🇩 6. EXTRA LEARNING
+================================================================================
+- Custom Action subclass তৈরি করো।
+- Actions.maybeInvoke() দিয়ে optional dispatch পরীক্ষা করো।
+- Nested Actions scope-এ nearest matching action observe করো।
+- Shortcut ছাড়া button/accessibility থেকে একই Intent invoke করো।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Actions-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES
+================================================================================
+- Actions
+- Action<T>
+- CallbackAction<T>
+- ContextAction<T>
+- Intent
+- Shortcuts
+- Focus
+- ShortcutActivator
 
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+1. Counter increment Action তৈরি করো।
+2. ResetIntent ও ResetAction যোগ করো।
+3. Actions.invoke() দিয়ে command dispatch করো।
+4. Shortcuts widget-এর সঙ্গে Actions combine করো।
 ================================================================================
 */
