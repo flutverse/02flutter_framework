@@ -67,7 +67,6 @@ transition এবং সাধারণত edge-swipe back gesture সমর্�
 - maintainState: bool; inactive route state ধরে রাখবে কি না।
 - fullscreenDialog: bool; fullscreen dialog transition behavior।
 - allowSnapshotting: bool; transition snapshot behavior control।
-- barrierDismissible: bool; modal route barrier dismissibility, প্রযোজ্য ক্ষেত্রে।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
