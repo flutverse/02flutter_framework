@@ -56,12 +56,12 @@ class RootApp extends StatelessWidget {
    - child: Widget? - child widget।
 
 3. প্রধান বৈশিষ্ট্য:
-   - HitTestBehavior.opaque: পুরো এলাকা হিট টেস্টে অংশ নেয়।
-   - HitTestBehavior.translucent: ট্রান্সলুসেন্ট, child-এর নিচে পর্যন্ত হিট।
-   - HitTestBehavior.deferToChild: child না থাকলে হিট নেই।
+   - HitTestBehavior.opaque: child hit না করলেও নিজে hit-test target হতে পারে।
+   - HitTestBehavior.translucent: নিজে hit হয় এবং visually behind target-গুলোকেও hit-test-এ অংশ নিতে দেয়।
+   - HitTestBehavior.deferToChild: child hit হলে তবেই এই detector hit হয়।
 
 4. Child Relationship:
-   - GestureDetector একটি SingleChildRenderObjectWidget।
+   - GestureDetector একটি StatelessWidget; এটি gesture recognizer configuration তৈরি করে।
 
 5. State Management:
    - StatelessWidget; parent rebuild-এ পরিবর্তিত হয়।
