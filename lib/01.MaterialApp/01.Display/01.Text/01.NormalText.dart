@@ -17,6 +17,7 @@ class TextPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('Text Widget Practice')),
@@ -31,14 +32,14 @@ class TextPracticeApp extends StatelessWidget {
               softWrap: true,
               style: TextStyle(
                 fontSize: 24,
-                color: Colors.blue,
+                color: Colors.teal,
                 fontWeight: FontWeight.bold,
                 fontStyle: null,
                 letterSpacing: 1.5,
                 wordSpacing: 3,
                 height: 1.5,
                 decoration: TextDecoration.underline,
-                decorationColor: Colors.red,
+                decorationColor: Colors.teal,
                 decorationStyle: null,
               ),
             ),
@@ -400,7 +401,7 @@ Text(
   'Styled Text',
   style: const TextStyle(
     fontSize: 20,
-    color: Colors.blue,
+    color: Colors.teal,
     fontWeight: FontWeight.bold,
   ),
 );
