@@ -11,19 +11,19 @@ class RootApp extends StatelessWidget {
     home: Scaffold(
       appBar: AppBar(
         title: const Text('01.GestureDetector Practice'),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: Colors.teal,
         foregroundColor: Colors.white,
       ),
       body: Center(
         child: GestureDetector(
-          onTap: () {},
-          onDoubleTap: () {},
-          onLongPress: () {},
-          onPanUpdate: (details) {},
+          onTap: () => debugPrint('Tap detected'),
+          onDoubleTap: () => debugPrint('Double tap detected'),
+          onLongPress: () => debugPrint('Long press detected'),
+          onPanUpdate: (details) => debugPrint('Pan delta: ${details.delta}'),
           child: Container(
             width: 220,
             height: 120,
-            color: Colors.deepPurple,
+            color: Colors.teal,
             child: const Center(child: Text('Gesture')),
           ),
         ),
