@@ -170,24 +170,24 @@ const RenderObjectWidget({
   Key? key,
 })
 
-📌 Abstract methods:
+📌 Methods:
 
 1. createElement() → RenderObjectElement
    - RenderObjectWidget-এর Element তৈরি করে।
-   - Framework lifecycle-এর অংশ; সাধারণত subclass-এ manually call করা হয় না।
+   - Abstract factory method; Leaf/SingleChild/MultiChild subtype নিজস্ব Element তৈরি করে।
 
-2. createRenderObject(BuildContext context) → RenderObject
+2. createRenderObject(BuildContext context) → RenderObject (protected)
    - প্রথমবার RenderObject তৈরি করে।
-   - Subclass-কে implement করতে হয়।
+   - Abstract factory method; subclass-কে implement করতে হয়।
 
 3. updateRenderObject(
      BuildContext context,
      covariant RenderObject renderObject,
-   ) → void
+   ) → void (protected)
    - Existing RenderObject-কে নতুন Widget configuration অনুযায়ী update করে।
-   - Subclass-কে implement করতে হয়।
+   - Base implementation empty; প্রয়োজনীয় property update করতে subclass override করে।
 
-4. didUnmountRenderObject(covariant RenderObject renderObject) → void
+4. didUnmountRenderObject(covariant RenderObject renderObject) → void (protected)
    - RenderObjectWidget-এর Element unmount হলে callback।
    - Default implementation কোনো কাজ করে না।
    - প্রয়োজন হলে subclass override করে resource cleanup করতে পারে।
@@ -198,7 +198,7 @@ const RenderObjectWidget({
 
 1. LeafRenderObjectWidget
    - Child-less RenderObjectWidget।
-   - Example: CustomPaint-এর মতো leaf rendering widget family।
+   - Custom child-less RenderObjectWidget তৈরি করতে এটি ব্যবহার করা হয়।
 
 2. SingleChildRenderObjectWidget
    - একটি child widget গ্রহণ করে।
