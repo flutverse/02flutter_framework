@@ -1,173 +1,373 @@
-// File: 01.Form.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const FormPracticeApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class FormPracticeApp extends StatelessWidget {
+  const FormPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('01.Form Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: FormPracticePage(),
+    );
+  }
+}
+
+class FormPracticePage extends StatefulWidget {
+  const FormPracticePage({super.key});
+
+  @override
+  State<FormPracticePage> createState() => _FormPracticePageState();
+}
+
+class _FormPracticePageState extends State<FormPracticePage> {
+  final _formKey = GlobalKey<FormState>();
+  final _nameController = TextEditingController();
+
+  String? _savedName;
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    final form = _formKey.currentState;
+
+    if (form == null || !form.validate()) return;
+
+    form.save();
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Saved: $_savedName')),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Form Practice')),
+      body: Padding(
+        padding: const EdgeInsets.all(20),
         child: Form(
+          key: _formKey,
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          onChanged: () {},
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const TextField(decoration: InputDecoration(labelText: 'Name')),
+              TextFormField(
+                controller: _nameController,
+                decoration: const InputDecoration(
+                  labelText: 'Name',
+                  border: OutlineInputBorder(),
+                ),
+                validator: (value) {
+                  if (value == null || value.trim().isEmpty) {
+                    return 'Name is required';
+                  }
+                  return null;
+                },
+                onSaved: (value) => _savedName = value?.trim(),
+              ),
               const SizedBox(height: 12),
-              ElevatedButton(onPressed: () {}, child: const Text('Submit')),
+              Row(
+                children: [
+                  Expanded(
+                    child: FilledButton(
+                      onPressed: _submit,
+                      child: const Text('Validate and Save'),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  TextButton(
+                    onPressed: () => _formKey.currentState?.reset(),
+                    child: const Text('Reset'),
+                  ),
+                ],
+              ),
             ],
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Form)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Form ]
-
-📌 Form-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - একাধিক input একসঙ্গে group করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর গুরুত্বপূর্ণ input, state, validation, callback ও accessibility parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Form)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Form ]
-
-📌 Form-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Form কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `mainAxisSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `decoration`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `labelText`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onPressed`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Form-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. Form একাধিক FormField descendant-এর state group করে।
+2. GlobalKey<FormState> দিয়ে FormState access করা হয়।
+3. TextFormField FormField<String> হিসেবে Form-এর সঙ্গে register হয়।
+4. FormState.validate() সব registered fields validate করে।
+5. validator invalid হলে error String, valid হলে null return করে।
+6. FormState.save() প্রতিটি field-এর onSaved callback call করে।
+7. FormState.reset() সব field initialValue-তে reset করে।
+8. autovalidateMode.onUserInteraction user interaction-এর পরে validation চালায়।
+9. onChanged যেকোনো descendant FormField value change হলে call হয়।
+10. Plain TextField Form-এর সঙ্গে register হয় না; Form validation-এর জন্য FormField/TextFormField লাগবে।
 
 ================================================================================
-🇧🇩 3. FORM – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – FORM
 ================================================================================
 
-Form:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. mainAxisSize: এই ফাইলে ব্যবহৃত named argument
-  // 6. decoration: এই ফাইলে ব্যবহৃত named argument
-  // 7. labelText: এই ফাইলে ব্যবহৃত named argument
-  // 8. height: এই ফাইলে ব্যবহৃত named argument
-  // 9. onPressed: এই ফাইলে ব্যবহৃত named argument
-  // 10. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 Form কী?
+   - Related form fields group করার container widget।
+   - এটি StatefulWidget।
+   - Descendant FormField state register করে।
+   - FormState দিয়ে validate, save, reset ও clear error করা যায়।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Important behavior:
+   1. Form child required।
+   2. Form-এর মধ্যে TextFormField/ FormField ব্যবহার করো।
+   3. Plain TextField FormState validation/save lifecycle-এ অংশ নেয় না।
+   4. GlobalKey<FormState> দিয়ে FormState access করা যায়।
+   5. Form.of(context) nearest FormState দেয়।
+   6. Form.maybeOf(context) Form না থাকলে null দেয়।
+   7. autovalidateMode validation timing control করে।
+   8. onChanged descendant field value change হলে call হয়।
+   9. canPop false হলে current route pop block হয়।
+   10. onPopInvokedWithResult route pop result notification দেয়; pop prevent করার জন্য canPop ব্যবহার করো।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – INPUTDECORATION
-================================================================================
-
-InputDecoration:
-  // এই ফাইলে শনাক্ত companion/configuration type: InputDecoration
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - Form ও FormField-এর relationship বোঝা।
+   - FormState validate/save/reset methods ব্যবহার করা।
+   - AutovalidateMode configure করা।
+   - Route pop guard ও form lifecycle বোঝা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – FORM
 ================================================================================
 
-📌 A. Basic use
-   - `Form`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Constructor:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, mainAxisSize` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+Form({
+  Key? key,
+  required Widget child,
+  bool? canPop,
+  PopInvokedWithResultCallback<Object?>? onPopInvokedWithResult,
+  VoidCallback? onChanged,
+  AutovalidateMode? autovalidateMode,
+  @Deprecated('Use onPopInvokedWithResult instead.')
+  PopInvokedCallback? onPopInvoked,
+  @Deprecated('Use canPop and/or onPopInvokedWithResult instead.')
+  WillPopCallback? onWillPop,
+})
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. key → Key?
+   - FormState access/reuse-এর জন্য GlobalKey ব্যবহার হয়।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. child → Widget
+   - Required।
+   - FormField descendants-এর subtree।
 
-📌 G. Important Related Widgets / APIs:
-   - Form, InputDecoration, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. canPop → bool?
+   - Default null; effective true।
+   - false হলে route pop block করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Form-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+4. onPopInvokedWithResult → PopInvokedWithResultCallback<Object?>?
+   - Route pop attempt handled হওয়ার পরে callback।
+   - didPop ও result দেয়; pop prevent করে না।
+
+5. onChanged → VoidCallback?
+   - যেকোনো descendant FormField change হলে call হয়।
+
+6. autovalidateMode → AutovalidateMode?
+   - Default AutovalidateMode.disabled।
+   - Form fields কখন auto validate হবে।
+
+7. onPopInvoked → PopInvokedCallback?
+   - Deprecated after Flutter 3.22; onPopInvokedWithResult ব্যবহার করো।
+
+8. onWillPop → WillPopCallback?
+   - Deprecated; canPop/onPopInvokedWithResult ব্যবহার করো।
+
+================================================================================
+🇧🇩 4.1 FORM – STATIC METHODS
+================================================================================
+
+1. Form.of(BuildContext context) → FormState
+   - Nearest Form ancestor-এর FormState return করে।
+   - Form না থাকলে assertion/exception।
+
+2. Form.maybeOf(BuildContext context) → FormState?
+   - Nearest FormState return করে; না থাকলে null।
+
+📌 Example:
+
+final formState = Form.maybeOf(context);
+formState?.validate();
+
+================================================================================
+🇧🇩 4.2 FORMSTATE – IMPORTANT PROPERTIES
+================================================================================
+
+1. fields → Iterable<FormFieldState>
+   - বর্তমানে Form-এর সঙ্গে registered FormField states।
+
+2. context → BuildContext
+   - FormState-এর location।
+
+3. mounted → bool
+   - State widget tree-তে mounted কি না।
+
+4. widget → Form
+   - Current Form configuration।
+
+================================================================================
+🇧🇩 4.3 FORMSTATE – IMPORTANT METHODS
+================================================================================
+
+1. validate() → bool
+   - সব descendant FormField validate করে।
+   - কোনো error না থাকলে true।
+
+2. validateGranularly() → Set<FormFieldState<Object?>>
+   - Invalid field states-এর set return করে।
+
+3. save() → void
+   - সব descendant field-এর onSaved callback call করে।
+
+4. reset() → void
+   - সব descendant field initialValue-তে reset করে।
+   - Form.onChanged callback trigger হতে পারে।
+
+5. clearError() → void
+   - Field values reset না করে validation errors clear করে।
+
+📌 FormState.saveAndValidate() Flutter core API নয়; validate() ও save() আলাদাভাবে call করো।
+
+================================================================================
+🇧🇩 4.4 AUTOVALIDATEMODE – ENUM
+================================================================================
+
+1. AutovalidateMode.disabled
+   - Automatic validation বন্ধ; default।
+
+2. AutovalidateMode.always
+   - Always validate।
+
+3. AutovalidateMode.onUserInteraction
+   - User interaction-এর পরে validate।
+
+4. AutovalidateMode.onUnfocus
+   - Field focus হারালে validate।
+
+5. AutovalidateMode.onUserInteractionIfError
+   - User interaction ও existing error থাকলে validate।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. FormField<T>
+   - Individual form field widget।
+
+2. FormFieldState<T>
+   - Individual field state।
+
+3. TextFormField
+   - TextField-এর FormField wrapper।
+
+4. FormState
+   - Form-level validation/save/reset state।
+
+5. GlobalKey<FormState>
+   - FormState direct access।
+
+6. AutovalidateMode
+   - Automatic validation timing।
+
+7. FormFieldValidator<T>
+   - Validator callback typedef।
+
+8. FormFieldSetter<T>
+   - Save callback typedef।
+
+9. PopScope
+   - Route pop handling।
+
+10. InputDecoration
+    - TextFormField decoration।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Validate and save
+
+final form = formKey.currentState;
+
+if (form != null && form.validate()) {
+  form.save();
+}
+
+📌 B. Reset
+
+formKey.currentState?.reset();
+
+📌 C. Find FormState from context
+
+final form = Form.maybeOf(context);
+form?.validate();
+
+📌 D. Find invalid fields
+
+final invalidFields = formKey.currentState?.validateGranularly();
+
+📌 E. Clear errors without resetting values
+
+formKey.currentState?.clearError();
+
+📌 F. Route pop protection
+
+Form(
+  canPop: false,
+  onPopInvokedWithResult: (didPop, result) {
+    // Handle attempted route pop.
+  },
+  child: const MyFormContent(),
+);
+
+📌 G. FormField requirement
+   - TextField plain widget; Form-এর validation lifecycle-এ register হয় না।
+   - TextFormField/FormField ব্যবহার করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Form
+- FormState
+- FormField<T>
+- FormFieldState<T>
+- TextFormField
+- GlobalKey<FormState>
+- AutovalidateMode
+- FormFieldValidator<T>
+- FormFieldSetter<T>
+- PopScope
+- InputDecoration
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and submit an empty name.
+2. Add a second TextFormField.
+3. Validate all fields with FormState.validate().
+4. Save values with FormState.save().
+5. Reset all fields with FormState.reset().
+6. Change AutovalidateMode values.
+7. Use Form.of(context) and Form.maybeOf(context).
+8. Find invalid fields with validateGranularly().
+9. Clear errors without resetting values.
+10. Explain why plain TextField does not participate in Form validation.
 
 ================================================================================
 */
