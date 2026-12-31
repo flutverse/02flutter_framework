@@ -1,51 +1,67 @@
 // File: 04.CupertinoListTile_notched.dart
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const NotchedTileApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class NotchedTileApp extends StatelessWidget {
+  const NotchedTileApp({super.key});
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
+  Widget build(BuildContext context) => const CupertinoApp(
     debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('Notched CupertinoListTile Practice'),
-        backgroundColor: Colors.indigo,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: SizedBox(
-          width: 360,
-          child: CupertinoListTile.notched(
-            // 🏷️ leading: Notes-style row-এর icon
-            // 🔹 Default: null
-            // 📋 All Options: [Widget বা null]
-            leading: const Icon(CupertinoIcons.folder_fill),
-            // 🏷️ title: notched row-এর মূল লেখা
-            // 🔹 Default: required
-            // 📋 All Options: [Widget]
-            title: const Text('Project Notes'),
-            // 🏷️ subtitle: অতিরিক্ত বর্ণনা
-            // 🔹 Default: null
-            // 📋 All Options: [Widget বা null]
-            subtitle: const Text('Rounded leading notch'),
-            // 🏷️ trailing: row-এর শেষ widget
-            // 🔹 Default: null
-            // 📋 All Options: [Widget বা null]
-            trailing: const CupertinoListTileChevron(),
-            // 🏷️ onTap: notched row action
-            // 🔹 Default: null
-            // 📋 All Options: [VoidCallback বা null]
-            onTap: () {},
-            // 🏷️ backgroundColor: row-এর normal background
-            // 🔹 Default: systemBackground
-            // 📋 All Options: [Color বা null]
-            backgroundColor: CupertinoColors.secondarySystemGroupedBackground,
+    home: NotchedTilePage(),
+  );
+}
+
+class NotchedTilePage extends StatelessWidget {
+  const NotchedTilePage({super.key});
+
+  @override
+  Widget build(BuildContext context) => CupertinoPageScaffold(
+    navigationBar: const CupertinoNavigationBar(
+      middle: Text('Notched List Tile'),
+    ),
+    child: SafeArea(
+      child: ListView(
+        children: [
+          CupertinoListSection.insetGrouped(
+            header: const Text('NOTES'),
+            children: [
+              CupertinoListTile.notched(
+                leading: const Icon(
+                  CupertinoIcons.folder_fill,
+                  color: CupertinoColors.systemTeal,
+                ),
+                title: const Text('Project Notes'),
+                subtitle: const Text('Ideas and saved references'),
+                trailing: const CupertinoListTileChevron(),
+                onTap: () {
+                  showCupertinoDialog<void>(
+                    context: context,
+                    builder: (context) => CupertinoAlertDialog(
+                      title: const Text('Project Notes'),
+                      content: const Text('Notched list tile selected.'),
+                      actions: [
+                        CupertinoDialogAction(
+                          onPressed: () => Navigator.of(context).pop(),
+                          child: const Text('Close'),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+              const CupertinoListTile.notched(
+                leading: Icon(
+                  CupertinoIcons.archivebox_fill,
+                  color: CupertinoColors.systemOrange,
+                ),
+                title: Text('Archived Notes'),
+                subtitle: Text('Previously saved items'),
+              ),
+            ],
           ),
-        ),
+        ],
       ),
     ),
   );
@@ -53,147 +69,163 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 আর্কিটেকচারাল সামারি (Learning Widget: CupertinoListTile.notched)
-================================================================================
-📌 উইজেট ট্রি:
-   MaterialApp ➔ Scaffold ➔ AppBar ➔ Center ➔ SizedBox ➔ notched ListTile
-
-📌 মূল উদ্দেশ্য:
-   CupertinoListTile.notched constructor দিয়ে Notes/Reminders-সদৃশ rounded
-   leading notch ও compact iOS row প্রদর্শন করা।
-
-📌 প্যারামিটার ম্যাপিং:
-   notched constructor একই title/subtitle/trailing composition রাখে, কিন্তু
-   leading-এর shape ও spacing-এ Notes-style visual treatment যোগ করে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: CupertinoListTile notched)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   CupertinoApp ➔ CupertinoPageScaffold ➔ ... ➔ [ 🎯 CupertinoListTile notched ]
-
-📌 CupertinoListTile notched-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - CupertinoListTile notched কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `leading`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Default`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Options`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `subtitle`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `trailing`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onTap`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - CupertinoListTile notched-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+CupertinoListTile.notched constructor দিয়ে notched leading presentation-এর
+দুটি row তৈরি করা হয়েছে। প্রথম row-তে onTap callback দিয়ে Cupertino dialog
+খোলা হয়।
 
 ================================================================================
-🇧🇩 3. CUPERTINOLISTTILE NOTCHED – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-CupertinoListTile notched:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. width: এই ফাইলে ব্যবহৃত named argument
-  // 6. leading: এই ফাইলে ব্যবহৃত named argument
-  // 7. Default: এই ফাইলে ব্যবহৃত named argument
-  // 8. Options: এই ফাইলে ব্যবহৃত named argument
-  // 9. subtitle: এই ফাইলে ব্যবহৃত named argument
-  // 10. trailing: এই ফাইলে ব্যবহৃত named argument
-  // 11. onTap: এই ফাইলে ব্যবহৃত named argument
-  // 12. Widget: এই ফাইলে ব্যবহৃত named argument
+1. CupertinoListTile.notched:
+   - CupertinoListTile-এর notched visual variant।
+   - leading content-এর চারপাশে notched presentation তৈরি করে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+2. leading:
+   - icon বা অন্য widget row-এর শুরুতে দেখায়।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
-================================================================================
+3. title ও subtitle:
+   - title প্রধান তথ্য দেখায়।
+   - subtitle অতিরিক্ত description দেখায়।
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+4. trailing:
+   - row-এর শেষে chevron বা অন্য widget দেখায়।
+
+5. onTap:
+   - row tap হলে callback চালায়।
+   - callback null হলে row tap action দেওয়া থাকে না।
+
+6. CupertinoListSection.insetGrouped:
+   - related row-গুলোকে inset grouped section-এ সাজায়।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 3. LEARNING TOPIC – CUPERTINOLISTTILE.NOTCHED
 ================================================================================
 
-📌 A. Basic use
-   - `CupertinoListTile notched`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 মূল কাজ:
+CupertinoListTile.notched হলো CupertinoListTile-এর একটি named constructor,
+যা বিশেষ notched leading visual treatment-সহ list row তৈরি করে।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, width` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+📌 কখন ব্যবহার করবেন:
+- Notes বা folder-এর মতো leading icon-সহ list row।
+- iOS-style grouped list-এ visual distinction দরকার হলে।
+- standard CupertinoListTile-এর পরিবর্তে notched appearance চাইলে।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+📌 Content:
+- leading: icon/avatar বা অন্য leading widget।
+- title: আবশ্যিক প্রধান content।
+- subtitle: ঐচ্ছিক supporting text।
+- additionalInfo: ঐচ্ছিক supplementary information।
+- trailing: ঐচ্ছিক trailing widget।
+- onTap: ঐচ্ছিক interaction callback।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+📌 গুরুত্বপূর্ণ:
+notched constructor row-এর visual presentation বদলায়; এটি নিজে navigation
+বা dialog চালায় না। Action-এর জন্য onTap callback ব্যবহার করতে হয়।
 
-📌 G. Important Related Widgets / APIs:
-   - CupertinoListTile notched, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+================================================================================
+🇧🇩 4. MAIN API REFERENCE – CUPERTINOLISTTILE.NOTCHED
+================================================================================
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে CupertinoListTile notched-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+Named constructor:
+CupertinoListTile.notched({
+  Key? key,
+  Widget? leading,
+  required Widget title,
+  Widget? subtitle,
+  Widget? additionalInfo,
+  Widget? trailing,
+  VoidCallback? onTap,
+  Color? backgroundColor,
+  Color? backgroundColorActivated,
+  EdgeInsetsGeometry padding = ...,
+  double leadingSize = ...,
+  double leadingToTitle = ...,
+})
+
+প্রধান parameters:
+- leading: row-এর শুরুতে widget।
+- title: প্রধান content; required।
+- subtitle: title-এর নিচের supporting content।
+- additionalInfo: trailing-এর আগে supplementary content।
+- trailing: row-এর শেষে widget।
+- onTap: tap callback।
+- backgroundColor: normal state background।
+- backgroundColorActivated: activated state background।
+- padding: row-এর internal padding।
+- leadingSize: leading widget-এর layout size।
+- leadingToTitle: leading ও title-এর মাঝের spacing।
+
+নোট:
+Named constructor-এর parameter ও default value আপনার Flutter SDK version-এর
+API documentation দিয়ে যাচাই করুন।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. CupertinoListTile
+   - standard Cupertino list row constructor।
+
+2. CupertinoListTile.notched
+   - notched leading appearance-সহ list row constructor।
+
+3. CupertinoListTileChevron
+   - navigation row-এর trailing chevron।
+
+4. CupertinoListSection.insetGrouped
+   - inset grouped list section তৈরি করে।
+
+5. CupertinoAlertDialog
+   - Cupertino-style alert dialog।
+
+6. Navigator
+   - dialog বা route pop/push করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+A. একই content standard CupertinoListTile এবং notched constructor-এ ব্যবহার
+   করে visual difference তুলনা করুন।
+
+B. leading icon ও color পরিবর্তন করুন।
+
+C. subtitle এবং additionalInfo যোগ করে content hierarchy পরীক্ষা করুন।
+
+D. trailing-এ chevron ও অন্য widget ব্যবহার করে দেখুন।
+
+E. onTap callback দিয়ে dialog বা route navigation যোগ করুন।
+
+F. দীর্ঘ title ও subtitle দিয়ে narrow screen-এ layout পরীক্ষা করুন।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- CupertinoListTile: standard Cupertino list row।
+- CupertinoListTile.notched: notched list row।
+- CupertinoListTileChevron: navigation chevron।
+- CupertinoListSection: grouped list section।
+- CupertinoAlertDialog: Cupertino alert dialog।
+- CupertinoPageScaffold: Cupertino page layout।
+- ListView: scrollable list।
+- Navigator: route navigation।
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. দুটি CupertinoListTile.notched row তৈরি করুন।
+2. leading icon, title ও subtitle পরিবর্তন করুন।
+3. additionalInfo এবং trailing যোগ করুন।
+4. standard ও notched constructor-এর appearance তুলনা করুন।
+5. onTap দিয়ে CupertinoAlertDialog খুলুন।
+6. backgroundColor ও backgroundColorActivated পরিবর্তন করুন।
+7. ছোট screen-এ long text-এর layout পরীক্ষা করুন।
 
 ================================================================================
 */
