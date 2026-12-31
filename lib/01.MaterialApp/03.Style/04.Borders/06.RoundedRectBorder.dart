@@ -111,7 +111,7 @@ const RoundedRectangleBorder({
    - Corner radii।
 
 3. dimensions → EdgeInsetsGeometry
-   - BorderSide-এর width অনুযায়ী inset।
+   - BorderSide.strokeInset অনুযায়ী inset।
 
 4. preferPaintInterior → bool
    - ShapeBorder-এর interior painting implementation preference।
