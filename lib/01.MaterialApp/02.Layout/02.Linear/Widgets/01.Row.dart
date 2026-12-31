@@ -1,21 +1,22 @@
 import 'package:flutter/material.dart';
 
-void main() {
-  runApp(const MyApp());
-}
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+void main() => runApp(const RowPracticeApp());
+
+class RowPracticeApp extends StatelessWidget {
+  const RowPracticeApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
-        appBar: AppBar(
-          title: const Text('Row Widget'),
-          backgroundColor: Colors.teal,
-        ),
+        appBar: AppBar(title: const Text('Row Widget Practice')),
         body: Center(
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -48,257 +49,219 @@ class MyApp extends StatelessWidget {
 }
 
 /*
-================================================================
-1. LEARNING WIDGET FOCUSED EXPLANATION
-================================================================
+================================================================================
+🇧🇩 2. CODE BREAKDOWN
+================================================================================
 
-Widget:
-  Row
+1. MaterialApp অ্যাপের root widget।
+2. Scaffold একটি Material page structure তৈরি করে।
+3. Center Row-কে page-এর কেন্দ্রে রাখে।
+4. Row-এর children list-এ তিনটি Container দেওয়া হয়েছে।
+5. mainAxisAlignment.spaceEvenly horizontal main axis-এ দুই প্রান্ত ও children-এর
+   মাঝখানে সমান free space বণ্টন করে।
+6. crossAxisAlignment.center children-কে vertical cross axis-এ center করে।
+7. প্রতিটি Container-এর child Text-কে Center দিয়ে মাঝখানে রাখা হয়েছে।
 
-Category:
-  Multi-child Layout Widget
+================================================================================
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – ROW
+================================================================================
 
-Purpose:
-  Row is used to arrange multiple widgets horizontally,
-  from left to right (depending on text direction).
+📌 Row-এর কাজ:
+   - একাধিক child widget-কে horizontal direction-এ সাজায়।
+   - Row হলো Flex-এর specialized form; direction Axis.horizontal।
+   - Row একটি MultiChildRenderObjectWidget; এটি children list গ্রহণ করে।
 
-Widget Hierarchy:
+📌 Widget hierarchy:
+   MaterialApp → Scaffold → Center → Row → Container → Center → Text
 
-MaterialApp
- └── Scaffold
-      └── Center
-           └── Row
-                ├── Container
-                ├── Container
-                └── Container
+📌 Main ও Cross Axis:
+   - Main axis: Horizontal।
+   - Cross axis: Vertical।
+   - mainAxisAlignment horizontal position ও spacing নিয়ন্ত্রণ করে।
+   - crossAxisAlignment vertical alignment নিয়ন্ত্রণ করে।
 
-Main Properties:
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. children-এর default empty list।
+   2. mainAxisAlignment default MainAxisAlignment.start।
+   3. mainAxisSize default MainAxisSize.max।
+   4. crossAxisAlignment default CrossAxisAlignment.center।
+   5. textDirection null হলে ambient Directionality থেকে direction নেয়।
+   6. verticalDirection default VerticalDirection.down।
+   7. CrossAxisAlignment.baseline ব্যবহার করলে textBaseline দিতে হয়।
+   8. spacing adjacent children-এর মাঝে fixed logical-pixel gap যোগ করে।
+   9. Row নিজে scroll বা wrap করে না; প্রয়োজন হলে SingleChildScrollView বা Wrap
+      ব্যবহার করো।
 
-1. children
-   - Holds multiple widgets.
-   - Uses a List<Widget>.
-   - Optional named parameter; defaults to an empty List<Widget>.
+📌 Overflow:
+   - Child-গুলোর মোট width available width ছাড়িয়ে গেলে RenderFlex overflow হতে পারে।
+   - সমাধান হিসেবে Expanded, Flexible, horizontal SingleChildScrollView অথবা Wrap
+     বিবেচনা করো।
 
-2. mainAxisAlignment
-   - Controls horizontal positioning of children.
-   - Row's main axis is horizontal.
+📌 শেখার লক্ষ্য:
+   - Horizontal layout তৈরি করা।
+   - Main/Cross axis alignment বোঝা।
+   - Expanded ও Flexible ব্যবহার করা।
+   - Row overflow শনাক্ত ও সমাধান করা।
 
-3. crossAxisAlignment
-   - Controls vertical positioning of children.
-   - Row's cross axis is vertical.
-
-4. mainAxisSize
-   - Controls how much horizontal space Row occupies.
-   - MainAxisSize.max: expands to the maximum width allowed by its parent constraints.
-   - MainAxisSize.min: uses the width required by its children, subject to parent constraints.
-
-5. textDirection
-   - Controls the horizontal direction.
-   - TextDirection.ltr: left to right.
-   - TextDirection.rtl: right to left.
-
-6. verticalDirection
-   - Controls the vertical direction used for cross-axis
-     positioning.
-
-7. spacing
-   - Adds a fixed logical-pixel gap between adjacent children.
-   - Available only in Flutter SDK versions that include the spacing parameter; check the project's minimum SDK version.
-
-Important:
-  Row does not automatically wrap children to another line.
-  If its children need more horizontal space than available,
-  a RenderFlex overflow can occur.
-
-================================================================
-2. MAIN AXIS AND CROSS AXIS
-================================================================
-
-For Row:
-
-Main Axis   = Horizontal
-Cross Axis  = Vertical
-
-Example:
-
-Row(
-  mainAxisAlignment: MainAxisAlignment.center,
-  crossAxisAlignment: CrossAxisAlignment.start,
-  children: [
-    Icon(Icons.home),
-    Text('Home'),
-  ],
-)
-
-mainAxisAlignment:
-  Controls horizontal alignment.
-
-crossAxisAlignment:
-  Controls vertical alignment.
-
-================================================================
-3. MAINAXISALIGNMENT OPTIONS
-================================================================
-
-MainAxisAlignment.start
-  Places children at the beginning of the main axis.
-
-MainAxisAlignment.end
-  Places children at the end of the main axis.
-
-MainAxisAlignment.center
-  Places children in the center.
-
-MainAxisAlignment.spaceBetween
-  Places equal space between children.
-  No extra space at the beginning or end.
-
-MainAxisAlignment.spaceAround
-  Places equal space around each child.
-  Beginning and ending spaces are half of the
-  spaces between children.
-
-MainAxisAlignment.spaceEvenly
-  Places equal space between children and at both ends.
-
-Example:
-
-Row(
-  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-  children: [
-    Icon(Icons.home),
-    Icon(Icons.search),
-    Icon(Icons.person),
-  ],
-)
-
-================================================================
-4. CROSSAXISALIGNMENT OPTIONS
-================================================================
-
-CrossAxisAlignment.start
-  Aligns children at the vertical start edge of the Row.
-  With VerticalDirection.down (default), this is the top;
-  with VerticalDirection.up, this is the bottom.
-
-CrossAxisAlignment.end
-  Aligns children at the vertical end edge of the Row.
-  With VerticalDirection.down (default), this is the bottom;
-  with VerticalDirection.up, this is the top.
-
-CrossAxisAlignment.center
-  Aligns children vertically in the center.
-
-CrossAxisAlignment.stretch
-  Stretches children to fill the available cross-axis
-  height, subject to their constraints.
-
-CrossAxisAlignment.baseline
-  Aligns children using their text baseline.
-  Requires textBaseline to be specified.
-
-Example:
-
-Row(
-  crossAxisAlignment: CrossAxisAlignment.center,
-  children: [
-    Icon(Icons.star, size: 40),
-    Text('Favorite'),
-  ],
-)
-
-================================================================
-5. ALL ROW PROPERTIES WITH DEFAULT VALUES
-================================================================
+================================================================================
+🇧🇩 4. MAIN API REFERENCE – ROW
+================================================================================
 
 Row({
   Key? key,
-
-  MainAxisAlignment mainAxisAlignment =
-      MainAxisAlignment.start,
-
-  MainAxisSize mainAxisSize =
-      MainAxisSize.max,
-
-  CrossAxisAlignment crossAxisAlignment =
-      CrossAxisAlignment.center,
-
+  MainAxisAlignment mainAxisAlignment = MainAxisAlignment.start,
+  MainAxisSize mainAxisSize = MainAxisSize.max,
+  CrossAxisAlignment crossAxisAlignment = CrossAxisAlignment.center,
   TextDirection? textDirection,
-
-  VerticalDirection verticalDirection =
-      VerticalDirection.down,
-
+  VerticalDirection verticalDirection = VerticalDirection.down,
   TextBaseline? textBaseline,
-
   List<Widget> children = const <Widget>[],
-
   double spacing = 0.0,
 })
 
-Property Details:
+📌 Constructor Parameters:
 
 1. key
-   Type: Key?
-   Default: null
-   Purpose: Identifies the widget.
+   - Type: Key?
+   - Default: null
+   - Widget identity নির্ধারণ করে।
 
 2. mainAxisAlignment
-   Type: MainAxisAlignment
-   Default: MainAxisAlignment.start
-   Purpose: Horizontal alignment.
+   - Type: MainAxisAlignment
+   - Default: MainAxisAlignment.start
+   - Horizontal main axis-এ children position ও spacing নিয়ন্ত্রণ করে।
 
 3. mainAxisSize
-   Type: MainAxisSize
-   Default: MainAxisSize.max
-   Purpose: Controls Row's horizontal size within its parent constraints.
+   - Type: MainAxisSize
+   - Default: MainAxisSize.max
+   - Row main axis-এ minimum নাকি maximum available width নেবে তা নির্ধারণ করে।
 
 4. crossAxisAlignment
-   Type: CrossAxisAlignment
-   Default: CrossAxisAlignment.center
-   Purpose: Vertical alignment.
+   - Type: CrossAxisAlignment
+   - Default: CrossAxisAlignment.center
+   - Vertical cross axis-এ children align করে।
 
 5. textDirection
-   Type: TextDirection?
-   Default: null
-   Purpose: Controls horizontal direction.
-   If null, direction is inherited from Directionality.
+   - Type: TextDirection?
+   - Default: null
+   - Horizontal direction নির্ধারণ করে; null হলে Directionality থেকে নেয়।
 
 6. verticalDirection
-   Type: VerticalDirection
-   Default: VerticalDirection.down
-   Purpose: Controls vertical start/end direction for cross-axis alignment.
+   - Type: VerticalDirection
+   - Default: VerticalDirection.down
+   - Vertical cross-axis start/end direction নির্ধারণ করে।
 
 7. textBaseline
-   Type: TextBaseline?
-   Default: null
-   Purpose: Defines the baseline for baseline alignment.
+   - Type: TextBaseline?
+   - Default: null
+   - CrossAxisAlignment.baseline-এর জন্য baseline type নির্ধারণ করে।
 
 8. children
-   Type: List<Widget>
-   Default: const <Widget>[]
-   Purpose: Contains child widgets.
+   - Type: List<Widget>
+   - Default: const <Widget>[]
+   - Row-এর child widgets-এর list।
 
 9. spacing
-   Type: double
-   Default: 0.0
-   Purpose: Adds a fixed logical-pixel gap between adjacent children.
-   SDK: Confirm that the project's Flutter version supports this parameter.
+   - Type: double
+   - Default: 0.0
+   - Adjacent children-এর মাঝে fixed logical-pixel gap যোগ করে।
 
-================================================================
-6. EXTRA LEARNING — ADDITIONAL PRACTICE
-================================================================
+================================================================================
+🇧🇩 4.1 MAINAXISALIGNMENT – ENUM VALUES
+================================================================================
 
-A. ROW WITH ICON AND TEXT
+1. start
+   - Main axis-এর শুরুতে children সাজায়।
+
+2. end
+   - Main axis-এর শেষে children সাজায়।
+
+3. center
+   - Main axis-এর মাঝখানে children সাজায়।
+
+4. spaceBetween
+   - Children-এর মাঝখানে সমান space; দুই প্রান্তে extra space নেই।
+
+5. spaceAround
+   - প্রতিটি child-এর চারপাশে সমান space; প্রান্তে অর্ধেক space।
+
+6. spaceEvenly
+   - দুই প্রান্ত ও children-এর মাঝখানে সমান space।
+
+================================================================================
+🇧🇩 4.2 CROSSAXISALIGNMENT – ENUM VALUES
+================================================================================
+
+1. start
+   - Vertical cross-axis-এর শুরুতে; VerticalDirection অনুযায়ী top/bottom।
+
+2. end
+   - Vertical cross-axis-এর শেষে; VerticalDirection অনুযায়ী bottom/top।
+
+3. center
+   - Vertical cross-axis-এর center।
+
+4. stretch
+   - Children-কে available cross-axis height পর্যন্ত stretch করে।
+
+5. baseline
+   - Children-এর text baseline align করে; textBaseline required।
+
+================================================================================
+🇧🇩 4.3 MAINAXISSIZE – ENUM VALUES
+================================================================================
+
+1. MainAxisSize.max
+   - Parent constraints যতটুকু অনুমতি দেয়, ততটুকু width নিতে চেষ্টা করে।
+   - Default।
+
+2. MainAxisSize.min
+   - Children-এর প্রয়োজনীয় width অনুযায়ী যতটা সম্ভব ছোট হয়, parent constraints
+     মেনে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Flex
+   - Row ও Column-এর base multi-child layout widget।
+
+2. Column
+   - Children-কে vertical direction-এ সাজায়।
+
+3. Expanded
+   - Flex-এর remaining main-axis space child-কে fill করতে দেয়।
+
+4. Flexible
+   - Flex child-কে available space ব্যবহার করতে দেয়, কিন্তু সবসময় fill বাধ্য করে না।
+
+5. Spacer
+   - Flex-এর মধ্যে flexible empty space তৈরি করে।
+
+6. Wrap
+   - Available space শেষ হলে children-কে পরের line-এ সাজায়।
+
+7. SingleChildScrollView
+   - Row-কে horizontal scrollable region-এর মধ্যে রাখতে পারে।
+
+8. SizedBox
+   - Fixed gap বা dimension তৈরি করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Row with icon and text
 
 Row(
-  children: [
+  children: const [
     Icon(Icons.email, color: Colors.teal),
     SizedBox(width: 8),
     Text('Email Address'),
   ],
-)
+);
 
-B. ROW WITH EXPANDED
+📌 B. Row with Expanded
 
 Row(
   children: [
@@ -306,23 +269,20 @@ Row(
       child: Container(
         height: 60,
         color: Colors.teal,
-        child: Center(child: Text('Left')),
+        child: const Center(child: Text('Left')),
       ),
     ),
     Expanded(
       child: Container(
         height: 60,
         color: Colors.orange,
-        child: Center(child: Text('Right')),
+        child: const Center(child: Text('Right')),
       ),
     ),
   ],
-)
+);
 
-Expanded divides the available horizontal space
-among its children according to flex.
-
-C. ROW WITH FLEXIBLE
+📌 C. Row with Flexible
 
 Row(
   children: [
@@ -330,111 +290,91 @@ Row(
       child: Container(
         height: 60,
         color: Colors.teal,
-        child: Text('Flexible Widget'),
+        child: const Text('Flexible Widget'),
       ),
     ),
-    Container(
-      width: 80,
-      height: 60,
-      color: Colors.orange,
-    ),
+    Container(width: 80, height: 60, color: Colors.orange),
   ],
-)
+);
 
-Flexible allows a child to use available space
-without necessarily forcing it to fill all that space.
-
-D. ROW WITH MAINAXISSIZE.MIN
+📌 D. Row with MainAxisSize.min
 
 Row(
   mainAxisSize: MainAxisSize.min,
-  children: [
+  children: const [
     Icon(Icons.home),
     Text('Home'),
   ],
-)
+);
 
-Row takes only the space required by its children,
-subject to its parent's constraints.
-
-E. ROW WITH SPACING
+📌 E. Row with spacing
 
 Row(
   spacing: 12,
-  children: [
+  children: const [
     Icon(Icons.home),
     Icon(Icons.search),
     Icon(Icons.person),
   ],
-)
+);
 
-Adds 12 logical pixels between adjacent children.
+📌 F. Horizontal scrolling Row
 
-F. ROW OVERFLOW EXAMPLE
+SingleChildScrollView(
+  scrollDirection: Axis.horizontal,
+  child: Row(
+    children: List.generate(
+      10,
+      (index) => Container(
+        width: 100,
+        height: 80,
+        margin: const EdgeInsets.all(8),
+        color: Colors.teal,
+        child: Center(child: Text('Item $index')),
+      ),
+    ),
+  ),
+);
 
-Row(
-  children: [
-    Container(width: 200, height: 50, color: Colors.red),
-    Container(width: 200, height: 50, color: Colors.green),
-    Container(width: 200, height: 50, color: Colors.blue),
-  ],
-)
+📌 G. Row overflow solution
+   - Use Expanded/Flexible when children should share available width.
+   - Use horizontal SingleChildScrollView when all children must retain natural size.
+   - Use Wrap when children should move to another line.
 
-If the available width is less than the total required width,
-Row may show a yellow-and-black overflow warning.
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
 
-Possible solutions:
+- Row
+- Flex
+- Column
+- MainAxisAlignment
+- CrossAxisAlignment
+- MainAxisSize
+- Expanded
+- Flexible
+- Spacer
+- Wrap
+- SingleChildScrollView
+- SizedBox
+- TextDirection
+- VerticalDirection
+- TextBaseline
 
-1. Use Expanded.
-2. Use Flexible.
-3. Use SingleChildScrollView with scrollDirection:
-   Axis.horizontal.
-4. Use Wrap if children should move to the next line.
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
 
-================================================================
-7. RELATED WIDGETS
-================================================================
+1. Create a Row with three colored Containers.
+2. Compare all MainAxisAlignment values.
+3. Compare all CrossAxisAlignment values.
+4. Compare MainAxisSize.max and MainAxisSize.min.
+5. Use Expanded to divide available width equally.
+6. Use Flexible beside a fixed-width child.
+7. Add spacing between children.
+8. Create a horizontally scrollable Row.
+9. Create a Row that overflows, then solve it with Expanded or scrolling.
+10. Compare Row with Wrap.
 
-1. Column
-   Arranges children vertically.
-
-2. Wrap
-   Arranges children horizontally or vertically and
-   moves them to another line when space runs out.
-
-3. Expanded
-   Makes a child fill available space along a Flex axis.
-
-4. Flexible
-   Allows a child to occupy available Flex space.
-
-5. Spacer
-   Creates flexible empty space between children.
-
-6. SizedBox
-   Creates fixed width or height spacing.
-
-7. MainAxisAlignment
-   Controls main-axis alignment.
-
-8. CrossAxisAlignment
-   Controls cross-axis alignment.
-
-================================================================
-8. LEARNING OBJECTIVES
-================================================================
-
-After learning Row, you should understand:
-
-1. How to arrange widgets horizontally.
-2. Difference between main axis and cross axis.
-3. How mainAxisAlignment works.
-4. How crossAxisAlignment works.
-5. Difference between MainAxisSize.max and min.
-6. How to use Expanded and Flexible inside Row.
-7. How to control spacing between children.
-8. How to identify and solve Row overflow.
-9. Difference between Row and Wrap.
-
-================================================================
+================================================================================
 */
