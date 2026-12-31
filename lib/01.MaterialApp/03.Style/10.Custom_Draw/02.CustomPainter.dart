@@ -20,7 +20,7 @@ class CustomPainterPracticeApp extends StatelessWidget {
         body: Center(
           child: CustomPaint(
             size: const Size(280, 180),
-            painter: _ShapePainter(color: Colors.deepPurple),
+            painter: _ShapePainter(color: Colors.teal),
           ),
         ),
       ),
