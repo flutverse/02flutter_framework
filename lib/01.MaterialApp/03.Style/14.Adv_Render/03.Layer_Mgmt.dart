@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 
 /*
 ================================================================================
@@ -14,66 +13,30 @@ class LayerManagementPracticeApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: LayerManagementPage(),
-    );
-  }
-}
-
-class LayerManagementPage extends StatefulWidget {
-  const LayerManagementPage({super.key});
-
-  @override
-  State<LayerManagementPage> createState() => _LayerManagementPageState();
-}
-
-class _LayerManagementPageState extends State<LayerManagementPage> {
-  final LayerLink _layerLink = LayerLink();
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Layer Management Practice')),
-      body: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          Center(
-            child: CompositedTransformTarget(
-              link: _layerLink,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Layer Management Practice')),
+        body: Center(
+          child: Opacity(
+            opacity: 0.75,
+            child: RepaintBoundary(
               child: Container(
-                width: 220,
-                height: 64,
+                width: 240,
+                height: 140,
+                decoration: BoxDecoration(
+                  color: Colors.deepPurple,
+                  borderRadius: BorderRadius.circular(16),
+                ),
                 alignment: Alignment.center,
-                color: Colors.deepPurple,
                 child: const Text(
-                  'Leader / Target',
-                  style: TextStyle(color: Colors.white),
+                  'Layer management',
+                  style: TextStyle(color: Colors.white, fontSize: 20),
                 ),
               ),
             ),
           ),
-          CompositedTransformFollower(
-            link: _layerLink,
-            showWhenUnlinked: false,
-            targetAnchor: Alignment.bottomCenter,
-            followerAnchor: Alignment.topCenter,
-            offset: const Offset(0, 12),
-            child: Container(
-              width: 180,
-              height: 48,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: Colors.teal,
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: const Text(
-                'Follower layer',
-                style: TextStyle(color: Colors.white),
-              ),
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -84,239 +47,209 @@ class _LayerManagementPageState extends State<LayerManagementPage> {
 🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-1. LayerLink leader ও follower-এর মধ্যে shared link তৈরি করে।
-2. CompositedTransformTarget একটি LeaderLayer তৈরি/ব্যবহার করে।
-3. CompositedTransformFollower একটি FollowerLayer তৈরি/ব্যবহার করে।
-4. Target ও follower একই LayerLink share করে।
-5. targetAnchor ও followerAnchor দুই layer-এর alignment point match করে।
-6. offset follower-এর অতিরিক্ত position নির্ধারণ করে।
-7. showWhenUnlinked false হলে target link না থাকলে follower hide হয়।
-8. Framework layer attach, update, detach ও resource lifecycle পরিচালনা করে।
+1. RepaintBoundary child subtree-এর জন্য compositing/repaint boundary তৈরি করে।
+2. RenderRepaintBoundary সাধারণত OffsetLayer manage করে।
+3. Opacity < 1.0 হলে compositing প্রয়োজন অনুযায়ী OpacityLayer ব্যবহার হতে পারে।
+4. Container/Text-এর paint commands picture/layer system-এ record হয়।
+5. Engine layer tree scene-এ composite করে।
+6. Layer objects framework ও rendering pipeline manage করে; application code manually
+   attach/detach করে না।
 
 ================================================================================
 🇧🇩 3. LEARNING TOPIC – LAYER MANAGEMENT
 ================================================================================
 
 📌 Layer management কী?
-   - Compositing layer-এর hierarchy, parent-child relation, owner attachment ও resource lifetime
-     পরিচালনা করা।
-   - RenderObject painting-এর সময় layer create/reuse করতে পারে।
-   - ContainerLayer child layers-এর list পরিচালনা করে।
-   - LayerHandle native graphics resources যতদিন প্রয়োজন ততদিন alive রাখতে সাহায্য করে।
+   - RenderObject painting-এর সময় তৈরি হওয়া compositing layers-এর lifecycle ও hierarchy manage করা।
+   - Layer tree final scene composition-এর জন্য engine-কে drawing/effect instructions দেয়।
+   - এটি low-level rendering infrastructure; সাধারণ Widget code-এ Layer object manually manage
+     করা হয় না।
 
-📌 Important concepts:
-   1. Layer parent/child relationship।
-   2. attach(owner) ও detach() lifecycle।
-   3. ContainerLayer.append()/remove() দিয়ে child list management।
-   4. markNeedsAddToScene() দিয়ে scene update প্রয়োজন জানানো।
-   5. LayerHandle<T> দিয়ে layer reference/resource retention।
-   6. Handle release হলে unused layer resources dispose হতে পারে।
+📌 Layer management-এর কাজ:
+   1. Parent/child layer hierarchy maintain করা।
+   2. Layer-এর position, transform, opacity ও clipping state ধারণ করা।
+   3. Picture/recorded drawing commands সংরক্ষণ করা।
+   4. Dirty layer scene-এ আবার add করতে হবে কি না track করা।
+   5. SceneBuilder-এর মাধ্যমে engine scene তৈরি করা।
 
-📌 Important safety:
-   - সাধারণ application widget code-এ Layer/ContainerLayer manually manage করার প্রয়োজন হয় না।
-   - Custom RenderObject অতিরিক্ত layer ধরে রাখলে LayerHandle ব্যবহার করতে হয়।
-   - RenderObject.layer-এর handle framework নিজে manage করে।
-   - Extra layer handle RenderObject.dispose()-এ null করতে হবে।
-   - Layer dispose হওয়ার পর আর ব্যবহার করা যাবে না।
+📌 Common layer types:
+   - ContainerLayer
+   - OffsetLayer
+   - PictureLayer
+   - TransformLayer
+   - OpacityLayer
+   - ClipRectLayer
+   - ClipRRectLayer
+   - ClipPathLayer
+   - BackdropFilterLayer
+   - PhysicalModelLayer
+
+📌 Important:
+   1. সব Widget-এর জন্য আলাদা Layer তৈরি হয় না।
+   2. RepaintBoundary একটি compositing boundary তৈরি করে।
+   3. Opacity/Clip/Transform layer creation configuration ও compositing requirement-এর উপর নির্ভর করে।
+   4. Layer মানেই GPU texture নয়।
+   5. অতিরিক্ত layer memory/compositing overhead বাড়াতে পারে।
 
 📌 শেখার লক্ষ্য:
-   - ContainerLayer child management বোঝা।
-   - Layer attach/detach lifecycle বোঝা।
-   - LayerHandle resource retention বোঝা।
-   - LeaderLayer/FollowerLayer-এর high-level usage বোঝা।
+   - Layer hierarchy বোঝা।
+   - ContainerLayer ও leaf layer-এর পার্থক্য বোঝা।
+   - RepaintBoundary-এর OffsetLayer relationship বোঝা।
+   - Layer lifecycle ও scene composition বোঝা।
 
 ================================================================================
-🇧🇩 4. MAIN API REFERENCE – CONTAINERLAYER
+🇧🇩 4. MAIN API REFERENCE – LAYER
 ================================================================================
 
-ContainerLayer()
+📌 Layer:
+   - Abstract base class; compositing tree-এর node।
+   - সাধারণ application code-এ direct instantiate করা হয় না।
 
-📌 ContainerLayer হলো Layer-এর subclass, যা child Layer list ধারণ করে।
+📌 Important properties:
+
+1. owner → LayerHandle/LayerOwner-related internal state
+   - Layer-এর pipeline ownership framework manage করে।
+
+2. engineLayer → EngineLayer?
+   - Engine-side layer handle।
+
+3. needsAddToScene → bool
+   - Layer scene-এ আবার add করতে হবে কি না।
+
+4. alwaysNeedsAddToScene → bool
+   - Layer প্রতিবার scene-এ add করতে হবে কি না।
+
+5. debugSubtreeNeedsAddToScene → bool
+   - Debug mode-এ subtree scene update প্রয়োজন কি না।
+
+6. debugDisposed → bool
+   - Debug mode-এ layer dispose হয়েছে কি না।
+
+📌 এগুলোর অনেকগুলো rendering infrastructure/debug property; app-level state হিসেবে ব্যবহার করো না।
+
+================================================================================
+🇧🇩 4.1 CONTAINERLAYER – CHILD MANAGEMENT
+================================================================================
+
+📌 ContainerLayer:
+   - Layer-এর child layers ধারণ করে।
+   - Child layer order ও hierarchy manage করে।
 
 1. firstChild → Layer?
-   - Child list-এর প্রথম layer।
+   - প্রথম child layer।
 
 2. lastChild → Layer?
-   - Child list-এর শেষ layer।
+   - শেষ child layer।
 
-3. hasChildren → bool
-   - অন্তত একটি child আছে কি না।
+3. append(Layer child) → void
+   - Child layer শেষে যুক্ত করে।
 
-4. parent → ContainerLayer?
-   - Parent layer।
+4. insert(Layer child, {Layer? after}) → void
+   - নির্দিষ্ট position-এ child layer insert করে।
 
-5. attached → bool
-   - Layer tree owner-এর সঙ্গে attached কি না।
+5. remove(Layer child) → void
+   - নির্দিষ্ট child layer remove করে।
 
-6. owner → Object?
-   - Attached layer tree-এর owner।
-
-7. depth → int
-   - Layer tree-তে depth।
-
-8. engineLayer → EngineLayer?
-   - Retained engine compositing layer handle।
-
-📌 Important methods:
-
-1. append(Layer child) → void
-   - Child list-এর শেষে layer যোগ করে।
-   - Child-এর parent null থাকতে হবে।
-
-2. remove() → void
-   - Layer-কে parent ContainerLayer থেকে remove করে।
-
-3. removeAllChildren() → void
+6. removeAllChildren() → void
    - সব child layer remove করে।
 
-4. attach(Object owner) → void
-   - Layer ও descendants-কে owner-এর সঙ্গে attach করে।
+7. visitChildren(LayerVisitor visitor) → void
+   - Child layers traverse করে।
 
-5. detach() → void
-   - Layer ও descendants detach করে।
-
-6. addToScene(SceneBuilder builder) → void
-   - Layer subtree scene builder-এ add করে।
-
-7. markNeedsAddToScene() → void
-   - Layer-এর scene representation update প্রয়োজন জানায়।
-
-8. dispose() → void
-   - Retained resources clear করে।
-   - ContainerLayer children-ও remove করে।
-   - সাধারণ code-এ LayerHandle lifecycle-এর বাইরে সরাসরি call করো না।
+📌 এই methods low-level layer owner/framework-এর জন্য; সাধারণ widget code-এ manually call করো না।
 
 ================================================================================
-🇧🇩 4.1 LAYERHANDLE – RESOURCE MANAGEMENT
+🇧🇩 4.2 COMMON LAYER TYPES
 ================================================================================
 
-LayerHandle<T extends Layer>([T? layer])
+1. OffsetLayer
+   - Child layer subtree-কে Offset দিয়ে position করে।
+   - RepaintBoundary সাধারণত এটি ব্যবহার করে।
 
-📌 Purpose:
-   - Layer-এর native graphics resources ধরে রাখে।
-   - Handle null/replaced হলে আগের layer-এর reference release হয়।
+2. PictureLayer
+   - Recorded Picture ও canvas bounds ধারণ করে।
+   - isComplexHint/willChangeHint raster cache hint দিতে পারে।
 
-1. layer → T?
-   - Getter/setter।
-   - Layer reference set বা null করা যায়।
+3. TransformLayer
+   - Matrix4 transform child layer subtree-তে apply করে।
 
-📌 Important rule:
-   - RenderObject.layer-এর handle framework automatically manage করে।
-   - RenderObject যদি অতিরিক্ত layer store করে, নিজস্ব LayerHandle রাখতে হবে।
-   - Layer আর দরকার না হলে handle.layer = null করো।
-   - RenderObject.dispose()-এ সব owned handles null করতে হবে।
-   - একই Layer একাধিক handle ধরে রাখতে পারে; সব handle release হওয়ার আগে resource dispose হয় না।
+4. OpacityLayer
+   - Child layer subtree-তে alpha/opacity apply করে।
 
-================================================================================
-🇧🇩 4.2 LAYER – IMPORTANT LIFECYCLE METHODS
-================================================================================
+5. ClipRectLayer
+   - Rect দিয়ে child layer clip করে।
 
-1. attach(Object owner) → void
-   - Layer tree owner-এর সঙ্গে attach হয়।
+6. ClipRRectLayer
+   - Rounded rectangle দিয়ে child layer clip করে।
 
-2. detach() → void
-   - Owner থেকে detach হয়।
+7. ClipPathLayer
+   - Path দিয়ে child layer clip করে।
 
-3. addToScene(SceneBuilder builder) → void
-   - Layer content scene-এ upload করে।
+8. BackdropFilterLayer
+   - Child paint-এর আগে backdrop content filter করে।
 
-4. markNeedsAddToScene() → void
-   - Scene update প্রয়োজন জানায়।
-
-5. dispose() → void
-   - Retained native resources release করে।
-   - LayerHandle reference lifecycle manage করে; direct dispose সাধারণত application code-এর কাজ নয়।
-
-6. addCompositionCallback(CompositionCallback callback) → VoidCallback
-   - Layer composited হলে বা detach হলে callback notification দেয়।
-   - Returned VoidCallback দিয়ে registration remove করা যায়।
+9. PhysicalModelLayer
+   - Physical shape, elevation ও shadow-related compositing information ধারণ করে।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
 ================================================================================
 
-1. Layer
-   - Compositing tree-এর base class।
+1. RepaintBoundary
+   - Widget-level repaint boundary তৈরি করে।
 
-2. ContainerLayer
+2. RenderRepaintBoundary
+   - RepaintBoundary-এর RenderObject implementation।
+
+3. Layer
+   - Compositing node base class।
+
+4. ContainerLayer
    - Child layer hierarchy manage করে।
 
-3. LayerHandle
-   - Layer resource retention handle।
+5. OffsetLayer
+   - Offset-aware layer container।
 
-4. OffsetLayer
-   - Offset-aware container layer।
+6. PictureLayer
+   - Recorded picture ধারণ করে।
 
-5. PictureLayer
-   - Recorded drawing picture ধারণ করে।
+7. SceneBuilder
+   - Engine scene/layer tree তৈরি করে।
 
-6. LeaderLayer
-   - CompositedTransformTarget-এর layer implementation।
+8. PaintingContext
+   - RenderObject painting ও layer management coordinate করে।
 
-7. FollowerLayer
-   - CompositedTransformFollower-এর layer implementation।
+9. PipelineOwner
+   - Rendering pipeline manage করে।
 
-8. LayerLink
-   - Leader ও follower layer connect করে।
-
-9. CompositedTransformTarget
-   - Leader layer তৈরি করে।
-
-10. CompositedTransformFollower
-    - Leader-এর সঙ্গে linked position follow করে।
-
-11. RenderObject
-    - Extra layer resource handle manage করতে পারে।
-
-12. SceneBuilder
-    - Engine scene তৈরি করে।
+10. PerformanceOverlay
+    - UI/raster frame timing visualize করে।
 
 ================================================================================
 🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
 
-📌 A. LayerHandle in a custom RenderObject
+📌 A. Inspect layer tree
+   - Flutter DevTools/Inspector-এর layer diagnostics ব্যবহার করো।
+   - Widget Tree, Render Tree ও Layer Tree compare করো।
 
-class CustomClipRenderBox extends RenderBox {
-  final LayerHandle<ClipRectLayer> _clipLayer =
-      LayerHandle<ClipRectLayer>();
+📌 B. RepaintBoundary
+   - Static/complex subtree isolate করো।
+   - Layer count ও repaint behavior profile করো।
 
-  @override
-  bool get isRepaintBoundary => true;
+📌 C. Opacity
+   - Opacity 1.0 ও < 1.0 compare করো।
+   - Compositing layer প্রয়োজন কখন হয় observe করো।
 
-  @override
-  void paint(PaintingContext context, Offset offset) {
-    _clipLayer.layer = context.pushClipRect(
-      needsCompositing,
-      offset,
-      Offset.zero & size,
-      super.paint,
-      oldLayer: _clipLayer.layer,
-    );
-  }
+📌 D. Clip layers
+   - ClipRect/ClipRRect/ClipPath ব্যবহার করে layer behavior observe করো।
 
-  @override
-  void dispose() {
-    _clipLayer.layer = null;
-    super.dispose();
-  }
-}
+📌 E. Transform layers
+   - Transform with filterQuality এবং complex transform compare করো।
 
-📌 B. ContainerLayer child management
-   - append() দিয়ে child add করো।
-   - remove() দিয়ে child parent থেকে remove করো।
-   - removeAllChildren() দিয়ে child list clear করো।
-   - Child layer একাধিক parent-এ add করা যাবে না।
-
-📌 C. Leader/Follower
-   - একই LayerLink target/follower-এ দাও।
-   - targetAnchor ও followerAnchor পরিবর্তন করে position পরীক্ষা করো।
-   - Target tree থেকে remove হলে showWhenUnlinked behavior পরীক্ষা করো।
-
-📌 D. Resource lifecycle
-   - Extra layer reference LayerHandle-এ রাখো।
-   - Replace/null করলে old handle release হয়।
-   - dispose()-এ handle.layer = null করো।
+📌 F. Resource management
+   - Framework-managed Layer manually dispose/attach/detach করো না।
+   - Custom RenderObject লিখলে rendering lifecycle contract অনুসরণ করো।
 
 ================================================================================
 🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
@@ -324,34 +257,35 @@ class CustomClipRenderBox extends RenderBox {
 
 - Layer
 - ContainerLayer
-- LayerHandle
 - OffsetLayer
 - PictureLayer
-- ClipRectLayer
 - TransformLayer
-- LeaderLayer
-- FollowerLayer
-- LayerLink
-- CompositedTransformTarget
-- CompositedTransformFollower
-- RenderObject
+- OpacityLayer
+- ClipRectLayer
+- ClipRRectLayer
+- ClipPathLayer
+- BackdropFilterLayer
+- PhysicalModelLayer
+- RepaintBoundary
+- RenderRepaintBoundary
 - PaintingContext
+- PipelineOwner
 - SceneBuilder
 
 ================================================================================
 🇧🇩 8. PRACTICE TASKS
 ================================================================================
 
-1. Run the CompositedTransformTarget/Follower example.
-2. Change targetAnchor and followerAnchor.
-3. Change follower offset.
-4. Set showWhenUnlinked true/false.
-5. Explain the role of LayerLink.
-6. Draw a diagram of ContainerLayer parent/child relationships.
-7. Explain append(), remove() and removeAllChildren().
-8. Explain why a custom RenderObject needs LayerHandle for extra layers.
-9. Add LayerHandle cleanup to a custom RenderObject.
-10. Explain why direct Layer.dispose() is not normal application-level lifecycle management.
+1. Run the example and inspect its layer tree.
+2. Compare with and without RepaintBoundary.
+3. Change Opacity from 1.0 to 0.5.
+4. Add ClipRRect and inspect layer behavior.
+5. Add Transform and inspect compositing.
+6. Identify OffsetLayer and PictureLayer.
+7. Compare ContainerLayer with leaf layers.
+8. Inspect scene composition using Flutter DevTools.
+9. Measure layer count and frame performance.
+10. Explain why Layer lifecycle is framework-managed.
 
 ================================================================================
 */
