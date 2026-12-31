@@ -1,168 +1,221 @@
-// File: 04.MainAxisSize.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const MainAxisSizePracticeApp());
+
+class MainAxisSizePracticeApp extends StatelessWidget {
+  const MainAxisSizePracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title:  Text('04.MainAxisSize Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            // 🏷️ MainAxisSize.max — Row takes full available width
-            // 🔹 mainAxisSize: MainAxisSize.max (default)
-            // 📋 children: fixed boxes
-            Row(
-              mainAxisSize: MainAxisSize.max,
-              children: [
-                Container(width: 60, height: 60, color: Colors.deepPurple),
-                 SizedBox(width: 12),
-                Container(width: 60, height: 60, color: Colors.orange),
-              ],
-            ),
-             SizedBox(height: 20),
-            // 🏷️ MainAxisSize.min — Row shrinks to children width
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(width: 60, height: 60, color: Colors.green),
-                 SizedBox(width: 12),
-                Container(width: 60, height: 60, color: Colors.blue),
-              ],
-            ),
-          ],
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('MainAxisSize Practice')),
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text('MainAxisSize.max'),
+              Container(
+                color: Colors.grey.shade300,
+                child: Row(
+                  mainAxisSize: MainAxisSize.max,
+                  children: [
+                    Container(width: 60, height: 60, color: Colors.deepPurple),
+                    const SizedBox(width: 12),
+                    Container(width: 60, height: 60, color: Colors.orange),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 24),
+              const Text('MainAxisSize.min'),
+              Container(
+                color: Colors.grey.shade300,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(width: 60, height: 60, color: Colors.green),
+                    const SizedBox(width: 12),
+                    Container(width: 60, height: 60, color: Colors.blue),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: MainAxisSize)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ Column ➔ [ 🎯 Row (MainAxisSize) ]
 
-📌 MainAxisSize-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - MainAxisSize একটি enum যা নির্ধারণ করে Row/Column তার main axis-এ
-     parent constraints-এর মধ্যে কতটা জায়গা নেওয়ার চেষ্টা করবে।
-
-2. প্যারামিটার ম্যাপিং:
-   - mainAxisSize: MainAxisSize.max → main axis-এ parent constraints যতটুকু অনুমতি দেয়, ততটুকু জায়গা নেয় (default)।
-   - mainAxisSize: MainAxisSize.min → children-এর প্রয়োজনীয় জায়গা অনুযায়ী যতটা সম্ভব ছোট হয়, তবে parent constraints মানতে হয়।
-
-3. মানগুলো:
-   - MainAxisSize.max: main axis-এ সর্বোচ্চ অনুমোদিত extent নেয়।
-   - MainAxisSize.min: children-এর প্রয়োজনীয় extent নেয়, যতক্ষণ তা parent constraints-এর সঙ্গে সামঞ্জস্যপূর্ণ।
+1. MaterialApp অ্যাপের root widget।
+2. Scaffold page structure তৈরি করে।
+3. Center Column-কে page-এর কেন্দ্রে রাখে।
+4. প্রথম Row-তে MainAxisSize.max দেওয়া হয়েছে; bounded parent-এর available
+   horizontal space নিতে চেষ্টা করে।
+5. দ্বিতীয় Row-তে MainAxisSize.min দেওয়া হয়েছে; children-এর প্রয়োজনীয় width
+   অনুযায়ী ছোট হতে চেষ্টা করে।
+6. দুই Row-এর grey Container background তাদের layout width তুলনা করতে সাহায্য করে।
 
 ================================================================================
-*/
+🇧🇩 3. ENUM OVERVIEW – MAINAXISSIZE
+================================================================================
 
-/*
+📌 MainAxisSize কী?
+   - MainAxisSize হলো Flex layout-এর main axis-এ Row/Column কতটুকু জায়গা নেবে
+     তা নির্ধারণের enum।
+   - এটি Widget নয়; Row, Column ও Flex-এর mainAxisSize parameter-এ ব্যবহৃত হয়।
+
+📌 Enum values:
+   1. MainAxisSize.max
+      - Parent constraints যতটুকু main-axis space অনুমতি দেয়, ততটুকু নিতে চেষ্টা করে।
+      - Row ও Column-এর default value।
+
+   2. MainAxisSize.min
+      - Children-এর প্রয়োজনীয় main-axis extent অনুযায়ী যতটা সম্ভব ছোট হতে চেষ্টা করে।
+      - Parent-এর minimum constraints অবশ্যই মানতে হয়।
+
+📌 Important:
+   - Parent-এর main axis unbounded হলে MainAxisSize.max-এর জন্য finite maximum
+     পাওয়া যায় না; সে ক্ষেত্রে layout child size অনুযায়ী হতে পারে।
+   - MainAxisSize.min parent-এর minimum constraints অতিক্রম করতে পারে না।
+   - MainAxisSize এবং MainAxisAlignment আলাদা বিষয়: প্রথমটি Flex-এর নিজের size,
+     দ্বিতীয়টি children-এর position/spacing নিয়ন্ত্রণ করে।
+
 ================================================================================
-MainAxisSize – ALL VALUES WITH DEFAULTS
+🇧🇩 4. ENUM PROPERTIES AND METHODS
 ================================================================================
-enum MainAxisSize {
-  max,  // default for Row and Column
-  min,
+
+Dart enum-এর inherited API:
+
+1. name → String
+   - Enum value-এর নাম; যেমন 'max' বা 'min'।
+
+2. index → int
+   - Declaration order অনুযায়ী zero-based index।
+
+3. values → List<MainAxisSize>
+   - সব enum value-এর immutable list।
+
+4. values.byName(String name)
+   - Name দিয়ে enum value খুঁজে দেয়; না পেলে ArgumentError throw করে।
+
+5. toString() → String
+   - Enum value-এর string representation দেয়।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. MainAxisAlignment
+   - Main axis-এ children-এর position ও spacing নির্ধারণ করে।
+
+2. CrossAxisAlignment
+   - Cross axis-এ children-এর alignment নির্ধারণ করে।
+
+3. Flex
+   - Row ও Column-এর base layout widget।
+
+4. Row
+   - Horizontal main axis ব্যবহার করে।
+
+5. Column
+   - Vertical main axis ব্যবহার করে।
+
+6. BoxConstraints
+   - Parent-এর minimum ও maximum width/height নির্ধারণ করে।
+
+7. Expanded / Flexible
+   - Flex-এর remaining main-axis space children-এর মধ্যে বণ্টন করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Row uses max
+
+Row(
+  mainAxisSize: MainAxisSize.max,
+  children: const [
+    Icon(Icons.home),
+    Icon(Icons.star),
+  ],
+);
+
+📌 B. Row uses min
+
+Row(
+  mainAxisSize: MainAxisSize.min,
+  children: const [
+    Icon(Icons.home),
+    Icon(Icons.star),
+  ],
+);
+
+📌 C. Column uses min
+
+Column(
+  mainAxisSize: MainAxisSize.min,
+  children: const [
+    Text('First'),
+    Text('Second'),
+  ],
+);
+
+📌 D. Compare with MainAxisAlignment
+
+Row(
+  mainAxisSize: MainAxisSize.max,
+  mainAxisAlignment: MainAxisAlignment.center,
+  children: const [
+    Icon(Icons.home),
+    Icon(Icons.star),
+  ],
+);
+
+📌 E. Read enum values
+
+for (final size in MainAxisSize.values) {
+  debugPrint(size.name);
 }
 
-Usage in Row/Column:
-  mainAxisSize: MainAxisSize.max   // default
-  mainAxisSize: MainAxisSize.min
-
-Note: Row and Column default to MainAxisSize.max. Constraints can limit the actual size.
 ================================================================================
-*/
-
-/*
-================================================================================
-EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-1. Snippet – switch between max and min dynamically:
-   MainAxisSize size = MainAxisSize.min;
-   Row(mainAxisSize: size, children: [...])
-
-2. Related widgets:
-   - Row, Column, Flex
-   - MainAxisAlignment, CrossAxisAlignment
-
-3. Practice tasks:
-   - একই bounded parent-এর মধ্যে MainAxisSize.max ও min তুলনা করুন।
-   - MainAxisSize.min দিয়ে Row-এর children center-এ রাখুন
-   - max vs min-এর visual difference দেখুন
-   - Column-এ verticalDirection সহ MainAxisSize পরীক্ষা করুন
-================================================================================
-*/
-/*
-🇧🇩 3. MAINAXISSIZE – API / CONFIGURATION REFERENCE
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
 ================================================================================
 
-MainAxisSize:
-  // MainAxisSize values: max and min.
-  // Row/Column constructor default: MainAxisSize.max.
-  // Related layout properties: mainAxisAlignment and constraints.
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
-
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
-================================================================================
-
-প্রাসঙ্গিক configuration:
-  // MainAxisSize-এর সঙ্গে Flex, Row, Column এবং MainAxisAlignment ব্যবহার করা হয়。
-  // BoxConstraints parent-এর অনুমোদিত width/height সীমা নির্ধারণ করে।
+- MainAxisSize
+- MainAxisAlignment
+- CrossAxisAlignment
+- Flex
+- Row
+- Column
+- Expanded
+- Flexible
+- BoxConstraints
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 8. PRACTICE TASKS
 ================================================================================
 
-📌 A. Basic use
-   - `MainAxisSize`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
-
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `mainAxisSize` ও `mainAxisAlignment` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
-
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
-
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
-
-📌 G. Important Related Widgets / APIs:
-   - Row, Column, Flex, MainAxisAlignment, BoxConstraints
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
-
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে MainAxisSize-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+1. Compare MainAxisSize.max and MainAxisSize.min in a Row.
+2. Compare both values in a Column.
+3. Place each Row inside the same bounded parent and compare width.
+4. Change MainAxisAlignment while keeping MainAxisSize unchanged.
+5. Test MainAxisSize.min with parent minimum constraints.
+6. Test MainAxisSize.max inside an unbounded main-axis parent.
+7. Compare MainAxisSize with Expanded and Flexible.
+8. Iterate over MainAxisSize.values and print each name.
 
 ================================================================================
 */
