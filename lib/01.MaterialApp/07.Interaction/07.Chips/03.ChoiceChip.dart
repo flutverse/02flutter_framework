@@ -83,7 +83,7 @@ control করতে হয়।
 ChoiceChip({
   Widget? avatar,
   required Widget label,
-  bool selected,?
+  required bool selected,
   required ValueChanged<bool>? onSelected,
   TextStyle? labelStyle,
   EdgeInsetsGeometry? labelPadding,
