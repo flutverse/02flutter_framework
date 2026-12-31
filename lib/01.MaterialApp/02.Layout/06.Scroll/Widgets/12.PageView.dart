@@ -60,7 +60,7 @@ class _PageViewPracticePageState extends State<PageViewPracticePage> {
               onPageChanged: (page) => setState(() => _currentPage = page),
               children: const [
                 ColoredBox(
-                  color: Colors.deepPurple,
+                  color: Colors.teal,
                   child: Center(
                     child: Text(
                       'Page 1',
@@ -78,7 +78,7 @@ class _PageViewPracticePageState extends State<PageViewPracticePage> {
                   ),
                 ),
                 ColoredBox(
-                  color: Colors.orange,
+                  color: Colors.teal,
                   child: Center(
                     child: Text(
                       'Page 3',
@@ -403,9 +403,9 @@ PageView(
 PageView(
   pageSnapping: false,
   children: const [
-    ColoredBox(color: Colors.red),
+    ColoredBox(color: Colors.teal),
     ColoredBox(color: Colors.green),
-    ColoredBox(color: Colors.blue),
+    ColoredBox(color: Colors.teal),
   ],
 );
 
