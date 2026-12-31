@@ -1,222 +1,283 @@
-// File: 06.RoundedRectBorder.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const RoundedRectangleBorderPracticeApp());
+
+class RoundedRectangleBorderPracticeApp extends StatelessWidget {
+  const RoundedRectangleBorderPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('06.RoundedRectBorder Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Container(
-          width: 240,
-          height: 140,
-          decoration: BoxDecoration(
-            color: Colors.deepPurple.shade50,
-            border: Border.all(color: Colors.deepPurple, width: 3),
-            borderRadius: BorderRadius.circular(24),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('RoundedRectangleBorder Practice')),
+        body: Center(
+          child: DecoratedBox(
+            decoration: ShapeDecoration(
+              color: Colors.deepPurple.shade50,
+              shape: RoundedRectangleBorder(
+                side: const BorderSide(
+                  color: Colors.deepPurple,
+                  width: 3,
+                ),
+                borderRadius: BorderRadius.circular(24),
+              ),
+            ),
+            child: const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 32, vertical: 24),
+              child: Text('RoundedRectangleBorder'),
+            ),
           ),
-          child: const Center(child: Text("Border")),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 Section 2: লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget Focused Explanation)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Container ]
 
-📌 RoundedRectBorder-এর মূল কাজ ও ভূমিকা (Purpose of RoundedRectBorder):
-1. উদ্দেশ্য (Purpose):
-   - বক্সের কোণাগুলোকে ব dedicated (rounded) করা, সরাসরি বর্ডার প্রকারের পরিবর্তে।
-   - Border.all, Border.only, এবং RoundedRectBorder ব্যবহার করে কোণ ব dedicated করা।
+1. RoundedRectangleBorder একটি ShapeBorder, যা rounded rectangle outline তৈরি করে।
+2. side BorderSide দিয়ে outline-এর color, width, style ও strokeAlign নির্ধারণ করে।
+3. borderRadius চারটি corner-এর radius নির্ধারণ করে।
+4. ShapeDecoration shape parameter-এ RoundedRectangleBorder গ্রহণ করে।
+5. DecoratedBox ShapeDecoration paint করে।
+6. Padding child content-কে border থেকে দূরে রাখে।
 
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - radius: বর্ডার রেডিয়াস (double, radius size)।
-   - shape: RoundedRectangleBorder (বক্সের আকার)।
 ================================================================================
-*/
+🇧🇩 3. LEARNING TOPIC – ROUNDEDRECTANGLEBORDER
+================================================================================
 
-/*
-================================================================================
-Section 3: RoundedRectBorder – ALL PROPERTIES WITH DEFAULT VALUES
-================================================================================
-- radius: double = 0.0  (values: any positive double)
-- const.all: BorderRadius = BorderRadius.all(16.0)  (values: all corners same radius)
-- const.zero: BorderRadius = BorderRadius.zero  (values: all corners 0)
-================================================================================
-*/
+📌 RoundedRectangleBorder কী?
+   - Rounded corners-সহ rectangular outline describe করে।
+   - এটি ShapeBorder-এর concrete implementation।
+   - সাধারণত ShapeDecoration, Material buttons, cards ও অন্যান্য shape-aware API-তে ব্যবহৃত হয়।
 
-/*
-================================================================================
-Section 4: Border – ALL MAIN PROPERTIES WITH DEFAULT VALUES
-================================================================================
-- color: Color? = null  (values: any Color or null)
-- width: double? = null  (values: any double or null)
-- style: BorderStyle? = null  (values: BorderStyle.solid, .dashed, .dotted, .double, .inset, .outset, .ridge, .groove, .doubleDashed)
-================================================================================
-*/
+📌 BoxDecoration.borderRadius-এর সঙ্গে পার্থক্য:
+   - BoxDecoration.borderRadius box-এর background/image corner geometry configure করে।
+   - RoundedRectangleBorder একটি complete shape border; এতে side ও borderRadius দুটোই থাকে।
+   - ShapeDecoration.shape অথবা ButtonStyle.shape-এ ব্যবহার করা যায়।
 
-/*
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. side default BorderSide.none।
+   2. borderRadius default BorderRadius.zero।
+   3. BorderRadiusGeometry হওয়ায় BorderRadiusDirectional-ও ব্যবহার করা যায়।
+   4. side-এর stroke alignment border-এর ভিতরে/কেন্দ্রে/বাইরে অবস্থান নিয়ন্ত্রণ করে।
+   5. এটি CircleBorder-এর সঙ্গে interpolate করতে পারে।
+   6. ShapeBorder painting-এর জন্য TextDirection দরকার হতে পারে, বিশেষত directional radius-এ।
+
+📌 শেখার লক্ষ্য:
+   - RoundedRectangleBorder constructor বোঝা।
+   - BorderSide ও BorderRadius একত্রে configure করা।
+   - ShapeDecoration ও ButtonStyle-এ shape ব্যবহার করা।
+   - copyWith(), scale() ও interpolation ব্যবহার করা।
+
 ================================================================================
-Section 5: EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – ROUNDEDRECTANGLEBORDER
 ================================================================================
-🔗 Related Widgets: RoundedRectBorder, Border, Container, BoxDecoration, CircleBorder, StadiumBorder, BeveledRectBorder, ContinuousRectBorder
-📝 Practice Tasks:
-1. RoundedRectBorder.radius(20.0) ব্যবহার করে বক্সের কোণগুলো ব dedicated করুন।
-2. Border.all( width: 3.0, color: Colors.blue) ব্যবহার করে পুরো বক্সের বর্ডার সেট করুন।
-3. RoundedRectBorder.radius(24.0) এবং Border.all( width: 2.0, color: Colors.red) একসাথে ব্যবহার করুন।
-💡 Snippet:
-```dart
-Container(
-  decoration: BoxDecoration(
-    borderRadius: BorderRadius.circular(24.0),
-    border: Border.all(color: Colors.blue, width: 2.0),
+
+📌 Constructor:
+
+const RoundedRectangleBorder({
+  BorderSide side = BorderSide.none,
+  BorderRadiusGeometry borderRadius = BorderRadius.zero,
+})
+
+1. side → BorderSide
+   - Default BorderSide.none।
+   - Border outline-এর color, width, style ও strokeAlign নির্ধারণ করে।
+
+2. borderRadius → BorderRadiusGeometry
+   - Default BorderRadius.zero।
+   - চার corner-এর radius নির্ধারণ করে।
+   - BorderRadius অথবা BorderRadiusDirectional ব্যবহার করা যায়।
+
+================================================================================
+🇧🇩 4.1 ROUNDEDRECTANGLEBORDER – PROPERTIES
+================================================================================
+
+1. side → BorderSide
+   - Border outline-এর configuration।
+
+2. borderRadius → BorderRadiusGeometry
+   - Corner radii।
+
+3. dimensions → EdgeInsetsGeometry
+   - BorderSide-এর width অনুযায়ী inset।
+
+4. preferPaintInterior → bool
+   - ShapeBorder-এর interior painting implementation preference।
+
+================================================================================
+🇧🇩 4.2 ROUNDEDRECTANGLEBORDER – METHODS
+================================================================================
+
+1. copyWith({
+     BorderSide? side,
+     BorderRadiusGeometry? borderRadius,
+   }) → RoundedRectangleBorder
+   - Selected properties replace করে নতুন border তৈরি করে।
+
+2. scale(double t) → ShapeBorder
+   - BorderSide ও borderRadius scale করে।
+
+3. getInnerPath(Rect rect, {TextDirection? textDirection}) → Path
+   - Rounded rectangle-এর inner path তৈরি করে।
+
+4. getOuterPath(Rect rect, {TextDirection? textDirection}) → Path
+   - Rounded rectangle-এর outer path তৈরি করে।
+
+5. paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) → void
+   - Canvas-এ rounded rectangle border paint করে।
+
+6. paintInterior(
+     Canvas canvas,
+     Rect rect,
+     Paint paint, {
+       TextDirection? textDirection,
+     }
+   ) → void
+   - Shape-এর interior paint করে।
+
+7. add(ShapeBorder other, {bool reversed = false}) → ShapeBorder?
+   - অন্য ShapeBorder-এর সঙ্গে combine করার চেষ্টা করে।
+
+8. lerpFrom(ShapeBorder? a, double t) → ShapeBorder?
+   - অন্য ShapeBorder থেকে current shape-এ interpolate করে।
+
+9. lerpTo(ShapeBorder? b, double t) → ShapeBorder?
+   - Current shape থেকে অন্য ShapeBorder-এ interpolate করে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. ShapeBorder
+   - Shape outline-এর abstract base class।
+
+2. BorderSide
+   - Outline-এর color, width, style ও stroke alignment নির্ধারণ করে।
+
+3. BorderRadius
+   - Physical corner radius configure করে।
+
+4. BorderRadiusDirectional
+   - Direction-aware corner radius configure করে।
+
+5. ShapeDecoration
+   - RoundedRectangleBorder-কে decoration হিসেবে paint করে।
+
+6. OutlinedButton
+   - ButtonStyle.shape-এর মাধ্যমে rounded rectangle shape ব্যবহার করতে পারে।
+
+7. RoundedSuperellipseBorder
+   - Rounded rectangle-এর তুলনায় smoother corner shape তৈরি করে।
+
+8. CircleBorder
+   - Circular shape border তৈরি করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Rounded rectangle shape
+
+const RoundedRectangleBorder(
+  borderRadius: BorderRadius.all(Radius.circular(20)),
+);
+
+📌 B. Custom side
+
+const RoundedRectangleBorder(
+  side: BorderSide(
+    color: Colors.teal,
+    width: 3,
   ),
-)
-```
-================================================================================
-*/
+  borderRadius: BorderRadius.all(Radius.circular(16)),
+);
 
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: RoundedRectBorder)
-================================================================================
+📌 C. Directional radius
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 RoundedRectBorder ]
+const RoundedRectangleBorder(
+  borderRadius: BorderRadiusDirectional.only(
+    topStart: Radius.circular(24),
+    bottomEnd: Radius.circular(24),
+  ),
+);
 
-📌 RoundedRectBorder-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+📌 D. Copy with
 
-1. উদ্দেশ্য (Purpose):
-   - RoundedRectBorder কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
+final updated = const RoundedRectangleBorder().copyWith(
+  side: const BorderSide(color: Colors.teal, width: 2),
+  borderRadius: BorderRadius.circular(20),
+);
 
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `decoration`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `border`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `borderRadius`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `radius`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `shape`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
+📌 E. Scale shape
 
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
+final scaled = const RoundedRectangleBorder(
+  side: BorderSide(width: 2),
+  borderRadius: BorderRadius.all(Radius.circular(20)),
+).scale(0.5);
 
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
+📌 F. Use in ShapeDecoration
 
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
+ShapeDecoration(
+  color: Colors.teal.shade100,
+  shape: const RoundedRectangleBorder(
+    borderRadius: BorderRadius.all(Radius.circular(20)),
+  ),
+);
 
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
+📌 G. Use in OutlinedButton
 
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - RoundedRectBorder-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+OutlinedButton(
+  style: OutlinedButton.styleFrom(
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(16),
+    ),
+  ),
+  onPressed: () {},
+  child: const Text('Rounded button'),
+);
 
 ================================================================================
-🇧🇩 3. ROUNDEDRECTBORDER – API / CONFIGURATION REFERENCE
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
 ================================================================================
 
-RoundedRectBorder:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. width: এই ফাইলে ব্যবহৃত named argument
-  // 6. height: এই ফাইলে ব্যবহৃত named argument
-  // 7. decoration: এই ফাইলে ব্যবহৃত named argument
-  // 8. color: এই ফাইলে ব্যবহৃত named argument
-  // 9. border: এই ফাইলে ব্যবহৃত named argument
-  // 10. borderRadius: এই ফাইলে ব্যবহৃত named argument
-  // 11. radius: এই ফাইলে ব্যবহৃত named argument
-  // 12. shape: এই ফাইলে ব্যবহৃত named argument
-  // 13. values: এই ফাইলে ব্যবহৃত named argument
-  // 14. style: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+- RoundedRectangleBorder
+- ShapeBorder
+- BorderSide
+- BorderRadius
+- BorderRadiusDirectional
+- ShapeDecoration
+- DecoratedBox
+- OutlinedButton
+- ButtonStyle
+- RoundedSuperellipseBorder
+- CircleBorder
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – ROUNDEDRECTBORDER
+🇧🇩 8. PRACTICE TASKS
 ================================================================================
 
-RoundedRectBorder:
-  // এই ফাইলে শনাক্ত companion/configuration type: RoundedRectBorder
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
-
-================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-
-📌 A. Basic use
-   - `RoundedRectBorder`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
-
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, width` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
-
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
-
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
-
-📌 G. Important Related Widgets / APIs:
-   - RoundedRectBorder, RoundedRectBorder, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
-
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে RoundedRectBorder-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+1. Create a RoundedRectangleBorder with no visible side.
+2. Add a BorderSide with custom color and width.
+3. Change all corner radii.
+4. Use different corner radii with BorderRadius.only().
+5. Use BorderRadiusDirectional for RTL support.
+6. Change strokeAlign.
+7. Update the shape using copyWith().
+8. Scale the shape using scale().
+9. Use the shape in ShapeDecoration and OutlinedButton.
+10. Compare RoundedRectangleBorder and RoundedSuperellipseBorder.
 
 ================================================================================
 */
