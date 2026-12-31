@@ -1,217 +1,283 @@
-// File: 05.Radius.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const RadiusPracticeApp());
+
+class RadiusPracticeApp extends StatelessWidget {
+  const RadiusPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('05.Radius Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Container(
-          width: 240,
-          height: 140,
-          decoration: BoxDecoration(
-            color: Colors.deepPurple.shade50,
-            border: Border.all(color: Colors.deepPurple, width: 3),
-            borderRadius: BorderRadius.circular(24),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Radius Practice')),
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 260,
+                height: 100,
+                decoration: const BoxDecoration(
+                  color: Colors.teal,
+                  borderRadius: BorderRadius.all(
+                    Radius.circular(24),
+                  ),
+                ),
+                alignment: Alignment.center,
+                child: const Text(
+                  'Circular Radius',
+                  style: TextStyle(color: Colors.white),
+                ),
+              ),
+              const SizedBox(height: 24),
+              Container(
+                width: 260,
+                height: 100,
+                decoration: const BoxDecoration(
+                  color: Colors.deepPurple,
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.elliptical(36, 12),
+                    bottomRight: Radius.elliptical(36, 12),
+                  ),
+                ),
+                alignment: Alignment.center,
+                child: const Text(
+                  'Elliptical Radius',
+                  style: TextStyle(color: Colors.white),
+                ),
+              ),
+            ],
           ),
-          child: const Center(child: Text("Border")),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 Section 2: লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget Focused Explanation)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Container ]
-
-📌 Radius-এর মূল কাজ ও ভূমিকা (Purpose of Radius):
-1. উদ্দেশ্য (Purpose):
-   - বক্সের কোণের ব dedicado বা rounding size নির্ধারণ করা।
-   - BorderRadius.circular, BorderRadius.only-এ use হয়।
-
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - radius: বর্ডার রেডিয়াস (double, radius size)।
-   - circular: rounded corner radius (BorderRadius.circular(24))।
-================================================================================
-*/
-
-/*
-================================================================================
-Section 3: Radius – ALL PROPERTIES WITH DEFAULT VALUES
-================================================================================
-- r: double = 0.0  (values: any positive double)
-- const.circular: double = 0.0  (values: any radius size, typically 0.0-100.0)
-================================================================================
-*/
-
-/*
-================================================================================
-Section 4: BorderSide – ALL MAIN PROPERTIES WITH DEFAULT VALUES
-================================================================================
-- color: Color? = null  (values: any Color or null)
-- width: double? = null  (values: any double or null)
-- style: BorderStyle? = null  (values: BorderStyle.solid, .dashed, .dotted, .double, .inset, .outset, .ridge, .groove, .doubleDashed)
-================================================================================
-*/
-
-/*
-================================================================================
-Section 5: EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-🔗 Related Widgets: BorderRadius, Radius, Border, Container, BoxDecoration, CircleBorder, StadiumBorder
-📝 Practice Tasks:
-1. BorderRadius.circular(30.0) ব্যবহার করে বক্সের কোণগুলো ব dedicated করুন।
-2. BorderRadius.only(topLeft: 20.0, bottomRight: 30.0) ব্যবহার করে প্রতিটি কোণ আলাদা করুন।
-3. BorderRadius.zero ব্যবহার করে সম bok er角을 квадрат shape দিন।
-💡 Snippet:
-```dart
-BorderRadius.circular(20.0)  // all corners rounded with radius 20
-BorderRadius.only(topLeft: 10.0, bottomRight: 20.0)  // individual corners
-```
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Radius)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Radius ]
-
-📌 Radius-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Radius কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `decoration`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `border`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `borderRadius`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `radius`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `circular`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Radius-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. Radius একটি single corner-এর circular বা elliptical radius describe করে।
+2. Radius.circular(24) হলে x ও y radius দুটোই 24।
+3. Radius.elliptical(36, 12) হলে horizontal radius 36 এবং vertical radius 12।
+4. BorderRadius.all() একই Radius চার corner-এ প্রয়োগ করে।
+5. BorderRadius.only() নির্দিষ্ট corner-এ আলাদা Radius প্রয়োগ করে।
 
 ================================================================================
-🇧🇩 3. RADIUS – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – RADIUS
 ================================================================================
 
-Radius:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. width: এই ফাইলে ব্যবহৃত named argument
-  // 6. height: এই ফাইলে ব্যবহৃত named argument
-  // 7. decoration: এই ফাইলে ব্যবহৃত named argument
-  // 8. color: এই ফাইলে ব্যবহৃত named argument
-  // 9. border: এই ফাইলে ব্যবহৃত named argument
-  // 10. borderRadius: এই ফাইলে ব্যবহৃত named argument
-  // 11. radius: এই ফাইলে ব্যবহৃত named argument
-  // 12. circular: এই ফাইলে ব্যবহৃত named argument
-  // 13. r: এই ফাইলে ব্যবহৃত named argument
-  // 14. values: এই ফাইলে ব্যবহৃত named argument
+📌 Radius কী?
+   - Circular বা elliptical shape-এর একটি corner radius describe করে।
+   - এটি Widget নয়; dart:ui-এর immutable value class।
+   - BorderRadius, BorderRadiusDirectional, RRect ও অন্যান্য geometry API-তে ব্যবহৃত হয়।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Circular vs Elliptical:
+   - Circular: x == y।
+   - Elliptical: x ও y আলাদা হতে পারে।
+   - Radius.circular(value) একই x/y value তৈরি করে।
+   - Radius.elliptical(x, y) আলাদা horizontal/vertical radius তৈরি করে।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – BOXDECORATION
-================================================================================
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. x horizontal axis-এর radius।
+   2. y vertical axis-এর radius।
+   3. Radius.zero উভয় axis-এ zero radius।
+   4. Radius value নিজে corner/shape তৈরি করে না; BorderRadius বা RRect-এ ব্যবহার হয়।
+   5. Negative values geometry calculation-এ সম্ভব হলেও সাধারণ rounded-corner UI-তে
+      non-negative radius ব্যবহার করা উচিত।
 
-BoxDecoration:
-  // এই ফাইলে শনাক্ত companion/configuration type: BoxDecoration
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - Circular ও elliptical radius তৈরি করা।
+   - x/y properties পড়া।
+   - Radius arithmetic ও interpolation ব্যবহার করা।
+   - BorderRadius-এর সঙ্গে Radius-এর সম্পর্ক বোঝা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – RADIUS
 ================================================================================
 
-📌 A. Basic use
-   - `Radius`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 A. Radius.circular()
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, width` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+const Radius.circular(double radius)
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+   - Circular radius তৈরি করে।
+   - x ও y উভয়ই radius value হয়।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+📌 B. Radius.elliptical()
 
-📌 G. Important Related Widgets / APIs:
-   - Radius, BoxDecoration, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+const Radius.elliptical(double x, double y)
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Radius-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+   - Elliptical radius তৈরি করে।
+   - x horizontal এবং y vertical radius।
+
+================================================================================
+🇧🇩 4.1 RADIUS – PROPERTIES AND CONSTANT
+================================================================================
+
+1. x → double
+   - Horizontal axis radius।
+
+2. y → double
+   - Vertical axis radius।
+
+3. Radius.zero → Radius
+   - x ও y দুটোই zero এমন constant।
+
+================================================================================
+🇧🇩 4.2 RADIUS – METHODS
+================================================================================
+
+1. clamp({
+     Radius? minimum,
+     Radius? maximum,
+   }) → Radius
+   - Current radius-এর x/y values নির্দিষ্ট minimum/maximum-এর মধ্যে clamp করে।
+
+2. clampValues({
+     double? minimumX,
+     double? minimumY,
+     double? maximumX,
+     double? maximumY,
+   }) → Radius
+   - x ও y আলাদাভাবে numeric bounds-এর মধ্যে clamp করে।
+
+3. Radius.lerp(Radius? a, Radius? b, double t) → Radius?
+   - দুইটি Radius-এর মধ্যে linear interpolation করে।
+
+4. toString() → String
+   - Radius-এর readable string representation।
+
+================================================================================
+🇧🇩 4.3 RADIUS – OPERATORS
+================================================================================
+
+1. operator +(Radius other) → Radius
+   - দুইটি radius-এর x/y values যোগ করে।
+
+2. operator -(Radius other) → Radius
+   - দুইটি radius-এর x/y values বিয়োগ করে।
+
+3. operator *(double operand) → Radius
+   - x/y values scale করে।
+
+4. operator /(double operand) → Radius
+   - x/y values divide করে।
+
+5. operator %(double operand) → Radius
+   - x/y values-এর remainder বের করে।
+
+6. operator unary-() → Radius
+   - x ও y-এর sign reverse করে।
+
+7. operator ==(Object other) → bool
+   - দুইটি Radius equal কি না পরীক্ষা করে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. BorderRadius
+   - Rectangle-এর চারটি physical corner-এর radius একত্রে রাখে।
+
+2. BorderRadiusDirectional
+   - Rectangle-এর logical start/end corner radius configure করে।
+
+3. BorderRadiusGeometry
+   - Direction-aware ও physical radius-এর abstract base class।
+
+4. RRect
+   - Rounded rectangle geometry।
+
+5. RSuperellipse
+   - Rounded superellipse geometry।
+
+6. BoxDecoration
+   - BorderRadiusGeometry দিয়ে box corner configure করে।
+
+7. ClipRRect
+   - Child-কে rounded rectangle shape-এ clip করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Circular radius
+
+const Radius.circular(20);
+
+📌 B. Elliptical radius
+
+const Radius.elliptical(30, 12);
+
+📌 C. Read radius values
+
+const radius = Radius.elliptical(30, 12);
+final horizontal = radius.x;
+final vertical = radius.y;
+
+📌 D. Clamp radius
+
+final safeRadius = const Radius.elliptical(40, 20).clamp(
+  minimum: Radius.zero,
+  maximum: const Radius.circular(24),
+);
+
+📌 E. Clamp x and y separately
+
+final clamped = const Radius.elliptical(40, 20).clampValues(
+  maximumX: 30,
+  maximumY: 16,
+);
+
+📌 F. Scale radius
+
+final scaled = const Radius.elliptical(30, 12) * 0.5;
+
+📌 G. Interpolate radius
+
+final middle = Radius.lerp(
+  Radius.zero,
+  const Radius.circular(24),
+  0.5,
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Radius
+- BorderRadius
+- BorderRadiusDirectional
+- BorderRadiusGeometry
+- RRect
+- RSuperellipse
+- BoxDecoration
+- ClipRRect
+- ClipRSuperellipse
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a circular radius using Radius.circular().
+2. Create an elliptical radius using Radius.elliptical().
+3. Read x and y values.
+4. Compare Radius.zero with Radius.circular(0).
+5. Use clamp() and clampValues().
+6. Scale a radius using the multiplication operator.
+7. Use Radius.lerp() to animate a corner.
+8. Apply circular and elliptical Radius values to BorderRadius.
+9. Compare BorderRadius and BorderRadiusDirectional.
+10. Build a card with different elliptical corner radii.
 
 ================================================================================
 */
