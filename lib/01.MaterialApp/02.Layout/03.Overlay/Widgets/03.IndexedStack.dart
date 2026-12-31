@@ -13,7 +13,8 @@ class IndexedStackPracticeApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: IndexedStackPage(),
     );
@@ -246,9 +247,9 @@ IndexedStack({
 IndexedStack(
   index: 0,
   children: [
-    Container(color: Colors.red),
-    Container(color: Colors.green),
-    Container(color: Colors.blue),
+    Container(color: const Color(0xFFE0F2F1)),
+    Container(color: const Color(0xFF4DB6AC)),
+    Container(color: const Color(0xFF00796B)),
   ],
 );
 
