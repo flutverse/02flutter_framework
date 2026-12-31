@@ -5,7 +5,9 @@ class NestedTabsApp extends StatelessWidget {
   const NestedTabsApp({super.key});
   @override
   Widget build(BuildContext context) => const CupertinoApp(
-    debugShowCheckedModeBanner: false, home: NestedTabsPage());
+    debugShowCheckedModeBanner: false,
+    theme: const CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
+    home: NestedTabsPage());
 }
 class NestedTabsPage extends StatelessWidget {
   const NestedTabsPage({super.key});
