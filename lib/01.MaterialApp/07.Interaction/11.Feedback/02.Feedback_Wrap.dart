@@ -58,14 +58,14 @@ Feedback class widget interaction-এর জন্য platform-standard sound/ha
 Feedback:
 - static Future<void> forTap(BuildContext context)
 - static Future<void> forLongPress(BuildContext context)
-- static Widget wrapForTap(BuildContext context, Widget child, {bool? onTap})
-- static Widget wrapForLongPress(BuildContext context, Widget child)
+- static GestureTapCallback wrapForTap(GestureTapCallback handler, BuildContext context)
+- static GestureLongPressCallback wrapForLongPress(GestureLongPressCallback handler, BuildContext context)
 
 প্রধান API:
 - forTap(context): tap-এর জন্য platform feedback request।
 - forLongPress(context): long-press-এর জন্য platform feedback request।
-- wrapForTap(context, child, onTap): child-কে tap feedback behavior দিয়ে wrap করে।
-- wrapForLongPress(context, child): child-কে long-press feedback behavior দিয়ে wrap করে।
+- wrapForTap(handler, context): tap handler-এর আগে platform feedback trigger করে callback return করে।
+- wrapForLongPress(handler, context): long-press handler-এর আগে platform feedback trigger করে callback return করে।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
