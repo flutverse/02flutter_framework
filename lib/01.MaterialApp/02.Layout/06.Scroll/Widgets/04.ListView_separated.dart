@@ -105,7 +105,12 @@ ListView.separated({
   EdgeInsetsGeometry? padding,
   ItemExtentBuilder? itemExtentBuilder,
   required NullableIndexedWidgetBuilder itemBuilder,
-  @Deprecated('Use findItemIndexCallback instead.')
+  @Deprecated(
+    'Use findItemIndexCallback instead. '
+    'findChildIndexCallback returns child indices (which include separators), '
+    'while findItemIndexCallback returns item indices (which do not). '
+    'This feature was deprecated after v3.37.0-1.0.pre.',
+  )
   ChildIndexGetter? findChildIndexCallback,
   ChildIndexGetter? findItemIndexCallback,
   required IndexedWidgetBuilder separatorBuilder,
@@ -151,6 +156,8 @@ ListView.separated({
 
 8. itemExtentBuilder → ItemExtentBuilder?
    - Default null।
+   - Signature: double? Function(int index, SliverLayoutDimensions dimensions)
+   - index interleaved child index: even index item, odd index separator।
    - index ও SliverLayoutDimensions অনুযায়ী child-এর main-axis extent নির্ধারণ করে।
 
 9. itemBuilder → NullableIndexedWidgetBuilder
@@ -236,6 +243,7 @@ int? Function(Key key)
 
 📌 findItemIndexCallback:
    - Child-এর stable key থেকে reordered data list-এ item-এর নতুন index ফেরত দেয়।
+   - Item না পাওয়া গেলে null ফেরত দিতে হবে।
    - Child order বদলালে existing state সঠিক item-এর সঙ্গে রাখতে সাহায্য করে।
 
 📌 findChildIndexCallback:
@@ -335,7 +343,8 @@ ListView.separated(
   itemCount: items.length,
   findItemIndexCallback: (key) {
     final valueKey = key as ValueKey<String>;
-    return items.indexWhere((item) => item.id == valueKey.value);
+    final index = items.indexWhere((item) => item.id == valueKey.value);
+    return index == -1 ? null : index;
   },
   itemBuilder: (context, index) {
     final item = items[index];
