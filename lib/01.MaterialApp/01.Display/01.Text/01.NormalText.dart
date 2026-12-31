@@ -412,7 +412,7 @@ Text.rich(
   const TextSpan(
     text: 'Flutter ',
     children: [
-      TextSpan(text: 'is ', style: TextStyle(color: Colors.green)),
+      TextSpan(text: 'is ', style: TextStyle(color: Colors.teal)),
       TextSpan(text: 'awesome', style: TextStyle(fontWeight: FontWeight.bold)),
     ],
   ),
