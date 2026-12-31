@@ -76,7 +76,7 @@ class _FloatingActionButtonPracticePageState
    - Add, Create, Compose বা primary task trigger করতে উপযোগী।
 
 📌 Widget type:
-   - FloatingActionButton একটি StatefulWidget।
+   - FloatingActionButton একটি StatelessWidget।
    - এটি Material elevation, interaction state ও Hero transition support করে।
 
 📌 Named constructors:
@@ -96,7 +96,8 @@ class _FloatingActionButtonPracticePageState
    1. onPressed null হলে button disabled।
    2. heroTag একই Navigator route-এ একাধিক FAB-এর মধ্যে unique হতে হবে।
    3. heroTag null দিলে Hero transition বন্ধ হয়।
-   4. mini true deprecated-style size control; small constructor preferred।
+   4. mini true small-size control; mini এখনও supported, তবে নতুন code-এ
+   FloatingActionButton.small() named constructor আরও স্পষ্ট।
    5. extended FAB-এর icon ও label আলাদা parameter।
    6. shape দিয়ে button shape customize করা যায়।
    7. Scaffold.floatingActionButtonLocation দিয়ে position নির্ধারণ করা হয়।
@@ -261,7 +262,7 @@ FloatingActionButton.large({
   Color? focusColor,
   Color? hoverColor,
   Color? splashColor,
-  Object? heroTag = defaultHeroTag,
+  Object? heroTag,
   double? elevation,
   double? focusElevation,
   double? hoverElevation,
@@ -291,7 +292,7 @@ FloatingActionButton.extended({
   Color? focusColor,
   Color? hoverColor,
   Color? splashColor,
-  Object? heroTag = defaultHeroTag,
+  Object? heroTag,
   double? elevation,
   double? focusElevation,
   double? hoverElevation,
