@@ -43,7 +43,7 @@ class _Matrix4PracticePageState extends State<Matrix4PracticePage> {
               child: Container(
                 width: 180,
                 height: 100,
-                color: Colors.deepPurple,
+                color: Colors.teal,
                 alignment: Alignment.center,
                 child: const Text(
                   'Matrix4',
