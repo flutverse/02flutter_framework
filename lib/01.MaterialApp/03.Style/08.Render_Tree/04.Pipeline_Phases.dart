@@ -1,175 +1,304 @@
-// File: 04.Pipeline_Phases.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const PipelinePhasesPracticeApp());
+
+class PipelinePhasesPracticeApp extends StatelessWidget {
+  const PipelinePhasesPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('04.Pipeline Phases Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: PipelinePhasesPage(),
+    );
+  }
+}
+
+class PipelinePhasesPage extends StatefulWidget {
+  const PipelinePhasesPage({super.key});
+
+  @override
+  State<PipelinePhasesPage> createState() => _PipelinePhasesPageState();
+}
+
+class _PipelinePhasesPageState extends State<PipelinePhasesPage> {
+  bool _expanded = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Pipeline Phases Practice')),
       body: Center(
-        child: RepaintBoundary(
-          child: Container(
-            width: 240,
-            height: 120,
-            color: Colors.deepPurple,
-            child: const Center(
-              child: Text(
-                "Render pipeline",
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 400),
+              curve: Curves.easeInOut,
+              width: _expanded ? 240 : 120,
+              height: _expanded ? 160 : 100,
+              decoration: BoxDecoration(
+                color: _expanded ? Colors.teal : Colors.deepPurple,
+                borderRadius: BorderRadius.circular(_expanded ? 28 : 8),
+              ),
+              alignment: Alignment.center,
+              child: const Text(
+                'Frame update',
                 style: TextStyle(color: Colors.white),
               ),
             ),
-          ),
+            const SizedBox(height: 24),
+            FilledButton(
+              onPressed: () {
+                setState(() => _expanded = !_expanded);
+              },
+              child: const Text('Animate'),
+            ),
+          ],
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: RepaintBoundary)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 RepaintBoundary ]
-
-📌 RepaintBoundary-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - Widget, element, render tree ও pipeline-এর visual boundary ধারণা বোঝানো।
-
-2. প্যারামিটার ম্যাপিং:
-   - উদাহরণে বিষয়টির গুরুত্বপূর্ণ constructor বা rendering option-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-   - visual style, painting, layout এবং accessibility-এর সম্পর্ক ব্যাখ্যা করা হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Pipeline Phases)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Pipeline Phases ]
-
-📌 Pipeline Phases-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Pipeline Phases কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Pipeline Phases-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. Button press setState() call করে State-কে dirty mark করে।
+2. Framework পরবর্তী frame schedule করে।
+3. Build phase-এ dirty Element rebuild হয় এবং AnimatedContainer-এর নতুন configuration
+   তৈরি হয়।
+4. AnimatedContainer নতুন width, height, color ও radius-এ transition শুরু করে।
+5. Animation value পরিবর্তনের সঙ্গে প্রয়োজনীয় frame schedule হয়।
+6. Layout phase-এ affected RenderObject নতুন constraints/size হিসাব করে।
+7. Paint phase-এ changed visual output paint হয়।
+8. Compositing phase layer tree engine-এ submit করে frame display হয়।
 
 ================================================================================
-🇧🇩 3. PIPELINE PHASES – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – FLUTTER FRAME PIPELINE PHASES
 ================================================================================
 
-Pipeline Phases:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. width: এই ফাইলে ব্যবহৃত named argument
-  // 6. height: এই ফাইলে ব্যবহৃত named argument
-  // 7. color: এই ফাইলে ব্যবহৃত named argument
-  // 8. style: এই ফাইলে ব্যবহৃত named argument
-  // 9. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 Frame Pipeline কী?
+   - Flutter একটি frame তৈরি করতে build, layout, paint ও related rendering work নির্দিষ্ট
+     order-এ সম্পন্ন করে।
+   - Scheduler ও rendering pipeline dirty work track করে; প্রয়োজনীয় phase execute হয়।
+   - সব frame-এ প্রতিটি RenderObject আবার build/layout/paint হয় না; শুধু প্রয়োজনীয় dirty
+     subtree/process update হয়।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Frame-এর প্রধান phases:
+   1. Build
+   2. Layout
+   3. Compositing bits update
+   4. Paint
+   5. Compositing
+   6. Semantics
+   7. Widget tree finalization
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – TEXTSTYLE
-================================================================================
+📌 Animation:
+   - Frame-এর আগে scheduler transient callbacks/Ticker animation values update করতে পারে।
+   - Animation value change হলে listener/build/layout/paint-এর প্রয়োজন অনুযায়ী নতুন frame schedule হয়।
 
-TextStyle:
-  // এই ফাইলে শনাক্ত companion/configuration type: TextStyle
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - Build, layout ও paint-এর পার্থক্য বোঝা।
+   - Dirty Element/RenderObject ধারণা বোঝা।
+   - Frame scheduling ও animation-এর সম্পর্ক বোঝা।
+   - Compositing ও semantics phase-এর কাজ বোঝা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. FRAME PIPELINE – PHASE OVERVIEW
 ================================================================================
 
-📌 A. Basic use
-   - `Pipeline Phases`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. Animation / transient callbacks
+   - Scheduler frame-এর শুরুতে registered transient callbacks চালায়।
+   - Ticker/AnimationController নতুন animation value তৈরি করতে পারে।
+   - এটি WidgetsBinding.drawFrame-এর সাতটি rendering phase-এর আগে ঘটে।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, width` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+2. Build phase
+   - Dirty Element rebuild হয়।
+   - Widget configuration update হয়।
+   - WidgetsBinding/BuildOwner build scope পরিচালনা করে।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+3. Layout phase
+   - Dirty RenderObject layout হয়।
+   - Parent constraints child-এ propagate হয়।
+   - RenderBox size ও position নির্ধারিত হয়।
+   - PipelineOwner.flushLayout() layout work flush করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+4. Compositing bits phase
+   - RenderObject subtree-তে compositing প্রয়োজন কি না update হয়।
+   - PipelineOwner.flushCompositingBits() কাজটি করে।
 
-📌 G. Important Related Widgets / APIs:
-   - Pipeline Phases, TextStyle, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+5. Paint phase
+   - Dirty RenderObject painting operations record করে।
+   - Layer tree update হয়।
+   - PipelineOwner.flushPaint() paint work flush করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Pipeline Phases-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+6. Compositing phase
+   - Layer tree scene-এ composite হয়।
+   - RenderView/RendererBinding frame engine-এ submit করে।
+
+7. Semantics phase
+   - Accessibility semantics tree update হয়।
+   - PipelineOwner.flushSemantics() semantics work flush করে।
+
+8. Finalization
+   - BuildOwner.finalizeTree() removed Elements unmount/dispose করার final cleanup করে।
+   - এটি frame lifecycle-এর finalization step।
+
+================================================================================
+🇧🇩 4.1 BUILD PHASE
+================================================================================
+
+📌 Main responsibilities:
+   - Dirty Element rebuild করা।
+   - build() থেকে নতুন Widget configuration তৈরি করা।
+   - পুরোনো/new Widget compatibility অনুযায়ী Element update/reuse করা।
+
+📌 Common triggers:
+   - setState()
+   - InheritedWidget dependency update
+   - Parent widget rebuild
+   - Listenable/animation-driven builder rebuild
+
+📌 Important:
+   - build() call মানেই সব RenderObject repaint হবে এমন নয়।
+   - Framework প্রয়োজন অনুযায়ী পরের phase dirty mark করে।
+
+================================================================================
+🇧🇩 4.2 LAYOUT AND PAINT PHASE
+================================================================================
+
+📌 Layout:
+   - Parent → child constraints পাঠায়।
+   - Child → নিজের size ফেরত দেয়।
+   - Parent child position নির্ধারণ করে।
+
+📌 Paint:
+   - RenderObject visual commands record করে।
+   - Paint phase layout-এর পরে চলে।
+   - শুধু paint dirty হলে build/layout পুনরায় প্রয়োজন নাও হতে পারে।
+
+📌 RepaintBoundary:
+   - আলাদা repaint layer boundary তৈরি করতে পারে।
+   - এটি layout boundary নয়।
+   - অপ্রয়োজনীয়ভাবে ব্যবহার করলে layer/memory overhead বাড়তে পারে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. SchedulerBinding
+   - Frame scheduling ও scheduler callbacks পরিচালনা করে।
+
+2. Ticker
+   - Frame tick-এর সঙ্গে animation update করে।
+
+3. AnimationController
+   - Animation value ও lifecycle পরিচালনা করে।
+
+4. WidgetsBinding
+   - Widget framework-এর frame processing পরিচালনা করে।
+
+5. BuildOwner
+   - Dirty Element build ও tree finalization পরিচালনা করে।
+
+6. PipelineOwner
+   - Layout, compositing bits, paint ও semantics pipeline পরিচালনা করে।
+
+7. RenderObject
+   - Layout, paint ও hit testing-এর base class।
+
+8. RenderView
+   - Render tree-এর root-side view object; scene composition-এ অংশ নেয়।
+
+9. RepaintBoundary
+   - Repaint isolation/layer boundary তৈরি করে।
+
+10. SemanticsOwner
+    - Semantics tree manage করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Observe build calls
+
+class BuildLogExample extends StatelessWidget {
+  const BuildLogExample({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    debugPrint('Build phase: BuildLogExample');
+    return const Text('Build logging');
+  }
+}
+
+📌 B. Observe layout constraints
+
+LayoutBuilder(
+  builder: (context, constraints) {
+    debugPrint('Constraints: $constraints');
+    return const SizedBox(width: 100, height: 60);
+  },
+);
+
+📌 C. Observe animation
+   - AnimatedContainer duration পরিবর্তন করে frame transition observe করো।
+   - DevTools Performance view-এ frame timeline inspect করো।
+
+📌 D. Debug repaint
+   - MaterialApp-এর debugShowMaterialGrid বা debugRepaintRainbowEnabled-এর মতো debug tools
+     সম্পর্কে জানো।
+   - Debug-only flags ব্যবহার করার আগে সংশ্লিষ্ট API documentation দেখো।
+
+📌 E. Important distinction
+   - Build: Widget configuration।
+   - Layout: Geometry/size।
+   - Paint: Drawing commands।
+   - Compositing: Layer composition।
+   - Semantics: Accessibility representation।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- SchedulerBinding
+- WidgetsBinding
+- BuildOwner
+- PipelineOwner
+- RenderObject
+- RenderBox
+- RenderSliver
+- RenderView
+- Ticker
+- AnimationController
+- RepaintBoundary
+- SemanticsOwner
+- AnimatedContainer
+- LayoutBuilder
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and animate the container.
+2. Explain which state change triggers the build phase.
+3. Use debugPrint() inside build() and observe rebuilds.
+4. Use LayoutBuilder to inspect incoming constraints.
+5. Compare build and layout phases.
+6. Compare layout and paint phases.
+7. Observe animation ticks in Flutter DevTools.
+8. Inspect a frame using the Performance view.
+9. Compare repaint behavior with and without RepaintBoundary.
+10. Explain all frame phases in order.
 
 ================================================================================
 */
