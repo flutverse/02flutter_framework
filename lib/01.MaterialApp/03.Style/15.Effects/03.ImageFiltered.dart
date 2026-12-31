@@ -51,7 +51,7 @@ class _ImageFilteredPageState extends State<ImageFilteredPage> {
                 height: 140,
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Colors.deepPurple, Colors.teal],
+                    colors: [Colors.teal, Colors.teal],
                   ),
                   borderRadius: BorderRadius.circular(16),
                 ),
