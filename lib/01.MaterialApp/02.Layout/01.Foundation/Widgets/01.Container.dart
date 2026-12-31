@@ -14,6 +14,7 @@ class ContainerPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('Container Widget Practice')),
@@ -320,7 +321,7 @@ Container(
 Container(
   width: 150,
   height: 150,
-  color: Colors.orange,
+  color: const Color(0xFF80CBC4),
   alignment: Alignment.bottomRight,
   child: const Text('Aligned Text'),
 );
@@ -332,7 +333,7 @@ Container(
     width: 200,
     height: 100,
   ),
-  color: Colors.purple,
+  color: const Color(0xFF00897B),
   child: const Text('Constrained Container'),
 );
 
@@ -340,7 +341,7 @@ Container(
 
 Container(
   foregroundDecoration: BoxDecoration(
-    border: Border.all(color: Colors.red, width: 2),
+    border: Border.all(color: const Color(0xFF00695C), width: 2),
   ),
   child: const Text('Foreground decoration'),
 );
