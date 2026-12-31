@@ -13,7 +13,7 @@ class AppBarThemePracticeApp extends StatelessWidget {
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
-        appBarTheme: const AppBarTheme(
+        appBarTheme: const AppBarThemeData(
           backgroundColor: Colors.teal,
           foregroundColor: Colors.white,
           centerTitle: true,
@@ -23,9 +23,7 @@ class AppBarThemePracticeApp extends StatelessWidget {
         ),
       ),
       home: Scaffold(
-        appBar: AppBar(
-          title: const Text('AppBarTheme Practice'),
-        ),
+        appBar: AppBar(title: const Text('AppBarTheme Practice')),
         body: ListView.builder(
           itemCount: 30,
           itemBuilder: (context, index) => ListTile(
@@ -42,7 +40,7 @@ class AppBarThemePracticeApp extends StatelessWidget {
 🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-1. ThemeData.appBarTheme-এ AppBarTheme object assign করা হয়েছে।
+1. ThemeData.appBarTheme-এ AppBarThemeData object assign করা হয়েছে।
 2. backgroundColor AppBar surface color নির্ধারণ করে।
 3. foregroundColor title/actions/leading-এর default foreground color দেয়।
 4. centerTitle title alignment নির্ধারণ করে।
@@ -54,37 +52,43 @@ class AppBarThemePracticeApp extends StatelessWidget {
 🇧🇩 3. LEARNING TOPIC – APPBARTHEME
 ================================================================================
 
-📌 AppBarTheme কী?
-   - AppBar widget-এর default visual configuration object।
-   - ThemeData.appBarTheme বা local AppBarTheme widget/provider-এর মাধ্যমে configure হয়।
-   - AppBar নিজস্ব explicit property দিলে সেই value theme default-কে override করে।
-   - এটি Widget নয়; immutable theme data class।
+📌 Flutter-এ দুটি related API আছে:
+
+1. AppBarThemeData
+   - AppBar-এর immutable configuration data class।
+   - ThemeData.appBarTheme-এর value type।
+   - copyWith() ও lerp() দিয়ে configure/interpolate করা যায়।
+
+2. AppBarTheme
+   - InheritedTheme widget।
+   - একটি subtree-তে AppBarThemeData provide করে।
+   - AppBarTheme.of(context) দিয়ে nearest data access করা যায়।
 
 📌 Important behavior:
-   1. Constructor-এর properties nullable; null হলে AppBar/ThemeData defaults ব্যবহৃত হয়।
-   2. Material 3-এ background default সাধারণত ColorScheme.surface।
-   3. Foreground default সাধারণত ColorScheme.onSurface।
-   4. centerTitle platform/theme behavior অনুযায়ী default হয়।
-   5. elevation ও scrolledUnderElevation আলাদা states control করে।
-   6. systemOverlayStyle status bar ও system navigation bar configure করে।
-   7. toolbarHeight AppBar toolbar height control করে।
-   8. titleTextStyle/toolbarTextStyle text appearance configure করে।
-   9. iconTheme/actionsIconTheme icon appearance configure করে।
-   10. AppBarTheme.copyWith() দিয়ে selected defaults override করা যায়।
+   1. ThemeData.appBarTheme-এর type AppBarThemeData।
+   2. AppBarTheme widget-এর data parameter-এ AppBarThemeData দিতে হয়।
+   3. AppBar explicit property দিলে সেই value theme default override করে।
+   4. Material 3-এ background default সাধারণত ColorScheme.surface।
+   5. Foreground default সাধারণত ColorScheme.onSurface।
+   6. centerTitle platform/theme behavior অনুযায়ী default হয়।
+   7. elevation ও scrolledUnderElevation আলাদা states control করে।
+   8. systemOverlayStyle status bar ও system navigation bar configure করে।
+   9. toolbarHeight AppBar toolbar height control করে।
+   10. titleTextStyle/toolbarTextStyle text appearance configure করে।
 
 📌 শেখার লক্ষ্য:
-   - AppBarTheme ও AppBar-এর পার্থক্য বোঝা।
+   - AppBarTheme ও AppBarThemeData-এর পার্থক্য বোঝা।
    - ThemeData.appBarTheme ব্যবহার করা।
+   - Local AppBarTheme scope তৈরি করা।
    - Scroll-under elevation configure করা।
-   - SystemUiOverlayStyle ব্যবহার করা।
 
 ================================================================================
-🇧🇩 4. MAIN API REFERENCE – APPBARTHEME
+🇧🇩 4. MAIN API REFERENCE – APPBARTHEMEDATA
 ================================================================================
 
-📌 Common constructor:
+📌 Constructor:
 
-AppBarTheme({
+AppBarThemeData({
   Color? backgroundColor,
   Color? foregroundColor,
   double? elevation,
@@ -95,20 +99,16 @@ AppBarTheme({
   IconThemeData? actionsIconTheme,
   bool? centerTitle,
   double? titleSpacing,
+  double? leadingWidth,
   double? toolbarHeight,
   TextStyle? toolbarTextStyle,
   TextStyle? titleTextStyle,
   SystemUiOverlayStyle? systemOverlayStyle,
-  double? leadingWidth,
-  double? toolbarOpacity,
-  double? bottomOpacity,
   double? scrolledUnderElevation,
-  ...
+  EdgeInsetsGeometry? actionsPadding,
 })
 
-📌 Note:
-   - AppBarTheme constructor-এ আরও component configuration properties আছে।
-   - এখানে frequently used parameters দেখানো হয়েছে; এটি full constructor signature নয়।
+📌 All properties default null; AppBar/ThemeData fallback values ব্যবহার করে।
 
 1. backgroundColor → Color?
    - AppBar background color।
@@ -119,78 +119,107 @@ AppBarTheme({
 3. elevation → double?
    - Default elevation।
 
-4. shadowColor → Color?
+4. scrolledUnderElevation → double?
+   - Scroll-under state elevation।
+
+5. shadowColor → Color?
    - AppBar shadow color।
 
-5. surfaceTintColor → Color?
+6. surfaceTintColor → Color?
    - Material 3 surface tint overlay color।
 
-6. shape → ShapeBorder?
+7. shape → ShapeBorder?
    - AppBar shape/border geometry।
 
-7. iconTheme → IconThemeData?
+8. iconTheme → IconThemeData?
    - Leading icon theme।
 
-8. actionsIconTheme → IconThemeData?
+9. actionsIconTheme → IconThemeData?
    - Actions icon theme।
 
-9. centerTitle → bool?
-   - Title center align হবে কি না।
+10. centerTitle → bool?
+    - Title center align হবে কি না।
 
-10. titleSpacing → double?
+11. titleSpacing → double?
     - Leading ও title-এর spacing।
 
-11. toolbarHeight → double?
-    - Toolbar height।
-
-12. toolbarTextStyle → TextStyle?
-    - Toolbar text style।
-
-13. titleTextStyle → TextStyle?
-    - Title text style।
-
-14. systemOverlayStyle → SystemUiOverlayStyle?
-    - Status/navigation system UI style।
-
-15. leadingWidth → double?
+12. leadingWidth → double?
     - Leading widget-এর width।
 
-16. toolbarOpacity → double?
-    - Toolbar content opacity।
+13. toolbarHeight → double?
+    - Toolbar height।
 
-17. bottomOpacity → double?
-    - AppBar bottom widget opacity।
+14. toolbarTextStyle → TextStyle?
+    - Toolbar text style।
 
-18. scrolledUnderElevation → double?
-    - Scrolled-under state elevation।
+15. titleTextStyle → TextStyle?
+    - Title text style।
+
+16. systemOverlayStyle → SystemUiOverlayStyle?
+    - Status/navigation system UI style।
+
+17. actionsPadding → EdgeInsetsGeometry?
+    - Actions area padding।
 
 ================================================================================
-🇧🇩 4.1 APPBARTHEME – IMPORTANT METHODS
+🇧🇩 4.1 APPBARTHEMEDATA – IMPORTANT METHODS
 ================================================================================
 
-1. copyWith({...}) → AppBarTheme
-   - Selected properties override করে নতুন AppBarTheme তৈরি করে।
+1. copyWith({...}) → AppBarThemeData
+   - Selected properties override করে নতুন data object তৈরি করে।
 
-2. merge(AppBarTheme? other) → AppBarTheme
-   - Other-এর non-null values current theme-এর সঙ্গে merge করে।
+2. AppBarThemeData.lerp(AppBarThemeData a, AppBarThemeData b, double t)
+   → AppBarThemeData
+   - দুই data object-এর মধ্যে interpolation করে।
 
-3. AppBarTheme.lerp(AppBarTheme? a, AppBarTheme? b, double t) → AppBarTheme?
-   - দুই theme-এর মধ্যে interpolation করে।
-
-4. debugFillProperties(DiagnosticPropertiesBuilder properties) → void
+3. debugFillProperties(DiagnosticPropertiesBuilder properties) → void
    - Diagnostic properties যোগ করে।
 
-5. toString() → String
-   - Theme description ফেরত দেয়।
+4. toString() → String
+   - Data description ফেরত দেয়।
 
 ================================================================================
-🇧🇩 4.2 SYSTEMUIOVERLAYSTYLE – IMPORTANT PROPERTIES
+🇧🇩 4.2 APPBARTHEME – INHERITED WIDGET API
 ================================================================================
 
-📌 Constructor commonly used fields:
+📌 Simplified constructor:
+
+AppBarTheme({
+  Key? key,
+  AppBarThemeData? data,
+  Widget? child,
+  ...
+})
+
+1. data → AppBarThemeData?
+   - Local AppBar theme configuration।
+
+2. child → Widget?
+   - যে subtree theme inherit করবে।
+
+📌 Constructor-এর direct style parameters legacy convenience API হিসেবে আছে।
+   data দিলে direct style parameters দেওয়া যাবে না।
+
+📌 Static methods:
+
+1. AppBarTheme.of(BuildContext context) → AppBarThemeData
+   - Nearest AppBarTheme ancestor-এর data ফেরত দেয়।
+
+2. AppBarTheme.lerp(AppBarTheme? a, AppBarTheme? b, double t) → AppBarTheme
+   - দুই inherited theme widget interpolate করে।
+
+3. updateShouldNotify(AppBarTheme oldWidget) → bool
+   - Inherited data change হলে descendants rebuild notify করে।
+
+4. wrap(BuildContext context, Widget child) → Widget
+   - Theme wrapping behavior preserve করে।
+
+================================================================================
+🇧🇩 4.3 SYSTEMUIOVERLAYSTYLE – IMPORTANT PROPERTIES
+================================================================================
 
 1. statusBarColor → Color?
-   - Android status bar background color; platform/system edge-to-edge behavior প্রভাব ফেলতে পারে।
+   - Android status bar background color।
 
 2. statusBarIconBrightness → Brightness?
    - Android status bar icon/text brightness।
@@ -213,88 +242,99 @@ AppBarTheme({
 8. systemStatusBarContrastEnforced → bool?
    - Status bar contrast enforcement।
 
-9. systemNavigationBarMode → SystemUiMode?
-   - System navigation bar mode/configuration।
-
-10. copyWith({...}) → SystemUiOverlayStyle
-    - Selected system UI properties override করে।
-
 📌 Common constants:
    - SystemUiOverlayStyle.light
    - SystemUiOverlayStyle.dark
+
+📌 SystemChrome.setSystemUIOverlayStyle() দিয়ে system overlay style manually apply করা যায়।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
 ================================================================================
 
 1. AppBar
-   - AppBarTheme consume করে।
+   - AppBarThemeData consume করে।
 
 2. ThemeData
-   - appBarTheme property-তে AppBarTheme রাখে।
+   - appBarTheme property-তে AppBarThemeData রাখে।
 
-3. Theme
-   - Nearest ThemeData access করে।
+3. AppBarTheme
+   - Local inherited theme widget।
 
-4. SystemUiOverlayStyle
+4. AppBarThemeData
+   - AppBar configuration data class।
+
+5. SystemUiOverlayStyle
    - Status/navigation system UI configuration।
 
-5. SystemChrome
+6. SystemChrome
    - System UI overlay style apply করে।
 
-6. IconThemeData
+7. IconThemeData
    - AppBar icon defaults।
 
-7. TextStyle
+8. TextStyle
    - Title/toolbar text appearance।
 
-8. ShapeBorder
+9. ShapeBorder
    - AppBar shape।
 
-9. ColorScheme
-   - Material 3 surface/foreground colors।
-
-10. Scaffold
-    - AppBar placement ও scroll-under behavior-এর parent।
+10. ColorScheme
+    - Material 3 surface/foreground colors।
 
 ================================================================================
 🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
 
-📌 A. Configure locally
+📌 A. App-wide theme
 
-AppBarTheme(
-  backgroundColor: Colors.teal,
-  foregroundColor: Colors.white,
-  centerTitle: true,
+ThemeData(
+  appBarTheme: const AppBarThemeData(
+    backgroundColor: Colors.teal,
+    foregroundColor: Colors.white,
+  ),
 );
 
-📌 B. Copy theme
+📌 B. Local inherited theme
+
+AppBarTheme(
+  data: const AppBarThemeData(
+    centerTitle: true,
+    elevation: 0,
+  ),
+  child: Scaffold(
+    appBar: AppBar(title: const Text('Local theme')),
+    body: const SizedBox(),
+  ),
+);
+
+📌 C. Copy data
 
 final updated = Theme.of(context).appBarTheme.copyWith(
   elevation: 0,
   centerTitle: false,
 );
 
-📌 C. Apply system overlay
+📌 D. Apply system overlay
 
 AppBar(
   systemOverlayStyle: SystemUiOverlayStyle.light,
   title: const Text('Title'),
 );
 
-📌 D. Scroll-under elevation
+📌 E. Scroll-under elevation
    - ListView-এর সঙ্গে AppBar ব্যবহার করো।
    - scrolledUnderElevation 0/3/6 তুলনা করো।
 
-📌 E. Explicit AppBar override
-   - AppBar.backgroundColor দিলে ThemeData.appBarTheme.backgroundColor override হয়।
+📌 F. Explicit AppBar override
+   - AppBar.backgroundColor দিলে AppBarThemeData.backgroundColor override হয়।
 
 ================================================================================
 🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
 ================================================================================
 
 - AppBarTheme
+- AppBarThemeData
 - AppBar
 - ThemeData
 - Theme
@@ -311,15 +351,15 @@ AppBar(
 ================================================================================
 
 1. Run the example and scroll the ListView.
-2. Change backgroundColor and foregroundColor.
+2. Change AppBarThemeData backgroundColor/foregroundColor.
 3. Set centerTitle true/false.
 4. Compare elevation and scrolledUnderElevation.
 5. Change toolbarHeight.
 6. Add titleTextStyle and toolbarTextStyle.
 7. Customize iconTheme/actionsIconTheme.
 8. Apply SystemUiOverlayStyle.light and dark.
-9. Override theme values directly on AppBar.
-10. Explain how AppBarTheme differs from AppBar.
+9. Wrap a subtree with AppBarTheme(data: ...).
+10. Explain how AppBarTheme differs from AppBarThemeData.
 
 ================================================================================
 */
