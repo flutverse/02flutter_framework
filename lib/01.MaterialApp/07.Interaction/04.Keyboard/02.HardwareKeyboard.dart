@@ -105,8 +105,8 @@ HardwareKeyboard.instance → HardwareKeyboard
 - lockModesEnabled: Set<KeyboardLockMode>; enabled lock modes।
 - isLogicalKeyPressed(LogicalKeyboardKey key) → bool।
 - isPhysicalKeyPressed(PhysicalKeyboardKey key) → bool।
-- addHandler(KeyboardEventCallback handler) → void।
-- removeHandler(KeyboardEventCallback handler) → void।
+- addHandler(KeyEventCallback handler) → void।
+- removeHandler(KeyEventCallback handler) → void।
 - syncKeyboardState() → Future<void>; platform keyboard state synchronize করে।
 
 📌 Global handler add করলে একই handler reference দিয়ে removeHandler করতে হবে।
