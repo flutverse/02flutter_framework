@@ -11,14 +11,14 @@ class RootApp extends StatelessWidget {
     home: Scaffold(
       appBar: AppBar(
         title: const Text('10.ButtonStyle From Practice'),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: Colors.teal,
         foregroundColor: Colors.white,
       ),
       body: Center(
         child: ElevatedButton(
-          onPressed: () {},
+          onPressed: () => debugPrint('Button pressed'),
           style: ButtonStyle(
-            backgroundColor: WidgetStatePropertyAll(Colors.deepPurple),
+            backgroundColor: WidgetStatePropertyAll(Colors.teal),
             foregroundColor: const WidgetStatePropertyAll(Colors.white),
             padding: const WidgetStatePropertyAll(EdgeInsets.all(16)),
           ),
