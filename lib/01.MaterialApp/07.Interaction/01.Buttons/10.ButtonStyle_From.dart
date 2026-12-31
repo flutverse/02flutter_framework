@@ -108,6 +108,9 @@ ButtonStyle({
   WidgetStateProperty<Size?>? minimumSize,
   WidgetStateProperty<Size?>? fixedSize,
   WidgetStateProperty<Size?>? maximumSize,
+  WidgetStateProperty<Color?>? iconColor,
+  WidgetStateProperty<double?>? iconSize,
+  WidgetStateProperty<IconAlignment?>? iconAlignment,
   WidgetStateProperty<BorderSide?>? side,
   WidgetStateProperty<OutlinedBorder?>? shape,
   WidgetStateProperty<MouseCursor?>? mouseCursor,
@@ -117,6 +120,8 @@ ButtonStyle({
   bool? enableFeedback,
   AlignmentGeometry? alignment,
   InteractiveInkFeatureFactory? splashFactory,
+  WidgetStateProperty<Widget?>? backgroundBuilder,
+  WidgetStateProperty<Widget?>? foregroundBuilder,
 })
 
 - backgroundColor/foregroundColor: button surface ও content colors।
