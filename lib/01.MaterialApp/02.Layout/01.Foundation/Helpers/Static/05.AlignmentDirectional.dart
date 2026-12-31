@@ -14,6 +14,7 @@ class AlignmentDirectionalPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('AlignmentDirectional Practice')),
@@ -23,7 +24,7 @@ class AlignmentDirectionalPracticeApp extends StatelessWidget {
             child: Container(
               width: 240,
               height: 160,
-              color: Colors.deepPurple.shade100,
+              color: Colors.teal.shade100,
               child: const Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: Icon(Icons.place, size: 40),
