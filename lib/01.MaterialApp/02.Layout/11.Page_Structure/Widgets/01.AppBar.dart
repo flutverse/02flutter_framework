@@ -23,16 +23,22 @@ class AppBarPracticeApp extends StatelessWidget {
             leading: IconButton(
               tooltip: 'Open menu',
               icon: const Icon(Icons.menu),
-              onPressed: () {},
+              onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Menu action selected')),
+              ),
             ),
             actions: [
               IconButton(
                 tooltip: 'Search',
                 icon: const Icon(Icons.search),
-                onPressed: () {},
+                onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Search action selected')),
+                ),
               ),
               PopupMenuButton<String>(
-                onSelected: (value) {},
+                onSelected: (value) => ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text('Selected: $value')),
+              ),
                 itemBuilder: (context) => const [
                   PopupMenuItem(value: 'settings', child: Text('Settings')),
                   PopupMenuItem(value: 'help', child: Text('Help')),
