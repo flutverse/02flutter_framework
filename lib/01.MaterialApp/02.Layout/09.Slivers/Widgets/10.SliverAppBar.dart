@@ -1,258 +1,472 @@
-// File: 10.SliverAppBar.dart
 import 'package:flutter/material.dart';
 
-// ============================================================================
-// Section 1: COMPLETE RUNNABLE EXAMPLE
-// ============================================================================
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const SliverAppBarPracticeApp());
+
+class SliverAppBarPracticeApp extends StatelessWidget {
+  const SliverAppBarPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-        debugShowCheckedModeBanner: false,
-        home: Scaffold(
-          body: CustomScrollView(
-            slivers: [
-              SliverAppBar(
-                expandedHeight: 200,
-                floating: false,
-                pinned: true,
-                snap: false,
-                backgroundColor: Colors.deepPurple,
-                foregroundColor: Colors.white,
-                flexibleSpace: FlexibleSpaceBar(
-                  title: const Text('SliverAppBar'),
-                  background: Image.network(
-                    'https://picsum.photos/seed/sliver/800/400',
-                    fit: BoxFit.cover,
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        body: CustomScrollView(
+          slivers: [
+            SliverAppBar(
+              pinned: true,
+              floating: true,
+              snap: true,
+              expandedHeight: 220,
+              backgroundColor: Colors.deepPurple,
+              foregroundColor: Colors.white,
+              title: const Text('SliverAppBar Practice'),
+              actions: [
+                IconButton(
+                  onPressed: () {},
+                  icon: const Icon(Icons.search),
+                ),
+              ],
+              flexibleSpace: FlexibleSpaceBar(
+                title: const Text('Flexible space'),
+                background: Container(
+                  color: Colors.deepPurple.shade300,
+                  alignment: Alignment.center,
+                  child: const Icon(
+                    Icons.layers,
+                    size: 88,
+                    color: Colors.white,
                   ),
                 ),
               ),
-              SliverList(
-                delegate: SliverChildBuilderDelegate(
-                  (context, index) => ListTile(title: Text('Item $index')),
-                  childCount: 15,
+            ),
+            SliverList(
+              delegate: SliverChildBuilderDelegate(
+                (context, index) => ListTile(
+                  leading: CircleAvatar(child: Text('$index')),
+                  title: Text('Scrollable item $index'),
                 ),
+                childCount: 30,
               ),
-            ],
-          ),
+            ),
+          ],
         ),
-      );
+      ),
+    );
+  }
 }
 
 /*
 ================================================================================
-Section 2: LEARNING (Bengali + English)
-================================================================================
-উইজেট: SliverAppBar
-
-1. উদ্দেশ্য (Purpose):
-   - CustomScrollView-এ Material Design app bar যা collapse/expand করতে পারে।
-
-2. প্রধান প্যারামিটার:
-   - title: Widget? — app bar title।
-   - leading/ actions: Widget? — leading/trailing actions।
-   - flexibleSpace: Widget? — expanded area (FlexibleSpaceBar সাধারণ)।
-   - expandedHeight: double? — expanded state height।
-   - collapsedHeight: double? — collapsed state height।
-   - pinned: bool — collapsed state-এ এসে থাকে।
-   - floating: bool — user scroll up করলে.visible হবে।
-   - snap: bool — floating + snap = snap to top/bottom।
-   - backgroundColor/foregroundColor: Color? — colors।
-
-3. Companion classes: FlexibleSpaceBar, CustomScrollView, SliverList।
-
-4. State management: StatelessWidget (scroll state controller-এ)।
-================================================================================
-*/
-
-/*
-================================================================================
-Section 3: PARAMETER DICTIONARY (Type / Default / Values)
-================================================================================
-title              : Widget?           | null        | any Widget
-leading            : Widget?           | null        | any Widget
-actions            : List<Widget>?     | null        | [IconButton, ...]
-flexibleSpace      : Widget?           | null        | FlexibleSpaceBar
-expandedHeight     : double?           | kToolbarHeight*2+ | any double
-collapsedHeight    : double?           | kToolbarHeight | any double
-pinned             : bool              | false       | true, false
-floating           : bool              | false       | true, false
-snap               : bool              | false       | true, false
-backgroundColor    : Color?            | Theme       | Colors.blue, ...
-foregroundColor    : Color?            | Theme       | Colors.white, ...
-surfaceTintColor   : Color?            | null        | any Color
-shadowColor        : Color?            | null        | any Color
-elevation          : double?           | 4.0         | any double
-scrolledUnderElevation : double?       | 1.0         | any double
-shape              : ShapeBorder?      | null        | RoundedRectangleBorder
-toolbarHeight      : double?           | kToolbarHeight | any double
-leadingWidth       : double?           | 56.0        | any double
-titleSpacing       : double?           | 16.0        | any double
-toolbarTextStyle   : TextStyle?        | null        | TextStyle
-titleTextStyle     : TextStyle?        | null        | TextStyle
-systemOverlayStyle : SystemUiOverlayStyle?| null       | SystemUiOverlayStyle
-forceElevated      : bool              | false       | true, false
-primary            : bool              | true        | true, false
-excludeHeaderSemantics : bool          | false       | true, false
-automaticallyImplyLeading : bool       | true        | true, false
-centerTitle        : bool?             | adaptive    | true, false
-stretch            : bool              | false       | true, false
-stretchTriggerOffset : double?         | 100.0       | any double
-onStretchTrigger   : VoidCallback?     | null        | () => ...
-key                : Key?              | null        | any Key
-================================================================================
-*/
-
-/*
-================================================================================
-Section 4: COMPANION CLASSES
-================================================================================
-FlexibleSpaceBar, CustomScrollView, SliverList, SliverGrid, AppBar
-================================================================================
-*/
-
-/*
-================================================================================
-Section 5: EXTRA LEARNING
-================================================================================
-- pinned: true + floating: false = normal app bar (stays at top)।
-- floating: true = scroll up করলে দেখাবে।
-- snap: true + floating: true = snap to position।
-- flexibleSpace: FlexibleSpaceBar দিয়ে parallax/background image।
-- stretch: true + onStretchTrigger দিয়ে pull-to-refresh।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: SliverAppBar)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 SliverAppBar ]
-
-📌 SliverAppBar-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - SliverAppBar কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `slivers`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `expandedHeight`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `floating`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `pinned`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `snap`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `flexibleSpace`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `background`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `https`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - SliverAppBar-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. CustomScrollView sliver widgets-এর scrollable viewport তৈরি করে।
+2. SliverAppBar scroll-aware app bar হিসেবে কাজ করে।
+3. expandedHeight: 220 expanded header-এর height নির্ধারণ করে।
+4. pinned: true হলে collapse হওয়ার পর toolbar top-এ থাকে।
+5. floating: true হলে user scroll direction reverse করলে app bar দ্রুত ফিরে আসতে পারে।
+6. snap: true হলে floating app bar scroll শেষে fully shown/hidden অবস্থায় snap করে।
+7. flexibleSpace expanded area-তে background ও title দেখায়।
+8. actions-এ search IconButton দেখানো হয়েছে।
+9. SliverList app bar-এর নিচে scrollable item তৈরি করে।
 
 ================================================================================
-🇧🇩 3. SLIVERAPPBAR – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – SLIVERAPPBAR
 ================================================================================
 
-SliverAppBar:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. slivers: এই ফাইলে ব্যবহৃত named argument
-  // 4. expandedHeight: এই ফাইলে ব্যবহৃত named argument
-  // 5. floating: এই ফাইলে ব্যবহৃত named argument
-  // 6. pinned: এই ফাইলে ব্যবহৃত named argument
-  // 7. snap: এই ফাইলে ব্যবহৃত named argument
-  // 8. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 9. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 10. flexibleSpace: এই ফাইলে ব্যবহৃত named argument
-  // 11. background: এই ফাইলে ব্যবহৃত named argument
-  // 12. https: এই ফাইলে ব্যবহৃত named argument
-  // 13. fit: এই ফাইলে ব্যবহৃত named argument
-  // 14. delegate: এই ফাইলে ব্যবহৃত named argument
+📌 SliverAppBar-এর কাজ:
+   - CustomScrollView-এর মধ্যে scroll-aware Material app bar তৈরি করে।
+   - Scroll করার সময় expand, collapse, pin, float, snap ও stretch behavior support করে।
+   - Profile header, collapsing toolbar ও large/medium top app bar তৈরিতে ব্যবহার হয়।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Widget type:
+   - SliverAppBar একটি StatefulWidget।
+   - এটি sliver persistent header-এর মাধ্যমে scroll interaction পরিচালনা করে।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – SLIVERCHILDBUILDERDELEGATE
-================================================================================
+📌 Main behavior properties:
+   1. pinned false হলে app bar scroll-এর সঙ্গে viewport থেকে চলে যেতে পারে।
+   2. pinned true হলে collapsed toolbar viewport-এর top-এ থাকে।
+   3. floating true হলে reverse scroll direction-এ app bar দ্রুত appear করতে পারে।
+   4. snap true হলে floating app bar fully expanded/collapsed state-এ snap করে।
+   5. snap true হলে floating true হতে হবে।
+   6. stretch true হলে overscroll-এর সময় app bar stretch করতে পারে।
+   7. onStretchTrigger stretchTriggerOffset পূরণ হলে call হয়।
 
-SliverChildBuilderDelegate:
-  // এই ফাইলে শনাক্ত companion/configuration type: SliverChildBuilderDelegate
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 FlexibleSpaceBar:
+   - flexibleSpace property-তে সাধারণত FlexibleSpaceBar ব্যবহার হয়।
+   - Expanded area-তে title, background, collapseMode ও stretchMode configure করা যায়।
+
+📌 শেখার লক্ষ্য:
+   - Pinned, floating, snap ও stretch behavior বোঝা।
+   - Expanded/collapsed height configure করা।
+   - FlexibleSpaceBar ব্যবহার করা।
+   - SliverAppBar-এর Material styling ও semantics configure করা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – SLIVERAPPBAR
 ================================================================================
 
-📌 A. Basic use
-   - `SliverAppBar`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+SliverAppBar({
+  Key? key,
+  Widget? leading,
+  bool automaticallyImplyLeading = true,
+  Widget? title,
+  List<Widget>? actions,
+  bool automaticallyImplyActions = true,
+  Widget? flexibleSpace,
+  PreferredSizeWidget? bottom,
+  double? elevation,
+  double? scrolledUnderElevation,
+  Color? shadowColor,
+  Color? surfaceTintColor,
+  bool forceElevated = false,
+  Color? backgroundColor,
+  Color? foregroundColor,
+  IconThemeData? iconTheme,
+  IconThemeData? actionsIconTheme,
+  bool primary = true,
+  bool? centerTitle,
+  bool excludeHeaderSemantics = false,
+  double? titleSpacing,
+  double? collapsedHeight,
+  double? expandedHeight,
+  bool floating = false,
+  bool pinned = false,
+  bool snap = false,
+  bool stretch = false,
+  double stretchTriggerOffset = 100.0,
+  AsyncCallback? onStretchTrigger,
+  ShapeBorder? shape,
+  double toolbarHeight = kToolbarHeight,
+  double? leadingWidth,
+  TextStyle? toolbarTextStyle,
+  TextStyle? titleTextStyle,
+  SystemUiOverlayStyle? systemOverlayStyle,
+  bool forceMaterialTransparency = false,
+  bool useDefaultSemanticsOrder = true,
+  Clip? clipBehavior,
+  EdgeInsetsGeometry? actionsPadding,
+})
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, slivers, expandedHeight, floating` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+📌 Constructor Parameters:
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. key → Key?
+   - Widget identity নির্ধারণ করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. leading → Widget?
+   - Title-এর আগে leading widget; সাধারণত back/menu button।
 
-📌 G. Important Related Widgets / APIs:
-   - SliverAppBar, SliverChildBuilderDelegate, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. automaticallyImplyLeading → bool
+   - Default true।
+   - Leading widget না দিলে route/drawer অনুযায়ী leading action imply করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে SliverAppBar-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+4. title → Widget?
+   - App bar-এর প্রধান title।
+
+5. actions → List<Widget>?
+   - Trailing action widgets-এর list।
+
+6. automaticallyImplyActions → bool
+   - Default true।
+   - Framework implied actions যোগ করবে কি না নির্ধারণ করে।
+
+7. flexibleSpace → Widget?
+   - Expanded/collapsed app bar area-র flexible content।
+
+8. bottom → PreferredSizeWidget?
+   - Toolbar-এর নিচে TabBar-এর মতো widget।
+
+9. elevation → double?
+   - App bar-এর Material elevation।
+   - null হলে theme/default elevation ব্যবহার হয়।
+
+10. scrolledUnderElevation → double?
+    - Content app bar-এর নিচে scroll হলে elevation।
+
+11. shadowColor → Color?
+    - Material shadow color।
+
+12. surfaceTintColor → Color?
+    - Material surface tint color।
+
+13. forceElevated → bool
+    - Default false।
+    - Content scroll under না করলেও elevation দেখায় কি না।
+
+14. backgroundColor → Color?
+    - App bar background color।
+
+15. foregroundColor → Color?
+    - Title ও icon-এর default foreground color।
+
+16. iconTheme → IconThemeData?
+    - Leading icon-এর theme।
+
+17. actionsIconTheme → IconThemeData?
+    - Actions icon-এর theme।
+
+18. primary → bool
+    - Default true।
+    - Status bar-এর top system padding include করবে কি না।
+
+19. centerTitle → bool?
+    - Title center align হবে কি না।
+
+20. excludeHeaderSemantics → bool
+    - Default false।
+    - Title-এর default header semantics exclude করবে কি না।
+
+21. titleSpacing → double?
+    - Leading ও title-এর মাঝের spacing।
+
+22. collapsedHeight → double?
+    - Collapsed app bar height override করে।
+    - null হলে toolbarHeight ও bottom-এর layout অনুযায়ী height হয়।
+
+23. expandedHeight → double?
+    - Expanded app bar-এর maximum height।
+    - flexibleSpace-এর জন্য সাধারণত নির্দিষ্ট করা হয়।
+
+24. floating → bool
+    - Default false।
+    - Reverse scroll direction-এ app bar দ্রুত appear করতে পারে।
+
+25. pinned → bool
+    - Default false।
+    - Collapsed toolbar top-এ visible রাখে।
+
+26. snap → bool
+    - Default false।
+    - Floating app bar-কে fully expanded/collapsed state-এ snap করে।
+    - floating true হতে হবে।
+
+27. stretch → bool
+    - Default false।
+    - Overscroll-এর সময় app bar stretch করে।
+
+28. stretchTriggerOffset → double
+    - Default 100.0।
+    - onStretchTrigger call হওয়ার জন্য required overscroll offset।
+
+29. onStretchTrigger → AsyncCallback?
+    - Stretch trigger offset অতিক্রম করলে asynchronous callback।
+
+30. shape → ShapeBorder?
+    - App bar Material-এর shape নির্ধারণ করে।
+
+31. toolbarHeight → double
+    - Default kToolbarHeight (56.0)।
+    - Toolbar row-এর height।
+
+32. leadingWidth → double?
+    - Leading widget-এর width।
+
+33. toolbarTextStyle → TextStyle?
+    - Toolbar-এর non-title text style।
+
+34. titleTextStyle → TextStyle?
+    - Title text style।
+
+35. systemOverlayStyle → SystemUiOverlayStyle?
+    - Status bar/system overlay appearance।
+
+36. forceMaterialTransparency → bool
+    - Default false।
+    - true হলে Material background/elevation transparent করে।
+
+37. useDefaultSemanticsOrder → bool
+    - Default true।
+    - App bar-এর default semantics order ব্যবহার করবে কি না।
+
+38. clipBehavior → Clip?
+    - App bar child clipping behavior।
+
+39. actionsPadding → EdgeInsetsGeometry?
+    - Actions group-এর padding।
+
+================================================================================
+🇧🇩 4.1 SLIVERAPPBAR NAMED CONSTRUCTORS
+================================================================================
+
+1. SliverAppBar()
+   - Small/default top app bar variant।
+   - Default pinned false।
+
+2. SliverAppBar.medium()
+   - Material 3 medium top app bar।
+   - Default pinned true।
+   - Title expanded/collapsed state-এ medium layout অনুসরণ করে।
+
+3. SliverAppBar.large()
+   - Material 3 large top app bar।
+   - Default pinned true।
+   - Expanded অবস্থায় large title layout দেখায়।
+
+📌 Named constructors-এর কিছু default value আলাদা; প্রয়োজন অনুযায়ী constructor বেছে নাও।
+
+================================================================================
+🇧🇩 4.2 FLEXIBLESPACEBAR – IMPORTANT API
+================================================================================
+
+FlexibleSpaceBar({
+  Key? key,
+  Widget? title,
+  Widget? background,
+  Widget? centerTitle,
+  CollapseMode collapseMode = CollapseMode.parallax,
+  StretchMode[] stretchModes = const [StretchMode.zoomBackground],
+  double? titlePadding,
+  double? expandedTitleScale = 1.5,
+})
+
+📌 Important properties:
+   - title: Flexible area-র title।
+   - background: Expanded area-র background।
+   - centerTitle: Title center align হবে কি না।
+   - collapseMode: Background collapse behavior।
+   - stretchModes: Overscroll stretch behavior।
+   - expandedTitleScale: Expanded title scale factor।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. CustomScrollView
+   - SliverAppBar-সহ sliver widgets এক viewport-এ scroll করে।
+
+2. AppBar
+   - Non-sliver standard Material app bar।
+
+3. FlexibleSpaceBar
+   - Expanded app bar-এর title/background collapse animation পরিচালনা করে।
+
+4. TabBar
+   - SliverAppBar.bottom-এ tab navigation দেখায়।
+
+5. SliverPersistentHeader
+   - Custom pinned/floating header তৈরি করে।
+
+6. NestedScrollView
+   - Outer SliverAppBar ও inner scrollable coordinate করে।
+
+7. SliverOverlapAbsorber
+   - NestedScrollView header overlap absorb করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Pinned app bar
+
+SliverAppBar(
+  pinned: true,
+  title: const Text('Pinned'),
+);
+
+📌 B. Floating app bar
+
+SliverAppBar(
+  floating: true,
+  title: const Text('Floating'),
+);
+
+📌 C. Floating and snap
+
+SliverAppBar(
+  floating: true,
+  snap: true,
+  title: const Text('Snap'),
+);
+
+📌 D. Expanded flexible space
+
+SliverAppBar(
+  expandedHeight: 220,
+  flexibleSpace: FlexibleSpaceBar(
+    title: const Text('Expanded header'),
+    background: Image.network(
+      'https://picsum.photos/800/400',
+      fit: BoxFit.cover,
+    ),
+  ),
+);
+
+📌 E. Stretch on overscroll
+
+SliverAppBar(
+  stretch: true,
+  stretchTriggerOffset: 150,
+  onStretchTrigger: () async {
+    debugPrint('Stretch triggered');
+  },
+  flexibleSpace: const FlexibleSpaceBar(
+    title: Text('Stretch header'),
+  ),
+);
+
+📌 F. TabBar in SliverAppBar
+
+SliverAppBar(
+  pinned: true,
+  title: const Text('Tabbed page'),
+  bottom: const TabBar(
+    tabs: [
+      Tab(text: 'One'),
+      Tab(text: 'Two'),
+    ],
+  ),
+);
+
+📌 G. Material 3 medium app bar
+
+SliverAppBar.medium(
+  title: const Text('Medium top app bar'),
+);
+
+📌 H. Material 3 large app bar
+
+SliverAppBar.large(
+  title: const Text('Large top app bar'),
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- SliverAppBar
+- FlexibleSpaceBar
+- AppBar
+- AppBarTheme
+- AppBarThemeData
+- SliverPersistentHeader
+- SliverPersistentHeaderDelegate
+- CustomScrollView
+- NestedScrollView
+- TabBar
+- SliverOverlapAbsorber
+- SystemUiOverlayStyle
+- PreferredSizeWidget
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a SliverAppBar with pinned true.
+2. Compare pinned and floating behavior.
+3. Enable floating and snap together.
+4. Try snap true while floating false and observe the assertion.
+5. Add a FlexibleSpaceBar with background.
+6. Change expandedHeight and collapsedHeight.
+7. Add TabBar in the bottom property.
+8. Enable stretch and implement onStretchTrigger.
+9. Compare SliverAppBar.medium and SliverAppBar.large.
+10. Use SliverAppBar inside NestedScrollView with overlap handling.
 
 ================================================================================
 */
