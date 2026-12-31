@@ -16,7 +16,10 @@ class ThemePlatformPracticeApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(useMaterial3: true),
+      theme: ThemeData(
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
+      ),
       home: const ThemePlatformHomePage(),
     );
   }
@@ -47,7 +50,9 @@ class ThemePlatformHomePage extends StatelessWidget {
               const Text('Material widgets use this platform theme'),
             const SizedBox(height: 16),
             ElevatedButton(
-              onPressed: () {},
+              onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Material button tapped')),
+              ),
               child: const Text('Material button'),
             ),
           ],
