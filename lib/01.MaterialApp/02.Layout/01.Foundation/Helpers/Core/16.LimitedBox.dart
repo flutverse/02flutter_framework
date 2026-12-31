@@ -25,6 +25,8 @@ class LimitedBoxPracticeApp extends StatelessWidget {
                 maxWidth: 240,
                 maxHeight: 120,
                 child: Container(
+                  width: 400,
+                  height: 80,
                   color: Colors.deepPurple,
                   alignment: Alignment.center,
                   child: const Text(
@@ -197,9 +199,10 @@ SingleChildScrollView(
     children: [
       LimitedBox(
         maxHeight: 120,
-        child: Container(
-          color: Colors.teal,
-          child: const Text('Height is limited'),
+        child: const SizedBox(
+          height: 300,
+          width: 160,
+          child: ColoredBox(color: Colors.teal),
         ),
       ),
     ],
