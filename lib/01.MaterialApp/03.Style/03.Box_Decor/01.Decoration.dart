@@ -1,238 +1,326 @@
-// File: 01.Decoration.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const DecorationPracticeApp());
+
+class DecorationPracticeApp extends StatelessWidget {
+  const DecorationPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('01.Decoration Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: Colors.deepPurple.shade100,
-            borderRadius: BorderRadius.circular(20),
-            boxShadow: const [
-              BoxShadow(
-                color: Colors.black26,
-                blurRadius: 10,
-                offset: Offset(2, 4),
-              ),
-            ],
-          ),
-          position: DecorationPosition.background,
-          child: const Padding(
-            padding: EdgeInsets.all(32),
-            child: Text('Decoration'),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Decoration Practice')),
+        body: Center(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: Colors.deepPurple.shade100,
+              borderRadius: BorderRadius.circular(20),
+              boxShadow: const [
+                BoxShadow(
+                  color: Colors.black26,
+                  blurRadius: 10,
+                  offset: Offset(2, 4),
+                ),
+              ],
+            ),
+            position: DecorationPosition.background,
+            child: const Padding(
+              padding: EdgeInsets.all(32),
+              child: Text('Decoration'),
+            ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 Section 2: লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget Focused Explanation)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 DecoratedBox ]
 
-📌 Decoration-এর মূল কাজ ও ভূমিকা (Purpose of Decoration):
-1. উদ্দেশ্য (Purpose):
-   - কোনো বক্সের পটভূমি (background), রং, র Bhutan, বর্ডার, শ্যাডো ইত্যাদি সাজানো।
-   - BoxDecoration, ShapeDecoration ইত্যাদি ডেকোরেশন অবজেক্ট ব্যবহার করে পেইন্ট করা।
+1. DecoratedBox widget একটি Decoration object ব্যবহার করে box-এর decoration paint করে।
+2. BoxDecoration হলো Decoration-এর concrete implementation।
+3. color background fill করে।
+4. borderRadius box-এর corner round করে।
+5. boxShadow box-এর পেছনে shadow paint করে।
+6. position: DecorationPosition.background হলে decoration child-এর পেছনে paint হয়।
+7. Padding child content-কে decoration edge থেকে দূরে রাখে।
 
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - decoration: BoxDecoration বা ShapeDecoration অবজেক্ট (background, border, shadow)।
-   - position: DecorationPosition.background অথবা foreground।
-   - child: ডেকোরেশনের ভেতরে রাখা যাবে চাইল্ড উইজেট।
 ================================================================================
-*/
+🇧🇩 3. LEARNING TOPIC – DECORATION
+================================================================================
 
-/*
-================================================================================
-Section 3: Decoration – ALL PROPERTIES WITH DEFAULT VALUES
-================================================================================
-- paint: (Canvas, Size, Offset) → void = abstract (custom painting callback)
-- hitTest: (Size, Offset) → bool = abstract (whether point hits the decoration)
-- isComplex: bool = false  (values: true, false)
-- getClipPath: (Size, TextDirection) → Path? = abstract (custom clip path)
-- lerpFrom: (Decoration?, double) → Decoration? = abstract
-- lerpTo: (Decoration?, double) → Decoration? = abstract
-- scale: (double) → Decoration? = abstract
-- backgroundBlendMode: BlendMode? = null  (values: any BlendMode or null)
-- color: Color? = null  (values: any Color or null)
-- image: DecorationImage? = null  (values: any DecorationImage or null)
-- colorFilter: ColorFilter? = null  (values: any ColorFilter or null)
-- position: DecorationPosition = DecorationPosition.background  (values: background, foreground)
-================================================================================
-*/
+📌 Decoration কী?
+   - Decoration হলো একটি abstract class, যা rectangular box-এর appearance describe করে।
+   - এটি নিজে Widget নয়; DecoratedBox, Container বা অন্য painting/layout API-এর মাধ্যমে
+     ব্যবহার হয়।
+   - BoxDecoration, ShapeDecoration, FlutterLogoDecoration ও UnderlineTabIndicator
+     Decoration-এর concrete implementation।
 
-/*
-================================================================================
-Section 4: DecoratedBox – ALL MAIN PROPERTIES WITH DEFAULT VALUES
-================================================================================
-- decoration: Decoration = const BoxDecoration()  (values: any Decoration)
-- decorationPosition: DecorationPosition = DecorationPosition.background  (values: background, foreground)
-- child: Widget? = null  (values: any Widget or null)
-================================================================================
-*/
+📌 Decoration-এর কাজ:
+   1. Box-এর visual appearance বর্ণনা করা।
+   2. BoxPainter তৈরি করে decoration paint করানো।
+   3. প্রয়োজন হলে content-এর জন্য padding/insets জানানো।
+   4. Hit testing ও clipping-এর জন্য shape-related information সরবরাহ করা।
+   5. দুইটি decoration-এর মধ্যে interpolation support করা।
 
-/*
+📌 Important distinction:
+   - Decoration: Abstract configuration class।
+   - BoxDecoration: Rectangular/circular box paint করার concrete class।
+   - DecoratedBox: Decoration render করার widget।
+   - BoxPainter: Decoration-এর actual painting করে।
+
+📌 শেখার লক্ষ্য:
+   - Decoration ও DecoratedBox-এর পার্থক্য বোঝা।
+   - BoxDecoration-কে Decoration হিসেবে ব্যবহার করা।
+   - BoxPainter-এর দায়িত্ব বোঝা।
+   - Decoration-এর hit-test, clip ও interpolation API শনাক্ত করা।
+
 ================================================================================
-Section 5: EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – DECORATION
 ================================================================================
-🔗 Related Widgets: BoxDecoration, ShapeDecoration, DecoratedBox, DecorationImage, BoxShadow
-📝 Practice Tasks:
-1. DecorationPosition.foreground ব্যবহার করে ডেকোরেশন চাইল্ডের উপরে রাখুন।
-2. custom Decoration subclass তৈরি করে কাস্টম পেইন্ট যোগ করুন।
-3. boxShadow সঙ্গে rounded corner ও বর্ডার একসাথে দিন।
-💡 Snippet:
-```dart
+
+📌 Abstract constructor:
+
+const Decoration()
+
+   - Abstract const constructor।
+   - Custom Decoration subclass-কে const constructor দিতে সক্ষম করে।
+
+📌 Properties:
+
+1. isComplex → bool
+   - Decoration painting cache করলে performance benefit হবে কি না জানায়।
+   - Default false।
+
+2. padding → EdgeInsetsGeometry
+   - Decoration edge ও child content-এর মাঝে inset নির্ধারণ করে।
+   - Default EdgeInsets.zero।
+
+📌 Methods:
+
+3. createBoxPainter([VoidCallback? onChanged]) → BoxPainter
+   - Decoration paint করার জন্য BoxPainter তৈরি করে।
+   - Decoration subclass-কে implement করতে হয়।
+   - Asynchronous resource load হলে onChanged callback invoke হতে পারে।
+
+4. debugAssertIsValid() → bool
+   - Debug mode-এ decoration configuration valid কি না পরীক্ষা করে।
+
+5. getClipPath(Rect rect, TextDirection textDirection) → Path
+   - Decoration-এর outer edge-এর clipping path ফেরত দেয়।
+   - Default implementation UnsupportedError throw করে; clipping support করা subclass
+     এটি override করে।
+
+6. hitTest(
+     Size size,
+     Offset position, {
+       TextDirection? textDirection,
+     }
+   ) → bool
+   - Decoration-এর bounds-এর মধ্যে নির্দিষ্ট point hit করেছে কি না পরীক্ষা করে।
+   - Default implementation true ফেরত দেয়।
+
+7. lerpFrom(Decoration? a, double t) → Decoration?
+   - অন্য Decoration থেকে current decoration-এ interpolation করে।
+
+8. lerpTo(Decoration? b, double t) → Decoration?
+   - Current decoration থেকে অন্য Decoration-এ interpolation করে।
+
+9. scale(double factor) → Decoration?
+   - Decoration-এর dimension/visual values scale করে।
+   - Subclass অনুযায়ী support নির্ভর করে।
+
+10. Decoration.lerp(Decoration? a, Decoration? b, double t) → Decoration?
+    - দুইটি Decoration-এর মধ্যে interpolation করে।
+
+================================================================================
+🇧🇩 4.1 DECORATEDBOX – WIDGET API
+================================================================================
+
+DecoratedBox({
+  Key? key,
+  required Decoration decoration,
+  DecorationPosition position = DecorationPosition.background,
+  Widget? child,
+})
+
+📌 Constructor Parameters:
+
+1. key → Key?
+   - Widget identity নির্ধারণ করে।
+
+2. decoration → Decoration
+   - Required।
+   - Paint করার decoration; যেমন BoxDecoration বা ShapeDecoration।
+
+3. position → DecorationPosition
+   - Default DecorationPosition.background।
+   - Child-এর পেছনে অথবা সামনে decoration paint করবে কি না।
+
+4. child → Widget?
+   - Decoration-এর সঙ্গে render হওয়া child widget।
+
+📌 DecorationPosition enum:
+
+1. DecorationPosition.background
+   - Child-এর পেছনে decoration paint হয়।
+
+2. DecorationPosition.foreground
+   - Child-এর সামনে decoration paint হয়।
+
+================================================================================
+🇧🇩 4.2 BOXPAINTER – IMPORTANT API
+================================================================================
+
+📌 BoxPainter:
+
+abstract class BoxPainter {
+  BoxPainter([VoidCallback? onChanged]);
+
+  VoidCallback? get onChanged;
+
+  void paint(
+    Canvas canvas,
+    Offset offset,
+    ImageConfiguration configuration,
+  );
+
+  void dispose();
+}
+
+1. onChanged → VoidCallback?
+   - Decoration-এর asynchronous resource update হলে callback।
+
+2. paint(canvas, offset, configuration) → void
+   - Canvas-এ decoration paint করে।
+
+3. dispose() → void
+   - Painter-এর cached resources release করে।
+
+📌 সাধারণ application code-এ BoxPainter manually তৈরি করার প্রয়োজন হয় না; DecoratedBox
+   ও Container এটি internally manage করে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. BoxDecoration
+   - Color, gradient, image, border, radius ও shadow দিয়ে box decorate করে।
+
+2. ShapeDecoration
+   - ShapeBorder ভিত্তিক decoration তৈরি করে।
+
+3. DecoratedBox
+   - Decoration object render করে।
+
+4. Container
+   - Decoration, padding, constraints, alignment ইত্যাদি একত্রে ব্যবহার করে।
+
+5. DecorationImage
+   - BoxDecoration/ShapeDecoration-এ image paint করে।
+
+6. BoxPainter
+   - Decoration-এর actual canvas painting করে।
+
+7. DecorationPosition
+   - Background/foreground paint order নির্ধারণ করে।
+
+8. CustomPaint
+   - Arbitrary custom painting-এর জন্য widget।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Background decoration
+
 DecoratedBox(
-  decoration: BoxDecoration(color: Colors.blue, borderRadius: BorderRadius.circular(12)),
-  child: const Text('Hello'),
-)
-```
-================================================================================
-*/
+  decoration: const BoxDecoration(
+    color: Colors.teal,
+  ),
+  child: const Padding(
+    padding: EdgeInsets.all(16),
+    child: Text('Background decoration'),
+  ),
+);
 
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Decoration)
-================================================================================
+📌 B. Foreground decoration
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Decoration ]
+DecoratedBox(
+  decoration: BoxDecoration(
+    color: Colors.black.withValues(alpha: 0.15),
+  ),
+  position: DecorationPosition.foreground,
+  child: const Padding(
+    padding: EdgeInsets.all(24),
+    child: Text('Foreground decoration'),
+  ),
+);
 
-📌 Decoration-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+📌 C. ShapeDecoration
 
-1. উদ্দেশ্য (Purpose):
-   - Decoration কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
+DecoratedBox(
+  decoration: ShapeDecoration(
+    color: Colors.teal.shade100,
+    shape: const StadiumBorder(),
+  ),
+  child: const Padding(
+    padding: EdgeInsets.all(20),
+    child: Text('Shape decoration'),
+  ),
+);
 
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `decoration`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `borderRadius`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `boxShadow`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `blurRadius`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `offset`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `position`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
+📌 D. Decoration padding
+   - Decoration.padding inspect করে child-এর জন্য প্রয়োজনীয় inset বোঝো।
+   - Border thickness-সহ custom Decoration subclass তৈরি করে padding override করো।
 
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Decoration-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+📌 E. Custom painter
+   - Decoration subclass-এর createBoxPainter() implement করো।
+   - BoxPainter.paint() দিয়ে Canvas-এ shape আঁকো।
+   - Painter dispose() করে cached resource release করো।
 
 ================================================================================
-🇧🇩 3. DECORATION – API / CONFIGURATION REFERENCE
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
 ================================================================================
 
-Decoration:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. decoration: এই ফাইলে ব্যবহৃত named argument
-  // 6. color: এই ফাইলে ব্যবহৃত named argument
-  // 7. borderRadius: এই ফাইলে ব্যবহৃত named argument
-  // 8. boxShadow: এই ফাইলে ব্যবহৃত named argument
-  // 9. blurRadius: এই ফাইলে ব্যবহৃত named argument
-  // 10. offset: এই ফাইলে ব্যবহৃত named argument
-  // 11. position: এই ফাইলে ব্যবহৃত named argument
-  // 12. padding: এই ফাইলে ব্যবহৃত named argument
-  // 13. paint: এই ফাইলে ব্যবহৃত named argument
-  // 14. hitTest: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+- Decoration
+- BoxDecoration
+- ShapeDecoration
+- DecoratedBox
+- DecorationPosition
+- BoxPainter
+- DecorationImage
+- BoxShadow
+- ShapeBorder
+- CustomPaint
+- Container
+- Canvas
+- ImageConfiguration
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – BOXDECORATION
+🇧🇩 8. PRACTICE TASKS
 ================================================================================
 
-BoxDecoration:
-  // এই ফাইলে শনাক্ত companion/configuration type: BoxDecoration
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
-
-================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-
-📌 A. Basic use
-   - `Decoration`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
-
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, decoration` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
-
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
-
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
-
-📌 G. Important Related Widgets / APIs:
-   - Decoration, BoxDecoration, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
-
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Decoration-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+1. Run the example and inspect the BoxDecoration.
+2. Compare DecorationPosition.background and foreground.
+3. Replace BoxDecoration with ShapeDecoration.
+4. Inspect Decoration.padding and isComplex.
+5. Read Decoration.hitTest() and getClipPath() documentation.
+6. Compare BoxDecoration.lerp() results between two colors.
+7. Create a custom Decoration subclass.
+8. Implement createBoxPainter() and paint().
+9. Dispose a custom BoxPainter correctly.
+10. Compare DecoratedBox with Container(decoration: ...).
 
 ================================================================================
 */
