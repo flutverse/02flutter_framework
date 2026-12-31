@@ -148,31 +148,31 @@ Positioned({
 
 1. Positioned.fill({
      Key? key,
-     double left = 0.0,
-     double top = 0.0,
-     double right = 0.0,
-     double bottom = 0.0,
-     Widget? child,
+     double? left = 0.0,
+     double? top = 0.0,
+     double? right = 0.0,
+     double? bottom = 0.0,
+     required Widget child,
    })
    - Stack-এর চার edge থেকে inset দিয়ে child-কে fill করে।
 
 2. Positioned.fromRect({
      Key? key,
-     Rect rect = Rect.zero,
-     Widget? child,
+     required Rect rect,
+     required Widget child,
    })
    - Rect-এর left, top, width ও height থেকে position তৈরি করে।
 
 3. Positioned.fromRelativeRect({
      Key? key,
-     RelativeRect rect = RelativeRect.fill,
-     Widget? child,
+     required RelativeRect rect,
+     required Widget child,
    })
    - RelativeRect থেকে edge offsets নির্ধারণ করে।
 
 4. Positioned.directional({
      Key? key,
-     TextDirection? textDirection,
+     required TextDirection textDirection,
      double? start,
      double? top,
      double? end,
