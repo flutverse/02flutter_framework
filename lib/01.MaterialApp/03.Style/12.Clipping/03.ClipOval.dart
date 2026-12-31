@@ -6,9 +6,7 @@ import 'package:flutter/material.dart';
 ================================================================================
 */
 
-void main() {
-  runApp(const ClipOvalPracticeApp());
-}
+void main() => runApp(const ClipOvalPracticeApp());
 
 class ClipOvalPracticeApp extends StatelessWidget {
   const ClipOvalPracticeApp({super.key});
@@ -18,11 +16,34 @@ class ClipOvalPracticeApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
-        appBar: AppBar(title: const Text('ClipOval Widget Practice')),
-      body: Center(
-          child: ClipOval(
-            clipBehavior: Clip.antiAlias,
-            child: Container(width: 180, height: 120, color: Colors.deepPurple),
+        appBar: AppBar(title: const Text('ClipOval Practice')),
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ClipOval(
+                clipBehavior: Clip.antiAlias,
+                child: Image.network(
+                  'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
+                  width: 160,
+                  height: 160,
+                  fit: BoxFit.cover,
+                ),
+              ),
+              const SizedBox(height: 24),
+              ClipOval(
+                child: Container(
+                  width: 240,
+                  height: 120,
+                  color: Colors.deepPurple,
+                  alignment: Alignment.center,
+                  child: const Text(
+                    'Oval',
+                    style: TextStyle(color: Colors.white, fontSize: 22),
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -32,111 +53,209 @@ class ClipOvalPracticeApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: ClipOval)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 ClipOval ]
+1. ClipOval একটি SingleChildRenderObjectWidget।
+2. প্রথম child square image হওয়ায় circular clip তৈরি হয়েছে।
+3. দ্বিতীয় child wide rectangle হওয়ায় oval clip তৈরি হয়েছে।
+4. clipBehavior: Clip.antiAlias edge smooth করে।
+5. BoxFit.cover image-কে child bounds পূর্ণ করার মতো scale/crop করে।
+6. clipper null হলে ClipOval child-এর bounds থেকে inscribed oval derive করে।
 
-📌 ClipOval-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Child widget-কে oval region-এ clip করা।
-   - Oval child size থেকে derive হয়।
-   - Circular clipping সম্ভব (square child)।
-
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - child: Widget - যে widget clip হবে।
-   - clipBehavior: Clip - clipping quality (none, hardEdge, antiAlias, antiAliasWithSaveLayer)।
-   - clipper: CustomClipper<Rect>? - custom oval clipper।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - Oval Clipping
-   - Circular Clipping (square child)
-   - Clip Behavior Control
-   - Custom Clipper Support
-
-4. Child Relationship:
-   - ClipOval একটি SingleChildRenderObjectWidget।
-   - child property থাকে।
-
-5. State Management:
-   - ClipOval একটি StatelessWidget।
-   - Parent rebuild হলে clip পরিবর্তিত হতে পারে।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Clip.antiAlias smooth edges দেয়।
-   - Child size থেকে oval derive হয়।
-   - Circular avatar/image তৈরিতে ব্যবহৃত।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Oval clipping বোঝা।
-   - Circular clipping প্রয়োগ।
-   - Clip behavior নির্বাচন।
-   - Custom clipper ব্যবহার।
 ================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 3. CLIPOVAL – API / CONFIGURATION NOTES
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – CLIPOVAL
 ================================================================================
 
-ClipOval:
-  // এই topic-এর মূল API ও configuration Section 1-এর ব্যবহারের সঙ্গে মিলিয়ে দেখুন।
-  // Clip-related widgets-এর ক্ষেত্রে:
-  // clipper: CustomClipper<T>?
-  // clipBehavior: Clip (Clip.none, Clip.hardEdge, Clip.antiAlias,
-  //              Clip.antiAliasWithSaveLayer)
-  // child: Widget (যেখানে constructor-এ child গ্রহণ করা হয়)
-  // প্রতিটি property-এর null/default behavior সংশ্লিষ্ট constructor অনুযায়ী যাচাই করুন。
-*/
+📌 ClipOval কী?
+   - Child widget-কে oval clipping region-এর মধ্যে সীমাবদ্ধ করে।
+   - এটি SingleChildRenderObjectWidget।
+   - Square child হলে circle, wide/tall child হলে oval তৈরি হয়।
 
-/*
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. clipper default null।
+   2. clipBehavior default Clip.antiAlias।
+   3. child optional।
+   4. clipper type CustomClipper<Rect>; এটি oval-এর bounding Rect নির্ধারণ করে।
+   5. ClipOval child-এর layout size পরিবর্তন করে না; শুধু paint clip করে।
+   6. CircleAvatar circular profile image-এর জন্য higher-level widget।
+   7. Clip.antiAliasWithSaveLayer extra offscreen layer তৈরি করতে পারে।
+
+📌 ClipOval বনাম ClipPath:
+   - ClipOval oval/circle-এর জন্য specialized ও সহজ API।
+   - ClipPath arbitrary Path geometry-এর জন্য।
+
+📌 শেখার লক্ষ্য:
+   - Oval ও circle clipping-এর পার্থক্য বোঝা।
+   - CustomClipper<Rect> ব্যবহার করা।
+   - Image/avatar clipping করা।
+   - Clip behavior ও performance বোঝা।
+
 ================================================================================
-🇧🇩 4. CLIPPING CONFIGURATION – MAIN VALUES
-================================================================================
-
-// Clip:
-  // Clip.none
-  // Clip.hardEdge
-  // Clip.antiAlias
-  // Clip.antiAliasWithSaveLayer
-
-// CustomClipper<T> (যেখানে প্রযোজ্য):
-  // getClip(Size size): clipping geometry তৈরি করে
-  // shouldReclip(covariant oldClipper): পুরোনো clipper-এর সঙ্গে তুলনা করে
-*/
-
-/*
-================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – CLIPOVAL
 ================================================================================
 
-📌 A. Basic ClipOval
-   - Section 1-এর example রান করে clipping boundary পর্যবেক্ষণ করুন।
+📌 Constructor:
 
-📌 B. Clip behavior comparison
-   - Clip.none, Clip.hardEdge এবং Clip.antiAlias তুলনা করুন।
-   - জটিল painting থাকলে Clip.antiAliasWithSaveLayer-এর প্রভাব দেখুন।
+ClipOval({
+  Key? key,
+  CustomClipper<Rect>? clipper,
+  Clip clipBehavior = Clip.antiAlias,
+  Widget? child,
+})
 
-📌 C. Custom geometry
-   - CustomClipper<Path> দিয়ে circle, rounded shape অথবা custom path তৈরি করুন।
-   - Widget-এর size বদলালে clip geometry ঠিক থাকে কি না যাচাই করুন।
+1. key → Key?
+   - Widget identity নির্ধারণ করে।
 
-📌 D. Performance
-   - অপ্রয়োজনীয় clipping এড়িয়ে চলুন।
-   - বড় subtree-তে saveLayer-এর সম্ভাব্য performance cost বিবেচনা করুন।
+2. clipper → CustomClipper<Rect>?
+   - Default null।
+   - Oval-এর bounding rectangle custom করে।
+   - Returned Rect-এর মধ্যে inscribed oval তৈরি হয়।
 
-📌 G. Important Related APIs:
-   - Clip, CustomClipper, ClipPath, ClipRect, ClipRRect, ClipOval, Path, Canvas
+3. clipBehavior → Clip
+   - Default Clip.antiAlias।
+   - Clipping edge behavior নির্ধারণ করে।
 
-📌 H. Practice Tasks:
-   1. চার ধরনের Clip behavior পরীক্ষা করুন।
-   2. Child-এর আকার parent-এর বাইরে নিয়ে clipping পর্যবেক্ষণ করুন।
-   3. CustomClipper দিয়ে বৃত্তাকার clip তৈরি করুন।
-   4. Responsive size-এ clipping geometry ঠিক রাখুন।
-   5. ClipRect ও ClipRRect-এর পার্থক্য লিখুন।
-   6. Anti-aliasing-এর visual difference তুলনা করুন।
-   7. Card/avatar design-এ clipping ব্যবহার করুন।
+4. child → Widget?
+   - Clip হওয়া child subtree।
+
+================================================================================
+🇧🇩 4.1 CLIPOVAL – IMPORTANT PROPERTIES
+================================================================================
+
+1. clipper → CustomClipper<Rect>?
+   - Oval bounds নির্ধারণ করে।
+
+2. clipBehavior → Clip
+   - Clip.none, hardEdge, antiAlias বা antiAliasWithSaveLayer।
+
+3. child → Widget?
+   - Child subtree।
+
+================================================================================
+🇧🇩 4.2 CUSTOMCLIPPER<RECT> – RELATED API
+================================================================================
+
+1. getClip(Size size) → Rect
+   - Child size অনুযায়ী oval-এর bounding Rect তৈরি করে।
+
+2. shouldReclip(covariant CustomClipper<Rect> oldClipper) → bool
+   - নতুন clipper-এর configuration বদলেছে কি না জানায়।
+
+3. getApproximateClipRect(Size size) → Rect
+   - Semantics/accessibility-এর জন্য approximate clip bounds সরবরাহ করে।
+
+📌 ClipOval Rect নেয় এবং ওই Rect-এর মধ্যে inscribed oval তৈরি করে; CustomClipper<Path>
+   এখানে ব্যবহার হয় না।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. ClipRect
+   - Rectangular clipping।
+
+2. ClipRRect
+   - Rounded rectangle clipping।
+
+3. ClipPath
+   - Arbitrary Path clipping।
+
+4. CustomClipper<Rect>
+   - Oval-এর bounding Rect তৈরি করে।
+
+5. CircleAvatar
+   - Circular profile/avatar widget।
+
+6. BorderRadius
+   - Rounded rectangle corner geometry।
+
+7. Path
+   - Arbitrary custom geometry।
+
+8. RenderClipOval
+   - ClipOval-এর RenderObject implementation।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Circular image
+
+ClipOval(
+  child: Image.asset(
+    'assets/images/profile.jpg',
+    width: 120,
+    height: 120,
+    fit: BoxFit.cover,
+  ),
+);
+
+📌 B. Oval container
+
+ClipOval(
+  child: Container(
+    width: 240,
+    height: 120,
+    color: Colors.teal,
+  ),
+);
+
+📌 C. Custom oval bounds
+
+class InsetOvalClipper extends CustomClipper<Rect> {
+  @override
+  Rect getClip(Size size) {
+    return Rect.fromLTWH(
+      20,
+      10,
+      size.width - 40,
+      size.height - 20,
+    );
+  }
+
+  @override
+  bool shouldReclip(covariant InsetOvalClipper oldClipper) => false;
+}
+
+📌 D. Compare with CircleAvatar
+   - ClipOval arbitrary child-কে clip করে।
+   - CircleAvatar avatar background/image/foreground support করে।
+
+📌 E. Clip behavior
+   - Clip.hardEdge, antiAlias ও antiAliasWithSaveLayer compare করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- ClipOval
+- RenderClipOval
+- CustomClipper<Rect>
+- Clip
+- ClipRect
+- ClipRRect
+- ClipPath
+- CircleAvatar
+- Image
+- BoxFit
+- Rect
+- Size
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the circular image example.
+2. Change image width/height to make an oval.
+3. Compare square and non-square child clipping.
+4. Use a custom CustomClipper<Rect>.
+5. Change clipBehavior.
+6. Compare ClipOval with ClipRRect.
+7. Compare ClipOval with CircleAvatar.
+8. Clip a network image and an asset image.
+9. Test different BoxFit values.
+10. Build a responsive avatar list using ClipOval.
+
+================================================================================
 */
