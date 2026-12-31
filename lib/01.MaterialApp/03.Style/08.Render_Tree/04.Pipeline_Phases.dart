@@ -44,7 +44,7 @@ class _PipelinePhasesPageState extends State<PipelinePhasesPage> {
               width: _expanded ? 240 : 120,
               height: _expanded ? 160 : 100,
               decoration: BoxDecoration(
-                color: _expanded ? Colors.teal : Colors.deepPurple,
+                color: _expanded ? Colors.teal : Colors.teal.shade700,
                 borderRadius: BorderRadius.circular(_expanded ? 28 : 8),
               ),
               alignment: Alignment.center,
