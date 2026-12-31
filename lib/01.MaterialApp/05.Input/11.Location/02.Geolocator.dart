@@ -41,7 +41,8 @@ class _GeolocatorPracticePageState extends State<GeolocatorPracticePage> {
 
     if (!mounted) return false;
 
-    if (permission == LocationPermission.denied) {
+    if (permission == LocationPermission.denied ||
+        permission == LocationPermission.unableToDetermine) {
       permission = await Geolocator.requestPermission();
       if (!mounted) return false;
     }
