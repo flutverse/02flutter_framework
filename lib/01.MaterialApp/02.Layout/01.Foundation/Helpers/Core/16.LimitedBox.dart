@@ -14,6 +14,7 @@ class LimitedBoxPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('LimitedBox Practice')),
@@ -27,7 +28,7 @@ class LimitedBoxPracticeApp extends StatelessWidget {
                 child: Container(
                   width: 400,
                   height: 80,
-                  color: Colors.deepPurple,
+                  color: Colors.teal,
                   alignment: Alignment.center,
                   child: const Text(
                     'Limited width',
