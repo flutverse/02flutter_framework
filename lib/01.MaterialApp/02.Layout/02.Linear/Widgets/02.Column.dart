@@ -14,6 +14,7 @@ class ColumnPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('Column Widget Practice')),
@@ -279,7 +280,7 @@ Column(
     Expanded(
       child: Container(
         width: double.infinity,
-        color: Colors.orange,
+        color: Colors.teal,
         child: const Center(child: Text('Bottom')),
       ),
     ),
@@ -301,7 +302,7 @@ Column(
     Container(
       width: double.infinity,
       height: 80,
-      color: Colors.orange,
+      color: Colors.teal,
     ),
   ],
 );
