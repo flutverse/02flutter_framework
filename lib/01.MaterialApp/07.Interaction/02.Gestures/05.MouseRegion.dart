@@ -11,15 +11,15 @@ class RootApp extends StatelessWidget {
     home: Scaffold(
       appBar: AppBar(
         title: const Text('05.MouseRegion Practice'),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: Colors.teal,
         foregroundColor: Colors.white,
       ),
       body: Center(
         child: MouseRegion(
           cursor: SystemMouseCursors.click,
-          onEnter: (event) {},
-          onExit: (event) {},
-          onHover: (event) {},
+          onEnter: (event) => debugPrint('Mouse entered'),
+          onExit: (event) => debugPrint('Mouse exited'),
+          onHover: (event) => debugPrint('Mouse position: ${event.localPosition}'),
           child: const Padding(
             padding: EdgeInsets.all(24),
             child: Text('Hover me'),
