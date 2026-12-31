@@ -27,7 +27,7 @@ class CompositingPracticeApp extends StatelessWidget {
                 width: 240,
                 height: 120,
                 decoration: BoxDecoration(
-                  color: Colors.deepPurple,
+                  color: Colors.teal,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 alignment: Alignment.center,
