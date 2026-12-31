@@ -77,31 +77,26 @@ class AlignmentGeometryPracticeApp extends StatelessWidget {
 🇧🇩 4. CONSTANTS
 ================================================================================
 
-📌 Physical alignment constants:
-   - topLeft
-   - topCenter
-   - topRight
-   - centerLeft
-   - center
-   - centerRight
-   - bottomLeft
-   - bottomCenter
-   - bottomRight
+AlignmentGeometry-এর static constants:
 
-📌 Directional alignment constants:
-   - topStart
-   - topCenter
-   - topEnd
-   - centerStart
-   - center
-   - centerEnd
-   - bottomStart
-   - bottomCenter
-   - bottomEnd
+1. topLeft
+2. topCenter
+3. topRight
+4. centerLeft
+5. center
+6. centerRight
+7. bottomLeft
+8. bottomCenter
+9. bottomRight
+10. topStart
+11. topEnd
+12. centerStart
+13. centerEnd
+14. bottomStart
+15. bottomEnd
 
-📌 Note:
-   - একই নামের topCenter, center ও bottomCenter constants উভয় coordinate family-তে
-     একই visual vertical/horizontal center নির্দেশ করে।
+📌 topCenter, center ও bottomCenter physical ও directional—দুই coordinate
+   family-তেই একই visual position নির্দেশ করে।
 
 ================================================================================
 🇧🇩 5. METHODS
@@ -167,7 +162,7 @@ AlignmentGeometry.lerp(
 4. AlignmentGeometry.directional() ব্যবহার করো।
 5. LTR ও RTL Directionality-তে resolve() পরীক্ষা করো।
 6. AlignmentGeometry.lerp() দিয়ে দুই alignment-এর মাঝের value তৈরি করো।
-7. Alignment ও AlignmentDirectional যোগ করে mixed geometry তৈরি করো।
+7. Alignment ও AlignmentDirectional-এর add() method ব্যবহার করে mixed geometry তৈরি করো।
 8. Align widget-এ AlignmentGeometry variable ব্যবহার করো।
 
 ================================================================================
