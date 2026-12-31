@@ -61,6 +61,7 @@ class DemoRouterDelegate extends RouterDelegate<String>
   @override
   Future<void> setNewRoutePath(String configuration) async {
     _path = configuration == '/details' ? '/details' : '/';
+    notifyListeners();
   }
 
   @override
