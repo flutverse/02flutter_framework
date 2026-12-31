@@ -5,7 +5,9 @@ class TintedButtonApp extends StatelessWidget {
   const TintedButtonApp({super.key});
   @override
   Widget build(BuildContext context) => const CupertinoApp(
-    debugShowCheckedModeBanner: false, home: TintedButtonPage());
+    debugShowCheckedModeBanner: false,
+    theme: const CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
+    home: TintedButtonPage());
 }
 class TintedButtonPage extends StatelessWidget {
   const TintedButtonPage({super.key});
