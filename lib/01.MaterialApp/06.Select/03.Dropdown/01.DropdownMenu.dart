@@ -1,171 +1,113 @@
 // File: 01.DropdownMenu.dart
 import 'package:flutter/material.dart';
-
-void main() => runApp(const RootApp());
-
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const DropdownMenuApp());
+class DropdownMenuApp extends StatelessWidget {
+  const DropdownMenuApp({super.key});
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('01.DropdownMenu Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
+  Widget build(BuildContext context) => const MaterialApp(
+    debugShowCheckedModeBanner: false, home: DropdownMenuPage());
+}
+class DropdownMenuPage extends StatefulWidget {
+  const DropdownMenuPage({super.key});
+  @override
+  State<DropdownMenuPage> createState() => _DropdownMenuPageState();
+}
+class _DropdownMenuPageState extends State<DropdownMenuPage> {
+  String? _selected = 'Dart';
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('DropdownMenu')),
+    body: Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
+      DropdownMenu<String>(
+        initialSelection: _selected,
+        label: const Text('Language'),
+        dropdownMenuEntries: const [
+          DropdownMenuEntry(value: 'Dart', label: 'Dart'),
+          DropdownMenuEntry(value: 'Flutter', label: 'Flutter'),
+          DropdownMenuEntry(value: 'Kotlin', label: 'Kotlin'),
+        ],
+        onSelected: (value) => setState(() => _selected = value),
       ),
-      body: Center(
-        child: DropdownMenu<String>(
-          initialSelection: 'Dart',
-          label: const Text('Language'),
-          dropdownMenuEntries: const [
-            DropdownMenuEntry(value: 'Dart', label: 'Dart'),
-            DropdownMenuEntry(value: 'Flutter', label: 'Flutter'),
-          ],
-          onSelected: (value) {},
-        ),
-      ),
-    ),
+      const SizedBox(height: 16),
+      Text('Selected: ${_selected ?? 'None'}'),
+    ])),
   );
 }
-
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: DropdownMenu<String>)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 DropdownMenu<String> ]
-
-📌 DropdownMenu<String>-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - menu থেকে একটি option নির্বাচন করা।
-2. প্যারামিটার ম্যাপিং:
-   - selection state, callback, value ও accessibility parameter বাস্তব উদাহরণে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: DropdownMenu)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 DropdownMenu ]
-
-📌 DropdownMenu-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - DropdownMenu কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `initialSelection`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `label`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `dropdownMenuEntries`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `value`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onSelected`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - DropdownMenu-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+DropdownMenu দিয়ে Dart, Flutter ও Kotlin থেকে একটি language নির্বাচন করা হয়।
+নির্বাচিত value state-এ রেখে নিচে দেখানো হয়।
 
 ================================================================================
-🇧🇩 3. DROPDOWNMENU – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-
-DropdownMenu:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. initialSelection: এই ফাইলে ব্যবহৃত named argument
-  // 6. label: এই ফাইলে ব্যবহৃত named argument
-  // 7. dropdownMenuEntries: এই ফাইলে ব্যবহৃত named argument
-  // 8. value: এই ফাইলে ব্যবহৃত named argument
-  // 9. onSelected: এই ফাইলে ব্যবহৃত named argument
-  // 10. Widget: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+1. DropdownMenu<T> generic type selection value-এর type নির্ধারণ করে।
+2. initialSelection প্রথম selected value নির্ধারণ করে।
+3. dropdownMenuEntries প্রতিটি option-এর value ও label দেয়।
+4. onSelected নতুন selected value দেয়।
+5. setState() selected value update করে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – DROPDOWNMENU
 ================================================================================
-
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+DropdownMenu হলো Material 3 text-field-like dropdown selection widget।
+ব্যবহারকারী menu open করে একটি entry নির্বাচন করে। এটি controlled input-এর মতো
+parent state update callback দেয়; initialSelection initial value নির্ধারণ করে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE
 ================================================================================
+- initialSelection: T?; initial selected value।
+- dropdownMenuEntries: List<DropdownMenuEntry<T>>; menu options।
+- onSelected: ValueChanged<T?>?; selection callback।
+- label: Widget?; field label।
+- hintText: String?; empty field hint।
+- helperText: String?; supporting text।
+- errorText: String?; error text।
+- enabled: bool; menu enabled state।
+- controller: TextEditingController?; displayed text control।
+- enableFilter: bool; typed text দিয়ে options filter।
+- enableSearch: bool; typed text দিয়ে options search।
+- requestFocusOnTap: bool?; tap-এ focus request।
+- menuHeight: double?; menu max height।
+- expandedInsets: EdgeInsetsGeometry?; field expansion inset।
 
-📌 A. Basic use
-   - `DropdownMenu`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+- DropdownMenuEntry<T>: individual option।
+- DropdownMenuEntry.label: visible label।
+- DropdownMenuEntry.value: selected value।
+- TextEditingController: displayed text control।
+- MenuAnchor: lower-level anchored menu widget।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, initialSelection` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+- enableFilter true করে type-to-filter পরীক্ষা করুন।
+- leadingIcon ও trailingIcon customize করুন।
+- controller দিয়ে displayed text control করুন।
+- disabled entry দিয়ে option disable করুন।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+- DropdownMenu
+- DropdownMenuEntry
+- MenuAnchor
+- MenuItemButton
+- TextEditingController
+- WidgetStateProperty
+- ValueChanged
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
-
-📌 G. Important Related Widgets / APIs:
-   - DropdownMenu, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
-
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে DropdownMenu-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
-
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+1. Department selection menu তৈরি করুন।
+2. initialSelection বাদ দিয়ে শুরু করুন।
+3. enableFilter true করুন।
+4. selected value দিয়ে page content পরিবর্তন করুন।
 ================================================================================
 */
