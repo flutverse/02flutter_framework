@@ -31,29 +31,27 @@ class NestedScrollViewPracticePage extends StatelessWidget {
       child: Scaffold(
         body: NestedScrollView(
           floatHeaderSlivers: true,
-          headerSliverBuilder: (context, innerBoxIsScrolled) {
-            return [
-              SliverOverlapAbsorber(
-                handle: NestedScrollView.sliverOverlapAbsorberHandleFor(context),
-                sliver: SliverAppBar(
-                  pinned: true,
-                  floating: true,
-                  expandedHeight: 180,
-                  forceElevated: innerBoxIsScrolled,
-                  flexibleSpace: const FlexibleSpaceBar(
-                    title: Text('Nested scrolling'),
-                    background: ColoredBox(color: Colors.deepPurple),
-                  ),
-                  bottom: const TabBar(
-                    tabs: [
-                      Tab(text: 'One'),
-                      Tab(text: 'Two'),
-                    ],
-                  ),
+          headerSliverBuilder: (context, innerBoxIsScrolled) => [
+            SliverOverlapAbsorber(
+              handle: NestedScrollView.sliverOverlapAbsorberHandleFor(context),
+              sliver: SliverAppBar(
+                pinned: true,
+                floating: true,
+                expandedHeight: 180,
+                forceElevated: innerBoxIsScrolled,
+                flexibleSpace: const FlexibleSpaceBar(
+                  title: Text('Nested scrolling'),
+                  background: ColoredBox(color: Colors.deepPurple),
+                ),
+                bottom: const TabBar(
+                  tabs: [
+                    Tab(text: 'One'),
+                    Tab(text: 'Two'),
+                  ],
                 ),
               ),
-            ];
-          },
+            ),
+          ],
           body: const TabBarView(
             children: [
               NestedTabList(tabKey: 'first'),
@@ -74,25 +72,23 @@ class NestedTabList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Builder(
-      builder: (context) {
-        return CustomScrollView(
-          key: PageStorageKey<String>(tabKey),
-          slivers: [
-            SliverOverlapInjector(
-              handle: NestedScrollView.sliverOverlapAbsorberHandleFor(context),
-            ),
-            SliverList(
-              delegate: SliverChildBuilderDelegate(
-                (context, index) => ListTile(
-                  leading: CircleAvatar(child: Text('${index + 1}')),
-                  title: Text('$tabKey item ${index + 1}'),
-                ),
-                childCount: 30,
+      builder: (context) => CustomScrollView(
+        key: PageStorageKey<String>(tabKey),
+        slivers: [
+          SliverOverlapInjector(
+            handle: NestedScrollView.sliverOverlapAbsorberHandleFor(context),
+          ),
+          SliverList(
+            delegate: SliverChildBuilderDelegate(
+              (context, index) => ListTile(
+                leading: CircleAvatar(child: Text('${index + 1}')),
+                title: Text('$tabKey item ${index + 1}'),
               ),
+              childCount: 30,
             ),
-          ],
-        );
-      },
+          ),
+        ],
+      ),
     );
   }
 }
@@ -104,11 +100,11 @@ class NestedTabList extends StatelessWidget {
 
 1. DefaultTabController দুটি tab-এর shared TabController সরবরাহ করে।
 2. NestedScrollView outer header slivers ও inner body scrollables coordinate করে।
-3. headerSliverBuilder-এ SliverAppBar এবং TabBar তৈরি করা হয়েছে।
+3. headerSliverBuilder-এ SliverAppBar ও TabBar তৈরি করা হয়েছে।
 4. SliverOverlapAbsorber outer header-এর overlap handle-এ record করে।
 5. body-তে TabBarView দুটি inner CustomScrollView দেখায়।
-6. প্রতিটি inner CustomScrollView-এর শুরুতে SliverOverlapInjector overlap space নেয়।
-7. PageStorageKey প্রতিটি tab-এর inner scroll position আলাদা করে preserve করতে সাহায্য করে।
+6. প্রতিটি inner CustomScrollView-এর প্রথম sliver হলো SliverOverlapInjector।
+7. PageStorageKey প্রতিটি tab-এর scroll position আলাদা করে preserve করতে সাহায্য করে।
 8. floatHeaderSlivers: true inner scroll থেকে ফিরে আসার সময় outer floating header-কে
    আগে respond করতে দেয়।
 
@@ -118,38 +114,37 @@ class NestedTabList extends StatelessWidget {
 
 📌 NestedScrollView-এর কাজ:
    - Outer header slivers এবং inner body scrollables-এর scroll position coordinate করে।
-   - TabBarView-এর প্রতিটি tab-এ আলাদা ListView/CustomScrollView থাকলেও outer
-     SliverAppBar ও inner list এক coherent scroll experience দেয়।
-   - Collapsing SliverAppBar + TabBarView + inner lists হলো সবচেয়ে common use case।
+   - TabBarView-এর প্রতিটি tab-এ আলাদা scrollable থাকলেও outer SliverAppBar ও inner
+     content এক coordinated scroll experience দেয়।
 
 📌 Widget type:
    - NestedScrollView একটি StatefulWidget।
    - এটি outer এবং inner ScrollController coordinate করে।
 
 📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
-   1. headerSliverBuilder required।
-   2. body required; সাধারণত TabBarView বা অন্য scrollable content।
-   3. controller outer scroll position control করে।
-   4. scrollDirection ও reverse outer scroll view-এর জন্য প্রযোজ্য।
+   1. headerSliverBuilder এবং body required।
+   2. controller outer scroll position control করে।
+   3. scrollDirection default Axis.vertical।
+   4. reverse default false।
    5. physics outer scroll view-এ প্রযোজ্য; inner scrollable-এর physics আলাদাভাবে
       configure করতে হতে পারে।
    6. floatHeaderSlivers default false।
    7. clipBehavior default Clip.hardEdge।
    8. hitTestBehavior default HitTestBehavior.opaque।
-   9. scrollBehavior null হলে inherited ScrollBehavior ব্যবহার হয়।
-   10. body-এর inner scrollable-এ explicit controller না দিয়ে inherited
-       PrimaryScrollController ব্যবহার করা উচিত, যদি coordinated scrolling প্রয়োজন হয়।
+   9. restorationId scroll position restoration-এর জন্য ব্যবহৃত হয়।
+   10. scrollBehavior null হলে inherited ScrollBehavior ব্যবহার হয়।
 
 📌 Sliver overlap:
    - Pinned/floating SliverAppBar body-এর inner scroll view-এর উপর overlap করতে পারে।
-   - SliverOverlapAbsorber ও SliverOverlapInjector এই overlap space synchronize করে।
+   - SliverOverlapAbsorber ও SliverOverlapInjector overlap space coordinate করে।
    - Absorber headerSliverBuilder-এর মধ্যে থাকে।
-   - Injector inner body-এর sliver list-এর শুরুতে থাকে।
+   - Injector inner CustomScrollView-এর শুরুতে থাকে।
+   - দুটিকে একই SliverOverlapAbsorberHandle ব্যবহার করতে হয়।
 
 📌 Floating behavior:
    - Outer SliverAppBar floating হলে inner scroll থেকে ফিরে আসার সময় header আগে
      respond করাতে floatHeaderSlivers: true ব্যবহার করো।
-   - NestedScrollView একই সঙ্গে outer floating ও snapping support করে না।
+   - NestedScrollView outer scrollable-এ floating এবং snapping একসঙ্গে support করে না।
    - Outer scrollable-এর stretch behavior support করে না।
 
 📌 শেখার লক্ষ্য:
@@ -184,7 +179,6 @@ NestedScrollView({
    - Widget identity নির্ধারণ করে।
 
 2. controller → ScrollController?
-   - Default null।
    - Outer scroll view-এর scroll position control করে।
 
 3. scrollDirection → Axis
@@ -196,13 +190,12 @@ NestedScrollView({
    - Outer scroll direction reverse করে।
 
 5. physics → ScrollPhysics?
-   - Default null।
    - Outer scroll view-এর scroll behavior নির্ধারণ করে।
    - Inner scrollable-এর physics আলাদাভাবে configure করতে হতে পারে।
 
 6. headerSliverBuilder → NestedScrollViewHeaderSliversBuilder
    - Required।
-   - Inner body-এর আগে থাকা header slivers তৈরি করে।
+   - Inner body-এর আগে header slivers তৈরি করে।
 
 7. body → Widget
    - Required।
@@ -225,9 +218,7 @@ NestedScrollView({
     - Scroll position restoration identifier।
 
 13. scrollBehavior → ScrollBehavior?
-    - Default null।
-    - Outer ও inner scroll behavior configure করতে inherited ScrollBehavior-ও
-      বিবেচনা করতে হয়।
+    - Outer scroll view-এর ScrollBehavior override করে।
 
 ================================================================================
 🇧🇩 4.1 NESTEDSCROLLVIEWHEADERSLIVERSBUILDER – CALLBACK
@@ -291,10 +282,10 @@ NestedScrollView.sliverOverlapAbsorberHandleFor(context)
 ================================================================================
 
 1. outerController → ScrollController
-   - headerSliverBuilder-এর outer scroll view-এর controller।
+   - Header slivers-এর outer scroll view-এর controller।
 
 2. innerController → ScrollController
-   - body-এর inner scrollable-গুলোর coordinated controller।
+   - Body-এর inner scrollable-গুলোর coordinated controller।
 
 📌 NestedScrollViewState পাওয়া যায় GlobalKey<NestedScrollViewState> দিয়ে।
    - Outer/inner controller সরাসরি প্রয়োজন না হলে সাধারণত ব্যবহার করার দরকার নেই।
@@ -307,7 +298,7 @@ NestedScrollView.sliverOverlapAbsorberHandleFor(context)
    - Single scrollable viewport-এ sliver combine করে।
 
 2. SliverAppBar
-   - Expandable, pinned, floating header তৈরি করে।
+   - Expandable, pinned বা floating header তৈরি করে।
 
 3. SliverOverlapAbsorber
    - Header sliver-এর overlap handle-এ record করে।
@@ -325,7 +316,7 @@ NestedScrollView.sliverOverlapAbsorberHandleFor(context)
    - Inner scrollable-এ inherited controller সরবরাহ করে।
 
 8. ScrollController
-   - Outer/inner scroll position control করে।
+   - Scroll position control করে।
 
 ================================================================================
 🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
@@ -343,9 +334,8 @@ NestedScrollView(
   ],
   body: ListView.builder(
     itemCount: 50,
-    itemBuilder: (context, index) {
-      return ListTile(title: Text('Item $index'));
-    },
+    itemBuilder: (context, index) =>
+        ListTile(title: Text('Item $index')),
   ),
 );
 
@@ -370,21 +360,14 @@ NestedScrollView(
 📌 C. Overlap absorber/injector
    - Outer header-এ SliverOverlapAbsorber ব্যবহার করো।
    - Inner CustomScrollView-এর প্রথম sliver হিসেবে SliverOverlapInjector রাখো।
-   - দুটিতে NestedScrollView.sliverOverlapAbsorberHandleFor(context) ব্যবহার করো।
+   - দুটিতে একই NestedScrollView.sliverOverlapAbsorberHandleFor(context) ব্যবহার করো।
 
 📌 D. Tab-specific scroll position
+   - প্রতিটি inner scrollable-এ আলাদা PageStorageKey দাও।
 
-TabBarView(
-  children: const [
-    NestedTabList(tabKey: 'first'),
-    NestedTabList(tabKey: 'second'),
-  ],
-);
-
-📌 E. Keep inner list under the coordinated controller
-   - Inner ListView/CustomScrollView-এ explicit ScrollController দিও না, যদি
-     NestedScrollView-এর coordination ব্যবহার করতে চাও।
-   - প্রয়োজনে PrimaryScrollController-এর inherited controller ব্যবহার করো।
+📌 E. Coordinated inner scrollable
+   - NestedScrollView-এর coordinated scrolling দরকার হলে inner scrollable-এ
+     অপ্রয়োজনীয় explicit ScrollController দিও না।
 
 ================================================================================
 🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
