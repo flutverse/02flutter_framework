@@ -1,175 +1,325 @@
-// File: 03.RenderSliver.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const RenderSliverPracticeApp());
+
+class RenderSliverPracticeApp extends StatelessWidget {
+  const RenderSliverPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('03.RenderSliver Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: RepaintBoundary(
-          child: Container(
-            width: 240,
-            height: 120,
-            color: Colors.deepPurple,
-            child: const Center(
-              child: Text(
-                "Render pipeline",
-                style: TextStyle(color: Colors.white),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        body: CustomScrollView(
+          slivers: [
+            const SliverAppBar(
+              pinned: true,
+              expandedHeight: 160,
+              flexibleSpace: FlexibleSpaceBar(
+                title: Text('RenderSliver Practice'),
+                background: ColoredBox(color: Colors.deepPurple),
               ),
             ),
-          ),
+            const SliverToBoxAdapter(
+              child: Padding(
+                padding: EdgeInsets.all(16),
+                child: Text('Sliver-based scroll layout'),
+              ),
+            ),
+            SliverList(
+              delegate: SliverChildBuilderDelegate(
+                (context, index) => ListTile(
+                  leading: CircleAvatar(child: Text('$index')),
+                  title: Text('Sliver item $index'),
+                ),
+                childCount: 30,
+              ),
+            ),
+          ],
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: RepaintBoundary)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 RepaintBoundary ]
-
-📌 RepaintBoundary-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - Widget, element, render tree ও pipeline-এর visual boundary ধারণা বোঝানো।
-
-2. প্যারামিটার ম্যাপিং:
-   - উদাহরণে বিষয়টির গুরুত্বপূর্ণ constructor বা rendering option-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-   - visual style, painting, layout এবং accessibility-এর সম্পর্ক ব্যাখ্যা করা হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: RenderSliver)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 RenderSliver ]
+1. CustomScrollView একটি viewport তৈরি করে, যা Sliver widgets layout করে।
+2. SliverAppBar একটি header sliver তৈরি করে।
+3. SliverToBoxAdapter একটি normal box widget-কে sliver sequence-এ যুক্ত করে।
+4. SliverList lazy child creation-এর মাধ্যমে list items render করে।
+5. এই widgets-এর নিচে RenderSliver-based render objects কাজ করে।
+6. Viewport প্রতিটি RenderSliver-কে SliverConstraints দেয়।
+7. প্রতিটি RenderSliver layout শেষে SliverGeometry ফেরত দেয়।
 
-📌 RenderSliver-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - RenderSliver কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - RenderSliver-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+📌 Simplified mapping:
+   SliverAppBar         → RenderSliverAppBar
+   SliverToBoxAdapter   → RenderSliverToBoxAdapter
+   SliverList           → RenderSliverList
 
 ================================================================================
-🇧🇩 3. RENDERSLIVER – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – RENDERSLIVER
 ================================================================================
 
-RenderSliver:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. width: এই ফাইলে ব্যবহৃত named argument
-  // 6. height: এই ফাইলে ব্যবহৃত named argument
-  // 7. color: এই ফাইলে ব্যবহৃত named argument
-  // 8. style: এই ফাইলে ব্যবহৃত named argument
-  // 9. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 RenderSliver কী?
+   - RenderObject-এর subclass, যা viewport-based sliver layout protocol implement করে।
+   - Scrollable viewport-এর মধ্যে content কতটা scroll, paint ও cache হবে তা নির্ধারণ করে।
+   - CustomScrollView, NestedScrollView ও অন্যান্য sliver viewport-এ ব্যবহৃত হয়।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Box protocol বনাম Sliver protocol:
+   - RenderBox: BoxConstraints গ্রহণ করে এবং Size ফেরত দেয়।
+   - RenderSliver: SliverConstraints গ্রহণ করে এবং SliverGeometry ফেরত দেয়।
+   - RenderSliver-এর layout output সাধারণ width/height Size নয়; scroll/paint extent data।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – TEXTSTYLE
-================================================================================
+📌 Sliver layout flow:
+   1. Viewport scroll position ও available area হিসাব করে।
+   2. SliverConstraints প্রতিটি sliver-এ পাঠায়।
+   3. RenderSliver performLayout() চালায়।
+   4. RenderSliver geometry সেট করে।
+   5. Viewport geometry ব্যবহার করে scroll extent, paint ও cache area হিসাব করে।
 
-TextStyle:
-  // এই ফাইলে শনাক্ত companion/configuration type: TextStyle
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - RenderSliver ও RenderBox-এর পার্থক্য বোঝা।
+   - SliverConstraints-এর role বোঝা।
+   - SliverGeometry-এর গুরুত্বপূর্ণ values বোঝা।
+   - Sliver viewport-এর সঙ্গে RenderSliver-এর coordination বোঝা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – RENDERSLIVER
 ================================================================================
 
-📌 A. Basic use
-   - `RenderSliver`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 RenderSliver:
+   - Abstract RenderObject subclass।
+   - সাধারণত SliverRenderObjectWidget-এর মাধ্যমে তৈরি হয়।
+   - নিজে direct instantiate করা যায় না।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, width` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+📌 Important properties:
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. constraints → SliverConstraints
+   - Viewport থেকে পাওয়া current sliver constraints।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. geometry → SliverGeometry?
+   - performLayout() শেষে sliver-এর layout result।
+   - Layout-এর আগে null থাকতে পারে।
 
-📌 G. Important Related Widgets / APIs:
-   - RenderSliver, TextStyle, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. parentData → ParentData?
+   - Parent viewport/sliver-এর জন্য child-specific metadata।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে RenderSliver-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+4. centerOffsetAdjustment → double
+   - Center-based viewport layout-এ sliver-এর center adjustment।
+
+================================================================================
+🇧🇩 4.1 SLIVERCONSTRAINTS – IMPORTANT PROPERTIES
+================================================================================
+
+1. axisDirection → AxisDirection
+   - Main scroll axis-এর direction।
+
+2. growthDirection → GrowthDirection
+   - Sliver-এর growth direction।
+
+3. userScrollDirection → ScrollDirection
+   - User কোন দিকে scroll করছে।
+
+4. scrollOffset → double
+   - Sliver-এর start থেকে current scroll offset।
+
+5. precedingScrollExtent → double
+   - আগের sliver-গুলোর মোট scroll extent।
+
+6. overlap → double
+   - আগের sliver-এর paint overlap amount।
+
+7. remainingPaintExtent → double
+   - Viewport-এ paint করার জন্য বাকি extent।
+
+8. crossAxisExtent → double
+   - Cross-axis available extent।
+
+9. crossAxisDirection → AxisDirection
+   - Cross-axis direction।
+
+10. viewportMainAxisExtent → double
+    - Viewport-এর main-axis extent।
+
+11. remainingCacheExtent → double
+    - Cache/layout-এর জন্য available remaining extent।
+
+12. cacheOrigin → double
+    - Cache region-এর scroll offset origin।
+
+================================================================================
+🇧🇩 4.2 SLIVERGEOMETRY – IMPORTANT PROPERTIES
+================================================================================
+
+1. scrollExtent → double
+   - Sliver-এর total scroll extent।
+
+2. paintExtent → double
+   - Current viewport-এ কতটা paint হবে।
+
+3. layoutExtent → double
+   - পরবর্তী sliver-এর layout position নির্ধারণে কতটা extent consume হবে।
+
+4. maxPaintExtent → double
+   - Sliver-এর maximum paint extent।
+
+5. maxScrollObstructionExtent → double
+   - Pinned sliver viewport-এর কতটা obstruct করতে পারে।
+
+6. hitTestExtent → double
+   - Hit testing-এর জন্য extent।
+
+7. cacheExtent → double
+   - Cache region-এ কতটা extent রাখা হবে।
+
+8. scrollOffsetCorrection → double?
+   - Viewport-কে scroll offset correction করতে বলে।
+
+9. hasVisualOverflow → bool
+   - Sliver-এর visual content paint bounds-এর বাইরে যেতে পারে কি না।
+
+10. visible → bool
+    - Sliver visible কি না।
+
+================================================================================
+🇧🇩 4.3 RENDERSLIVER – IMPORTANT METHODS
+================================================================================
+
+1. performLayout() → void
+   - SliverConstraints ব্যবহার করে layout হিসাব করে।
+   - geometry property সেট করে।
+
+2. paint(PaintingContext context, Offset offset) → void
+   - Sliver-এর visual content paint করে।
+
+3. hitTest(
+     SliverHitTestResult result, {
+       required double mainAxisPosition,
+       required double crossAxisPosition,
+     }
+   ) → bool
+   - Sliver coordinate-এ pointer hit test করে।
+
+4. hitTestChildren(
+     SliverHitTestResult result, {
+       required double mainAxisPosition,
+       required double crossAxisPosition,
+   }) → bool
+   - Child sliver/render objects-এর hit test করে।
+
+5. applyPaintTransform(
+     RenderObject child,
+     Matrix4 transform,
+   ) → void
+   - Child-এর paint transform apply করে।
+
+6. childMainAxisPosition(RenderObject child) → double
+   - Main axis-এ child-এর position নির্ধারণ করে।
+
+7. childCrossAxisPosition(RenderObject child) → double
+   - Cross axis-এ child-এর position নির্ধারণ করে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. RenderObject
+   - RenderSliver-এর base class।
+
+2. RenderBox
+   - Box layout protocol implement করে।
+
+3. SliverConstraints
+   - Viewport থেকে sliver-এ পাঠানো layout input।
+
+4. SliverGeometry
+   - RenderSliver-এর layout output।
+
+5. SliverMultiBoxAdaptorParentData
+   - Multi-box sliver-এর child layout metadata।
+
+6. RenderSliverList
+   - Lazy linear list layout করে।
+
+7. RenderSliverGrid
+   - Lazy grid layout করে।
+
+8. RenderSliverToBoxAdapter
+   - Single RenderBox-কে sliver হিসেবে host করে।
+
+9. RenderViewport
+   - Sliver layout ও scroll position coordinate করে।
+
+10. CustomScrollView
+    - Sliver widgets-এর viewport তৈরি করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Observe sliver constraints
+   - Custom RenderSliver-এর performLayout()-এ constraints values inspect করো।
+   - scrollOffset, remainingPaintExtent ও crossAxisExtent observe করো।
+
+📌 B. Observe sliver geometry
+   - geometry.scrollExtent ও geometry.paintExtent-এর পার্থক্য বোঝো।
+   - Pinned SliverAppBar-এর maxScrollObstructionExtent observe করো।
+
+📌 C. Box-to-sliver adapter
+   - SliverToBoxAdapter একটি RenderBox child-কে sliver viewport-এ যুক্ত করে।
+
+📌 D. Sliver list/grid
+   - RenderSliverList ও RenderSliverGrid lazy child creation করে।
+   - Viewport-এর বাইরে থাকা child সবসময় তৈরি/paint হয় না।
+
+📌 E. Custom sliver
+   - RenderSliver subclass তৈরি করে performLayout() implement করতে হয়।
+   - geometry valid না হলে viewport layout/scroll behavior ভুল হতে পারে।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- RenderSliver
+- RenderObject
+- RenderBox
+- SliverConstraints
+- SliverGeometry
+- SliverHitTestResult
+- RenderViewport
+- RenderSliverList
+- RenderSliverGrid
+- RenderSliverToBoxAdapter
+- SliverAppBar
+- SliverList
+- SliverGrid
+- CustomScrollView
+- SliverMultiBoxAdaptorParentData
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and inspect its sliver render objects.
+2. Compare RenderSliver and RenderBox.
+3. Read SliverConstraints.scrollOffset.
+4. Compare remainingPaintExtent and remainingCacheExtent.
+5. Read SliverGeometry.scrollExtent and paintExtent.
+6. Inspect a pinned SliverAppBar geometry.
+7. Compare RenderSliverList and RenderSliverGrid.
+8. Explain how SliverToBoxAdapter bridges box and sliver protocols.
+9. Create a simple custom RenderSliver and set valid geometry.
+10. Inspect sliver layout using Flutter DevTools.
 
 ================================================================================
 */
