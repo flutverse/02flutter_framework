@@ -1,264 +1,314 @@
-// File: 01.Gradient.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const GradientPracticeApp());
+
+class GradientPracticeApp extends StatelessWidget {
+  const GradientPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('01.Gradient Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Container(
-          width: 260,
-          height: 160,
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [Colors.deepPurple, Colors.orange],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Gradient Practice')),
+        body: Center(
+          child: Container(
+            width: 280,
+            height: 180,
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                colors: [
+                  Colors.deepPurple,
+                  Colors.purple,
+                  Colors.orange,
+                ],
+                stops: [0.0, 0.55, 1.0],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
             ),
-          ),
-          child: const Center(
-            child: Text(
-              "Gradient",
-              style: TextStyle(color: Colors.white, fontSize: 24),
+            child: const Center(
+              child: Text(
+                'Gradient',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
             ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 Section 2: লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget Focused Explanation)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ Container decoration: gradient
 
-📌 Gradient-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য: Linear, radial ও sweep gradient দিয়ে smooth color transition তৈরি করা।
-   - Linear: একটি দিক থেকে অন্যটি দিকে রঙের ধীরে ধীরে ভরতর (smooth) ভরতর (smooth) রঙ বদলেয় (color transition)
-   - Radial: কেন্দ্র থেকে বাহিরে রঙ বদলেয় (center to edge)
-   - Sweep: কুচি থেকে শুরু করে ঘুরে বাজে রঙ বদলেয় (clockwise/counterclockwise)
+1. Gradient হলো LinearGradient, RadialGradient ও SweepGradient-এর common abstract API।
+2. BoxDecoration.gradient একটি Gradient object গ্রহণ করে।
+3. colors list gradient-এর color stops নির্ধারণ করে।
+4. stops list প্রতিটি color কোথায় থাকবে তা 0.0–1.0 range-এ নির্ধারণ করে।
+5. begin ও end LinearGradient-এর direction নির্ধারণ করে।
+6. Gradient নিজে Widget নয়; এটি Shader তৈরির painting configuration।
 
-2. প্যারামিটার ম্যাপিং:
-   - colors: রঙের তালিকা (List<Color>), মাঝখানে ২-৪ রঙের জন্য সাধারণ
-   - begin: শুরু অবস্থান (Alignment, Rect)
-   - end: শেষ অবস্থান (Alignment, Rect)
-   - spreadFactor: প্রস্পর ফ্যাক্টর (যদি negative, gradient start/end দিকের বিপরীত হয়)
-   - transform: রঙের রূপান্তর (নিম্নে নিম্নে, ঘুরানো, স্কেলিং) — শুধুমাত্র LinearGradient-তে
 ================================================================================
-*/
+🇧🇩 3. LEARNING TOPIC – GRADIENT
+================================================================================
 
-/*
+📌 Gradient কী?
+   - একাধিক color-এর মধ্যে continuous transition তৈরি করে।
+   - এটি abstract painting class; LinearGradient, RadialGradient ও SweepGradient implement করে।
+   - BoxDecoration, ShapeDecoration, ShaderMask ও custom painting-এ ব্যবহার হয়।
+
+📌 Gradient types:
+   1. LinearGradient: একটি straight direction বরাবর color transition।
+   2. RadialGradient: একটি center/focal point থেকে outward transition।
+   3. SweepGradient: একটি center-এর চারপাশে angular transition।
+
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. colors-এ কমপক্ষে দুইটি Color থাকতে হবে।
+   2. stops null হলে colors সমান interval-এ distribute হয়।
+   3. stops দিলে colors-এর সংখ্যার সঙ্গে stops-এর সংখ্যা match করতে হবে।
+   4. stops 0.0 থেকে 1.0 range-এ এবং ascending order-এ থাকবে।
+   5. transform পুরো Canvas নয়, শুধু gradient shader transform করে।
+   6. createShader(Rect) নির্দিষ্ট area-এর জন্য Shader তৈরি করে।
+   7. tileMode subclass constructor-এ configure হয়; Gradient base class-এ নয়।
+   8. TextDirection-dependent AlignmentDirectional ব্যবহার করলে createShader-এ
+      TextDirection দিতে হবে।
+
+📌 শেখার লক্ষ্য:
+   - Gradient base class-এর common API বোঝা।
+   - colors ও stops configure করা।
+   - Linear/Radial/Sweep gradient-এর পার্থক্য বোঝা।
+   - Shader ও GradientTransform-এর ভূমিকা বোঝা।
+
 ================================================================================
-Section 3: LinearGradient – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4. MAIN API REFERENCE – GRADIENT
 ================================================================================
-LinearGradient({
-  List<Color> colors = const [Colors.blue, Colors.red],
-  AlignmentGeometry? begin = Alignment.topLeft,
-  AlignmentGeometry? end = Alignment.bottomRight,
-  double spreadFactor = 0.0,
-  Matrix4? transform,  // only for LinearGradient
+
+📌 Abstract constructor:
+
+const Gradient({
+  required List<Color> colors,
+  List<double>? stops,
+  GradientTransform? transform,
 })
-- colors: রঙের তালিকা, ২-৪ টি রঙের জন্য সাধারণ (3-4 টি রঙের জন্য গুণমানের জন্য)
-- begin/end: শুরু ও শেষ অবস্থান, ডিফল্টে topLeft থেকে bottomRight
-- spreadFactor: 0.0 = no spread, 1.0 = full spread, -1.0 = reversed spread
-- transform: মৌলিক-মৌলিক রূপান্তর (যায় য়ে য়ে য়ে বদলেয়)
-================================================================================
-*/
 
-/*
-================================================================================
-Section 4: RadialGradient – ALL PROPERTIES WITH DEFAULT VALUES
-================================================================================
-RadialGradient({
-  List<Color> colors = const [Colors.blue, Colors.red],
-  AlignmentGeometry? center = Alignment.center,
-  double radius = 1.0,  // 0.0 = center only, 1.0 = full container, >1.0 = outside
-  Matrix4? transform,   // only for RadialGradient
-})
-- center: রঙের কেন্দ্র অবস্থান (center, topLeft, etc.)
-- radius: কেন্দ্র থেকে বাহিরে রঙ বদলেয়ের দূরত্ব (0.0 = center only, 1.0 = full container)
-- transform: রঙের রূপান্তর (রেডিয়াল-রাঙিক, ত্রিকোণমাত্রিক) — রেডিয়াল-রাঙিকে মৌলিক-মৌলিক রূপান্তরও ব্যবহার করা যায়
-================================================================================
-*/
+1. colors → List<Color>
+   - Required।
+   - কমপক্ষে দুইটি color থাকতে হবে।
+   - Gradient transition-এর color sequence।
 
-/*
-================================================================================
-Section 5: SweepGradient – ALL PROPERTIES WITH DEFAULT VALUES
-================================================================================
-SweepGradient({
-  List<Color> colors = const [Colors.blue, Colors.red],
-  AlignmentGeometry? startAngle = Alignment.top,
-  AlignmentGeometry? endAngle = Alignment.top,
-  bool clockwise = true,  // শুরু থেকে শেষ পর্যন্ত ঘুরানো (clockwise = true, counterclockwise = false)
-})
-- startAngle/endAngle: শুরু ও শেষ অবস্থান (AngleGeometry, যেমন top, right, bottom, left, topLeft, etc.)
-- clockwise: শুরু থেকে শেষ পর্যন্ত ঘুরানো (true = top থেকে শুরু করে ঘুরে বাজে, false = বিপরীত)
-- startAngle ও endAngle একই হতে পারে (এই ক্ষেত্রে 360° ঘুরানো) — কিন্তু colors-তে ২টি রঙের মধ্যে ১টি রঙের বেশি হতে পারে না
-================================================================================
-*/
+2. stops → List<double>?
+   - Default null।
+   - প্রতিটি color-এর normalized position।
+   - values 0.0–1.0 range-এ ascending order-এ থাকবে।
+   - List length colors-এর সমান হতে হবে।
 
-/*
-================================================================================
-Section 5: EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-🔗 Related Widgets: Container, LinearGradient, RadialGradient, SweepGradient, ShaderMask, ColorFiltered, GradientMask
-📝 Practice Tasks:
-1. LinearGradient-এ begin: Alignment.top, end: Alignment.bottom, colors: [Colors.red, Colors.yellow, Colors.green] ব্যবহার করুন।
-2. RadialGradient-এ center: Alignment.bottomRight, radius: 0.8, colors: [Colors.purple, Colors.orange] সেট করুন।
-3. SweepGradient-এ startAngle: Alignment.topLeft, endAngle: Alignment.bottomRight, clockwise: false ব্যবহার করুন।
-💡 Snippet:
-```dart
-Container(decoration: BoxDecoration(
-  gradient: const LinearGradient(
-    colors: [Colors.red, Colors.yellow, Colors.green],
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-  ),
-))
-```
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Gradient)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Gradient ]
-
-📌 Gradient-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Gradient কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `decoration`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `gradient`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `colors`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `begin`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `end`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Gradient-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+3. transform → GradientTransform?
+   - Default null।
+   - Gradient shader-এ transformation apply করে।
+   - Canvas বা পুরো widget geometry transform করে না।
 
 ================================================================================
-🇧🇩 3. GRADIENT – API / CONFIGURATION REFERENCE
+🇧🇩 4.1 GRADIENT – PROPERTIES
 ================================================================================
 
-Gradient:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. width: এই ফাইলে ব্যবহৃত named argument
-  // 6. height: এই ফাইলে ব্যবহৃত named argument
-  // 7. decoration: এই ফাইলে ব্যবহৃত named argument
-  // 8. gradient: এই ফাইলে ব্যবহৃত named argument
-  // 9. colors: এই ফাইলে ব্যবহৃত named argument
-  // 10. begin: এই ফাইলে ব্যবহৃত named argument
-  // 11. end: এই ফাইলে ব্যবহৃত named argument
-  // 12. style: এই ফাইলে ব্যবহৃত named argument
-  // 13. color: এই ফাইলে ব্যবহৃত named argument
-  // 14. fontSize: এই ফাইলে ব্যবহৃত named argument
+1. colors → List<Color>
+   - Gradient-এর color sequence।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+2. stops → List<double>?
+   - Color stop position list।
+
+3. transform → GradientTransform?
+   - Shader transformation configuration।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – BOXDECORATION
+🇧🇩 4.2 GRADIENT – METHODS
 ================================================================================
 
-BoxDecoration:
-  // এই ফাইলে শনাক্ত companion/configuration type: BoxDecoration
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+1. createShader(
+     Rect rect, {
+       TextDirection? textDirection,
+     }
+   ) → Shader
+   - নির্দিষ্ট Rect fill করার জন্য Shader তৈরি করে।
+   - Direction-dependent gradient হলে TextDirection দিতে হবে।
+
+2. scale(double factor) → Gradient
+   - Gradient properties scale করে।
+   - factor 0.0 হলে gradient invisible/transparent variant হয়।
+
+3. withOpacity(double opacity) → Gradient
+   - Gradient-এর সব color-এর opacity নির্দিষ্ট value-তে পরিবর্তন করে।
+
+4. fromColor(Color color) → Gradient
+   - Gradient-এর সব color replace করে uniform-color gradient তৈরি করে।
+
+5. lerpFrom(Gradient? a, double t) → Gradient?
+   - অন্য Gradient থেকে current Gradient-এ interpolate করে।
+
+6. lerpTo(Gradient? b, double t) → Gradient?
+   - Current Gradient থেকে অন্য Gradient-এ interpolate করে।
+
+7. Gradient.lerp(Gradient? a, Gradient? b, double t) → Gradient?
+   - দুইটি Gradient-এর মধ্যে linear interpolation করে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.3 GRADIENTTRANSFORM – RELATED API
 ================================================================================
 
-📌 A. Basic use
-   - `Gradient`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 GradientTransform abstract class:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, width` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+abstract class GradientTransform {
+  const GradientTransform();
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+  Matrix4? transform(
+    Rect bounds, {
+    TextDirection? textDirection,
+  });
+}
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+1. transform()
+   - Gradient shader-এর জন্য Matrix4 transformation ফেরত দেয়।
+   - bounds ও optional TextDirection-এর উপর নির্ভর করতে পারে।
 
-📌 G. Important Related Widgets / APIs:
-   - Gradient, BoxDecoration, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+📌 GradientRotation(double radians)
+   - নির্দিষ্ট radians angle-এ gradient rotate করে।
+   - এটি GradientTransform-এর concrete implementation।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Gradient-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. LinearGradient
+   - Straight line বরাবর gradient তৈরি করে।
+
+2. RadialGradient
+   - Center থেকে outward gradient তৈরি করে।
+
+3. SweepGradient
+   - Center-এর চারপাশে angular gradient তৈরি করে।
+
+4. GradientTransform
+   - Gradient shader transform করার base class।
+
+5. GradientRotation
+   - Gradient rotate করে।
+
+6. Shader
+   - Canvas painting-এর color source।
+
+7. TileMode
+   - Gradient bounds-এর বাইরে shader কীভাবে repeat করবে তা নির্ধারণ করে।
+
+8. BoxDecoration
+   - gradient property-তে Gradient গ্রহণ করে।
+
+9. ShapeDecoration
+   - Shape-এর মধ্যে gradient paint করে।
+
+10. ShaderMask
+    - Child-এর উপর shader mask apply করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Color stops
+
+const LinearGradient(
+  colors: [Colors.red, Colors.yellow, Colors.green],
+  stops: [0.0, 0.4, 1.0],
+);
+
+📌 B. Gradient rotation
+
+const LinearGradient(
+  colors: [Colors.teal, Colors.deepPurple],
+  transform: GradientRotation(0.785398),
+);
+
+📌 C. Radial gradient
+
+const RadialGradient(
+  colors: [Colors.orange, Colors.deepPurple],
+  center: Alignment.center,
+  radius: 0.8,
+);
+
+📌 D. Sweep gradient
+
+const SweepGradient(
+  colors: [Colors.red, Colors.yellow, Colors.green, Colors.red],
+  startAngle: 0,
+  endAngle: 6.283185,
+);
+
+📌 E. Change opacity
+
+final faded = const LinearGradient(
+  colors: [Colors.teal, Colors.deepPurple],
+).withOpacity(0.4);
+
+📌 F. Replace all colors
+
+final uniform = const LinearGradient(
+  colors: [Colors.teal, Colors.deepPurple],
+).fromColor(Colors.orange);
+
+📌 G. Interpolate gradients
+
+final middle = Gradient.lerp(
+  const LinearGradient(colors: [Colors.teal, Colors.green]),
+  const RadialGradient(colors: [Colors.orange, Colors.deepPurple]),
+  0.5,
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Gradient
+- LinearGradient
+- RadialGradient
+- SweepGradient
+- GradientTransform
+- GradientRotation
+- Shader
+- TileMode
+- BoxDecoration
+- ShapeDecoration
+- ShaderMask
+- Color
+- Rect
+- Matrix4
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a LinearGradient with two colors.
+2. Add a third color and custom stops.
+3. Compare top-to-bottom and diagonal gradients.
+4. Create a RadialGradient with a custom center and radius.
+5. Create a SweepGradient with custom startAngle and endAngle.
+6. Rotate a gradient using GradientRotation.
+7. Change gradient opacity using withOpacity().
+8. Replace gradient colors using fromColor().
+9. Interpolate two gradients using Gradient.lerp().
+10. Use a gradient in BoxDecoration, ShapeDecoration and ShaderMask.
 
 ================================================================================
 */
