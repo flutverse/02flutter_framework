@@ -23,19 +23,21 @@ class SliverAppBarPracticeApp extends StatelessWidget {
               floating: true,
               snap: true,
               expandedHeight: 220,
-              backgroundColor: Colors.deepPurple,
+              backgroundColor: Colors.teal,
               foregroundColor: Colors.white,
               title: const Text('SliverAppBar Practice'),
               actions: [
                 IconButton(
-                  onPressed: () {},
+                  onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Search action selected')),
+                  ),
                   icon: const Icon(Icons.search),
                 ),
               ],
               flexibleSpace: FlexibleSpaceBar(
                 title: const Text('Flexible space'),
                 background: Container(
-                  color: Colors.deepPurple.shade300,
+                  color: Colors.teal.shade300,
                   alignment: Alignment.center,
                   child: const Icon(
                     Icons.layers,
