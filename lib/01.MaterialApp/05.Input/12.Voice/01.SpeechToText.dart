@@ -229,7 +229,7 @@ SpeechToText()
 1. initialize({
      SpeechErrorListener? onError,
      SpeechStatusListener? onStatus,
-     bool debugLogging = false,
+     dynamic debugLogging = false,
      Duration finalTimeout = defaultFinalTimeout,
      List<SpeechConfigOption>? options,
    }) → Future<bool>
@@ -243,7 +243,7 @@ SpeechToText()
      SpeechSoundLevelChange? onSoundLevelChange,
      SpeechListenOptions? listenOptions,
      ...
-   }) → Future<void>
+   }) → Future
 
    - Recognition session start করে।
    - onResult recognized text দেয়।
@@ -254,7 +254,10 @@ SpeechToText()
 4. cancel() → Future<void>
    - Current session cancel করে; result discard হতে পারে।
 
-5. locales() → Future<List<LocaleName>>
+5. changePauseFor(Duration pauseFor) → void
+   - Active listening session-এর pause timeout update করে।
+
+6. locales() → Future<List<LocaleName>>
    - Installed recognition locales দেয়।
 
 6. systemLocale() → Future<LocaleName?>
@@ -272,24 +275,36 @@ SpeechToText()
 10. isNotListening → bool
     - Currently listening নয় কি না।
 
-11. lastError → SpeechRecognitionError?
+11. hasError → bool
+    - Last operation-এ error হয়েছে কি না।
+
+12. hasRecognized → bool
+    - Current listen session-এ words recognized হয়েছে কি না।
+
+13. lastError → SpeechRecognitionError?
     - Last recognition error।
 
-12. lastStatus → String
+14. lastStatus → String
     - Last recognition status।
+
+15. lastRecognizedWords → String
+    - Last recognized text।
+
+16. lastSoundLevel → double
+    - Last microphone sound level।
 
 ================================================================================
 🇧🇩 4.1 SPEECHLISTENOPTIONS – SESSION CONFIGURATION
 ================================================================================
 
 SpeechListenOptions({
-  bool cancelOnError = false,
-  bool partialResults = true,
-  bool onDevice = false,
+  dynamic cancelOnError = false,
+  dynamic partialResults = true,
+  dynamic onDevice = false,
   ListenMode listenMode = ListenMode.confirmation,
-  int sampleRate = 0,
-  bool autoPunctuation = false,
-  bool enableHapticFeedback = false,
+  dynamic sampleRate = 0,
+  dynamic autoPunctuation = false,
+  dynamic enableHapticFeedback = false,
   Duration? pauseFor,
   Duration? listenFor,
   String? localeId,
@@ -345,11 +360,8 @@ SpeechListenOptions({
 3. ListenMode.search
    - Search terms/phrases।
 
-4. ListenMode.navigation
-   - Navigation-related phrases।
-
-5. ListenMode.precise
-   - More precise recognition mode, যেখানে supported।
+4. ListenMode.deviceDefault
+   - Device default recognition intent।
 
 ================================================================================
 🇧🇩 4.3 SPEECHRECOGNITIONRESULT – IMPORTANT PROPERTIES
