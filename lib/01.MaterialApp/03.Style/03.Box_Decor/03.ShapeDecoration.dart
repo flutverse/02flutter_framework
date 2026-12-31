@@ -1,232 +1,338 @@
-// File: 03.ShapeDecoration.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const ShapeDecorationPracticeApp());
+
+class ShapeDecorationPracticeApp extends StatelessWidget {
+  const ShapeDecorationPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('03.ShapeDecoration Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: Colors.deepPurple.shade100,
-            borderRadius: BorderRadius.circular(20),
-            boxShadow: const [
-              BoxShadow(
-                color: Colors.black26,
-                blurRadius: 10,
-                offset: Offset(2, 4),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('ShapeDecoration Practice')),
+        body: Center(
+          child: DecoratedBox(
+            decoration: ShapeDecoration(
+              color: Colors.deepPurple.shade100,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+                side: const BorderSide(
+                  color: Colors.deepPurple,
+                  width: 2,
+                ),
               ),
-            ],
-          ),
-          position: DecorationPosition.background,
-          child: const Padding(
-            padding: EdgeInsets.all(32),
-            child: Text('ShapeDecoration'),
+              shadows: const [
+                BoxShadow(
+                  color: Colors.black26,
+                  blurRadius: 10,
+                  offset: Offset(2, 4),
+                ),
+              ],
+            ),
+            child: const Padding(
+              padding: EdgeInsets.all(32),
+              child: Text('ShapeDecoration'),
+            ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 Section 2: লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget Focused Explanation)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 DecoratedBox ]
 
-📌 ShapeDecoration-এর মূল কাজ ও ভূমিকা (Purpose of ShapeDecoration):
-1. উদ্দেশ্য (Purpose):
-   - যেকোনো ShapeBorder (RoundedRectangleBorder, CircleBorder, StadiumBorder, BeveledRectangleBorder, ContinuousRectangleBorder) দিয়ে বক্স সাজানো।
-   - Custom Shape Border তৈরি করে বক্সের আকার পরিবর্তন করা।
+1. ShapeDecoration arbitrary ShapeBorder দিয়ে decoration-এর outline নির্ধারণ করে।
+2. RoundedRectangleBorder rounded corner ও side border configure করে।
+3. color shape-এর ভেতরে background fill করে।
+4. shadows shape-এর পেছনে shadow paint করে।
+5. DecoratedBox ShapeDecoration render করে।
+6. Padding child text-কে shape border থেকে দূরে রাখে।
 
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - shape: ShapeBorder অবজেক্ট (বক্সের আকার ও বর্ডার)।
-   - color: বক্সের রঙ।
-   - shadows: লিস্ট অফ শ্যাডো (List<Shadow>)।
-   - image: DecorationImage অবজেক্ট।
 ================================================================================
-*/
+🇧🇩 3. LEARNING TOPIC – SHAPEDECORATION
+================================================================================
 
-/*
-================================================================================
-Section 3: ShapeDecoration – ALL PROPERTIES WITH DEFAULT VALUES
-================================================================================
-- color: Color? = null  (values: any Color or null)
-- shape: ShapeBorder? = null  (values: any ShapeBorder or null)
-- shadows: List<Shadow>? = null  (values: list of Shadow or null)
-- image: DecorationImage? = null  (values: any DecorationImage or null)
-- isComplex: bool = false  (values: true, false)
-================================================================================
-*/
+📌 ShapeDecoration কী?
+   - Arbitrary ShapeBorder-এর উপর color, gradient, image ও shadow paint করে।
+   - এটি Decoration-এর concrete implementation।
+   - BoxDecoration-এর মতো শুধু rectangular/circular box-এর মধ্যে সীমাবদ্ধ নয়;
+     ShapeBorder-এর যেকোনো supported outline ব্যবহার করা যায়।
 
-/*
-================================================================================
-Section 4: DecoratedBox – ALL MAIN PROPERTIES WITH DEFAULT VALUES
-================================================================================
-- decoration: Decoration = const BoxDecoration()  (values: any Decoration)
-- decorationPosition: DecorationPosition = DecorationPosition.background  (values: background, foreground)
-- child: Widget? = null  (values: any Widget or null)
-================================================================================
-*/
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. shape required।
+   2. color ও gradient একসঙ্গে non-null হতে পারে না।
+   3. image shape-এর outline-এর মধ্যে paint হয়।
+   4. shadows হলো List<BoxShadow>।
+   5. shape-এর padding decoration content inset নির্ধারণে সাহায্য করে।
+   6. ShapeDecoration shape outline paint করে; child widget-কে automatically clip করে না।
+   7. Child clipping দরকার হলে ClipPath/ClipRRect বা উপযুক্ত clipping widget ব্যবহার করো।
 
-/*
+📌 ShapeBorder examples:
+   - RoundedRectangleBorder
+   - CircleBorder
+   - StadiumBorder
+   - BeveledRectangleBorder
+   - ContinuousRectangleBorder
+   - StarBorder
+   - Border
+
+📌 শেখার লক্ষ্য:
+   - ShapeBorder-এর মাধ্যমে custom outline তৈরি করা।
+   - ShapeDecoration-এর fill/image/shadow configure করা।
+   - BoxDecoration ও ShapeDecoration-এর পার্থক্য বোঝা।
+
 ================================================================================
-Section 5: EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – SHAPEDECORATION
 ================================================================================
-🔗 Related Widgets: DecoratedBox, BoxDecoration, Border, BorderRadius, CircleBorder, StadiumBorder, BeveledRectangleBorder, ContinuousRectangleBorder
-📝 Practice Tasks:
-1. RoundedRectangleBorder(shape: ShapeDecoration) দিয়ে বক্সের কোণা ব dedicó করুন।
-2. CircleBorder(shape:) দিয়ে বক্সকে বৃত্তাকার করুন।
-3. shadows: [Shadow(color: Colors.black38, blurRadius: 6)] দিয়ে শ্যাডো যোগ করুন।
-💡 Snippet:
-```dart
+
+📌 A. ShapeDecoration constructor
+
+const ShapeDecoration({
+  Color? color,
+  DecorationImage? image,
+  Gradient? gradient,
+  List<BoxShadow>? shadows,
+  required ShapeBorder shape,
+})
+
+1. color → Color?
+   - Shape-এর background fill color।
+   - gradient non-null হলে color null হতে হবে।
+
+2. image → DecorationImage?
+   - Shape-এর ভিতরে background image paint করে।
+   - Image shape outline অনুযায়ী clip হয়।
+
+3. gradient → Gradient?
+   - Shape-এর ভিতরে gradient paint করে।
+   - color non-null হলে gradient null হতে হবে।
+
+4. shadows → List<BoxShadow>?
+   - Shape-এর পেছনে shadow list paint করে।
+
+5. shape → ShapeBorder
+   - Required।
+   - Shape-এর outline, border ও geometry নির্ধারণ করে।
+
+📌 B. ShapeDecoration.fromBoxDecoration()
+
+ShapeDecoration.fromBoxDecoration(BoxDecoration source)
+
+   - Existing BoxDecoration থেকে matching ShapeDecoration তৈরি করে।
+   - BoxDecoration-এর shape/border configuration অনুযায়ী ShapeBorder তৈরি হয়।
+
+================================================================================
+🇧🇩 4.1 SHAPEDECORATION – PROPERTIES
+================================================================================
+
+1. color → Color?
+   - Shape fill color।
+
+2. gradient → Gradient?
+   - Shape fill gradient।
+
+3. image → DecorationImage?
+   - Shape-এর ভিতরে paint হওয়া image।
+
+4. shadows → List<BoxShadow>?
+   - Shape shadow list।
+
+5. shape → ShapeBorder
+   - Shape outline।
+
+6. isComplex → bool
+   - Painting cache benefit হবে কি না; inherited Decoration property।
+
+7. padding → EdgeInsetsGeometry
+   - ShapeBorder-এর inset space; inherited Decoration property।
+
+================================================================================
+🇧🇩 4.2 SHAPEDECORATION – METHODS
+================================================================================
+
+1. copyWith({
+     Color? color,
+     DecorationImage? image,
+     Gradient? gradient,
+     List<BoxShadow>? shadows,
+     ShapeBorder? shape,
+   }) → ShapeDecoration
+   - Selected properties replace করে নতুন ShapeDecoration তৈরি করে।
+
+2. ShapeDecoration.lerp(
+     ShapeDecoration? a,
+     ShapeDecoration? b,
+     double t,
+   ) → ShapeDecoration?
+   - দুইটি ShapeDecoration-এর মধ্যে interpolation করে।
+
+3. createBoxPainter([VoidCallback? onChanged]) → BoxPainter
+   - Decoration paint করার BoxPainter তৈরি করে।
+
+4. getClipPath(Rect rect, TextDirection textDirection) → Path
+   - Shape-এর outer clipping path ফেরত দেয়।
+
+5. hitTest(Size size, Offset position, {TextDirection? textDirection}) → bool
+   - Shape-এর মধ্যে point hit করেছে কি না পরীক্ষা করে।
+
+6. lerpFrom(Decoration? a, double t) → ShapeDecoration?
+   - অন্য Decoration থেকে current ShapeDecoration-এ interpolate করে।
+
+7. lerpTo(Decoration? b, double t) → ShapeDecoration?
+   - Current ShapeDecoration থেকে অন্য Decoration-এ interpolate করে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. ShapeBorder
+   - Shape outline-এর abstract base class।
+
+2. RoundedRectangleBorder
+   - Rounded rectangle shape তৈরি করে।
+
+3. CircleBorder
+   - Circular shape তৈরি করে।
+
+4. StadiumBorder
+   - Capsule/stadium shape তৈরি করে।
+
+5. BeveledRectangleBorder
+   - Beveled corner-সহ rectangle তৈরি করে।
+
+6. ContinuousRectangleBorder
+   - Smooth continuous corner-সহ rectangle তৈরি করে।
+
+7. StarBorder
+   - Star/polygon shape তৈরি করে।
+
+8. BoxDecoration
+   - Standard box decoration।
+
+9. DecoratedBox
+   - ShapeDecoration render করে।
+
+10. DecorationImage
+    - Shape-এর ভিতরে image paint করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Circle shape
+
 ShapeDecoration(
-  color: Colors.blue.shade100,
-  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-)
-```
-================================================================================
-*/
+  color: Colors.teal.shade100,
+  shape: const CircleBorder(),
+);
 
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: ShapeDecoration)
-================================================================================
+📌 B. Stadium shape
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 ShapeDecoration ]
+ShapeDecoration(
+  color: Colors.teal.shade100,
+  shape: const StadiumBorder(),
+);
 
-📌 ShapeDecoration-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+📌 C. Beveled rectangle
 
-1. উদ্দেশ্য (Purpose):
-   - ShapeDecoration কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
+ShapeDecoration(
+  color: Colors.teal.shade100,
+  shape: BeveledRectangleBorder(
+    borderRadius: BorderRadius.circular(16),
+  ),
+);
 
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `decoration`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `borderRadius`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `boxShadow`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `blurRadius`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `offset`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `position`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
+📌 D. Gradient shape
 
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
+ShapeDecoration(
+  gradient: const LinearGradient(
+    colors: [Colors.teal, Colors.green],
+  ),
+  shape: RoundedRectangleBorder(
+    borderRadius: BorderRadius.circular(20),
+  ),
+);
 
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
+📌 E. Shape with image
 
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
+ShapeDecoration(
+  image: const DecorationImage(
+    image: AssetImage('assets/images/sample.jpg'),
+    fit: BoxFit.cover,
+  ),
+  shape: const CircleBorder(),
+);
 
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
+📌 F. Convert from BoxDecoration
 
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - ShapeDecoration-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+final ShapeDecoration shapeDecoration =
+    ShapeDecoration.fromBoxDecoration(
+  const BoxDecoration(
+    color: Colors.teal,
+    shape: BoxShape.circle,
+  ),
+);
 
-================================================================================
-🇧🇩 3. SHAPEDECORATION – API / CONFIGURATION REFERENCE
-================================================================================
+📌 G. Interpolate shape decorations
 
-ShapeDecoration:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. decoration: এই ফাইলে ব্যবহৃত named argument
-  // 6. color: এই ফাইলে ব্যবহৃত named argument
-  // 7. borderRadius: এই ফাইলে ব্যবহৃত named argument
-  // 8. boxShadow: এই ফাইলে ব্যবহৃত named argument
-  // 9. blurRadius: এই ফাইলে ব্যবহৃত named argument
-  // 10. offset: এই ফাইলে ব্যবহৃত named argument
-  // 11. position: এই ফাইলে ব্যবহৃত named argument
-  // 12. padding: এই ফাইলে ব্যবহৃত named argument
-  // 13. shape: এই ফাইলে ব্যবহৃত named argument
-  // 14. shadows: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+final decoration = ShapeDecoration.lerp(
+  ShapeDecoration(
+    color: Colors.teal,
+    shape: const CircleBorder(),
+  ),
+  ShapeDecoration(
+    color: Colors.deepPurple,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(20),
+    ),
+  ),
+  0.5,
+);
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – SHAPEDECORATION
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
 ================================================================================
 
-ShapeDecoration:
-  // এই ফাইলে শনাক্ত companion/configuration type: ShapeDecoration
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+- ShapeDecoration
+- ShapeBorder
+- RoundedRectangleBorder
+- CircleBorder
+- StadiumBorder
+- BeveledRectangleBorder
+- ContinuousRectangleBorder
+- StarBorder
+- Border
+- BoxShadow
+- DecorationImage
+- DecoratedBox
+- BoxDecoration
+- ClipPath
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 8. PRACTICE TASKS
 ================================================================================
 
-📌 A. Basic use
-   - `ShapeDecoration`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
-
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, decoration` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
-
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
-
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
-
-📌 G. Important Related Widgets / APIs:
-   - ShapeDecoration, ShapeDecoration, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
-
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে ShapeDecoration-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+1. Create a ShapeDecoration with RoundedRectangleBorder.
+2. Replace the shape with CircleBorder and StadiumBorder.
+3. Compare BeveledRectangleBorder and ContinuousRectangleBorder.
+4. Add a border side and change its width.
+5. Add BoxShadow to the shape.
+6. Use gradient instead of color.
+7. Add a DecorationImage.
+8. Convert BoxDecoration using ShapeDecoration.fromBoxDecoration().
+9. Compare BoxDecoration.lerp() and ShapeDecoration.lerp().
+10. Clip child content separately using ClipPath.
 
 ================================================================================
 */
