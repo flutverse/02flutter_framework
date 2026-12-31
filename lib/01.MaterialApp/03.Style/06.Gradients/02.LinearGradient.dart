@@ -1,232 +1,330 @@
-// File: 02.LinearGradient.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const LinearGradientPracticeApp());
+
+class LinearGradientPracticeApp extends StatelessWidget {
+  const LinearGradientPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('02.LinearGradient Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Container(
-          width: 260,
-          height: 160,
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [Colors.deepPurple, Colors.orange],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('LinearGradient Practice')),
+        body: Center(
+          child: Container(
+            width: 280,
+            height: 180,
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                colors: [
+                  Colors.deepPurple,
+                  Colors.purple,
+                  Colors.orange,
+                ],
+                stops: [0.0, 0.55, 1.0],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
             ),
-          ),
-          child: const Center(
-            child: Text(
-              "Gradient",
-              style: TextStyle(color: Colors.white, fontSize: 24),
+            child: const Center(
+              child: Text(
+                'LinearGradient',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
             ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 Section 2: লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget Focused Explanation)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ Container decoration: gradient
 
-📌 LinearGradient-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য: একটি দিক থেকে অন্যটি দিকে রঙের ধীরে ধীরে ভরতর (smooth) ভরতর (smooth) রঙ বদলেয় (color transition) তৈরি করা।
-   - Linear: একটি সরাসরি দিক (top-left to bottom-right, left to right, etc.) রঙের ধীরে ধীরে ভরতর (smooth) রঙ বদলেয়
-   - Radial: কেন্দ্র থেকে বাহিরে রঙ বদলেয় (center to edge)
-   - Sweep: কুচি থেকে শুরু করে ঘুরে বাজে রঙ বদলেয় (clockwise/counterclockwise)
+1. LinearGradient একটি Gradient-এর concrete implementation।
+2. begin gradient-এর stop 0.0-এর anchor point।
+3. end gradient-এর stop 1.0-এর anchor point।
+4. colors list gradient-এর color sequence নির্ধারণ করে।
+5. stops list প্রতিটি color-এর normalized position নির্ধারণ করে।
+6. BoxDecoration.gradient gradient-টি box-এর মধ্যে paint করে।
 
-2. প্যারামিটার ম্যাপিং:
-   - colors: রঙের তালিকা (List<Color>), মাঝখানে ২-৪ রঙের জন্য সাধারণ
-   - begin: শুরু অবস্থান (Alignment, Rect)
-   - end: শেষ অবস্থান (Alignment, Rect)
-   - spreadFactor: প্রস্পর ফ্যাক্টর (যদি negative, gradient start/end দিকের বিপরীত হয়)
-   - transform: রঙের রূপান্তর (নিম্নে নিম্নে, ঘুরানো, স্কেলিং) — শুধুমাত্র LinearGradient-তে
 ================================================================================
-*/
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – LINEARGRADIENT
+================================================================================
 
-/*
+📌 LinearGradient কী?
+   - একটি straight direction বরাবর smooth color transition তৈরি করে।
+   - begin ও end দুইটি anchor point-এর মাধ্যমে gradient vector নির্ধারণ করে।
+   - BoxDecoration, ShapeDecoration, ShaderMask ও custom painting-এ ব্যবহার হয়।
+
+📌 Important concepts:
+   1. begin stop 0.0-এর position।
+   2. end stop 1.0-এর position।
+   3. Alignment values paint box-এর relative coordinate।
+   4. colors-এ কমপক্ষে দুইটি Color থাকতে হবে।
+   5. stops null হলে colors সমান interval-এ distribute হয়।
+   6. stops length অবশ্যই colors length-এর সমান।
+   7. tileMode gradient vector-এর বাইরের area-এর color নির্ধারণ করে।
+   8. transform শুধু gradient shader transform করে।
+   9. AlignmentDirectional ব্যবহার করলে TextDirection প্রয়োজন হতে পারে।
+
+📌 TileMode:
+   - clamp: edge-এর nearest color ধরে রাখে।
+   - repeated: gradient বারবার repeat করে।
+   - mirror: gradient alternating direction-এ repeat করে।
+   - decal: gradient bounds-এর বাইরে transparent রাখে।
+
+📌 শেখার লক্ষ্য:
+   - Gradient direction নির্ধারণ করা।
+   - Custom color stops তৈরি করা।
+   - TileMode-এর পার্থক্য বোঝা।
+   - GradientTransform ব্যবহার করা।
+
 ================================================================================
-Section 3: LinearGradient – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4. MAIN API REFERENCE – LINEARGRADIENT
 ================================================================================
-LinearGradient({
-  List<Color> colors = const [Colors.blue, Colors.red],
-  AlignmentGeometry? begin = Alignment.topLeft,
-  AlignmentGeometry? end = Alignment.bottomRight,
-  double spreadFactor = 0.0,
-  Matrix4? transform,  // only for LinearGradient
+
+📌 Constructor:
+
+const LinearGradient({
+  AlignmentGeometry begin = Alignment.centerLeft,
+  AlignmentGeometry end = Alignment.centerRight,
+  required List<Color> colors,
+  List<double>? stops,
+  TileMode tileMode = TileMode.clamp,
+  GradientTransform? transform,
 })
-- colors: রঙের তালিকা, ২-৪ টি রঙের জন্য সাধারণ (3-4 টি রঙের জন্য গুণমানের জন্য)
-- begin/end: শুরু ও শেষ অবস্থান, ডিফল্টে topLeft থেকে bottomRight
-- spreadFactor: 0.0 = no spread, 1.0 = full spread, -1.0 = reversed spread
-- transform: মৌলিক-মৌলিক রূপান্তর (যায় য়ে য়ে য়ে বদলেয়)
-================================================================================
-*/
 
-/*
-================================================================================
-Section 5: EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-🔗 Related Widgets: Container, LinearGradient, RadialGradient, SweepGradient, ShaderMask, ColorFiltered, GradientMask
-📝 Practice Tasks:
-1. LinearGradient-এ begin: Alignment.top, end: Alignment.bottom, colors: [Colors.red, Colors.yellow, Colors.green] ব্যবহার করুন।
-2. RadialGradient-এ center: Alignment.bottomRight, radius: 0.8, colors: [Colors.purple, Colors.orange] সেট করুন।
-3. SweepGradient-এ startAngle: Alignment.topLeft, endAngle: Alignment.bottomRight, clockwise: false ব্যবহার করুন।
-💡 Snippet:
-```dart
-Container(decoration: BoxDecoration(
-  gradient: const LinearGradient(
-    colors: [Colors.red, Colors.yellow, Colors.green],
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-  ),
-))
-```
-================================================================================
-*/
+1. begin → AlignmentGeometry
+   - Default Alignment.centerLeft।
+   - Stop 0.0-এর anchor position।
 
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: LinearGradient)
-================================================================================
+2. end → AlignmentGeometry
+   - Default Alignment.centerRight।
+   - Stop 1.0-এর anchor position।
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 LinearGradient ]
+3. colors → List<Color>
+   - Required।
+   - কমপক্ষে দুইটি Color থাকতে হবে।
 
-📌 LinearGradient-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+4. stops → List<double>?
+   - Default null।
+   - Color-এর normalized position; 0.0–1.0 range।
 
-1. উদ্দেশ্য (Purpose):
-   - LinearGradient কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
+5. tileMode → TileMode
+   - Default TileMode.clamp।
+   - Gradient bounds-এর বাইরে shader behavior।
 
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `decoration`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `gradient`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `colors`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `begin`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `end`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - LinearGradient-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+6. transform → GradientTransform?
+   - Default null।
+   - Gradient shader-এ transformation apply করে।
 
 ================================================================================
-🇧🇩 3. LINEARGRADIENT – API / CONFIGURATION REFERENCE
+🇧🇩 4.1 LINEARGRADIENT – PROPERTIES
 ================================================================================
 
-LinearGradient:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. width: এই ফাইলে ব্যবহৃত named argument
-  // 6. height: এই ফাইলে ব্যবহৃত named argument
-  // 7. decoration: এই ফাইলে ব্যবহৃত named argument
-  // 8. gradient: এই ফাইলে ব্যবহৃত named argument
-  // 9. colors: এই ফাইলে ব্যবহৃত named argument
-  // 10. begin: এই ফাইলে ব্যবহৃত named argument
-  // 11. end: এই ফাইলে ব্যবহৃত named argument
-  // 12. style: এই ফাইলে ব্যবহৃত named argument
-  // 13. color: এই ফাইলে ব্যবহৃত named argument
-  // 14. fontSize: এই ফাইলে ব্যবহৃত named argument
+1. begin → AlignmentGeometry
+   - Start anchor; stop 0.0।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+2. end → AlignmentGeometry
+   - End anchor; stop 1.0।
+
+3. colors → List<Color>
+   - Color sequence; inherited from Gradient।
+
+4. stops → List<double>?
+   - Color stop positions; inherited from Gradient।
+
+5. tileMode → TileMode
+   - Gradient bounds-এর বাইরের tile behavior।
+
+6. transform → GradientTransform?
+   - Shader transformation; inherited from Gradient।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – BOXDECORATION
+🇧🇩 4.2 LINEARGRADIENT – METHODS
 ================================================================================
 
-BoxDecoration:
-  // এই ফাইলে শনাক্ত companion/configuration type: BoxDecoration
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+1. createShader(Rect rect, {TextDirection? textDirection}) → Shader
+   - নির্দিষ্ট Rect-এর জন্য gradient Shader তৈরি করে।
+
+2. fromColor(Color color) → LinearGradient
+   - সব gradient colors একই color দিয়ে replace করে।
+
+3. scale(double factor) → LinearGradient
+   - Gradient colors-এর alpha scale করে।
+
+4. withOpacity(double opacity) → LinearGradient
+   - সব color-এর opacity নির্দিষ্ট value-তে পরিবর্তন করে।
+
+5. LinearGradient.lerp(
+     LinearGradient? a,
+     LinearGradient? b,
+     double t,
+   ) → LinearGradient?
+   - দুইটি LinearGradient-এর মধ্যে interpolation করে।
+
+6. lerpFrom(Gradient? a, double t) → Gradient?
+   - অন্য Gradient থেকে current LinearGradient-এ interpolate করে।
+
+7. lerpTo(Gradient? b, double t) → Gradient?
+   - Current LinearGradient থেকে অন্য Gradient-এ interpolate করে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.3 ALIGNMENT AND TILEMODE
 ================================================================================
 
-📌 A. Basic use
-   - `LinearGradient`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Common Alignment values:
+   - Alignment.topLeft
+   - Alignment.topCenter
+   - Alignment.topRight
+   - Alignment.centerLeft
+   - Alignment.center
+   - Alignment.centerRight
+   - Alignment.bottomLeft
+   - Alignment.bottomCenter
+   - Alignment.bottomRight
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, width` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+📌 TileMode values:
+   1. TileMode.clamp
+   2. TileMode.repeated
+   3. TileMode.mirror
+   4. TileMode.decal
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+1. Gradient
+   - LinearGradient-এর abstract base class।
 
-📌 G. Important Related Widgets / APIs:
-   - LinearGradient, BoxDecoration, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+2. RadialGradient
+   - Center থেকে outward color transition।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে LinearGradient-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+3. SweepGradient
+   - Center-এর চারপাশে angular color transition।
+
+4. GradientTransform
+   - Shader transformation-এর base class।
+
+5. GradientRotation
+   - Gradient rotate করে।
+
+6. TileMode
+   - Shader-এর বাইরের area-এর behavior নির্ধারণ করে।
+
+7. BoxDecoration
+   - LinearGradient box background-এ paint করে।
+
+8. ShapeDecoration
+   - LinearGradient shape-এর ভিতরে paint করে।
+
+9. ShaderMask
+   - Child-এর উপর gradient shader mask apply করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Vertical gradient
+
+const LinearGradient(
+  colors: [Colors.red, Colors.yellow, Colors.green],
+  begin: Alignment.topCenter,
+  end: Alignment.bottomCenter,
+);
+
+📌 B. Horizontal gradient
+
+const LinearGradient(
+  colors: [Colors.teal, Colors.deepPurple],
+  begin: Alignment.centerLeft,
+  end: Alignment.centerRight,
+);
+
+📌 C. Custom stops
+
+const LinearGradient(
+  colors: [Colors.red, Colors.yellow, Colors.green],
+  stops: [0.0, 0.25, 1.0],
+);
+
+📌 D. Repeated gradient
+
+const LinearGradient(
+  colors: [Colors.teal, Colors.deepPurple],
+  begin: Alignment.centerLeft,
+  end: Alignment.centerRight,
+  tileMode: TileMode.repeated,
+);
+
+📌 E. Mirror gradient
+
+const LinearGradient(
+  colors: [Colors.teal, Colors.deepPurple],
+  tileMode: TileMode.mirror,
+);
+
+📌 F. Rotated gradient
+
+const LinearGradient(
+  colors: [Colors.teal, Colors.deepPurple],
+  transform: GradientRotation(0.785398),
+);
+
+📌 G. Directional alignment
+
+const LinearGradient(
+  colors: [Colors.teal, Colors.deepPurple],
+  begin: AlignmentDirectional.centerStart,
+  end: AlignmentDirectional.centerEnd,
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- LinearGradient
+- Gradient
+- GradientTransform
+- GradientRotation
+- Alignment
+- AlignmentDirectional
+- AlignmentGeometry
+- TileMode
+- Shader
+- BoxDecoration
+- ShapeDecoration
+- ShaderMask
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a horizontal and a vertical gradient.
+2. Create a diagonal gradient.
+3. Add three colors with custom stops.
+4. Compare TileMode.clamp and repeated.
+5. Compare TileMode.mirror and decal.
+6. Rotate the gradient using GradientRotation.
+7. Use AlignmentDirectional in an RTL layout.
+8. Change gradient opacity using withOpacity().
+9. Animate between two LinearGradient objects.
+10. Use LinearGradient in BoxDecoration and ShaderMask.
 
 ================================================================================
 */
