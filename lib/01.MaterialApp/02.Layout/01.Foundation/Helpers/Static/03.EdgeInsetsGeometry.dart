@@ -1,165 +1,219 @@
-// File: 03.EdgeInsetsGeometry.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const EdgeInsetsGeometryPracticeApp());
+
+class EdgeInsetsGeometryPracticeApp extends StatelessWidget {
+  const EdgeInsetsGeometryPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('03.EdgeInsetsGeometry Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Container(
-          width: 220,
-          height: 140,
-          color: Colors.deepPurple,
-          child: const Center(child: Text("Layout")),
+  Widget build(BuildContext context) {
+    const EdgeInsetsGeometry ltrInsets = EdgeInsets.fromLTRB(24, 12, 8, 12);
+    const EdgeInsetsGeometry directionalInsets =
+        EdgeInsetsDirectional.fromSTEB(24, 12, 8, 12);
+
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('EdgeInsetsGeometry Practice')),
+        body: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Padding(
+              padding: ltrInsets,
+              child: const Text('Physical EdgeInsets'),
+            ),
+            Directionality(
+              textDirection: TextDirection.rtl,
+              child: Padding(
+                padding: directionalInsets,
+                child: const Text('Directional EdgeInsets'),
+              ),
+            ),
+          ],
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Container)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Container ]
-
-📌 Container-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - layout-এর মৌলিক ধারণা প্রদর্শন করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর layout, sizing, direction, child এবং callback parameter-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: EdgeInsetsGeometry)
+🇧🇩 2. CLASS OVERVIEW – EDGEINSETSGEOMETRY
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 EdgeInsetsGeometry ]
+📌 EdgeInsetsGeometry কী?
+   - EdgeInsetsGeometry হলো inset/spacing value-এর abstract base class।
+   - EdgeInsets এবং EdgeInsetsDirectional—দুইটি এর প্রধান concrete subtype।
+   - Padding, Container.margin, Container.padding-এর মতো API এই type গ্রহণ করে।
 
-📌 EdgeInsetsGeometry-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+📌 Inheritance:
+   Object → EdgeInsetsGeometry
+                   ├── EdgeInsets
+                   └── EdgeInsetsDirectional
 
-1. উদ্দেশ্য (Purpose):
-   - EdgeInsetsGeometry কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - EdgeInsetsGeometry-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+📌 মূল ধারণা:
+   - EdgeInsets physical left/right ব্যবহার করে।
+   - EdgeInsetsDirectional logical start/end ব্যবহার করে।
+   - resolve(TextDirection) দিয়ে generic geometry-কে concrete EdgeInsets-এ
+     convert করা যায়।
 
 ================================================================================
-🇧🇩 3. EDGEINSETSGEOMETRY – API / CONFIGURATION REFERENCE
+🇧🇩 3. CONSTRUCTORS AND FACTORY CONSTRUCTORS
 ================================================================================
 
-EdgeInsetsGeometry:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. width: এই ফাইলে ব্যবহৃত named argument
-  // 6. height: এই ফাইলে ব্যবহৃত named argument
-  // 7. color: এই ফাইলে ব্যবহৃত named argument
-  // 8. Widget: এই ফাইলে ব্যবহৃত named argument
+1. const EdgeInsetsGeometry()
+   - Abstract const constructor; subclass ও factory constructor-এর জন্য base।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+2. EdgeInsetsGeometry.all(double value)
+   - চার পাশে একই inset তৈরি করে।
+
+3. EdgeInsetsGeometry.directional({
+     double start = 0.0,
+     double top = 0.0,
+     double end = 0.0,
+     double bottom = 0.0,
+   })
+   - Direction-aware inset তৈরি করে।
+
+4. EdgeInsetsGeometry.fromLTRB(
+     double left,
+     double top,
+     double right,
+     double bottom,
+   )
+   - Physical edge inset তৈরি করে।
+
+5. EdgeInsetsGeometry.fromSTEB(
+     double start,
+     double top,
+     double end,
+     double bottom,
+   )
+   - Direction-aware inset তৈরি করে।
+
+6. EdgeInsetsGeometry.fromViewPadding(
+     ViewPadding padding,
+     double devicePixelRatio,
+   )
+   - ViewPadding থেকে logical inset তৈরি করে।
+
+7. EdgeInsetsGeometry.only({...})
+   - নির্দিষ্ট edge inset তৈরি করে।
+
+8. EdgeInsetsGeometry.symmetric({
+     double vertical = 0.0,
+     double horizontal = 0.0,
+   })
+   - Symmetric inset তৈরি করে।
+
+📌 Factory constructor concrete EdgeInsets বা EdgeInsetsDirectional ফেরত দিতে পারে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – EDGEINSETSGEOMETRY
+🇧🇩 4. PROPERTIES
 ================================================================================
 
-EdgeInsetsGeometry:
-  // এই ফাইলে শনাক্ত companion/configuration type: EdgeInsetsGeometry
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+1. horizontal → double
+   - Left + right অথবা start + end total।
+
+2. vertical → double
+   - Top + bottom total।
+
+3. collapsedSize → Size
+   - Empty interior সহ inset-এর মোট occupied Size।
+
+4. flipped → EdgeInsetsGeometry
+   - Horizontal এবং vertical edge pair swap করে।
+
+5. isNonNegative → bool
+   - সব inset non-negative কি না।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 5. METHODS
 ================================================================================
 
-📌 A. Basic use
-   - `EdgeInsetsGeometry`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. add(EdgeInsetsGeometry other) → EdgeInsetsGeometry
+   - অন্য inset geometry-এর সঙ্গে value যোগ করে।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, width` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+2. subtract(EdgeInsetsGeometry other) → EdgeInsetsGeometry
+   - অন্য inset geometry-এর value বিয়োগ করে।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+3. along(Axis axis) → double
+   - নির্দিষ্ট axis বরাবর total inset ফেরত দেয়।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+4. clamp(EdgeInsetsGeometry min, EdgeInsetsGeometry max)
+   - প্রতিটি inset-কে min/max range-এর মধ্যে সীমাবদ্ধ করে।
 
-📌 G. Important Related Widgets / APIs:
-   - EdgeInsetsGeometry, EdgeInsetsGeometry, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+5. deflateSize(Size size) → Size
+   - Inset বাদ দিয়ে size ছোট করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে EdgeInsetsGeometry-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+6. inflateSize(Size size) → Size
+   - Inset যোগ করে size বড় করে।
+
+7. resolve(TextDirection? direction) → EdgeInsets
+   - Direction অনুযায়ী logical start/end-কে physical left/right-এ resolve করে।
+
+8. toString() → String
+   - Geometry-এর string representation দেয়।
+
+================================================================================
+🇧🇩 6. OPERATORS, STATIC METHOD AND CONSTANTS
+================================================================================
+
+📌 Operators:
+   - a * factor: প্রতিটি inset-কে factor দিয়ে গুণ করে।
+   - a / factor: প্রতিটি inset-কে factor দিয়ে ভাগ করে।
+   - a ~/ factor: Integer division করে।
+   - a % factor: প্রতিটি inset-এর remainder হিসাব করে।
+   - -a: প্রতিটি inset-এর sign উল্টে দেয়।
+   - a == b: Value equality পরীক্ষা করে।
+
+📌 Static method:
+
+EdgeInsetsGeometry.lerp(
+  EdgeInsetsGeometry? a,
+  EdgeInsetsGeometry? b,
+  double t,
+)
+
+   - দুই geometry-এর মধ্যে linear interpolation করে।
+
+📌 Constants:
+   - EdgeInsetsGeometry.zero: সব inset zero।
+   - EdgeInsetsGeometry.infinity: সব inset infinite।
+
+================================================================================
+🇧🇩 7. RELATED CLASSES AND WIDGETS
+================================================================================
+
+- EdgeInsets
+- EdgeInsetsDirectional
+- EdgeInsetsGeometry
+- Padding
+- Container
+- SliverPadding
+- TextDirection
+- ViewPadding
+- Axis
+- Size
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. EdgeInsetsGeometry type variable-এ EdgeInsets assign করো।
+2. একই variable-এ EdgeInsetsDirectional assign করো।
+3. EdgeInsetsGeometry.all() ও directional() ব্যবহার করো।
+4. resolve() দিয়ে LTR ও RTL direction-এ inset resolve করো।
+5. add() ও subtract() দিয়ে geometry combine করো।
+6. lerp() দিয়ে দুই inset-এর মাঝের value তৈরি করো।
+7. horizontal ও vertical properties-এর value হিসাব করো।
+8. Padding-এ দুই subtype ব্যবহার করে ফলাফল তুলনা করো।
 
 ================================================================================
 */
