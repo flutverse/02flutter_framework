@@ -92,9 +92,12 @@ PopupRoute<T>:
 - buildPage(context, animation, secondaryAnimation) → Widget।
 - buildTransitions(context, animation, secondaryAnimation, child) → Widget।
 
-Concrete examples:
-- PopupMenuRoute<T>
+Public concrete examples:
 - RawDialogRoute<T>
+- ModalBottomSheetRoute<T>
+
+📌 PopupMenuButton/showMenu internally use a private popup-route implementation;
+   PopupMenuRoute<T> is not a public Flutter API class.
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
@@ -119,8 +122,8 @@ Concrete examples:
 ================================================================================
 - PopupRoute<T>
 - ModalRoute<T>
-- PopupMenuRoute<T>
 - RawDialogRoute<T>
+- ModalBottomSheetRoute<T>
 - PopupMenuButton<T>
 - PopupMenuItem<T>
 - Navigator
