@@ -73,7 +73,7 @@ class _RasterizationPageState extends State<RasterizationPage> {
               height: 160,
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [Colors.deepPurple, Colors.teal],
+                  colors: [Colors.teal, Colors.teal],
                 ),
                 borderRadius: BorderRadius.circular(16),
               ),
