@@ -1,185 +1,495 @@
-// File: 02.CameraPreview.dart
+import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
-  @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('02.CameraPreview Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Card(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.extension, size: 64, color: Colors.deepPurple),
-                const SizedBox(height: 12),
-                Text('02.CameraPreview', textAlign: TextAlign.center),
-                const SizedBox(height: 12),
-                OutlinedButton(
-                  onPressed: () {},
-                  child: const Text('Plugin integration point'),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
+  List<CameraDescription> cameras = [];
+  String? cameraError;
+
+  try {
+    cameras = await availableCameras();
+  } on CameraException catch (error) {
+    cameraError = error.description ?? error.code;
+  }
+
+  runApp(
+    CameraPreviewPracticeApp(
+      cameras: cameras,
+      cameraError: cameraError,
     ),
   );
 }
 
+class CameraPreviewPracticeApp extends StatelessWidget {
+  const CameraPreviewPracticeApp({
+    super.key,
+    required this.cameras,
+    this.cameraError,
+  });
+
+  final List<CameraDescription> cameras;
+  final String? cameraError;
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: CameraPreviewPracticePage(
+        cameras: cameras,
+        cameraError: cameraError,
+      ),
+    );
+  }
+}
+
+class CameraPreviewPracticePage extends StatefulWidget {
+  const CameraPreviewPracticePage({
+    super.key,
+    required this.cameras,
+    this.cameraError,
+  });
+
+  final List<CameraDescription> cameras;
+  final String? cameraError;
+
+  @override
+  State<CameraPreviewPracticePage> createState() =>
+      _CameraPreviewPracticePageState();
+}
+
+class _CameraPreviewPracticePageState extends State<CameraPreviewPracticePage>
+    with WidgetsBindingObserver {
+  CameraController? _controller;
+  Future<void>? _initializeFuture;
+  String? _errorMessage;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+
+    if (widget.cameras.isNotEmpty) {
+      _createController(widget.cameras.first);
+    } else {
+      _errorMessage = widget.cameraError ?? 'No camera is available';
+    }
+  }
+
+  void _createController(CameraDescription description) {
+    final controller = CameraController(
+      description,
+      ResolutionPreset.medium,
+      enableAudio: false,
+    );
+
+    _controller = controller;
+    _initializeFuture = controller.initialize();
+    _errorMessage = null;
+  }
+
+  Future<void> _handleLifecycleChange(AppLifecycleState state) async {
+    if (state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.paused ||
+        state == AppLifecycleState.detached) {
+      final oldController = _controller;
+      _controller = null;
+      _initializeFuture = null;
+
+      await oldController?.dispose();
+
+      if (mounted) setState(() {});
+    } else if (state == AppLifecycleState.resumed &&
+        _controller == null &&
+        widget.cameras.isNotEmpty) {
+      _createController(widget.cameras.first);
+      if (mounted) setState(() {});
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    _handleLifecycleChange(state);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _controller?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final controller = _controller;
+    final initializeFuture = _initializeFuture;
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('CameraPreview Practice')),
+      body: Center(
+        child: _errorMessage != null
+            ? Text(
+                _errorMessage!,
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              )
+            : controller == null || initializeFuture == null
+                ? const CircularProgressIndicator()
+                : FutureBuilder<void>(
+                    future: initializeFuture,
+                    builder: (context, snapshot) {
+                      if (snapshot.connectionState != ConnectionState.done) {
+                        return const CircularProgressIndicator();
+                      }
+
+                      if (snapshot.hasError) {
+                        return Text('Camera initialization failed: ${snapshot.error}');
+                      }
+
+                      if (!controller.value.isInitialized) {
+                        return const Text('Camera is not initialized');
+                      }
+
+                      return AspectRatio(
+                        aspectRatio: controller.value.aspectRatio,
+                        child: CameraPreview(controller),
+                      );
+                    },
+                  ),
+      ),
+    );
+  }
+}
+
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Card)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Card ]
-
-📌 Card-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - বর্তমান pubspec dependency না বদলে plugin integration-এর UI ও architectural boundary দেখানো।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর গুরুত্বপূর্ণ input, state, validation, callback ও accessibility parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: CameraPreview)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 CameraPreview ]
-
-📌 CameraPreview-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - CameraPreview কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `mainAxisSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `size`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `textAlign`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onPressed`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - CameraPreview-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. WidgetsFlutterBinding.ensureInitialized() plugin calls-এর আগে Flutter binding initialize করে।
+2. availableCameras() device camera list return করে।
+3. CameraController একটি CameraDescription ও ResolutionPreset দিয়ে তৈরি হয়।
+4. initialize() camera hardware initialize করে; Future complete হওয়া পর্যন্ত preview দেখানো যাবে না।
+5. FutureBuilder initialize Future-এর loading/error/success state handle করে।
+6. CameraController.value.isInitialized camera readiness check করে।
+7. CameraPreview(controller) live camera feed render করে।
+8. CameraController.dispose() camera resources release করে।
+9. WidgetsBindingObserver app lifecycle changes observe করে।
+10. Camera plugin lifecycle automatically manage করে না; app নিজে inactive/resumed handle করে।
 
 ================================================================================
-🇧🇩 3. CAMERAPREVIEW – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – CAMERAPREVIEW
 ================================================================================
 
-CameraPreview:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. padding: এই ফাইলে ব্যবহৃত named argument
-  // 6. mainAxisSize: এই ফাইলে ব্যবহৃত named argument
-  // 7. size: এই ফাইলে ব্যবহৃত named argument
-  // 8. color: এই ফাইলে ব্যবহৃত named argument
-  // 9. height: এই ফাইলে ব্যবহৃত named argument
-  // 10. textAlign: এই ফাইলে ব্যবহৃত named argument
-  // 11. onPressed: এই ফাইলে ব্যবহৃত named argument
-  // 12. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 CameraPreview কী?
+   - camera package-এর widget; CameraController-এর live camera feed display করে।
+   - এটি Widget; নিজে camera initialize করে না।
+   - Initialized CameraController required।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Important behavior:
+   1. CameraPreview constructor-এ CameraController required।
+   2. Controller.initialize() complete না হলে preview ব্যবহার করো না।
+   3. CameraController.value.isInitialized true হতে হবে।
+   4. CameraPreview controller-এর previewSize/aspectRatio অনুযায়ী content render করে।
+   5. Optional child preview-এর উপর overlay controls/gesture widgets দেখাতে পারে।
+   6. Camera permission error CameraException হিসেবে আসতে পারে।
+   7. Controller dispose না করলে camera resource leak হতে পারে।
+   8. App lifecycle inactive হলে camera dispose/pause করা দরকার; resumed হলে reinitialize করো।
+   9. Camera plugin Android/iOS/Web support করে; desktop platform support নেই।
+   10. Camera access denied/restricted হলে user-friendly error UI দেখাও।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
-================================================================================
-
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - CameraDescription ও CameraController relationship বোঝা।
+   - Controller initialize/dispose lifecycle বোঝা।
+   - CameraPreview render করা।
+   - CameraException ও app lifecycle handle করা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – CAMERAPREVIEW
 ================================================================================
 
-📌 A. Basic use
-   - `CameraPreview`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Package:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, padding` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+camera: ^0.12.2
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+📌 Import:
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+import 'package:camera/camera.dart';
 
-📌 G. Important Related Widgets / APIs:
-   - CameraPreview, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+📌 Constructor:
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে CameraPreview-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+CameraPreview(
+  CameraController controller, {
+  Key? key,
+  Widget? child,
+})
+
+1. controller → CameraController
+   - Required।
+   - Initialized camera controller।
+
+2. child → Widget?
+   - Preview-এর উপর overlay child render করে।
+
+📌 CameraPreview-এর নিজস্ব controller lifecycle methods নেই।
+   - Controller initialize/dispose caller manage করে।
+
+================================================================================
+🇧🇩 4.1 AVAILABLECAMERAS – FUNCTION
+================================================================================
+
+availableCameras() → Future<List<CameraDescription>>
+
+📌 কাজ:
+   - Device-এর available camera descriptions return করে।
+   - Plugin binding initialize করার পরে call করো।
+   - Empty list হলে camera পাওয়া যায়নি।
+   - Permission/platform error হলে CameraException হতে পারে।
+
+================================================================================
+🇧🇩 4.2 CAMERACONTROLLER – CONSTRUCTOR
+================================================================================
+
+CameraController(
+  CameraDescription description,
+  ResolutionPreset resolutionPreset, {
+  bool enableAudio = true,
+  int? fps,
+  int? videoBitrate,
+  int? audioBitrate,
+  ImageFormatGroup? imageFormatGroup,
+})
+
+1. description → CameraDescription
+   - Required; target camera।
+
+2. resolutionPreset → ResolutionPreset
+   - Required; preview/capture resolution preference।
+
+3. enableAudio → bool
+   - Default true; video recording audio enable করে।
+
+4. fps → int?
+   - Preferred frame rate, platform/device support অনুযায়ী।
+
+5. videoBitrate → int?
+   - Video bitrate override।
+
+6. audioBitrate → int?
+   - Audio bitrate override।
+
+7. imageFormatGroup → ImageFormatGroup?
+   - Image stream pixel format group।
+
+📌 Methods:
+
+1. initialize() → Future<void>
+   - Camera initialize করে।
+
+2. dispose() → Future<void>
+   - Camera resources release করে।
+
+3. takePicture() → Future<XFile>
+   - Still image capture করে।
+
+4. startVideoRecording()
+   - Video recording শুরু করে।
+
+5. stopVideoRecording() → Future<XFile>
+   - Recording stop করে এবং file return করে।
+
+6. pauseVideoRecording()/resumeVideoRecording()
+   - Supported platform-এ recording pause/resume।
+
+7. setFlashMode(FlashMode mode)
+   - Flash mode configure করে।
+
+8. setFocusMode(FocusMode mode)
+   - Auto/manual focus mode configure করে।
+
+9. setExposureMode(ExposureMode mode)
+   - Auto/manual exposure mode configure করে।
+
+10. setZoomLevel(double zoom)
+    - Zoom level configure করে।
+
+11. getMaxZoomLevel()/getMinZoomLevel()
+    - Supported zoom range দেয়।
+
+12. startImageStream(onLatestImageAvailable)
+    - Camera image stream start করে।
+
+13. stopImageStream()
+    - Image stream stop করে।
+
+================================================================================
+🇧🇩 4.3 CAMERACONTROLLER.VALUE – CAMERAVALUE
+================================================================================
+
+1. isInitialized → bool
+   - Camera initialize হয়েছে কি না।
+
+2. hasError → bool
+   - Camera error আছে কি না।
+
+3. errorDescription → String?
+   - Error description।
+
+4. aspectRatio → double
+   - Preview aspect ratio।
+
+5. previewSize → Size?
+   - Preview resolution size।
+
+6. isRecordingVideo → bool
+   - Video recording চলছে কি না।
+
+7. isStreamingImages → bool
+   - Image stream active কি না।
+
+8. flashMode → FlashMode
+   - Current flash mode।
+
+9. exposureMode → ExposureMode
+   - Current exposure mode।
+
+10. focusMode → FocusMode
+    - Current focus mode।
+
+📌 CameraValue controller-এর ValueNotifier state।
+
+================================================================================
+🇧🇩 4.4 CAMERA DESCRIPTION – IMPORTANT PROPERTIES
+================================================================================
+
+1. name → String
+   - Camera device name।
+
+2. lensDirection → CameraLensDirection
+   - Front/back/external camera direction।
+
+3. sensorOrientation → int
+   - Sensor orientation degrees।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. CameraController
+   - Camera hardware ও preview state control করে।
+
+2. CameraDescription
+   - Camera device metadata।
+
+3. CameraValue
+   - Controller current state।
+
+4. CameraException
+   - Camera plugin error object।
+
+5. ResolutionPreset
+   - Capture/preview resolution preference।
+
+6. CameraLensDirection
+   - Front/back/external lens enum।
+
+7. WidgetsBindingObserver
+   - App lifecycle changes observe করে।
+
+8. AppLifecycleState
+   - resumed/inactive/paused/detached lifecycle values।
+
+9. XFile
+   - Captured photo/video file abstraction।
+
+10. availableCameras()
+    - Available camera list function।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Initialize controller
+
+final controller = CameraController(
+  cameraDescription,
+  ResolutionPreset.medium,
+  enableAudio: false,
+);
+
+await controller.initialize();
+
+📌 B. Show preview
+
+if (controller.value.isInitialized) {
+  CameraPreview(controller);
+}
+
+📌 C. Capture image
+
+final XFile image = await controller.takePicture();
+
+📌 D. Change flash mode
+
+await controller.setFlashMode(FlashMode.torch);
+
+📌 E. Change zoom
+
+final maxZoom = await controller.getMaxZoomLevel();
+await controller.setZoomLevel(maxZoom);
+
+📌 F. Handle lifecycle
+   - WidgetsBindingObserver implement করো।
+   - inactive/paused হলে controller dispose করো।
+   - resumed হলে CameraController নতুন করে create ও initialize করো।
+   - Camera plugin নিজে lifecycle handling করে না।
+
+📌 G. iOS setup
+   - Info.plist-এ NSCameraUsageDescription যোগ করো।
+   - Audio/video recording হলে NSMicrophoneUsageDescription যোগ করো।
+
+📌 H. Platform support
+   - Android SDK 24+, iOS 13+, Web।
+   - Desktop platform support নেই।
+   - Web-এর camera permission/browser restrictions handle করো।
+
+📌 I. Error handling
+   - CameraAccessDenied, CameraAccessDeniedWithoutPrompt, CameraAccessRestricted,
+     AudioAccessDenied ইত্যাদি CameraException code handle করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- CameraPreview
+- CameraController
+- CameraDescription
+- CameraValue
+- CameraException
+- ResolutionPreset
+- CameraLensDirection
+- FlashMode
+- FocusMode
+- ExposureMode
+- XFile
+- WidgetsBindingObserver
+- AppLifecycleState
+- availableCameras
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example on a camera-supported device/browser.
+2. Display the first available camera preview.
+3. Show a loading indicator before initialization completes.
+4. Handle no-camera and permission-denied states.
+5. Capture an image with takePicture().
+6. Switch between front and rear cameras.
+7. Change ResolutionPreset.
+8. Add flash and zoom controls.
+9. Dispose/reinitialize the controller on app lifecycle changes.
+10. Explain why CameraPreview cannot work before CameraController.initialize().
 
 ================================================================================
 */
