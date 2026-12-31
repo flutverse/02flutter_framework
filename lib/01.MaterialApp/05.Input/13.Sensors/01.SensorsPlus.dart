@@ -1,185 +1,445 @@
-// File: 01.SensorsPlus.dart
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:sensors_plus/sensors_plus.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const SensorsPlusPracticeApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class SensorsPlusPracticeApp extends StatelessWidget {
+  const SensorsPlusPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('01.SensorsPlus Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Card(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.extension, size: 64, color: Colors.deepPurple),
-                const SizedBox(height: 12),
-                Text('01.SensorsPlus', textAlign: TextAlign.center),
-                const SizedBox(height: 12),
-                OutlinedButton(
-                  onPressed: () {},
-                  child: const Text('Plugin integration point'),
-                ),
-              ],
-            ),
-          ),
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: SensorsPlusPracticePage(),
+    );
+  }
+}
+
+class SensorsPlusPracticePage extends StatefulWidget {
+  const SensorsPlusPracticePage({super.key});
+
+  @override
+  State<SensorsPlusPracticePage> createState() =>
+      _SensorsPlusPracticePageState();
+}
+
+class _SensorsPlusPracticePageState extends State<SensorsPlusPracticePage> {
+  StreamSubscription<AccelerometerEvent>? _accelerometerSubscription;
+  StreamSubscription<GyroscopeEvent>? _gyroscopeSubscription;
+
+  AccelerometerEvent? _accelerometer;
+  GyroscopeEvent? _gyroscope;
+  String? _errorMessage;
+
+  @override
+  void initState() {
+    super.initState();
+    _startSensorStreams();
+  }
+
+  void _startSensorStreams() {
+    _accelerometerSubscription = accelerometerEventStream(
+      samplingPeriod: SensorInterval.normalInterval,
+    ).listen(
+      (event) {
+        if (!mounted) return;
+        setState(() => _accelerometer = event);
+      },
+      onError: (error) {
+        if (!mounted) return;
+        setState(() => _errorMessage = 'Accelerometer: $error');
+      },
+      cancelOnError: true,
+    );
+
+    _gyroscopeSubscription = gyroscopeEventStream(
+      samplingPeriod: SensorInterval.normalInterval,
+    ).listen(
+      (event) {
+        if (!mounted) return;
+        setState(() => _gyroscope = event);
+      },
+      onError: (error) {
+        if (!mounted) return;
+        setState(() => _errorMessage = 'Gyroscope: $error');
+      },
+      cancelOnError: true,
+    );
+  }
+
+  @override
+  void dispose() {
+    _accelerometerSubscription?.cancel();
+    _gyroscopeSubscription?.cancel();
+    super.dispose();
+  }
+
+  Widget _sensorCard(String title, double? x, double? y, double? z) {
+    String value(double? number) => number?.toStringAsFixed(2) ?? 'Waiting...';
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(title, style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 8),
+            Text('X: ${value(x)}'),
+            Text('Y: ${value(y)}'),
+            Text('Z: ${value(z)}'),
+          ],
         ),
       ),
-    ),
-  );
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('SensorsPlus Practice')),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          _sensorCard(
+            'Accelerometer (m/s²)',
+            _accelerometer?.x,
+            _accelerometer?.y,
+            _accelerometer?.z,
+          ),
+          _sensorCard(
+            'Gyroscope (rad/s)',
+            _gyroscope?.x,
+            _gyroscope?.y,
+            _gyroscope?.z,
+          ),
+          if (_errorMessage != null)
+            Text(
+              _errorMessage!,
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
+        ],
+      ),
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Card)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Card ]
-
-📌 Card-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - বর্তমান pubspec dependency না বদলে plugin integration-এর UI ও architectural boundary দেখানো।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর গুরুত্বপূর্ণ input, state, validation, callback ও accessibility parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: SensorsPlus)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 SensorsPlus ]
-
-📌 SensorsPlus-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - SensorsPlus কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `mainAxisSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `size`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `textAlign`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onPressed`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - SensorsPlus-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. sensors_plus plugin hardware sensor event streams provide করে।
+2. accelerometerEventStream() acceleration updates দেয়।
+3. gyroscopeEventStream() rotation-rate updates দেয়।
+4. samplingPeriod SensorInterval.normalInterval দিয়ে set করা হয়েছে।
+5. listen() stream event পেলে callback execute করে।
+6. Event-এর x/y/z তিন axis-এর measurement দেয়।
+7. StreamSubscription event listening lifecycle control করে।
+8. onError unsupported/missing sensor error handle করে।
+9. dispose()-এ সব subscriptions cancel করা হয়েছে।
+10. setState() নতুন sensor values UI-তে update করে।
 
 ================================================================================
-🇧🇩 3. SENSORSPLUS – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – SENSORS_PLUS
 ================================================================================
 
-SensorsPlus:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. padding: এই ফাইলে ব্যবহৃত named argument
-  // 6. mainAxisSize: এই ফাইলে ব্যবহৃত named argument
-  // 7. size: এই ফাইলে ব্যবহৃত named argument
-  // 8. color: এই ফাইলে ব্যবহৃত named argument
-  // 9. height: এই ফাইলে ব্যবহৃত named argument
-  // 10. textAlign: এই ফাইলে ব্যবহৃত named argument
-  // 11. onPressed: এই ফাইলে ব্যবহৃত named argument
-  // 12. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 sensors_plus কী?
+   - Flutter plugin; device accelerometer, user accelerometer, gyroscope, magnetometer ও barometer data streams দেয়।
+   - এটি Widget নয়; top-level stream functions ও event data classes provide করে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Sensor concepts:
+   1. Accelerometer: gravity-সহ device acceleration; m/s²।
+   2. UserAccelerometer: gravity বাদ দেওয়া acceleration; m/s²।
+   3. Gyroscope: angular velocity/rotation rate; rad/s।
+   4. Magnetometer: surrounding magnetic field; microtesla (µT)।
+   5. Barometer: atmospheric pressure; hPa।
+
+📌 Important behavior:
+   1. Streams broadcast; একাধিক listener subscribe করতে পারে।
+   2. StreamSubscription cancel না করলে unnecessary sensor updates চলতে থাকে।
+   3. Sensor hardware সব device-এ available নয়।
+   4. onError callback handle করা উচিত।
+   5. samplingPeriod Android-এ exact guarantee নয়; hardware/OS অনুযায়ী interval ভিন্ন হতে পারে।
+   6. Web-এ sampling period configure করা যায় না; requested period ignored হয়।
+   7. Magnetometer ও barometer Web-এ supported নয়।
+   8. Sensors continuously high frequency updates দিতে পারে; UI setState rate limit/throttle করো।
+   9. Accelerometer includes gravity; UserAccelerometer filters gravity.
+   10. Sensor values noisy; production use-এ filtering/calibration প্রয়োজন হতে পারে।
+
+📌 Platform support (7.1.1):
+   - Android, iOS, Web।
+   - macOS, Linux, Windows support নেই।
+   - Web: magnetometer ও barometer unsupported।
+
+📌 শেখার লক্ষ্য:
+   - Sensor stream subscribe/cancel করা।
+   - Accelerometer ও gyroscope event properties বোঝা।
+   - Sampling period ও error handling করা।
+   - Sensor units/platform limitations বোঝা।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 4. MAIN API REFERENCE – SENSORS_PLUS
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 Package:
+
+sensors_plus: ^7.1.1
+
+📌 Import:
+
+import 'package:sensors_plus/sensors_plus.dart';
+
+📌 Sensor stream functions:
+
+1. accelerometerEventStream({
+     Duration samplingPeriod = SensorInterval.normalInterval,
+   }) → Stream<AccelerometerEvent>
+   - Gravity-সহ acceleration stream।
+
+2. userAccelerometerEventStream({
+     Duration samplingPeriod = SensorInterval.normalInterval,
+   }) → Stream<UserAccelerometerEvent>
+   - Gravity বাদ দেওয়া acceleration stream।
+
+3. gyroscopeEventStream({
+     Duration samplingPeriod = SensorInterval.normalInterval,
+   }) → Stream<GyroscopeEvent>
+   - Rotation rate stream।
+
+4. magnetometerEventStream({
+     Duration samplingPeriod = SensorInterval.normalInterval,
+   }) → Stream<MagnetometerEvent>
+   - Magnetic field stream।
+
+5. barometerEventStream({
+     Duration samplingPeriod = SensorInterval.normalInterval,
+   }) → Stream<BarometerEvent>
+   - Atmospheric pressure stream।
+
+📌 Deprecated getters:
+   - accelerometerEvents
+   - userAccelerometerEvents
+   - gyroscopeEvents
+   - magnetometerEvents
+   - New code-এ eventStream() functions ব্যবহার করো।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 ACCELEROMETEREVENT – IMPORTANT PROPERTIES
 ================================================================================
 
-📌 A. Basic use
-   - `SensorsPlus`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. x → double
+   - X-axis acceleration, m/s²; gravity included।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, padding` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+2. y → double
+   - Y-axis acceleration, m/s²; gravity included।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+3. z → double
+   - Z-axis acceleration, m/s²; gravity included।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+4. timestamp → DateTime
+   - Sensor event timestamp।
 
-📌 G. Important Related Widgets / APIs:
-   - SensorsPlus, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+================================================================================
+🇧🇩 4.2 USERACCELEROMETEREVENT – IMPORTANT PROPERTIES
+================================================================================
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে SensorsPlus-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+1. x → double
+   - X-axis acceleration, gravity filtered।
+
+2. y → double
+   - Y-axis acceleration, gravity filtered।
+
+3. z → double
+   - Z-axis acceleration, gravity filtered।
+
+4. timestamp → DateTime
+   - Sensor event timestamp।
+
+================================================================================
+🇧🇩 4.3 GYROSCOPEEVENT / MAGNETOMETEREVENT
+================================================================================
+
+📌 GyroscopeEvent:
+
+1. x → double
+   - X-axis angular velocity; rad/s।
+
+2. y → double
+   - Y-axis angular velocity; rad/s।
+
+3. z → double
+   - Z-axis angular velocity; rad/s।
+
+4. timestamp → DateTime
+   - Event timestamp।
+
+📌 MagnetometerEvent:
+
+1. x → double
+   - X-axis magnetic field; µT।
+
+2. y → double
+   - Y-axis magnetic field; µT।
+
+3. z → double
+   - Z-axis magnetic field; µT।
+
+4. timestamp → DateTime
+   - Event timestamp।
+
+================================================================================
+🇧🇩 4.4 BAROMETEREVENT / SENSORINTERVAL
+================================================================================
+
+📌 BarometerEvent:
+
+1. pressure → double
+   - Atmospheric pressure in hectopascals (hPa)。
+
+2. timestamp → DateTime
+   - Event timestamp।
+
+📌 SensorInterval constants:
+
+1. SensorInterval.fastestInterval
+   - Fastest requested update interval।
+
+2. SensorInterval.gameInterval
+   - Game-oriented interval।
+
+3. SensorInterval.uiInterval
+   - UI-oriented interval।
+
+4. SensorInterval.normalInterval
+   - Normal/default interval।
+
+📌 Android hardware/OS sampling rate guarantee করে না।
+📌 Web samplingPeriod setting ignore করে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. AccelerometerEvent
+   - Gravity-included acceleration data।
+
+2. UserAccelerometerEvent
+   - Gravity-filtered acceleration data।
+
+3. GyroscopeEvent
+   - Rotation-rate data।
+
+4. MagnetometerEvent
+   - Magnetic-field data।
+
+5. BarometerEvent
+   - Atmospheric pressure data।
+
+6. SensorInterval
+   - Sampling period constants।
+
+7. Sensors
+   - Sensor stream implementation singleton।
+
+8. SensorsPlatform
+   - Platform interface।
+
+9. Stream<T>
+   - Sensor event stream।
+
+10. StreamSubscription<T>
+    - Stream listener lifecycle controller।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. User accelerometer
+
+final subscription = userAccelerometerEventStream().listen((event) {
+  debugPrint('${event.x}, ${event.y}, ${event.z}');
+});
+
+📌 B. Magnetometer
+
+final subscription = magnetometerEventStream().listen((event) {
+  debugPrint('Magnetic field: ${event.x}, ${event.y}, ${event.z}');
+});
+
+📌 C. Barometer
+
+final subscription = barometerEventStream().listen((event) {
+  debugPrint('Pressure: ${event.pressure} hPa');
+});
+
+📌 D. Custom sampling period
+
+final subscription = accelerometerEventStream(
+  samplingPeriod: const Duration(milliseconds: 100),
+).listen(onAccelerometerEvent);
+
+📌 E. Error handling
+
+accelerometerEventStream().listen(
+  onEvent,
+  onError: (error) {
+    // Sensor unavailable or platform error.
+  },
+  cancelOnError: true,
+);
+
+📌 F. Cancel subscription
+
+await subscription.cancel();
+
+📌 G. Sensor smoothing
+   - Moving average/low-pass filter ব্যবহার করে jitter reduce করো।
+   - Raw sensor values সরাসরি navigation/medical decisions-এ ব্যবহার করো না।
+
+📌 H. iOS configuration
+   - Info.plist-এ NSMotionUsageDescription key যোগ করো।
+   - Barometer access-এর জন্য plugin requirement follow করো।
+
+📌 I. Performance
+   - High-frequency sensor stream-এ প্রতি event-এ expensive rebuild করো না।
+   - Sampling period, throttle/debounce ও selective UI updates বিবেচনা করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND APIS
+================================================================================
+
+- accelerometerEventStream
+- userAccelerometerEventStream
+- gyroscopeEventStream
+- magnetometerEventStream
+- barometerEventStream
+- AccelerometerEvent
+- UserAccelerometerEvent
+- GyroscopeEvent
+- MagnetometerEvent
+- BarometerEvent
+- SensorInterval
+- Sensors
+- SensorsPlatform
+- StreamSubscription
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example on a sensor-capable Android/iOS device.
+2. Rotate and tilt the device; observe accelerometer values.
+3. Compare AccelerometerEvent and UserAccelerometerEvent.
+4. Rotate the device and observe gyroscope values.
+5. Read magnetometer values where supported.
+6. Read barometer pressure where supported.
+7. Change samplingPeriod.
+8. Handle missing sensor errors.
+9. Cancel all subscriptions when the page is disposed.
+10. Explain why sensor streams should be throttled before expensive UI updates.
 
 ================================================================================
 */
