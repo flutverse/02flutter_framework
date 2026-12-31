@@ -58,7 +58,7 @@ class MyApp extends StatelessWidget {
                           },
                         ),
                         ListTile(
-                          leading: const Icon(Icons.delete, color: Colors.red),
+                          leading: const Icon(Icons.delete, color: Colors.teal),
                           title: const Text('Delete'),
                           onTap: () {
                             Navigator.of(context).pop('Delete');
