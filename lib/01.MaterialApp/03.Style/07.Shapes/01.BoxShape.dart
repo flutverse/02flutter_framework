@@ -73,7 +73,7 @@ class BoxShapePracticeApp extends StatelessWidget {
 2. BoxShape.rectangle rectangular box তৈরি করে।
 3. BoxShape.circle available Rect-এর মধ্যে centered circle তৈরি করে।
 4. Rectangle shape-এ borderRadius কাজ করে।
-5. Circle shape-এ borderRadius উপেক্ষা করা হয়।
+5. Circle shape ব্যবহার করলে borderRadius অবশ্যই null রাখতে হবে; একসঙ্গে দিলে assertion হয়।
 6. Wide rectangular box-এ BoxShape.circle দিলে shortest side অনুযায়ী circle তৈরি হয়।
 7. BoxShape child clipping control করে না; clipping আলাদাভাবে configure করতে হয়।
 
@@ -144,7 +144,7 @@ BoxDecoration({
 
 2. borderRadius → BorderRadiusGeometry?
    - Rectangle shape-এর corner radius।
-   - Circle shape-এ উপেক্ষিত হয়।
+   - Circle shape-এর সঙ্গে borderRadius non-null হলে assertion হয়।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
@@ -243,7 +243,7 @@ Material(
 2. Create a circle using BoxShape.circle.
 3. Change the box width and height and observe circle size.
 4. Apply BorderRadius to a rectangle.
-5. Apply BorderRadius to a circle and observe that it is ignored.
+5. Set borderRadius with BoxShape.circle and observe the constructor assertion; keep it null.
 6. Compare BoxShape.circle and CircleBorder.
 7. Clip a network image using ClipOval.
 8. Create a circular profile avatar using CircleAvatar.
