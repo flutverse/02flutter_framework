@@ -1,245 +1,353 @@
-// File: 02.BoxDecoration.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const BoxDecorationPracticeApp());
+
+class BoxDecorationPracticeApp extends StatelessWidget {
+  const BoxDecorationPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('02.BoxDecoration Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: Colors.deepPurple.shade100,
-            borderRadius: BorderRadius.circular(20),
-            boxShadow: const [
-              BoxShadow(
-                color: Colors.black26,
-                blurRadius: 10,
-                offset: Offset(2, 4),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('BoxDecoration Practice')),
+        body: Center(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: Colors.deepPurple.shade100,
+              border: Border.all(
+                color: Colors.deepPurple,
+                width: 2,
               ),
-            ],
-          ),
-          position: DecorationPosition.background,
-          child: const Padding(
-            padding: EdgeInsets.all(32),
-            child: Text('BoxDecoration'),
+              borderRadius: BorderRadius.circular(20),
+              boxShadow: const [
+                BoxShadow(
+                  color: Colors.black26,
+                  blurRadius: 10,
+                  offset: Offset(2, 4),
+                ),
+              ],
+            ),
+            child: const Padding(
+              padding: EdgeInsets.all(32),
+              child: Text('BoxDecoration'),
+            ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 Section 2: লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget Focused Explanation)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 DecoratedBox ]
 
-📌 BoxDecoration-এর মূল কাজ ও ভূমিকা (Purpose of BoxDecoration):
-1. উদ্দেশ্য (Purpose):
-   - বক্সের রং, বর্ডার, বর্ডার রেডিয়াস, গ্র্যাডিয়েন্ট, শ্যাডো, ইমেজ ইত্যাদি সাজানো।
-   - Container বা DecoratedBox এর decoration ফিল্ডে ব্যবহার করা হয়।
+1. BoxDecoration একটি concrete Decoration class।
+2. color box-এর background fill করে।
+3. Border.all() চারপাশে uniform border তৈরি করে।
+4. borderRadius rounded rectangle তৈরি করে।
+5. boxShadow box-এর পেছনে shadow paint করে।
+6. DecoratedBox decoration-টি render করে।
+7. Padding child text-কে border edge থেকে দূরে রাখে।
 
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - color: বক্সের বেস রঙ।
-   - gradient: লিনিয়ার/রেডিয়াল/সুইপ গ্র্যাডিয়েন্ট।
-   - border: বক্সের চারপাশের বর্ডার।
-   - borderRadius: কোণা ব dedicó (radius)।
-   - boxShadow: বক্সের দিয়ে শ্যাডো/ডেপথ ইফেক্ট।
-   - backgroundBlendMode: রং ও গ্র্যাডিয়েন্টের মিক্সিং মোড।
-   - backgroundColor: ডেকোরেশনের ভেতরের রঙ (bg color)।
-   - shape: বক্সের আকার (rectangle / circle)।
-   - image: ডেকোরেশন ইমেজ (DecorationImage)।
 ================================================================================
-*/
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – BOXDECORATION
+================================================================================
 
-/*
-================================================================================
-Section 3: BoxDecoration – ALL PROPERTIES WITH DEFAULT VALUES
-================================================================================
-- color: Color? = null  (values: any Color or null)
-- decorationPosition: DecorationPosition = DecorationPosition.background  (values: background, foreground)
-- image: DecorationImage? = null  (values: any DecorationImage or null)
-- colorFilter: ColorFilter? = null  (values: any ColorFilter or null)
-- backgroundBlendMode: BlendMode? = null  (values: any BlendMode or null)
-- border: Border? = null  (values: any Border or null)
-- borderRadius: BorderRadius? = null  (values: any BorderRadius or null)
-- boxShadow: List<BoxShadow>? = null  (values: list of BoxShadow or null)
-- gradient: Gradient? = null  (values: any Gradient or null)
-- backgroundColor: Color? = null  (values: any Color or null)
-- shape: BoxShape = BoxShape.rectangle  (values: BoxShape.rectangle, BoxShape.circle)
-- isComplex: bool = false  (values: true, false)
-================================================================================
-*/
+📌 BoxDecoration কী?
+   - Rectangular অথবা circular box-এর visual appearance describe করে।
+   - Decoration class extend করে।
+   - Color, gradient, image, border, rounded corner ও shadow configure করতে ব্যবহৃত হয়।
 
-/*
-================================================================================
-Section 4: DecoratedBox – ALL MAIN PROPERTIES WITH DEFAULT VALUES
-================================================================================
-- decoration: Decoration = const BoxDecoration()  (values: any Decoration)
-- decorationPosition: DecorationPosition = DecorationPosition.background  (values: background, foreground)
-- child: Widget? = null  (values: any Widget or null)
-================================================================================
-*/
+📌 কোথায় ব্যবহার হয়?
+   - DecoratedBox(decoration: ...)
+   - Container(decoration: ...)
+   - Decoration গ্রহণ করে এমন অন্যান্য API।
 
-/*
+📌 Painting order:
+   1. boxShadow box-এর পেছনে paint হয়।
+   2. color background fill করে।
+   3. gradient color-এর উপরে paint হয়।
+   4. image gradient-এর উপরে paint হয়।
+   5. border body-এর উপরে paint হয়।
+
+📌 গুরুত্বপূর্ণ নিয়ম:
+   1. shape default BoxShape.rectangle।
+   2. shape BoxShape.circle হলে borderRadius কার্যকর হয় না।
+   3. borderRadius rectangular shape-এর corner round করে।
+   4. color ও gradient একসঙ্গে থাকলে gradient color-এর উপরে paint হয়।
+   5. backgroundBlendMode color/gradient background-এর blend behavior নির্ধারণ করে।
+   6. BoxDecoration-এর shape/borderRadius child-কে automatically clip করে না।
+   7. Child clip করতে ClipRRect/ClipPath বা উপযুক্ত clipping widget ব্যবহার করো।
+   8. isComplex true হলে painting cache benefit হতে পারে।
+
+📌 শেখার লক্ষ্য:
+   - BoxDecoration constructor ও properties বোঝা।
+   - Color, gradient, image, border ও shadow combine করা।
+   - Shape এবং clipping-এর পার্থক্য বোঝা।
+   - BoxDecoration ও ShapeDecoration তুলনা করা।
+
 ================================================================================
-Section 5: EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – BOXDECORATION
 ================================================================================
-🔗 Related Widgets: DecoratedBox, Container, BoxShadow, BorderRadius, Border, DecorationImage, Gradient
-📝 Practice Tasks:
-1. BoxDecoration-এ gradient + borderRadius একসাথে দিন।
-2. boxShadow দিয়ে depth ইফেক্ট যোগ করুন।
-3. shape: BoxShape.circle দিয়ে বক্সকে বৃত্তাকার করুন।
-💡 Snippet:
-```dart
+
+const BoxDecoration({
+  Color? color,
+  DecorationImage? image,
+  BoxBorder? border,
+  BorderRadiusGeometry? borderRadius,
+  List<BoxShadow>? boxShadow,
+  Gradient? gradient,
+  BlendMode? backgroundBlendMode,
+  BoxShape shape = BoxShape.rectangle,
+})
+
+📌 Constructor Parameters:
+
+1. color → Color?
+   - Box-এর background color।
+
+2. image → DecorationImage?
+   - Box-এর মধ্যে image paint করে।
+
+3. border → BoxBorder?
+   - Box-এর edge-এ border আঁকে।
+   - Border বা BorderDirectional ব্যবহার করা যায়।
+
+4. borderRadius → BorderRadiusGeometry?
+   - Rectangular box-এর corner round করে।
+   - shape circle হলে এটি উপেক্ষিত হয়।
+
+5. boxShadow → List<BoxShadow>?
+   - Box-এর পেছনে এক বা একাধিক shadow paint করে।
+
+6. gradient → Gradient?
+   - Background-এ gradient paint করে।
+   - LinearGradient, RadialGradient বা SweepGradient ব্যবহার করা যায়।
+
+7. backgroundBlendMode → BlendMode?
+   - Background color/gradient-এর blending mode নির্ধারণ করে।
+
+8. shape → BoxShape
+   - Default BoxShape.rectangle।
+   - BoxShape.rectangle অথবা BoxShape.circle।
+
+================================================================================
+🇧🇩 4.1 BOXDECORATION – PROPERTIES
+================================================================================
+
+1. backgroundBlendMode → BlendMode?
+   - Color/gradient background blending mode।
+
+2. border → BoxBorder?
+   - Border configuration।
+
+3. borderRadius → BorderRadiusGeometry?
+   - Rounded rectangle corner configuration।
+
+4. boxShadow → List<BoxShadow>?
+   - Shadow list।
+
+5. color → Color?
+   - Background color।
+
+6. gradient → Gradient?
+   - Background gradient।
+
+7. image → DecorationImage?
+   - Background image।
+
+8. shape → BoxShape
+   - Rectangle/circle shape।
+
+9. isComplex → bool
+   - Painting cache benefit হবে কি না; inherited Decoration property।
+
+10. padding → EdgeInsetsGeometry
+    - Border-এর জন্য child content-এর প্রয়োজনীয় inset; inherited Decoration property।
+
+================================================================================
+🇧🇩 4.2 BOXDECORATION – METHODS
+================================================================================
+
+1. copyWith({
+     Color? color,
+     DecorationImage? image,
+     BoxBorder? border,
+     BorderRadiusGeometry? borderRadius,
+     List<BoxShadow>? boxShadow,
+     Gradient? gradient,
+     BlendMode? backgroundBlendMode,
+     BoxShape? shape,
+   }) → BoxDecoration
+   - Existing decoration-এর selected properties replace করে নতুন instance তৈরি করে।
+
+2. createBoxPainter([VoidCallback? onChanged]) → BoxPainter
+   - Decoration paint করার BoxPainter তৈরি করে।
+
+3. getClipPath(Rect rect, TextDirection textDirection) → Path
+   - Box-এর outer shape-এর clipping path ফেরত দেয়।
+
+4. hitTest(Size size, Offset position, {TextDirection? textDirection}) → bool
+   - Decoration-এর shape অনুযায়ী point hit করেছে কি না পরীক্ষা করে।
+
+5. scale(double factor) → BoxDecoration
+   - Decoration-এর visual dimensions scale করে।
+
+6. lerpFrom(Decoration? a, double t) → BoxDecoration?
+   - অন্য Decoration থেকে current BoxDecoration-এ interpolate করে।
+
+7. lerpTo(Decoration? b, double t) → BoxDecoration?
+   - Current BoxDecoration থেকে অন্য Decoration-এ interpolate করে।
+
+8. BoxDecoration.lerp(BoxDecoration? a, BoxDecoration? b, double t) → BoxDecoration?
+   - দুইটি BoxDecoration-এর মধ্যে interpolation করে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Decoration
+   - সব decoration-এর abstract base class।
+
+2. DecoratedBox
+   - BoxDecoration render করে।
+
+3. Container
+   - Decoration-এর পাশাপাশি padding, alignment ও constraints combine করে।
+
+4. DecorationImage
+   - Decoration-এর background image configure করে।
+
+5. BoxBorder
+   - Box-এর border interface।
+
+6. Border
+   - Uniform বা side-specific border তৈরি করে।
+
+7. BorderRadius
+   - Rounded rectangle corner radius configure করে।
+
+8. BoxShadow
+   - Box-এর shadow configure করে।
+
+9. Gradient
+   - Linear/Radial/Sweep gradient-এর base class।
+
+10. ClipRRect
+    - Child-কে rounded rectangle shape-এ clip করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Gradient background
+
 BoxDecoration(
-  color: Colors.blue.shade100,
+  gradient: const LinearGradient(
+    colors: [Colors.teal, Colors.green],
+  ),
+);
+
+📌 B. Circular box
+
+BoxDecoration(
+  color: Colors.teal,
+  shape: BoxShape.circle,
+);
+
+📌 C. Background image
+
+BoxDecoration(
+  image: const DecorationImage(
+    image: AssetImage('assets/images/sample.jpg'),
+    fit: BoxFit.cover,
+  ),
+);
+
+📌 D. Multiple shadows
+
+BoxDecoration(
+  color: Colors.white,
+  boxShadow: const [
+    BoxShadow(color: Colors.black12, blurRadius: 4),
+    BoxShadow(color: Colors.black26, blurRadius: 12, offset: Offset(0, 4)),
+  ],
+);
+
+📌 E. Clip child to rounded corners
+
+ClipRRect(
+  borderRadius: BorderRadius.circular(20),
+  child: DecoratedBox(
+    decoration: const BoxDecoration(color: Colors.teal),
+    child: const SizedBox(
+      width: 160,
+      height: 100,
+      child: Center(child: Text('Clipped content')),
+    ),
+  ),
+);
+
+📌 F. Copy and modify
+
+final updated = const BoxDecoration(
+  color: Colors.teal,
+).copyWith(
   borderRadius: BorderRadius.circular(16),
-  boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 8)],
-)
-```
-================================================================================
-*/
+);
 
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: BoxDecoration)
-================================================================================
+📌 G. Animate decoration
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 BoxDecoration ]
-
-📌 BoxDecoration-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - BoxDecoration কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `decoration`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `borderRadius`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `boxShadow`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `blurRadius`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `offset`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `position`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - BoxDecoration-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+final decoration = BoxDecoration.lerp(
+  const BoxDecoration(color: Colors.teal),
+  const BoxDecoration(color: Colors.deepPurple),
+  0.5,
+);
 
 ================================================================================
-🇧🇩 3. BOXDECORATION – API / CONFIGURATION REFERENCE
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
 ================================================================================
 
-BoxDecoration:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. decoration: এই ফাইলে ব্যবহৃত named argument
-  // 6. color: এই ফাইলে ব্যবহৃত named argument
-  // 7. borderRadius: এই ফাইলে ব্যবহৃত named argument
-  // 8. boxShadow: এই ফাইলে ব্যবহৃত named argument
-  // 9. blurRadius: এই ফাইলে ব্যবহৃত named argument
-  // 10. offset: এই ফাইলে ব্যবহৃত named argument
-  // 11. position: এই ফাইলে ব্যবহৃত named argument
-  // 12. padding: এই ফাইলে ব্যবহৃত named argument
-  // 13. gradient: এই ফাইলে ব্যবহৃত named argument
-  // 14. border: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+- BoxDecoration
+- Decoration
+- DecoratedBox
+- BoxShape
+- BoxBorder
+- Border
+- BorderRadius
+- BorderRadiusGeometry
+- BoxShadow
+- DecorationImage
+- Gradient
+- LinearGradient
+- RadialGradient
+- SweepGradient
+- ClipRRect
+- Container
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – BOXDECORATION
+🇧🇩 8. PRACTICE TASKS
 ================================================================================
 
-BoxDecoration:
-  // এই ফাইলে শনাক্ত companion/configuration type: BoxDecoration
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
-
-================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-
-📌 A. Basic use
-   - `BoxDecoration`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
-
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, decoration` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
-
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
-
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
-
-📌 G. Important Related Widgets / APIs:
-   - BoxDecoration, BoxDecoration, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
-
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে BoxDecoration-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+1. Create a box with color, border and rounded corners.
+2. Add one and then multiple BoxShadow objects.
+3. Compare rectangle and circle shapes.
+4. Add LinearGradient, RadialGradient and SweepGradient.
+5. Add a DecorationImage with BoxFit.cover.
+6. Compare borderRadius with shape: BoxShape.circle.
+7. Clip child content using ClipRRect.
+8. Use copyWith() to update one property.
+9. Use BoxDecoration.lerp() to interpolate two decorations.
+10. Compare DecoratedBox(decoration: ...) with Container(decoration: ...).
 
 ================================================================================
 */
