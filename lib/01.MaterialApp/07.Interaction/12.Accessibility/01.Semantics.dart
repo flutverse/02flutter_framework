@@ -11,7 +11,7 @@ class RootApp extends StatelessWidget {
     home: Scaffold(
       appBar: AppBar(
         title: const Text('01.Semantics Practice'),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: Colors.teal,
         foregroundColor: Colors.white,
       ),
       body: Center(
@@ -19,7 +19,7 @@ class RootApp extends StatelessWidget {
           button: true,
           label: 'Accessible action',
           hint: 'Double tap to activate',
-          onTap: () {},
+          onTap: () => debugPrint('Accessible action activated'),
           child: const Icon(Icons.accessibility, size: 64),
         ),
       ),
