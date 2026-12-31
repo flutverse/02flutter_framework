@@ -177,7 +177,7 @@ TextField({
   ContentInsertionConfiguration? contentInsertionConfiguration,
   Clip clipBehavior = Clip.hardEdge,
   String? restorationId,
-  bool stylusHandwritingEnabled = ...,
+  bool stylusHandwritingEnabled = EditableText.defaultStylusHandwritingEnabled,
   bool enableIMEPersonalizedLearning = true,
   bool? enableInlinePrediction,
   EditableTextContextMenuBuilder? contextMenuBuilder,
