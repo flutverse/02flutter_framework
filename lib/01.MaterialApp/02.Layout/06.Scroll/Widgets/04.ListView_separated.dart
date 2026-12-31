@@ -150,7 +150,7 @@ ListView.separated({
 
 8. itemExtentBuilder → ItemExtentBuilder?
    - Default null।
-   - Child index অনুযায়ী main-axis extent নির্ধারণ করে।
+   - index ও SliverLayoutDimensions অনুযায়ী child-এর main-axis extent নির্ধারণ করে।
 
 9. itemBuilder → NullableIndexedWidgetBuilder
    - Required।
