@@ -6,12 +6,22 @@ import 'package:flutter/material.dart';
 ================================================================================
 */
 
-void main() {
-  runApp(const MainAxisAlignmentPracticeApp());
-}
+void main() => runApp(const MainAxisAlignmentPracticeApp());
 
 class MainAxisAlignmentPracticeApp extends StatelessWidget {
   const MainAxisAlignmentPracticeApp({super.key});
+
+  Widget _buildItems() {
+    return Row(
+      children: [
+        Container(width: 32, height: 32, color: Colors.deepPurple),
+        const SizedBox(width: 8),
+        Container(width: 32, height: 32, color: Colors.orange),
+        const SizedBox(width: 8),
+        Container(width: 32, height: 32, color: Colors.green),
+      ],
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -22,184 +32,48 @@ class MainAxisAlignmentPracticeApp extends StatelessWidget {
         body: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // ============================================================
-              // 01. ROW - HORIZONTAL MAIN AXIS
-              // ============================================================
-
-              const Text('01. Row - MainAxisAlignment'),
-
-              // Start
-              Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  Container(width: 60, height: 60, color: Colors.deepPurple),
-                  Container(width: 60, height: 60, color: Colors.orange),
-                  Container(width: 60, height: 60, color: Colors.green),
-                ],
-              ),
-
-              const SizedBox(height: 15),
-
-              // End
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  Container(width: 60, height: 60, color: Colors.deepPurple),
-                  Container(width: 60, height: 60, color: Colors.orange),
-                  Container(width: 60, height: 60, color: Colors.green),
-                ],
-              ),
-
-              const SizedBox(height: 15),
-
-              // Center
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Container(width: 60, height: 60, color: Colors.deepPurple),
-                  Container(width: 60, height: 60, color: Colors.orange),
-                  Container(width: 60, height: 60, color: Colors.green),
-                ],
-              ),
-
-              const SizedBox(height: 15),
-
-              // Space Between
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Container(width: 60, height: 60, color: Colors.deepPurple),
-                  Container(width: 60, height: 60, color: Colors.orange),
-                  Container(width: 60, height: 60, color: Colors.green),
-                ],
-              ),
-
-              const SizedBox(height: 15),
-
-              // Space Around
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  Container(width: 60, height: 60, color: Colors.deepPurple),
-                  Container(width: 60, height: 60, color: Colors.orange),
-                  Container(width: 60, height: 60, color: Colors.green),
-                ],
-              ),
-
-              const SizedBox(height: 15),
-
-              // Space Evenly
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  Container(width: 60, height: 60, color: Colors.deepPurple),
-                  Container(width: 60, height: 60, color: Colors.orange),
-                  Container(width: 60, height: 60, color: Colors.green),
-                ],
-              ),
-
-              const SizedBox(height: 30),
-
-              // ============================================================
-              // 02. COLUMN - VERTICAL MAIN AXIS
-              // ============================================================
-              const Text('02. Column - MainAxisAlignment'),
-
-              // Start
-              Container(
-                height: 250,
-                color: Colors.grey.shade300,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    Container(width: 60, height: 40, color: Colors.deepPurple),
-                    Container(width: 60, height: 40, color: Colors.orange),
-                    Container(width: 60, height: 40, color: Colors.green),
-                  ],
+              const Text('Row – Horizontal Main Axis'),
+              for (final alignment in MainAxisAlignment.values) ...[
+                Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: Text(alignment.name),
                 ),
-              ),
-
-              const SizedBox(height: 15),
-
-              // End
-              Container(
-                height: 250,
-                color: Colors.grey.shade300,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    Container(width: 60, height: 40, color: Colors.deepPurple),
-                    Container(width: 60, height: 40, color: Colors.orange),
-                    Container(width: 60, height: 40, color: Colors.green),
-                  ],
+                Container(
+                  height: 64,
+                  color: Colors.grey.shade300,
+                  child: Row(
+                    mainAxisAlignment: alignment,
+                    children: [
+                      Container(width: 32, height: 32, color: Colors.deepPurple),
+                      Container(width: 32, height: 32, color: Colors.orange),
+                      Container(width: 32, height: 32, color: Colors.green),
+                    ],
+                  ),
                 ),
-              ),
-
-              const SizedBox(height: 15),
-
-              // Center
-              Container(
-                height: 250,
-                color: Colors.grey.shade300,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Container(width: 60, height: 40, color: Colors.deepPurple),
-                    Container(width: 60, height: 40, color: Colors.orange),
-                    Container(width: 60, height: 40, color: Colors.green),
-                  ],
+              ],
+              const SizedBox(height: 24),
+              const Text('Column – Vertical Main Axis'),
+              for (final alignment in MainAxisAlignment.values) ...[
+                Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: Text(alignment.name),
                 ),
-              ),
-
-              const SizedBox(height: 15),
-
-              // Space Between
-              Container(
-                height: 250,
-                color: Colors.grey.shade300,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Container(width: 60, height: 40, color: Colors.deepPurple),
-                    Container(width: 60, height: 40, color: Colors.orange),
-                    Container(width: 60, height: 40, color: Colors.green),
-                  ],
+                Container(
+                  width: 120,
+                  height: 160,
+                  color: Colors.grey.shade300,
+                  child: Column(
+                    mainAxisAlignment: alignment,
+                    children: [
+                      Container(width: 32, height: 24, color: Colors.deepPurple),
+                      Container(width: 32, height: 24, color: Colors.orange),
+                      Container(width: 32, height: 24, color: Colors.green),
+                    ],
+                  ),
                 ),
-              ),
-
-              const SizedBox(height: 15),
-
-              // Space Around
-              Container(
-                height: 250,
-                color: Colors.grey.shade300,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    Container(width: 60, height: 40, color: Colors.deepPurple),
-                    Container(width: 60, height: 40, color: Colors.orange),
-                    Container(width: 60, height: 40, color: Colors.green),
-                  ],
-                ),
-              ),
-
-              const SizedBox(height: 15),
-
-              // Space Evenly
-              Container(
-                height: 250,
-                color: Colors.grey.shade300,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    Container(width: 60, height: 40, color: Colors.deepPurple),
-                    Container(width: 60, height: 40, color: Colors.orange),
-                    Container(width: 60, height: 40, color: Colors.green),
-                  ],
-                ),
-              ),
+              ],
             ],
           ),
         ),
@@ -210,174 +84,173 @@ class MainAxisAlignmentPracticeApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: MainAxisAlignment)
+🇧🇩 2. ENUM OVERVIEW – MAINAXISALIGNMENT
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ SingleChildScrollView ➔ Column ➔ Row / Column
+📌 MainAxisAlignment কী?
+   - MainAxisAlignment হলো Flex layout-এর main axis-এ children-এর position ও
+     free-space distribution নির্ধারণের enum।
+   - এটি Widget নয়; Row, Column ও Flex-এর mainAxisAlignment parameter-এ ব্যবহৃত হয়।
 
-📌 MainAxisAlignment-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+📌 Main axis:
+   - Row: horizontal।
+   - Column: vertical।
+   - Flex: direction অনুযায়ী horizontal বা vertical।
 
-1. উদ্দেশ্য (Purpose):
-   - Flexible layout (Row, Column) এর main axis-এ child গুলির বিন্যাস।
-   - Horizontal (Row) এবং Vertical (Column) main axis অনুযায়ী আলাদা আলাদা ব্যবহার।
-   - Child-গুলোর মধ্যবর্তী ও বাইরের ফাঁকা জায়গা নিয়ন্ত্রণ করা।
-
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - start: Main axis-এর শুরুতে; দিকটি mainAxisDirection এবং TextDirection/VerticalDirection দ্বারা নির্ধারিত হয়।
-   - end: Main axis-এর শেষে; দিকটি mainAxisDirection এবং TextDirection/VerticalDirection দ্বারা নির্ধারিত হয়।
-   - center: Main axis-এর মাঝখানে।
-   - spaceBetween: দুটি চাইল্ডের মাঝপথে সমান স্পেস, এজে স্পেস নেই।
-   - spaceAround: প্রতিটি child-এর দুই পাশে সমান space; দুই প্রান্তে তার অর্ধেক space থাকে।
-   - spaceEvenly: child-গুলোর মাঝখানে এবং দুই প্রান্তে সমান space থাকে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - Row: Main Axis = Horizontal।
-   - Column: Main Axis = Vertical।
-   - MainAxisAlignment enum এর মান পরিবর্তন করলে বিন্যাস পরিবর্তন হয়।
-
-4. Child Relationship:
-   - MainAxisAlignment Row/Column-এর parameter।
-   - এর নিজস্ব কোনো child/children নেই।
-   - Flex widget-এও ব্যবহৃত হয়।
-
-5. State Management:
-   - MainAxisAlignment একটি enum type।
-   - নিজের কোনো স্টেট নেই।
-   - StatelessWidget-এর ভেতরে ব্যবহার করা যায়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Row-এ MainAxisAlignment.center দিলে চাইল্ডগুলো অনুভূমিকভাবে কেন্দ্রে আসবে।
-   - Column-এ MainAxisAlignment.center দিলে চাইল্ডগুলো উল্লম্বভাবে কেন্দ্রে আসবে।
-   - Space alignment দৃশ্যমান হতে main axis-এ অতিরিক্ত খালি জায়গা থাকতে হবে।
-   - Row-তে সাধারণত সীমাবদ্ধ width এবং Column-এ সীমাবদ্ধ height প্রয়োজন; না হলে Flex তার main axis-এ যতটুকু জায়গা পায় ততটুকুই নেয়।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - MainAxisAlignment-এর ৬টি enum value শিখা।
-   - Row এবং Column-এ একই enum ব্যবহার করলে আলাদা আলাদা ভিজ্যুয়াল ফলাফল বুঝা।
-   - MainAxisAlignment.spaceBetween, spaceAround, spaceEvenly পার্থক্য চেনা।
+📌 Default:
+   - Row ও Column-এর mainAxisAlignment default MainAxisAlignment.start।
 
 ================================================================================
-🇧🇩 3. MAINAXISALIGNMENT – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 3. ENUM VALUES
 ================================================================================
 
-// MainAxisAlignment (enum)
-// Type: MainAxisAlignment
-// Default: MainAxisAlignment.start
-//
-// Values:
-//   MainAxisAlignment.start        - Children aligned at the start of the main axis
-//   MainAxisAlignment.end          - Children aligned at the end of the main axis
-//   MainAxisAlignment.center       - Children aligned at the center of the main axis
-//   MainAxisAlignment.spaceBetween - Equal space between children, no space at edges
-//   MainAxisAlignment.spaceAround  - Equal space around each child (half space at edges)
-//   MainAxisAlignment.spaceEvenly  - Equal space between and around children (full space everywhere)
+1. MainAxisAlignment.start
+   - Main axis-এর শুরুতে children সাজায়।
+   - Row-তে start TextDirection দ্বারা এবং Column-এ VerticalDirection দ্বারা
+     প্রভাবিত হয়।
 
-// Usage:
-// Row(mainAxisAlignment: MainAxisAlignment.center, ...)
-// Column(mainAxisAlignment: MainAxisAlignment.spaceBetween, ...)
+2. MainAxisAlignment.end
+   - Main axis-এর শেষে children সাজায়।
 
-*/
-/*
+3. MainAxisAlignment.center
+   - Children-কে main axis-এর মাঝখানে রাখে।
+
+4. MainAxisAlignment.spaceBetween
+   - Children-এর মাঝখানে সমান space দেয়; দুই প্রান্তে extra space থাকে না।
+
+5. MainAxisAlignment.spaceAround
+   - প্রতিটি child-এর চারপাশে সমান space দেয়; দুই প্রান্তের space মাঝের gap-এর অর্ধেক।
+
+6. MainAxisAlignment.spaceEvenly
+   - দুই প্রান্ত এবং children-এর মাঝখানে সমান space দেয়।
+
+📌 Space distribution কাজ করতে main axis-এ অতিরিক্ত available space থাকতে হবে।
+   MainAxisSize.min বা unbounded main axis-এ space* values প্রত্যাশিত ফল নাও দিতে পারে।
+
 ================================================================================
-🇧🇩 4. CROSSAXISALIGNMENT – ALL MAIN PROPERTIES WITH DEFAULT VALUES
-================================================================================
-
-// CrossAxisAlignment (enum)
-// Type: CrossAxisAlignment
-// Default: CrossAxisAlignment.center
-//
-// Values:
-//   CrossAxisAlignment.start   - Children aligned at the start of the cross axis
-//   CrossAxisAlignment.end     - Children aligned at the end of the cross axis
-//   CrossAxisAlignment.center  - Children aligned at the center of the cross axis
-//   CrossAxisAlignment.stretch - Children stretched to fill the cross axis bounds
-//   CrossAxisAlignment.baseline- Children aligned by their text baseline (Row + textBaseline only)
-
-// Usage:
-// Row(crossAxisAlignment: CrossAxisAlignment.stretch, ...)
-// Column(crossAxisAlignment: CrossAxisAlignment.start, ...)
-
-*/
-/*
-================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. ENUM PROPERTIES AND METHODS
 ================================================================================
 
-📌 A. Row vs Column Axes
+Dart enum-এর inherited API:
 
-// Row: Main axis = Horizontal, Cross axis = Vertical
+1. name → String
+   - Enum value-এর নাম; যেমন 'spaceBetween'।
+
+2. index → int
+   - Declaration order অনুযায়ী zero-based index।
+
+3. values → List<MainAxisAlignment>
+   - সব enum value-এর immutable list।
+
+4. values.byName(String name)
+   - Name দিয়ে enum value খুঁজে দেয়; না পেলে ArgumentError throw করে।
+
+5. toString() → String
+   - Enum value-এর string representation দেয়।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. MainAxisSize
+   - Flex main axis-এ min নাকি max size নেবে তা নির্ধারণ করে।
+
+2. CrossAxisAlignment
+   - Cross axis বরাবর child alignment নির্ধারণ করে।
+
+3. Row
+   - Horizontal main axis ব্যবহার করে।
+
+4. Column
+   - Vertical main axis ব্যবহার করে।
+
+5. Flex
+   - direction অনুযায়ী Row/Column-এর মতো layout করে।
+
+6. TextDirection
+   - Horizontal main axis-এর start/end direction resolve করে।
+
+7. VerticalDirection
+   - Vertical main axis-এর start/end direction resolve করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Center
+
 Row(
-  mainAxisAlignment: MainAxisAlignment.center,     // horizontal center
-  crossAxisAlignment: CrossAxisAlignment.end,      // vertical bottom
-  children: [Icon(Icons.home), Icon(Icons.star)],
+  mainAxisAlignment: MainAxisAlignment.center,
+  children: const [
+    Icon(Icons.home),
+    Icon(Icons.star),
+  ],
 );
 
-// Column: Main axis = Vertical, Cross axis = Horizontal
-Column(
-  mainAxisAlignment: MainAxisAlignment.spaceBetween, // vertical spread
-  crossAxisAlignment: CrossAxisAlignment.stretch,    // horizontal full width
-  children: [Container(color: Colors.red, height: 50)],
-);
-
-📌 B. SpaceBetween / spaceAround / spaceEvenly Visual Difference
+📌 B. Space between
 
 Row(
   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  children: [
-    Container(width: 50, height: 50, color: Colors.red),
-    Container(width: 50, height: 50, color: Colors.green),
-    Container(width: 50, height: 50, color: Colors.blue),
+  children: const [
+    Icon(Icons.home),
+    Icon(Icons.search),
+    Icon(Icons.person),
   ],
 );
+
+📌 C. Space around
 
 Row(
   mainAxisAlignment: MainAxisAlignment.spaceAround,
-  children: [
-    Container(width: 50, height: 50, color: Colors.red),
-    Container(width: 50, height: 50, color: Colors.green),
-    Container(width: 50, height: 50, color: Colors.blue),
+  children: const [
+    Icon(Icons.home),
+    Icon(Icons.search),
+    Icon(Icons.person),
   ],
 );
 
-Row(
+📌 D. Space evenly
+
+Column(
   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-  children: [
-    Container(width: 50, height: 50, color: Colors.red),
-    Container(width: 50, height: 50, color: Colors.green),
-    Container(width: 50, height: 50, color: Colors.blue),
+  children: const [
+    Text('First'),
+    Text('Second'),
+    Text('Third'),
   ],
 );
 
-📌 C. baseline alignment in Row
+📌 E. Read all enum values
 
-Row(
-  crossAxisAlignment: CrossAxisAlignment.baseline,
-  textBaseline: TextBaseline.alphabetic,
-  children: [
-    const Text('A', style: TextStyle(fontSize: 30)),
-    const Text('B', style: TextStyle(fontSize: 60)),
-  ],
-);
+for (final alignment in MainAxisAlignment.values) {
+  debugPrint(alignment.name);
+}
 
-📌 G. Important Related Widgets:
-   - Row
-   - Column
-   - MainAxisAlignment
-   - CrossAxisAlignment
-   - MainAxisSize
-   - TextBaseline
-   - Wrap
-   - Flex
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
 
-📌 H. Practice Tasks:
-   1. Create a Row with MainAxisAlignment.center and CrossAxisAlignment.end.
-   2. Create a Column with MainAxisAlignment.spaceEvenly.
-   3. Compare spaceBetween, spaceAround, spaceEvenly side-by-side in Rows.
-   4. Use CrossAxisAlignment.stretch in a Row (full height children).
-   5. Use CrossAxisAlignment.stretch in a Column (full width children).
-   6. Align different sized Text widgets with baseline alignment.
-   7. Swap main/cross behaviors by exchanging Row and Column.
+- MainAxisAlignment
+- MainAxisSize
+- CrossAxisAlignment
+- Row
+- Column
+- Flex
+- TextDirection
+- VerticalDirection
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Compare all six MainAxisAlignment values in a Row.
+2. Compare the same values in a Column.
+3. Compare spaceBetween, spaceAround and spaceEvenly.
+4. Change MainAxisSize.max to MainAxisSize.min and observe space distribution.
+5. Change TextDirection and observe Row start/end.
+6. Change VerticalDirection and observe Column start/end.
+7. Iterate over MainAxisAlignment.values and print each name.
+8. Use MainAxisAlignment.values.byName('center').
 
 ================================================================================
 */
