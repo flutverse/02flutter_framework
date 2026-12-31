@@ -179,19 +179,22 @@ const MultiChildRenderObjectWidget({
    - Default const empty list।
    - RenderObject-এর children হিসেবে mount হওয়া widget list।
 
-📌 Inherited abstract methods from RenderObjectWidget:
+📌 Inherited lifecycle methods from RenderObjectWidget:
 
-1. createRenderObject(BuildContext context) → RenderObject
-   - Parent RenderObject create করে।
+1. createElement() → MultiChildRenderObjectElement
+   - Multi-child RenderObjectElement তৈরি করে; base class-এ implemented।
 
-2. updateRenderObject(
+2. createRenderObject(BuildContext context) → RenderObject (protected)
+   - Parent RenderObject create করে; subclass-কে implement করতে হয়।
+
+3. updateRenderObject(
      BuildContext context,
      covariant RenderObject renderObject,
-   ) → void
-   - Existing RenderObject update করে।
+   ) → void (protected)
+   - Existing RenderObject update করার hook; base implementation empty, subclass override করে।
 
-3. didUnmountRenderObject(covariant RenderObject renderObject) → void
-   - Unmount-এর পর optional cleanup hook।
+4. didUnmountRenderObject(covariant RenderObject renderObject) → void (protected)
+   - Unmount-এর পর optional cleanup hook; default implementation empty।
 
 ================================================================================
 🇧🇩 4.1 MULTI-CHILD RENDEROBJECT MIXINS
