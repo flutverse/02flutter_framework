@@ -1,205 +1,312 @@
-// File: 03.SliverList.dart
 import 'package:flutter/material.dart';
 
-// ============================================================================
-// Section 1: COMPLETE RUNNABLE EXAMPLE
-// ============================================================================
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const SliverListPracticeApp());
+
+class SliverListPracticeApp extends StatelessWidget {
+  const SliverListPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-        debugShowCheckedModeBanner: false,
-        home: Scaffold(
-          appBar: AppBar(
-            title: const Text('03.SliverList Practice'),
-            backgroundColor: Colors.deepPurple,
-            foregroundColor: Colors.white,
-          ),
-          body: CustomScrollView(
-            slivers: [
-              const SliverAppBar(title: Text('Sliver'), pinned: true),
-              SliverList(
-                delegate: SliverChildBuilderDelegate(
-                  (context, index) => ListTile(title: Text('Sliver item $index')),
-                  childCount: 8,
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        body: CustomScrollView(
+          slivers: [
+            const SliverAppBar(
+              title: Text('SliverList Practice'),
+              pinned: true,
+            ),
+            SliverList(
+              delegate: SliverChildBuilderDelegate(
+                (context, index) => ListTile(
+                  leading: CircleAvatar(child: Text('$index')),
+                  title: Text('Sliver item $index'),
+                  subtitle: const Text('Built on demand'),
                 ),
+                childCount: 50,
               ),
-            ],
-          ),
+            ),
+          ],
         ),
-      );
+      ),
+    );
+  }
 }
 
 /*
 ================================================================================
-Section 2: LEARNING (Bengali + English)
-================================================================================
-উইজেট: SliverList
-
-1. উদ্দেশ্য (Purpose):
-   - Sliver-ভিত্তিক lazy list তৈরি করে CustomScrollView-তে scroll করা।
-
-2. প্রধান প্যারামিটার:
-   - delegate: SliverChildDelegate — SliverChildBuilderDelegate / SliverChildListDelegate।
-
-3. Companion classes: SliverChildBuilderDelegate, SliverChildListDelegate, CustomScrollView।
-
-4. State management: StatelessWidget।
-================================================================================
-*/
-
-/*
-================================================================================
-Section 3: PARAMETER DICTIONARY (Type / Default / Values)
-================================================================================
-delegate   : SliverChildDelegate   | required | SliverChildBuilderDelegate, SliverChildListDelegate
-key        : Key?                  | null     | any Key
-================================================================================
-*/
-
-/*
-================================================================================
-Section 4: COMPANION CLASSES
-================================================================================
-SliverChildBuilderDelegate, SliverChildListDelegate, CustomScrollView
-================================================================================
-*/
-
-/*
-================================================================================
-Section 5: EXTRA LEARNING
-================================================================================
-- SliverChildBuilderDelegate lazy loading দেয়, performance ভালো।
-- childCount দিলে scroll extent সঠিক হয়।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: SliverList)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 SliverList ]
-
-📌 SliverList-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - SliverList কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `slivers`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `pinned`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `delegate`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `childCount`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `classes`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `management`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `key`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - SliverList-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. CustomScrollView sliver widgets-এর একটি scrollable viewport তৈরি করে।
+2. SliverAppBar pinned অবস্থায় scroll-এর সময় top-এ থাকে।
+3. SliverList একটি linear sliver list তৈরি করে।
+4. SliverChildBuilderDelegate builder callback দিয়ে child on demand তৈরি করে।
+5. childCount: 50 মোট child সংখ্যা নির্ধারণ করে।
+6. ListTile প্রতিটি row-এর visual content তৈরি করে।
 
 ================================================================================
-🇧🇩 3. SLIVERLIST – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – SLIVERLIST
 ================================================================================
 
-SliverList:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. slivers: এই ফাইলে ব্যবহৃত named argument
-  // 6. pinned: এই ফাইলে ব্যবহৃত named argument
-  // 7. delegate: এই ফাইলে ব্যবহৃত named argument
-  // 8. childCount: এই ফাইলে ব্যবহৃত named argument
-  // 9. classes: এই ফাইলে ব্যবহৃত named argument
-  // 10. management: এই ফাইলে ব্যবহৃত named argument
-  // 11. key: এই ফাইলে ব্যবহৃত named argument
+📌 SliverList-এর কাজ:
+   - CustomScrollView-এর মধ্যে lazy linear list তৈরি করে।
+   - Child-এর height/extent variable হতে পারে।
+   - Visible ও cache area-র প্রয়োজন অনুযায়ী child layout/build করে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Widget type:
+   - SliverList একটি SliverMultiBoxAdaptorWidget।
+   - RenderSliverList তৈরি করে।
+   - Child creation-এর জন্য SliverChildDelegate প্রয়োজন।
+
+📌 Delegates:
+   1. SliverChildBuilderDelegate
+      - Builder callback দিয়ে child on demand তৈরি করে।
+      - Large/dynamic list-এর জন্য উপযোগী।
+
+   2. SliverChildListDelegate
+      - Existing List<Widget> থেকে child সরবরাহ করে।
+      - Small/static list-এর জন্য উপযোগী।
+
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. delegate required।
+   2. SliverList নিজে childCount নেয় না; delegate child count নির্ধারণ করে।
+   3. Variable extent child-এর জন্য উপযোগী।
+   4. Child extent আগে থেকে জানা না থাকলে SliverList layout-এর সময় child মাপে।
+   5. Known item count থাকলে delegate-এর childCount নির্দিষ্ট করো।
+   6. Fixed-height child হলে SliverFixedExtentList বেশি efficient হতে পারে।
+   7. একই scroll view-তে SliverGrid ও অন্য sliver-এর সঙ্গে combine করা যায়।
+
+📌 শেখার লক্ষ্য:
+   - SliverList ও ListView-এর পার্থক্য বোঝা।
+   - SliverChildDelegate ব্যবহার করা।
+   - Lazy child creation বোঝা।
+   - Variable ও fixed extent list-এর পার্থক্য বোঝা।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – SLIVERCHILDBUILDERDELEGATE
+🇧🇩 4. MAIN API REFERENCE – SLIVERLIST
 ================================================================================
 
-SliverChildBuilderDelegate:
-  // এই ফাইলে শনাক্ত companion/configuration type: SliverChildBuilderDelegate
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+SliverList({
+  Key? key,
+  required SliverChildDelegate delegate,
+})
+
+📌 Constructor Parameters:
+
+1. key
+   - Type: Key?
+   - Default: null
+   - Widget identity নির্ধারণ করে।
+
+2. delegate
+   - Type: SliverChildDelegate
+   - Required।
+   - Child কীভাবে তৈরি হবে, child count, keep-alive ও semantic behavior নির্ধারণ করে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 SLIVERCHILDBUILDERDELEGATE
 ================================================================================
 
-📌 A. Basic use
-   - `SliverList`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+SliverChildBuilderDelegate(
+  IndexedWidgetBuilder builder, {
+  int? childCount,
+  bool addAutomaticKeepAlives = true,
+  bool addRepaintBoundaries = true,
+  bool addSemanticIndexes = true,
+  SemanticIndexCallback? semanticIndexCallback,
+  int semanticIndexOffset = 0,
+  ChildIndexGetter? findChildIndexCallback,
+})
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, slivers` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+1. builder → IndexedWidgetBuilder
+   - Required।
+   - BuildContext ও index নিয়ে child তৈরি করে।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+2. childCount → int?
+   - Default null।
+   - মোট child count নির্ধারণ করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+3. addAutomaticKeepAlives → bool
+   - Default true।
+   - AutomaticKeepAlive wrapper যোগ করে।
 
-📌 G. Important Related Widgets / APIs:
-   - SliverList, SliverChildBuilderDelegate, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+4. addRepaintBoundaries → bool
+   - Default true।
+   - RepaintBoundary wrapper যোগ করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে SliverList-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+5. addSemanticIndexes → bool
+   - Default true।
+   - IndexedSemantics wrapper যোগ করে।
+
+6. semanticIndexCallback → SemanticIndexCallback?
+   - Child-এর semantic index নির্ধারণ করে।
+
+7. semanticIndexOffset → int
+   - Default 0।
+   - Semantic index-এর offset।
+
+8. findChildIndexCallback → ChildIndexGetter?
+   - Key থেকে reordered child-এর নতুন index খুঁজে দেয়।
+
+================================================================================
+🇧🇩 4.2 SLIVERCHILDLISTDELEGATE
+================================================================================
+
+SliverChildListDelegate(
+  List<Widget> children, {
+  bool addAutomaticKeepAlives = true,
+  bool addRepaintBoundaries = true,
+  bool addSemanticIndexes = true,
+  SemanticIndexCallback? semanticIndexCallback,
+  int semanticIndexOffset = 0,
+})
+
+📌 কাজ:
+   - Existing Widget list থেকে child সরবরাহ করে।
+   - Small বা static list-এর জন্য উপযোগী।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. CustomScrollView
+   - এক viewport-এ একাধিক sliver combine করে।
+
+2. SliverFixedExtentList
+   - Fixed main-axis extent-এর list তৈরি করে।
+
+3. SliverPrototypeExtentList
+   - Prototype widget-এর extent দিয়ে list layout করে।
+
+4. SliverGrid
+   - Grid-based sliver layout তৈরি করে।
+
+5. SliverChildDelegate
+   - Sliver child creation strategy-এর base class।
+
+6. SliverChildBuilderDelegate
+   - Lazy builder child creation।
+
+7. SliverChildListDelegate
+   - Existing widget list child creation।
+
+8. AutomaticKeepAliveClientMixin
+   - Child state keep-alive রাখতে signal দেয়।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. SliverChildListDelegate
+
+SliverList(
+  delegate: SliverChildListDelegate(
+    const [
+      ListTile(title: Text('One')),
+      ListTile(title: Text('Two')),
+      ListTile(title: Text('Three')),
+    ],
+  ),
+);
+
+📌 B. SliverChildBuilderDelegate
+
+SliverList(
+  delegate: SliverChildBuilderDelegate(
+    (context, index) => ListTile(title: Text('Item $index')),
+    childCount: 100,
+  ),
+);
+
+📌 C. Preserve state after reorder
+
+SliverList(
+  delegate: SliverChildBuilderDelegate(
+    (context, index) {
+      final item = items[index];
+      return ListTile(
+        key: ValueKey(item.id),
+        title: Text(item.title),
+      );
+    },
+    childCount: items.length,
+    findChildIndexCallback: (key) {
+      final valueKey = key as ValueKey<String>;
+      return items.indexWhere((item) => item.id == valueKey.value);
+    },
+  ),
+);
+
+📌 D. Combine SliverList and SliverGrid
+
+CustomScrollView(
+  slivers: [
+    SliverList(
+      delegate: SliverChildBuilderDelegate(
+        (context, index) => ListTile(title: Text('List $index')),
+        childCount: 10,
+      ),
+    ),
+    SliverGrid(
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+      ),
+      delegate: SliverChildBuilderDelegate(
+        (context, index) => Card(child: Center(child: Text('Grid $index'))),
+        childCount: 8,
+      ),
+    ),
+  ],
+);
+
+📌 E. Fixed extent alternative
+
+SliverFixedExtentList(
+  itemExtent: 72,
+  delegate: SliverChildBuilderDelegate(
+    (context, index) => ListTile(title: Text('Fixed item $index')),
+    childCount: 100,
+  ),
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- SliverList
+- SliverMultiBoxAdaptorWidget
+- RenderSliverList
+- SliverChildDelegate
+- SliverChildBuilderDelegate
+- SliverChildListDelegate
+- SliverFixedExtentList
+- SliverPrototypeExtentList
+- SliverGrid
+- CustomScrollView
+- AutomaticKeepAliveClientMixin
+- RepaintBoundary
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a SliverList with 20 items using SliverChildBuilderDelegate.
+2. Rebuild it using SliverChildListDelegate.
+3. Compare lazy builder and explicit list delegates.
+4. Add childCount and observe scroll extent.
+5. Add stable keys and reorder data.
+6. Use findChildIndexCallback to preserve child state.
+7. Combine SliverList with SliverGrid.
+8. Compare SliverList with SliverFixedExtentList.
+9. Use AutomaticKeepAliveClientMixin in a stateful list child.
+10. Build a profile activity list using SliverList.
 
 ================================================================================
 */
