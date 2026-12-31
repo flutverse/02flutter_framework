@@ -32,10 +32,28 @@ class FadeInImagePracticeApp extends StatelessWidget {
     );
   }
 }
+
+/*
+================================================================================
+🇧🇩 2. CODE BREAKDOWN
+================================================================================
+
+1. MaterialApp অ্যাপের root widget হিসেবে কাজ করছে।
+2. Scaffold একটি Material page structure তৈরি করছে।
+3. Center FadeInImage widget-টিকে page-এর কেন্দ্রে রাখছে।
+4. placeholder parameter-এ loading অবস্থায় দেখানোর ImageProvider দেওয়া হয়েছে।
+5. image parameter-এ final image-এর ImageProvider দেওয়া হয়েছে।
+6. width, height এবং fit image-এর display size ও fitting নিয়ন্ত্রণ করে।
+7. Image load হলে FadeInImage placeholder ও final image-এর মধ্যে fade
+   transition পরিচালনা করে।
+
+================================================================================
+*/
+
 /*
 
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: FadeInImage)
+🇧🇩 3. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: FadeInImage)
 ================================================================================
 
 📌 উইজেটটির অবস্থান (Widget Hierarchy):
@@ -89,14 +107,14 @@ class FadeInImagePracticeApp extends StatelessWidget {
    - fadeInDuration, fadeOutDuration ও তাদের curve কাস্টমাইজ করা।
 
 ================================================================================
-🇧🇩 3. FADEINIMAGE – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4. MAIN API REFERENCE – FADEINIMAGE
 ================================================================================
 
 FadeInImage(
-  // 1. placeholder (Required)
+  // 1. placeholder (Required named parameter)
   // Type: ImageProvider<Object>
   // Default: No default value
-  const NetworkImage('https://picsum.photos/20'),
+  placeholder: const NetworkImage('https://picsum.photos/20'),
 
   // 2. image (Required)
   // Type: ImageProvider<Object>
@@ -216,7 +234,7 @@ FadeInImage(
 
 
 ================================================================================
-🇧🇩 4. IMAGEPROVIDER / BOXFIT – ALL MAIN PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4.1 IMAGEPROVIDER / BOXFIT – RELEVANT API
 ================================================================================
 
 // ImageProvider implementations:
@@ -245,7 +263,39 @@ FadeInImage(
 
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+/*
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. ImageProvider
+   - Placeholder এবং final image-এর source সরবরাহ করে।
+
+2. AssetImage
+   - Application asset bundle থেকে placeholder বা image load করে।
+
+3. NetworkImage
+   - Network URL থেকে placeholder বা final image load করে।
+
+4. MemoryImage
+   - Memory-তে থাকা encoded image bytes থেকে image load করে।
+
+5. BoxFit
+   - Placeholder এবং final image কীভাবে available bounds-এ fit হবে তা নির্ধারণ করে।
+
+6. ImageErrorWidgetBuilder
+   - Placeholder বা final image load ব্যর্থ হলে fallback widget তৈরি করে।
+
+7. FadeInImage.assetNetwork()
+   - Asset placeholder এবং network final image ব্যবহারের convenience constructor।
+
+8. FadeInImage.memoryNetwork()
+   - Memory placeholder এবং network final image ব্যবহারের convenience constructor।
+
+================================================================================
+*/
+
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
 
 📌 A. Basic FadeInImage
@@ -268,8 +318,8 @@ FadeInImage(
 📌 C. FadeInImage.assetNetwork Constructor
 
 FadeInImage.assetNetwork(
-  'assets/placeholder.jpg',
-  'https://picsum.photos/240',
+  placeholder: 'assets/placeholder.jpg',
+  image: 'https://picsum.photos/240',
   width: 240,
   height: 160,
   fit: BoxFit.cover,
@@ -283,22 +333,42 @@ FadeInImage(
   imageErrorBuilder: (context, error, stack) => const Icon(Icons.error),
 );
 
-📌 G. Important Related Widgets:
-   - Image
-   - FadeInImage
-   - RawImage
-   - ImageIcon
-   - BoxFit
-   - ImageProvider
 
-📌 H. Practice Tasks:
-   1. Display a FadeInImage with placeholder and final image.
-   2. Change fadeInDuration to 1 second.
-   3. Set fadeOutDuration to 200ms.
-   4. Use AssetImage placeholder + NetworkImage final.
-   5. Use imageErrorBuilder to show error icon.
-   6. Change fadeInCurve to Curves.easeOut.
-   7. Compare FadeInImage vs Image loading behavior.
 
 ================================================================================
+/*
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- FadeInImage
+- Image
+- ImageProvider
+- AssetImage
+- NetworkImage
+- MemoryImage
+- BoxFit
+- ImageErrorWidgetBuilder
+- FadeTransition
+- Curve
+- Duration
+
+================================================================================
+*/
+
+/*
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Display a FadeInImage with placeholder and final image.
+2. Change fadeInDuration to 1 second.
+3. Set fadeOutDuration to 200ms.
+4. Use AssetImage placeholder + NetworkImage final.
+5. Use imageErrorBuilder to show error icon.
+6. Change fadeInCurve to Curves.easeOut.
+7. Compare FadeInImage with Image and its loadingBuilder/frameBuilder.
+
+================================================================================
+*/
 */
