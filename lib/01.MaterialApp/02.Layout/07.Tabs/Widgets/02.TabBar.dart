@@ -225,10 +225,10 @@ TabBar({
     - Tab tap হলে tab index callback।
 
 25. onHover → TabValueChanged<bool>?
-    - Tab hover state পরিবর্তনে callback।
+    - Pointer tab-এ enter/exit করলে callback; value ও tab index দেয়।
 
 26. onFocusChange → TabValueChanged<bool>?
-    - Tab focus state পরিবর্তনে callback।
+    - Tab focus state পরিবর্তনে callback; focus value ও tab index দেয়।
 
 27. physics → ScrollPhysics?
     - Scrollable TabBar-এর scroll behavior নির্ধারণ করে।
@@ -249,7 +249,21 @@ TabBar({
     - Selected indicator-এর animation behavior।
 
 ================================================================================
-🇧🇩 4.1 TABBARINDICATORSIZE – ENUM VALUES
+🇧🇩 4.1 TABVALUECHANGED – CALLBACK TYPE
+================================================================================
+
+typedef TabValueChanged<T> = void Function(T value, int index)
+
+📌 Parameters:
+   1. value → T
+      - onHover-এ pointer enter হলে true, exit হলে false।
+      - onFocusChange-এ focus পাওয়া হলে true, focus হারালে false।
+
+   2. index → int
+      - যে tab-এর hover/focus state পরিবর্তিত হয়েছে তার zero-based index।
+
+================================================================================
+🇧🇩 4.2 TABBARINDICATORSIZE – ENUM VALUES
 ================================================================================
 
 1. TabBarIndicatorSize.tab
@@ -260,7 +274,7 @@ TabBar({
    - Indicator শুধু tab label widget-এর bounds অনুসরণ করে।
 
 ================================================================================
-🇧🇩 4.2 TABINDICATORANIMATION – ENUM VALUES
+🇧🇩 4.3 TABINDICATORANIMATION – ENUM VALUES
 ================================================================================
 
 1. TabIndicatorAnimation.linear
@@ -273,7 +287,7 @@ TabBar({
    animation নির্বাচন করা হয়।
 
 ================================================================================
-🇧🇩 4.3 TABALIGNMENT – ENUM VALUES
+🇧🇩 4.4 TABALIGNMENT – ENUM VALUES
 ================================================================================
 
 1. TabAlignment.start
