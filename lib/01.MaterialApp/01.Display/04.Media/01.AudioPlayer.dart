@@ -299,13 +299,14 @@ ReleaseMode.release
 ReleaseMode.loop
 ReleaseMode.stop
 
-// PlayerMode enum
-PlayerMode.mediaPlayer
-PlayerMode.lowLatency
+// PlayerMode enum (deprecated in current audioplayers releases)
+// PlayerMode.mediaPlayer
+// PlayerMode.lowLatency
 
 📌 BytesSource ব্যবহার করলে dart:typed_data থেকে Uint8List import করতে হবে।
-📌 PlayerMode.lowLatency সাধারণত short sound effect-এর জন্য উপযোগী; এতে
-   position ও duration update-এর মতো সব feature পাওয়া যায় না।
+📌 PlayerMode deprecated: lowLatency mode কেবল deprecated
+   audioplayers_android implementation-এ সমর্থিত এবং ভবিষ্যৎ release-এ
+   সরিয়ে ফেলা হতে পারে। নতুন project-এ PlayerMode ব্যবহার না করাই উচিত।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
