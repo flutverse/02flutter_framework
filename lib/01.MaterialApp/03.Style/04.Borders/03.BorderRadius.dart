@@ -146,7 +146,8 @@ const BorderRadius.vertical({
 4. bottomRight → Radius
    - Bottom-right corner radius।
 
-5. BorderRadius.zero → BorderRadius
+📌 Static constant:
+   - BorderRadius.zero → BorderRadius
    - সব corner-এর radius zero।
 
 ================================================================================
