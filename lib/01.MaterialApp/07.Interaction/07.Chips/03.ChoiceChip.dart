@@ -90,6 +90,9 @@ ChoiceChip({
   Color? selectedColor,
   Color? backgroundColor,
   Color? disabledColor,
+  String? tooltip,
+  BorderSide? side,
+  Color? color,
   Color? shadowColor,
   double? elevation,
   double? pressElevation,
@@ -100,7 +103,15 @@ ChoiceChip({
   EdgeInsetsGeometry? padding,
   VisualDensity? visualDensity,
   MaterialTapTargetSize? materialTapTargetSize,
-  BorderSide? side,
+  Color? surfaceTintColor,
+  IconThemeData? iconTheme,
+  Color? selectedShadowColor,
+  bool? showCheckmark,
+  Color? checkmarkColor,
+  ShapeBorder avatarBorder = const CircleBorder(),
+  BoxConstraints? avatarBoxConstraints,
+  ChipAnimationStyle? chipAnimationStyle,
+  MouseCursor? mouseCursor,
 })
 
 ================================================================================
