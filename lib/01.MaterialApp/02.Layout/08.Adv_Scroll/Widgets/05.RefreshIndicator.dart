@@ -269,6 +269,28 @@ typedef RefreshCallback = Future<void> Function();
    - Refresh operation complete হলে Future complete করতে হবে।
 
 ================================================================================
+🇧🇩 4.4 REFRESHINDICATORSTATUS – ENUM VALUES
+================================================================================
+
+1. RefreshIndicatorStatus.drag
+   - Pointer down; user pull gesture শুরু করেছে।
+
+2. RefreshIndicatorStatus.armed
+   - যথেষ্ট drag হয়েছে; release করলে onRefresh run করবে।
+
+3. RefreshIndicatorStatus.snap
+   - Indicator final displacement position-এ animate করছে।
+
+4. RefreshIndicatorStatus.refresh
+   - onRefresh callback চলছে।
+
+5. RefreshIndicatorStatus.done
+   - Refresh complete; indicator fade out করছে।
+
+6. RefreshIndicatorStatus.canceled
+   - Refresh trigger হওয়ার আগেই gesture cancel; indicator fade out করছে।
+
+================================================================================
 🇧🇩 5. RELATED API REFERENCE
 ================================================================================
 
