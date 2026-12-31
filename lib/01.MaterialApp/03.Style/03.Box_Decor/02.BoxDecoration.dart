@@ -20,9 +20,9 @@ class BoxDecorationPracticeApp extends StatelessWidget {
         body: Center(
           child: DecoratedBox(
             decoration: BoxDecoration(
-              color: Colors.deepPurple.shade100,
+              color: Colors.teal.shade100,
               border: Border.all(
-                color: Colors.deepPurple,
+                color: Colors.teal,
                 width: 2,
               ),
               borderRadius: BorderRadius.circular(20),
@@ -253,7 +253,7 @@ const BoxDecoration({
 
 BoxDecoration(
   gradient: const LinearGradient(
-    colors: [Colors.teal, Colors.green],
+    colors: [Colors.teal, Colors.teal],
   ),
 );
 
@@ -309,7 +309,7 @@ final updated = const BoxDecoration(
 
 final decoration = BoxDecoration.lerp(
   const BoxDecoration(color: Colors.teal),
-  const BoxDecoration(color: Colors.deepPurple),
+  const BoxDecoration(color: Colors.teal),
   0.5,
 );
 
