@@ -22,12 +22,12 @@ class BorderPracticeApp extends StatelessWidget {
             width: 240,
             height: 140,
             decoration: BoxDecoration(
-              color: Colors.deepPurple.shade50,
+              color: Colors.teal.shade50,
               border: const Border(
-                top: BorderSide(color: Colors.deepPurple, width: 3),
+                top: BorderSide(color: Colors.teal, width: 3),
                 right: BorderSide(color: Colors.teal, width: 5),
-                bottom: BorderSide(color: Colors.orange, width: 3),
-                left: BorderSide(color: Colors.green, width: 5),
+                bottom: BorderSide(color: Colors.teal, width: 3),
+                left: BorderSide(color: Colors.teal, width: 5),
               ),
               borderRadius: BorderRadius.circular(16),
             ),
@@ -235,15 +235,15 @@ const Border.all(
 📌 B. Only selected sides
 
 const Border(
-  top: BorderSide(color: Colors.red, width: 2),
-  bottom: BorderSide(color: Colors.blue, width: 2),
+  top: BorderSide(color: Colors.teal, width: 2),
+  bottom: BorderSide(color: Colors.teal, width: 2),
 );
 
 📌 C. Symmetric border
 
 const Border.symmetric(
   vertical: BorderSide(color: Colors.teal, width: 2),
-  horizontal: BorderSide(color: Colors.orange, width: 1),
+  horizontal: BorderSide(color: Colors.teal, width: 1),
 );
 
 📌 D. No border on one side
@@ -258,7 +258,7 @@ const Border(
 📌 E. Outside stroke alignment
 
 const Border.all(
-  color: Colors.deepPurple,
+  color: Colors.teal,
   width: 3,
   strokeAlign: BorderSide.strokeAlignOutside,
 );
