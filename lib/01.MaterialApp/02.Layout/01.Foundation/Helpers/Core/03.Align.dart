@@ -14,6 +14,7 @@ class AlignPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('Align Practice')),
@@ -21,7 +22,7 @@ class AlignPracticeApp extends StatelessWidget {
           child: Container(
             width: 260,
             height: 180,
-            color: Colors.deepPurple.shade100,
+            color: Colors.teal.shade100,
             child: Align(
               alignment: Alignment.bottomRight,
               child: const Icon(Icons.place, size: 40),
