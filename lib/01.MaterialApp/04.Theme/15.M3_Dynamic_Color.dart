@@ -1,91 +1,81 @@
+import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter/material.dart';
 
-void main() => runApp(const Material3ColorPracticeApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class Material3ColorPracticeApp extends StatelessWidget {
-  const Material3ColorPracticeApp({super.key});
+void main() => runApp(const DynamicColorPracticeApp());
+
+class DynamicColorPracticeApp extends StatelessWidget {
+  const DynamicColorPracticeApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final lightScheme = ColorScheme.fromSeed(
-      seedColor: Colors.teal,
-      brightness: Brightness.light,
-      dynamicSchemeVariant: DynamicSchemeVariant.tonalSpot,
-    );
-
-    final darkScheme = ColorScheme.fromSeed(
-      seedColor: Colors.teal,
-      brightness: Brightness.dark,
-      dynamicSchemeVariant: DynamicSchemeVariant.tonalSpot,
-    );
-
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: lightScheme,
-      ),
-      darkTheme: ThemeData(
-        useMaterial3: true,
-        colorScheme: darkScheme,
-      ),
-      themeMode: ThemeMode.light,
-      home: Scaffold(
-        appBar: AppBar(title: const Text('Material 3 Color Practice')),
-        body: Builder(
-          builder: (context) {
-            final scheme = Theme.of(context).colorScheme;
-
-            return Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(24),
-                    color: scheme.primaryContainer,
-                    child: Text(
-                      'Primary container',
-                      style: TextStyle(color: scheme.onPrimaryContainer),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  FilledButton(
-                    onPressed: () {},
-                    child: const Text('Material 3 action'),
-                  ),
-                  const SizedBox(height: 24),
-                  _ColorRolePreview(
-                    label: 'Dark scheme preview',
-                    color: darkScheme.surfaceContainerHighest,
-                    foreground: darkScheme.onSurface,
-                  ),
-                ],
-              ),
+    return DynamicColorBuilder(
+      builder: (lightDynamic, darkDynamic) {
+        final lightScheme = lightDynamic ??
+            ColorScheme.fromSeed(
+              seedColor: Colors.teal,
+              brightness: Brightness.light,
             );
-          },
-        ),
-      ),
-    );
-  }
-}
 
-class _ColorRolePreview extends StatelessWidget {
-  const _ColorRolePreview({
-    required this.label,
-    required this.color,
-    required this.foreground,
-  });
+        final darkScheme = darkDynamic ??
+            ColorScheme.fromSeed(
+              seedColor: Colors.teal,
+              brightness: Brightness.dark,
+            );
 
-  final String label;
-  final Color color;
-  final Color foreground;
+        return MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: ThemeData(
+            useMaterial3: true,
+            colorScheme: lightScheme,
+          ),
+          darkTheme: ThemeData(
+            useMaterial3: true,
+            colorScheme: darkScheme,
+          ),
+          home: Builder(
+            builder: (context) {
+              final scheme = Theme.of(context).colorScheme;
+              final brandColor = Colors.orange.harmonizeWith(scheme.primary);
 
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(20),
-      color: color,
-      child: Text(label, style: TextStyle(color: foreground)),
+              return Scaffold(
+                appBar: AppBar(title: const Text('M3 Dynamic Color')),
+                body: Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(24),
+                        color: scheme.primaryContainer,
+                        child: Text(
+                          'Device dynamic color',
+                          style: TextStyle(
+                            color: scheme.onPrimaryContainer,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      Container(
+                        padding: const EdgeInsets.all(24),
+                        color: brandColor,
+                        child: const Text(
+                          'Harmonized brand color',
+                          style: TextStyle(color: Colors.white),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+        );
+      },
     );
   }
 }
@@ -95,226 +85,133 @@ class _ColorRolePreview extends StatelessWidget {
 🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-1. ColorScheme.fromSeed() seedColor থেকে coordinated Material 3 color roles generate করে।
-2. brightness light/dark palette নির্ধারণ করে।
-3. dynamicSchemeVariant palette generation style নির্বাচন করে।
-4. ThemeData.colorScheme-এ generated scheme assign করা হয়।
-5. MaterialApp.theme ও darkTheme আলাদা brightness scheme provide করে।
-6. Theme.of(context).colorScheme দিয়ে current theme-এর semantic colors access করা হয়।
-7. primaryContainer/onPrimaryContainer pair foreground/background contrast দেয়।
+1. dynamic_color package-এর DynamicColorBuilder device/system color schemes retrieve করে।
+2. builder lightDynamic ও darkDynamic ColorScheme দিতে পারে; platform support না থাকলে null।
+3. lightDynamic null হলে ColorScheme.fromSeed() light fallback তৈরি করে।
+4. darkDynamic null হলে ColorScheme.fromSeed() dark fallback তৈরি করে।
+5. MaterialApp.theme ও darkTheme দুইটি scheme ব্যবহার করে।
+6. Colors.orange.harmonizeWith(scheme.primary) brand color-কে dynamic primary-এর সঙ্গে
+   visually harmonize করে।
+7. Theme.of(context).colorScheme দিয়ে current light/dark scheme access করা হয়।
 
 ================================================================================
 🇧🇩 3. LEARNING TOPIC – MATERIAL 3 DYNAMIC COLOR
 ================================================================================
 
-📌 Material 3 color generation:
-   - ColorScheme.fromSeed() একটি fixed seed color থেকে tonal palette generate করে।
-   - Generated roles primary/secondary/tertiary/surface/error colors coordinate করে।
-   - Light ও dark brightness-এর জন্য আলাদা scheme তৈরি করা যায়।
+📌 Dynamic Color কী?
+   - Supported operating system থেকে user/system accent বা wallpaper-derived color scheme নেয়।
+   - Material 3 semantic ColorScheme তৈরি করে।
+   - App-এর palette user device theme-এর সঙ্গে adapt করতে পারে।
 
-📌 Important distinction:
-   1. ColorScheme.fromSeed() fixed seed color থেকে palette তৈরি করে।
-   2. এটি নিজে device wallpaper/system accent color read করে না।
-   3. Android wallpaper-based system dynamic color পেতে external dynamic_color package-এর
-      DynamicColorBuilder ব্যবহার করা যায়।
-   4. DynamicColorBuilder lightDynamic/darkDynamic ColorScheme দিতে পারে; unavailable হলে
-      ColorScheme.fromSeed() fallback হিসেবে ব্যবহার করা যায়।
-   5. ColorScheme.fromImageProvider() image থেকে dominant color extract করে scheme generate করে।
+📌 Flutter core বনাম package:
+   - ColorScheme.fromSeed(): developer-provided seed color থেকে palette তৈরি করে।
+   - DynamicColorBuilder: supported OS থেকে system dynamic colors সংগ্রহ করে।
+   - দুটো একই জিনিস নয়; DynamicColorBuilder unavailable হলে seed-based fallback ব্যবহার করা যায়।
 
-📌 DynamicSchemeVariant:
-   - tonalSpot
-   - fidelity
-   - content
-   - expressive
-   - fruitSalad
-   - monochrome
-   - neutral
-   - vibrant
-   - rainbow
+📌 Platform support (dynamic_color package):
+   - Android 12 / API 31 (S)+: wallpaper-derived dynamic color।
+   - Windows: system accent/window color।
+   - macOS: system accent color।
+   - Linux: supported desktop portal/GTK accent color।
+   - iOS ও Web-এর জন্য এই package বর্তমানে dynamic system color provide করে না; fallback scheme
+     ব্যবহার হবে।
 
 📌 Important:
-   1. seedColor palette generation-এর starting point।
-   2. brightness light/dark palette choose করে।
-   3. contrastLevel contrast adjustment control করে।
-   4. dynamicSchemeVariant palette style পরিবর্তন করে।
-   5. fromSeed() optional role overrides support করে।
-   6. Semantic roles যেমন primary/onPrimary ব্যবহার করো; raw Colors.* hardcode কমাও।
-   7. Dynamic system color availability platform/device/package support-এর উপর নির্ভর করে।
+   1. DynamicColorBuilder external package-এর StatefulWidget।
+   2. builder callback-এ lightDynamic ও darkDynamic nullable ColorScheme পাওয়া যায়।
+   3. Dynamic colors unavailable হলে null; fallback অবশ্যই provide করো।
+   4. MaterialApp-এর theme ও darkTheme-এ respective schemes দিতে হবে।
+   5. ThemeMode app কোন scheme ব্যবহার করবে তা নির্ধারণ করে।
+   6. harmonizeWith() custom brand color-কে dynamic primary-এর সঙ্গে harmonize করে।
+   7. Dynamic color availability platform/device/OS version অনুযায়ী নির্ভরশীল।
 
 📌 শেখার লক্ষ্য:
-   - Seed-based palette generation বোঝা।
-   - Wallpaper dynamic color ও seed color-এর পার্থক্য বোঝা।
-   - DynamicSchemeVariant ও contrastLevel ব্যবহার করা।
-   - Light/dark ColorScheme তৈরি করা।
+   - DynamicColorBuilder ব্যবহার করা।
+   - Dynamic ও fallback ColorScheme তৈরি করা।
+   - Light/dark dynamic colors configure করা।
+   - Custom brand color harmonize করা।
 
 ================================================================================
-🇧🇩 4. MAIN API REFERENCE – COLORSCHEME.FROMSEED
+🇧🇩 4. MAIN API REFERENCE – DYNAMICCOLORBUILDER
 ================================================================================
 
-ColorScheme.fromSeed({
-  required Color seedColor,
-  Brightness brightness = Brightness.light,
-  Color? primary,
-  Color? onPrimary,
-  Color? primaryContainer,
-  Color? onPrimaryContainer,
-  Color? secondary,
-  Color? onSecondary,
-  Color? secondaryContainer,
-  Color? onSecondaryContainer,
-  Color? tertiary,
-  Color? onTertiary,
-  Color? tertiaryContainer,
-  Color? onTertiaryContainer,
-  Color? error,
-  Color? onError,
-  Color? errorContainer,
-  Color? onErrorContainer,
-  Color? surface,
-  Color? onSurface,
-  Color? onSurfaceVariant,
-  Color? outline,
-  Color? outlineVariant,
-  Color? shadow,
-  Color? scrim,
-  Color? inverseSurface,
-  Color? onInverseSurface,
-  Color? inversePrimary,
-  DynamicSchemeVariant dynamicSchemeVariant = DynamicSchemeVariant.tonalSpot,
-  double contrastLevel = 0.0,
-  ...
+📌 Package import:
+
+import 'package:dynamic_color/dynamic_color.dart';
+
+📌 Constructor:
+
+DynamicColorBuilder({
+  Key? key,
+  required Widget Function(
+    ColorScheme? lightDynamic,
+    ColorScheme? darkDynamic,
+  ) builder,
 })
 
-📌 Note:
-   - Additional Material 3 role overrides-ও supported।
-   - এখানে commonly used parameters দেখানো হয়েছে; এটি full constructor signature নয়।
+1. key → Key?
+   - Widget identity নির্ধারণ করে।
 
-1. seedColor → Color
+2. builder → Widget Function(ColorScheme?, ColorScheme?)
    - Required।
-   - Palette generation-এর base color।
+   - Device dynamic light/dark schemes দিয়ে child Widget তৈরি করে।
 
-2. brightness → Brightness
-   - Default Brightness.light।
-   - Light/dark tonal palette select করে।
+📌 Callback parameters:
 
-3. dynamicSchemeVariant → DynamicSchemeVariant
-   - Default DynamicSchemeVariant.tonalSpot।
-   - Generated palette-এর style নির্বাচন করে।
+1. lightDynamic → ColorScheme?
+   - Device/system dynamic light color scheme।
+   - Unsupported/unavailable হলে null।
 
-4. contrastLevel → double
-   - Default 0.0।
-   - Generated color roles-এর contrast adjust করে।
-
-5. primary/secondary/tertiary
-   - Main semantic accent roles।
-
-6. onPrimary/onSecondary/onTertiary
-   - সংশ্লিষ্ট background role-এর foreground colors।
-
-7. primaryContainer/secondaryContainer/tertiaryContainer
-   - Container surface roles।
-
-8. error/errorContainer
-   - Error state colors।
-
-9. surface/onSurface/surfaceVariant roles
-   - Surface ও content colors।
-
-10. outline/outlineVariant
-    - Border/divider colors।
-
-11. inverseSurface/onInverseSurface/inversePrimary
-    - Inverse surface/content roles।
+2. darkDynamic → ColorScheme?
+   - Device/system dynamic dark color scheme।
+   - Unsupported/unavailable হলে null।
 
 ================================================================================
-🇧🇩 4.1 DYNAMICSCHEMEVARIANT – ENUM VALUES
+🇧🇩 4.1 DYNAMICCOLORBUILDER – STATE/LIFECYCLE
 ================================================================================
 
-1. tonalSpot
-   - Default balanced Material tonal palette।
-
-2. fidelity
-   - Seed color-এর fidelity বেশি রাখে।
-
-3. content
-   - Source/content color-এর উপর বেশি নির্ভর করে।
-
-4. expressive
-   - More expressive palette variation।
-
-5. fruitSalad
-   - Strongly contrasting accent palette।
-
-6. monochrome
-   - Monochromatic palette।
-
-7. neutral
-   - Low-chroma neutral palette।
-
-8. vibrant
-   - Higher-chroma palette।
-
-9. rainbow
-   - Broad rainbow-like palette।
+1. DynamicColorBuilder একটি StatefulWidget।
+2. createState() → DynamicColorBuilderState
+   - Dynamic color platform listener/plugin state manage করে।
+3. OS dynamic colors পাওয়া/পরিবর্তন হলে builder আবার execute হতে পারে।
+4. App-level fallback builder-এর মধ্যে provide করো।
+5. DynamicColorBuilder নিজে ThemeData তৈরি করে না; callback-এর ভিতরে app theme তৈরি করতে হয়।
 
 ================================================================================
-🇧🇩 4.2 COLORSCHEME.FROMIMAGEPROVIDER
+🇧🇩 4.2 DYNAMICCOLORPLUGIN – RELATED PLATFORM API
 ================================================================================
 
-ColorScheme.fromImageProvider({
-  required ImageProvider provider,
-  Brightness brightness = Brightness.light,
-  DynamicSchemeVariant dynamicSchemeVariant = DynamicSchemeVariant.tonalSpot,
-  double contrastLevel = 0.0,
-  ...
-}) → Future<ColorScheme>
+📌 DynamicColorPlugin:
+   - Package-এর platform interface/plugin access।
+   - Supported platform থেকে system color information retrieve করে।
 
-1. provider → ImageProvider
-   - Required; source image provider।
+Common APIs:
+1. DynamicColorPlugin.getAccentColor()
+   - Supported desktop platform-এর system accent color retrieve করে।
 
-2. brightness → Brightness
-   - Generated light/dark scheme।
+2. DynamicColorPlugin.getCorePalette()
+   - Android system CorePalette retrieve করতে পারে।
 
-3. dynamicSchemeVariant → DynamicSchemeVariant
-   - Palette generation style।
-
-4. contrastLevel → double
-   - Contrast adjustment।
-
-📌 Image provider থেকে prominent color extract করে coordinated scheme তৈরি করে।
-📌 এটি asynchronous; Future<ColorScheme> ফেরত দেয়।
+📌 Direct plugin calls advanced use case; সাধারণ app integration-এর জন্য DynamicColorBuilder
+   যথেষ্ট।
 
 ================================================================================
-🇧🇩 4.3 OPTIONAL SYSTEM DYNAMIC COLOR – EXTERNAL PACKAGE
+🇧🇩 4.3 COLOR HARMONIZATION – EXTENSION API
 ================================================================================
 
-📌 DynamicColorBuilder Flutter Material core-এর class নয়।
-   - এটি dynamic_color package থেকে আসে।
-   - Package dependency add করতে হবে:
-     dynamic_color
+📌 Color.harmonizeWith(Color designColor) → Color
+   - Custom color-এর hue/chroma dynamic design color-এর সঙ্গে visually harmonize করে।
+   - Original color-এর identity যতটা সম্ভব বজায় রাখে।
 
-📌 Typical usage:
+📌 ColorScheme.harmonized() → ColorScheme
+   - ColorScheme-এর semantic colors harmonize করে।
 
-DynamicColorBuilder(
-  builder: (lightDynamic, darkDynamic) {
-    final lightScheme = lightDynamic ??
-        ColorScheme.fromSeed(seedColor: Colors.teal);
+📌 Example:
 
-    final darkScheme = darkDynamic ??
-        ColorScheme.fromSeed(
-          seedColor: Colors.teal,
-          brightness: Brightness.dark,
-        );
+final brandColor = Colors.orange.harmonizeWith(colorScheme.primary);
 
-    return MaterialApp(
-      theme: ThemeData(colorScheme: lightScheme, useMaterial3: true),
-      darkTheme: ThemeData(colorScheme: darkScheme, useMaterial3: true),
-    );
-  },
-);
-
-📌 lightDynamic/darkDynamic null হলে fallback scheme ব্যবহার করো।
-📌 Platform support ও system dynamic color availability package documentation অনুযায়ী যাচাই করো।
+📌 Harmonization color generation-এর বিকল্প নয়; generated palette-এর সঙ্গে custom brand colors
+   visually integrate করতে সাহায্য করে।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
@@ -323,106 +220,108 @@ DynamicColorBuilder(
 1. ColorScheme
    - Material 3 semantic color roles।
 
-2. ThemeData
-   - App-wide color scheme রাখে।
+2. ColorScheme.fromSeed()
+   - Dynamic colors unavailable হলে fallback palette তৈরি করে।
 
-3. Theme
-   - Theme.of(context).colorScheme access দেয়।
+3. ThemeData
+   - Light/dark ColorScheme app theme-এ configure করে।
 
-4. DynamicSchemeVariant
-   - Seed-based palette style enum।
+4. MaterialApp
+   - theme, darkTheme ও themeMode provide করে।
 
-5. Brightness
-   - Light/dark palette mode।
+5. ThemeMode
+   - Light/dark/system theme selection।
 
-6. Color
-   - Seed ও individual role color।
+6. DynamicColorBuilder
+   - System dynamic schemes provide করে।
 
-7. ColorScheme.fromImageProvider
-   - Image-based palette generation।
+7. DynamicColorPlugin
+   - Platform dynamic color access।
 
-8. ThemeMode
-   - MaterialApp light/dark/system selection।
+8. Color.harmonizeWith()
+   - Custom brand color harmonize করে।
 
-9. DynamicColorBuilder
-   - dynamic_color package-এর system dynamic color builder।
+9. ColorScheme.harmonized()
+   - Scheme colors harmonize করে।
 
-10. ThemeExtension
-    - Custom application color roles যোগ করে।
+10. Brightness
+    - Light/dark scheme selection।
 
 ================================================================================
 🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
 
-📌 A. Light scheme
+📌 A. Dynamic color with fallback
 
-final lightScheme = ColorScheme.fromSeed(
-  seedColor: Colors.teal,
-  brightness: Brightness.light,
+DynamicColorBuilder(
+  builder: (lightDynamic, darkDynamic) {
+    final light = lightDynamic ??
+        ColorScheme.fromSeed(seedColor: Colors.teal);
+
+    final dark = darkDynamic ??
+        ColorScheme.fromSeed(
+          seedColor: Colors.teal,
+          brightness: Brightness.dark,
+        );
+
+    return MaterialApp(
+      theme: ThemeData(colorScheme: light, useMaterial3: true),
+      darkTheme: ThemeData(colorScheme: dark, useMaterial3: true),
+      home: const MyHomePage(),
+    );
+  },
 );
 
-📌 B. Dark scheme
+📌 B. Harmonize a brand color
 
-final darkScheme = ColorScheme.fromSeed(
-  seedColor: Colors.teal,
-  brightness: Brightness.dark,
+final brandColor = Colors.orange.harmonizeWith(
+  Theme.of(context).colorScheme.primary,
 );
 
-📌 C. Choose variant
+📌 C. Harmonize a complete scheme
 
-final vibrantScheme = ColorScheme.fromSeed(
-  seedColor: Colors.teal,
-  dynamicSchemeVariant: DynamicSchemeVariant.vibrant,
-);
+final harmonizedScheme = colorScheme.harmonized();
 
-📌 D. Increase contrast
+📌 D. Test fallback
+   - Dynamic scheme null ধরে seed-based fallback verify করো।
+   - Unsupported platform-এ app theme ঠিক আছে কি না পরীক্ষা করো।
 
-final highContrast = ColorScheme.fromSeed(
-  seedColor: Colors.teal,
-  contrastLevel: 1.0,
-);
+📌 E. Android dynamic color
+   - Android 12+ device wallpaper পরিবর্তন করে app palette observe করো।
 
-📌 E. Image-based scheme
-
-final scheme = await ColorScheme.fromImageProvider(
-  provider: const AssetImage('assets/images/sample.jpg'),
-);
-
-📌 F. Compare variants
-   - tonalSpot, expressive, fidelity ও monochrome compare করো।
-
-📌 G. Dynamic fallback
-   - Device dynamic scheme unavailable হলে fromSeed() fallback দাও।
+📌 F. Desktop dynamic color
+   - Supported Windows/macOS/Linux environment-এ system accent change করে পরীক্ষা করো।
 
 ================================================================================
 🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
 ================================================================================
 
+- DynamicColorBuilder
+- DynamicColorBuilderState
+- DynamicColorPlugin
 - ColorScheme
+- ColorScheme.fromSeed
+- ColorScheme.harmonized
+- Color.harmonizeWith
 - ThemeData
-- Theme
-- DynamicSchemeVariant
-- Brightness
-- Color
+- MaterialApp
 - ThemeMode
-- ColorScheme.fromImageProvider
-- DynamicColorBuilder (external package)
-- ThemeExtension
+- Brightness
 
 ================================================================================
 🇧🇩 8. PRACTICE TASKS
 ================================================================================
 
-1. Run the example and inspect generated color roles.
-2. Create light and dark schemes from one seed.
-3. Change DynamicSchemeVariant.
-4. Change contrastLevel.
-5. Override primary/secondary/tertiary roles.
-6. Compare tonalSpot, expressive and monochrome.
-7. Generate a scheme from an image.
-8. Explain the difference between seed-based and wallpaper-based dynamic color.
-9. Explore dynamic_color package and DynamicColorBuilder.
-10. Add fallback behavior when system dynamic colors are unavailable.
+1. Run the app on Android 12+ and inspect dynamic colors.
+2. Change device wallpaper and observe palette updates.
+3. Test lightDynamic and darkDynamic independently.
+4. Test fallback when dynamic schemes are null.
+5. Compare DynamicColorBuilder with ColorScheme.fromSeed.
+6. Configure MaterialApp theme and darkTheme.
+7. Change ThemeMode and inspect both schemes.
+8. Harmonize a custom brand color.
+9. Harmonize a complete ColorScheme.
+10. Test the app on Android, Windows, macOS, Linux and Web; document platform fallback behavior.
 
 ================================================================================
 */
