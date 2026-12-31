@@ -1,177 +1,294 @@
-// File: 03.Router_DeepLinks.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const RouterDeepLinksLessonApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class RouterDeepLinksLessonApp extends StatefulWidget {
+  const RouterDeepLinksLessonApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('03.Router DeepLinks Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Card(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.route, size: 64, color: Colors.deepPurple),
-                const SizedBox(height: 12),
-                Text('03.Router_DeepLinks'),
-                const SizedBox(height: 12),
-                const Text('Router 2.0 / deep-link architecture preview'),
-              ],
-            ),
+  State<RouterDeepLinksLessonApp> createState() =>
+      _RouterDeepLinksLessonAppState();
+}
+
+class _RouterDeepLinksLessonAppState extends State<RouterDeepLinksLessonApp> {
+  late final ArticleRouteParser _parser;
+  late final ArticleRouterDelegate _delegate;
+
+  @override
+  void initState() {
+    super.initState();
+    _parser = ArticleRouteParser();
+    _delegate = ArticleRouterDelegate();
+  }
+
+  @override
+  Widget build(BuildContext context) => MaterialApp.router(
+        debugShowCheckedModeBanner: false,
+        routeInformationParser: _parser,
+        routerDelegate: _delegate,
+      );
+}
+
+class ArticleRouteConfig {
+  const ArticleRouteConfig.home()
+      : slug = null,
+        source = null,
+        isUnknown = false;
+
+  const ArticleRouteConfig.article(this.slug, {this.source})
+      : isUnknown = false;
+
+  const ArticleRouteConfig.unknown()
+      : slug = null,
+        source = null,
+        isUnknown = true;
+
+  final String? slug;
+  final String? source;
+  final bool isUnknown;
+}
+
+class ArticleRouteParser extends RouteInformationParser<ArticleRouteConfig> {
+  @override
+  Future<ArticleRouteConfig> parseRouteInformation(
+    RouteInformation routeInformation,
+  ) async {
+    final uri = routeInformation.uri;
+    final segments = uri.pathSegments;
+
+    if (segments.isEmpty) return const ArticleRouteConfig.home();
+
+    if (segments.length == 2 && segments.first == 'article') {
+      return ArticleRouteConfig.article(
+        segments[1],
+        source: uri.queryParameters['source'],
+      );
+    }
+
+    return const ArticleRouteConfig.unknown();
+  }
+
+  @override
+  RouteInformation restoreRouteInformation(ArticleRouteConfig configuration) {
+    if (configuration.slug != null) {
+      return RouteInformation(
+        uri: Uri(
+          path: '/article/${configuration.slug}',
+          queryParameters:
+              configuration.source == null ? null : {'source': configuration.source!},
+        ),
+      );
+    }
+    return RouteInformation(
+      uri: Uri(path: configuration.isUnknown ? '/not-found' : '/'),
+    );
+  }
+}
+
+class ArticleRouterDelegate extends RouterDelegate<ArticleRouteConfig>
+    with ChangeNotifier, PopNavigatorRouterDelegateMixin<ArticleRouteConfig> {
+  @override
+  final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+
+  ArticleRouteConfig _configuration = const ArticleRouteConfig.home();
+
+  @override
+  ArticleRouteConfig get currentConfiguration => _configuration;
+
+  void _openArticle(String slug) {
+    _configuration = ArticleRouteConfig.article(slug, source: 'in-app');
+    notifyListeners();
+  }
+
+  void _goHome() {
+    _configuration = const ArticleRouteConfig.home();
+    notifyListeners();
+  }
+
+  @override
+  Future<void> setNewRoutePath(ArticleRouteConfig configuration) async {
+    _configuration = configuration;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Navigator(
+      key: navigatorKey,
+      pages: <Page<dynamic>>[
+        MaterialPage<void>(
+          key: const ValueKey('home'),
+          child: ArticleHomePage(
+            onOpenArticle: () => _openArticle('flutter-router'),
           ),
         ),
-      ),
-    ),
-  );
+        if (_configuration.slug != null)
+          MaterialPage<void>(
+            key: ValueKey('article-${_configuration.slug}'),
+            child: ArticleDetailsPage(
+              slug: _configuration.slug!,
+              source: _configuration.source,
+              onBack: _goHome,
+            ),
+          ),
+        if (_configuration.isUnknown)
+          MaterialPage<void>(
+            key: const ValueKey('not-found'),
+            child: ArticleNotFoundPage(onBack: _goHome),
+          ),
+      ],
+      onDidRemovePage: (page) {
+        if (page.key == const ValueKey('not-found') ||
+            page.key.toString().startsWith('[<' ) == false &&
+                page.key.toString().startsWith('ValueKey<String>("article-')) {
+          _goHome();
+        }
+      },
+    );
+  }
+}
+
+class ArticleHomePage extends StatelessWidget {
+  const ArticleHomePage({super.key, required this.onOpenArticle});
+
+  final VoidCallback onOpenArticle;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: const Text('Deep Links')),
+        body: Center(
+          child: ElevatedButton(
+            onPressed: onOpenArticle,
+            child: const Text('Open Flutter Router article'),
+          ),
+        ),
+      );
+}
+
+class ArticleDetailsPage extends StatelessWidget {
+  const ArticleDetailsPage({
+    super.key,
+    required this.slug,
+    required this.source,
+    required this.onBack,
+  });
+
+  final String slug;
+  final String? source;
+  final VoidCallback onBack;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: const Text('Article')),
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text('Article slug: $slug'),
+              Text('Opened from: ${source ?? 'direct link'}'),
+              const SizedBox(height: 12),
+              ElevatedButton(onPressed: onBack, child: const Text('Home')),
+            ],
+          ),
+        ),
+      );
+}
+
+class ArticleNotFoundPage extends StatelessWidget {
+  const ArticleNotFoundPage({super.key, required this.onBack});
+
+  final VoidCallback onBack;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: const Text('Article not found')),
+        body: Center(
+          child: ElevatedButton(onPressed: onBack, child: const Text('Home')),
+        ),
+      );
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Router architecture)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Router architecture ]
-
-📌 Router architecture-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - declarative routing ও deep-link architecture-এর dependency-free preview দেখানো।
-2. প্যারামিটার ম্যাপিং:
-   - route, navigator, dialog, overlay, settings এবং callback parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Router DeepLinks)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Router DeepLinks ]
-
-📌 Router DeepLinks-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Router DeepLinks কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `mainAxisSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `size`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Router DeepLinks-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+Router parser /article/flutter-router?source=in-app URL parse করে slug ও source
+configuration-এ রাখে। Browser address bar-এর direct deep link-ও একই parser পায়।
 
 ================================================================================
-🇧🇩 3. ROUTER DEEPLINKS – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-
-Router DeepLinks:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. padding: এই ফাইলে ব্যবহৃত named argument
-  // 6. mainAxisSize: এই ফাইলে ব্যবহৃত named argument
-  // 7. size: এই ফাইলে ব্যবহৃত named argument
-  // 8. color: এই ফাইলে ব্যবহৃত named argument
-  // 9. height: এই ফাইলে ব্যবহৃত named argument
-  // 10. Widget: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+1. URI pathSegments থেকে article slug নেওয়া হয়।
+2. queryParameters থেকে source নেওয়া হয়।
+3. ArticleRouteConfig typed deep-link state রাখে।
+4. restoreRouteInformation configuration থেকে URL পুনরায় তৈরি করে।
+5. RouterDelegate parsed config অনুযায়ী article page দেখায়।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 3. LEARNING TOPIC – ROUTER DEEP LINKS
 ================================================================================
-
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+Deep link হলো app-এর নির্দিষ্ট content বা location-এ সরাসরি পৌঁছানোর URL।
+Router architecture incoming URL-কে typed configuration-এ parse করে এবং
+browser URL restore/report করার পথও দেয়। Web URL, app links ও notification links
+একই route model ব্যবহার করতে পারে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE
 ================================================================================
+RouteInformationParser<T>:
+- parseRouteInformation(RouteInformation) → Future<T>
+- restoreRouteInformation(T) → RouteInformation?
 
-📌 A. Basic use
-   - `Router DeepLinks`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+RouteInformation:
+- uri → Uri
+- state → Object?
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, padding` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+Uri:
+- pathSegments → List<String>
+- queryParameters → Map<String, String>
+- path → String
+- query → String
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+RouterDelegate<T>:
+- currentConfiguration → T?
+- setNewRoutePath(T) → Future<void>
+- build(BuildContext) → Widget
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+- MaterialApp.router: Router-based app setup।
+- Router<T>: parser ও delegate connect করে।
+- RouteInformationProvider: incoming location provide করে।
+- RouterDelegate<T>: pages build করে।
+- Navigator.pages: declarative page stack।
+- Deep linking: app/web URL থেকে route resolve।
 
-📌 G. Important Related Widgets / APIs:
-   - Router DeepLinks, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+================================================================================
+🇧🇩 6. EXTRA LEARNING
+================================================================================
+- /article/<slug> path ব্যবহার করো।
+- ?source=notification query parameter parse করো।
+- Invalid slug validation যোগ করো।
+- Browser refresh ও Back/Forward test করো।
+- Android App Links/iOS Universal Links configuration আলাদাভাবে করতে হয়।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Router DeepLinks-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES
+================================================================================
+- RouteInformationParser<T>
+- RouteInformation
+- Uri
+- Router<T>
+- RouterDelegate<T>
+- Navigator
+- Page<T>
 
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+1. /article/flutter-router URL open করো।
+2. source query parameter parse করো।
+3. Unknown slug-এর জন্য not-found page দেখাও।
+4. Browser Back/Forward navigation test করো।
 ================================================================================
 */
