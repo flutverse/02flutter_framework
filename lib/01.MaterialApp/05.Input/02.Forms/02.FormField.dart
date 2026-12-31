@@ -1,180 +1,379 @@
-// File: 02.FormField.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const FormFieldPracticeApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class FormFieldPracticeApp extends StatelessWidget {
+  const FormFieldPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('02.FormField Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: FormField<String>(
-          initialValue: 'Valid value',
-          validator: (value) =>
-              value == null || value.isEmpty ? 'Required' : null,
-          builder: (state) => InputDecorator(
-            decoration: InputDecoration(
-              labelText: 'Validated field',
-              errorText: state.errorText,
-              border: const OutlineInputBorder(),
-            ),
-            child: Text(state.value ?? ''),
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: FormFieldPracticePage(),
+    );
+  }
+}
+
+class FormFieldPracticePage extends StatefulWidget {
+  const FormFieldPracticePage({super.key});
+
+  @override
+  State<FormFieldPracticePage> createState() => _FormFieldPracticePageState();
+}
+
+class _FormFieldPracticePageState extends State<FormFieldPracticePage> {
+  final _formKey = GlobalKey<FormState>();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('FormField Practice')),
+      body: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              FormField<bool>(
+                initialValue: false,
+                validator: (value) {
+                  return value == true ? null : 'Accept the terms to continue';
+                },
+                builder: (field) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CheckboxListTile(
+                        contentPadding: EdgeInsets.zero,
+                        value: field.value ?? false,
+                        onChanged: field.didChange,
+                        title: const Text('I accept the terms'),
+                        controlAffinity: ListTileControlAffinity.leading,
+                      ),
+                      if (field.errorText != null)
+                        Padding(
+                          padding: const EdgeInsets.only(left: 12),
+                          child: Text(
+                            field.errorText!,
+                            style: TextStyle(
+                              color: Theme.of(context).colorScheme.error,
+                            ),
+                          ),
+                        ),
+                    ],
+                  );
+                },
+              ),
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: () {
+                  final valid = _formKey.currentState?.validate() ?? false;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(valid ? 'Form is valid' : 'Fix the error'),
+                    ),
+                  );
+                },
+                child: const Text('Validate'),
+              ),
+            ],
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: FormField<String>)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 FormField<String> ]
-
-📌 FormField<String>-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - custom form field-এর value ও validation state পরিচালনা করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর গুরুত্বপূর্ণ input, state, validation, callback ও accessibility parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: FormField)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 FormField ]
-
-📌 FormField-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - FormField কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `initialValue`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `validator`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `builder`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `decoration`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `labelText`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `errorText`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `border`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - FormField-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. FormField<bool> generic value type bool নির্ধারণ করে।
+2. initialValue false দিয়ে initial field value set হয়।
+3. builder FormFieldState<bool> পায়।
+4. field.value current value access করে।
+5. CheckboxListTile.onChanged field.didChange callback-এ bind করা হয়েছে।
+6. didChange নতুন value FormField/FormState-কে notify করে।
+7. validator invalid হলে error message return করে।
+8. field.errorText builder-এ error UI দেখায়।
+9. FormState.validate() FormField validator call করে।
 
 ================================================================================
-🇧🇩 3. FORMFIELD – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – FORMFIELD<T>
 ================================================================================
 
-FormField:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. initialValue: এই ফাইলে ব্যবহৃত named argument
-  // 6. validator: এই ফাইলে ব্যবহৃত named argument
-  // 7. builder: এই ফাইলে ব্যবহৃত named argument
-  // 8. decoration: এই ফাইলে ব্যবহৃত named argument
-  // 9. labelText: এই ফাইলে ব্যবহৃত named argument
-  // 10. errorText: এই ফাইলে ব্যবহৃত named argument
-  // 11. border: এই ফাইলে ব্যবহৃত named argument
-  // 12. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 FormField<T> কী?
+   - Generic form field widget; value ও validation state manage করে।
+   - এটি StatefulWidget।
+   - Custom input widget-কে Form validation/save/reset lifecycle-এর সঙ্গে যুক্ত করে।
+   - TextFormField হলো TextField-এর জন্য specialized FormField<String> wrapper।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Important behavior:
+   1. builder required।
+   2. initialValue initial state set করে।
+   3. validator invalid হলে error String, valid হলে null return করে।
+   4. onSaved FormState.save() call হলে current value দেয়।
+   5. onReset field reset হলে call হয়।
+   6. builder-এর FormFieldState.didChange(value) দিয়ে input value update করতে হয়।
+   7. Form ancestor optional; individual field GlobalKey<FormFieldState<T>> দিয়ে manage করা যায়।
+   8. Form ancestor থাকলে FormState validate/save/reset সব descendant fields-এ কাজ করে।
+   9. forceErrorText external error override করতে পারে।
+   10. errorBuilder custom error widget render করতে পারে।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – INPUTDECORATION
-================================================================================
-
-InputDecoration:
-  // এই ফাইলে শনাক্ত companion/configuration type: InputDecoration
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - Custom form input তৈরি করা।
+   - FormFieldState ব্যবহার করা।
+   - didChange/value/errorText বোঝা।
+   - Form ও FormField relationship বোঝা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – FORMFIELD<T>
 ================================================================================
 
-📌 A. Basic use
-   - `FormField`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Constructor:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, initialValue` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+FormField<T>({
+  Key? key,
+  required FormFieldBuilder<T> builder,
+  FormFieldSetter<T>? onSaved,
+  FormFieldValidator<T>? validator,
+  AutovalidateMode? autovalidateMode,
+  T? initialValue,
+  bool enabled = true,
+  FormFieldErrorBuilder? errorBuilder,
+  String? forceErrorText,
+  String? restorationId,
+})
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. builder → FormFieldBuilder<T>
+   - Required।
+   - FormFieldState<T> নিয়ে field UI build করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. onSaved → FormFieldSetter<T>?
+   - FormState.save() হলে current value callback-এ দেয়।
 
-📌 G. Important Related Widgets / APIs:
-   - FormField, InputDecoration, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. validator → FormFieldValidator<T>?
+   - Value validate করে; error হলে String, valid হলে null।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে FormField-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+4. autovalidateMode → AutovalidateMode?
+   - Automatic validation timing।
+
+5. initialValue → T?
+   - Initial field value।
+
+6. enabled → bool
+   - Default true।
+   - false হলে field user input/automatic validation বন্ধ হতে পারে।
+
+7. errorBuilder → FormFieldErrorBuilder?
+   - Custom error widget builder।
+
+8. forceErrorText → String?
+   - External error message force করে; validator-এর error display override করে।
+
+9. restorationId → String?
+   - State restoration identifier।
+
+================================================================================
+🇧🇩 4.1 FORMFIELD – IMPORTANT PROPERTIES
+================================================================================
+
+1. builder → FormFieldBuilder<T>
+2. onSaved → FormFieldSetter<T>?
+3. validator → FormFieldValidator<T>?
+4. autovalidateMode → AutovalidateMode?
+5. initialValue → T?
+6. enabled → bool
+7. errorBuilder → FormFieldErrorBuilder?
+8. forceErrorText → String?
+9. restorationId → String?
+
+================================================================================
+🇧🇩 4.2 FORMFIELDSTATE<T> – IMPORTANT PROPERTIES
+================================================================================
+
+1. value → T?
+   - Current field value।
+
+2. errorText → String?
+   - Current validation error message।
+
+3. hasError → bool
+   - Error আছে কি না।
+
+4. isValid → bool
+   - Last validation result; validation run না হলে validator behavior অনুযায়ী।
+
+5. isInteractedByUser → bool
+   - User interaction হয়েছে কি না।
+
+6. context → BuildContext
+   - Field state-এর context।
+
+7. widget → FormField<T>
+   - Current FormField configuration।
+
+================================================================================
+🇧🇩 4.3 FORMFIELDSTATE<T> – IMPORTANT METHODS
+================================================================================
+
+1. didChange(T? value) → void
+   - Field value change করে এবং Form-কে notify করে।
+
+2. validate() → bool
+   - Validator run করে; valid হলে true।
+
+3. save() → void
+   - onSaved callback call করে।
+
+4. reset() → void
+   - initialValue-এ reset করে এবং onReset call করে।
+
+5. setValue(T? value) → void
+   - Internal field value set করে; framework/internal use-এর জন্য protected API।
+
+6. validateGranularly() নয়
+   - Invalid descendant field set FormState.validateGranularly() দেয়।
+
+================================================================================
+🇧🇩 4.4 RELATED CALLBACK TYPES
+================================================================================
+
+1. FormFieldBuilder<T>
+   - Widget Function(FormFieldState<T> field)
+
+2. FormFieldValidator<T>
+   - String? Function(T? value)
+
+3. FormFieldSetter<T>
+   - void Function(T? newValue)
+
+4. FormFieldErrorBuilder
+   - Widget Function(BuildContext context, String errorText)
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Form
+   - Multiple FormField descendants group করে।
+
+2. FormState
+   - Form-level validate/save/reset methods।
+
+3. TextFormField
+   - Text input-এর specialized FormField।
+
+4. FormFieldState<T>
+   - Individual field state object।
+
+5. AutovalidateMode
+   - Validation timing enum।
+
+6. InputDecorator
+   - Input decoration UI।
+
+7. InputDecoration
+   - Label, hint, border, error/helper text configuration।
+
+8. CheckboxListTile
+   - Example-এ custom boolean input widget।
+
+9. GlobalKey<FormFieldState<T>>
+   - Individual FormFieldState access।
+
+10. FormFieldValidator<T>
+    - Validation callback typedef।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Custom checkbox field
+
+FormField<bool>(
+  initialValue: false,
+  validator: (value) => value == true ? null : 'Required',
+  builder: (field) => Checkbox(
+    value: field.value ?? false,
+    onChanged: field.didChange,
+  ),
+);
+
+📌 B. Custom dropdown field
+
+FormField<String>(
+  initialValue: null,
+  validator: (value) => value == null ? 'Choose an option' : null,
+  builder: (field) => DropdownButton<String>(
+    value: field.value,
+    items: const [
+      DropdownMenuItem(value: 'A', child: Text('A')),
+      DropdownMenuItem(value: 'B', child: Text('B')),
+    ],
+    onChanged: field.didChange,
+  ),
+);
+
+📌 C. External error
+
+FormField<String>(
+  forceErrorText: serverError,
+  builder: (field) => Text(field.errorText ?? ''),
+);
+
+📌 D. Custom error widget
+
+FormField<String>(
+  validator: (value) => value == null ? 'Required' : null,
+  errorBuilder: (context, errorText) => Text(
+    errorText,
+    style: const TextStyle(color: Colors.red),
+  ),
+  builder: (field) => const SizedBox(),
+);
+
+📌 E. Individual field key
+   - FormField-এ GlobalKey<FormFieldState<T>> দিলে field-level validate/save/reset করা যায়।
+
+📌 F. Lifecycle
+   - FormFieldState framework manage করে; manually create/dispose করো না।
+   - External controller/focus node থাকলে owner dispose করবে।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- FormField<T>
+- FormFieldState<T>
+- Form
+- FormState
+- TextFormField
+- FormFieldBuilder<T>
+- FormFieldValidator<T>
+- FormFieldSetter<T>
+- FormFieldErrorBuilder
+- AutovalidateMode
+- InputDecorator
+- InputDecoration
+- GlobalKey
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and validate without checking the box.
+2. Check the box and validate again.
+3. Create a custom dropdown FormField.
+4. Create a custom date picker FormField.
+5. Add onSaved and read the saved value.
+6. Add onReset and reset the field.
+7. Use forceErrorText for a server error.
+8. Create a custom errorBuilder.
+9. Use GlobalKey<FormFieldState<bool>> for individual field control.
+10. Explain FormFieldState.didChange() versus setState().
 
 ================================================================================
 */
