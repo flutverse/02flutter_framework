@@ -5,7 +5,8 @@ void main() => runApp(const RadioApp());
 class RadioApp extends StatelessWidget {
   const RadioApp({super.key});
   @override
-  Widget build(BuildContext context) => const MaterialApp(
+  Widget build(BuildContext context) => MaterialApp(
+    theme: ThemeData(colorSchemeSeed: Colors.teal),
     debugShowCheckedModeBanner: false, home: RadioPage());
 }
 class RadioPage extends StatefulWidget {
