@@ -5,7 +5,9 @@ class ModalPopupApp extends StatelessWidget {
   const ModalPopupApp({super.key});
   @override
   Widget build(BuildContext context) => const CupertinoApp(
-    debugShowCheckedModeBanner: false, home: ModalPopupPage());
+    debugShowCheckedModeBanner: false,
+    theme: const CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
+    home: ModalPopupPage());
 }
 class ModalPopupPage extends StatelessWidget {
   const ModalPopupPage({super.key});
