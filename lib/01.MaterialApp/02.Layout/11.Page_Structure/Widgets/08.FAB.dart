@@ -1,162 +1,484 @@
-// File: 08.FAB.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const FloatingActionButtonPracticeApp());
+
+class FloatingActionButtonPracticeApp extends StatelessWidget {
+  const FloatingActionButtonPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('08.FAB Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: const FloatingActionButtonPracticePage(),
+    );
+  }
+}
+
+class FloatingActionButtonPracticePage extends StatefulWidget {
+  const FloatingActionButtonPracticePage({super.key});
+
+  @override
+  State<FloatingActionButtonPracticePage> createState() =>
+      _FloatingActionButtonPracticePageState();
+}
+
+class _FloatingActionButtonPracticePageState
+    extends State<FloatingActionButtonPracticePage> {
+  int _count = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('FloatingActionButton Practice')),
       body: Center(
-        child: FloatingActionButton(
-          onPressed: () {},
-          tooltip: "Add",
-          child: const Icon(Icons.add),
+        child: Text(
+          'Count: $_count',
+          style: const TextStyle(fontSize: 24),
         ),
       ),
-    ),
-  );
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => setState(() => _count++),
+        icon: const Icon(Icons.add),
+        label: const Text('Add'),
+        tooltip: 'Increase counter',
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: FloatingActionButton)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 FloatingActionButton ]
-
-📌 FloatingActionButton-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - primary floating action button তৈরি করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর layout, sizing, direction, child এবং callback parameter-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: FAB)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 FAB ]
-
-📌 FAB-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - FAB কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onPressed`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `tooltip`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - FAB-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. FloatingActionButtonPracticePage একটি StatefulWidget।
+2. _count State variable button press-এর count রাখে।
+3. Scaffold.floatingActionButton slot-এ FloatingActionButton.extended রাখা হয়েছে।
+4. icon ও label extended FAB-এর icon/text content তৈরি করে।
+5. onPressed setState() দিয়ে count বাড়ায়।
+6. tooltip accessibility/hover description দেয়।
+7. floatingActionButtonLocation: endFloat button-কে bottom-right position-এ রাখে।
 
 ================================================================================
-🇧🇩 3. FAB – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – FLOATINGACTIONBUTTON
 ================================================================================
 
-FAB:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. onPressed: এই ফাইলে ব্যবহৃত named argument
-  // 6. tooltip: এই ফাইলে ব্যবহৃত named argument
-  // 7. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 FloatingActionButton-এর কাজ:
+   - Screen-এর primary action-এর জন্য prominent circular/extended Material button।
+   - সাধারণত Scaffold.floatingActionButton slot-এ ব্যবহার হয়।
+   - Add, Create, Compose বা primary task trigger করতে উপযোগী।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Widget type:
+   - FloatingActionButton একটি StatefulWidget।
+   - এটি Material elevation, interaction state ও Hero transition support করে।
+
+📌 Named constructors:
+   1. FloatingActionButton()
+      - Standard FAB।
+
+   2. FloatingActionButton.small()
+      - Smaller FAB size।
+
+   3. FloatingActionButton.large()
+      - Larger FAB size।
+
+   4. FloatingActionButton.extended()
+      - Icon ও label-সহ extended FAB।
+
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. onPressed null হলে button disabled।
+   2. heroTag একই Navigator route-এ একাধিক FAB-এর মধ্যে unique হতে হবে।
+   3. heroTag null দিলে Hero transition বন্ধ হয়।
+   4. mini true deprecated-style size control; small constructor preferred।
+   5. extended FAB-এর icon ও label আলাদা parameter।
+   6. shape দিয়ে button shape customize করা যায়।
+   7. Scaffold.floatingActionButtonLocation দিয়ে position নির্ধারণ করা হয়।
+   8. এক screen-এ একাধিক FAB থাকলে heroTag আলাদা করো বা null দাও।
+
+📌 শেখার লক্ষ্য:
+   - Standard, small, large ও extended FAB ব্যবহার করা।
+   - Hero tag-এর uniqueness বোঝা।
+   - FAB position configure করা।
+   - Primary action ও secondary action-এর পার্থক্য বোঝা।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 4. MAIN API REFERENCE – FLOATINGACTIONBUTTON
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+FloatingActionButton({
+  Key? key,
+  Widget? child,
+  String? tooltip,
+  Color? foregroundColor,
+  Color? backgroundColor,
+  Color? focusColor,
+  Color? hoverColor,
+  Color? splashColor,
+  Object? heroTag = defaultHeroTag,
+  double? elevation,
+  double? focusElevation,
+  double? hoverElevation,
+  double? highlightElevation,
+  double? disabledElevation,
+  required VoidCallback? onPressed,
+  MouseCursor? mouseCursor,
+  bool mini = false,
+  ShapeBorder? shape,
+  Clip clipBehavior = Clip.none,
+  FocusNode? focusNode,
+  bool autofocus = false,
+  MaterialTapTargetSize? materialTapTargetSize,
+  bool isExtended = false,
+})
+
+📌 Constructor Parameters:
+
+1. key → Key?
+   - Widget identity নির্ধারণ করে।
+
+2. child → Widget?
+   - Button-এর content; সাধারণত Icon।
+
+3. tooltip → String?
+   - Long press/hover accessibility tooltip।
+
+4. foregroundColor → Color?
+   - Icon/child foreground color।
+
+5. backgroundColor → Color?
+   - Button background color।
+
+6. focusColor → Color?
+   - Focus overlay color।
+
+7. hoverColor → Color?
+   - Hover overlay color।
+
+8. splashColor → Color?
+   - Press splash color।
+
+9. heroTag → Object?
+   - Default defaultHeroTag।
+   - Hero animation-এর tag।
+   - একই route-এ একাধিক FAB-এর tag unique হতে হবে।
+
+10. elevation → double?
+    - Normal state elevation।
+
+11. focusElevation → double?
+    - Focus state elevation।
+
+12. hoverElevation → double?
+    - Hover state elevation।
+
+13. highlightElevation → double?
+    - Press/highlight state elevation।
+
+14. disabledElevation → double?
+    - Disabled state elevation।
+
+15. onPressed → VoidCallback?
+    - Required।
+    - null হলে button disabled।
+
+16. mouseCursor → MouseCursor?
+    - Mouse hover cursor।
+
+17. mini → bool
+    - Default false।
+    - Smaller standard FAB size; new code-এ FloatingActionButton.small() preferred।
+
+18. shape → ShapeBorder?
+    - Button shape।
+
+19. clipBehavior → Clip
+    - Default Clip.none।
+    - Child clipping behavior।
+
+20. focusNode → FocusNode?
+    - Focus node।
+
+21. autofocus → bool
+    - Default false।
+    - Build হলে automatically focus request করবে কি না।
+
+22. materialTapTargetSize → MaterialTapTargetSize?
+    - Tap target size behavior।
+
+23. isExtended → bool
+    - Default false।
+    - FAB extended state হিসেবে render হবে কি না।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 FLOATINGACTIONBUTTON NAMED CONSTRUCTORS
 ================================================================================
 
-📌 A. Basic use
-   - `FAB`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 A. FloatingActionButton.small
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, onPressed` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+FloatingActionButton.small({
+  Key? key,
+  Widget? child,
+  String? tooltip,
+  Color? foregroundColor,
+  Color? backgroundColor,
+  Color? focusColor,
+  Color? hoverColor,
+  Color? splashColor,
+  Object? heroTag = defaultHeroTag,
+  double? elevation,
+  double? focusElevation,
+  double? hoverElevation,
+  double? highlightElevation,
+  double? disabledElevation,
+  required VoidCallback? onPressed,
+  MouseCursor? mouseCursor,
+  ShapeBorder? shape,
+  Clip clipBehavior = Clip.none,
+  FocusNode? focusNode,
+  bool autofocus = false,
+  MaterialTapTargetSize? materialTapTargetSize,
+})
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+   - Smaller standard FAB।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+📌 B. FloatingActionButton.large
 
-📌 G. Important Related Widgets / APIs:
-   - FAB, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+FloatingActionButton.large({
+  Key? key,
+  Widget? child,
+  String? tooltip,
+  Color? foregroundColor,
+  Color? backgroundColor,
+  Color? focusColor,
+  Color? hoverColor,
+  Color? splashColor,
+  Object? heroTag = defaultHeroTag,
+  double? elevation,
+  double? focusElevation,
+  double? hoverElevation,
+  double? highlightElevation,
+  double? disabledElevation,
+  required VoidCallback? onPressed,
+  MouseCursor? mouseCursor,
+  ShapeBorder? shape,
+  Clip clipBehavior = Clip.none,
+  FocusNode? focusNode,
+  bool autofocus = false,
+  MaterialTapTargetSize? materialTapTargetSize,
+})
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে FAB-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+   - Larger standard FAB।
+
+📌 C. FloatingActionButton.extended
+
+FloatingActionButton.extended({
+  Key? key,
+  Widget? icon,
+  required Widget label,
+  String? tooltip,
+  Color? foregroundColor,
+  Color? backgroundColor,
+  Color? focusColor,
+  Color? hoverColor,
+  Color? splashColor,
+  Object? heroTag = defaultHeroTag,
+  double? elevation,
+  double? focusElevation,
+  double? hoverElevation,
+  double? highlightElevation,
+  double? disabledElevation,
+  required VoidCallback? onPressed,
+  MouseCursor? mouseCursor,
+  ShapeBorder? shape,
+  Clip clipBehavior = Clip.none,
+  FocusNode? focusNode,
+  bool autofocus = false,
+  MaterialTapTargetSize? materialTapTargetSize,
+  bool isExtended = true,
+})
+
+   - Icon ও text label-সহ extended FAB।
+   - icon optional; label required।
+
+================================================================================
+🇧🇩 4.2 FLOATINGACTIONBUTTONLOCATION – COMMON POSITIONS
+================================================================================
+
+1. FloatingActionButtonLocation.endFloat
+   - Bottom-right floating position।
+
+2. FloatingActionButtonLocation.centerFloat
+   - Bottom-center floating position।
+
+3. FloatingActionButtonLocation.endDocked
+   - Bottom-right; BottomAppBar-এর সঙ্গে docked।
+
+4. FloatingActionButtonLocation.centerDocked
+   - Bottom-center; BottomAppBar-এর সঙ্গে docked।
+
+5. FloatingActionButtonLocation.startFloat
+   - Bottom-left floating position।
+
+6. FloatingActionButtonLocation.miniEndFloat
+   - Bottom-right mini FAB position।
+
+7. FloatingActionButtonLocation.miniCenterFloat
+   - Bottom-center mini FAB position।
+
+8. FloatingActionButtonLocation.endTop
+   - Top-right position।
+
+9. FloatingActionButtonLocation.centerTop
+   - Top-center position।
+
+📌 Scaffold.floatingActionButtonLocation property দিয়ে position select করা হয়।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Scaffold.floatingActionButton
+   - FAB রাখার standard Scaffold slot।
+
+2. FloatingActionButtonTheme
+   - Descendant FAB-এর common theme দেয়।
+
+3. FloatingActionButtonThemeData
+   - FAB visual configuration ধারণ করে।
+
+4. FloatingActionButtonLocation
+   - Scaffold-এর মধ্যে FAB position নির্ধারণ করে।
+
+5. FloatingActionButtonAnimator
+   - FAB location change animation পরিচালনা করে।
+
+6. Hero
+   - Route transition-এর মধ্যে FAB shared-element animation করে।
+
+7. BottomAppBar
+   - Docked FAB-এর সঙ্গে bottom app bar তৈরি করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Standard FAB
+
+FloatingActionButton(
+  onPressed: () {},
+  tooltip: 'Add item',
+  child: const Icon(Icons.add),
+);
+
+📌 B. Small FAB
+
+FloatingActionButton.small(
+  onPressed: () {},
+  child: const Icon(Icons.edit),
+);
+
+📌 C. Large FAB
+
+FloatingActionButton.large(
+  onPressed: () {},
+  child: const Icon(Icons.add),
+);
+
+📌 D. Extended FAB
+
+FloatingActionButton.extended(
+  onPressed: () {},
+  icon: const Icon(Icons.add),
+  label: const Text('Create'),
+);
+
+📌 E. Disable FAB
+
+FloatingActionButton(
+  onPressed: null,
+  child: const Icon(Icons.add),
+);
+
+📌 F. Disable Hero animation
+
+FloatingActionButton(
+  heroTag: null,
+  onPressed: () {},
+  child: const Icon(Icons.add),
+);
+
+📌 G. Multiple FABs need unique hero tags
+
+Column(
+  mainAxisSize: MainAxisSize.min,
+  children: [
+    FloatingActionButton(
+      heroTag: 'add',
+      onPressed: () {},
+      child: const Icon(Icons.add),
+    ),
+    const SizedBox(height: 12),
+    FloatingActionButton(
+      heroTag: 'edit',
+      onPressed: () {},
+      child: const Icon(Icons.edit),
+    ),
+  ],
+);
+
+📌 H. Dock FAB in BottomAppBar
+
+Scaffold(
+  floatingActionButton: FloatingActionButton(
+    onPressed: () {},
+    child: const Icon(Icons.add),
+  ),
+  floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+  bottomNavigationBar: BottomAppBar(
+    shape: const CircularNotchedRectangle(),
+    child: const SizedBox(height: 56),
+  ),
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- FloatingActionButton
+- FloatingActionButtonLocation
+- FloatingActionButtonAnimator
+- FloatingActionButtonTheme
+- FloatingActionButtonThemeData
+- Scaffold
+- Hero
+- BottomAppBar
+- CircularNotchedRectangle
+- Icon
+- VoidCallback
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a standard FloatingActionButton.
+2. Update a counter using onPressed.
+3. Compare small, standard and large constructors.
+4. Create an extended FAB with icon and label.
+5. Disable the FAB by setting onPressed null.
+6. Change backgroundColor and foregroundColor.
+7. Set a custom tooltip.
+8. Use unique heroTag values for multiple FABs.
+9. Change FloatingActionButtonLocation.
+10. Dock a FAB inside BottomAppBar.
+11. Configure FloatingActionButtonThemeData.
+12. Compare FAB with FilledButton and IconButton.
 
 ================================================================================
 */
