@@ -11,12 +11,12 @@ class RootApp extends StatelessWidget {
     home: Scaffold(
       appBar: AppBar(
         title: const Text('06.IconButton Practice'),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: Colors.teal,
         foregroundColor: Colors.white,
       ),
       body: Center(
         child: IconButton(
-          onPressed: () {},
+          onPressed: () => debugPrint('Button pressed'),
           tooltip: 'Settings',
           icon: const Icon(Icons.settings),
         ),
