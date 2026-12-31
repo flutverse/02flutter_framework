@@ -14,6 +14,7 @@ class ShaderMaskPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('ShaderMask Practice')),
@@ -212,7 +213,7 @@ ShaderMask(
 
 ShaderMask(
   shaderCallback: (bounds) => const LinearGradient(
-    colors: [Colors.teal, Colors.pink],
+    colors: [Colors.teal, Colors.teal],
   ).createShader(bounds),
   blendMode: BlendMode.srcIn,
   child: const Icon(Icons.favorite, size: 80, color: Colors.white),
