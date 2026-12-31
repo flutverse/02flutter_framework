@@ -1,175 +1,393 @@
-// File: 02.RenderBox.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const RenderBoxPracticeApp());
+
+class RenderBoxPracticeApp extends StatelessWidget {
+  const RenderBoxPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('02.RenderBox Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: RepaintBoundary(
-          child: Container(
-            width: 240,
-            height: 120,
-            color: Colors.deepPurple,
-            child: const Center(
-              child: Text(
-                "Render pipeline",
-                style: TextStyle(color: Colors.white),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('RenderBox Practice')),
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text('Custom RenderBox'),
+              const SizedBox(height: 16),
+              const ColoredBoxRenderWidget(
+                color: Colors.deepPurple,
+                width: 220,
+                height: 100,
               ),
-            ),
+              const SizedBox(height: 16),
+              const ColoredBoxRenderWidget(
+                color: Colors.teal,
+                width: 140,
+                height: 70,
+              ),
+            ],
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
+}
+
+class ColoredBoxRenderWidget extends LeafRenderObjectWidget {
+  const ColoredBoxRenderWidget({
+    super.key,
+    required this.color,
+    required this.width,
+    required this.height,
+  });
+
+  final Color color;
+  final double width;
+  final double height;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) {
+    return RenderColoredBox(
+      color: color,
+      width: width,
+      height: height,
+    );
+  }
+
+  @override
+  void updateRenderObject(
+    BuildContext context,
+    covariant RenderColoredBox renderObject,
+  ) {
+    renderObject
+      ..color = color
+      ..width = width
+      ..height = height;
+  }
+}
+
+class RenderColoredBox extends RenderBox {
+  RenderColoredBox({
+    required Color color,
+    required double width,
+    required double height,
+  })  : _color = color,
+        _width = width,
+        _height = height;
+
+  Color _color;
+  double _width;
+  double _height;
+
+  Color get color => _color;
+
+  set color(Color value) {
+    if (_color == value) return;
+    _color = value;
+    markNeedsPaint();
+  }
+
+  double get width => _width;
+
+  set width(double value) {
+    if (_width == value) return;
+    _width = value;
+    markNeedsLayout();
+  }
+
+  double get height => _height;
+
+  set height(double value) {
+    if (_height == value) return;
+    _height = value;
+    markNeedsLayout();
+  }
+
+  @override
+  void performLayout() {
+    size = constraints.constrain(Size(_width, _height));
+  }
+
+  @override
+  void paint(PaintingContext context, Offset offset) {
+    final paint = Paint()..color = _color;
+    context.canvas.drawRect(offset & size, paint);
+  }
+
+  @override
+  bool hitTestSelf(Offset position) => true;
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: RepaintBoundary)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 RepaintBoundary ]
-
-📌 RepaintBoundary-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - Widget, element, render tree ও pipeline-এর visual boundary ধারণা বোঝানো।
-
-2. প্যারামিটার ম্যাপিং:
-   - উদাহরণে বিষয়টির গুরুত্বপূর্ণ constructor বা rendering option-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-   - visual style, painting, layout এবং accessibility-এর সম্পর্ক ব্যাখ্যা করা হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: RenderBox)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 RenderBox ]
-
-📌 RenderBox-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - RenderBox কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - RenderBox-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. ColoredBoxRenderWidget হলো LeafRenderObjectWidget; এটি child ছাড়াই RenderObject তৈরি করে।
+2. createRenderObject() RenderColoredBox instance তৈরি করে।
+3. updateRenderObject() Widget configuration বদলালে existing RenderObject update করে।
+4. RenderColoredBox extends RenderBox।
+5. performLayout() constraints অনুযায়ী final size নির্ধারণ করে।
+6. paint() Canvas-এ rectangle আঁকে।
+7. color change হলে markNeedsPaint() call হয়।
+8. width/height change হলে markNeedsLayout() call হয়।
+9. hitTestSelf() box-এর ভিতরে pointer hit গ্রহণ করে।
 
 ================================================================================
-🇧🇩 3. RENDERBOX – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – RENDERBOX
 ================================================================================
 
-RenderBox:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. width: এই ফাইলে ব্যবহৃত named argument
-  // 6. height: এই ফাইলে ব্যবহৃত named argument
-  // 7. color: এই ফাইলে ব্যবহৃত named argument
-  // 8. style: এই ফাইলে ব্যবহৃত named argument
-  // 9. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 RenderBox কী?
+   - RenderObject-এর subclass, যা box layout protocol implement করে।
+   - BoxConstraints গ্রহণ করে এবং Size নির্ধারণ করে।
+   - Flutter-এর অধিকাংশ visual widget RenderBox-based rendering ব্যবহার করে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Box layout protocol:
+   1. Parent child-কে BoxConstraints দেয়।
+   2. Child constraints-এর মধ্যে নিজের Size নির্ধারণ করে।
+   3. Parent child-এর position নির্ধারণ করে।
+   4. Paint phase-এ RenderBox visual output আঁকে।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – TEXTSTYLE
-================================================================================
+📌 Important concepts:
+   - constraints: Parent-এর দেওয়া min/max width/height।
+   - size: performLayout()-এ নির্ধারিত final Size।
+   - parentData: Parent layout-এর জন্য child-specific data।
+   - hitTest: Pointer position box বা child-এর মধ্যে পড়েছে কি না নির্ধারণ।
+   - paint: Canvas-এ visual output draw করা।
 
-TextStyle:
-  // এই ফাইলে শনাক্ত companion/configuration type: TextStyle
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - BoxConstraints ও Size বোঝা।
+   - performLayout() implement করা।
+   - paint() implement করা।
+   - markNeedsLayout ও markNeedsPaint-এর পার্থক্য বোঝা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – RENDERBOX
 ================================================================================
 
-📌 A. Basic use
-   - `RenderBox`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 RenderBox:
+   - Abstract RenderObject subclass।
+   - নিজে instantiate করা যায় না; custom subclass তৈরি করতে হয়।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, width` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+📌 Important properties:
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. constraints → BoxConstraints
+   - Parent-এর দেওয়া constraints।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. size → Size
+   - performLayout() থেকে নির্ধারিত final box size।
 
-📌 G. Important Related Widgets / APIs:
-   - RenderBox, TextStyle, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. hasSize → bool
+   - RenderBox-এর valid size আছে কি না।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে RenderBox-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+4. parentData → ParentData?
+   - Parent RenderObject-এর child-specific layout metadata।
+
+5. semanticBounds → Rect
+   - Accessibility semantics-এর bounds।
+
+6. paintBounds → Rect
+   - Painting-এর জন্য bounding rectangle।
+
+7. sizedByParent → bool
+   - Parent constraints থেকেই size নির্ধারিত হয় কি না।
+
+================================================================================
+🇧🇩 4.1 RENDERBOX – IMPORTANT ABSTRACT/OVERRIDE METHODS
+================================================================================
+
+1. performLayout() → void
+   - Constraints অনুযায়ী size নির্ধারণ ও child layout করে।
+   - Custom RenderBox-এর মূল layout method।
+
+2. paint(PaintingContext context, Offset offset) → void
+   - Canvas-এ visual content paint করে।
+
+3. hitTest(
+     BoxHitTestResult result, {
+       required Offset position,
+     }
+   ) → bool
+   - Box-এর মধ্যে pointer hit হয়েছে কি না পরীক্ষা করে।
+
+4. hitTestSelf(Offset position) → bool
+   - Pointer নিজস্ব box surface-এ hit করলে true ফেরত দেয়।
+
+5. hitTestChildren(
+     BoxHitTestResult result, {
+       required Offset position,
+     }
+   ) → bool
+   - Child RenderBox-গুলোর hit test করে।
+
+6. computeDryLayout(BoxConstraints constraints) → Size
+   - Actual layout না করে সম্ভাব্য size গণনা করে; subclass override করতে পারে।
+
+7. computeMinIntrinsicWidth(double height) → double
+   - নির্দিষ্ট height-এ minimum intrinsic width।
+
+8. computeMaxIntrinsicWidth(double height) → double
+   - নির্দিষ্ট height-এ maximum intrinsic width।
+
+9. computeMinIntrinsicHeight(double width) → double
+   - নির্দিষ্ট width-এ minimum intrinsic height।
+
+10. computeMaxIntrinsicHeight(double width) → double
+    - নির্দিষ্ট width-এ maximum intrinsic height।
+
+================================================================================
+🇧🇩 4.2 RENDERBOX – GEOMETRY AND CONVERSION METHODS
+================================================================================
+
+1. localToGlobal(Offset point, {RenderObject? ancestor}) → Offset
+   - Local coordinate-কে global coordinate-এ convert করে।
+
+2. globalToLocal(Offset point, {RenderObject? ancestor}) → Offset
+   - Global coordinate-কে local coordinate-এ convert করে।
+
+3. getDistanceToBaseline(TextBaseline baseline, {bool onlyReal = false}) → double?
+   - নির্দিষ্ট text baseline-এর distance ফেরত দেয়।
+
+4. getDryLayout(BoxConstraints constraints) → Size
+   - Dry layout result ফেরত দেয়।
+
+5. layout(
+     Constraints constraints, {
+       bool parentUsesSize = false,
+     }
+   ) → void
+   - RenderObject layout করে।
+   - RenderBox-এর ক্ষেত্রে BoxConstraints ব্যবহার হয়।
+
+📌 Custom RenderBox-এ property পরিবর্তনের সময় প্রয়োজন অনুযায়ী:
+   - markNeedsLayout()
+   - markNeedsPaint()
+   - markNeedsSemanticsUpdate()
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. RenderObject
+   - RenderBox-এর base class।
+
+2. BoxConstraints
+   - Box layout-এর min/max width/height constraints।
+
+3. Size
+   - Width ও height ধারণ করে।
+
+4. Offset
+   - Position/translation vector।
+
+5. ParentData
+   - Parent layout metadata।
+
+6. PaintingContext
+   - RenderBox paint operations coordinate করে।
+
+7. Canvas
+   - Drawing surface।
+
+8. LeafRenderObjectWidget
+   - Child-less RenderObjectWidget।
+
+9. SingleChildRenderObjectWidget
+   - Single child RenderObjectWidget।
+
+10. MultiChildRenderObjectWidget
+    - Multiple child RenderObjectWidget।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Respect parent constraints
+
+@override
+void performLayout() {
+  size = constraints.constrain(
+    const Size(200, 100),
+  );
+}
+
+📌 B. Layout invalidation
+
+set width(double value) {
+  if (_width == value) return;
+  _width = value;
+  markNeedsLayout();
+}
+
+📌 C. Paint invalidation
+
+set color(Color value) {
+  if (_color == value) return;
+  _color = value;
+  markNeedsPaint();
+}
+
+📌 D. Draw a circle
+
+@override
+void paint(PaintingContext context, Offset offset) {
+  final paint = Paint()..color = _color;
+  context.canvas.drawCircle(
+    offset + size.center(Offset.zero),
+    size.shortestSide / 2,
+    paint,
+  );
+}
+
+📌 E. Custom RenderBox guidelines:
+   - performLayout() অবশ্যই valid size নির্ধারণ করবে।
+   - Parent constraints respect করতে হবে।
+   - Layout-affecting property বদলালে markNeedsLayout()।
+   - Paint-only property বদলালে markNeedsPaint()।
+   - Child থাকলে adopt/drop child ও parentData lifecycle সঠিকভাবে manage করতে হবে।
+   - RenderObject dispose/attach/detach lifecycle framework-এর contract অনুযায়ী রাখতে হবে।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- RenderBox
+- RenderObject
+- BoxConstraints
+- Size
+- Offset
+- ParentData
+- PaintingContext
+- Canvas
+- BoxHitTestResult
+- LeafRenderObjectWidget
+- SingleChildRenderObjectWidget
+- MultiChildRenderObjectWidget
+- RenderProxyBox
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the custom RenderBox example.
+2. Change width and height.
+3. Change color and observe paint-only update.
+4. Add a constraint-limited parent and observe final size.
+5. Draw a circle instead of a rectangle.
+6. Implement computeDryLayout().
+7. Implement a custom hitTestSelf().
+8. Compare markNeedsLayout() and markNeedsPaint().
+9. Build a RenderBox with one child using a single-child RenderObjectWidget.
+10. Inspect the custom RenderBox in Flutter DevTools.
 
 ================================================================================
 */
