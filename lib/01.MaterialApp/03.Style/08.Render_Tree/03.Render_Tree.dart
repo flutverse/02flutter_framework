@@ -14,6 +14,7 @@ class RenderTreePracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('Render Tree Practice')),
@@ -21,7 +22,7 @@ class RenderTreePracticeApp extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.all(24),
             child: DecoratedBox(
-              decoration: const BoxDecoration(color: Colors.teal.shade700),
+              decoration: BoxDecoration(color: Colors.teal.shade700),
               child: const Padding(
                 padding: EdgeInsets.all(20),
                 child: Text(
