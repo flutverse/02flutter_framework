@@ -234,7 +234,7 @@ abstract class SliverPersistentHeaderDelegate {
 
 8. vsync → TickerProvider?
    - Header size animation-এর ticker provider।
-   - Floating header বা snap/showOnScreen animation configuration ব্যবহার করলে প্রয়োজন হতে পারে।
+   - Header floating এবং snapConfiguration অথবা showOnScreenConfiguration non-null হলে vsync non-null দিতে হবে।
 
 ================================================================================
 🇧🇩 4.2 FLOATINGHEADERSNAPCONFIGURATION
@@ -309,7 +309,11 @@ class _FixedHeaderDelegate extends SliverPersistentHeaderDelegate {
   double get maxExtent => 56;
 
   @override
-  Widget build(context, shrinkOffset, overlapsContent) {
+  Widget build(
+    BuildContext context,
+    double shrinkOffset,
+    bool overlapsContent,
+  ) {
     return const ColoredBox(
       color: Colors.teal,
       child: Center(child: Text('Sticky header')),
