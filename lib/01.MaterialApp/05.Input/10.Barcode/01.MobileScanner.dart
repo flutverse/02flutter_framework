@@ -337,9 +337,10 @@ MobileScannerController({
 9. updateScanWindow(Rect? window) → Future<void>
    - Scan region update করে।
 
-10. analyzeImage(String path, {List<BarcodeFormat> formats = const []})
+10. MobileScannerPlatform.instance.analyzeImage(
+      String path, {List<BarcodeFormat> formats = const []})
     → Future<BarcodeCapture?>
-    - Image file analyze করে।
+    - Supported platform-এ local image file analyze করে; Web-এ supported নয়।
 
 11. getSupportedLenses({CameraFacing? facing})
     → Future<Set<CameraLensType>>
@@ -408,10 +409,10 @@ MobileScannerController({
 3. external
 
 📌 CameraLensType:
-1. any
-2. wide
-3. ultraWide
-4. telephoto
+1. CameraLensType.any
+2. CameraLensType.normal
+3. CameraLensType.wide
+4. CameraLensType.zoom
 
 📌 BarcodeFormat:
    - qrCode, ean13, ean8, code128, code39, upcA, upcE, pdf417, dataMatrix, aztec,
@@ -452,6 +453,9 @@ MobileScannerController({
 10. ScanWindowUtils
     - Scan window geometry helper।
 
+11. MobileScannerPlatform
+    - Platform implementation interface; analyzeImage() এখানেই expose করা হয়।
+
 ================================================================================
 🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
@@ -485,7 +489,9 @@ await controller.start();
 
 📌 F. Analyze an image
 
-final result = await controller.analyzeImage('/path/to/image.jpg');
+final result = await MobileScannerPlatform.instance.analyzeImage(
+  '/path/to/image.jpg',
+);
 
 📌 G. Overlay builder
 
