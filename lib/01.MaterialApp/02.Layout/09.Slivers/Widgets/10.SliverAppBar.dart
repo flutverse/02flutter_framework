@@ -14,9 +14,11 @@ class SliverAppBarPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        body: CustomScrollView(
+      home: Builder(
+        builder: (context) => Scaffold(
+          body: CustomScrollView(
           slivers: [
             SliverAppBar(
               pinned: true,
@@ -57,6 +59,7 @@ class SliverAppBarPracticeApp extends StatelessWidget {
               ),
             ),
           ],
+          ),
         ),
       ),
     );
