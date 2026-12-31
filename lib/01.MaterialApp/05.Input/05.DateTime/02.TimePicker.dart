@@ -1,164 +1,392 @@
-// File: 02.TimePicker.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const TimePickerPracticeApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class TimePickerPracticeApp extends StatelessWidget {
+  const TimePickerPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('02.TimePicker Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: TimePickerPracticePage(),
+    );
+  }
+}
+
+class TimePickerPracticePage extends StatefulWidget {
+  const TimePickerPracticePage({super.key});
+
+  @override
+  State<TimePickerPracticePage> createState() => _TimePickerPracticePageState();
+}
+
+class _TimePickerPracticePageState extends State<TimePickerPracticePage> {
+  TimeOfDay? _selectedTime;
+
+  Future<void> _pickTime() async {
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: _selectedTime ?? TimeOfDay.now(),
+      initialEntryMode: TimePickerEntryMode.dial,
+      helpText: 'Select time',
+      cancelText: 'Cancel',
+      confirmText: 'Select',
+    );
+
+    if (!mounted || picked == null) return;
+
+    setState(() => _selectedTime = picked);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('TimePicker Practice')),
       body: Center(
-        child: TextButton(
-          onPressed: () =>
-              showTimePicker(context: context, initialTime: TimeOfDay.now()),
-          child: const Text('Open TimePicker'),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              _selectedTime?.format(context) ?? 'No time selected',
+              style: Theme.of(context).textTheme.headlineMedium,
+            ),
+            const SizedBox(height: 16),
+            FilledButton.icon(
+              onPressed: _pickTime,
+              icon: const Icon(Icons.access_time),
+              label: const Text('Choose time'),
+            ),
+          ],
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: TextButton)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 TextButton ]
-
-📌 TextButton-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - clock থেকে time নির্বাচন করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর গুরুত্বপূর্ণ input, state, validation, callback ও accessibility parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: TimePicker)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 TimePicker ]
-
-📌 TimePicker-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - TimePicker কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onPressed`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `context`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `initialTime`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - TimePicker-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. TimeOfDay.now() current local hour/minute দেয়।
+2. showTimePicker() Material time picker dialog open করে।
+3. initialTime picker-এর initial time নির্ধারণ করে।
+4. initialEntryMode dial/input UI নির্বাচন করে।
+5. showTimePicker Future<TimeOfDay?> return করে।
+6. Cancel/dismiss করলে result null হয়।
+7. TimeOfDay.format(context) localized time string তৈরি করে।
+8. mounted check-এর পরে setState() selected time update করে।
 
 ================================================================================
-🇧🇩 3. TIMEPICKER – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – SHOWTIMEPICKER
 ================================================================================
 
-TimePicker:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. onPressed: এই ফাইলে ব্যবহৃত named argument
-  // 6. context: এই ফাইলে ব্যবহৃত named argument
-  // 7. initialTime: এই ফাইলে ব্যবহৃত named argument
-  // 8. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 showTimePicker কী?
+   - Flutter Material library-এর function; TimePickerDialog দেখায়।
+   - এটি Widget constructor নয়।
+   - User selected time Future<TimeOfDay?> হিসেবে return করে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Important behavior:
+   1. context ও initialTime required।
+   2. initialTime null হতে পারে না।
+   3. Cancel/back/dismiss করলে null return হয়।
+   4. TimeOfDay hour/minute ধারণ করে; date ধারণ করে না।
+   5. Entry mode dial বা text input হতে পারে।
+   6. builder দিয়ে dialog-এর ভিতরে Theme/InheritedWidget override করা যায়।
+   7. useRootNavigator দিয়ে কোন Navigator-এ dialog open হবে নির্ধারণ করা যায়।
+   8. orientation দিয়ে dial layout portrait/landscape preference দেওয়া যায়।
+   9. TimeOfDay.format(context) locale অনুযায়ী 12/24-hour display করে।
+   10. State restoration-এর জন্য TimePickerDialog-কে restorable Navigator route দিয়ে open করো।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
-================================================================================
-
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - showTimePicker call ও result handle করা।
+   - TimeOfDay class ব্যবহার করা।
+   - Dial/input entry mode বোঝা।
+   - TimePickerTheme ও localization customize করা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – SHOWTIMEPICKER
 ================================================================================
 
-📌 A. Basic use
-   - `TimePicker`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Function:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, onPressed` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+Future<TimeOfDay?> showTimePicker({
+  required BuildContext context,
+  required TimeOfDay initialTime,
+  TransitionBuilder? builder,
+  bool useRootNavigator = true,
+  String? barrierLabel,
+  bool barrierDismissible = true,
+  Color? barrierColor,
+  RouteSettings? routeSettings,
+  TimePickerEntryMode initialEntryMode = TimePickerEntryMode.dial,
+  String? cancelText,
+  String? confirmText,
+  String? helpText,
+  String? errorInvalidText,
+  String? hourLabelText,
+  String? minuteLabelText,
+  bool? hourDialType,
+  EntryModeChangeCallback? onEntryModeChanged,
+  Offset? anchorPoint,
+  Orientation? orientation,
+  Icon? switchToInputEntryModeIcon,
+  Icon? switchToTimerEntryModeIcon,
+})
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. context → BuildContext
+   - Required; dialog route context।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. initialTime → TimeOfDay
+   - Required; initial displayed hour/minute।
 
-📌 G. Important Related Widgets / APIs:
-   - TimePicker, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. builder → TransitionBuilder?
+   - Dialog-এর চারপাশে Theme/InheritedWidget wrap করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে TimePicker-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+4. useRootNavigator → bool
+   - Default true; root Navigator ব্যবহার করবে কি না।
+
+5. barrierLabel → String?
+   - Modal barrier accessibility label।
+
+6. barrierDismissible → bool
+   - Default true; barrier tap করলে dialog dismiss হবে কি না।
+
+7. barrierColor → Color?
+   - Modal barrier color।
+
+8. routeSettings → RouteSettings?
+   - Dialog route settings।
+
+9. initialEntryMode → TimePickerEntryMode
+   - Default dial; dial/input mode।
+
+10. cancelText/confirmText
+    - Dialog action labels।
+
+11. helpText → String?
+    - Dialog header/help text।
+
+12. errorInvalidText → String?
+    - Invalid time input error message।
+
+13. hourLabelText/minuteLabelText
+    - Input mode hour/minute field labels।
+
+14. onEntryModeChanged → EntryModeChangeCallback?
+    - Entry mode change callback।
+
+15. anchorPoint → Offset?
+    - DisplayFeature split screen-এ dialog কোন sub-screen-এ open হবে।
+
+16. orientation → Orientation?
+    - Dial orientation preference।
+
+17. switchToInputEntryModeIcon
+    - Dial থেকে input mode switch icon।
+
+18. switchToTimerEntryModeIcon
+    - Input থেকে dial mode switch icon।
+
+📌 Return:
+   - Future<TimeOfDay?>।
+   - Confirm করলে selected time; cancel/dismiss করলে null।
+
+================================================================================
+🇧🇩 4.1 TIMEPICKERENTRYMODE – ENUM
+================================================================================
+
+1. TimePickerEntryMode.dial
+   - Clock dial; default।
+
+2. TimePickerEntryMode.input
+   - Text input fields; dial mode-এ switch করা যায়।
+
+3. TimePickerEntryMode.dialOnly
+   - শুধু dial; entry mode switch button নেই।
+
+4. TimePickerEntryMode.inputOnly
+   - শুধু text input; entry mode switch button নেই।
+
+================================================================================
+🇧🇩 4.2 TIMEOFDAY – IMPORTANT CONSTRUCTORS
+================================================================================
+
+1. TimeOfDay({required int hour, required int minute})
+   - Explicit hour/minute দিয়ে time তৈরি করে।
+
+2. TimeOfDay.now()
+   - Current local time তৈরি করে।
+
+3. TimeOfDay.fromDateTime(DateTime time)
+   - DateTime থেকে hour/minute নেয়; date information রাখে না।
+
+================================================================================
+🇧🇩 4.3 TIMEOFDAY – IMPORTANT PROPERTIES
+================================================================================
+
+1. hour → int
+   - 24-hour format hour: 0–23।
+
+2. minute → int
+   - Minute: 0–59।
+
+3. period → DayPeriod
+   - AM/PM period।
+
+4. hourOfPeriod → int
+   - 12-hour format hour।
+
+5. periodOffset → int
+   - AM/PM conversion offset।
+
+================================================================================
+🇧🇩 4.4 TIMEOFDAY – IMPORTANT METHODS
+================================================================================
+
+1. format(BuildContext context) → String
+   - Locale অনুযায়ী time format করে।
+
+2. replacing({int? hour, int? minute}) → TimeOfDay
+   - Selected hour/minute replace করে নতুন TimeOfDay দেয়।
+
+3. isBefore(TimeOfDay other) → bool
+   - অন্য time-এর আগে কি না compare করে।
+
+4. toString() → String
+   - TimeOfDay description দেয়।
+
+📌 TimeOfDay date/time-zone ধারণ করে না; এটি শুধু hour/minute value।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. TimePickerDialog
+   - Material time picker dialog widget।
+
+2. TimeOfDay
+   - Hour/minute value class।
+
+3. TimePickerEntryMode
+   - Dial/input mode enum।
+
+4. DayPeriod
+   - AM/PM enum।
+
+5. TimePickerThemeData
+   - Time picker appearance configuration।
+
+6. showDatePicker()
+   - Date selection dialog।
+
+7. DateTime
+   - Full date/time value class।
+
+8. MaterialLocalizations
+   - Locale-aware time formatting।
+
+9. Navigator
+   - Dialog route management।
+
+10. Theme
+    - Dialog theme configuration।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Input mode
+
+showTimePicker(
+  context: context,
+  initialTime: TimeOfDay.now(),
+  initialEntryMode: TimePickerEntryMode.input,
+);
+
+📌 B. 24-hour format
+
+MaterialApp(
+  builder: (context, child) {
+    return MediaQuery(
+      data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
+      child: child!,
+    );
+  },
+);
+
+📌 C. Custom dialog theme
+
+showTimePicker(
+  context: context,
+  initialTime: TimeOfDay.now(),
+  builder: (context, child) {
+    final theme = Theme.of(context);
+
+    return Theme(
+      data: theme.copyWith(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
+      ),
+      child: child!,
+    );
+  },
+);
+
+📌 D. Compare times
+
+final morning = const TimeOfDay(hour: 9, minute: 0);
+final evening = const TimeOfDay(hour: 18, minute: 30);
+
+final isMorningBeforeEvening = morning.isBefore(evening);
+
+📌 E. Replace minute
+
+final updated = TimeOfDay.now().replacing(minute: 30);
+
+📌 F. Handle cancel
+
+final picked = await showTimePicker(...);
+
+if (picked == null) {
+  // User cancelled or dismissed.
+  return;
+}
+
+📌 G. DateTime conversion
+   - TimeOfDay.fromDateTime() date portion discard করে।
+   - Date + Time একসঙ্গে দরকার হলে selected date-এর সঙ্গে hour/minute combine করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND APIs
+================================================================================
+
+- showTimePicker
+- TimePickerDialog
+- TimeOfDay
+- TimePickerEntryMode
+- DayPeriod
+- TimePickerThemeData
+- MaterialLocalizations
+- DateTime
+- showDatePicker
+- Navigator
+- Theme
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and choose a time.
+2. Handle null when the dialog is cancelled.
+3. Start in TimePickerEntryMode.input.
+4. Start in dialOnly/inputOnly mode.
+5. Change helpText/cancelText/confirmText.
+6. Force 24-hour format.
+7. Customize dialog colors with builder.
+8. Compare two TimeOfDay values.
+9. Combine selected date and time into DateTime.
+10. Explain the difference between TimeOfDay and DateTime.
 
 ================================================================================
 */
