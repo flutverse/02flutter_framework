@@ -9,6 +9,7 @@ class RootApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => const CupertinoApp(
         debugShowCheckedModeBanner: false,
+        theme: const CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
         home: ScrollbarPage(),
       );
 }
@@ -96,7 +97,6 @@ scrollable child এবং scrollbar—দুই জায়গায় একই �
 - thumbVisibility: bool?; scrollbar thumb দৃশ্যমান থাকবে কি না।
 - thickness: double; scrollbar-এর প্রস্থ।
 - radius: Radius; thumb-এর corner radius।
-- interactive: bool?; thumb interactive হবে কি না।
 - notificationPredicate: ScrollNotificationPredicate; কোন notification
   scrollbar গ্রহণ করবে তা নির্ধারণ করে।
 
