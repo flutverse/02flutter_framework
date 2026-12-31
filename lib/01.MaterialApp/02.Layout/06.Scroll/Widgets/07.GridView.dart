@@ -29,7 +29,7 @@ class GridViewPracticeApp extends StatelessWidget {
           children: List.generate(
             12,
             (index) => Container(
-              color: Colors.deepPurple.shade100,
+              color: Colors.teal.shade100,
               alignment: Alignment.center,
               child: Text('Grid item $index'),
             ),
@@ -321,7 +321,7 @@ SingleChildScrollView(
         children: const [
           ColoredBox(color: Colors.teal),
           ColoredBox(color: Colors.orange),
-          ColoredBox(color: Colors.deepPurple),
+          ColoredBox(color: Colors.teal),
           ColoredBox(color: Colors.green),
         ],
       ),
