@@ -1,171 +1,423 @@
-// File: 04.BottomNav.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const BottomNavigationBarPracticeApp());
+
+class BottomNavigationBarPracticeApp extends StatelessWidget {
+  const BottomNavigationBarPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('04.BottomNav Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(useMaterial3: false),
+      home: const BottomNavigationBarPracticePage(),
+    );
+  }
+}
+
+class BottomNavigationBarPracticePage extends StatefulWidget {
+  const BottomNavigationBarPracticePage({super.key});
+
+  @override
+  State<BottomNavigationBarPracticePage> createState() =>
+      _BottomNavigationBarPracticePageState();
+}
+
+class _BottomNavigationBarPracticePageState
+    extends State<BottomNavigationBarPracticePage> {
+  int _currentIndex = 0;
+
+  static const List<Widget> _pages = [
+    Center(child: Text('Home page')),
+    Center(child: Text('Search page')),
+    Center(child: Text('Profile page')),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('BottomNavigationBar Practice')),
+      body: _pages[_currentIndex],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _currentIndex,
+        onTap: (index) => setState(() => _currentIndex = index),
+        type: BottomNavigationBarType.fixed,
+        selectedItemColor: Colors.deepPurple,
+        unselectedItemColor: Colors.grey,
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home_outlined),
+            activeIcon: Icon(Icons.home),
+            label: 'Home',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.search_outlined),
+            activeIcon: Icon(Icons.search),
+            label: 'Search',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person_outline),
+            activeIcon: Icon(Icons.person),
+            label: 'Profile',
+          ),
+        ],
       ),
-      body: Center(
-        child: BottomNavigationBar(
-          currentIndex: 0,
-          items: const [
-            BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
-            BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profile"),
-          ],
-          onTap: (index) {},
-        ),
-      ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: BottomNavigationBar)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 BottomNavigationBar ]
-
-📌 BottomNavigationBar-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - bottom tab navigation তৈরি করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর layout, sizing, direction, child এবং callback parameter-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: BottomNav)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 BottomNav ]
-
-📌 BottomNav-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - BottomNav কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `currentIndex`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `items`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `icon`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `label`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onTap`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - BottomNav-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. BottomNavigationBarPracticePage একটি StatefulWidget।
+2. _currentIndex selected navigation item-এর index রাখে।
+3. Scaffold.bottomNavigationBar-এ BottomNavigationBar রাখা হয়েছে।
+4. items list-এ তিনটি BottomNavigationBarItem রয়েছে।
+5. currentIndex current selected item নির্ধারণ করে।
+6. onTap callback নতুন index ফেরত দেয়।
+7. setState() দিয়ে index update করলে body-এর corresponding page দেখায়।
+8. type: fixed সব item একই layout style-এ রাখে।
 
 ================================================================================
-🇧🇩 3. BOTTOMNAV – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – BOTTOMNAVIGATIONBAR
 ================================================================================
 
-BottomNav:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. currentIndex: এই ফাইলে ব্যবহৃত named argument
-  // 6. items: এই ফাইলে ব্যবহৃত named argument
-  // 7. icon: এই ফাইলে ব্যবহৃত named argument
-  // 8. label: এই ফাইলে ব্যবহৃত named argument
-  // 9. onTap: এই ফাইলে ব্যবহৃত named argument
-  // 10. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 BottomNavigationBar-এর কাজ:
+   - Screen-এর নিচে primary destination navigation দেখায়।
+   - সাধারণত 3–5টি top-level destination-এর জন্য ব্যবহার হয়।
+   - currentIndex ও onTap দিয়ে selected destination control করা হয়।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Widget type:
+   - BottomNavigationBar একটি StatefulWidget।
+   - Selected index application state-এ রাখতে হয়; widget নিজে currentIndex update করে না।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
-================================================================================
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. items required।
+   2. currentIndex default 0।
+   3. currentIndex অবশ্যই items range-এর মধ্যে হতে হবে।
+   4. onTap selected item-এর index callback দেয়।
+   5. type fixed বা shifting হতে পারে।
+   6. selectedItemColor ও unselectedItemColor selected state color নির্ধারণ করে।
+   7. fixedColor deprecated; selectedItemColor ব্যবহার করো।
+   8. BottomNavigationBar হলো Material 2-style component।
+   9. Material 3 design-এর জন্য NavigationBar preferred।
+   10. Wide layout-এ NavigationRail বা NavigationDrawer বেশি উপযোগী হতে পারে।
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - BottomNavigationBarItem তৈরি করা।
+   - currentIndex ও onTap দিয়ে navigation state পরিচালনা করা।
+   - Fixed ও shifting type বোঝা।
+   - Material 2 BottomNavigationBar ও Material 3 NavigationBar তুলনা করা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – BOTTOMNAVIGATIONBAR
 ================================================================================
 
-📌 A. Basic use
-   - `BottomNav`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+BottomNavigationBar({
+  Key? key,
+  required List<BottomNavigationBarItem> items,
+  ValueChanged<int>? onTap,
+  int currentIndex = 0,
+  double? elevation,
+  BottomNavigationBarType? type,
+  Color? fixedColor,
+  Color? backgroundColor,
+  double iconSize = 24.0,
+  Color? selectedItemColor,
+  Color? unselectedItemColor,
+  IconThemeData? selectedIconTheme,
+  IconThemeData? unselectedIconTheme,
+  double selectedFontSize = 14.0,
+  double unselectedFontSize = 12.0,
+  TextStyle? selectedLabelStyle,
+  TextStyle? unselectedLabelStyle,
+  bool? showSelectedLabels,
+  bool? showUnselectedLabels,
+  MouseCursor? mouseCursor,
+  bool? enableFeedback,
+  BottomNavigationBarLandscapeLayout? landscapeLayout,
+})
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, currentIndex` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+📌 Constructor Parameters:
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. key → Key?
+   - Widget identity নির্ধারণ করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. items → List<BottomNavigationBarItem>
+   - Required।
+   - Navigation destination items-এর list।
 
-📌 G. Important Related Widgets / APIs:
-   - BottomNav, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. onTap → ValueChanged<int>?
+   - Item tap হলে selected index callback।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে BottomNav-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+4. currentIndex → int
+   - Default 0।
+   - Currently selected item-এর index।
+
+5. elevation → double?
+   - Bar-এর Material elevation।
+
+6. type → BottomNavigationBarType?
+   - fixed বা shifting layout behavior।
+
+7. fixedColor → Color?
+   - Deprecated; selectedItemColor ব্যবহার করো।
+
+8. backgroundColor → Color?
+   - Bar-এর background color।
+   - Shifting type-এ item backgroundColor-এর behavior বিবেচনা করতে হয়।
+
+9. iconSize → double
+   - Default 24.0।
+   - Icon size।
+
+10. selectedItemColor → Color?
+    - Selected item icon/label color।
+
+11. unselectedItemColor → Color?
+    - Unselected item icon/label color।
+
+12. selectedIconTheme → IconThemeData?
+    - Selected icon theme।
+
+13. unselectedIconTheme → IconThemeData?
+    - Unselected icon theme।
+
+14. selectedFontSize → double
+    - Default 14.0।
+    - Selected label font size।
+
+15. unselectedFontSize → double
+    - Default 12.0।
+    - Unselected label font size।
+
+16. selectedLabelStyle → TextStyle?
+    - Selected label text style।
+
+17. unselectedLabelStyle → TextStyle?
+    - Unselected label text style।
+
+18. showSelectedLabels → bool?
+    - Selected labels দেখাবে কি না।
+    - null হলে type/theme default ব্যবহার হয়।
+
+19. showUnselectedLabels → bool?
+    - Unselected labels দেখাবে কি না।
+    - null হলে type/theme default ব্যবহার হয়।
+
+20. mouseCursor → MouseCursor?
+    - Mouse hover/tap cursor।
+
+21. enableFeedback → bool?
+    - Acoustic/haptic feedback enable করবে কি না।
+
+22. landscapeLayout → BottomNavigationBarLandscapeLayout?
+    - Landscape orientation-এ item arrangement নির্ধারণ করে।
+
+================================================================================
+🇧🇩 4.1 BOTTOMNAVIGATIONBARITEM – CONSTRUCTOR
+================================================================================
+
+BottomNavigationBarItem({
+  required Widget icon,
+  String? label,
+  Widget? activeIcon,
+  Color? backgroundColor,
+  String? tooltip,
+})
+
+📌 Constructor Parameters:
+
+1. icon → Widget
+   - Required।
+   - Unselected state-এর icon।
+
+2. label → String?
+   - Item-এর label text।
+
+3. activeIcon → Widget?
+   - Selected state-এর icon।
+   - null হলে icon-ই ব্যবহার হয়।
+
+4. backgroundColor → Color?
+   - Shifting type-এ selected item-এর background color।
+
+5. tooltip → String?
+   - Accessibility/hover tooltip text।
+   - null হলে label ব্যবহার হতে পারে।
+
+================================================================================
+🇧🇩 4.2 BOTTOMNAVIGATIONBARTYPE – ENUM VALUES
+================================================================================
+
+1. BottomNavigationBarType.fixed
+   - সব item একই স্থানে/width-এ থাকে।
+   - Selected item-এর width আলাদা করে expand হয় না।
+
+2. BottomNavigationBarType.shifting
+   - Selected item বেশি prominence পায়।
+   - Selected item-এর backgroundColor bar background হিসেবে ব্যবহার হতে পারে।
+
+📌 type null হলে ThemeData ও item count অনুযায়ী default type নির্ধারিত হয়।
+
+================================================================================
+🇧🇩 4.3 BOTTOMNAVIGATIONBARLANDSCAPELAYOUT – ENUM VALUES
+================================================================================
+
+1. BottomNavigationBarLandscapeLayout.spread
+   - Items available width জুড়ে spread হয়।
+
+2. BottomNavigationBarLandscapeLayout.centered
+   - Items center-এ group হিসেবে থাকে।
+
+3. BottomNavigationBarLandscapeLayout.linear
+   - Items linear arrangement-এ থাকে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Scaffold.bottomNavigationBar
+   - Screen-এর bottom navigation slot।
+
+2. NavigationBar
+   - Material 3 bottom navigation component।
+
+3. NavigationDestination
+   - NavigationBar-এর destination item।
+
+4. NavigationRail
+   - Side navigation component।
+
+5. NavigationDrawer
+   - Material 3 navigation drawer।
+
+6. BottomNavigationBarThemeData
+   - BottomNavigationBar-এর common theme configuration।
+
+7. BottomNavigationBarItem
+   - Individual navigation item।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Fixed type
+
+BottomNavigationBar(
+  type: BottomNavigationBarType.fixed,
+  currentIndex: currentIndex,
+  onTap: (index) => setState(() => currentIndex = index),
+  items: const [
+    BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+    BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Search'),
+    BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
+  ],
+);
+
+📌 B. Shifting type
+
+BottomNavigationBar(
+  type: BottomNavigationBarType.shifting,
+  currentIndex: currentIndex,
+  onTap: (index) => setState(() => currentIndex = index),
+  items: const [
+    BottomNavigationBarItem(
+      icon: Icon(Icons.home),
+      label: 'Home',
+      backgroundColor: Colors.deepPurple,
+    ),
+    BottomNavigationBarItem(
+      icon: Icon(Icons.search),
+      label: 'Search',
+      backgroundColor: Colors.teal,
+    ),
+    BottomNavigationBarItem(
+      icon: Icon(Icons.person),
+      label: 'Profile',
+      backgroundColor: Colors.orange,
+    ),
+  ],
+);
+
+📌 C. Hide unselected labels
+
+BottomNavigationBar(
+  showUnselectedLabels: false,
+  items: const [
+    BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+    BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Search'),
+  ],
+);
+
+📌 D. Use activeIcon
+
+const BottomNavigationBarItem(
+  icon: Icon(Icons.home_outlined),
+  activeIcon: Icon(Icons.home),
+  label: 'Home',
+);
+
+📌 E. Material 3 alternative
+
+NavigationBar(
+  selectedIndex: selectedIndex,
+  onDestinationSelected: (index) {
+    setState(() => selectedIndex = index);
+  },
+  destinations: const [
+    NavigationDestination(
+      icon: Icon(Icons.home_outlined),
+      selectedIcon: Icon(Icons.home),
+      label: 'Home',
+    ),
+    NavigationDestination(
+      icon: Icon(Icons.search_outlined),
+      selectedIcon: Icon(Icons.search),
+      label: 'Search',
+    ),
+  ],
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- BottomNavigationBar
+- BottomNavigationBarItem
+- BottomNavigationBarType
+- BottomNavigationBarLandscapeLayout
+- BottomNavigationBarTheme
+- BottomNavigationBarThemeData
+- NavigationBar
+- NavigationDestination
+- NavigationRail
+- NavigationDrawer
+- Scaffold
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a BottomNavigationBar with three items.
+2. Change currentIndex and update the body page.
+3. Compare fixed and shifting types.
+4. Use activeIcon for the selected destination.
+5. Change selectedItemColor and unselectedItemColor.
+6. Hide unselected labels.
+7. Add a tooltip to each item.
+8. Test the bar in landscape orientation.
+9. Compare BottomNavigationBar with NavigationBar.
+10. Build a responsive navigation system using NavigationBar on mobile and
+    NavigationRail on wide layouts.
 
 ================================================================================
 */
