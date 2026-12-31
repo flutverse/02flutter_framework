@@ -1,170 +1,334 @@
-// File: 04.InkResponse.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const InkResponsePracticeApp());
+
+class InkResponsePracticeApp extends StatelessWidget {
+  const InkResponsePracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('04.InkResponse Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: InkResponsePage(),
+    );
+  }
+}
+
+class InkResponsePage extends StatelessWidget {
+  const InkResponsePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('InkResponse Practice')),
       body: Center(
         child: Material(
-          child: InkWell(
+          color: Colors.teal.shade100,
+          child: InkResponse(
             onTap: () {},
-            borderRadius: BorderRadius.circular(16),
-            child: const Padding(
-              padding: EdgeInsets.all(28),
-              child: Text("Tap ripple"),
+            onDoubleTap: () {},
+            onLongPress: () {},
+            containedInkWell: false,
+            highlightShape: BoxShape.circle,
+            radius: 90,
+            splashColor: Colors.teal,
+            highlightColor: Colors.teal.withValues(alpha: 0.2),
+            child: const SizedBox(
+              width: 160,
+              height: 160,
+              child: Center(
+                child: Icon(Icons.touch_app, size: 64),
+              ),
             ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: InkWell)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 InkWell ]
-
-📌 InkWell-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - Material surface-এর উপর tap ripple interaction দেখানো।
-
-2. প্যারামিটার ম্যাপিং:
-   - উদাহরণে বিষয়টির গুরুত্বপূর্ণ constructor বা rendering option-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-   - visual style, painting, layout এবং accessibility-এর সম্পর্ক ব্যাখ্যা করা হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: InkResponse)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 InkResponse ]
-
-📌 InkResponse-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - InkResponse কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onTap`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `borderRadius`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - InkResponse-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. Material ancestor ink response-এর painting surface দেয়।
+2. InkResponse tap, double tap ও long press recognize করে।
+3. containedInkWell false হলে splash child bounds-এর বাইরে expand করতে পারে।
+4. highlightShape circle হওয়ায় highlight circular হয়।
+5. radius splash-এর maximum radius নির্ধারণ করে।
+6. splashColor ও highlightColor visual feedback customize করে।
+7. InkResponse নিজে StatelessWidget; internal stateful implementation gesture/splash lifecycle manage করে।
 
 ================================================================================
-🇧🇩 3. INKRESPONSE – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – INKRESPONSE
 ================================================================================
 
-InkResponse:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. onTap: এই ফাইলে ব্যবহৃত named argument
-  // 6. borderRadius: এই ফাইলে ব্যবহৃত named argument
-  // 7. padding: এই ফাইলে ব্যবহৃত named argument
-  // 8. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 InkResponse কী?
+   - Material surface-এর একটি area-কে touch/pointer interaction-এর জন্য enable করে।
+   - InkWell-এর তুলনায় shape ও splash containment বেশি configurable।
+   - এটি StatelessWidget; InkResponse-এর internal stateful element gesture/splash state manage করে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Important behavior:
+   1. Material ancestor প্রয়োজন।
+   2. containedInkWell default false।
+   3. highlightShape default BoxShape.circle।
+   4. radius splash radius নির্ধারণ করে।
+   5. borderRadius শুধু highlightShape BoxShape.rectangle হলে effective।
+   6. customBorder custom highlight/splash shape দেয়।
+   7. containedInkWell true হলে splash response bounds-এর মধ্যে থাকে।
+   8. false হলে splash bounds-এর বাইরে grow করতে পারে; Material clip তা সীমাবদ্ধ করতে পারে।
+   9. onSecondaryTap callbacks mouse secondary button interaction handle করে।
+   10. InkWell হলো InkResponse-এর rectangular, contained splash specialization।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
-================================================================================
-
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - InkResponse ও InkWell-এর পার্থক্য বোঝা।
+   - Circular/custom splash shape তৈরি করা।
+   - containedInkWell ও highlightShape ব্যবহার করা।
+   - Primary/secondary pointer callbacks ব্যবহার করা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – INKRESPONSE
 ================================================================================
 
-📌 A. Basic use
-   - `InkResponse`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+InkResponse({
+  Key? key,
+  Widget? child,
+  GestureTapCallback? onTap,
+  GestureTapDownCallback? onTapDown,
+  GestureTapUpCallback? onTapUp,
+  GestureTapCallback? onTapCancel,
+  GestureTapCallback? onDoubleTap,
+  GestureLongPressCallback? onLongPress,
+  GestureLongPressUpCallback? onLongPressUp,
+  GestureTapCallback? onSecondaryTap,
+  GestureTapUpCallback? onSecondaryTapUp,
+  GestureTapDownCallback? onSecondaryTapDown,
+  GestureTapCallback? onSecondaryTapCancel,
+  ValueChanged<bool>? onHighlightChanged,
+  ValueChanged<bool>? onHover,
+  MouseCursor? mouseCursor,
+  bool containedInkWell = false,
+  BoxShape highlightShape = BoxShape.circle,
+  double? radius,
+  BorderRadius? borderRadius,
+  ShapeBorder? customBorder,
+  Color? focusColor,
+  Color? hoverColor,
+  Color? highlightColor,
+  WidgetStateProperty<Color?>? overlayColor,
+  Color? splashColor,
+  InteractiveInkFeatureFactory? splashFactory,
+  bool enableFeedback = true,
+  bool excludeFromSemantics = false,
+  FocusNode? focusNode,
+  bool canRequestFocus = true,
+  ValueChanged<bool>? onFocusChange,
+  bool autofocus = false,
+  WidgetStatesController? statesController,
+  Duration? hoverDuration,
+})
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, onTap` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+📌 Important parameters:
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. child → Widget?
+   - InkResponse-এর child subtree।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. onTap / onDoubleTap / onLongPress
+   - Primary pointer gesture callbacks।
 
-📌 G. Important Related Widgets / APIs:
-   - InkResponse, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. onTapDown / onTapUp / onTapCancel
+   - Tap lifecycle callbacks।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে InkResponse-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+4. onLongPressUp
+   - Long press শেষে pointer উঠলে callback।
+
+5. onSecondaryTap / onSecondaryTapDown / onSecondaryTapUp / onSecondaryTapCancel
+   - Secondary mouse button callbacks।
+
+6. onHighlightChanged → ValueChanged<bool>?
+   - Highlight start/stop হলে callback।
+
+7. onHover → ValueChanged<bool>?
+   - Pointer enter/exit হলে callback।
+
+8. containedInkWell → bool
+   - Default false।
+   - Splash bounds-এর মধ্যে contain করবে কি না।
+
+9. highlightShape → BoxShape
+   - Default BoxShape.circle।
+   - Highlight shape circle/rectangle নির্ধারণ করে।
+
+10. radius → double?
+    - Splash maximum radius।
+
+11. borderRadius → BorderRadius?
+    - Rectangle highlight-এর corner radius; circle highlight-এ effective নয়।
+
+12. customBorder → ShapeBorder?
+    - Custom highlight/splash clipping shape।
+
+13. splashColor / highlightColor / focusColor / hoverColor
+    - Interaction state অনুযায়ী color।
+
+14. overlayColor → WidgetStateProperty<Color?>?
+    - Focus/hover/pressed state-এর overlay color।
+
+15. splashFactory → InteractiveInkFeatureFactory?
+    - Splash visual implementation।
+
+16. mouseCursor → MouseCursor?
+    - Pointer hover cursor।
+
+17. enableFeedback → bool
+    - Default true; haptic/audio feedback enable করে।
+
+18. excludeFromSemantics → bool
+    - Default false; semantics থেকে interaction বাদ দেয়।
+
+19. focusNode / canRequestFocus / autofocus / onFocusChange
+    - Keyboard focus management।
+
+20. statesController → WidgetStatesController?
+    - Interaction states externally control করে।
+    - পুরোনো MaterialStatesController একই type-এর deprecated alias।
+
+21. hoverDuration → Duration?
+    - Hover highlight animation duration।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. InkWell
+   - Rectangular contained splash-এর specialization।
+
+2. Material
+   - InkResponse-এর required painting surface।
+
+3. Ink
+   - Material surface-এ decoration paint করে।
+
+4. InkFeature
+   - Ink visual effect-এর base class।
+
+5. InteractiveInkFeature
+   - Splash/highlight animation implementation।
+
+6. InteractiveInkFeatureFactory
+   - Ink feature create করে।
+
+7. WidgetStatesController
+   - Widget interaction state externally control করে।
+
+8. FocusNode
+   - Keyboard focus state manage করে।
+
+9. MouseCursor
+   - Pointer cursor style নির্ধারণ করে।
+
+10. ShapeBorder
+    - Custom splash/highlight geometry।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Circular response
+
+Material(
+  child: InkResponse(
+    onTap: () {},
+    highlightShape: BoxShape.circle,
+    radius: 60,
+    child: const Padding(
+      padding: EdgeInsets.all(24),
+      child: Icon(Icons.favorite),
+    ),
+  ),
+);
+
+📌 B. Contained rectangular response
+
+Material(
+  borderRadius: BorderRadius.circular(16),
+  clipBehavior: Clip.antiAlias,
+  child: InkResponse(
+    containedInkWell: true,
+    highlightShape: BoxShape.rectangle,
+    borderRadius: BorderRadius.circular(16),
+    onTap: () {},
+    child: const Padding(
+      padding: EdgeInsets.all(20),
+      child: Text('Contained response'),
+    ),
+  ),
+);
+
+📌 C. Custom border
+
+InkResponse(
+  customBorder: const StadiumBorder(),
+  onTap: () {},
+  child: const Padding(
+    padding: EdgeInsets.all(20),
+    child: Text('Stadium splash'),
+  ),
+);
+
+📌 D. Secondary click
+
+InkResponse(
+  onSecondaryTap: () {},
+  child: const Padding(
+    padding: EdgeInsets.all(20),
+    child: Text('Right-click target'),
+  ),
+);
+
+📌 E. Compare with InkWell
+   - InkResponse default circle highlight এবং uncontained splash।
+   - InkWell rectangle highlight এবং contained splash।
+   - InkWell internally InkResponse behavior specialize করে।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- InkResponse
+- InkWell
+- Material
+- Ink
+- InkFeature
+- InteractiveInkFeature
+- InteractiveInkFeatureFactory
+- WidgetStatesController
+- FocusNode
+- MouseCursor
+- ShapeBorder
+- BorderRadius
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and tap the target.
+2. Change highlightShape from circle to rectangle.
+3. Toggle containedInkWell true/false.
+4. Change splash radius.
+5. Add a custom ShapeBorder.
+6. Add onSecondaryTap for desktop right-click.
+7. Add onHover and onFocusChange.
+8. Compare InkResponse with InkWell.
+9. Use WidgetStatesController to inspect pressed/hovered states.
+10. Explain why Material ancestor is required.
 
 ================================================================================
 */
