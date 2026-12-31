@@ -54,87 +54,103 @@ class _DropdownButtonLessonPageState extends State<DropdownButtonLessonPage> {
 ================================================================================
 🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-DropdownButton থেকে option নির্বাচন করলে selected value state-এ update হয়।
+এই উদাহরণে DropdownButton widget-এর মৌলিক ব্যবহার দেখানো হয়েছে।
 
 ================================================================================
 🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-1. value current selected item।
-2. items DropdownMenuItem list।
-3. DropdownMenuItem.value unique option value।
-4. onChanged নতুন value বা null দেয়।
-5. setState selected value update করে।
+- DropdownButton<T> menu থেকে একটি value নির্বাচন করতে দেয়। items-এর প্রতিটি DropdownMenuItem-এর value একই generic type T হতে হবে; selected value state-এ রেখে onChanged-এ update করতে হয়।
+- Example-এর state ও callback পর্যবেক্ষণ করে interaction-এর ফলাফল বুঝুন।
 
 ================================================================================
-🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – DROPDOWNBUTTON
+🇧🇩 3. LEARNING TOPIC – DROPDOWNBUTTON
 ================================================================================
-DropdownButton menu থেকে একটি option select করতে দেয়। এটি controlled selection
-widget; value items-এর কোনো value-এর সঙ্গে match করতে হবে। Modern Material 3
-design-এ নতুন DropdownMenu widget-ও বিবেচনা করা যায়।
+DropdownButton<T> menu থেকে একটি value নির্বাচন করতে দেয়। items-এর প্রতিটি DropdownMenuItem-এর value একই generic type T হতে হবে; selected value state-এ রেখে onChanged-এ update করতে হয়।
+
+গুরুত্বপূর্ণ:
+- Generic type T source ও target-এর payload type সামঞ্জস্য রাখে।
+- Dismissible ব্যবহারে প্রতিটি item-এর stable unique Key দিতে হবে।
+- DropdownButton-এর selected value items-এর value-এর সঙ্গে মিলতে হবে।
 
 ================================================================================
 🇧🇩 4. MAIN API REFERENCE
 ================================================================================
 DropdownButton<T>({
+  Key? key,
   required List<DropdownMenuItem<T>>? items,
+  DropdownButtonBuilder? selectedItemBuilder,
   T? value,
-  ValueChanged<T?>? onChanged,
   Widget? hint,
   Widget? disabledHint,
-  double elevation = 8,
+  ValueChanged<T?>? onChanged,
+  VoidCallback? onTap,
+  int elevation = 8,
   TextStyle? style,
   Widget? underline,
   Widget? icon,
-  Color? iconEnabledColor,
   Color? iconDisabledColor,
-  double iconSize = 24,
+  Color? iconEnabledColor,
+  double iconSize = 24.0,
+  bool isDense = false,
   bool isExpanded = false,
-  double? menuWidth,
+  double? itemHeight = kMinInteractiveDimension,
+  Color? focusColor,
   FocusNode? focusNode,
   bool autofocus = false,
+  Color? dropdownColor,
+  double? menuMaxHeight,
+  bool? enableFeedback,
+  AlignmentGeometry alignment = AlignmentDirectional.centerStart,
   BorderRadius? borderRadius,
+  EdgeInsetsGeometry? padding,
 })
 
-- value: selected item value।
-- items: menu entries।
-- onChanged: selection callback।
-- hint: no selection হলে hint।
-- isExpanded: available width use করে।
-- menuWidth: menu width।
+প্রধান parameter:
+- items: menu option list।
+- value: বর্তমানে নির্বাচিত value; items-এর কোনো value-এর সঙ্গে match করতে হবে।
+- onChanged: selection বদলালে নতুন nullable value দেয়; null হলে disabled।
+- hint/disabledHint: selection না থাকলে বা disabled অবস্থায় দেখায়।
+- selectedItemBuilder: closed button-এ selected item-এর custom presentation।
+- isExpanded/isDense: button layout নিয়ন্ত্রণ করে।
+- itemHeight/menuMaxHeight: item ও menu height control করে।
+- dropdownColor/borderRadius/alignment/padding: menu appearance/layout।
+- focusNode/autofocus/focusColor: keyboard focus behavior।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
 ================================================================================
-- DropdownMenu<T>: Material 3 dropdown।
-- DropdownMenuItem<T>: option item।
-- DropdownButtonFormField<T>: form integration।
-- MenuAnchor: lower-level menu anchor।
-- FormField<T>: form field state/validation।
+- DropdownMenuItem<T>: selectable menu entry।
+- DropdownButtonFormField<T>: FormField integration ও validation।
+- DropdownMenu<T>: Material 3 menu-based dropdown API।
+- FormField<T>: form value/validation state।
+- MenuAnchor: lower-level anchored menu API।
 
 ================================================================================
-🇧🇩 6. EXTRA LEARNING
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
-- hint যোগ করো।
-- isExpanded true করে width compare করো।
-- DropdownButtonFormField দিয়ে validation করো।
-- DropdownMenu ও DropdownButton compare করো।
+1. প্রধান callback-এ পাওয়া value/details print করে দেখুন।
+2. edge case: null value, rejected payload বা cancelled gesture পরীক্ষা করুন।
+3. state update ও widget rebuild পর্যবেক্ষণ করুন।
+4. keyboard ও accessibility interaction-ও পরীক্ষা করুন।
 
 ================================================================================
-🇧🇩 7. IMPORTANT RELATED CLASSES
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
 ================================================================================
-- DropdownButton<T>
-- DropdownMenuItem<T>
-- DropdownButtonFormField<T>
-- DropdownMenu<T>
-- MenuAnchor
-- FormField<T>
+- DropdownButton
+- DropdownMenuItem<T>: selectable menu entry।
+- DropdownButtonFormField<T>: FormField integration ও validation।
+- DropdownMenu<T>: Material 3 menu-based dropdown API।
+- FormField<T>: form value/validation state।
+- MenuAnchor: lower-level anchored menu API।
+- State / callback API
+- Key / generic data type
 
 ================================================================================
 🇧🇩 8. PRACTICE TASKS
 ================================================================================
-1. তিনটি option থেকে select করো।
-2. Selected value Text-এ দেখাও।
-3. hint ও disabledHint যোগ করো।
-4. DropdownButtonFormField দিয়ে required validation করো।
+1. Example-এ আরেকটি option/item যোগ করুন।
+2. Callback দিয়ে selected/accepted/dismissed state update করুন।
+3. invalid বা cancelled interaction পরীক্ষা করুন।
+4. বাস্তব UI-এর একটি ছোট use case তৈরি করুন।
 ================================================================================
 */
