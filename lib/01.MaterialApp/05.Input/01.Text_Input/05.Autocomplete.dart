@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 
-/*
-================================================================================
-🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
-================================================================================
-*/
+const List<String> _languages = [
+  'Dart',
+  'Flutter',
+  'Material',
+  'Widgets',
+  'Cupertino',
+  'Firebase',
+];
 
 void main() => runApp(const AutocompletePracticeApp());
 
@@ -20,104 +23,78 @@ class AutocompletePracticeApp extends StatelessWidget {
   }
 }
 
-class AutocompletePracticePage extends StatefulWidget {
+class AutocompletePracticePage extends StatelessWidget {
   const AutocompletePracticePage({super.key});
-
-  @override
-  State<AutocompletePracticePage> createState() =>
-      _AutocompletePracticePageState();
-}
-
-class _AutocompletePracticePageState extends State<AutocompletePracticePage> {
-  static const List<String> _languages = [
-    'Dart',
-    'Flutter',
-    'Kotlin',
-    'Java',
-    'Swift',
-    'TypeScript',
-    'Python',
-  ];
-
-  String _selected = 'Nothing selected';
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Autocomplete Practice')),
-      body: Center(
-        child: SizedBox(
-          width: 320,
-          child: Autocomplete<String>(
-            optionsBuilder: (textEditingValue) {
-              final query = textEditingValue.text.trim().toLowerCase();
+      body: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Autocomplete<String>(
+          optionsBuilder: (textEditingValue) {
+            final query = textEditingValue.text.trim().toLowerCase();
 
-              if (query.isEmpty) {
-                return const Iterable<String>.empty();
-              }
+            if (query.isEmpty) return const Iterable<String>.empty();
 
-              return _languages.where(
-                (language) => language.toLowerCase().contains(query),
-              );
-            },
-            displayStringForOption: (option) => option,
-            optionsMaxHeight: 220,
-            optionsViewOpenDirection: OptionsViewOpenDirection.down,
-            onSelected: (option) {
-              setState(() => _selected = option);
-            },
-            fieldViewBuilder: (
-              context,
-              textEditingController,
-              focusNode,
-              onFieldSubmitted,
-            ) {
-              return TextField(
-                controller: textEditingController,
-                focusNode: focusNode,
-                onSubmitted: (_) => onFieldSubmitted(),
-                decoration: const InputDecoration(
-                  labelText: 'Programming language',
-                  hintText: 'Type Flutter or Dart',
-                  prefixIcon: Icon(Icons.search),
-                  border: OutlineInputBorder(),
-                ),
-              );
-            },
-            optionsViewBuilder: (context, onSelected, options) {
-              return Align(
-                alignment: Alignment.topLeft,
-                child: Material(
-                  elevation: 4,
-                  borderRadius: BorderRadius.circular(8),
-                  clipBehavior: Clip.antiAlias,
-                  child: SizedBox(
-                    width: 320,
-                    child: ListView.builder(
-                      padding: EdgeInsets.zero,
-                      shrinkWrap: true,
-                      itemCount: options.length,
-                      itemBuilder: (context, index) {
-                        final option = options.elementAt(index);
+            return _languages.where(
+              (item) => item.toLowerCase().contains(query),
+            );
+          },
+          displayStringForOption: (option) => option,
+          onSelected: (option) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text('Selected: $option')),
+            );
+          },
+          optionsMaxHeight: 220,
+          optionsViewOpenDirection: OptionsViewOpenDirection.down,
+          fieldViewBuilder: (
+            context,
+            controller,
+            focusNode,
+            onFieldSubmitted,
+          ) {
+            return TextField(
+              controller: controller,
+              focusNode: focusNode,
+              onSubmitted: (_) => onFieldSubmitted(),
+              decoration: const InputDecoration(
+                labelText: 'Technology',
+                hintText: 'Type Flutter, Dart...',
+                border: OutlineInputBorder(),
+              ),
+            );
+          },
+          optionsViewBuilder: (context, onSelected, options) {
+            final highlightedIndex = AutocompleteHighlightedOption.of(context);
 
-                        return ListTile(
-                          title: Text(option),
-                          onTap: () => onSelected(option),
-                        );
-                      },
-                    ),
+            return Align(
+              alignment: Alignment.topLeft,
+              child: Material(
+                elevation: 4,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxHeight: 220),
+                  child: ListView.builder(
+                    padding: EdgeInsets.zero,
+                    shrinkWrap: true,
+                    itemCount: options.length,
+                    itemBuilder: (context, index) {
+                      final option = options.elementAt(index);
+                      final highlighted = index == highlightedIndex;
+
+                      return ListTile(
+                        selected: highlighted,
+                        title: Text(option),
+                        onTap: () => onSelected(option),
+                      );
+                    },
                   ),
                 ),
-              );
-            },
-          ),
-        ),
-      ),
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Text(
-          'Selected: $_selected',
-          textAlign: TextAlign.center,
+              ),
+            );
+          },
         ),
       ),
     );
@@ -129,63 +106,56 @@ class _AutocompletePracticePageState extends State<AutocompletePracticePage> {
 🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-1. Autocomplete<String> generic type হিসেবে String options ব্যবহার করে।
-2. optionsBuilder current TextEditingValue পেয়ে matching options ফেরত দেয়।
-3. Empty query হলে empty Iterable ফেরত দেওয়া হয়েছে।
-4. displayStringForOption selected option-এর field text নির্ধারণ করে।
-5. fieldViewBuilder provided TextEditingController ও FocusNode দিয়ে TextField তৈরি করে।
-6. onFieldSubmitted() keyboard submit event-কে Autocomplete selection flow-তে forward করে।
-7. optionsViewBuilder custom suggestion list তৈরি করে।
-8. onSelected option select হলে parent state update করে।
-9. optionsMaxHeight suggestion view-এর maximum height নির্ধারণ করে।
-10. optionsViewOpenDirection suggestion list কোন দিকে open হবে তা নির্ধারণ করে।
+1. Autocomplete<String> option type String নির্ধারণ করে।
+2. optionsBuilder current TextEditingValue থেকে matching options ফেরত দেয়।
+3. Empty query হলে empty Iterable return হয়।
+4. displayStringForOption selected option-এর text নির্ধারণ করে।
+5. fieldViewBuilder provided controller ও focusNode দিয়ে TextField তৈরি করে।
+6. onFieldSubmitted callback keyboard action-এর submit flow trigger করে।
+7. optionsViewBuilder suggestion list UI তৈরি করে।
+8. AutocompleteHighlightedOption.of(context) keyboard-highlighted option index দেয়।
+9. onSelected user-selected option callback দেয়।
+10. optionsViewOpenDirection suggestion overlay কোন দিকে open হবে তা নির্ধারণ করে।
 
 ================================================================================
 🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – AUTOCOMPLETE
 ================================================================================
 
 📌 Autocomplete কী?
-   - User text enter করলে matching options দেখায় এবং user-কে একটি option select করতে সাহায্য করে।
-   - এটি Material library-এর StatelessWidget।
-   - Internally RawAutocomplete ব্যবহার করে state, focus ও option selection manage করে।
+   - User text input-এর ভিত্তিতে selectable suggestions দেখায়।
+   - এটি StatelessWidget wrapper; underlying RawAutocomplete stateful।
+   - Material-styled default field/options UI provide করে।
 
-📌 Autocomplete flow:
-   1. User field-এ text লেখে।
-   2. optionsBuilder(TextEditingValue) call হয়।
-   3. Matching options পাওয়া গেলে options view open হয়।
-   4. optionsViewBuilder options render করে।
-   5. User option select করলে onSelected callback চলে।
-   6. displayStringForOption selected option-এর text field-এ দেখায়।
-
-📌 Important:
-   1. Autocomplete generic type T extends Object।
-   2. optionsBuilder synchronous Iterable অথবা asynchronous FutureOr<Iterable<T>> দিতে পারে।
-   3. Empty options দিলে options view বন্ধ থাকে।
-   4. fieldViewBuilder-এ দেওয়া controller ও focusNode ব্যবহার করো।
-   5. optionsViewBuilder custom dropdown/list UI তৈরি করে।
-   6. focusNode/textEditingController external দিলে caller lifecycle manage করবে।
-   7. optionsBuilder network call করলে debounce ও error handling বিবেচনা করো।
-   8. Non-Material UI বা lower-level customization-এর জন্য RawAutocomplete ব্যবহার করা যায়।
+📌 Important behavior:
+   1. optionsBuilder required।
+   2. optionsBuilder current TextEditingValue পায়।
+   3. Options empty হলে suggestion overlay বন্ধ থাকে।
+   4. Option select করলে overlay close হয় এবং field text update হয়।
+   5. Field focus হারালে overlay close হয়।
+   6. displayStringForOption selected object-এর displayed string নির্ধারণ করে।
+   7. fieldViewBuilder custom input field তৈরি করে।
+   8. optionsViewBuilder custom options overlay তৈরি করে।
+   9. optionsViewOpenDirection up/down overlay direction control করে।
+   10. Custom option type ব্যবহার করলে equality/hashCode সঠিকভাবে implement করো।
 
 📌 শেখার লক্ষ্য:
-   - optionsBuilder দিয়ে filtering করা।
-   - fieldViewBuilder দিয়ে input field customize করা।
-   - optionsViewBuilder দিয়ে suggestion UI তৈরি করা।
-   - Custom object ও asynchronous options ব্যবহার করা।
+   - optionsBuilder ও displayStringForOption বোঝা।
+   - Custom field/options view তৈরি করা।
+   - Keyboard highlight/selection বোঝা।
+   - Autocomplete ও RawAutocomplete-এর পার্থক্য বোঝা।
 
 ================================================================================
-🇧🇩 4. MAIN API REFERENCE – AUTOCOMPLETE
+🇧🇩 4. MAIN API REFERENCE – AUTOCOMPLETE<T>
 ================================================================================
 
 📌 Constructor:
 
-const Autocomplete<T extends Object>({
+Autocomplete<T extends Object>({
   Key? key,
   required AutocompleteOptionsBuilder<T> optionsBuilder,
   AutocompleteOptionToString<T> displayStringForOption =
       RawAutocomplete.defaultStringForOption,
-  AutocompleteFieldViewBuilder fieldViewBuilder =
-      _defaultFieldViewBuilder,
+  AutocompleteFieldViewBuilder fieldViewBuilder = _defaultFieldViewBuilder,
   FocusNode? focusNode,
   AutocompleteOnSelected<T>? onSelected,
   double optionsMaxHeight = 200.0,
@@ -196,98 +166,107 @@ const Autocomplete<T extends Object>({
   TextEditingValue? initialValue,
 })
 
-1. key → Key?
-   - Widget identity নির্ধারণ করে।
-
-2. optionsBuilder → AutocompleteOptionsBuilder<T>
+1. optionsBuilder → AutocompleteOptionsBuilder<T>
    - Required।
-   - Current TextEditingValue থেকে selectable options ফেরত দেয়।
-   - Return: FutureOr<Iterable<T>>।
+   - Current TextEditingValue থেকে options return করে।
 
-3. displayStringForOption → AutocompleteOptionToString<T>
+2. displayStringForOption → AutocompleteOptionToString<T>
    - Default RawAutocomplete.defaultStringForOption।
-   - Selected option-এর display text ফেরত দেয়।
+   - Selected option field-এ কীভাবে display হবে তা নির্ধারণ করে।
 
-4. fieldViewBuilder → AutocompleteFieldViewBuilder
-   - Default field builder।
-   - Input TextField/custom input widget তৈরি করে।
+3. fieldViewBuilder → AutocompleteFieldViewBuilder
+   - Default Material text field builder।
+   - Custom TextField/TextFormField তৈরি করে।
 
-5. focusNode → FocusNode?
-   - Input field-এর focus node।
+4. focusNode → FocusNode?
+   - Field-এর focus node।
+   - নিজে দিলে textEditingController-ও দিতে হবে।
 
-6. onSelected → AutocompleteOnSelected<T>?
+5. onSelected → AutocompleteOnSelected<T>?
    - User option select করলে callback।
 
-7. optionsMaxHeight → double
+6. optionsMaxHeight → double
    - Default 200.0।
-   - Default options view-এর maximum height।
+   - Default options view-এর maximum height; custom view নিজে constraints manage করে।
 
-8. optionsViewBuilder → AutocompleteOptionsViewBuilder<T>?
-   - Custom options/suggestion view builder।
+7. optionsViewBuilder → AutocompleteOptionsViewBuilder<T>?
+   - Custom suggestions overlay builder।
 
-9. optionsViewOpenDirection → OptionsViewOpenDirection
+8. optionsViewOpenDirection → OptionsViewOpenDirection
    - Default down।
-   - Options view উপরে নাকি নিচে open হবে।
 
-10. textEditingController → TextEditingController?
-    - Input field-এর text controller।
+9. textEditingController → TextEditingController?
+   - Field text control করে।
+   - focusNode দিলে এটিও provide করতে হবে।
 
-11. initialValue → TextEditingValue?
-    - Initial input value।
-    - External controller দিলে initialValue একসঙ্গে supply করো না।
+10. initialValue → TextEditingValue?
+    - Initial text/selection value।
+    - textEditingController-এর সঙ্গে একসঙ্গে non-null দেওয়া যাবে না।
 
 ================================================================================
-🇧🇩 4.1 AUTOCOMPLETE – CALLBACK TYPES
+🇧🇩 4.1 AUTOCOMPLETE – IMPORTANT CALLBACK TYPES
 ================================================================================
 
 1. AutocompleteOptionsBuilder<T>
    - FutureOr<Iterable<T>> Function(TextEditingValue textEditingValue)
-   - Current input থেকে options তৈরি করে।
+   - Current input অনুযায়ী options return করে; async options-ও support করে।
 
 2. AutocompleteOptionToString<T>
    - String Function(T option)
-   - Option-এর display string ফেরত দেয়।
+   - Option-এর display string return করে।
 
-3. AutocompleteFieldViewBuilder
+3. AutocompleteOnSelected<T>
+   - void Function(T option)
+   - Selected option callback।
+
+4. AutocompleteFieldViewBuilder
    - Widget Function(
        BuildContext context,
        TextEditingController textEditingController,
        FocusNode focusNode,
        VoidCallback onFieldSubmitted,
      )
-   - Input field তৈরি করে।
+   - Input field widget build করে।
 
-4. AutocompleteOptionsViewBuilder<T>
+5. AutocompleteOptionsViewBuilder<T>
    - Widget Function(
        BuildContext context,
        AutocompleteOnSelected<T> onSelected,
        Iterable<T> options,
      )
-   - Options UI তৈরি করে।
-
-5. AutocompleteOnSelected<T>
-   - void Function(T option)
-   - Selected option callback।
+   - Options overlay widget build করে।
 
 ================================================================================
-🇧🇩 4.2 OPTIONSVIEWOPENDIRECTION – ENUM VALUES
+🇧🇩 4.2 OPTIONSVIEWOPENDIRECTION – ENUM
 ================================================================================
 
 1. OptionsViewOpenDirection.down
-   - Input field-এর নিচে options view open করে।
+   - Field-এর নিচে options overlay open করে।
+   - Default value।
 
 2. OptionsViewOpenDirection.up
-   - Input field-এর উপরে options view open করে।
+   - Field-এর উপরে options overlay open করে।
 
 ================================================================================
-🇧🇩 4.3 AUTOCOMPLETE – RELATED STATE/API
+🇧🇩 4.3 AUTOCOMPLETEHIGHLIGHTEDOPTION
+================================================================================
+
+AutocompleteHighlightedOption.of(BuildContext context) → int
+
+📌 কাজ:
+   - Keyboard navigation-এর current highlighted option index দেয়।
+   - Custom optionsViewBuilder-এ selected/highlighted row style করতে ব্যবহার হয়।
+   - Keyboard up/down navigation-এর visual feedback দেখাতে সাহায্য করে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
 ================================================================================
 
 1. RawAutocomplete<T>
-   - Autocomplete-এর lower-level stateful implementation।
+   - Lower-level autocomplete state/overlay implementation।
 
 2. AutocompleteHighlightedOption
-   - Keyboard navigation-এ currently highlighted option index access করতে পারে।
+   - Keyboard-highlighted option index access করে।
 
 3. TextEditingController
    - Input text control করে।
@@ -296,93 +275,77 @@ const Autocomplete<T extends Object>({
    - Input focus control করে।
 
 5. TextEditingValue
-   - Text, selection ও composing state ধারণ করে।
+   - Current text/selection/composing value।
 
-📌 RawAutocomplete-এর detailed state/controller behavior আলাদা API reference-এ পড়ো।
-
-================================================================================
-🇧🇩 5. RELATED API REFERENCE
-================================================================================
-
-1. RawAutocomplete
-   - Lower-level autocomplete implementation।
-
-2. TextField
+6. TextField
    - Material input field।
 
-3. TextEditingController
-   - Text/selection controller।
+7. TextFormField
+   - Form-enabled input field।
 
-4. FocusNode
-   - Focus management।
+8. Overlay
+   - Suggestions floating overlay-তে দেখায়।
 
-5. TextEditingValue
-   - Current input/selection state।
+9. OptionsViewOpenDirection
+   - Overlay open direction enum।
 
-6. AutocompleteHighlightedOption
-   - Keyboard-highlighted option index।
-
-7. OptionsViewOpenDirection
-   - Options popup direction enum।
-
-8. Material
-   - Suggestion popup surface/elevation।
-
-9. ListView
-   - Suggestion list layout।
-
-10. TextInputFormatter
-    - Input text filtering/formatting।
+10. ListTile
+    - Suggestion row UI।
 
 ================================================================================
 🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
 
-📌 A. Prefix matching
+📌 A. Use the default options view
 
-optionsBuilder: (value) {
-  return options.where(
-    (option) => option.toLowerCase().startsWith(
-      value.text.toLowerCase(),
-    ),
-  );
-},
+Autocomplete<String>(
+  optionsBuilder: (value) {
+    return _languages.where(
+      (item) => item.toLowerCase().contains(value.text.toLowerCase()),
+    );
+  },
+);
 
-📌 B. Case-insensitive contains matching
+📌 B. Initial value
 
-optionsBuilder: (value) {
-  final query = value.text.toLowerCase();
-  return options.where(
-    (option) => option.toLowerCase().contains(query),
-  );
-},
+Autocomplete<String>(
+  initialValue: const TextEditingValue(text: 'Fl'),
+  optionsBuilder: (value) => _languages.where(
+    (item) => item.toLowerCase().contains(value.text.toLowerCase()),
+  ),
+);
 
-📌 C. Custom object
+📌 C. Open options upward
 
-class City {
-  const City(this.name, this.country);
-  final String name;
-  final String country;
-}
+Autocomplete<String>(
+  optionsViewOpenDirection: OptionsViewOpenDirection.up,
+  optionsBuilder: (value) => _languages,
+);
 
-   - Autocomplete<City> ব্যবহার করো।
-   - displayStringForOption দিয়ে city name দেখাও।
-   - optionsViewBuilder-এ country-সহ custom ListTile তৈরি করো।
+📌 D. Async options
 
-📌 D. Asynchronous options
-   - optionsBuilder async করে remote suggestions fetch করা যায়।
-   - Debounce, loading, error ও stale response handling implement করো।
+Autocomplete<String>(
+  optionsBuilder: (value) async {
+    // Replace with debounced network/database search.
+    return _languages.where(
+      (item) => item.toLowerCase().contains(value.text.toLowerCase()),
+    );
+  },
+);
 
-📌 E. Keyboard navigation
-   - ArrowUp/ArrowDown দিয়ে highlighted option change করো।
-   - Enter দিয়ে selected option submit করো।
+📌 E. Custom object
+   - Create a model class with display name and identifier।
+   - Implement == and hashCode।
+   - Use displayStringForOption to display its name।
 
-📌 F. Custom field
-   - fieldViewBuilder-এ controller/focusNode connect করে CupertinoTextField বা custom input
-     তৈরি করা যায়।
+📌 F. Keyboard highlight
+   - optionsViewBuilder-এ AutocompleteHighlightedOption.of(context) ব্যবহার করো।
+   - Highlighted row-এর background/selected style update করো।
 
-📌 G. Custom options direction
-   - optionsViewOpenDirection: OptionsViewOpenDirection.up দিয়ে upward popup পরীক্ষা করো।
+📌 G. Controller rule
+   - textEditingController ও focusNode একসঙ্গে provide করো।
+   - initialValue-এর সঙ্গে controller একসঙ্গে non-null দিও না।
+   - External controller/focus node dispose করো।
 
 ================================================================================
 🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
@@ -392,30 +355,29 @@ class City {
 - RawAutocomplete<T>
 - AutocompleteHighlightedOption
 - AutocompleteOptionsBuilder<T>
-- AutocompleteFieldViewBuilder
-- AutocompleteOptionsViewBuilder<T>
 - AutocompleteOptionToString<T>
 - AutocompleteOnSelected<T>
-- OptionsViewOpenDirection
+- AutocompleteFieldViewBuilder
+- AutocompleteOptionsViewBuilder<T>
 - TextEditingController
 - FocusNode
 - TextEditingValue
-- TextField
+- OptionsViewOpenDirection
 
 ================================================================================
 🇧🇩 8. PRACTICE TASKS
 ================================================================================
 
 1. Run the example and search for Flutter.
-2. Change contains matching to startsWith matching.
-3. Return an empty list for an empty query.
-4. Change optionsMaxHeight.
-5. Change optionsViewOpenDirection to up.
-6. Create a custom optionsViewBuilder.
-7. Create a custom fieldViewBuilder.
-8. Use a custom data class such as City or User.
-9. Load options asynchronously with debounce and error handling.
-10. Build an accessible autocomplete search field with keyboard navigation.
+2. Change the optionsBuilder filtering rule.
+3. Use the default options view.
+4. Create a custom optionsViewBuilder.
+5. Highlight the keyboard-selected option.
+6. Open options upward.
+7. Add an initialValue.
+8. Use an external TextEditingController and FocusNode.
+9. Build autocomplete for a custom model type.
+10. Create an async optionsBuilder with debounce and error handling.
 
 ================================================================================
 */
