@@ -95,7 +95,7 @@ class InkWellPracticeApp extends StatelessWidget {
    - Ink Response (companion)
 
 4. Child Relationship:
-   - InkWell একটি SingleChildRenderObjectWidget।
+   - InkWell একটি StatefulWidget এবং InkResponse-এর subclass।
    - child প্রদান করা যায়।
 
 5. State Management:
@@ -357,26 +357,134 @@ InkResponse(
 );
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. InkResponse
+   - InkWell-এর superclass; general ink gesture response।
+
+2. Ink
+   - Material surface-এ decoration paint করে যাতে splash উপরে দেখা যায়।
+
+3. Material
+   - Ink feature-এর drawing surface ও MaterialInkController দেয়।
+
+4. InteractiveInkFeature
+   - Splash/highlight visual reaction implementation।
+
+5. InteractiveInkFeatureFactory
+   - Ink feature create করে।
+
+6. WidgetStatesController
+   - Widget interaction states externally control করে।
+
+7. FocusNode
+   - Keyboard focus manage করে।
+
+8. MouseCursor
+   - Pointer hover cursor নির্ধারণ করে।
+
+9. BorderRadius
+   - InkWell splash clip/corner geometry।
+
+10. ShapeBorder
+    - Custom splash boundary shape।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
 
 📌 A. Basic InkWell
-Material(child: InkWell(onTap: () {}, child: Text("Tap")));
 
-📌 B. InkWell with borderRadius
-InkWell(onTap: () {}, borderRadius: BorderRadius.circular(16), child: Text("Tap"));
+Material(
+  child: InkWell(
+    onTap: () {},
+    child: const Padding(
+      padding: EdgeInsets.all(20),
+      child: Text('Tap'),
+    ),
+  ),
+);
 
-📌 C. Important Related Widgets:
-   - Material
-   - Ink
-   - InkWell
-   - InkResponse
+📌 B. Rounded ripple
 
-📌 D. Practice Tasks:
-   1. Add onTap ripple.
-   2. Set splashColor and highlightColor.
-   3. Use borderRadius.
-   4. Compare InkWell vs InkResponse (containedInkWell).
+Material(
+  borderRadius: BorderRadius.circular(16),
+  clipBehavior: Clip.antiAlias,
+  child: InkWell(
+    onTap: () {},
+    borderRadius: BorderRadius.circular(16),
+    child: const Padding(
+      padding: EdgeInsets.all(20),
+      child: Text('Rounded tap'),
+    ),
+  ),
+);
+
+📌 C. Custom splash factory
+
+InkWell(
+  onTap: () {},
+  splashFactory: InkSparkle.splashFactory,
+  child: const Text('Sparkle splash'),
+);
+
+📌 D. Keyboard focus
+
+InkWell(
+  focusNode: myFocusNode,
+  autofocus: true,
+  onTap: () {},
+  child: const Text('Focusable action'),
+);
+
+📌 E. External state controller
+
+final statesController = WidgetStatesController();
+
+InkWell(
+  statesController: statesController,
+  onTap: () {},
+  child: const Text('Controlled states'),
+);
+
+📌 F. Important behavior
+   - Material ancestor ছাড়া splash paint হয় না।
+   - Opaque child decoration splash ঢেকে দিতে পারে; Ink ব্যবহার করো।
+   - InkWell-এর shape Material clip-এর সঙ্গে মিলিয়ে রাখো।
+   - onTap callback null হলে tap action disabled হয়।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- InkWell
+- InkResponse
+- Material
+- Ink
+- MaterialInkController
+- InteractiveInkFeature
+- InteractiveInkFeatureFactory
+- WidgetStatesController
+- FocusNode
+- MouseCursor
+- BorderRadius
+- ShapeBorder
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and tap the InkWell.
+2. Add a Material ancestor and compare without it.
+3. Change splashColor and highlightColor.
+4. Change splashFactory.
+5. Use borderRadius and customBorder.
+6. Add onDoubleTap and onLongPress.
+7. Add keyboard focus and autofocus.
+8. Compare InkWell and InkResponse.
+9. Use Ink for a decorated background so splash remains visible.
+10. Explain why InkWell itself does not paint an ordinary background decoration.
 
 ================================================================================
 */
