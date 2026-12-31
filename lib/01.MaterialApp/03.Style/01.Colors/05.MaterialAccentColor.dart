@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 const MaterialAccentColor customAccent = MaterialAccentColor(
-  0xFF00BFA5,
+  0xFF64FFDA,
   <int, Color>{
     100: Color(0xFFA7FFEB),
     200: Color(0xFF64FFDA),
@@ -124,21 +124,17 @@ const MaterialAccentColor(
    - Invalid key হলে null।
 
 📌 Inherited Color properties:
-   - a, r, g, b
-   - alpha, red, green, blue
-   - opacity
-   - colorSpace
-   - value (32-bit ARGB representation; explicit conversion-এর জন্য toARGB32())
+   - a, r, g, b: current floating-point channel getters।
+   - colorSpace: ColorSpace।
+   - alpha, red, green, blue, opacity: deprecated legacy getters।
+   - value: deprecated; explicit conversion-এর জন্য toARGB32() ব্যবহার করো।
 
 📌 Inherited Color methods:
-   - withValues()
+   - withValues(): preferred channel update method।
    - toARGB32()
    - computeLuminance()
-   - withAlpha()
-   - withRed()
-   - withGreen()
-   - withBlue()
-   - withOpacity()
+   - withAlpha(), withRed(), withGreen(), withBlue(): 8-bit channel updates।
+   - withOpacity(): deprecated; withValues(alpha: ...) ব্যবহার করো।
 
 ================================================================================
 🇧🇩 4. MATERIALACCENTCOLOR – RELATED API
