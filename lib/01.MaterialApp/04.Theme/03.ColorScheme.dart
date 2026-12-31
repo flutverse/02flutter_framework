@@ -1,11 +1,5 @@
 import 'package:flutter/material.dart';
 
-/*
-================================================================================
-🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
-================================================================================
-*/
-
 void main() => runApp(const ColorSchemePracticeApp());
 
 class ColorSchemePracticeApp extends StatelessWidget {
@@ -13,51 +7,56 @@ class ColorSchemePracticeApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = ColorScheme.fromSeed(
+    final ColorScheme scheme = ColorScheme.fromSeed(
       seedColor: Colors.teal,
       brightness: Brightness.light,
       dynamicSchemeVariant: DynamicSchemeVariant.tonalSpot,
+      contrastLevel: 0,
     );
 
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: colorScheme,
+        colorScheme: scheme,
         useMaterial3: true,
       ),
-      home: Builder(
-        builder: (context) {
-          final scheme = Theme.of(context).colorScheme;
+      home: Scaffold(
+        appBar: AppBar(title: const Text('ColorScheme Practice')),
+        body: Builder(
+          builder: (context) {
+            final colors = Theme.of(context).colorScheme;
 
-          return Scaffold(
-            appBar: AppBar(title: const Text('ColorScheme Practice')),
-            body: Center(
-              child: Container(
-                padding: const EdgeInsets.all(24),
-                color: scheme.primaryContainer,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      'Primary container',
-                      style: TextStyle(color: scheme.onPrimaryContainer),
+            return Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(24),
+                    color: colors.primaryContainer,
+                    child: Text(
+                      'Primary Container',
+                      style: TextStyle(color: colors.onPrimaryContainer),
                     ),
-                    const SizedBox(height: 16),
-                    FilledButton(
-                      onPressed: () {},
-                      child: const Text('Primary action'),
+                  ),
+                  const SizedBox(height: 16),
+                  FilledButton(
+                    onPressed: () {},
+                    child: const Text('Primary action'),
+                  ),
+                  const SizedBox(height: 16),
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    color: colors.surfaceContainerHighest,
+                    child: Text(
+                      'Surface Container',
+                      style: TextStyle(color: colors.onSurface),
                     ),
-                    const SizedBox(height: 12),
-                    Text(
-                      'Surface variant',
-                      style: TextStyle(color: scheme.onSurfaceVariant),
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }
@@ -68,318 +67,298 @@ class ColorSchemePracticeApp extends StatelessWidget {
 🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-1. ColorScheme.fromSeed() একটি coordinated Material color palette তৈরি করে।
-2. seedColor হলো palette generation-এর starting color।
-3. brightness light/dark palette variant নির্বাচন করে।
-4. dynamicSchemeVariant palette generation style নির্বাচন করে।
-5. ThemeData.colorScheme scheme-টি app theme-এ সরবরাহ করে।
-6. Theme.of(context).colorScheme দিয়ে descendant widget palette access করে।
-7. primaryContainer/onPrimaryContainer-এর মতো paired roles foreground/background contrast বজায়
-   রাখতে ব্যবহৃত হয়।
+1. ColorScheme.fromSeed() একটি seedColor থেকে coordinated Material color roles তৈরি করে।
+2. brightness light/dark palette নির্ধারণ করে।
+3. dynamicSchemeVariant palette generation style নির্ধারণ করে।
+4. contrastLevel generated contrast adjustment করে।
+5. ThemeData.colorScheme-এ ColorScheme assign করা হয়।
+6. Theme.of(context).colorScheme দিয়ে nearest theme-এর color roles পাওয়া যায়।
+7. primaryContainer/onPrimaryContainer pair foreground/background contrast রাখে।
 
 ================================================================================
 🇧🇩 3. LEARNING TOPIC – COLORSCHEME
 ================================================================================
 
 📌 ColorScheme কী?
-   - Material Design-এর semantic color roles-এর immutable collection।
-   - শুধু primary/secondary color নয়; surface, container, outline, inverse ও fixed roles-ও ধারণ করে।
-   - ThemeData.colorScheme-এর মাধ্যমে Material widgets-এ ব্যবহৃত হয়।
+   - Material Design color roles-এর immutable configuration object।
+   - Primary, secondary, tertiary, error, surface, outline ও inverse colors define করে।
+   - Widget-গুলো color name-এর বদলে semantic role ব্যবহার করতে পারে।
 
-📌 Color role naming:
-   - primary: Main brand/action color।
-   - onPrimary: Primary background-এর উপর foreground content।
-   - primaryContainer: Primary-related container background।
-   - onPrimaryContainer: ওই container-এর foreground।
-   - একই naming pattern secondary, tertiary, error ও surface roles-এ ব্যবহৃত হয়।
+📌 Material 3 color role groups:
+   1. Primary: primary, onPrimary, primaryContainer, onPrimaryContainer।
+   2. Secondary: secondary, onSecondary, secondaryContainer, onSecondaryContainer।
+   3. Tertiary: tertiary, onTertiary, tertiaryContainer, onTertiaryContainer।
+   4. Error: error, onError, errorContainer, onErrorContainer।
+   5. Surface: surface, onSurface, onSurfaceVariant, surface containers।
+   6. Outline: outline, outlineVariant।
+   7. Inverse: inverseSurface, onInverseSurface, inversePrimary।
+   8. Fixed roles: primaryFixed, secondaryFixed, tertiaryFixed এবং তাদের on/fixedDim roles।
 
 📌 Important:
-   1. ColorScheme Widget নয়; configuration class।
-   2. ColorScheme.fromSeed() recommended seed-based palette generator।
-   3. Paired on* colors foreground contrast-এর জন্য।
-   4. Surface roles card/dialog/menu/scaffold-like surfaces-এর জন্য।
-   5. Material 3-এ surfaceContainer family বিভিন্ন elevation/surface levels represent করে।
-   6. Deprecated background/onBackground/surfaceVariant roles-এর বদলে current surface roles ব্যবহার করো।
-   7. Custom color দিলে corresponding on* foreground role-ও accessible contrast অনুযায়ী configure করো।
+   1. ColorScheme Widget নয়; এটি configuration object।
+   2. fromSeed() recommended starting point for Material 3 schemes।
+   3. on* colors সংশ্লিষ্ট background role-এর foreground color।
+   4. Container roles stronger/lower-emphasis surfaces তৈরি করে।
+   5. surfaceContainerLowest → surfaceContainerHighest tonal hierarchy তৈরি করে।
+   6. Deprecated background/onBackground/surfaceVariant roles নতুন code-এ avoid করো।
+   7. Contrast level generated palette-এর contrast adjust করে।
+   8. DynamicSchemeVariant palette style নির্বাচন করে।
+   9. Custom role override করতে fromSeed() parameters বা copyWith() ব্যবহার করো।
+   10. App-এর components-এ raw Colors.* hardcode না করে semantic roles ব্যবহার করো।
 
 📌 শেখার লক্ষ্য:
-   - Semantic color roles বোঝা।
-   - Seed-based palette তৈরি করা।
-   - Light/dark schemes তৈরি করা।
-   - Surface/container/outline roles সঠিকভাবে ব্যবহার করা।
+   - Color role groups বোঝা।
+   - fromSeed() দিয়ে palette তৈরি করা।
+   - on-color roles ব্যবহার করা।
+   - Material 3 surface containers ও fixed roles বোঝা।
 
 ================================================================================
 🇧🇩 4. MAIN API REFERENCE – COLORSCHEME
 ================================================================================
 
-📌 A. ColorScheme.fromSeed()
+📌 Common constructors:
 
-ColorScheme.fromSeed({
-  required Color seedColor,
-  Brightness brightness = Brightness.light,
-  DynamicSchemeVariant dynamicSchemeVariant =
-      DynamicSchemeVariant.tonalSpot,
-  double contrastLevel = 0.0,
-  Color? primary,
-  Color? onPrimary,
-  Color? primaryContainer,
-  Color? onPrimaryContainer,
-  Color? secondary,
-  Color? onSecondary,
-  Color? secondaryContainer,
-  Color? onSecondaryContainer,
-  Color? tertiary,
-  Color? onTertiary,
-  Color? tertiaryContainer,
-  Color? onTertiaryContainer,
-  Color? error,
-  Color? onError,
-  Color? errorContainer,
-  Color? onErrorContainer,
-  Color? surface,
-  Color? onSurface,
-  Color? surfaceTint,
-})
+1. ColorScheme({
+     required Brightness brightness,
+     required Color primary,
+     required Color onPrimary,
+     required Color secondary,
+     required Color onSecondary,
+     required Color error,
+     required Color onError,
+     required Color surface,
+     required Color onSurface,
+     ...
+   })
+   - Explicit color roles দিয়ে ColorScheme তৈরি করে।
 
-1. seedColor → Color
-   - Required।
-   - Palette generation-এর starting color।
+2. ColorScheme.fromSeed({
+     required Color seedColor,
+     Brightness brightness = Brightness.light,
+     Color? primary,
+     Color? onPrimary,
+     Color? secondary,
+     Color? onSecondary,
+     Color? tertiary,
+     Color? onTertiary,
+     Color? error,
+     Color? onError,
+     DynamicSchemeVariant dynamicSchemeVariant = DynamicSchemeVariant.tonalSpot,
+     double contrastLevel = 0.0,
+     ...
+   })
+   - Seed color থেকে coordinated color roles generate করে।
 
-2. brightness → Brightness
-   - Default Brightness.light।
-   - Light/dark scheme generation।
+3. ColorScheme.light({...})
+   - Light color scheme তৈরি করে।
 
-3. dynamicSchemeVariant → DynamicSchemeVariant
-   - Default tonalSpot।
-   - Palette generation style।
+4. ColorScheme.dark({...})
+   - Dark color scheme তৈরি করে।
 
-4. contrastLevel → double
-   - Default 0.0।
-   - Generated palette-এর contrast adjustment।
+5. ColorScheme.fromSwatch({...})
+   - MaterialColor swatch থেকে scheme তৈরি করে; legacy style-এর জন্য।
 
-5. Optional role overrides
-   - Generated primary/secondary/tertiary/error/surface roles customize করতে পারে।
-   - Related on* roles-ও contrast অনুযায়ী configure করো।
-
-📌 B. Other constructors/factories:
-
-1. ColorScheme.light(...)
-   - Light scheme তৈরি করে।
-
-2. ColorScheme.dark(...)
-   - Dark scheme তৈরি করে।
-
-3. ColorScheme.highContrastLight(...)
-   - High-contrast light scheme।
-
-4. ColorScheme.highContrastDark(...)
-   - High-contrast dark scheme।
-
-5. ColorScheme.fromSwatch(...)
-   - MaterialColor swatch থেকে scheme তৈরি করার legacy-style factory।
+📌 Note:
+   - Constructor-এ আরও অনেক role override parameters আছে; এখানে common parameters দেখানো হয়েছে।
 
 ================================================================================
-🇧🇩 4.1 COLORSCHEME – PRIMARY/SECONDARY/TERTIARY ROLES
+🇧🇩 4.1 COLORSCHEME – IMPORTANT COLOR PROPERTIES
 ================================================================================
 
-📌 Primary:
-   - primary
-   - onPrimary
-   - primaryContainer
-   - onPrimaryContainer
-   - primaryFixed
-   - primaryFixedDim
-   - onPrimaryFixed
-   - onPrimaryFixedVariant
+📌 Primary roles:
+1. primary → Color
+2. onPrimary → Color
+3. primaryContainer → Color
+4. onPrimaryContainer → Color
+5. primaryFixed → Color
+6. primaryFixedDim → Color
+7. onPrimaryFixed → Color
+8. onPrimaryFixedVariant → Color
 
-📌 Secondary:
-   - secondary
-   - onSecondary
-   - secondaryContainer
-   - onSecondaryContainer
-   - secondaryFixed
-   - secondaryFixedDim
-   - onSecondaryFixed
-   - onSecondaryFixedVariant
+📌 Secondary roles:
+9. secondary → Color
+10. onSecondary → Color
+11. secondaryContainer → Color
+12. onSecondaryContainer → Color
+13. secondaryFixed → Color
+14. secondaryFixedDim → Color
+15. onSecondaryFixed → Color
+16. onSecondaryFixedVariant → Color
 
-📌 Tertiary:
-   - tertiary
-   - onTertiary
-   - tertiaryContainer
-   - onTertiaryContainer
-   - tertiaryFixed
-   - tertiaryFixedDim
-   - onTertiaryFixed
-   - onTertiaryFixedVariant
+📌 Tertiary roles:
+17. tertiary → Color
+18. onTertiary → Color
+19. tertiaryContainer → Color
+20. onTertiaryContainer → Color
+21. tertiaryFixed → Color
+22. tertiaryFixedDim → Color
+23. onTertiaryFixed → Color
+24. onTertiaryFixedVariant → Color
 
-📌 Error:
-   - error
-   - onError
-   - errorContainer
-   - onErrorContainer
+📌 Error roles:
+25. error → Color
+26. onError → Color
+27. errorContainer → Color
+28. onErrorContainer → Color
 
-================================================================================
-🇧🇩 4.2 COLORSCHEME – SURFACE AND OTHER ROLES
-================================================================================
+📌 Surface roles:
+29. surface → Color
+30. onSurface → Color
+31. onSurfaceVariant → Color
+32. surfaceDim → Color
+33. surfaceBright → Color
+34. surfaceContainerLowest → Color
+35. surfaceContainerLow → Color
+36. surfaceContainer → Color
+37. surfaceContainerHigh → Color
+38. surfaceContainerHighest → Color
 
-📌 Surface:
-   - surface
-   - onSurface
-   - surfaceDim
-   - surfaceBright
-   - surfaceContainerLowest
-   - surfaceContainerLow
-   - surfaceContainer
-   - surfaceContainerHigh
-   - surfaceContainerHighest
-   - onSurfaceVariant
-   - surfaceTint
-
-📌 Outline/inverse:
-   - outline
-   - outlineVariant
-   - inverseSurface
-   - onInverseSurface
-   - inversePrimary
-
-📌 Effects:
-   - shadow
-   - scrim
+📌 Other roles:
+39. outline → Color
+40. outlineVariant → Color
+41. shadow → Color
+42. scrim → Color
+43. inverseSurface → Color
+44. onInverseSurface → Color
+45. inversePrimary → Color
+46. brightness → Brightness
 
 📌 Legacy/deprecated roles:
    - background
    - onBackground
    - surfaceVariant
-
-   - Current Material 3 code-এ surface/surfaceContainer/onSurfaceVariant roles ব্যবহার করো।
-   - Deprecated role-এর বদলে direct replacement context অনুযায়ী নির্বাচন করো।
+   - Prefer surface/onSurface/surfaceContainer roles instead।
 
 ================================================================================
-🇧🇩 4.3 COLORSCHEME – IMPORTANT METHODS
+🇧🇩 4.2 COLORSCHEME – IMPORTANT METHODS
 ================================================================================
 
 1. copyWith({...}) → ColorScheme
-   - Selected color roles override করে নতুন scheme তৈরি করে।
+   - Selected color roles override করে নতুন ColorScheme তৈরি করে।
 
-2. ColorScheme.lerp(
-     ColorScheme a,
-     ColorScheme b,
-     double t,
-   ) → ColorScheme
-   - দুইটি scheme-এর মধ্যে interpolation করে।
+2. ColorScheme.lerp(ColorScheme? a, ColorScheme? b, double t) → ColorScheme?
+   - দুই ColorScheme-এর মধ্যে interpolation করে।
 
-3. ColorScheme.harmonized(ColorScheme dynamic)
-   - Dynamic color scheme-এর সঙ্গে color harmonize করে।
+3. ColorScheme.harmonized(ColorScheme source) → ColorScheme
+   - Source color-এর সঙ্গে scheme harmonize করে।
 
-📌 API availability/parameter set Flutter SDK version অনুযায়ী যাচাই করো।
+4. ColorScheme.estimateBrightnessForColor(Color color) → Brightness
+   - Color luminance থেকে brightness estimate করে।
+
+5. toString() → String
+   - Scheme description ফেরত দেয়।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
 ================================================================================
 
 1. ThemeData
-   - ColorScheme ThemeData.colorScheme property-তে থাকে।
+   - App-wide ThemeData-তে ColorScheme রাখে।
 
 2. Theme
-   - Descendant context-এ ColorScheme access দেয়।
+   - Theme.of(context).colorScheme access দেয়।
 
 3. DynamicSchemeVariant
-   - Seed-based dynamic palette style নির্বাচন করে।
+   - Seed-based palette generation style নির্বাচন করে।
 
 4. Brightness
-   - Light/dark scheme।
+   - Light/dark palette mode।
 
 5. Color
    - Individual color value।
 
-6. ColorScheme.fromSeed()
-   - Seed-based coordinated palette generator।
+6. MaterialColor
+   - Legacy swatch color collection।
 
-7. ColorScheme.lerp()
-   - Theme animation/interpolation।
+7. ThemeExtension
+   - App-specific color roles যোগ করতে পারে।
 
-8. ThemeExtension
-   - App-specific additional theme tokens।
+8. ColorScheme.fromSeed
+   - Material 3 palette generation।
 
-9. TextTheme
-   - Typography color/style configuration।
+9. ColorScheme.copyWith
+   - Selected roles override করে।
 
-10. Material 3 components
-    - ColorScheme roles ব্যবহার করে component colors resolve করে।
+10. ColorScheme.lerp
+    - Animated theme transition-এ interpolate করে।
 
 ================================================================================
 🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
 
-📌 A. Read semantic colors
+📌 A. Light scheme
 
-final scheme = Theme.of(context).colorScheme;
+final lightScheme = ColorScheme.fromSeed(
+  seedColor: Colors.teal,
+  brightness: Brightness.light,
+);
 
-final primary = scheme.primary;
-final onPrimary = scheme.onPrimary;
-final surface = scheme.surface;
-final onSurface = scheme.onSurface;
+📌 B. Dark scheme
 
-📌 B. Seed palette
-
-final scheme = ColorScheme.fromSeed(
+final darkScheme = ColorScheme.fromSeed(
   seedColor: Colors.teal,
   brightness: Brightness.dark,
 );
 
-📌 C. Change dynamic variant
+📌 C. Choose dynamic variant
 
-ColorScheme.fromSeed(
+final scheme = ColorScheme.fromSeed(
   seedColor: Colors.teal,
   dynamicSchemeVariant: DynamicSchemeVariant.vibrant,
 );
 
-📌 D. Override a role
+📌 D. Adjust contrast
 
-ColorScheme.fromSeed(
+final highContrast = ColorScheme.fromSeed(
   seedColor: Colors.teal,
-  primary: Colors.teal,
-  onPrimary: Colors.white,
+  contrastLevel: 1.0,
 );
 
-📌 E. Surface containers
-   - surfaceContainerLowest থেকে surfaceContainerHighest পর্যন্ত roles compare করো।
-   - Different surface levels-এ cards/dialogs/sections configure করো।
+📌 E. Override a role
 
-📌 F. Light/dark schemes
-   - একই seedColor দিয়ে light ও dark ColorScheme তৈরি করে compare করো।
+final customScheme = ColorScheme.fromSeed(
+  seedColor: Colors.teal,
+).copyWith(
+  primary: Colors.teal,
+);
+
+📌 F. Surface hierarchy
+   - surface, surfaceContainerLow, surfaceContainer, surfaceContainerHigh,
+     surfaceContainerHighest compare করো।
+
+📌 G. On-color pairing
+   - primary/onPrimary ও primaryContainer/onPrimaryContainer pair ব্যবহার করো।
+   - Foreground/background contrast পরীক্ষা করো।
 
 ================================================================================
 🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
 ================================================================================
 
 - ColorScheme
-- DynamicSchemeVariant
 - ThemeData
 - Theme
+- DynamicSchemeVariant
 - Brightness
 - Color
+- MaterialColor
 - ThemeExtension
 - TextTheme
-- MaterialApp
-- FilledButton
-- Scaffold
-- Material 3 components
+- IconThemeData
 
 ================================================================================
 🇧🇩 8. PRACTICE TASKS
 ================================================================================
 
-1. Run the example and inspect the generated scheme.
-2. Change seedColor.
-3. Compare light and dark brightness.
-4. Compare tonalSpot and vibrant variants.
-5. Change contrastLevel.
-6. Use primary/onPrimary and primaryContainer/onPrimaryContainer pairs.
-7. Compare surfaceContainer levels.
-8. Override one role and its on* role.
-9. Create a light/dark scheme pair from one seed.
-10. Build a small screen using semantic ColorScheme roles only.
+1. Run the example and inspect ColorScheme roles.
+2. Create light and dark schemes from the same seed.
+3. Change DynamicSchemeVariant.
+4. Change contrastLevel.
+5. Use primary/onPrimary correctly.
+6. Compare all surfaceContainer roles.
+7. Override one role with copyWith().
+8. Harmonize a custom color with the scheme.
+9. Animate between two ColorScheme objects using lerp().
+10. Explain why semantic color roles are better than hardcoded colors.
 
 ================================================================================
 */
