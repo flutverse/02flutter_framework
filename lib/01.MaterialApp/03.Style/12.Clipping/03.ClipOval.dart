@@ -35,7 +35,7 @@ class ClipOvalPracticeApp extends StatelessWidget {
                 child: Container(
                   width: 240,
                   height: 120,
-                  color: Colors.deepPurple,
+                  color: Colors.teal,
                   alignment: Alignment.center,
                   child: const Text(
                     'Oval',
