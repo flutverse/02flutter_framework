@@ -43,7 +43,7 @@ class _BackgroundPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.deepPurple
+      ..color = Colors.teal
       ..style = PaintingStyle.fill;
 
     canvas.drawRRect(
