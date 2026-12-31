@@ -1,183 +1,322 @@
-// File: 03.Transform_scale.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const TransformScalePracticeApp());
+
+class TransformScalePracticeApp extends StatelessWidget {
+  const TransformScalePracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('03.Transform scale Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: TransformScalePage(),
+    );
+  }
+}
+
+class TransformScalePage extends StatefulWidget {
+  const TransformScalePage({super.key});
+
+  @override
+  State<TransformScalePage> createState() => _TransformScalePageState();
+}
+
+class _TransformScalePageState extends State<TransformScalePage> {
+  double _scale = 1.0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Transform.scale Practice')),
       body: Center(
-        child: Transform.rotate(
-          angle: 0.15,
-          alignment: Alignment.center,
-          origin: Offset.zero,
-          transformHitTests: true,
-          child: Container(
-            width: 180,
-            height: 100,
-            color: Colors.deepPurple,
-            child: const Center(
-              child: Text("Transform", style: TextStyle(color: Colors.white)),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Transform.scale(
+              scale: _scale,
+              alignment: Alignment.center,
+              child: Container(
+                width: 140,
+                height: 90,
+                color: Colors.deepPurple,
+                alignment: Alignment.center,
+                child: const Text(
+                  'Scale',
+                  style: TextStyle(color: Colors.white, fontSize: 20),
+                ),
+              ),
             ),
-          ),
+            const SizedBox(height: 60),
+            Text('Scale: ${_scale.toStringAsFixed(2)}'),
+            Slider(
+              value: _scale,
+              min: 0.5,
+              max: 1.8,
+              onChanged: (value) {
+                setState(() => _scale = value);
+              },
+            ),
+          ],
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Transform)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Transform ]
-
-📌 Transform-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - matrix বা scale/translate/flip transform প্রয়োগ করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - উদাহরণে বিষয়টির গুরুত্বপূর্ণ constructor বা rendering option-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-   - visual style, painting, layout এবং accessibility-এর সম্পর্ক ব্যাখ্যা করা হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Transform scale)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Transform scale ]
-
-📌 Transform scale-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Transform scale কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `angle`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `alignment`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `origin`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `transformHitTests`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Transform scale-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. Transform.scale() scale matrix automatically তৈরি করে।
+2. scale parameter X ও Y axis-এ uniform scale apply করে।
+3. alignment: Alignment.center child-এর center pivot করে।
+4. Slider scale value update করে।
+5. Transform scale paint-time geometry বদলায়; layout size অপরিবর্তিত থাকে।
+6. Scale factor 1.0 হলে original size; 1.0-এর বেশি বড়, 1.0-এর কম ছোট দেখায়।
 
 ================================================================================
-🇧🇩 3. TRANSFORM SCALE – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – TRANSFORM.SCALE
 ================================================================================
 
-Transform scale:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. angle: এই ফাইলে ব্যবহৃত named argument
-  // 6. alignment: এই ফাইলে ব্যবহৃত named argument
-  // 7. origin: এই ফাইলে ব্যবহৃত named argument
-  // 8. transformHitTests: এই ফাইলে ব্যবহৃত named argument
-  // 9. width: এই ফাইলে ব্যবহৃত named argument
-  // 10. height: এই ফাইলে ব্যবহৃত named argument
-  // 11. color: এই ফাইলে ব্যবহৃত named argument
-  // 12. style: এই ফাইলে ব্যবহৃত named argument
-  // 13. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 Transform.scale কী?
+   - Child widget-কে X/Y axis-এ scale করে।
+   - এটি Transform-এর named constructor।
+   - Underlying RenderObject হলো RenderTransform।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Scale behavior:
+   - scale = 1.0: original size।
+   - scale > 1.0: enlarge।
+   - 0.0 < scale < 1.0: shrink।
+   - Negative scale: axis reflection-এর মতো result দিতে পারে।
+   - scaleX ও scaleY আলাদা দিলে non-uniform scaling হয়।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – TEXTSTYLE
-================================================================================
+📌 Important:
+   1. scale, scaleX ও scaleY-এর মধ্যে compatible configuration দিতে হবে।
+   2. scale দিলে uniform scale; scaleX/scaleY দিয়ে independent axis control।
+   3. alignment/origin pivot নির্ধারণ করে।
+   4. transformHitTests default true।
+   5. filterQuality default null।
+   6. Transform.scale layout size পরিবর্তন করে না; transformed paint bounds visual overflow করতে পারে।
 
-TextStyle:
-  // এই ফাইলে শনাক্ত companion/configuration type: TextStyle
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - Uniform ও non-uniform scaling বোঝা।
+   - Scale pivot alignment বোঝা।
+   - Scale ও layout sizing-এর পার্থক্য বোঝা।
+   - Transform hit testing ও filterQuality বোঝা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – TRANSFORM.SCALE
 ================================================================================
 
-📌 A. Basic use
-   - `Transform scale`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Constructor:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, angle` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+Transform.scale({
+  Key? key,
+  double? scale,
+  double? scaleX,
+  double? scaleY,
+  Offset? origin,
+  AlignmentGeometry? alignment,
+  bool transformHitTests = true,
+  FilterQuality? filterQuality,
+  Widget? child,
+})
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. key → Key?
+   - Widget identity নির্ধারণ করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. scale → double?
+   - Uniform X/Y scale factor।
+   - null হলে scaleX/scaleY values ব্যবহার হয়; সব null হলে identity scale।
 
-📌 G. Important Related Widgets / APIs:
-   - Transform scale, TextStyle, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. scaleX → double?
+   - Horizontal scale factor।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Transform scale-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+4. scaleY → double?
+   - Vertical scale factor।
+
+5. origin → Offset?
+   - Default null।
+   - Local pivot offset।
+
+6. alignment → AlignmentGeometry?
+   - Default null।
+   - Child bounds-এর relative pivot alignment।
+
+7. transformHitTests → bool
+   - Default true।
+   - Hit test transformed coordinate অনুসরণ করবে কি না।
+
+8. filterQuality → FilterQuality?
+   - Default null।
+   - Non-null হলে transformed child rasterize/filter করা হয়।
+
+9. child → Widget?
+   - Scale হওয়া child subtree।
+
+================================================================================
+🇧🇩 4.1 TRANSFORM.SCALE – IMPORTANT CONFIGURATIONS
+================================================================================
+
+1. Uniform scale
+
+Transform.scale(
+  scale: 1.2,
+  child: const FlutterLogo(size: 100),
+);
+
+2. Horizontal scale
+
+Transform.scale(
+  scaleX: 1.5,
+  scaleY: 1.0,
+  child: const FlutterLogo(size: 100),
+);
+
+3. Vertical scale
+
+Transform.scale(
+  scaleX: 1.0,
+  scaleY: 1.5,
+  child: const FlutterLogo(size: 100),
+);
+
+4. Pivot alignment
+
+Transform.scale(
+  scale: 1.3,
+  alignment: Alignment.topLeft,
+  child: const FlutterLogo(size: 100),
+);
+
+================================================================================
+🇧🇩 4.2 SCALE – IMPORTANT RELATED CONCEPTS
+================================================================================
+
+1. Matrix4.diagonal3Values()
+   - Scale matrix তৈরি করে।
+
+2. Transform
+   - General Matrix4 transform widget।
+
+3. AnimatedScale
+   - Scale value পরিবর্তনে implicit animation চালায়।
+
+4. ScaleTransition
+   - Animation<double> দিয়ে scale control করে।
+
+5. FittedBox
+   - Available layout constraints অনুযায়ী child fit/scale করে; Transform.scale-এর মতো নয়।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Transform
+   - General matrix transformation।
+
+2. Transform.rotate
+   - Rotation।
+
+3. Transform.translate
+   - Translation।
+
+4. Transform.flip
+   - Axis flip।
+
+5. Matrix4
+   - 4×4 transform matrix।
+
+6. AlignmentGeometry
+   - Pivot alignment।
+
+7. AnimatedScale
+   - Implicit scale animation।
+
+8. ScaleTransition
+   - Explicit scale animation।
+
+9. FittedBox
+   - Constraint-based fitting/scaling।
+
+10. RenderTransform
+    - Transform-এর RenderObject implementation।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Uniform scale
+
+Transform.scale(
+  scale: 1.5,
+  child: const Icon(Icons.star, size: 50),
+);
+
+📌 B. Non-uniform scale
+
+Transform.scale(
+  scaleX: 1.8,
+  scaleY: 0.8,
+  child: const FlutterLogo(size: 100),
+);
+
+📌 C. Animated scale
+
+AnimatedScale(
+  scale: isExpanded ? 1.3 : 1.0,
+  duration: const Duration(milliseconds: 300),
+  child: const FlutterLogo(size: 100),
+);
+
+📌 D. ScaleTransition
+
+ScaleTransition(
+  scale: animation,
+  child: const FlutterLogo(size: 100),
+);
+
+📌 E. Compare with SizedBox
+   - SizedBox width/height layout constraints পরিবর্তন করে।
+   - Transform.scale paint output scale করে, layout size অপরিবর্তিত রাখে।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Transform.scale
+- Transform
+- RenderTransform
+- Matrix4
+- AlignmentGeometry
+- Offset
+- AnimatedScale
+- ScaleTransition
+- FittedBox
+- SizedBox
+- FlutterLogo
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and change scale with Slider.
+2. Compare scale 0.5, 1.0 and 1.8.
+3. Use scaleX and scaleY independently.
+4. Change alignment to topLeft and bottomRight.
+5. Add origin and compare pivot behavior.
+6. Toggle transformHitTests.
+7. Compare Transform.scale and AnimatedScale.
+8. Compare Transform.scale and FittedBox.
+9. Observe visual overflow after scaling up.
+10. Build a zoomable card using Transform.scale.
 
 ================================================================================
 */
