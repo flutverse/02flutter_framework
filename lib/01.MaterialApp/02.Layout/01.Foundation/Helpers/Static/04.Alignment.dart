@@ -94,6 +94,9 @@ const Alignment(double x, double y)
    - Vertical alignment fraction।
    - -1.0 top, 0.0 center, +1.0 bottom।
 
+3. hashCode → int
+   - Alignment value-এর hash code দেয়।
+
 ================================================================================
 🇧🇩 5. METHODS
 ================================================================================
@@ -114,7 +117,11 @@ const Alignment(double x, double y)
    - Alignment physical coordinates ব্যবহার করে; নিজেকে ফেরত দেয়।
 
 6. add(AlignmentGeometry other) → AlignmentGeometry
-   - অন্য AlignmentGeometry-এর সঙ্গে যোগ করে।
+   - অন্য AlignmentGeometry-এর সঙ্গে যোগ করে; mixed Alignment ও
+     AlignmentDirectional থাকলে result resolve() করে concrete Alignment নিতে হয়।
+
+7. toString() → String
+   - Alignment-এর string representation দেয়।
 
 ================================================================================
 🇧🇩 6. OPERATORS AND STATIC METHOD
@@ -134,6 +141,7 @@ const Alignment(double x, double y)
 
 Alignment.lerp(Alignment? a, Alignment? b, double t)
    - দুই Alignment-এর মধ্যে linear interpolation করে।
+   - a বা b null হলে Alignment.center থেকে অন্য alignment-এ interpolation করে।
 
 ================================================================================
 🇧🇩 7. RELATED CLASSES AND WIDGETS
