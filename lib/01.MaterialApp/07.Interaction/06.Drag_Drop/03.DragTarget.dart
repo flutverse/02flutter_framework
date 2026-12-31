@@ -72,24 +72,23 @@ class _DragTargetLessonPageState extends State<DragTargetLessonPage> {
 ================================================================================
 🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-Draggable<String> থেকে payload drag করে DragTarget<String>-এ drop করলে target
-accepted data দেখায়।
+এই উদাহরণে DragTarget widget-এর মৌলিক ব্যবহার দেখানো হয়েছে।
 
 ================================================================================
 🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-1. Draggable.data payload define করে।
-2. DragTarget<String> একই generic type accept করে।
-3. onAcceptWithDetails accepted payload ও drag details দেয়।
-4. candidates hover করা compatible draggable list।
-5. rejected rejected candidate list।
+- DragTarget<T> Draggable<T> বা LongPressDraggable<T> থেকে আসা matching data গ্রহণের স্থান। Builder candidate/rejected draggable-এর তথ্য পায় এবং drop acceptance callback payload প্রক্রিয়া করে।
+- Example-এর state ও callback পর্যবেক্ষণ করে interaction-এর ফলাফল বুঝুন।
 
 ================================================================================
-🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – DRAGTARGET
+🇧🇩 3. LEARNING TOPIC – DRAGTARGET
 ================================================================================
-DragTarget<T> compatible Draggable<T> payload গ্রহণ করার drop area। এটি drag
-hover, acceptance decision এবং drop result handle করে। Draggable ও DragTarget-এর
-generic type compatible হতে হবে।
+DragTarget<T> Draggable<T> বা LongPressDraggable<T> থেকে আসা matching data গ্রহণের স্থান। Builder candidate/rejected draggable-এর তথ্য পায় এবং drop acceptance callback payload প্রক্রিয়া করে।
+
+গুরুত্বপূর্ণ:
+- Generic type T source ও target-এর payload type সামঞ্জস্য রাখে।
+- Dismissible ব্যবহারে প্রতিটি item-এর stable unique Key দিতে হবে।
+- DropdownButton-এর selected value items-এর value-এর সঙ্গে মিলতে হবে।
 
 ================================================================================
 🇧🇩 4. MAIN API REFERENCE
@@ -97,51 +96,57 @@ generic type compatible হতে হবে।
 DragTarget<T>({
   Key? key,
   required DragTargetBuilder<T> builder,
-  DragTargetWillAcceptWithDetails<T>? onWillAcceptWithDetails,
-  DragTargetAcceptWithDetails<T>? onAcceptWithDetails,
+  DragTargetWillAccept<T>? onWillAccept,
+  DragTargetAccept<T>? onAccept,
   DragTargetLeave<T>? onLeave,
   DragTargetMove<T>? onMove,
+  DragTargetWillAcceptWithDetails<T>? onWillAcceptWithDetails,
+  DragTargetAcceptWithDetails<T>? onAcceptWithDetails,
 })
 
-- builder: candidates ও rejected list দিয়ে target UI build করে।
-- onWillAcceptWithDetails: payload accept হবে কি না।
-- onAcceptWithDetails: accepted payload callback।
-- onLeave: draggable target ছেড়ে গেলে।
-- onMove: target-এর উপর drag move হলে।
+প্রধান parameter:
+- builder: context, candidateData এবং rejectedData দিয়ে target UI build করে।
+- onWillAcceptWithDetails: details.data যাচাই করে drop গ্রহণযোগ্য কি না জানায়।
+- onAcceptWithDetails: গ্রহণ করা payload ও offset-সহ callback।
+- onLeave: draggable target ছেড়ে গেলে callback।
+- onMove: target-এর উপর draggable নড়লে callback।
+- onWillAccept/onAccept: legacy callback; নতুন code-এ details-সহ variant ব্যবহার করুন।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
 ================================================================================
 - Draggable<T>: drag source।
 - LongPressDraggable<T>: long-press drag source।
-- DragTargetDetails<T>: accepted data ও offset।
-- DraggableDetails: drag end details।
-- DragTargetData: generic payload concept।
+- DragTargetDetails<T>: data ও offset ধারণ করে।
+- DragTargetBuilder<T>: target-এর builder callback type।
+- DragTargetMoveDetails<T>: move event-এর তথ্য।
 
 ================================================================================
-🇧🇩 6. EXTRA LEARNING
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
-- onWillAcceptWithDetails দিয়ে validation করো।
-- Multiple data types-এর জন্য sealed class payload ব্যবহার করো।
-- rejected list অনুযায়ী target color বদলাও।
-- DragTargetMoveDetails position ব্যবহার করো।
+1. প্রধান callback-এ পাওয়া value/details print করে দেখুন।
+2. edge case: null value, rejected payload বা cancelled gesture পরীক্ষা করুন।
+3. state update ও widget rebuild পর্যবেক্ষণ করুন।
+4. keyboard ও accessibility interaction-ও পরীক্ষা করুন।
 
 ================================================================================
-🇧🇩 7. IMPORTANT RELATED CLASSES
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
 ================================================================================
-- DragTarget<T>
-- Draggable<T>
-- LongPressDraggable<T>
-- DragTargetDetails<T>
-- DraggableDetails
-- Offset
+- DragTarget
+- Draggable<T>: drag source।
+- LongPressDraggable<T>: long-press drag source।
+- DragTargetDetails<T>: data ও offset ধারণ করে।
+- DragTargetBuilder<T>: target-এর builder callback type।
+- DragTargetMoveDetails<T>: move event-এর তথ্য।
+- State / callback API
+- Key / generic data type
 
 ================================================================================
 🇧🇩 8. PRACTICE TASKS
 ================================================================================
-1. একটি String item target-এ drop করো।
-2. শুধু নির্দিষ্ট string accept করো।
-3. candidates ও rejected UI আলাদা করো।
-4. একাধিক DragTarget তৈরি করো।
+1. Example-এ আরেকটি option/item যোগ করুন।
+2. Callback দিয়ে selected/accepted/dismissed state update করুন।
+3. invalid বা cancelled interaction পরীক্ষা করুন।
+4. বাস্তব UI-এর একটি ছোট use case তৈরি করুন।
 ================================================================================
 */
