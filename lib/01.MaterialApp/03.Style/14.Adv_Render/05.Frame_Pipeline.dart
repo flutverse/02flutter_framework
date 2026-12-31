@@ -72,7 +72,7 @@ class _FramePipelinePageState extends State<FramePipelinePage> {
               key: _boxKey,
               width: 220,
               height: 100,
-              color: Colors.deepPurple,
+              color: Colors.teal,
               alignment: Alignment.center,
               child: const Text(
                 'Frame content',
