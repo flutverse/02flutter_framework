@@ -24,7 +24,7 @@ class StackAlignApp extends StatelessWidget {
               SizedBox(
                 width: 250,
                 height: 200,
-                child: ColoredBox(color: Colors.blue),
+                child: ColoredBox(color: Colors.teal),
               ),
               Icon(Icons.star, color: Colors.yellow, size: 50),
             ],
@@ -154,7 +154,7 @@ Stack({
 Stack(
   alignment: Alignment.topLeft,
   children: [
-    Container(width: 250, height: 200, color: Colors.blue),
+    Container(width: 250, height: 200, color: Colors.teal),
     const Icon(Icons.star),
   ],
 );
@@ -164,7 +164,7 @@ Stack(
 Stack(
   alignment: Alignment.bottomRight,
   children: [
-    Container(width: 250, height: 200, color: Colors.blue),
+    Container(width: 250, height: 200, color: Colors.teal),
     const Icon(Icons.star),
   ],
 );
@@ -174,7 +174,7 @@ Stack(
 Stack(
   alignment: const Alignment(0.5, -0.5),
   children: [
-    Container(width: 250, height: 200, color: Colors.blue),
+    Container(width: 250, height: 200, color: Colors.teal),
     const Icon(Icons.star),
   ],
 );
@@ -186,7 +186,7 @@ Directionality(
   child: Stack(
     alignment: AlignmentDirectional.topStart,
     children: [
-      Container(width: 250, height: 200, color: Colors.blue),
+      Container(width: 250, height: 200, color: Colors.teal),
       const Icon(Icons.star),
     ],
   ),
@@ -197,7 +197,7 @@ Directionality(
 Stack(
   alignment: Alignment.center,
   children: [
-    Container(width: 250, height: 200, color: Colors.blue),
+    Container(width: 250, height: 200, color: Colors.teal),
     const Positioned(
       top: 8,
       right: 8,
