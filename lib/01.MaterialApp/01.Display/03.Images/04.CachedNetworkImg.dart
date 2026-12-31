@@ -42,10 +42,31 @@ class CachedNetworkImgPracticeApp extends StatelessWidget {
     );
   }
 }
+
+/*
+================================================================================
+🇧🇩 2. CODE BREAKDOWN
+================================================================================
+
+1. MaterialApp অ্যাপের root widget হিসেবে কাজ করছে।
+2. Scaffold একটি Material page structure তৈরি করছে।
+3. Center CachedNetworkImage widget-টিকে page-এর কেন্দ্রে রাখছে।
+4. imageUrl parameter-এ network image-এর URL দেওয়া হয়েছে।
+5. width, height এবং fit image-এর display dimensions ও fitting নির্ধারণ করে।
+6. placeholder callback image download চলাকালে progress indicator দেখায়।
+7. errorWidget callback download বা image loading ব্যর্থ হলে fallback icon দেখায়।
+
+📌 Dependency:
+   cached_network_image package ব্যবহার করতে pubspec.yaml-এ dependency থাকতে
+   হবে। প্রয়োজনে terminal-এ চালাও: flutter pub add cached_network_image
+
+================================================================================
+*/
+
 /*
 
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: CachedNetworkImage)
+🇧🇩 3. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: CachedNetworkImage)
 ================================================================================
 
 📌 উইজেটটির অবস্থান (Widget Hierarchy):
@@ -78,9 +99,11 @@ class CachedNetworkImgPracticeApp extends StatelessWidget {
    - এর নিজস্ব child parameter নেই।
    - অন্য Widget-এর child হিসেবে ব্যবহার করা যায়।
 
-5. State Management:
-   - CachedNetworkImage নিজে loading এবং cache state পরিচালনা করে।
-   - Parent rebuild হলে নতুন configuration অনুযায়ী আপডেট হয়।
+5. Widget Type and Updates:
+   - CachedNetworkImage হলো StatelessWidget।
+   - এটি নিজে mutable State রাখে না; image loading এবং caching-এর কাজ
+     package-এর internal image stream ও cache manager infrastructure পরিচালনা করে।
+   - Parent rebuild হলে নতুন configuration অনুযায়ী update হয়।
 
 6. গুরুত্বপূর্ণ বিষয়:
    - Flutter-এর ImageCache হলো in-memory image cache; এটি নিজে persistent disk cache নয়।
@@ -95,7 +118,7 @@ class CachedNetworkImgPracticeApp extends StatelessWidget {
    - cache dimensions কাস্টমাইজ করা।
 
 ================================================================================
-🇧🇩 3. CACHEDNETWORKIMAGE – COMMON PARAMETERS
+🇧🇩 4. MAIN API REFERENCE – CACHEDNETWORKIMAGE
 ================================================================================
 
 // This is a learning list of commonly used parameters, not every package parameter.
@@ -132,7 +155,7 @@ CachedNetworkImage(
 
 
 ================================================================================
-🇧🇩 4. IMAGE PROVIDER – FLUTTER NETWORKIMAGE VS PACKAGE
+🇧🇩 4.1 IMAGE PROVIDER – FLUTTER VS PACKAGE
 ================================================================================
 
 // Flutter's NetworkImage:
@@ -147,7 +170,38 @@ CachedNetworkImageProvider('https://picsum.photos/240');
 
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+/*
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. CachedNetworkImageProvider
+   - Cached network image-কে ImageProvider হিসেবে সরবরাহ করে; Image widget,
+     DecorationImage বা অন্য image-provider consumer-এ ব্যবহার করা যায়।
+
+2. DownloadProgress
+   - progressIndicatorBuilder callback-এ download progress information দেয়।
+
+3. ImageCache
+   - Flutter-এর in-memory decoded image cache; disk cache থেকে আলাদা।
+
+4. BaseCacheManager / CacheManager
+   - Downloaded file-এর disk caching, storage এবং cache policy পরিচালনায় ব্যবহৃত।
+
+5. BoxFit
+   - Image-এর fitting behavior নির্ধারণ করে।
+
+6. CachedNetworkImage.evictFromCache()
+   - নির্দিষ্ট URL-এর cached image memory ও disk cache থেকে evict করতে পারে।
+
+📌 Platform note:
+   cached_network_image 4.1.2-এর Web support সীমিত এবং Web-এ এই package
+   persistent disk caching সরবরাহ করে না।
+
+================================================================================
+*/
+
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
 
 📌 A. Network image with progress indicator
@@ -181,20 +235,41 @@ CachedNetworkImage(
   maxHeightDiskCache: 300,
 );
 
-📌 G. Important Related APIs:
-   - CachedNetworkImage
-   - CachedNetworkImageProvider
-   - NetworkImage
-   - ImageCache
-   - BoxFit
 
-📌 H. Practice Tasks:
-   1. Display a network image with width/height/fit.
-   2. Add a placeholder while the image loads.
-   3. Add an errorWidget for an invalid URL.
-   4. Set memory cache dimensions.
-   5. Set disk cache dimensions.
-   6. Compare NetworkImage with CachedNetworkImageProvider.
 
 ================================================================================
+/*
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- CachedNetworkImage
+- CachedNetworkImageProvider
+- DownloadProgress
+- ImageProvider
+- ImageCache
+- BaseCacheManager
+- CacheManager
+- BoxFit
+- Image
+
+================================================================================
+*/
+
+/*
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Display a network image with width/height/fit.
+2. Add a placeholder while the image loads.
+3. Add an errorWidget for an invalid URL.
+4. Set memory cache dimensions.
+5. Set disk cache dimensions.
+6. Compare NetworkImage with CachedNetworkImageProvider.
+7. Display download progress using progressIndicatorBuilder.
+8. Test package behavior on Web and a native platform.
+
+================================================================================
+*/
 */
