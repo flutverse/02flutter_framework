@@ -1,180 +1,213 @@
-// File: 03.Tab_Nav.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const TabNavigatorLessonApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class TabNavigatorLessonApp extends StatelessWidget {
+  const TabNavigatorLessonApp({super.key});
+
   @override
   Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    theme: ThemeData(colorSchemeSeed: Colors.teal),
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('03.Tab Nav Practice'),
-        backgroundColor: Colors.teal,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: DefaultTabController(
-          length: 2,
-          child: Column(
-            children: const [
-              TabBar(
-                tabs: [
-                  Tab(text: 'Home'),
-                  Tab(text: 'Settings'),
-                ],
-              ),
-              Expanded(
-                child: TabBarView(
-                  children: [
-                    Center(child: Text('Nested home')),
-                    Center(child: Text('Nested settings')),
-                  ],
-                ),
-              ),
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(colorSchemeSeed: Colors.teal),
+        home: const TabNavigatorShellPage(),
+      );
+}
+
+class TabNavigatorShellPage extends StatelessWidget {
+  const TabNavigatorShellPage({super.key});
+
+  @override
+  Widget build(BuildContext context) => DefaultTabController(
+        length: 2,
+        child: Scaffold(
+          appBar: AppBar(
+            title: const Text('Independent Tab Navigators'),
+            bottom: const TabBar(
+              tabs: [
+                Tab(icon: Icon(Icons.home_outlined), text: 'Home'),
+                Tab(icon: Icon(Icons.settings_outlined), text: 'Settings'),
+              ],
+            ),
+          ),
+          body: const TabBarView(
+            children: [
+              KeepAliveTabNavigator(title: 'Home'),
+              KeepAliveTabNavigator(title: 'Settings'),
             ],
           ),
         ),
-      ),
-    ),
-  );
+      );
+}
+
+class KeepAliveTabNavigator extends StatefulWidget {
+  const KeepAliveTabNavigator({super.key, required this.title});
+
+  final String title;
+
+  @override
+  State<KeepAliveTabNavigator> createState() =>
+      _KeepAliveTabNavigatorState();
+}
+
+class _KeepAliveTabNavigatorState extends State<KeepAliveTabNavigator>
+    with AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => true;
+
+  Route<void> _onGenerateRoute(RouteSettings settings) {
+    switch (settings.name) {
+      case '/details':
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => TabDetailsPage(title: widget.title),
+        );
+      case '/':
+      default:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => TabHomePage(title: widget.title),
+        );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    super.build(context);
+    return Navigator(
+      initialRoute: '/',
+      onGenerateRoute: _onGenerateRoute,
+    );
+  }
+}
+
+class TabHomePage extends StatelessWidget {
+  const TabHomePage({super.key, required this.title});
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        body: Center(
+          child: FilledButton(
+            onPressed: () => Navigator.of(context).pushNamed('/details'),
+            child: Text('Open $title details'),
+          ),
+        ),
+      );
+}
+
+class TabDetailsPage extends StatelessWidget {
+  const TabDetailsPage({super.key, required this.title});
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: Text('$title details')),
+        body: Center(
+          child: FilledButton.tonal(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('Pop this tab route'),
+          ),
+        ),
+      );
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Navigator)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Navigator ]
-
-📌 Navigator-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - nested navigation shell ও tab stack-এর ধারণা দেখানো।
-2. প্যারামিটার ম্যাপিং:
-   - route, navigator, dialog, overlay, settings এবং callback parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Tab Nav)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Tab Nav ]
-
-📌 Tab Nav-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Tab Nav কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `length`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `tabs`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `text`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Tab Nav-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+TabBarView-এর প্রতিটি tab-এর ভিতরে আলাদা Navigator আছে। Home tab-এ details push
+করার পর Settings tab-এ গেলে এবং আবার Home-এ ফিরলে Home-এর nested route history
+preserve থাকে।
 
 ================================================================================
-🇧🇩 3. TAB NAV – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-
-Tab Nav:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. length: এই ফাইলে ব্যবহৃত named argument
-  // 6. tabs: এই ফাইলে ব্যবহৃত named argument
-  // 7. text: এই ফাইলে ব্যবহৃত named argument
-  // 8. Widget: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+1. DefaultTabController দুইটি tab-এর selection state manage করে।
+2. TabBar tab header দেখায়।
+3. TabBarView selected tab-এর content দেখায়।
+4. প্রতিটি KeepAliveTabNavigator নিজস্ব Navigator stack তৈরি করে।
+5. AutomaticKeepAliveClientMixin tab switch-এর সময় nested Navigator State preserve করে।
+6. Navigator.of(context) tab-এর nearest nested Navigator-এ push/pop করে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – DEFAULTTABCONTROLLER
+🇧🇩 3. LEARNING TOPIC – TAB NAVIGATION WITH NESTED NAVIGATORS
 ================================================================================
-
-DefaultTabController:
-  // এই ফাইলে শনাক্ত companion/configuration type: DefaultTabController
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+শুধু TabBar/TabBarView page বদলায়; এটি নিজে আলাদা navigation history দেয় না।
+প্রতিটি tab-এর independent route stack দরকার হলে tab content-এর ভিতরে পৃথক
+Navigator ব্যবহার করা যায়। Tab switch হলেও stack preserve করতে keep-alive বা
+IndexedStack-এর মতো state-preserving strategy দরকার।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE
 ================================================================================
+DefaultTabController({
+  Key? key,
+  required int length,
+  int initialIndex = 0,
+  Duration? animationDuration,
+  required Widget child,
+})
 
-📌 A. Basic use
-   - `Tab Nav`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+TabBar:
+- tabs → List<Widget>: tab headers।
+- controller → TabController?: selection controller; DefaultTabController থাকলে optional।
+- onTap → ValueChanged<int>?: tab tap callback।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, length` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+TabBarView:
+- children → List<Widget>: tab content pages।
+- controller → TabController?: page/tab sync controller।
+- physics → ScrollPhysics?: swipe behavior।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+AutomaticKeepAliveClientMixin:
+- wantKeepAlive → bool: State keep alive থাকবে কি না।
+- updateKeepAlive() → void: wantKeepAlive পরিবর্তিত হলে notify করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+Navigator:
+- initialRoute → String?: nested stack initial route।
+- onGenerateRoute → RouteFactory?: route factory।
 
-📌 G. Important Related Widgets / APIs:
-   - Tab Nav, DefaultTabController, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+- TabController: tab selection ও animation state।
+- DefaultTabController: inherited TabController provider।
+- TabBar: tab selector UI।
+- TabBarView: swipeable tab content।
+- Navigator: independent route stack।
+- NavigatorState: nested stack operations।
+- AutomaticKeepAliveClientMixin: tab State preserve।
+- IndexedStack: সব child State mounted রেখে একটি visible করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Tab Nav-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+- Home tab-এ একাধিক nested route push করো।
+- Settings tab-এর নিজস্ব route history তৈরি করো।
+- AutomaticKeepAliveClientMixin বাদ দিয়ে lifecycle compare করো।
+- TabController দিয়ে programmatically tab change করো।
+- BottomNavigationBar/NavigationBar-এর সঙ্গে একই nested Navigator pattern ব্যবহার করো।
 
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+- DefaultTabController
+- TabController
+- TabBar
+- Tab
+- TabBarView
+- Navigator
+- NavigatorState
+- AutomaticKeepAliveClientMixin
+- IndexedStack
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+1. Home tab-এ Profile route যোগ করো।
+2. Settings tab-এ Preferences route যোগ করো।
+3. দুই tab-এর history independent রাখো।
+4. Tab switch-এর পর current nested route preserve হচ্ছে কি না পরীক্ষা করো।
 ================================================================================
 */
