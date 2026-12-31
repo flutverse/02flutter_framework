@@ -28,12 +28,12 @@ class ShadowPracticeApp extends StatelessWidget {
                   fontWeight: FontWeight.bold,
                   shadows: [
                     Shadow(
-                      color: Colors.deepPurple,
+                      color: Colors.teal,
                       blurRadius: 8,
                       offset: Offset(3, 3),
                     ),
                     Shadow(
-                      color: Colors.orange,
+                      color: Colors.teal,
                       blurRadius: 16,
                       offset: Offset(-2, -2),
                     ),
