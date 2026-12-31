@@ -1,159 +1,242 @@
-// File: 03.Padding.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const PaddingPracticeApp());
+
+class PaddingPracticeApp extends StatelessWidget {
+  const PaddingPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('03.Padding Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(24, 12, 24, 12),
-          child: const Text("Padding"),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Padding Practice')),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(24, 12, 24, 12),
+            child: const Text('Padding'),
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Padding)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Padding ]
-
-📌 Padding-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - widget-এর ভেতরের spacing নির্ধারণ করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর layout, sizing, direction, child এবং callback parameter-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Padding)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Padding ]
-
-📌 Padding-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Padding কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Padding-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. MaterialApp অ্যাপের root widget।
+2. Scaffold একটি Material page structure তৈরি করে।
+3. Center Padding widget-টিকে available space-এর কেন্দ্রে রাখে।
+4. Padding-এর padding property-তে EdgeInsetsDirectional.fromSTEB দেওয়া হয়েছে।
+5. start ও end-এ 24 logical pixels এবং top ও bottom-এ 12 logical pixels space
+   তৈরি হয়।
+6. child হিসেবে Text দেওয়া হয়েছে; Padding child-কে ওই space-এর ভেতরে রাখে।
 
 ================================================================================
-🇧🇩 3. PADDING – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – PADDING
 ================================================================================
 
-Padding:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. padding: এই ফাইলে ব্যবহৃত named argument
-  // 6. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 Padding-এর কাজ:
+   - Padding একটি single-child layout widget।
+   - Child-এর চারপাশে ভিতরের spacing তৈরি করে।
+   - Parent-এর constraints অনুযায়ী padding যোগ করে child-এর জন্য অবশিষ্ট
+     জায়গা নির্ধারণ করে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. Padding একটি StatelessWidget।
+   2. padding এবং child দুটিই required parameter।
+   3. padding-এর type EdgeInsetsGeometry।
+   4. EdgeInsets physical left/right side নির্ধারণ করে।
+   5. EdgeInsetsDirectional direction-aware start/end side নির্ধারণ করে।
+   6. Padding নিজে color বা decoration আঁকে না; background প্রয়োজন হলে
+      Container বা DecoratedBox ব্যবহার করা যায়।
+
+📌 Padding ও Margin:
+   - Padding child-এর চারপাশে space তৈরি করে।
+   - Margin হলো কোনো decorated box-এর বাইরের spacing; Flutter-এ Margin নামে
+     আলাদা Widget নেই।
+   - Container.margin ও Padding একই জিনিস নয়; তাদের layout position আলাদা।
+
+📌 শেখার লক্ষ্য:
+   - Padding widget ব্যবহার করা।
+   - EdgeInsets ও EdgeInsetsDirectional-এর পার্থক্য বোঝা।
+   - Nested Padding এবং parent constraints পর্যবেক্ষণ করা।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 4. MAIN API REFERENCE – PADDING
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+Padding({
+  Key? key,
+  required EdgeInsetsGeometry padding,
+  required Widget child,
+})
+
+📌 Constructor Parameters:
+
+1. key
+   - Type: Key?
+   - Default: null
+   - Widget identity নির্ধারণে ব্যবহৃত হয়।
+
+2. padding
+   - Type: EdgeInsetsGeometry
+   - Required: Yes
+   - Child-এর চারপাশে কতটুকু space থাকবে তা নির্ধারণ করে।
+
+3. child
+   - Type: Widget
+   - Required: Yes
+   - যে widget-কে padding-এর মধ্যে রাখা হবে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 EDGEINSETS – RELEVANT CONSTRUCTORS
 ================================================================================
 
-📌 A. Basic use
-   - `Padding`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+// Equal spacing
+const EdgeInsets.all(16);
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, padding` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+// Horizontal and vertical spacing
+const EdgeInsets.symmetric(horizontal: 16, vertical: 8);
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+// Individual physical sides
+const EdgeInsets.only(left: 12, top: 8, right: 12, bottom: 16);
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+// Four explicit physical sides
+const EdgeInsets.fromLTRB(12, 8, 12, 16);
 
-📌 G. Important Related Widgets / APIs:
-   - Padding, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+// Direction-aware spacing
+const EdgeInsetsDirectional.only(start: 16, end: 8, top: 12);
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Padding-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+// Direction-aware four sides
+const EdgeInsetsDirectional.fromSTEB(16, 8, 12, 8);
+
+// No spacing
+EdgeInsets.zero;
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. EdgeInsets
+   - Physical left, top, right এবং bottom spacing নির্ধারণ করে।
+
+2. EdgeInsetsDirectional
+   - TextDirection অনুযায়ী start এবং end spacing নির্ধারণ করে।
+
+3. EdgeInsetsGeometry
+   - Padding-এর padding property-এর base type।
+
+4. Container
+   - Padding, margin, decoration এবং sizing একসঙ্গে প্রয়োগ করতে পারে।
+
+5. Align / Center
+   - Child-এর অবস্থান নির্ধারণ করে; Padding-এর সঙ্গে ব্যবহার করা যায়।
+
+6. SizedBox
+   - নির্দিষ্ট width/height বা fixed gap তৈরি করতে পারে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Equal padding
+
+Padding(
+  padding: const EdgeInsets.all(20),
+  child: const Text('Equal padding'),
+);
+
+📌 B. Horizontal and vertical padding
+
+Padding(
+  padding: const EdgeInsets.symmetric(
+    horizontal: 24,
+    vertical: 12,
+  ),
+  child: const Text('Symmetric padding'),
+);
+
+📌 C. Individual side padding
+
+Padding(
+  padding: const EdgeInsets.only(
+    left: 20,
+    top: 10,
+    right: 30,
+    bottom: 16,
+  ),
+  child: const Text('Only padding'),
+);
+
+📌 D. Direction-aware padding
+
+Padding(
+  padding: const EdgeInsetsDirectional.only(
+    start: 20,
+    end: 12,
+  ),
+  child: const Text('Directional padding'),
+);
+
+📌 E. Nested Padding
+
+Padding(
+  padding: const EdgeInsets.all(16),
+  child: Padding(
+    padding: const EdgeInsets.all(8),
+    child: Container(
+      color: Colors.teal.shade100,
+      child: const Text('Nested padding'),
+    ),
+  ),
+);
+
+📌 F. Padding with background decoration
+
+Container(
+  color: Colors.teal.shade100,
+  child: const Padding(
+    padding: EdgeInsets.all(20),
+    child: Text('Padded content'),
+  ),
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Padding
+- EdgeInsets
+- EdgeInsetsDirectional
+- EdgeInsetsGeometry
+- Container
+- Align
+- Center
+- SizedBox
+- DecoratedBox
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Add equal padding around a Text widget.
+2. Use EdgeInsets.symmetric() for horizontal and vertical spacing.
+3. Use EdgeInsets.only() to set different values on each side.
+4. Compare EdgeInsets with EdgeInsetsDirectional.
+5. Create nested Padding widgets and observe the total spacing.
+6. Add Padding inside a colored Container.
+7. Compare Padding with Container.margin.
+8. Test the layout in both left-to-right and right-to-left Directionality.
 
 ================================================================================
 */
