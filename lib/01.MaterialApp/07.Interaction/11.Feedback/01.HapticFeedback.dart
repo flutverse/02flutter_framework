@@ -9,6 +9,7 @@ class RootApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MaterialApp(
     debugShowCheckedModeBanner: false,
+    theme: ThemeData(colorSchemeSeed: Colors.teal),
     home: Scaffold(
       appBar: AppBar(
         title: const Text('01.HapticFeedback Practice'),
@@ -30,12 +31,12 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: IconButton)
+🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning API: HapticFeedback)
 ================================================================================
 📌 উইজেটটির অবস্থান:
    MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 IconButton ]
 
-📌 IconButton-এর মূল কাজ ও ভূমিকা:
+📌 HapticFeedback-এর মূল কাজ ও ভূমিকা:
 1. উদ্দেশ্য:
    - device haptic feedback trigger করা।
 2. প্যারামিটার ম্যাপিং:
