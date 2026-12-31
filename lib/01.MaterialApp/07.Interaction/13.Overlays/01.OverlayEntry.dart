@@ -111,12 +111,13 @@ OverlayEntry({
   required WidgetBuilder builder,
   bool opaque = false,
   bool maintainState = false,
-  Listenable? capturedThemes,
+  bool canSizeOverlay = false,
 })
 
 - builder: overlay widget builder।
 - opaque: entry পুরো screen ঢেকে রাখে কি না।
 - maintainState: covered entry-এর state maintain করবে কি না।
+- canSizeOverlay: entry overlay-এর size নির্ধারণে অংশ নিতে পারবে কি না।
 - markNeedsBuild() → void: entry rebuild request।
 - remove() → void: overlay থেকে remove।
 - dispose() → void: resource release।
