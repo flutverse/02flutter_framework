@@ -1,165 +1,260 @@
-// File: 07.Align.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const AlignPracticeApp());
+
+class AlignPracticeApp extends StatelessWidget {
+  const AlignPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('07.Align Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Align(
-          alignment: Alignment.bottomRight,
-          widthFactor: 2,
-          heightFactor: 2,
-          child: const Icon(Icons.place),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Align Practice')),
+        body: Center(
+          child: Container(
+            width: 260,
+            height: 180,
+            color: Colors.deepPurple.shade100,
+            child: Align(
+              alignment: Alignment.bottomRight,
+              widthFactor: 2,
+              heightFactor: 2,
+              child: const Icon(Icons.place, size: 40),
+            ),
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Align)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Align ]
-
-📌 Align-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - parent-এর মধ্যে child-এর alignment নিয়ন্ত্রণ করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর layout, sizing, direction, child এবং callback parameter-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Align)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Align ]
-
-📌 Align-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Align কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `alignment`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `widthFactor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `heightFactor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Align-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. MaterialApp অ্যাপের root widget।
+2. Scaffold একটি Material page structure তৈরি করে।
+3. Center outer Container-কে page-এর কেন্দ্রে রাখে।
+4. Container-এর width ও height child alignment-এর জন্য একটি নির্দিষ্ট area তৈরি করে।
+5. Align-এর alignment: Alignment.bottomRight child-কে bottom-right দিকে রাখে।
+6. widthFactor এবং heightFactor child-এর মাপের সঙ্গে Align-এর নিজের মাপ
+   নির্ধারণে প্রভাব ফেলে।
+7. Icon হলো Align-এর child।
 
 ================================================================================
-🇧🇩 3. ALIGN – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – ALIGN
 ================================================================================
 
-Align:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. alignment: এই ফাইলে ব্যবহৃত named argument
-  // 6. widthFactor: এই ফাইলে ব্যবহৃত named argument
-  // 7. heightFactor: এই ফাইলে ব্যবহৃত named argument
-  // 8. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 Align-এর কাজ:
+   - Parent-এর available space-এর মধ্যে child-কে নির্দিষ্ট অবস্থানে রাখে।
+   - AlignmentGeometry ব্যবহার করে horizontal ও vertical alignment নির্ধারণ করে।
+   - নিজে কোনো background বা decoration আঁকে না।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Alignment:
+   - Alignment.center: মাঝখানে।
+   - Alignment.topLeft: উপরের বাম দিকে।
+   - Alignment.bottomRight: নিচের ডান দিকে।
+   - Alignment(x, y)-তে x ও y সাধারণত -1.0 থেকে 1.0 coordinate range বোঝায়।
+   - AlignmentDirectional start/end অনুযায়ী text direction মানে।
+
+📌 widthFactor ও heightFactor:
+   - widthFactor null হলে Align সাধারণত available width যতটা সম্ভব নেয়।
+   - widthFactor নির্দিষ্ট থাকলে child-এর width-এর সঙ্গে factor গুণ করে নিজের width
+     নির্ধারণ করে।
+   - heightFactor-ও একইভাবে child-এর height-এর সঙ্গে কাজ করে।
+   - Child-এর মাপ নির্ধারণের জন্য parent constraints গুরুত্বপূর্ণ।
+
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. Align একটি StatelessWidget।
+   2. child optional।
+   3. alignment-এর default Alignment.center।
+   4. widthFactor ও heightFactor nullable double।
+   5. Alignment ও FractionalOffset একই coordinate origin convention ব্যবহার করে না।
+
+📌 শেখার লক্ষ্য:
+   - Child-কে নির্দিষ্ট অবস্থানে রাখা।
+   - Alignment এবং AlignmentDirectional ব্যবহার করা।
+   - widthFactor ও heightFactor-এর প্রভাব বোঝা।
+   - Align ও Center-এর পার্থক্য চিহ্নিত করা।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 4. MAIN API REFERENCE – ALIGN
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+Align({
+  Key? key,
+  AlignmentGeometry alignment = Alignment.center,
+  double? widthFactor,
+  double? heightFactor,
+  Widget? child,
+})
+
+📌 Constructor Parameters:
+
+1. key
+   - Type: Key?
+   - Default: null
+   - Widget identity নির্ধারণে ব্যবহৃত হয়।
+
+2. alignment
+   - Type: AlignmentGeometry
+   - Default: Alignment.center
+   - Child-এর alignment নির্ধারণ করে।
+
+3. widthFactor
+   - Type: double?
+   - Default: null
+   - Non-null হলে child-এর width-এর সঙ্গে factor গুণ করে Align-এর width নির্ধারণে
+     ব্যবহৃত হয়।
+
+4. heightFactor
+   - Type: double?
+   - Default: null
+   - Non-null হলে child-এর height-এর সঙ্গে factor গুণ করে Align-এর height
+     নির্ধারণে ব্যবহৃত হয়।
+
+5. child
+   - Type: Widget?
+   - Default: null
+   - যে widget-কে align করা হবে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 ALIGNMENT – RELEVANT TYPES
 ================================================================================
 
-📌 A. Basic use
-   - `Align`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+// Alignment presets
+Alignment.topLeft
+Alignment.topCenter
+Alignment.topRight
+Alignment.centerLeft
+Alignment.center
+Alignment.centerRight
+Alignment.bottomLeft
+Alignment.bottomCenter
+Alignment.bottomRight
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, alignment` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+// Custom alignment
+const Alignment(0.5, -0.5);
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+// Direction-aware alignment
+AlignmentDirectional.topStart
+AlignmentDirectional.centerStart
+AlignmentDirectional.centerEnd
+AlignmentDirectional.bottomEnd
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+// FractionalOffset
+const FractionalOffset(0.5, 0.5);
 
-📌 G. Important Related Widgets / APIs:
-   - Align, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Align-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+1. Alignment
+   - x/y coordinate ব্যবহার করে child-এর অবস্থান নির্ধারণ করে।
+
+2. AlignmentDirectional
+   - TextDirection অনুযায়ী start/end alignment নির্ধারণ করে।
+
+3. AlignmentGeometry
+   - Alignment এবং AlignmentDirectional-এর common base type।
+
+4. FractionalOffset
+   - Top-left origin থেকে fractional coordinate ব্যবহার করে।
+
+5. Center
+   - Child-কে center-এ রাখার জন্য specialized alignment widget।
+
+6. Positioned
+   - Stack-এর মধ্যে child-এর position নির্ধারণ করে।
+
+7. LayoutBuilder
+   - Parent constraints দেখে responsive alignment logic তৈরি করতে সাহায্য করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Align to top-left
+
+Align(
+  alignment: Alignment.topLeft,
+  child: const Icon(Icons.star),
+);
+
+📌 B. Align to center-right
+
+Align(
+  alignment: Alignment.centerRight,
+  child: const Icon(Icons.person),
+);
+
+📌 C. Custom alignment
+
+Align(
+  alignment: const Alignment(0.5, -0.5),
+  child: const Icon(Icons.place),
+);
+
+📌 D. Directional alignment
+
+Align(
+  alignment: AlignmentDirectional.centerEnd,
+  child: const Text('End'),
+);
+
+📌 E. Use Align without width/height factors
+
+Align(
+  alignment: Alignment.bottomRight,
+  child: const Icon(Icons.place),
+);
+
+📌 F. Compare Center and Align
+
+Center(
+  child: const Text('Centered'),
+);
+
+Align(
+  alignment: Alignment.topCenter,
+  child: const Text('Top center'),
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Align
+- Alignment
+- AlignmentDirectional
+- AlignmentGeometry
+- FractionalOffset
+- Center
+- Positioned
+- Stack
+- LayoutBuilder
+- BoxConstraints
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Place an Icon at each of the nine Alignment preset positions.
+2. Create a custom Alignment using x and y values.
+3. Compare Alignment with AlignmentDirectional.
+4. Change widthFactor and heightFactor and observe the widget size.
+5. Remove widthFactor and heightFactor and compare layout behavior.
+6. Compare Align with Center.
+7. Use Align inside a Stack and compare it with Positioned.
+8. Test Align under tight and loose parent constraints.
 
 ================================================================================
 */
