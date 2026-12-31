@@ -1,222 +1,325 @@
-// File: 01.Shadow.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const ShadowPracticeApp());
+
+class ShadowPracticeApp extends StatelessWidget {
+  const ShadowPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(title: const Text('01.Shadow'), backgroundColor: Colors.deepPurple, foregroundColor: Colors.white),
-      body: Center(
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const Text('Text Shadow', style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, shadows: [Shadow(color: Colors.deepPurple, blurRadius: 8, offset: Offset(3, 3)), Shadow(color: Colors.orange, blurRadius: 16, offset: Offset(-2, -2))])),
-          const SizedBox(height: 24),
-          Container(width: 200, height: 100, decoration: ShapeDecoration(shape: const RoundedRectangleBorder(), color: Colors.white, shadows: const [BoxShadow(color: Colors.black38, blurRadius: 10, offset: Offset(4, 6))]), child: const Center(child: Text('Shape Shadow'))),
-          const SizedBox(height: 16),
-          const Text('Multiple: sharp + soft', style: TextStyle(fontSize: 20, shadows: [Shadow(color: Colors.black54, blurRadius: 2, offset: Offset(1, 1)), Shadow(color: Colors.black26, blurRadius: 12, offset: Offset(4, 8))])),
-        ]),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Shadow Practice')),
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text(
+                'Text Shadow',
+                style: TextStyle(
+                  fontSize: 32,
+                  fontWeight: FontWeight.bold,
+                  shadows: [
+                    Shadow(
+                      color: Colors.deepPurple,
+                      blurRadius: 8,
+                      offset: Offset(3, 3),
+                    ),
+                    Shadow(
+                      color: Colors.orange,
+                      blurRadius: 16,
+                      offset: Offset(-2, -2),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 32),
+              DecoratedBox(
+                decoration: ShapeDecoration(
+                  color: Colors.white,
+                  shape: const RoundedRectangleBorder(),
+                  shadows: const [
+                    BoxShadow(
+                      color: Colors.black38,
+                      blurRadius: 10,
+                      offset: Offset(4, 6),
+                    ),
+                  ],
+                ),
+                child: const SizedBox(
+                  width: 220,
+                  height: 100,
+                  child: Center(child: Text('BoxShadow')),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 Section 2: লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget Focused Explanation)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Text.style.shadows / ShapeDecoration.shadows ]
 
-📌 Shadow এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য: Text বা Shape এর পিছনে ছায়া/গভীরতা তৈরি করা — BoxShadow এর base class। TextStyle.shadows ও ShapeDecoration.shadows-এ সরাসরি ব্যবহৃত হয়।
-2. প্যারামিটার ম্যাপিং: color = ছায়ার রঙ, offset = কোন দিকে সরে যাবে, blurRadius = কতটা blur হবে।
+1. Shadow একটি single shadow-এর color, offset ও blurRadius describe করে।
+2. TextStyle.shadows List<Shadow> গ্রহণ করে।
+3. একাধিক Shadow sequentially composite হয়; list-এর order গুরুত্বপূর্ণ।
+4. BoxShadow Shadow class extend করে এবং spreadRadius/blurStyle যোগ করে।
+5. BoxDecoration ও ShapeDecoration-এর shadows property List<BoxShadow> গ্রহণ করে।
+6. Shadow নিজে Widget নয়; এটি painting configuration object।
 
-💡 ছোট key points:
-   - List<Shadow> দিয়ে multiple layer করা যায় (আগেরটা উপরে আঁকা হয়)।
-   - blurRadius 0 = sharp shadow, offset 0,0 + বড় blur = glow effect।
 ================================================================================
-*/
+🇧🇩 3. LEARNING TOPIC – SHADOW
+================================================================================
 
-/*
+📌 Shadow কী?
+   - কোনো text বা painted shape-এর shadow appearance configure করে।
+   - এটি dart:ui-এর immutable class।
+   - BoxShadow এর subclass, যা box-specific spread ও blur style যোগ করে।
+
+📌 কোথায় ব্যবহার হয়?
+   - TextStyle.shadows → List<Shadow>
+   - BoxShadow → BoxDecoration/ShapeDecoration/MagnifierDecoration-এর মতো API-তে।
+
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. color default opaque black।
+   2. offset default Offset.zero।
+   3. blurRadius default 0.0।
+   4. Positive x offset shadow-কে ডানে সরায়।
+   5. Positive y offset shadow-কে নিচে সরায়।
+   6. blurRadius Gaussian blur-এর standard deviation নির্ধারণ করে।
+   7. blurRadius 0 হলে shadow sharp থাকে।
+   8. Shadow transparency color-এর alpha channel দিয়ে নিয়ন্ত্রণ করা হয়।
+   9. Multiple shadows list order অনুযায়ী composite হয়।
+   10. Shadow.toPaint() offset apply করে না; painter-কে shape translate করতে হয়।
+
+📌 Shadow বনাম BoxShadow:
+   - Shadow: color, offset, blurRadius।
+   - BoxShadow: Shadow-এর সব property + spreadRadius + blurStyle।
+   - TextStyle shadows-এ BoxShadow-ও ব্যবহার করা যায়, কারণ এটি Shadow subclass।
+
+📌 শেখার লক্ষ্য:
+   - Text shadow তৈরি করা।
+   - Offset ও blurRadius বোঝা।
+   - Multiple shadow layering করা।
+   - Shadow এবং BoxShadow-এর API আলাদা করা।
+
 ================================================================================
-Section 3: Shadow – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4. MAIN API REFERENCE – SHADOW
 ================================================================================
+
+📌 Constructor:
+
 const Shadow({
-  Color color = const Color(0xff000000), // Type: Color | Default: black (0xff000000) | Values: any Color, opacity দিয়ে soft করা যায়
-  Offset offset = Offset.zero,           // Type: Offset | Default: (0,0) | Values: Offset(x, y) logical px, +x right, +y down
-  double blurRadius = 0.0,               // Type: double | Default: 0.0 (no blur) | Values: 0.0 .. ∞, বড় = বেশি diffuse
+  Color color = const Color(0xFF000000),
+  Offset offset = Offset.zero,
+  double blurRadius = 0.0,
 })
-- lerp(a, b, t): দুটি Shadow interpolation (animation-এ ব্যবহৃত) — color, offset, blurRadius তিনটিই lerp হয়।
-- == / hashCode: color+offset+blurRadius based।
-================================================================================
-*/
 
-/*
-================================================================================
-Section 4: Color / BlurStyle – ALL MAIN PROPERTIES WITH DEFAULT VALUES
-================================================================================
-Color / BlurStyle companion:
-- Shadow.color: Color (default black), সাধারণত Colors.black38 / black.withOpacity(0.3) ব্যবহার করা হয় soft shadow-এর জন্য।
-- BlurStyle (dart:ui, BoxShadow-এর জন্য): normal (default, gaussian blur), solid, inner, outer — enum values: BlurStyle.normal, .solid, .inner, .outer
-- Offset: const Offset.zero (0,0), Offset(dx, dy) — x right+, y down+।
-================================================================================
-*/
+1. color → Color
+   - Default opaque black।
+   - Shadow-এর color ও alpha নির্ধারণ করে।
 
-/*
-================================================================================
-Section 5: EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-```dart
-// Glow text
-TextStyle(shadows: [Shadow(color: Colors.yellow, blurRadius: 20, offset: Offset.zero)])
+2. offset → Offset
+   - Default Offset.zero।
+   - Shadow casting element থেকে কতটা সরবে তা নির্ধারণ করে।
+   - x positive = right; y positive = down।
 
-// Layered shadow — sharp edge + soft ambient
-shadows: [Shadow(color: Colors.black, blurRadius: 2, offset: Offset(1, 1)), Shadow(color: Colors.black26, blurRadius: 12, offset: Offset(4, 8))]
-
-// Transparent color দিয়ে subtle shadow
-Shadow(color: Colors.black.withOpacity(0.15), blurRadius: 24, offset: Offset(0, 8))
-```
-
-🔗 Related Widgets: BoxShadow, TextStyle, RichText, ShapeDecoration, BoxDecoration, Material elevation
-
-📝 Practice Tasks:
-1. offset (0,0) + blurRadius 20 দিয়ে glow effect তৈরি করুন।
-2. ৩টি Shadow layer দিয়ে realistic elevation shadow replicate করুন।
-3. AnimatedContainer-এ boxShadow animation দিয়ে hover effect বানান।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Shadow)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Shadow ]
-
-📌 Shadow-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Shadow কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `mainAxisSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `fontSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `fontWeight`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `shadows`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `blurRadius`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `offset`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Shadow-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+3. blurRadius → double
+   - Default 0.0।
+   - Gaussian blur-এর standard deviation in logical pixels।
+   - Non-negative হতে হবে।
 
 ================================================================================
-🇧🇩 3. SHADOW – API / CONFIGURATION REFERENCE
+🇧🇩 4.1 SHADOW – PROPERTIES
 ================================================================================
 
-Shadow:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. mainAxisSize: এই ফাইলে ব্যবহৃত named argument
-  // 6. style: এই ফাইলে ব্যবহৃত named argument
-  // 7. fontSize: এই ফাইলে ব্যবহৃত named argument
-  // 8. fontWeight: এই ফাইলে ব্যবহৃত named argument
-  // 9. shadows: এই ফাইলে ব্যবহৃত named argument
-  // 10. color: এই ফাইলে ব্যবহৃত named argument
-  // 11. blurRadius: এই ফাইলে ব্যবহৃত named argument
-  // 12. offset: এই ফাইলে ব্যবহৃত named argument
-  // 13. height: এই ফাইলে ব্যবহৃত named argument
-  // 14. width: এই ফাইলে ব্যবহৃত named argument
+1. color → Color
+   - Shadow color।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+2. offset → Offset
+   - Shadow displacement।
+
+3. blurRadius → double
+   - Gaussian blur standard deviation।
+
+4. blurSigma → double
+   - blurRadius-এর sigma representation।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – TEXTSTYLE
+🇧🇩 4.2 SHADOW – METHODS AND STATIC METHODS
 ================================================================================
 
-TextStyle:
-  // এই ফাইলে শনাক্ত companion/configuration type: TextStyle
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+1. scale(double factor) → Shadow
+   - offset ও blurRadius factor দিয়ে scale করে।
+   - color অপরিবর্তিত থাকে।
+
+2. toPaint() → Paint
+   - Shadow-এর color ও blur অনুযায়ী Paint তৈরি করে।
+   - Offset Paint object-এ encode হয় না।
+
+3. Shadow.convertRadiusToSigma(double radius) → double
+   - Logical blur radius-কে Gaussian sigma-তে convert করে।
+
+4. Shadow.lerp(Shadow? a, Shadow? b, double t) → Shadow?
+   - দুইটি Shadow-এর মধ্যে linear interpolation করে।
+
+5. operator ==(Object other) → bool
+   - Value equality পরীক্ষা করে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.3 BOXSHADOW – SHADOW-এর EXTENSION
 ================================================================================
 
-📌 A. Basic use
-   - `Shadow`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 BoxShadow constructor:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, mainAxisSize` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+const BoxShadow({
+  Color color = const Color(0xFF000000),
+  Offset offset = Offset.zero,
+  double blurRadius = 0.0,
+  double spreadRadius = 0.0,
+  BlurStyle blurStyle = BlurStyle.normal,
+})
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. spreadRadius → double
+   - Shadow-এর shape blur করার আগে কতটা expand/shrink হবে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. blurStyle → BlurStyle
+   - Blur-এর ভিতর/বাইরের behavior নির্ধারণ করে।
+   - normal, solid, outer, inner।
 
-📌 G. Important Related Widgets / APIs:
-   - Shadow, TextStyle, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+📌 BoxShadow শুধু box decoration-এর shadow নয়; এটি Shadow subclass হওয়ায় TextStyle.shadows-এও
+   assign করা যায়। তবে Text shadow-এর জন্য spreadRadius/blurStyle প্রযোজ্য নয়।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Shadow-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. BoxShadow
+   - Box-specific shadow; spreadRadius ও blurStyle যোগ করে।
+
+2. TextStyle
+   - shadows property-তে text shadow configure করে।
+
+3. BoxDecoration
+   - shadows property-তে BoxShadow list নেয়।
+
+4. ShapeDecoration
+   - Shape-এর shadow configure করে।
+
+5. BlurStyle
+   - normal, solid, outer ও inner blur style।
+
+6. Offset
+   - Shadow displacement vector।
+
+7. Paint
+   - Canvas painting style configuration।
+
+8. Canvas
+   - Shadow paint করার drawing surface।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Glow text
+
+const TextStyle(
+  shadows: [
+    Shadow(
+      color: Colors.yellow,
+      blurRadius: 20,
+      offset: Offset.zero,
+    ),
+  ],
+);
+
+📌 B. Layered text shadow
+
+const TextStyle(
+  shadows: [
+    Shadow(color: Colors.black54, blurRadius: 2, offset: Offset(1, 1)),
+    Shadow(color: Colors.black26, blurRadius: 12, offset: Offset(4, 8)),
+  ],
+);
+
+📌 C. Transparent shadow
+
+Shadow(
+  color: Colors.black.withValues(alpha: 0.15),
+  blurRadius: 24,
+  offset: const Offset(0, 8),
+);
+
+📌 D. Scale shadow
+
+final scaled = const Shadow(
+  color: Colors.black,
+  blurRadius: 12,
+  offset: Offset(4, 8),
+).scale(0.5);
+
+📌 E. Interpolate shadow
+
+final middle = Shadow.lerp(
+  const Shadow(color: Colors.black12, blurRadius: 2),
+  const Shadow(color: Colors.black54, blurRadius: 16, offset: Offset(0, 8)),
+  0.5,
+);
+
+📌 F. Paint from shadow
+
+final paint = const Shadow(
+  color: Colors.black54,
+  blurRadius: 8,
+).toPaint();
+
+📌 G. BlurStyle belongs to BoxShadow
+   - TextStyle.shadows-এ BlurStyle configure করার parameter নেই।
+   - BoxDecoration/ShapeDecoration-এর BoxShadow-এ blurStyle configure করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Shadow
+- BoxShadow
+- TextStyle
+- Text
+- RichText
+- BoxDecoration
+- ShapeDecoration
+- BlurStyle
+- Offset
+- Paint
+- Canvas
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Add one Shadow to a TextStyle.
+2. Change offset x/y values.
+3. Compare blurRadius 0, 4, 12 and 24.
+4. Add multiple shadows and change their order.
+5. Change shadow color alpha.
+6. Use Shadow.scale().
+7. Interpolate two shadows using Shadow.lerp().
+8. Compare TextStyle Shadow and BoxShadow.
+9. Try BlurStyle values on BoxShadow.
+10. Build a text glow and an elevated card.
 
 ================================================================================
 */
