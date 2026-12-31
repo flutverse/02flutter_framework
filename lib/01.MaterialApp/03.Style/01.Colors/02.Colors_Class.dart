@@ -73,7 +73,7 @@ class ColorsClassPracticeApp extends StatelessWidget {
 📌 Important:
    - Colors.blue সরাসরি একটি Color হিসেবে ব্যবহার করা যায়।
    - Colors.blue.shade400 বা Colors.blue[400] দিয়ে নির্দিষ্ট shade নেওয়া যায়।
-   - Colors.primaries grey বাদে Material primary swatches দেয়।
+   - Colors.primaries-এ grey ও blueGrey-সহ Material primary swatches থাকে।
    - Colors.accents Material accent swatches দেয়।
    - Material component-এর semantic color-এর জন্য Theme.of(context).colorScheme
      ব্যবহার করা উত্তম।
@@ -153,7 +153,7 @@ class ColorsClassPracticeApp extends StatelessWidget {
 📌 F. Collection constants
 
 1. Colors.primaries → List<MaterialColor>
-   - Material primary color swatches; grey বাদে।
+   - Material primary color swatches; grey ও blueGrey-সহ।
 
 2. Colors.accents → List<MaterialAccentColor>
    - Material accent color swatches।
