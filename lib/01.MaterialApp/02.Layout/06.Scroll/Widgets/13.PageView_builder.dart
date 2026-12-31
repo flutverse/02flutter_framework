@@ -51,10 +51,10 @@ class _PageViewBuilderPageState extends State<PageViewBuilderPage> {
               onPageChanged: (index) => setState(() => _currentPage = index),
               itemBuilder: (context, index) {
                 final colors = [
-                  Colors.deepPurple,
                   Colors.teal,
-                  Colors.orange,
-                  Colors.indigo,
+                  Colors.teal,
+                  Colors.teal,
+                  Colors.teal,
                 ];
 
                 return ColoredBox(
