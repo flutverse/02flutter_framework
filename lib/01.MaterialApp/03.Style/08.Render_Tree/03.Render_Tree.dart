@@ -157,7 +157,9 @@ RenderObject Tree
 6. markNeedsSemanticsUpdate()
    - Semantics update প্রয়োজন বলে mark করে।
 
-📌 এগুলো low-level rendering API; সাধারণ UI development-এ সরাসরি call করার প্রয়োজন হয় না।
+📌 performLayout(), paint() ও markNeeds... হলো low-level RenderObject lifecycle/pipeline API।
+   hitTest() এখানে RenderBox-এর signature; RenderObject-এর সব subclass একই hit-test signature ব্যবহার করে না।
+   সাধারণ UI development-এ এগুলো সরাসরি call করার প্রয়োজন হয় না।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
