@@ -1,27 +1,75 @@
-// File: 02.ScrollController.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const ScrollControllerLessonApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class ScrollControllerLessonApp extends StatelessWidget {
+  const ScrollControllerLessonApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('02.ScrollController Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: ListView(
-          controller: ScrollController(),
-          children: const [ListTile(title: Text('Controlled scroll'))],
+  Widget build(BuildContext context) => const MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: ScrollControllerLessonPage(),
+      );
+}
+
+class ScrollControllerLessonPage extends StatefulWidget {
+  const ScrollControllerLessonPage({super.key});
+
+  @override
+  State<ScrollControllerLessonPage> createState() =>
+      _ScrollControllerLessonPageState();
+}
+
+class _ScrollControllerLessonPageState extends State<ScrollControllerLessonPage> {
+  final ScrollController _controller = ScrollController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: const Text('ScrollController')),
+        body: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(8),
+              child: Wrap(
+                spacing: 8,
+                children: [
+                  ElevatedButton(
+                    onPressed: () => _controller.animateTo(
+                      0,
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeOut,
+                    ),
+                    child: const Text('Top'),
+                  ),
+                  ElevatedButton(
+                    onPressed: () => _controller.animateTo(
+                      _controller.position.maxScrollExtent,
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeOut,
+                    ),
+                    child: const Text('Bottom'),
+                  ),
+                ],
+              ),
+            ),
+            Expanded(
+              child: ListView.builder(
+                controller: _controller,
+                itemCount: 30,
+                itemBuilder: (context, index) => ListTile(
+                  title: Text('Item ${index + 1}'),
+                ),
+              ),
+            ),
+          ],
         ),
-      ),
-    ),
-  );
+      );
 }
 
 /*
