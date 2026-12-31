@@ -396,7 +396,7 @@ AppBar(
 📌 G. Theme-wide AppBar style
 
 ThemeData(
-  appBarTheme: const AppBarTheme(
+  appBarTheme: const AppBarThemeData(
     centerTitle: true,
     elevation: 0,
   ),
