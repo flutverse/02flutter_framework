@@ -1,210 +1,311 @@
-// File: 05.PhysicalModel.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const PhysicalModelPracticeApp());
+
+class PhysicalModelPracticeApp extends StatelessWidget {
+  const PhysicalModelPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('05.PhysicalModel Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: PhysicalModel(
-          // 🏷️ shape: physical surface-এর shape
-          // 🔹 Default: BoxShape.rectangle
-          // 📋 All Options: BoxShape.rectangle, BoxShape.circle
-          shape: BoxShape.rectangle,
-
-          // 🏷️ clipBehavior: child clip করার behavior
-          // 🔹 Default: Clip.none
-          // 📋 All Options: Clip.none, Clip.hardEdge, Clip.antiAlias, Clip.antiAliasWithSaveLayer
-          clipBehavior: Clip.antiAlias,
-
-          // 🏷️ borderRadius: rectangle shape-এর corner radius
-          // 🔹 Default: null
-          // 📋 All Options: BorderRadius / null
-          borderRadius: BorderRadius.circular(20),
-
-          // 🏷️ elevation: surface-এর elevation (shadow depth)
-          // 🔹 Default: 0.0
-          // 📋 All Options: double (>= 0)
-          elevation: 8,
-
-          // 🏷️ color: surface-এর background color
-          // 🔹 Default: required
-          // 📋 All Options: Color
-          color: Colors.white,
-
-          // 🏷️ shadowColor: elevation shadow-এর color
-          // 🔹 Default: Colors.black
-          // 📋 All Options: Color
-          shadowColor: Colors.black54,
-
-          child: const Padding(
-            padding: EdgeInsets.all(28),
-            child: Text("Physical model"),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('PhysicalModel Practice')),
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              PhysicalModel(
+                color: Colors.white,
+                shadowColor: Colors.black54,
+                elevation: 10,
+                shape: BoxShape.rectangle,
+                borderRadius: BorderRadius.circular(20),
+                clipBehavior: Clip.antiAlias,
+                child: const SizedBox(
+                  width: 240,
+                  height: 100,
+                  child: Center(child: Text('Rounded physical surface')),
+                ),
+              ),
+              const SizedBox(height: 32),
+              const PhysicalModel(
+                color: Colors.teal,
+                shadowColor: Colors.black45,
+                elevation: 12,
+                shape: BoxShape.circle,
+                clipBehavior: Clip.antiAlias,
+                child: SizedBox(
+                  width: 120,
+                  height: 120,
+                  child: Center(
+                    child: Icon(Icons.star, color: Colors.white, size: 48),
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: PhysicalModel)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 PhysicalModel ]
-
-📌 PhysicalModel-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - material-like physical surface ও elevation তৈরি করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - shape: BoxShape.rectangle
-   - clipBehavior: Clip.antiAlias
-   - borderRadius: BorderRadius.circular(20)
-   - elevation: 8
-   - color: Colors.white
-   - shadowColor: Colors.black54
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: PhysicalModel)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 PhysicalModel ]
-
-📌 PhysicalModel-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - PhysicalModel কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `shape`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Default`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Options`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `clipBehavior`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `borderRadius`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `elevation`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `shadowColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - PhysicalModel-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. PhysicalModel একটি SingleChildRenderObjectWidget।
+2. color physical surface-এর fill color নির্ধারণ করে।
+3. elevation surface-এর shadow depth নির্ধারণ করে।
+4. shadowColor shadow-এর color নির্ধারণ করে।
+5. shape rectangle অথবা circle নির্বাচন করে।
+6. borderRadius rectangle shape-এর corner radius নির্ধারণ করে।
+7. clipBehavior child-কে physical shape-এর মধ্যে clip করে কি না নির্ধারণ করে।
+8. RenderPhysicalModel এই surface/shadow/clip painting পরিচালনা করে।
 
 ================================================================================
-🇧🇩 3. PHYSICALMODEL – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – PHYSICALMODEL
 ================================================================================
 
-PhysicalModel:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. shape: এই ফাইলে ব্যবহৃত named argument
-  // 6. Default: এই ফাইলে ব্যবহৃত named argument
-  // 7. Options: এই ফাইলে ব্যবহৃত named argument
-  // 8. clipBehavior: এই ফাইলে ব্যবহৃত named argument
-  // 9. borderRadius: এই ফাইলে ব্যবহৃত named argument
-  // 10. elevation: এই ফাইলে ব্যবহৃত named argument
-  // 11. color: এই ফাইলে ব্যবহৃত named argument
-  // 12. shadowColor: এই ফাইলে ব্যবহৃত named argument
-  // 13. padding: এই ফাইলে ব্যবহৃত named argument
-  // 14. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 PhysicalModel কী?
+   - Physical surface-এর shape, elevation, shadow ও clipping তৈরি করে।
+   - এটি SingleChildRenderObjectWidget।
+   - Underlying RenderObject হলো RenderPhysicalModel।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Important properties:
+   1. color required।
+   2. shadowColor default opaque black।
+   3. elevation default 0.0।
+   4. shape default BoxShape.rectangle।
+   5. borderRadius default null।
+   6. clipBehavior default Clip.none।
+   7. child optional।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
-================================================================================
+📌 Shape behavior:
+   - BoxShape.rectangle: rectangular surface; borderRadius apply হতে পারে।
+   - BoxShape.circle: circle surface; borderRadius উপেক্ষিত হয়।
+   - PhysicalModel শুধু rectangle/circle support করে; arbitrary shape-এর জন্য PhysicalShape।
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 Important distinction:
+   - PhysicalModel: BoxShape-based physical surface।
+   - PhysicalShape: ShapeBorder-based physical surface।
+   - Material: Material Design surface/elevation semantics সহ higher-level widget।
+
+📌 শেখার লক্ষ্য:
+   - Physical surface ও elevation বোঝা।
+   - Shadow color ও elevation configure করা।
+   - Shape ও clipping behavior বোঝা।
+   - PhysicalModel, PhysicalShape ও Material তুলনা করা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – PHYSICALMODEL
 ================================================================================
 
-📌 A. Basic use
-   - `PhysicalModel`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Constructor:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, shape` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+PhysicalModel({
+  Key? key,
+  required Color color,
+  Color shadowColor = const Color(0xFF000000),
+  double elevation = 0.0,
+  BoxShape shape = BoxShape.rectangle,
+  BorderRadius? borderRadius,
+  Clip clipBehavior = Clip.none,
+  Widget? child,
+})
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. key → Key?
+   - Widget identity নির্ধারণ করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. color → Color
+   - Required।
+   - Physical surface-এর fill color।
 
-📌 G. Important Related Widgets / APIs:
-   - PhysicalModel, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. shadowColor → Color
+   - Default opaque black।
+   - Elevation shadow-এর color।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে PhysicalModel-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+4. elevation → double
+   - Default 0.0।
+   - Surface-এর z-depth/shadow elevation।
+   - Non-negative value ব্যবহার করতে হবে।
+
+5. shape → BoxShape
+   - Default BoxShape.rectangle।
+   - Rectangle অথবা circle নির্বাচন করে।
+
+6. borderRadius → BorderRadius?
+   - Default null।
+   - Rectangle shape-এর corner radius।
+   - Circle shape-এ উপেক্ষিত হয়।
+
+7. clipBehavior → Clip
+   - Default Clip.none।
+   - Child clipping behavior।
+
+8. child → Widget?
+   - Physical surface-এর child subtree।
+
+================================================================================
+🇧🇩 4.1 PHYSICALMODEL – IMPORTANT PROPERTIES
+================================================================================
+
+1. color → Color
+   - Surface color।
+
+2. shadowColor → Color
+   - Shadow color।
+
+3. elevation → double
+   - Shadow depth।
+
+4. shape → BoxShape
+   - Rectangle/circle shape।
+
+5. borderRadius → BorderRadius?
+   - Rectangle corner radius।
+
+6. clipBehavior → Clip
+   - Child clipping behavior।
+
+7. child → Widget?
+   - Child subtree।
+
+================================================================================
+🇧🇩 4.2 RELATED PHYSICALSHAPE API
+================================================================================
+
+📌 PhysicalShape:
+
+PhysicalShape({
+  Key? key,
+  required CustomClipper<Path> clipper,
+  required Color color,
+  Color shadowColor = const Color(0xFF000000),
+  double elevation = 0.0,
+  Clip clipBehavior = Clip.none,
+  Widget? child,
+})
+
+   - CustomClipper<Path> দিয়ে arbitrary physical shape তৈরি করে।
+   - PhysicalModel-এর BoxShape rectangle/circle সীমাবদ্ধতার বাইরে ব্যবহার হয়।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. RenderPhysicalModel
+   - PhysicalModel-এর RenderObject implementation।
+
+2. PhysicalShape
+   - Custom Path-based physical surface।
+
+3. RenderPhysicalShape
+   - PhysicalShape-এর RenderObject implementation।
+
+4. Material
+   - Material Design surface/elevation widget।
+
+5. BoxShape
+   - Rectangle/circle enum।
+
+6. BorderRadius
+   - Rounded rectangle corner geometry।
+
+7. Clip
+   - Clipping behavior enum।
+
+8. PhysicalModelLayer
+   - Physical shape/elevation-related compositing layer।
+
+9. ShapeBorder
+   - Arbitrary shape outline API।
+
+10. CustomClipper<Path>
+    - PhysicalShape-এর custom path তৈরি করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Rounded rectangle
+
+PhysicalModel(
+  color: Colors.white,
+  elevation: 8,
+  borderRadius: BorderRadius.circular(20),
+  clipBehavior: Clip.antiAlias,
+  child: const SizedBox(width: 200, height: 100),
+);
+
+📌 B. Circle surface
+
+const PhysicalModel(
+  color: Colors.teal,
+  elevation: 8,
+  shape: BoxShape.circle,
+  child: SizedBox(width: 120, height: 120),
+);
+
+📌 C. Shadow color
+
+PhysicalModel(
+  color: Colors.white,
+  shadowColor: Colors.deepPurple,
+  elevation: 12,
+  child: const SizedBox(width: 200, height: 100),
+);
+
+📌 D. Disable clipping
+   - clipBehavior: Clip.none দিয়ে child overflow observe করো।
+   - Clip.antiAlias দিয়ে shape boundary clip করো।
+
+📌 E. Compare Material
+   - Material(elevation: ...) ও PhysicalModel(elevation: ...) compare করো।
+   - Material widget সাধারণ Material Design component-এর জন্য বেশি উপযুক্ত।
+
+📌 F. Performance
+   - অনেক physical shadow/layer একসঙ্গে ব্যবহার করলে raster cost বাড়তে পারে।
+   - Elevation ও clipping profile করে ব্যবহার করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- PhysicalModel
+- RenderPhysicalModel
+- PhysicalShape
+- RenderPhysicalShape
+- Material
+- BoxShape
+- BorderRadius
+- Clip
+- PhysicalModelLayer
+- ShapeBorder
+- CustomClipper<Path>
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the rectangle and circle examples.
+2. Change elevation from 0 to 20.
+3. Change shadowColor.
+4. Change borderRadius.
+5. Compare BoxShape.rectangle and circle.
+6. Compare Clip.none and Clip.antiAlias.
+7. Use PhysicalShape for a custom path.
+8. Compare PhysicalModel with Material.
+9. Profile multiple elevated surfaces.
+10. Build a physical card with a custom shadow and rounded corners.
 
 ================================================================================
 */
