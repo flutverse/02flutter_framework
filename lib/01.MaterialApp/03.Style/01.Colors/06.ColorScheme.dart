@@ -272,13 +272,24 @@ ColorScheme.fromSeed({
    - seedColor থেকে tonal palette generate করে।
    - brightness light/dark mode নির্ধারণ করে।
    - dynamicSchemeVariant generated palette style নির্ধারণ করে।
-   - contrastLevel default 0.0; negative/positive value contrast পরিবর্তন করে।
+   - contrastLevel default 0.0; -1.0 lowest, 0.0 normal, 1.0 highest contrast।
    - Optional color parameter দিয়ে generated role override করা যায়।
    - seedColor generated scheme-এর কোনো role-এর সঙ্গে exact match নাও করতে পারে।
 
 📌 E. ColorScheme.fromSwatch({...})
-   - MaterialColor swatch থেকে ColorScheme তৈরি করে।
-   - Legacy MaterialColor palette migration-এ ব্যবহার করা যায়।
+
+ColorScheme.fromSwatch({
+  MaterialColor primarySwatch = Colors.blue,
+  Color? accentColor,
+  Color? cardColor,
+  Color? backgroundColor,
+  Color? errorColor,
+  Brightness brightness = Brightness.light,
+})
+
+   - MaterialColor swatch থেকে legacy ColorScheme তৈরি করে।
+   - Material 3-এ ThemeData default scheme তৈরির জন্য এটি ব্যবহার করে না।
+   - Material 3 project-এ ColorScheme.fromSeed() ব্যবহার করো।
 
 ================================================================================
 🇧🇩 4. COLORSCHEME – IMPORTANT PROPERTIES
