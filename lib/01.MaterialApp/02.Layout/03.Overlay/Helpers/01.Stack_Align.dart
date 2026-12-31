@@ -20,8 +20,8 @@ class StackAlignApp extends StatelessWidget {
         body: Center(
           child: Stack(
             alignment: Alignment.center,
-            children: const [
-              SizedBox(
+            children: [
+              const SizedBox(
                 width: 250,
                 height: 200,
                 child: ColoredBox(color: Colors.teal),
@@ -43,7 +43,7 @@ class StackAlignApp extends StatelessWidget {
 1. MaterialApp ও Scaffold app structure তৈরি করে।
 2. Center Stack-কে body-এর মধ্যে রাখে।
 3. Stack-এর প্রথম child teal background এবং এটি Stack-এর size নির্ধারণে সাহায্য করে।
-4. দ্বিতীয় child হলো yellow Icon।
+4. দ্বিতীয় child হলো dark-teal Icon।
 5. alignment: Alignment.center non-positioned children-কে Stack-এর center-এ রাখে।
 6. এখানে কোনো Positioned child নেই; তাই সব children Stack alignment অনুসরণ করে।
 
