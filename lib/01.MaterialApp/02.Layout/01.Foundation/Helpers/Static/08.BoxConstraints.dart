@@ -132,10 +132,10 @@ class BoxConstraintsPracticeApp extends StatelessWidget {
    - maxHeight finite কি না।
 
 9. hasInfiniteWidth → bool
-   - Width constraint infinite কি না।
+   - minWidth double.infinity কি না; অর্থাৎ width axis-এ minimum constraint infinite।
 
 10. hasInfiniteHeight → bool
-    - Height constraint infinite কি না।
+    - minHeight double.infinity কি না; অর্থাৎ height axis-এ minimum constraint infinite।
 
 11. hasTightWidth → bool
     - minWidth ও maxWidth সমান কি না।
@@ -151,6 +151,9 @@ class BoxConstraintsPracticeApp extends StatelessWidget {
 
 15. flipped → BoxConstraints
     - Width ও height constraints swap করে।
+
+16. hashCode → int
+    - Constraints value-এর hash code দেয়।
 
 ================================================================================
 🇧🇩 5. METHODS
@@ -171,7 +174,12 @@ class BoxConstraintsPracticeApp extends StatelessWidget {
 5. constrainSizeAndAttemptToPreserveAspectRatio(Size size) → Size
    - Constraints মেনে যতটা সম্ভব original aspect ratio বজায় রেখে Size তৈরি করে।
 
-6. copyWith({...}) → BoxConstraints
+6. copyWith({
+     double? minWidth,
+     double? maxWidth,
+     double? minHeight,
+     double? maxHeight,
+   }) → BoxConstraints
    - নির্দিষ্ট min/max value পরিবর্তন করে নতুন instance তৈরি করে।
 
 7. deflate(EdgeInsetsGeometry edges) → BoxConstraints
@@ -198,8 +206,12 @@ class BoxConstraintsPracticeApp extends StatelessWidget {
 14. tighten({double? width, double? height}) → BoxConstraints
     - Original constraints-এর মধ্যে width/height যতটা সম্ভব tight করে।
 
-15. debugAssertIsValid({...}) → bool
-    - Constraints validity assert করে।
+15. debugAssertIsValid({
+      bool isAppliedConstraint = false,
+      InformationCollector? informationCollector,
+    }) → bool
+    - Constraints validity assert করে; isAppliedConstraint true হলে layout-এ
+      প্রয়োগের জন্য আরও কঠোর validation করে।
 
 16. toString() → String
     - Constraints-এর string representation দেয়।
