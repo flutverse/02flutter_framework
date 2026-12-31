@@ -301,7 +301,7 @@ D. Custom Color
 
    Icon(
      Icons.favorite,
-     color: Colors.red,
+     color: Colors.teal,
    )
 
 E. Semantic Label
