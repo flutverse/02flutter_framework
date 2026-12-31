@@ -156,7 +156,8 @@ Scrollbar({
 
 3. controller → ScrollController?
    - Scroll position/metrics observe ও control করার controller।
-   - null হলে nearest Scrollable descendant-এর controller/PrimaryScrollController behavior।
+   - null হলে nearest Scrollable-এর controller; vertical ScrollView-এর ক্ষেত্রে
+     PrimaryScrollController automatically ব্যবহার হতে পারে।
 
 4. thumbVisibility → bool?
    - true হলে thumb সবসময় visible থাকে।
@@ -173,7 +174,8 @@ Scrollbar({
 
 7. radius → Radius?
    - Thumb-এর corner radius।
-   - null হলে default true; Android-এ default false।
+   - null হলে Android-এ radius প্রয়োগ হয় না, iOS-এ CupertinoScrollbar.defaultRadius,
+     অন্যান্য platform-এ Radius.circular(8) ব্যবহার হয়।
 
 8. notificationPredicate → ScrollNotificationPredicate?
    - কোন ScrollNotification scrollbar গ্রহণ করবে তা নির্ধারণ করে।
@@ -181,7 +183,7 @@ Scrollbar({
 
 9. interactive → bool?
    - true হলে thumb drag করে scroll করা যায়।
-   - null হলে platform/theme default behavior।
+   - null হলে default true; Android-এ default false।
 
 10. scrollbarOrientation → ScrollbarOrientation?
     - Scrollbar কোন edge-এ থাকবে তা নির্ধারণ করে।
