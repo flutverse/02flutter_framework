@@ -1,231 +1,173 @@
-// File: 04.TextDecoration.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const TextDecorationPracticeApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class TextDecorationPracticeApp extends StatelessWidget {
+  const TextDecorationPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('04.TextDecoration Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: const [
-            Text('Underline', style: TextStyle(decoration: TextDecoration.underline, fontSize: 24)),
-            Text('Line Through', style: TextStyle(decoration: TextDecoration.lineThrough, fontSize: 24)),
-            Text('Overline', style: TextStyle(decoration: TextDecoration.overline, fontSize: 24)),
-          ],
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('TextDecoration Practice')),
+        body: const Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                'Underline',
+                style: TextStyle(
+                  fontSize: 24,
+                  decoration: TextDecoration.underline,
+                ),
+              ),
+              Text(
+                'Line through',
+                style: TextStyle(
+                  fontSize: 24,
+                  decoration: TextDecoration.lineThrough,
+                ),
+              ),
+              Text(
+                'Overline',
+                style: TextStyle(
+                  fontSize: 24,
+                  decoration: TextDecoration.overline,
+                ),
+              ),
+              Text(
+                'Underline and overline',
+                style: TextStyle(
+                  fontSize: 24,
+                  decoration: TextDecoration.combine([
+                    TextDecoration.underline,
+                    TextDecoration.overline,
+                  ]),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 Section 2: লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget Focused Explanation)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Text ]
-
-📌 TextDecoration-এর মূল কাজ ও ভূমিকা (Purpose of TextDecoration):
-1. উদ্দেশ্য (Purpose):
-   - টেক্সটের উপরে বা নিচে রেখা টানা (অনুশীলন/উच्चতর renouciation)।
-   - underline, overline, lineThrough Kombination করেও ব্যবহার করা যায়।
-
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - none: কোনো রেখা নয় (ডিফল্ট)।
-   - underline: টেক্সটের নিচে রেখা।
-   - overline: টেক্সটের উপরে রেখা।
-   - lineThrough: টেক্সটের মধ্য দিয়ে রেখা (strikethrough)।
-================================================================================
-*/
-
-/*
-================================================================================
-Section 3: TextDecoration – ALL PROPERTIES WITH DEFAULT VALUES
-================================================================================
-- none: static const TextDecoration = TextDecoration._(0)  (no decoration)
-- underline: static const TextDecoration = TextDecoration._(1)  (line below text)
-- overline: static const TextDecoration = TextDecoration._(2)  (line above text)
-- lineThrough: static const TextDecoration = TextDecoration._(3)  (line through text)
-================================================================================
-*/
-
-/*
-================================================================================
-Section 4: TextStyle – ALL MAIN PROPERTIES WITH DEFAULT VALUES
-================================================================================
-- inherit: bool = true
-- color: Color? = null
-- fontSize: double? = null
-- fontWeight: FontWeight? = null
-- fontStyle: FontStyle? = null
-- letterSpacing: double? = null
-- decoration: TextDecoration? = null
-- decorationColor: Color? = null
-- decorationStyle: TextDecorationStyle? = null
-- decorationThickness: double? = null
-- backgroundColor: Color? = null
-- shadows: List<Shadow>? = null
-- height: double? = null
-- locale: Locale? = null
-- fontFamily: String? = null
-- transform: TextTransform? = null
-================================================================================
-*/
-
-/*
-================================================================================
-Section 5: EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-🔗 Related Widgets: Text, TextStyle, TextDecorationStyle, RichText, DefaultTextStyle
-📝 Practice Tasks:
-1. টেক্সটের নিচে underline দিন।
-2. টেক্সটের মাঝখানে lineThrough দিন (strikethrough)।
-3. underline + overline একসাথে ব্যবহার করুন (TextDecoration.underline | TextDecoration.overline)।
-💡 Snippet:
-```dart
-TextStyle(decoration: TextDecoration.underline, decorationColor: Colors.red, decorationStyle: TextDecorationStyle.wavy)
-```
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: TextDecoration)
+🇧🇩 1. TEXTDECORATION – CONCEPT
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 TextDecoration ]
+📌 TextDecoration কী?
+   - Text-এর কাছে linear decoration line আঁকার configuration class।
+   - এটি Widget নয়; TextStyle.decoration property-তে ব্যবহার হয়।
+   - Underline, overline ও line-through decoration নির্ধারণ করে।
 
-📌 TextDecoration-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+📌 Decoration types:
+   - none: কোনো decoration নয়।
+   - underline: Text-এর নিচে line।
+   - overline: Text-এর উপরে line।
+   - lineThrough: Text-এর মাঝখান দিয়ে line।
 
-1. উদ্দেশ্য (Purpose):
-   - TextDecoration কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `mainAxisAlignment`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `decoration`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `fontSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `none`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `underline`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `overline`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `lineThrough`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - TextDecoration-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+📌 Important:
+   - TextDecoration enum নয়; এটি class এবং এর static constants আছে।
+   - একাধিক decoration combine করতে TextDecoration.combine() ব্যবহার করো।
+   - TextDecoration.underline | TextDecoration.overline ব্যবহার কোরো না;
+     TextDecoration-এর bitwise OR operator নেই।
 
 ================================================================================
-🇧🇩 3. TEXTDECORATION – API / CONFIGURATION REFERENCE
+🇧🇩 2. TEXTDECORATION – CONSTANTS
 ================================================================================
 
-TextDecoration:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. mainAxisAlignment: এই ফাইলে ব্যবহৃত named argument
-  // 6. style: এই ফাইলে ব্যবহৃত named argument
-  // 7. decoration: এই ফাইলে ব্যবহৃত named argument
-  // 8. fontSize: এই ফাইলে ব্যবহৃত named argument
-  // 9. none: এই ফাইলে ব্যবহৃত named argument
-  // 10. underline: এই ফাইলে ব্যবহৃত named argument
-  // 11. overline: এই ফাইলে ব্যবহৃত named argument
-  // 12. lineThrough: এই ফাইলে ব্যবহৃত named argument
-  // 13. inherit: এই ফাইলে ব্যবহৃত named argument
-  // 14. color: এই ফাইলে ব্যবহৃত named argument
+1. TextDecoration.none
+   - কোনো decoration আঁকে না।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+2. TextDecoration.underline
+   - প্রতিটি text line-এর নিচে decoration আঁকে।
+
+3. TextDecoration.overline
+   - প্রতিটি text line-এর উপরে decoration আঁকে।
+
+4. TextDecoration.lineThrough
+   - প্রতিটি text line-এর মাঝখান দিয়ে decoration আঁকে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – TEXTDECORATION
+🇧🇩 3. TEXTDECORATION – CONSTRUCTOR AND PROPERTIES
 ================================================================================
 
-TextDecoration:
-  // এই ফাইলে শনাক্ত companion/configuration type: TextDecoration
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 Factory constructor:
+
+TextDecoration.combine(List<TextDecoration> decorations)
+
+   - একাধিক TextDecoration-এর union তৈরি করে।
+   - Example:
+
+TextDecoration.combine([
+  TextDecoration.underline,
+  TextDecoration.overline,
+]);
+
+📌 Property:
+
+1. maskValue → int
+   - Decoration-গুলোর bit mask representation।
+   - সাধারণ application code-এ সরাসরি modify করার প্রয়োজন হয় না।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. TEXTDECORATION – METHODS AND OPERATORS
 ================================================================================
 
-📌 A. Basic use
-   - `TextDecoration`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. contains(TextDecoration other) → bool
+   - Current decoration অন্য decoration-টি অন্তর্ভুক্ত করে কি না পরীক্ষা করে।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, mainAxisAlignment` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+2. toString() → String
+   - Decoration-এর string representation।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+3. operator ==(Object other) → bool
+   - দুইটি decoration equal কি না পরীক্ষা করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+4. hashCode → int
+   - Object hash code।
 
-📌 G. Important Related Widgets / APIs:
-   - TextDecoration, TextDecoration, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+================================================================================
+🇧🇩 5. RELATED API AND EXTRA LEARNING
+================================================================================
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে TextDecoration-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+📌 A. TextStyle integration
+
+TextStyle(
+  decoration: TextDecoration.underline,
+  decorationColor: Colors.teal,
+  decorationStyle: TextDecorationStyle.wavy,
+  decorationThickness: 2,
+);
+
+📌 B. Multiple decorations
+
+const combined = TextDecoration.combine([
+  TextDecoration.underline,
+  TextDecoration.overline,
+]);
+
+📌 C. Check decoration
+
+final hasUnderline = combined.contains(TextDecoration.underline);
+
+📌 Related APIs:
+   - TextStyle.decoration
+   - TextStyle.decorationColor
+   - TextStyle.decorationStyle
+   - TextStyle.decorationThickness
+   - TextDecorationStyle
+
+📌 Practice Tasks:
+   1. TextDecoration.none দিয়ে কোনো line ছাড়াই Text দেখাও।
+   2. underline, overline ও lineThrough compare করো।
+   3. TextDecoration.combine() দিয়ে underline ও overline একসঙ্গে ব্যবহার করো।
+   4. contains() দিয়ে combined decoration পরীক্ষা করো।
+   5. decorationColor ও decorationThickness পরিবর্তন করো।
+   6. TextDecorationStyle-এর solid, dotted, dashed ও wavy values পরীক্ষা করো।
 
 ================================================================================
 */
