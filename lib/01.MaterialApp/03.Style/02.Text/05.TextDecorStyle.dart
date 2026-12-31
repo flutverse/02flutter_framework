@@ -8,6 +8,7 @@ class TextDecorationStylePracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('TextDecorationStyle Practice')),
@@ -159,7 +160,7 @@ const Text(
   style: TextStyle(
     decoration: TextDecoration.underline,
     decorationStyle: TextDecorationStyle.dashed,
-    decorationColor: Colors.red,
+    decorationColor: Colors.teal,
     decorationThickness: 2,
   ),
 );
