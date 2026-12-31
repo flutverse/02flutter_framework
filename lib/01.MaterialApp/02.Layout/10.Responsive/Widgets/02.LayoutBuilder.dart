@@ -231,7 +231,7 @@ const BoxConstraints({
 6. tighten({double? width, double? height}) → BoxConstraints
    - নির্দিষ্ট dimension tight করে।
 
-7. deflate(EdgeInsets edges) → BoxConstraints
+7. deflate(EdgeInsetsGeometry edges) → BoxConstraints
    - Padding/edge amount বাদ দিয়ে constraints কমায়।
 
 8. enforce(BoxConstraints constraints) → BoxConstraints
@@ -242,6 +242,12 @@ const BoxConstraints({
 
 10. normalize() → BoxConstraints
     - Invalid min/max relationship normalize করে।
+
+11. widthConstraints() → BoxConstraints
+    - Same width constraints রেখে height unbounded করে।
+
+12. heightConstraints() → BoxConstraints
+    - Same height constraints রেখে width unbounded করে।
 
 📌 Factory constructors:
 
