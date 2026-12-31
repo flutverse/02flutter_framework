@@ -6,9 +6,7 @@ import 'package:flutter/material.dart';
 ================================================================================
 */
 
-void main() {
-  runApp(const LayerTreePracticeApp());
-}
+void main() => runApp(const LayerTreePracticeApp());
 
 class LayerTreePracticeApp extends StatelessWidget {
   const LayerTreePracticeApp({super.key});
@@ -18,27 +16,25 @@ class LayerTreePracticeApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
-        appBar: AppBar(
-          title: const Text('Layer Tree Practice'),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
-        ),
+        appBar: AppBar(title: const Text('Layer Tree Practice')),
         body: Center(
-          child: RepaintBoundary(
-            child: Container(
-              width: 240,
-              height: 120,
-              decoration: BoxDecoration(
-                color: Colors.deepPurple,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: const Center(
-                child: Text(
-                  "Render pipeline",
-                  style: TextStyle(color: Colors.white),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const RepaintBoundary(
+                child: _StaticLayerContent(
+                  color: Colors.deepPurple,
+                  label: 'Static subtree',
                 ),
               ),
-            ),
+              const SizedBox(height: 24),
+              const RepaintBoundary(
+                child: _StaticLayerContent(
+                  color: Colors.teal,
+                  label: 'Separate subtree',
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -46,217 +42,245 @@ class LayerTreePracticeApp extends StatelessWidget {
   }
 }
 
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Layer Tree / RepaintBoundary)
-================================================================================
+class _StaticLayerContent extends StatelessWidget {
+  const _StaticLayerContent({
+    required this.color,
+    required this.label,
+  });
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ [ Layer ] ➔ Scaffold ➔ [ Layer ] ➔ Center ➔ [ 🎯 RepaintBoundary / ContainerLayer ] ➔ Container ➔ Center ➔ Text
+  final Color color;
+  final String label;
 
-📌 Layer Tree-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Flutter render pipeline-এ Layer Tree-এর ধারণা ব্যাখ্যা করা।
-   - Widget Tree → Element Tree → Render Tree → Layer Tree রূপান্তর দেখানো।
-   - RepaintBoundary কীভাবে নতুন layer তৈরি করে তা বোঝা।
-   - Paint, Compositing এবং Rasterization এর সম্পর্ক উপলব্ধি করা।
-
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - RepaintBoundary widget (Layer Tree demonstration এর জন্য):
-     - child: Widget (required) - Layer subtree-এর content。
-     - key: Key? - Optional widget key।
-   - Layer classes (flutter/rendering & flutter/foundation):
-     - Layer: abstract base class (সব layers এর মূল)।
-     - ContainerLayer: শিশু layers ধারণ করে (RepaintBoundary এর layer)।
-     - PictureLayer: রেকর্ড করা picture data ধারণ করে, rasterize হয়।
-     - OffsetLayer: child layer এর position offset।
-     - ClipPathLayer, ClipRectLayer, OpacityLayer: নির্দিষ্ট effect layer।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - Layer Isolation
-   - Picture Recording
-   - Compositing (GPU)
-   - Rasterization (CPU থেকে GPU texture)
-   - Painting Optimization
-
-4. Child Relationship:
-   - ContainerLayer	child layers (multiple) ধারণ করে।
-   - PictureLayer	কোনো child layers নেই (এটি ঢালাকৃতি picture)।
-   - RepaintBoundary নিজের ContainerLayer তৈরি করে এবং child RenderObject-কে sনীত ধারণ করে।
-
-5. State Management:
-   - Layer নিজে কোনো state maintain করে না।
-   - PictureLayer pre-recorded paint operations এর list ধরে।
-   - RepaintBoundary এর layer reused হয় যতক্ষণ child repaint না হলে।
-
-6. গুরুত্বপূর্ণ বিষয় (Important Notes):
-   - প্রতিটি RepaintBoundary একটি নতুন Container Layer তৈরি করে।
-   - Layer Tree GPU তে Composite হয় (engine).
-   - Debug এর জন্য debugPaintLayerBordersEnabled = true সেট করা যায়।
-   - Too many layers (paint boundaries) performance এর জন্য ক্ষতিকর হতে পারে.
-   - Layer Tree inspect করতে: debugPaintLayerBordersEnabled & Performance overlay.
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Widget Tree, Element Tree, Render Tree, Layer Tree এর সম্পর্ক।
-   - কেন RepaintBoundary একটি layer তৈরি করে।
-   - ContainerLayer এবং PictureLayer এর পার্থক্য।
-   - Compositing ও rasterization প্রসেস বোঝা।
-
-================================================================================
-🇧🇩 3. LAYER – MAIN CLASSES WITH DEFAULT VALUES
-================================================================================
-
-Layer(
-  // 1. owner
-  // Type: PipelineOwner?
-  // Default: null
-  // The pipeline owner that owns this layer.
-  PipelineOwner? owner,
-
-  // 2. debugLabel
-  // Type: String?
-  // Default: null
-  // Label for debugging.
-  String? debugLabel,
-)
-
-// --- Concrete Layer Classes in the Tree ---
-
-ContainerLayer(
-  // child layers প্রতিটি ContainerLayer child list হিসেবে রাখে
-  // RepaintBoundary এর main layer
-)
-
-PictureLayer(
-  // 1. rect
-  // Type: Rect
-  // Required: Yes
-  // The bounds of the picture.
-  final Rect rect,
-
-  // 2. picture
-  // Type: Picture?
-  // Recorded painting commands.
-  Picture? picture,
-
-  // 3. isComplex
-  // Type: bool
-  // Default: false
-  // Whether painting is computationally expensive.
-  bool isComplex,
-
-  // 4. willChange
-  // Type: bool
-  // Default: false
-  // Whether the picture will be repainted next frame.
-  bool willChange,
-)
-
-OffsetLayer({
-  // 1. offset
-  // Type: Offset
-  // Default: Offset.zero
-  // Shifts child layer position.
-  Offset offset,
-})
-
-*/
-/*
-================================================================================
-🇧🇩 4. REPAINTBOUNDARY – DEMONSTRATION WIDGET PROPERTIES
-================================================================================
-
-RepaintBoundary({
-  // 1. child
-  // Type: Widget
-  // Required: Yes
-  // Creates a new ContainerLayer for this subtree.
-  required Widget child,
-
-  // 2. key
-  // Type: Key?
-  // Default: null
-  Key? key,
-})
-
-// CustomPaint is used for layer demonstration
-CustomPaint({
-  // painter: CustomPainter
-  // size: Size?
-  // foregroundPainter: CustomPainter?
-  // willChange: bool?
-  // isComplex: bool?
-})
-
-*/
-/*
-================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-
-📌 A. RepaintBoundary creates a layer
-
-RepaintBoundary(
-  child: Container(),
-)
-// Creates ContainerLayer
-
-📌 B. CustomPaint creates PictureLayer
-
-CustomPaint(
-  size: const Size(200, 200),
-  painter: MyPainter(),
-)
-// Creates PictureLayer inside ContainerLayer
-
-📌 C. Nested RepaintBoundaries
-
-RepaintBoundary(
-  child: Column(
-    children: [
-      RepaintBoundary(child: HeaderWidget()),
-      RepaintBoundary(child: BodyWidget()),
-    ],
-  ),
-)
-// Each boundary = separate layer, enables independent repaint
-
-📌 D. Visualize Layer Borders (debug only)
-
-void main() {
-  debugPaintLayerBordersEnabled = true;
-  runApp(MyApp());
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 240,
+      height: 80,
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      alignment: Alignment.center,
+      child: Text(
+        label,
+        style: const TextStyle(color: Colors.white),
+      ),
+    );
+  }
 }
 
-📌 E. Performance Overlay to inspect layers
+/*
+================================================================================
+🇧🇩 2. CODE BREAKDOWN
+================================================================================
 
-MaterialApp(
-  showPerformanceOverlay: true,
-  debugShowCheckedModeBanner: false,
-  home: MyApp(),
-)
+1. দুইটি RepaintBoundary আলাদা child subtree-কে repaint boundary-তে রাখে।
+2. RenderRepaintBoundary সাধারণত একটি OffsetLayer তৈরি/ব্যবহার করে।
+3. Child paint হলে তার drawing commands PictureLayer-এ record হতে পারে।
+4. OffsetLayer child layer-গুলোকে একটি compositing subtree-তে group করে।
+5. Engine layer tree-কে scene হিসেবে composite করে rasterize করে।
+6. Layer Tree Widget Tree বা Render Tree-এর সঙ্গে one-to-one নয়।
 
-📌 F. Important Related Classes:
-   - RepaintBoundary
-   - RenderRepaintBoundary
-   - Layer
-   - ContainerLayer
-   - PictureLayer
-   - OffsetLayer
-   - OpacityLayer
-   - ClipPathLayer
-   - ClipRectLayer
-   - TransformLayer
-   - PipelineOwner
-   - PictureRecorder
+================================================================================
+🇧🇩 3. LEARNING TOPIC – LAYER TREE
+================================================================================
 
-📌 G. Practice Tasks:
-   1. Inspect layer tree with debugPaintLayerBordersEnabled in debug mode.
-   2. Watch repaint regions using Performance Overlay (shrink-wrap).
-   3. Wrap an expensive CustomPaint in RepaintBoundary and verify independent repaint.
-   4. Observe nested layers: outer boundary vs inner boundary.
-   5. Study how Opacity widgets create OpacityLayer.
+📌 Layer Tree কী?
+   - Flutter rendering pipeline-এর compositing layer objects-এর hierarchy।
+   - Paint phase-এ RenderObject-গুলো PaintingContext-এর মাধ্যমে layer/picture তৈরি করে।
+   - Compositing phase-এ layer tree SceneBuilder/engine-এর কাছে পাঠানো হয়।
+
+📌 Layer Tree-এর কাজ:
+   1. Recorded drawing operations group করা।
+   2. Transform, clip, opacity ও compositing effects represent করা।
+   3. Repaint boundary-এর subtree আলাদা compositing unit হিসেবে রাখা।
+   4. Engine-কে scene composition/rasterization-এর তথ্য দেওয়া।
+
+📌 Widget/Element/Render/Layer Tree:
+   - Widget Tree: UI configuration।
+   - Element Tree: mounted widget instances।
+   - Render Tree: layout/paint/hit-test objects।
+   - Layer Tree: compositing objects ও recorded pictures।
+   - সব RenderObject-এর জন্য আলাদা Layer তৈরি হয় না।
+
+📌 Important:
+   - Layer object মানেই GPU texture নয়।
+   - PictureLayer recorded drawing commands ধারণ করে।
+   - Engine scene composite করে rasterizes; GPU/CPU কাজ platform/engine implementation-এর উপর নির্ভর করে।
+   - RepaintBoundary layer isolation দেয়; raster cache guarantee করে না।
+
+📌 শেখার লক্ষ্য:
+   - Render Tree ও Layer Tree-এর পার্থক্য বোঝা।
+   - PictureLayer ও ContainerLayer-এর কাজ বোঝা।
+   - RepaintBoundary-এর compositing ভূমিকা বোঝা।
+   - Paint থেকে scene composition পর্যন্ত flow বোঝা।
+
+================================================================================
+🇧🇩 4. MAIN API REFERENCE – LAYER
+================================================================================
+
+📌 Layer:
+   - Abstract base class; compositing tree-এর node।
+   - সাধারণ application code-এ সরাসরি instantiate করা হয় না।
+
+📌 Important concepts/properties:
+   1. owner: Layer কোন PipelineOwner-এর অধীনে আছে।
+   2. engineLayer: Engine-side compositing layer handle।
+   3. needsAddToScene: Layer-কে scene-এ আবার add করতে হবে কি না।
+   4. debugSubtreeNeedsAddToScene: Debug mode-এ subtree scene update প্রয়োজন কি না।
+   5. debugDisposed: Debug mode-এ layer dispose হয়েছে কি না।
+
+📌 Layer নিজে Widget নয়; RenderObject/painting infrastructure এটি manage করে।
+
+================================================================================
+🇧🇩 4.1 COMMON LAYER CLASSES
+================================================================================
+
+1. ContainerLayer
+   - Child layers ধারণ করে।
+   - Child layer append/insert/remove/traverse করতে পারে।
+
+2. OffsetLayer
+   - Child layer subtree-কে নির্দিষ্ট Offset-এ position করে।
+   - RenderRepaintBoundary সাধারণত OffsetLayer ব্যবহার করে।
+
+3. PictureLayer
+   - Recorded ui.Picture ও canvas bounds ধারণ করে।
+   - Drawing commands-এর recorded picture scene-এ যোগ করে।
+
+4. OpacityLayer
+   - Child layer subtree-তে opacity apply করে।
+
+5. ClipRectLayer
+   - Rect দিয়ে child layer clip করে।
+
+6. ClipRRectLayer
+   - Rounded rectangle দিয়ে child layer clip করে।
+
+7. ClipPathLayer
+   - Path দিয়ে child layer clip করে।
+
+8. TransformLayer
+   - Matrix transformation child layer subtree-তে apply করে।
+
+9. PhysicalModelLayer
+   - Physical shape/elevation/shadow-related compositing layer।
+
+================================================================================
+🇧🇩 4.2 REPAINTBOUNDARY AND LAYER TREE
+================================================================================
+
+1. RepaintBoundary
+   - Widget-level repaint boundary তৈরি করে।
+
+2. RenderRepaintBoundary
+   - Underlying RenderObject।
+   - isRepaintBoundary true।
+   - সাধারণত OffsetLayer manage করে।
+
+3. Repaint isolation
+   - Parent repaint হলে boundary child-এর recorded layer reuse হতে পারে।
+   - Child নিজে repaint dirty হলে boundary content update হয়।
+
+4. Layer overhead
+   - অতিরিক্ত boundary layer count/memory/compositing cost বাড়াতে পারে।
+   - Profiling ছাড়া অকারণে boundary add করো না।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. PaintingContext
+   - RenderObject paint operations record ও layer management করে।
+
+2. ContainerLayer
+   - Layer child hierarchy manage করে।
+
+3. PictureLayer
+   - Recorded Picture ধারণ করে।
+
+4. OffsetLayer
+   - Layer subtree position করে।
+
+5. SceneBuilder
+   - Engine scene/layer tree build করে।
+
+6. PipelineOwner
+   - Render pipeline ও compositing work coordinate করে।
+
+7. RenderRepaintBoundary
+   - RepaintBoundary-এর RenderObject implementation।
+
+8. PictureRecorder
+   - Canvas drawing commands Picture-এ record করে।
+
+9. RepaintBoundary
+   - Widget subtree repaint isolate করে।
+
+10. PerformanceOverlay
+    - UI/raster frame performance graph দেখায়; এটি Layer Tree viewer নয়।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Visualize layer borders
+   - Debug mode-এ debugPaintLayerBordersEnabled = true ব্যবহার করো।
+   - Layer boundary-এর outline observe করো।
+
+📌 B. Repaint visualization
+   - debugRepaintRainbowEnabled দিয়ে repaint হওয়া region observe করো।
+
+📌 C. Inspect layer tree
+   - Flutter DevTools/Inspector-এর available layer diagnostics ব্যবহার করো।
+   - Widget Tree, Render Tree ও compositing layer output আলাদাভাবে compare করো।
+
+📌 D. PictureLayer
+   - CustomPaint-এর recorded commands কীভাবে picture হিসেবে রাখা হয় বোঝো।
+
+📌 E. Clip/Opacity/Transform
+   - ClipRect, Opacity ও Transform-এর compositing behavior observe করো।
+
+📌 F. Performance
+   - Layer count বাড়ানো সবসময় performance improvement নয়।
+   - UI thread/raster thread frame timing profile করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Layer
+- ContainerLayer
+- OffsetLayer
+- PictureLayer
+- OpacityLayer
+- ClipRectLayer
+- ClipRRectLayer
+- ClipPathLayer
+- TransformLayer
+- PhysicalModelLayer
+- SceneBuilder
+- PaintingContext
+- PipelineOwner
+- RepaintBoundary
+- RenderRepaintBoundary
+- PictureRecorder
+- PerformanceOverlay
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example with two RepaintBoundary widgets.
+2. Enable debugPaintLayerBordersEnabled.
+3. Compare layer borders with repaint rainbow visualization.
+4. Inspect the layer output using Flutter DevTools.
+5. Compare Widget Tree, Render Tree and Layer Tree.
+6. Identify PictureLayer and OffsetLayer.
+7. Add Opacity and Transform widgets and inspect compositing behavior.
+8. Add/remove RepaintBoundary and compare layer count.
+9. Profile UI and raster frame timing.
+10. Explain why a Layer is not necessarily a GPU texture.
 
 ================================================================================
 */
