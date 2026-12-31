@@ -6,237 +6,291 @@ import 'package:flutter/material.dart';
 ================================================================================
 */
 
-void main() {
-  runApp(const ShouldRepaintPracticeApp());
-}
+void main() => runApp(const ShouldRepaintPracticeApp());
 
 class ShouldRepaintPracticeApp extends StatelessWidget {
   const ShouldRepaintPracticeApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return const MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text('CustomPainter.shouldRepaint Practice'),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
-        ),
-        body: Center(
-          child: CustomPaint(
-            size: const Size(240, 160),
-            painter: _StylePainter(),
+      home: ShouldRepaintPage(),
+    );
+  }
+}
+
+class ShouldRepaintPage extends StatefulWidget {
+  const ShouldRepaintPage({super.key});
+
+  @override
+  State<ShouldRepaintPage> createState() => _ShouldRepaintPageState();
+}
+
+class _ShouldRepaintPageState extends State<ShouldRepaintPage> {
+  Color _color = Colors.deepPurple;
+  double _radius = 40;
+
+  void _changePainter() {
+    setState(() {
+      _color = _color == Colors.deepPurple ? Colors.teal : Colors.deepPurple;
+      _radius = _radius == 40 ? 60 : 40;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('shouldRepaint Practice')),
+      body: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          CustomPaint(
+            size: const Size(240, 180),
+            painter: _CirclePainter(
+              color: _color,
+              radius: _radius,
+            ),
           ),
-        ),
+          const SizedBox(height: 20),
+          FilledButton(
+            onPressed: _changePainter,
+            child: const Text('Change painter properties'),
+          ),
+        ],
       ),
     );
   }
 }
 
-class _StylePainter extends CustomPainter {
+class _CirclePainter extends CustomPainter {
+  const _CirclePainter({
+    required this.color,
+    required this.radius,
+  });
+
+  final Color color;
+  final double radius;
+
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = Colors.deepPurple;
-    canvas.drawCircle(size.center(Offset.zero), 40, paint);
+    canvas.drawCircle(
+      size.center(Offset.zero),
+      radius,
+      Paint()..color = color,
+    );
   }
 
   @override
-  bool shouldRepaint(covariant _StylePainter oldDelegate) => false;
+  bool shouldRepaint(covariant _CirclePainter oldDelegate) {
+    return oldDelegate.color != color ||
+        oldDelegate.radius != radius;
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: CustomPainter.shouldRepaint)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 CustomPaint ] ➔ CustomPainter (shouldRepaint)
-
-📌 CustomPainter.shouldRepaint-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - CustomPaint canvas repaint কি কখন চ изпълন হবে তা নিয়ন্ত্রণ করা।
-   -'ancienne delegate কে নতুন delegate-এ compare করা।
-   - Unnecessary re-paint এড়িয়ে painting performance উন্নত করা।
-
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - CustomPaint widget:
-     - size: Size - CustomPaint এর আকার (width/height)।
-     - painter: CustomPainter - সেই painter যাকে paint করতে হবে।
-     - willChange: bool - pintor state muutt হবে কি না।
-     - isComplex: bool - painter জটিল কি না।
-     - foregroundPainter: CustomPainter? - Foreground layer paint করবে।
-   - CustomPainter.shouldRepaint(covariant CustomPainter oldDelegate):
-     - oldDelegate: CustomPainter - আগের delegate (purane painter)।
-     - Return: bool - true কoler সময় repaint হবে, false হলে হবে না।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - Repaint Decision
-   - Delegate Comparison
-   - Performance Optimization
-   - Canvas Paint Control
-   - CustomPainter Lifecycle
-
-4. Child Relationship:
-   - CustomPaint একটি Single Child Widget।
-   - CustomPainter নিজস্ব child রাখে না, এট이는 paint logic holder।
-   - CustomPaint child হিসেবেCustomPainter accept করে।
-
-5. State Management:
-   - CustomPainter은 stateless, state manipulate করে না।
-   - shouldRepaint হলো lifecycle method,repaint decisiones জন্য override করা হয়।
-   - Return true: নতুন frame এ repaint হবে।
-   - Return false: আগের paint reuse করা হবে (repaint বাদ পড়বে)।
-
-6. গুরুত্বপূর্ণ বিষয় (Important Notes):
-   - default shouldRepaint returns false (repaint বাদ পড়ে)।
-   - Dynamic content (animation) এর জন্য return true দিয়ে দিতে হবে।
-   - Static content এর জন্য return false দিয়ে performance পাওয়া যায়।
-   - shouldRepaint কেবল delegate change হলে invoked হয়, frames এ 자동 नहीं।
-   - Optimize করার জন্য delegate comparison logic ব্যবহার করা যেতে পারে।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - shouldRepaint কেন override করা হয়।
-   - When to return true vs false।
-   - CustomPaint painter lifecycle বোঝা।
-   - Repaint decision এর performance প্রভাব বিশ্লেষণ করা।
+1. Button press setState() call করে নতুন _CirclePainter configuration তৈরি করে।
+2. CustomPaint নতুন painter delegate পায়।
+3. Framework shouldRepaint(oldDelegate) call করে।
+4. নতুন color বা radius পুরোনো value থেকে আলাদা হলে true ফেরত দেয়।
+5. true হলে CustomPaint repaint হয়।
+6. দুইটি property অপরিবর্তিত হলে false ফেরত দিয়ে unnecessary repaint এড়ানো যায়।
+7. shouldRepaint() animation tick listener নয়; এটি old/new painter delegate compare করে।
 
 ================================================================================
-🇧🇩 3. CUSTOMPAINTER – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 3. LEARNING TOPIC – SHOULDREPAINT
 ================================================================================
 
-CustomPainter({
-  // 1. shouldRepaint (method, override)
-  // Signature: bool shouldRepaint(covariant CustomPainter oldDelegate)
-  // Default: false (if not overridden)
-  // Return true: repaint on next frame.
-  // Return false: reuse previous paint.
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate),
+📌 shouldRepaint() কী?
+   - CustomPainter-এর abstract method।
+   - নতুন CustomPainter delegate এলে পুরোনো delegate-এর সঙ্গে configuration compare করে।
+   - Return true হলে নতুন painter-এর paint() call প্রয়োজন।
+   - Return false হলে নতুন delegate-এর configuration painting-এর দিক থেকে পুরোনোটির সমতুল্য;
+     framework আগের paint reuse করতে পারে।
 
-  // 2. paint (method, required override)
-  // Signature: void paint(Canvas canvas, Size size)
-  @override
-  void paint(Canvas canvas, Size size),
+📌 কখন call হয়?
+   - CustomPaint-এর painter/foregroundPainter delegate বদলালে।
+   - নতুন painter instance-এর সঙ্গে পুরোনো delegate compare করার সময়।
+   - প্রতি animation frame-এ automatically call হয় না।
 
-  // 3. shouldRebuildSemantics (method, optional override)
-  // Signature: bool shouldRebuildSemantics(covariant CustomPainter oldDelegate)
-  // Default: false
-  @override
-  bool shouldRebuildSemantics(covariant CustomPainter oldDelegate),
-})
+📌 Important:
+   1. shouldRepaint() অবশ্যই override করতে হয়।
+   2. সব drawing-affecting properties compare করতে হবে।
+   3. Repaint দরকার হলে true, না হলে false।
+   4. Size change, ancestor repaint বা অন্য rendering condition-এর কারণে shouldRepaint false
+      হলেও paint() আবার call হতে পারে।
+   5. Animation-driven repaint-এর জন্য CustomPainter(repaint: Listenable) ব্যবহার করো।
+   6. shouldRepaint() build/layout control করে না।
 
-*/
-/*
+📌 শেখার লক্ষ্য:
+   - Old/new delegate comparison বোঝা।
+   - কোন property repaint trigger করে তা নির্ধারণ করা।
+   - Unnecessary repaint এড়ানো।
+   - shouldRepaint ও Listenable repaint-এর পার্থক্য বোঝা।
+
 ================================================================================
-🇧🇩 4. CUSTOMPAINT – ALL PROPERTIES WITH DEFAULT VALUES
-================================================================================
-
-CustomPaint({
-  // 1. painter
-  // Type: CustomPainter
-  // Required: Yes
-  // The painter responsible for drawing on the canvas.
-  required CustomPainter painter,
-
-  // 2. size
-  // Type: Size?
-  // Default: Size.zero (from constraints)
-  // CustomPaint এর ব 어린 boyler size।
-  Size? size,
-
-  // 3. willChange
-  // Type: bool?
-  // Default: null
-  // Whether the painter state will change next frame.
-  bool? willChange,
-
-  // 4. isComplex
-  // Type: bool?
-  // Default: null
-  // Whether painting is expensive.
-  bool? isComplex,
-
-  // 5. foregroundPainter
-  // Type: CustomPainter?
-  // Default: null
-  // An optional painter for foreground layer.
-  CustomPainter? foregroundPainter,
-})
-
-*/
-/*
-================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – SHOULDREPAINT
 ================================================================================
 
-📌 A. Basic CustomPainter with shouldRepaint (static - no repaint)
+📌 CustomPainter abstract method:
 
-class StaticPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.drawCircle(size.center(Offset.zero), 40, Paint()..color = Colors.blue);
-  }
+bool shouldRepaint(covariant CustomPainter oldDelegate)
 
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
+1. oldDelegate → CustomPainter
+   - আগের painter delegate।
+   - New painter-এর properties-এর সঙ্গে compare করতে হবে।
 
-CustomPaint(
-  size: const Size(200, 200),
-  painter: StaticPainter(),
-)
+2. Return → bool
+   - true: New painter-এর painting আলাদা; repaint দরকার।
+   - false: New painter-এর painting পুরোনো painting-এর সমতুল্য; repaint দরকার নাও হতে পারে।
 
-📌 B. CustomPainter with dynamic repaint (animation)
+📌 covariant:
+   - Subclass parameter-কে নিজের painter type-এ narrow করতে পারে।
+   - Example: covariant _CirclePainter oldDelegate।
+
+================================================================================
+🇧🇩 4.1 SHOULDREPAINT – COMPARISON RULES
+================================================================================
+
+1. Color
+   - Drawing color change হলে true।
+
+2. Size/radius
+   - Geometry change হলে true।
+
+3. Stroke width/style
+   - Line appearance change হলে true।
+
+4. Data points
+   - Chart/graph data change হলে true।
+
+5. Static configuration
+   - সব drawing property একই থাকলে false।
+
+📌 সব drawing-affecting property compare করো; শুধু একটি field compare করলে অন্য পরিবর্তন
+   unnoticed থেকে repaint skip হতে পারে।
+
+================================================================================
+🇧🇩 4.2 SHOULDREPAINT VS LISTENABLE REPAINT
+================================================================================
+
+📌 shouldRepaint():
+   - নতুন painter delegate এলে old/new configuration compare করে।
+   - Widget rebuild-এর ফলে নতুন painter object এলে decision নেয়।
+
+📌 CustomPainter(repaint: listenable):
+   - Listenable notify করলে build ছাড়াই repaint trigger করে।
+   - AnimationController/ValueNotifier-এর জন্য উপযোগী।
+   - shouldRepaint() delegate replacement-এর comparison method হিসেবেই থাকে।
+
+📌 AnimatedPainter example:
 
 class AnimatedPainter extends CustomPainter {
-  final double progress;
-  AnimatedPainter(this.progress);
+  AnimatedPainter(this.animation) : super(repaint: animation);
+
+  final Animation<double> animation;
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.drawCircle(Offset(size.width * progress, 50), 20, Paint()..color = Colors.red);
+    canvas.drawCircle(
+      size.center(Offset.zero),
+      20 + animation.value * 30,
+      Paint()..color = Colors.teal,
+    );
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) {
-    return (oldDelegate as AnimatedPainter).progress != progress;
+  bool shouldRepaint(covariant AnimatedPainter oldDelegate) {
+    return animation != oldDelegate.animation;
   }
 }
 
-📌 C. CustomPaint with foregroundPainter
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
 
-CustomPaint(
-  size: const Size(200, 200),
-  painter: BackgroundPainter(),
-  foregroundPainter: ForegroundPainter(),
-)
+1. CustomPainter
+   - paint ও shouldRepaint method define করে।
 
-📌 D. CustomPaint with willChange and isComplex hints
+2. CustomPaint
+   - Painter delegate render করে।
 
-CustomPaint(
-  size: const Size(300, 200),
-  painter: ComplexChartPainter(),
-  willChange: false,
-  isComplex: true,
-)
+3. Listenable
+   - Repaint notification সরবরাহ করে।
 
-📌 E. Important Related Classes:
-   - CustomPaint
-   - CustomPainter
-   - Canvas
-   - Paint
-   - Path
-   - RepaintBoundary (wrap expensive painters)
-   - AnimationController (drive dynamic repaint)
+4. AnimationController
+   - Animation value update ও repaint trigger করতে পারে।
 
-📌 F. Practice Tasks:
-   1. Create a static CustomPainter with shouldRepaint returning false.
-   2. Create an animated CustomPainter where shouldRepaint compares delegate values.
-   3. Wrap an expensive CustomPaint inside RepaintBoundary to avoid repaint.
-   4. Use foregroundPainter to layer drawings.
-   5. Use PerformanceOverlay to see repaint regions during animation.
+5. ValueNotifier
+   - Value change হলে Listenable notification দেয়।
+
+6. RepaintBoundary
+   - Repaint isolation boundary তৈরি করে।
+
+7. Canvas
+   - Painter drawing surface।
+
+8. Paint
+   - Drawing style configuration।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Compare all fields
+
+@override
+bool shouldRepaint(covariant MyPainter oldDelegate) {
+  return oldDelegate.color != color ||
+      oldDelegate.radius != radius ||
+      oldDelegate.strokeWidth != strokeWidth;
+}
+
+📌 B. Static painter
+   - Immutable configuration থাকলে shouldRepaint false ফেরত দিতে পারে।
+
+📌 C. Dynamic painter
+   - Widget rebuild হয়ে নতুন configuration এলে relevant fields compare করো।
+
+📌 D. Animation
+   - প্রতি frame-এ painter rebuild না করে CustomPainter(repaint: animation) ব্যবহার করো।
+
+📌 E. Semantics
+   - Drawing-এর accessibility meaning বদলালে shouldRebuildSemantics() আলাদাভাবে consider করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- CustomPainter
+- CustomPaint
+- Listenable
+- Animation
+- AnimationController
+- ValueNotifier
+- RepaintBoundary
+- Canvas
+- Paint
+- Path
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and change the circle color.
+2. Change radius and observe repaint.
+3. Add strokeWidth and include it in shouldRepaint().
+4. Remove one comparison and observe the incorrect result.
+5. Create a static painter that returns false.
+6. Create a dynamic painter that compares multiple fields.
+7. Drive repaint with AnimationController.
+8. Compare shouldRepaint() and repaint Listenable.
+9. Explain why shouldRepaint() is not called every frame.
+10. Build a chart painter that repaints only when data changes.
 
 ================================================================================
 */
