@@ -224,10 +224,10 @@ class RenderSliverPracticeApp extends StatelessWidget {
    ) → void
    - Child-এর paint transform apply করে।
 
-6. childMainAxisPosition(RenderObject child) → double
+6. childMainAxisPosition(RenderObject child) → double (protected)
    - Main axis-এ child-এর position নির্ধারণ করে।
 
-7. childCrossAxisPosition(RenderObject child) → double
+7. childCrossAxisPosition(RenderObject child) → double (protected)
    - Cross axis-এ child-এর position নির্ধারণ করে।
 
 ================================================================================
