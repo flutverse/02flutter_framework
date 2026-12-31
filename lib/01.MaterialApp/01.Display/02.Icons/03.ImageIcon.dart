@@ -34,7 +34,30 @@ class ImageIconPracticeApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: ImageIcon)
+🇧🇩 2. CODE BREAKDOWN
+================================================================================
+
+1. MaterialApp অ্যাপের root widget হিসেবে কাজ করছে।
+2. Scaffold একটি Material page structure তৈরি করছে।
+3. Center ImageIcon widget-টিকে page-এর কেন্দ্রে রাখছে।
+4. ImageIcon-এর positional argument হিসেবে AssetImage দেওয়া হয়েছে; এটি
+   ImageProvider-এর একটি implementation।
+5. size দিয়ে image icon-এর square display size নির্ধারণ করা হয়েছে।
+6. color দিয়ে monochrome image-এ tint প্রয়োগ করা হয়েছে।
+7. semanticLabel screen reader-এর জন্য icon-এর অর্থ বর্ণনা করে।
+
+📌 Asset প্রয়োজন:
+   - assets/icons/home.png ফাইলটি project-এ রাখতে হবে।
+   - pubspec.yaml-এর flutter.assets section-এ assets/icons/ যোগ করতে হবে।
+   - ফাইলটি না থাকলে example রান করার সময় asset loading error হবে।
+
+================================================================================
+*/
+
+
+/*
+================================================================================
+🇧🇩 3. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: ImageIcon)
 ================================================================================
 
 📌 উইজেটটির অবস্থান (Widget Hierarchy):
@@ -85,7 +108,7 @@ class ImageIconPracticeApp extends StatelessWidget {
    - Image Icon-এ Color ও Size প্রয়োগ করা।
 
 ================================================================================
-🇧🇩 3. IMAGEICON – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4. MAIN API REFERENCE – IMAGEICON
 ================================================================================
 
 ImageIcon(
@@ -119,7 +142,7 @@ ImageIcon(
 
 
 ================================================================================
-🇧🇩 4. IMAGEPROVIDER – COMMON TYPES
+🇧🇩 4.1 IMAGEPROVIDER – COMMON TYPES
 ================================================================================
 
 // ImageProvider is an abstract class, not a widget.
@@ -153,7 +176,38 @@ ImageIcon(
 
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+/*
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. ImageProvider
+   - ImageIcon-এর image parameter-এর base type।
+   - Image source সরবরাহ করে।
+
+2. AssetImage
+   - Application bundle-এর asset থেকে image load করে।
+
+3. NetworkImage
+   - Network URL থেকে image load করে।
+
+4. FileImage
+   - Local file থেকে image load করে; dart:io প্রয়োজন এবং Flutter Web-এ
+     ব্যবহারযোগ্য নয়।
+
+5. MemoryImage
+   - Uint8List bytes থেকে image load করে।
+
+6. ResizeImage
+   - অন্য ImageProvider-এর image decode size নিয়ন্ত্রণে ব্যবহার করা যায়।
+
+7. IconTheme
+   - ImageIcon-এর default size ও color সরবরাহ করতে পারে।
+
+================================================================================
+*/
+
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
 
 📌 A. Asset ImageIcon
@@ -206,20 +260,43 @@ IconTheme(
   ),
 );
 
-📌 G. Important Related Widgets:
-   - Icon
-   - IconTheme
-   - Image
-   - ImageIcon
-   - IconButton
 
-📌 H. Practice Tasks:
-   1. Display an Asset ImageIcon.
-   2. Display a Network ImageIcon.
-   3. Change ImageIcon size and color.
-   4. Apply IconTheme to ImageIcon.
-   5. Add semanticLabel.
-   6. Compare Icon and ImageIcon.
 
 ================================================================================
+/*
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- ImageIcon
+- ImageProvider
+- AssetImage
+- NetworkImage
+- FileImage
+- MemoryImage
+- ResizeImage
+- Icon
+- IconTheme
+- IconButton
+- Image
+
+================================================================================
+*/
+
+/*
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Display an Asset ImageIcon after declaring the asset in pubspec.yaml.
+2. Display a Network ImageIcon.
+3. Change ImageIcon size and color.
+4. Apply IconTheme to ImageIcon.
+5. Add semanticLabel.
+6. Compare Icon and ImageIcon.
+7. Display a multicolored image using useOriginalColors: true and do not
+   provide color at the same time.
+
+================================================================================
+*/
 */
