@@ -1,39 +1,41 @@
 // File: 01.CupertinoIcons.dart
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' show Icon;
 
-void main() => runApp(const RootApp());
+void main() => runApp(const CupertinoIconApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class CupertinoIconApp extends StatelessWidget {
+  const CupertinoIconApp({super.key});
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
+  Widget build(BuildContext context) => const CupertinoApp(
     debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('CupertinoIcons Practice'),
-        backgroundColor: Colors.indigo,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Icon(
-          // 🏷️ icon: Cupertino glyph নির্বাচন
-          // 🔹 Default: required
-          // 📋 All Options: [CupertinoIcons-এর IconData]
-          CupertinoIcons.heart_fill,
-          // 🏷️ size: glyph-এর ব্যাস
-          // 🔹 Default: 24.0
-          // 📋 All Options: [double বা null]
-          size: 72,
-          // 🏷️ color: glyph-এর রং
-          // 🔹 Default: ambient icon color
-          // 📋 All Options: [Color বা null]
-          color: CupertinoColors.systemPink,
-          // 🏷️ semanticLabel: accessibility নাম
-          // 🔹 Default: null
-          // 📋 All Options: [String বা null]
-          semanticLabel: 'Favorite',
+    home: CupertinoIconPage(),
+  );
+}
+
+class CupertinoIconPage extends StatelessWidget {
+  const CupertinoIconPage({super.key});
+
+  @override
+  Widget build(BuildContext context) => CupertinoPageScaffold(
+    navigationBar: const CupertinoNavigationBar(
+      middle: Text('Cupertino Icons'),
+    ),
+    child: const SafeArea(
+      child: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              CupertinoIcons.heart_fill,
+              size: 72,
+              color: CupertinoColors.systemPink,
+              semanticLabel: 'Favorite',
+            ),
+            SizedBox(height: 16),
+            Text('Cupertino heart icon'),
+          ],
         ),
       ),
     ),
@@ -42,144 +44,158 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 আর্কিটেকচারাল সামারি (Learning Widget: CupertinoIcons)
-================================================================================
-📌 উইজেট ট্রি:
-   MaterialApp ➔ Scaffold ➔ AppBar ➔ Center ➔ Icon
-
-📌 মূল উদ্দেশ্য:
-   CupertinoIcons-এর Apple-style IconData ব্যবহার করে একটি হৃদয় glyph আঁকা।
-
-📌 প্যারামিটার ম্যাপিং:
-   icon glyph বেছে নেয়, size মাপ নির্ধারণ করে, color রং দেয় এবং semanticLabel
-   screen reader-এর জন্য অর্থপূর্ণ নাম সরবরাহ করে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: CupertinoIcons)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   CupertinoApp ➔ CupertinoPageScaffold ➔ ... ➔ [ 🎯 CupertinoIcons ]
-
-📌 CupertinoIcons-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - CupertinoIcons কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `icon`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Default`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Options`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `size`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `semanticLabel`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - CupertinoIcons-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+CupertinoIcons হলো Cupertino icon font-এর IconData constant-এর collection।
+এখানে CupertinoIcons.heart_fill একটি IconData value, যা Icon widget-এ
+দেওয়া হয়েছে। Icon widget glyph আঁকে; CupertinoIcons নিজে Widget নয়।
 
 ================================================================================
-🇧🇩 3. CUPERTINOICONS – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
+
+1. CupertinoApp:
+   - Cupertino application-এর root widget।
+
+2. CupertinoPageScaffold:
+   - iOS-style page structure সরবরাহ করে।
+
+3. CupertinoIcons.heart_fill:
+   - একটি নির্দিষ্ট heart glyph-এর IconData constant।
+
+4. Icon:
+   - icon glyph render করে।
+   - icon, size, color ও semanticLabel-এর মতো property নেয়।
+
+5. semanticLabel:
+   - screen reader-এর জন্য icon-এর অর্থপূর্ণ নাম দেয়।
+   - decorative icon হলে প্রয়োজন অনুযায়ী excludeFromSemantics ব্যবহার করা যায়।
+
+================================================================================
+🇧🇩 3. LEARNING TOPIC – CUPERTINOICONS
+================================================================================
+
+📌 CupertinoIcons কী?
+CupertinoIcons হলো Flutter-এর Cupertino icon set-এর named IconData
+constant-গুলোর collection। এগুলো Apple-style interface-এর পরিচিত symbol
+দেখাতে ব্যবহার করা হয়।
+
+📌 গুরুত্বপূর্ণ পার্থক্য:
+- CupertinoIcons: static IconData constant-এর collection।
+- IconData: icon glyph-এর metadata ধারণ করে।
+- Icon: IconData ব্যবহার করে UI-তে glyph render করা Widget।
+- CupertinoButton বা অন্য interactive widget: icon-কে action-এর সঙ্গে যুক্ত
+  করতে পারে; শুধু Icon widget নিজে button নয়।
+
+📌 ব্যবহার:
+- Navigation, settings, communication, media ও status-এর মতো পরিচিত symbol।
+- Icon-এর size ও color UI-এর প্রয়োজন অনুযায়ী নির্ধারণ করা যায়।
+- Accessibility-এর জন্য অর্থপূর্ণ semantic label দিন।
+
+================================================================================
+🇧🇩 4. MAIN API REFERENCE – ICON
+================================================================================
+
+Icon({
+  required IconData icon,
+  double? size,
+  Color? color,
+  String? semanticLabel,
+  TextDirection? textDirection,
+  bool? applyTextScaling,
+  BlendMode? blendMode,
+  bool? fill,
+  List<Shadow>? shadows,
+})
+
+প্রধান properties:
+- icon: render করার IconData।
+- size: icon-এর logical pixel size।
+- color: icon-এর color।
+- semanticLabel: accessibility-এর জন্য label।
+- textDirection: icon-এর direction-sensitive rendering-এর জন্য text direction।
+- applyTextScaling: text scaling-এর সঙ্গে icon size scale হবে কি না।
+- blendMode: icon color blending mode।
+- fill: variable icon-এর fill configuration, যেখানে সমর্থিত।
+- shadows: icon-এর shadow list।
 
 CupertinoIcons:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. icon: এই ফাইলে ব্যবহৃত named argument
-  // 6. Default: এই ফাইলে ব্যবহৃত named argument
-  // 7. Options: এই ফাইলে ব্যবহৃত named argument
-  // 8. size: এই ফাইলে ব্যবহৃত named argument
-  // 9. color: এই ফাইলে ব্যবহৃত named argument
-  // 10. semanticLabel: এই ফাইলে ব্যবহৃত named argument
-  // 11. Widget: এই ফাইলে ব্যবহৃত named argument
+- CupertinoIcons.heart_fill: filled heart icon।
+- CupertinoIcons.heart: outline heart icon।
+- CupertinoIcons.home: home icon।
+- CupertinoIcons.search: search icon।
+- CupertinoIcons.settings: settings icon।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+নোট:
+CupertinoIcons-এর constant set Flutter SDK version অনুযায়ী বাড়তে পারে।
+নিজের SDK-তে উপলভ্য constant API reference বা IDE autocomplete দিয়ে দেখুন।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – ICONDATA
+🇧🇩 5. RELATED API REFERENCE
 ================================================================================
 
-IconData:
-  // এই ফাইলে শনাক্ত companion/configuration type: IconData
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+1. IconData
+   - fontFamily: icon font-এর family name।
+   - codePoint: glyph-এর code point।
+   - fontPackage: icon font অন্য package-এ থাকলে package name।
+
+2. CupertinoIcons
+   - Cupertino icon set-এর predefined IconData constants।
+
+3. IconThemeData
+   - color: descendant icon-এর default color।
+   - size: descendant icon-এর default size।
+   - opacity: descendant icon-এর opacity।
+
+4. IconTheme
+   - IconThemeData descendant Icon widget-এ সরবরাহ করে।
+
+5. CupertinoButton
+   - child: button-এর content; এখানে Icon ব্যবহার করা যায়।
+   - onPressed: button press callback।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
 
-📌 A. Basic use
-   - `CupertinoIcons`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+A. CupertinoIcons.heart এবং CupertinoIcons.heart_fill-এর visual difference
+   পর্যবেক্ষণ করুন।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, icon` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+B. size ও color পরিবর্তন করে বিভিন্ন UI context-এ পরীক্ষা করুন।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+C. Icon-কে CupertinoButton-এর child হিসেবে ব্যবহার করে interactive example
+   তৈরি করুন।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+D. IconTheme দিয়ে একাধিক descendant icon-এর default size ও color নির্ধারণ করুন।
 
-📌 G. Important Related Widgets / APIs:
-   - CupertinoIcons, IconData, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+E. semanticLabel যোগ করে screen reader accessibility যাচাই করুন।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে CupertinoIcons-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+F. RTL text direction-এ direction-sensitive icon-এর আচরণ পরীক্ষা করুন।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- CupertinoIcons: Cupertino IconData constants।
+- IconData: icon glyph metadata।
+- Icon: icon render করে।
+- IconTheme: descendant icon-এর theme সরবরাহ করে।
+- IconThemeData: icon-এর default size, color ও opacity।
+- CupertinoButton: Cupertino-style action button।
+- CupertinoPageScaffold: iOS-style page layout।
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. heart ও heart_fill icon পাশাপাশি দেখান।
+2. home, search ও settings icon দিয়ে একটি row তৈরি করুন।
+3. প্রতিটি icon-এর size ও color পরিবর্তন করুন।
+4. Icon-কে CupertinoButton-এর child হিসেবে ব্যবহার করুন।
+5. IconTheme দিয়ে একই row-এর সব icon style করুন।
+6. অর্থপূর্ণ semanticLabel যোগ করে accessibility পরীক্ষা করুন।
+7. আপনার Flutter SDK-তে উপলভ্য আরও পাঁচটি CupertinoIcons constant খুঁজে ব্যবহার করুন।
 
 ================================================================================
 */
