@@ -15,7 +15,7 @@ class BottomNavigationBarPracticeApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(useMaterial3: false),
+      theme: ThemeData(useMaterial3: false, colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal)),
       home: const BottomNavigationBarPracticePage(),
     );
   }
@@ -48,7 +48,7 @@ class _BottomNavigationBarPracticePageState
         currentIndex: _currentIndex,
         onTap: (index) => setState(() => _currentIndex = index),
         type: BottomNavigationBarType.fixed,
-        selectedItemColor: Colors.deepPurple,
+        selectedItemColor: Colors.teal,
         unselectedItemColor: Colors.grey,
         items: const [
           BottomNavigationBarItem(
@@ -334,7 +334,7 @@ BottomNavigationBar(
     BottomNavigationBarItem(
       icon: Icon(Icons.home),
       label: 'Home',
-      backgroundColor: Colors.deepPurple,
+      backgroundColor: Colors.teal,
     ),
     BottomNavigationBarItem(
       icon: Icon(Icons.search),
