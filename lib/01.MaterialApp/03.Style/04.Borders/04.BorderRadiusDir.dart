@@ -51,8 +51,8 @@ class BorderRadiusDirectionalPracticeApp extends StatelessWidget {
                     width: 260,
                     height: 100,
                     decoration: BoxDecoration(
-                      color: Colors.deepPurple.shade100,
-                      border: Border.all(color: Colors.deepPurple, width: 2),
+                      color: Colors.teal.shade100,
+                      border: Border.all(color: Colors.teal, width: 2),
                       borderRadius: radius,
                     ),
                     alignment: Alignment.center,
