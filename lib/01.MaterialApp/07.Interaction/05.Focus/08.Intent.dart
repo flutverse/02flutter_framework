@@ -88,7 +88,9 @@ action থেকে trigger করা যায়।
 ================================================================================
 🇧🇩 4. MAIN API REFERENCE
 ================================================================================
-Intent()
+abstract class Intent {
+  const Intent();
+}
 
 - Intent একটি abstract const base class।
 - Custom Intent class Intent extend করে এবং প্রয়োজনীয় command data নিজে define করে।
