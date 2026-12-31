@@ -1,170 +1,438 @@
-// File: 07.InputChip.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const InputChipPracticeApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class InputChipPracticeApp extends StatelessWidget {
+  const InputChipPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('07.InputChip Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: InputChip(
-          label: const Text('flutter.dev'),
-          avatar: const Icon(Icons.link),
-          onPressed: () {},
-          onDeleted: () {},
-          deleteIcon: const Icon(Icons.close),
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: InputChipPracticePage(),
+    );
+  }
+}
+
+class InputChipPracticePage extends StatefulWidget {
+  const InputChipPracticePage({super.key});
+
+  @override
+  State<InputChipPracticePage> createState() => _InputChipPracticePageState();
+}
+
+class _InputChipPracticePageState extends State<InputChipPracticePage> {
+  bool _selected = false;
+  final List<String> _tags = ['Dart', 'Flutter', 'Material'];
+
+  void _removeTag(String tag) {
+    setState(() => _tags.remove(tag));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('InputChip Practice')),
+      body: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            InputChip(
+              avatar: const CircleAvatar(child: Icon(Icons.code, size: 16)),
+              label: const Text('Selectable'),
+              selected: _selected,
+              onSelected: (value) => setState(() => _selected = value),
+            ),
+            InputChip(
+              avatar: const Icon(Icons.link),
+              label: const Text('Pressable'),
+              onPressed: () {},
+            ),
+            for (final tag in _tags)
+              InputChip(
+                label: Text(tag),
+                onDeleted: () => _removeTag(tag),
+                deleteButtonTooltipMessage: 'Remove $tag',
+              ),
+          ],
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: InputChip)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 InputChip ]
-
-📌 InputChip-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - removable token হিসেবে input value দেখানো।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর গুরুত্বপূর্ণ input, state, validation, callback ও accessibility parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: InputChip)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 InputChip ]
-
-📌 InputChip-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - InputChip কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `label`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `avatar`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onPressed`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onDeleted`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `deleteIcon`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - InputChip-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. InputChip একটি StatelessWidget; selection state parent StatefulWidget-এ রাখা হয়েছে।
+2. selected property current selection state নির্ধারণ করে।
+3. onSelected নতুন bool value দেয়; parent setState() দিয়ে selected update করে।
+4. onPressed chip-কে সাধারণ pressable action বানায়।
+5. onDeleted delete icon tap হলে callback call করে।
+6. avatar label-এর আগে icon/avatar দেখায়।
+7. Wrap একাধিক chip-কে available width অনুযায়ী next line-এ নেয়।
+8. onPressed ও onSelected একসঙ্গে দেওয়া যাবে না।
 
 ================================================================================
-🇧🇩 3. INPUTCHIP – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – INPUTCHIP
 ================================================================================
 
-InputChip:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. label: এই ফাইলে ব্যবহৃত named argument
-  // 6. avatar: এই ফাইলে ব্যবহৃত named argument
-  // 7. onPressed: এই ফাইলে ব্যবহৃত named argument
-  // 8. onDeleted: এই ফাইলে ব্যবহৃত named argument
-  // 9. deleteIcon: এই ফাইলে ব্যবহৃত named argument
-  // 10. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 InputChip কী?
+   - Material Design input chip; person/place/tag-এর মতো compact information represent করে।
+   - Selectable, deletable অথবা pressable হতে পারে।
+   - এটি StatelessWidget।
+   - একটি Material ancestor প্রয়োজন।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Important behavior:
+   1. label required।
+   2. avatar optional leading widget।
+   3. selected/onSelected দিয়ে selection control হয়।
+   4. onPressed দিয়ে chip tap action করা যায়।
+   5. onDeleted দিলে delete icon/action available হয়।
+   6. onPressed ও onSelected একসঙ্গে specify করা যাবে না।
+   7. selected default false।
+   8. isEnabled default true; কিন্তু action callbacks সব null হলে chip disabled থাকে।
+   9. onSelected new selected value দেয়; parent rebuild না করলে visual selected state বদলায় না।
+   10. Material 3 enabled থাকলে M3 InputChip defaults automatically apply হয়।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
-================================================================================
-
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - Selectable/deletable/pressable chip behavior বোঝা।
+   - selected/onSelected state control করা।
+   - onDeleted দিয়ে chip remove করা।
+   - Wrap দিয়ে chip collection layout করা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – INPUTCHIP
 ================================================================================
 
-📌 A. Basic use
-   - `InputChip`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Constructor:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, label` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+InputChip({
+  Key? key,
+  Widget? avatar,
+  required Widget label,
+  TextStyle? labelStyle,
+  EdgeInsetsGeometry? labelPadding,
+  bool selected = false,
+  bool isEnabled = true,
+  ValueChanged<bool>? onSelected,
+  Widget? deleteIcon,
+  VoidCallback? onDeleted,
+  Color? deleteIconColor,
+  String? deleteButtonTooltipMessage,
+  VoidCallback? onPressed,
+  double? pressElevation,
+  Color? disabledColor,
+  Color? selectedColor,
+  String? tooltip,
+  BorderSide? side,
+  OutlinedBorder? shape,
+  Clip clipBehavior = Clip.none,
+  FocusNode? focusNode,
+  bool autofocus = false,
+  WidgetStateProperty<Color?>? color,
+  Color? backgroundColor,
+  EdgeInsetsGeometry? padding,
+  VisualDensity? visualDensity,
+  MaterialTapTargetSize? materialTapTargetSize,
+  double? elevation,
+  Color? shadowColor,
+  Color? surfaceTintColor,
+  IconThemeData? iconTheme,
+  Color? selectedShadowColor,
+  bool? showCheckmark,
+  Color? checkmarkColor,
+  ShapeBorder avatarBorder = const CircleBorder(),
+  BoxConstraints? avatarBoxConstraints,
+  BoxConstraints? deleteIconBoxConstraints,
+  ChipAnimationStyle? chipAnimationStyle,
+  MouseCursor? mouseCursor,
+})
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. avatar → Widget?
+   - Label-এর আগে leading avatar/icon।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. label → Widget
+   - Required; chip-এর primary content।
 
-📌 G. Important Related Widgets / APIs:
-   - InputChip, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. labelStyle → TextStyle?
+   - Label text style।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে InputChip-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+4. labelPadding → EdgeInsetsGeometry?
+   - Label-এর চারপাশের padding।
+
+5. selected → bool
+   - Default false; current selection state।
+
+6. isEnabled → bool
+   - Default true; chip interaction enable flag।
+
+7. onSelected → ValueChanged<bool>?
+   - Selection change callback।
+
+8. deleteIcon → Widget?
+   - Delete action icon।
+
+9. onDeleted → VoidCallback?
+   - Delete callback।
+
+10. deleteIconColor → Color?
+    - Delete icon color।
+
+11. deleteButtonTooltipMessage → String?
+    - Delete button tooltip/semantic message।
+
+12. onPressed → VoidCallback?
+    - Chip tap action callback।
+
+13. pressElevation → double?
+    - Press state elevation; non-negative হতে হবে।
+
+14. disabledColor → Color?
+    - Disabled chip background color।
+
+15. selectedColor → Color?
+    - Selected chip background color।
+
+16. tooltip → String?
+    - Chip body tooltip।
+
+17. side → BorderSide?
+    - Outline side।
+
+18. shape → OutlinedBorder?
+    - Chip shape।
+
+19. clipBehavior → Clip
+    - Default Clip.none।
+
+20. focusNode/autofocus
+    - Keyboard focus management।
+
+21. color → WidgetStateProperty<Color?>?
+    - Widget states অনুযায়ী chip color।
+
+22. backgroundColor → Color?
+    - Unselected enabled background color।
+
+23. padding → EdgeInsetsGeometry?
+    - Chip content-এর outer padding।
+
+24. visualDensity → VisualDensity?
+    - Compact/comfortable density।
+
+25. materialTapTargetSize → MaterialTapTargetSize?
+    - Minimum interaction target sizing।
+
+26. elevation → double?
+    - Chip elevation; non-negative হতে হবে।
+
+27. shadowColor/surfaceTintColor
+    - Shadow ও Material 3 surface tint।
+
+28. iconTheme → IconThemeData?
+    - Chip-এর icon theme।
+
+29. selectedShadowColor → Color?
+    - Selected chip shadow color।
+
+30. showCheckmark → bool?
+    - Selected state-এ checkmark show করবে কি না।
+
+31. checkmarkColor → Color?
+    - Checkmark color।
+
+32. avatarBorder → ShapeBorder
+    - Selected state-এ avatar highlight shape।
+
+33. avatarBoxConstraints/deleteIconBoxConstraints
+    - Avatar/delete icon constraints।
+
+34. chipAnimationStyle → ChipAnimationStyle?
+    - Chip animation duration configuration।
+
+35. mouseCursor → MouseCursor?
+    - Pointer cursor।
+
+📌 Assertions:
+   - onPressed ও onSelected একসঙ্গে non-null দেওয়া যাবে না।
+   - pressElevation/elevation null বা non-negative হতে হবে।
+
+================================================================================
+🇧🇩 4.1 INPUTCHIP – IMPORTANT PROPERTIES AND CALLBACKS
+================================================================================
+
+📌 State:
+1. selected → bool
+2. isEnabled → bool
+3. showCheckmark → bool?
+
+📌 Content:
+4. avatar → Widget?
+5. label → Widget
+6. labelStyle → TextStyle?
+7. labelPadding → EdgeInsetsGeometry?
+
+📌 Actions:
+8. onSelected(bool selected)
+9. onPressed()
+10. onDeleted()
+
+📌 Style:
+11. color → WidgetStateProperty<Color?>?
+12. backgroundColor → Color?
+13. selectedColor → Color?
+14. disabledColor → Color?
+15. side → BorderSide?
+16. shape → OutlinedBorder?
+17. elevation → double?
+18. pressElevation → double?
+
+================================================================================
+🇧🇩 4.2 INPUTCHIP – IMPORTANT RELATED INTERFACES
+================================================================================
+
+InputChip implements:
+
+1. ChipAttributes
+   - Shared chip content/style properties।
+
+2. DeletableChipAttributes
+   - deleteIcon, onDeleted, deleteIconColor, delete tooltip।
+
+3. SelectableChipAttributes
+   - selected, onSelected।
+
+4. CheckmarkableChipAttributes
+   - showCheckmark, checkmarkColor।
+
+5. DisabledChipAttributes
+   - isEnabled, disabledColor।
+
+6. TappableChipAttributes
+   - onPressed, pressElevation।
+
+📌 InputChip-এর নিজস্ব public methods নেই; StatelessWidget হিসেবে build() করে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Chip
+   - Informational chip; delete support থাকতে পারে।
+
+2. ChoiceChip
+   - Related options থেকে single selection।
+
+3. FilterChip
+   - Filter/category selection।
+
+4. ActionChip
+   - Primary content-এর সঙ্গে related action।
+
+5. RawChip
+   - Chip family-এর low-level base widget।
+
+6. ChipAttributes
+   - Shared chip configuration interface।
+
+7. CircleAvatar
+   - Person/image/initial avatar।
+
+8. ChipThemeData
+   - Chip family theme defaults।
+
+9. Wrap
+   - Multiple chips wrap করে layout করে।
+
+10. Material
+    - Chip-এর required Material surface।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Selectable chip
+
+InputChip(
+  label: const Text('Flutter'),
+  selected: selected,
+  onSelected: (value) {
+    setState(() => selected = value);
+  },
+);
+
+📌 B. Deletable chip
+
+InputChip(
+  label: const Text('Dart'),
+  onDeleted: () {
+    setState(() => tags.remove('Dart'));
+  },
+);
+
+📌 C. Pressable chip
+
+InputChip(
+  label: const Text('Open profile'),
+  onPressed: () {},
+);
+
+📌 D. Avatar chip
+
+InputChip(
+  avatar: const CircleAvatar(child: Text('A')),
+  label: const Text('Arif'),
+  onPressed: () {},
+);
+
+📌 E. Callback constraint
+   - onPressed ও onSelected একই InputChip-এ একসঙ্গে দেওয়া যাবে না।
+   - Selectable behavior চাইলে onSelected ব্যবহার করো।
+
+📌 F. Layout
+   - Multiple InputChip-এর জন্য Wrap ব্যবহার করো।
+   - Horizontal scrolling দরকার হলে horizontal ListView ব্যবহার করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- InputChip
+- Chip
+- ChoiceChip
+- FilterChip
+- ActionChip
+- RawChip
+- ChipAttributes
+- DeletableChipAttributes
+- SelectableChipAttributes
+- CheckmarkableChipAttributes
+- DisabledChipAttributes
+- TappableChipAttributes
+- CircleAvatar
+- ChipThemeData
+- Wrap
+- Material
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and select/deselect the first chip.
+2. Add a delete callback and remove a chip from the list.
+3. Create a pressable chip with onPressed.
+4. Add CircleAvatar to the chip.
+5. Change selectedColor and backgroundColor.
+6. Add showCheckmark and checkmarkColor.
+7. Change shape and side.
+8. Display 10 chips using Wrap.
+9. Disable a chip with isEnabled false.
+10. Explain the difference between onSelected and onPressed.
 
 ================================================================================
 */
