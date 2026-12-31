@@ -1,11 +1,5 @@
 import 'package:flutter/material.dart';
 
-/*
-================================================================================
-🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
-================================================================================
-*/
-
 void main() => runApp(const TransformPracticeApp());
 
 class TransformPracticeApp extends StatelessWidget {
@@ -13,26 +7,58 @@ class TransformPracticeApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return const MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(title: const Text('Transform Practice')),
-        body: Center(
-          child: Transform.rotate(
-            angle: 0.25,
-            alignment: Alignment.center,
-            transformHitTests: true,
-            child: Container(
-              width: 180,
-              height: 100,
-              color: Colors.deepPurple,
+      home: TransformPracticePage(),
+    );
+  }
+}
+
+class TransformPracticePage extends StatefulWidget {
+  const TransformPracticePage({super.key});
+
+  @override
+  State<TransformPracticePage> createState() => _TransformPracticePageState();
+}
+
+class _TransformPracticePageState extends State<TransformPracticePage> {
+  double _angle = 0.15;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Transform Practice')),
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Transform.rotate(
+              angle: _angle,
               alignment: Alignment.center,
-              child: const Text(
-                'Transform',
-                style: TextStyle(color: Colors.white, fontSize: 20),
+              transformHitTests: true,
+              child: Container(
+                width: 180,
+                height: 100,
+                decoration: BoxDecoration(
+                  color: Colors.deepPurple,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                alignment: Alignment.center,
+                child: const Text(
+                  'Transform',
+                  style: TextStyle(color: Colors.white, fontSize: 22),
+                ),
               ),
             ),
-          ),
+            const SizedBox(height: 32),
+            Text('Angle: ${_angle.toStringAsFixed(2)} rad'),
+            Slider(
+              value: _angle,
+              min: -1.0,
+              max: 1.0,
+              onChanged: (value) => setState(() => _angle = value),
+            ),
+          ],
         ),
       ),
     );
@@ -44,45 +70,43 @@ class TransformPracticeApp extends StatelessWidget {
 🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-1. Transform একটি SingleChildRenderObjectWidget।
-2. Transform.rotate() angle radians-এ নেয়।
-3. alignment: Alignment.center child-এর center-কে rotation pivot করে।
-4. transformHitTests true থাকায় transformed position অনুযায়ী hit testing হয়।
-5. Transform child-এর layout size পরিবর্তন করে না; শুধু painting coordinate transform করে।
-6. Transform-এর general constructor-এ Matrix4 transform দিতে হয়।
+1. Transform.rotate child-এর paint output rotate করে।
+2. angle radian-এ দেওয়া হয়।
+3. alignment: Alignment.center rotation pivot নির্ধারণ করে।
+4. transformHitTests true হলে pointer hit testing transformed position অনুসরণ করে।
+5. Slider setState() দিয়ে angle পরিবর্তন করে।
+6. Transform layout constraints বা child-এর layout size বদলায় না; এটি paint transform করে।
 
 ================================================================================
 🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – TRANSFORM
 ================================================================================
 
 📌 Transform কী?
-   - Child widget-কে paint করার সময় matrix transformation apply করে।
+   - Child widget-এর paint coordinate system-এ Matrix4 transformation apply করে।
    - এটি SingleChildRenderObjectWidget।
-   - Translation, rotation, scale, flip ও 3D perspective transform করা যায়।
+   - Underlying RenderObject হলো RenderTransform।
 
 📌 Important behavior:
-   1. Transform layout-এর সময় child-এর original size রাখে।
-   2. Transform শুধুমাত্র paint coordinate বদলায়।
-   3. origin/alignment transform pivot নির্ধারণ করে।
-   4. transformHitTests default true।
-   5. transformHitTests false হলে hit testing transformed coordinate অনুসরণ করে না।
-   6. filterQuality default null; non-null হলে transformed child intermediate image-এ rasterize
-      করে filtering apply হয়।
-   7. origin ও alignment দুটোই null হলে transform child-এর top-left origin থেকে apply হয়।
-   8. Transform child-এর layout position পরিবর্তন করতে চাইলে translation নয়, অন্য layout widget
-      প্রয়োজন হতে পারে।
+   1. transform constructor-এ Matrix4 required।
+   2. Transform.rotate/scale/translate/flip convenience constructors।
+   3. Transform layout size পরিবর্তন করে না; child-এর original layout footprint থাকে।
+   4. Visual output parent-এর bounds-এর বাইরে যেতে পারে।
+   5. transformHitTests default true; transformed visual area অনুযায়ী hit test হয়।
+   6. transformHitTests false হলে hit test original/untransformed coordinate ব্যবহার করে।
+   7. origin ও alignment transform pivot নির্ধারণে ব্যবহৃত হয়।
+   8. angle সবসময় radians।
+   9. filterQuality null হলে extra image filtering set করা হয় না।
+   10. Layout size বদলাতে হলে SizedBox/ConstrainedBox/FractionallySizedBox-এর মতো layout widget ব্যবহার করো।
 
 📌 শেখার লক্ষ্য:
-   - Matrix4 transformation বোঝা।
-   - Origin ও alignment pivot বোঝা।
+   - Matrix transform ও convenience constructors বোঝা।
    - Paint transform ও layout-এর পার্থক্য বোঝা।
-   - Hit testing ও filterQuality behavior বোঝা।
+   - Pivot/origin/alignment বোঝা।
+   - Hit testing ও filter quality বুঝতে পারা।
 
 ================================================================================
 🇧🇩 4. MAIN API REFERENCE – TRANSFORM
 ================================================================================
-
-📌 General constructor:
 
 Transform({
   Key? key,
@@ -94,106 +118,123 @@ Transform({
   Widget? child,
 })
 
-1. key → Key?
-   - Widget identity নির্ধারণ করে।
-
-2. transform → Matrix4
+1. transform → Matrix4
    - Required।
-   - Child-এর paint transformation matrix।
+   - 4×4 transformation matrix।
 
-3. origin → Offset?
+2. origin → Offset?
    - Default null।
-   - Transform-এর local origin/pivot offset।
+   - Local coordinate-এ transform origin offset।
 
-4. alignment → AlignmentGeometry?
-   - Default null।
-   - Child bounds-এর relative pivot alignment।
-   - origin ও alignment দুটোই null হলে child-এর top-left origin ব্যবহৃত হয়।
+3. alignment → AlignmentGeometry?
+   - Default null; effective default center।
+   - Child bounds-এর relative pivot point।
 
-5. transformHitTests → bool
+4. transformHitTests → bool
    - Default true।
    - Hit testing transformed coordinate অনুসরণ করবে কি না।
 
-6. filterQuality → FilterQuality?
+5. filterQuality → FilterQuality?
    - Default null।
-   - Non-null হলে transformed child intermediate image-এ rasterize করে filtering apply হয়।
+   - Transformed child image sampling quality।
 
-7. child → Widget?
-   - Transform apply হওয়া child subtree।
+6. child → Widget?
+   - Transform apply হওয়া child।
 
 ================================================================================
-🇧🇩 4.1 TRANSFORM – IMPORTANT PROPERTIES
+🇧🇩 4.1 TRANSFORM – NAMED CONSTRUCTORS
+================================================================================
+
+1. Transform.rotate({
+     Key? key,
+     required double angle,
+     Offset? origin,
+     AlignmentGeometry alignment = Alignment.center,
+     bool transformHitTests = true,
+     FilterQuality? filterQuality,
+     Widget? child,
+   })
+   - Radian angle দিয়ে rotate করে।
+
+2. Transform.scale({
+     Key? key,
+     double? scale,
+     double? scaleX,
+     double? scaleY,
+     Offset? origin,
+     AlignmentGeometry alignment = Alignment.center,
+     bool transformHitTests = true,
+     FilterQuality? filterQuality,
+     Widget? child,
+   })
+   - Uniform বা X/Y axis অনুযায়ী scale করে।
+
+3. Transform.translate({
+     Key? key,
+     required Offset offset,
+     bool transformHitTests = true,
+     FilterQuality? filterQuality,
+     Widget? child,
+   })
+   - Offset অনুযায়ী translate করে।
+
+4. Transform.flip({
+     Key? key,
+     bool flipX = false,
+     bool flipY = false,
+     AlignmentGeometry? origin,
+     bool transformHitTests = true,
+     FilterQuality? filterQuality,
+     Widget? child,
+   })
+   - X/Y axis অনুযায়ী mirror/flip করে।
+
+================================================================================
+🇧🇩 4.2 TRANSFORM – IMPORTANT PROPERTIES
 ================================================================================
 
 1. transform → Matrix4
-   - Paint transformation matrix।
-
 2. origin → Offset?
-   - Local pivot offset।
-
 3. alignment → AlignmentGeometry?
-   - Child bounds-এর relative pivot।
-
 4. transformHitTests → bool
-   - Hit-test coordinate transform behavior।
-
 5. filterQuality → FilterQuality?
-   - Rasterized transformed child filtering quality।
-
 6. child → Widget?
-   - Child subtree।
 
-================================================================================
-🇧🇩 4.2 TRANSFORM – NAMED CONSTRUCTORS
-================================================================================
-
-1. Transform.rotate()
-   - Angle দিয়ে rotation matrix তৈরি করে।
-
-2. Transform.scale()
-   - Scale factor দিয়ে scale matrix তৈরি করে।
-
-3. Transform.translate()
-   - Offset দিয়ে translation matrix তৈরি করে।
-
-4. Transform.flip()
-   - X/Y axis-এ reflection/flip তৈরি করে।
-
-📌 প্রতিটি named constructor-এর detailed parameters নিজস্ব lesson file-এ আলোচনা করা হয়েছে।
+📌 Transform widget-এর নিজস্ব public methods নেই।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
 ================================================================================
 
 1. Matrix4
-   - 4×4 transformation matrix।
+   - 4×4 transform matrix।
 
-2. Transform.rotate
-   - Rotation transform।
-
-3. Transform.scale
-   - Scale transform।
-
-4. Transform.translate
-   - Translation transform।
-
-5. Transform.flip
-   - Axis reflection।
-
-6. AlignmentGeometry
+2. AlignmentGeometry
    - Transform pivot alignment।
 
-7. Offset
-   - Translation/origin vector।
+3. Offset
+   - Translation/origin coordinate।
+
+4. RenderTransform
+   - Transform widget-এর RenderObject implementation।
+
+5. RotatedBox
+   - Layout-এর অংশ হিসেবে quarter-turn rotation করে; Transform.rotate-এর মতো নয়।
+
+6. FractionalTranslation
+   - Child size-এর fraction অনুযায়ী translate করে।
+
+7. TransformLayer
+   - Compositing transform layer।
 
 8. FilterQuality
-   - Rasterized transform sampling quality।
+   - Transformed image sampling quality।
 
-9. RenderTransform
-   - Transform-এর RenderObject implementation।
+9. GestureDetector
+   - Transformed hit testing পরীক্ষা করতে ব্যবহার করা যায়।
 
-10. RotatedBox
-    - Layout-time quarter-turn rotation; Transform-এর paint-only rotation থেকে আলাদা।
+10. RepaintBoundary
+    - Repaint isolation; Transform-এর replacement নয়।
 
 ================================================================================
 🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
@@ -209,14 +250,15 @@ Transform.rotate(
 📌 B. Scale
 
 Transform.scale(
-  scale: 1.2,
+  scaleX: 1.5,
+  scaleY: 0.8,
   child: const FlutterLogo(size: 100),
 );
 
 📌 C. Translate
 
 Transform.translate(
-  offset: const Offset(20, 10),
+  offset: const Offset(30, 20),
   child: const FlutterLogo(size: 100),
 );
 
@@ -228,15 +270,20 @@ Transform.flip(
 );
 
 📌 E. Matrix transform
-   - Matrix4.identity() থেকে শুরু করে rotate/scale/translate operations apply করো।
-   - Matrix operation order বদলে output compare করো।
+
+Transform(
+  transform: Matrix4.identity()..rotateZ(0.4),
+  alignment: Alignment.center,
+  child: const FlutterLogo(size: 100),
+);
 
 📌 F. Hit testing
-   - transformHitTests true/false করে transformed child tap behavior compare করো।
+   - transformHitTests true/false করে transformed child-এ tap পরীক্ষা করো।
+   - Visual position ও hit-test position তুলনা করো।
 
-📌 G. Layout distinction
-   - Transform.translate এবং Padding/Align-এর layout effect compare করো।
-   - Transform paint position বদলায়; layout constraints/size নয়।
+📌 G. Origin and alignment
+   - origin Offset.zero দিয়ে পরীক্ষা করো।
+   - alignment center/topLeft/bottomRight করে pivot পরিবর্তন করো।
 
 ================================================================================
 🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
@@ -245,31 +292,30 @@ Transform.flip(
 - Transform
 - RenderTransform
 - Matrix4
-- Offset
 - Alignment
 - AlignmentGeometry
-- FilterQuality
-- Transform.rotate
-- Transform.scale
-- Transform.translate
-- Transform.flip
+- Offset
 - RotatedBox
-- FlutterLogo
+- FractionalTranslation
+- TransformLayer
+- FilterQuality
+- GestureDetector
+- RepaintBoundary
 
 ================================================================================
 🇧🇩 8. PRACTICE TASKS
 ================================================================================
 
-1. Run the rotation example.
-2. Change angle and pivot alignment.
-3. Add origin and compare with alignment.
-4. Toggle transformHitTests.
-5. Change filterQuality.
-6. Compare Transform and RotatedBox.
-7. Create a Matrix4 with multiple operations.
-8. Compare transform operation order.
-9. Compare Transform.translate with Padding.
-10. Build a card with combined rotation and scale.
+1. Run the example and change the angle.
+2. Compare 0, pi/2 and pi radians.
+3. Use Transform.scale with scaleX and scaleY.
+4. Translate the child by different Offset values.
+5. Flip horizontally and vertically.
+6. Change alignment and origin.
+7. Compare transformHitTests true/false.
+8. Compare Transform.rotate with RotatedBox.
+9. Use Matrix4.identity() and rotateZ().
+10. Explain why Transform does not change the child's layout size.
 
 ================================================================================
 */
