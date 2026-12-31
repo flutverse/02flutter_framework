@@ -1,155 +1,138 @@
-// File: 03.FilledButton_tonal.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const FilledButtonTonalPracticeApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class FilledButtonTonalPracticeApp extends StatelessWidget {
+  const FilledButtonTonalPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('03.FilledButton tonal Practice'),
-        backgroundColor: Colors.teal,
-        foregroundColor: Colors.white,
-      ),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
+      home: const FilledButtonTonalPracticePage(),
+    );
+  }
+}
+
+class FilledButtonTonalPracticePage extends StatefulWidget {
+  const FilledButtonTonalPracticePage({super.key});
+
+  @override
+  State<FilledButtonTonalPracticePage> createState() =>
+      _FilledButtonTonalPracticePageState();
+}
+
+class _FilledButtonTonalPracticePageState extends State<FilledButtonTonalPracticePage> {
+  String _message = 'No option selected';
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('FilledButton.tonal Practice')),
       body: Center(
-        child: FilledButton.tonal(onPressed: () => debugPrint('Button pressed'), child: const Text('Tonal')),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(_message),
+            const SizedBox(height: 16),
+            FilledButton.tonal(
+              onPressed: () => setState(() => _message = 'Tonal action selected'),
+              child: const Text('Secondary action'),
+            ),
+            const SizedBox(height: 8),
+            FilledButton.tonalIcon(
+              onPressed: () => setState(() => _message = 'Share action selected'),
+              icon: const Icon(Icons.share_outlined),
+              label: const Text('Share'),
+            ),
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: FilledButton.tonal)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 FilledButton.tonal ]
-
-📌 FilledButton.tonal-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - Material 3 tonal filled button ব্যবহার করা।
-2. প্যারামিটার ম্যাপিং:
-   - event, callback, focus, gesture, action এবং accessibility parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: FilledButton tonal)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 FilledButton tonal ]
-
-📌 FilledButton tonal-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - FilledButton tonal কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onPressed`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - FilledButton tonal-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+FilledButton.tonal ও FilledButton.tonalIcon দিয়ে কম emphasis-এর filled action
+দেখানো হয়েছে। Button tap করলে message update হয়।
 
 ================================================================================
-🇧🇩 3. FILLEDBUTTON TONAL – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-
-FilledButton tonal:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. onPressed: এই ফাইলে ব্যবহৃত named argument
-  // 6. Widget: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+1. MaterialApp teal ColorScheme ব্যবহার করে।
+2. FilledButton.tonal tonal surface ও foreground color ব্যবহার করে।
+3. FilledButton.tonalIcon icon এবং label একসঙ্গে দেখায়।
+4. onPressed user tap-এর callback।
+5. setState() selected action message update করে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – FILLEDBUTTON.TONAL
 ================================================================================
-
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
-
-================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-
-📌 A. Basic use
-   - `FilledButton tonal`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
-
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, onPressed` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
-
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
-
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
-
-📌 G. Important Related Widgets / APIs:
-   - FilledButton tonal, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
-
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে FilledButton tonal-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+- FilledButton.tonal হলো FilledButton-এর tonal variant।
+- এটি FilledButton-এর চেয়ে সাধারণত কম visual emphasis দেয়।
+- Secondary action বা related action-এর জন্য ব্যবহার করা যায়।
+- এটি আলাদা widget class নয়; FilledButton-এর named constructor।
+- ColorScheme-এর secondaryContainer/onSecondaryContainer tonal color roles
+  default appearance নির্ধারণে ব্যবহৃত হয়।
 
 ================================================================================
+🇧🇩 4. MAIN API REFERENCE
+================================================================================
+FilledButton.tonal({Key? key, required VoidCallback? onPressed,
+  VoidCallback? onLongPress, ValueChanged<bool>? onHover,
+  ValueChanged<bool>? onFocusChange, ButtonStyle? style,
+  FocusNode? focusNode, bool autofocus = false,
+  Clip clipBehavior = Clip.none, WidgetStatesController? statesController,
+  required Widget? child})
+
+- onPressed: VoidCallback?; tap callback।
+- onLongPress: VoidCallback?; long-press callback।
+- style: ButtonStyle?; visual configuration।
+- focusNode/autofocus: keyboard focus।
+- statesController: button states controller।
+- child: button content।
+
+FilledButton.tonalIcon({required Widget icon, required Widget label, ...})
+- icon: icon widget।
+- label: text/content widget।
+- iconAlignment: icon position relative to label।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+- FilledButton: standard filled action।
+- FilledButton.icon: filled action with icon।
+- FilledButtonThemeData: app-wide filled button style।
+- ButtonStyle: state-based style object।
+- ColorScheme: tonal container/foreground roles।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+- FilledButton ও FilledButton.tonal পাশাপাশি দেখুন।
+- styleFrom() দিয়ে tonal button padding পরিবর্তন করুন।
+- Disabled state পরীক্ষা করুন।
+- Tonal icon button-এর iconAlignment পরিবর্তন করুন।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+- FilledButton
+- ButtonStyle
+- FilledButtonThemeData
+- ColorScheme
+- WidgetStateProperty
+- FocusNode
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+1. Cancel action-এর জন্য FilledButton.tonal তৈরি করুন।
+2. FilledButton ও FilledButton.tonal-এর visual hierarchy তুলনা করুন।
+3. একটি icon ও label-সহ tonal button তৈরি করুন।
+4. Disabled state-এর style customize করুন।
 */
