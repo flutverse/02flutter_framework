@@ -24,6 +24,7 @@ class _RouterDeepLinksLessonAppState extends State<RouterDeepLinksLessonApp> {
   @override
   Widget build(BuildContext context) => MaterialApp.router(
         debugShowCheckedModeBanner: false,
+        theme: ThemeData(colorSchemeSeed: Colors.teal),
         routeInformationParser: _parser,
         routerDelegate: _delegate,
       );
