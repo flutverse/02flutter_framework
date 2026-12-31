@@ -19,6 +19,7 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       home: Scaffold(
         appBar: AppBar(title: const Text('Switch.adaptive')),
         body: Center(
