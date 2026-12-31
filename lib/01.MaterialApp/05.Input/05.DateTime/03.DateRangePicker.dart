@@ -248,8 +248,8 @@ Future<DateTimeRange<DateTime>?> showDateRangePicker({
 
 typedef SelectableDayForRangePredicate = bool Function(
   DateTime day,
-  DateTime start,
-  DateTime end,
+  DateTime? selectedStartDay,
+  DateTime? selectedEndDay,
 );
 
 1. day → DateTime
