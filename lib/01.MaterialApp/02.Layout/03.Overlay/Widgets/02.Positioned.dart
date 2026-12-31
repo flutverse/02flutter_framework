@@ -23,12 +23,12 @@ class PositionedPracticeApp extends StatelessWidget {
               Container(
                 width: 240,
                 height: 180,
-                color: Colors.deepPurple.shade100,
+                color: Colors.teal.shade100,
               ),
               const Positioned(
                 top: 16,
                 right: 16,
-                child: Icon(Icons.star, color: Colors.orange, size: 36),
+                child: Icon(Icons.star, color: Colors.teal, size: 36),
               ),
               const Positioned(
                 left: 16,
@@ -230,7 +230,7 @@ Positioned({
 Positioned(
   top: 16,
   left: 16,
-  child: Container(width: 50, height: 50, color: Colors.red),
+  child: Container(width: 50, height: 50, color: Colors.teal),
 );
 
 📌 B. Position bottom-right
@@ -255,7 +255,7 @@ Positioned.fill(
 
 Positioned.fromRect(
   rect: const Rect.fromLTWH(20, 20, 100, 80),
-  child: Container(color: Colors.orange),
+  child: Container(color: Colors.teal),
 );
 
 📌 E. Use RelativeRect
