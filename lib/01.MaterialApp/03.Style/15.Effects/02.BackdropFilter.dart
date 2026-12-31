@@ -1,196 +1,318 @@
-// File: 02.BackdropFilter.dart
-import 'dart:ui';
+import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const BackdropFilterPracticeApp());
+
+class BackdropFilterPracticeApp extends StatelessWidget {
+  const BackdropFilterPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('02.BackdropFilter Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: BackdropFilter(
-          // 🏷️ filter: backdrop-এ প্রয়োগ করার ImageFilter
-          // 🔹 Default: required
-          // 📋 All Options: ImageFilter.blur, ImageFilter.dilate, ImageFilter.erode, ImageFilter.matrix
-          filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
-
-          // 🏷️ blendMode: filter result-এর blend mode
-          // 🔹 Default: BlendMode.srcOver
-          // 📋 All Options: BlendMode values
-          blendMode: BlendMode.srcOver,
-
-          // 🏷️ enabled: filter সক্রিয় কিনা
-          // 🔹 Default: true
-          // 📋 All Options: true / false
-          enabled: true,
-
-          child: Container(
-            width: 240,
-            height: 140,
-            color: Colors.white24,
-            child: const Center(child: Text("Blur effect")),
-          ),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('BackdropFilter Practice')),
+        body: Stack(
+          fit: StackFit.expand,
+          children: [
+            const DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [Colors.deepPurple, Colors.orange, Colors.teal],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+              ),
+            ),
+            const Center(
+              child: Icon(Icons.flutter_dash, size: 220, color: Colors.white54),
+            ),
+            Center(
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(20),
+                child: BackdropFilter(
+                  filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+                  child: Container(
+                    width: 280,
+                    height: 160,
+                    color: Colors.white24,
+                    alignment: Alignment.center,
+                    child: const Text(
+                      'Frosted Glass',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 26,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: BackdropFilter)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 BackdropFilter ]
-
-📌 BackdropFilter-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - background image filter ও blur effect প্রয়োগ করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4)
-   - blendMode: BlendMode.srcOver
-   - enabled: true
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: BackdropFilter)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 BackdropFilter ]
-
-📌 BackdropFilter-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - BackdropFilter কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `dart`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `filter`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Default`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Options`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `sigmaX`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `sigmaY`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `blendMode`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `enabled`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - BackdropFilter-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. Stack প্রথমে gradient background ও Flutter icon paint করে।
+2. ClipRRect BackdropFilter-এর affected area rounded rectangle-এ সীমাবদ্ধ করে।
+3. ImageFilter.blur() existing painted backdrop blur করে।
+4. BackdropFilter child Container filtered backdrop-এর উপর paint করে।
+5. Container-এর translucent color frosted-glass appearance তৈরি করে।
+6. filter parameter-এ ImageFilter দেওয়া হয়েছে।
+7. BackdropFilter child নিজেকে blur করে না; এর পেছনে আগে paint হওয়া content filter করে।
 
 ================================================================================
-🇧🇩 3. BACKDROPFILTER – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – BACKDROPFILTER
 ================================================================================
 
-BackdropFilter:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. dart: এই ফাইলে ব্যবহৃত named argument
-  // 3. package: এই ফাইলে ব্যবহৃত named argument
-  // 4. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 6. filter: এই ফাইলে ব্যবহৃত named argument
-  // 7. Default: এই ফাইলে ব্যবহৃত named argument
-  // 8. Options: এই ফাইলে ব্যবহৃত named argument
-  // 9. sigmaX: এই ফাইলে ব্যবহৃত named argument
-  // 10. sigmaY: এই ফাইলে ব্যবহৃত named argument
-  // 11. blendMode: এই ফাইলে ব্যবহৃত named argument
-  // 12. enabled: এই ফাইলে ব্যবহৃত named argument
-  // 13. width: এই ফাইলে ব্যবহৃত named argument
-  // 14. height: এই ফাইলে ব্যবহৃত named argument
+📌 BackdropFilter কী?
+   - Widget-এর আগে paint হওয়া content-এর উপর ImageFilter apply করে, তারপর child paint করে।
+   - এটি SingleChildRenderObjectWidget।
+   - Underlying RenderObject হলো RenderBackdropFilter।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Important behavior:
+   1. filter অথবা filterConfig—ঠিক একটি দিতে হবে।
+   2. enabled default true।
+   3. blendMode default BlendMode.srcOver।
+   4. child optional।
+   5. backdropGroupKey optional; multiple filters-এর backdrop capture share করতে পারে।
+   6. BackdropFilter.grouped nearest BackdropGroup-এর সঙ্গে automatically group হয়।
+   7. Filter পুরো available backdrop area-তে apply হয়; ancestor clip না থাকলে পুরো screen area
+      affect হতে পারে।
+   8. ClipRect/ClipRRect দিয়ে filter area সীমাবদ্ধ করো।
+   9. Backdrop blur expensive হতে পারে।
+   10. শুধু child blur করতে হলে ImageFiltered সাধারণত সহজ ও বেশি efficient।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
-================================================================================
+📌 Common use cases:
+   - Frosted glass card/dialog।
+   - Blurred background panel।
+   - Backdrop tint/filter।
+   - Shared blur regions in scrolling lists।
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - Backdrop ও child filtering-এর পার্থক্য বোঝা।
+   - Clip widget দিয়ে filter bounds সীমাবদ্ধ করা।
+   - ImageFilter ও blendMode ব্যবহার করা।
+   - BackdropGroup দিয়ে shared capture বোঝা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – BACKDROPFILTER
 ================================================================================
 
-📌 A. Basic use
-   - `BackdropFilter`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Constructor:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, dart, package, backgroundColor, foregroundColor` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+BackdropFilter({
+  Key? key,
+  ImageFilter? filter,
+  ImageFilterConfig? filterConfig,
+  Widget? child,
+  BlendMode blendMode = BlendMode.srcOver,
+  bool enabled = true,
+  BackdropKey? backdropGroupKey,
+})
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+📌 Exactly one of filter or filterConfig দিতে হবে; দুটো একসঙ্গে বা দুটোই null হলে
+   assertion error হয়।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+1. key → Key?
+   - Widget identity নির্ধারণ করে।
 
-📌 G. Important Related Widgets / APIs:
-   - BackdropFilter, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+2. filter → ImageFilter?
+   - Default null।
+   - Existing painted backdrop-এ apply হওয়া image filter।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে BackdropFilter-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+3. filterConfig → ImageFilterConfig?
+   - Default null।
+   - Filter configuration object; filter-এর বিকল্প।
+   - filter-এর সঙ্গে একসঙ্গে দেওয়া যাবে না।
+
+4. child → Widget?
+   - Default null।
+   - Filtered backdrop-এর উপর paint হওয়া child।
+
+5. blendMode → BlendMode
+   - Default BlendMode.srcOver।
+   - Filtered backdrop কীভাবে background surface-এর সঙ্গে blend হবে তা নির্ধারণ করে।
+
+6. enabled → bool
+   - Default true।
+   - false হলে backdrop filter operation apply হয় না।
+
+7. backdropGroupKey → BackdropKey?
+   - Default null।
+   - Shared backdrop capture identify করে।
+
+================================================================================
+🇧🇩 4.1 BACKDROPFILTER.GROUPED
+================================================================================
+
+BackdropFilter.grouped({
+  Key? key,
+  ImageFilter? filter,
+  ImageFilterConfig? filterConfig,
+  Widget? child,
+  BlendMode blendMode = BlendMode.srcOver,
+  bool enabled = true,
+})
+
+📌 কাজ:
+   - Nearest BackdropGroup ancestor-এর shared backdrop ব্যবহার করে।
+   - backdropGroupKey parameter নেয় না; group থেকে key resolve করে।
+   - Exactly one of filter/filterConfig দিতে হয়।
+
+================================================================================
+🇧🇩 4.2 BACKDROPGROUP AND BACKDROPKEY
+================================================================================
+
+1. BackdropGroup({
+     Key? key,
+     required Widget child,
+     BackdropKey? backdropKey,
+   })
+   - Grouped BackdropFilter widgets-এর জন্য shared backdrop establish করে।
+
+2. BackdropKey()
+   - Backdrop capture uniquely identify করে।
+
+📌 Multiple filters একই BackdropKey share করলে engine backdrop capture reuse করতে পারে।
+📌 Overlapping filter regions একই key share করলে visual result unexpected হতে পারে।
+📌 Shared filters-এর filter configuration equivalent হওয়া উচিত।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. ImageFilter
+   - Blur, dilate, erode, matrix ও composed image filters তৈরি করে।
+
+2. ImageFilterConfig
+   - BackdropFilter-এর alternative filter configuration।
+
+3. ImageFiltered
+   - নিজের child-এর output filter করে।
+
+4. BackdropGroup
+   - Shared backdrop establish করে।
+
+5. BackdropKey
+   - Backdrop capture identify করে।
+
+6. ClipRect
+   - Rectangular filter bounds নির্ধারণ করে।
+
+7. ClipRRect
+   - Rounded rectangle filter bounds নির্ধারণ করে।
+
+8. BlendMode
+   - Filtered backdrop ও background surface blend করে।
+
+9. RenderBackdropFilter
+   - BackdropFilter-এর RenderObject implementation।
+
+10. SceneBuilder
+    - Lower-level scene backdrop filter API।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Disable filter
+
+BackdropFilter(
+  filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+  enabled: false,
+  child: const SizedBox.expand(),
+);
+
+📌 B. Clip the filter region
+
+ClipRect(
+  child: BackdropFilter(
+    filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+    child: const SizedBox(width: 240, height: 120),
+  ),
+);
+
+📌 C. Use ImageFiltered for child blur
+
+ImageFiltered(
+  imageFilter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
+  child: const FlutterLogo(size: 120),
+);
+
+📌 D. Grouped filters
+
+BackdropGroup(
+  child: Column(
+    children: [
+      ClipRect(
+        child: BackdropFilter.grouped(
+          filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+          child: const SizedBox(height: 100),
+        ),
+      ),
+      ClipRect(
+        child: BackdropFilter.grouped(
+          filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+          child: const SizedBox(height: 100),
+        ),
+      ),
+    ],
+  ),
+);
+
+📌 E. Performance
+   - BackdropFilter area clip করো।
+   - Child-only blur-এর জন্য ImageFiltered consider করো।
+   - Shared filters-এর জন্য BackdropGroup consider করো।
+   - Overlapping filters-এর BackdropKey আলাদা রাখো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- BackdropFilter
+- RenderBackdropFilter
+- BackdropFilter.grouped
+- BackdropGroup
+- BackdropKey
+- ImageFilter
+- ImageFilterConfig
+- ImageFiltered
+- ClipRect
+- ClipRRect
+- BlendMode
+- SceneBuilder
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the frosted glass example.
+2. Change sigmaX and sigmaY.
+3. Remove ClipRRect and observe affected filter area.
+4. Compare BlendMode.srcOver with BlendMode.src.
+5. Toggle enabled true/false.
+6. Replace BackdropFilter with ImageFiltered and compare.
+7. Add two BackdropFilter.grouped widgets inside BackdropGroup.
+8. Try separate BackdropKey values.
+9. Observe performance with large blur regions.
+10. Build a frosted-glass card with rounded corners.
 
 ================================================================================
 */
