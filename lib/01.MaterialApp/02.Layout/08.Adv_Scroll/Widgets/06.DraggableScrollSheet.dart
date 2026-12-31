@@ -258,6 +258,9 @@ typedef ScrollableWidgetBuilder =
 
 DraggableScrollableController()
 
+📌 Controller একটি সময়ে একটি DraggableScrollableSheet control করতে পারে। আগের sheet
+   dispose হলে controller নতুন sheet-এ reuse করা যায়।
+
 📌 Properties:
 
 1. isAttached → bool
@@ -295,7 +298,13 @@ DraggableScrollableController()
 5. removeListener(VoidCallback listener) → void
    - Listener remove করে।
 
-6. dispose() → void
+6. sizeToPixels(double size) → double
+   - Fractional size-কে logical pixels-এ convert করে।
+
+7. pixelsToSize(double pixels) → double
+   - Logical pixels-কে fractional size-এ convert করে।
+
+8. dispose() → void
    - Controller resource release করে।
 
 ================================================================================
@@ -335,6 +344,7 @@ DraggableScrollableController()
 
 3. DraggableScrollableActuator
    - Descendant sheet reset করার notification পাঠাতে পারে।
+   - DraggableScrollableActuator.reset(context) → bool দিয়ে descendant sheet reset request পাঠায়।
 
 4. ScrollController
    - Builder-provided inner scrollable controller।
