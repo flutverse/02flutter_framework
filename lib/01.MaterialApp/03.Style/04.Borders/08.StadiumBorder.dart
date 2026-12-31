@@ -126,7 +126,7 @@ const StadiumBorder({
    - Border outline-এর color ও width; inherited from OutlinedBorder।
 
 2. dimensions → EdgeInsetsGeometry
-   - Border width-এর inset information; inherited from ShapeBorder।
+   - BorderSide.strokeInset অনুযায়ী inset; inherited from OutlinedBorder।
 
 3. preferPaintInterior → bool
    - ShapeBorder interior painting support করে কি না।
