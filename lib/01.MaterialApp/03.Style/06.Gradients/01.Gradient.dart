@@ -22,8 +22,8 @@ class GradientPracticeApp extends StatelessWidget {
           child: Container(
             width: 280,
             height: 180,
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
                 colors: [
                   Colors.teal.shade200,
                   Colors.teal,
