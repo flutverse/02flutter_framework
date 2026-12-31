@@ -40,7 +40,7 @@ class _TransformPracticePageState extends State<TransformPracticePage> {
                 width: 180,
                 height: 100,
                 decoration: BoxDecoration(
-                  color: Colors.deepPurple,
+                  color: Colors.teal,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 alignment: Alignment.center,
