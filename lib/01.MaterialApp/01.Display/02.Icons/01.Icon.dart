@@ -297,7 +297,7 @@ const Row(
 const Icon(
   Icons.star,
   size: 60,
-  color: Colors.amber,
+  color: Colors.teal,
   shadows: [
     Shadow(
       color: Colors.black38,
