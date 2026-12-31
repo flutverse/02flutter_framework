@@ -42,7 +42,25 @@ class IconPracticeApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Icon)
+🇧🇩 2. CODE BREAKDOWN
+================================================================================
+
+1. MaterialApp অ্যাপের root widget হিসেবে কাজ করছে।
+2. Scaffold একটি Material page structure তৈরি করছে।
+3. Center Icon widget-টিকে উপলব্ধ জায়গার কেন্দ্রে রাখছে।
+4. Icon-এর positional argument হিসেবে Icons.home দেওয়া হয়েছে; এটি IconData।
+5. size এবং color দিয়ে icon-এর আকার ও রং নির্ধারণ করা হয়েছে।
+6. semanticLabel screen reader-এর জন্য icon-এর অর্থ বর্ণনা করে।
+7. textDirection icon glyph-এর দিক নির্ধারণে ব্যবহৃত হয়।
+8. shadows icon-এর চারপাশে shadow effect যোগ করে।
+
+================================================================================
+*/
+
+
+/*
+================================================================================
+🇧🇩 3. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Icon)
 ================================================================================
 
 📌 উইজেটটির অবস্থান (Widget Hierarchy):
@@ -102,7 +120,7 @@ class IconPracticeApp extends StatelessWidget {
    - Variable icon font-এর supported axes বোঝা।
 
 ================================================================================
-🇧🇩 3. ICON – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4. MAIN API REFERENCE – ICON
 ================================================================================
 
 Icon(
@@ -177,7 +195,7 @@ Icon(
 
 
 ================================================================================
-🇧🇩 4. ICONTHEMEDATA – ALL MAIN PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4.1 ICONTHEMEDATA – RELEVANT API
 ================================================================================
 
 IconThemeData(
@@ -230,7 +248,21 @@ IconThemeData(
 
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+/*
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. IconData — icon glyph-এর পরিচয় ও font mapping ধারণ করে; যেমন Icons.home।
+2. IconTheme — descendant Icon widget-গুলোর জন্য default icon style দেয়।
+3. IconThemeData — IconTheme-এর style values ধারণ করে।
+4. IconButton — Icon-কে interactive button হিসেবে ব্যবহার করতে দেয়।
+5. ImageIcon — ImageProvider থেকে icon-এর মতো image প্রদর্শন করে।
+
+================================================================================
+*/
+
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
 
 📌 A. Basic Icon
@@ -297,19 +329,41 @@ IconTheme(
   ),
 );
 
-📌 G. Important Related Widgets:
-   - Icon
-   - IconTheme
-   - IconButton
-   - ImageIcon
 
-📌 H. Practice Tasks:
-   1. Display 10 different Material Icons.
-   2. Change Icon size and color.
-   3. Apply Icon shadows.
-   4. Use different IconData values.
-   5. Apply IconTheme to multiple Icons.
-   6. Add semanticLabel to an Icon.
 
 ================================================================================
+/*
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Icon
+- IconData
+- IconTheme
+- IconThemeData
+- IconButton
+- ImageIcon
+- Shadow
+- TextDirection
+- BlendMode
+
+================================================================================
+*/
+
+/*
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Display 10 different Material Icons.
+2. Change Icon size and color.
+3. Apply Icon shadows.
+4. Use different IconData values.
+5. Apply IconTheme to multiple Icons.
+6. Add semanticLabel to an Icon.
+7. Test variable icon font properties such as fill, weight and grade where
+   the selected icon font supports them.
+
+================================================================================
+*/
 */
