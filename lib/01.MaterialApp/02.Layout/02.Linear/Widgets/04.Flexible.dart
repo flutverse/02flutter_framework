@@ -100,7 +100,7 @@ class FlexiblePracticeApp extends StatelessWidget {
    1. Flexible অবশ্যই Row, Column বা Flex-এর child হতে হবে।
    2. Flexible-কে সাধারণত Flex-এর direct child হিসেবে রাখো; মাঝখানে অন্য
       RenderObjectWidget দিলে ParentData error হতে পারে।
-   3. flex অবশ্যই positive integer হতে হবে।
+   3. flex > 0 হলে child flex অনুযায়ী remaining space পায়। flex = 0 হলে child inflexible হিসেবে নিজের size নেয়।
    4. fit-এর default FlexFit.loose।
    5. Unbounded main-axis-এ non-zero flex ব্যবহার করলে layout rules মানতে হবে;
       mainAxisSize.max বা tight fit unbounded layout-এ assertion তৈরি করতে পারে।
@@ -134,7 +134,7 @@ Flexible({
    - Type: int
    - Default: 1
    - Remaining main-axis space-এর কত অংশ child পাবে তা নির্ধারণ করে।
-   - Positive integer হতে হবে।
+   - flex > 0 হলে remaining space ভাগ করে; flex = 0 হলে child inflexible হিসেবে নিজের size নেয়।
 
 3. fit
    - Type: FlexFit
