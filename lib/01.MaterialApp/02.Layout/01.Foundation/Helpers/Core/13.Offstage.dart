@@ -43,7 +43,7 @@ class _OffstagePageState extends State<OffstagePage> {
               child: Container(
                 width: 180,
                 height: 80,
-                color: Colors.deepPurple.shade100,
+                color: Colors.teal.shade100,
                 alignment: Alignment.center,
                 child: const Text('Offstage child'),
               ),
