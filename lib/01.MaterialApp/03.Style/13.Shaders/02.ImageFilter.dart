@@ -173,6 +173,10 @@ class ImageFilterPracticeApp extends StatelessWidget {
      }
    )
    - FragmentShader থেকে image filter তৈরি করে।
+   - শুধু Impeller backend-এ supported; অন্য backend-এ UnsupportedError হতে পারে।
+
+7. ImageFilter.isShaderFilterSupported → bool (static getter)
+   - Current rendering backend ImageFilter.shader support করে কি না জানায়।
 
 📌 Example matrix:
 
