@@ -28,9 +28,9 @@ class SweepGradientPracticeApp extends StatelessWidget {
               shape: BoxShape.circle,
               gradient: SweepGradient(
                 colors: [
-                  Colors.teal.shade200,
-                  Colors.teal.shade500,
-                  Colors.teal.shade800,
+                  Color(0xFF80CBC4),
+                  Color(0xFF009688),
+                  Color(0xFF00695C),
                   Colors.teal.shade200,
                 ],
                 stops: [0.0, 0.33, 0.66, 1.0],
@@ -174,8 +174,9 @@ const SweepGradient({
 1. createShader(Rect rect, {TextDirection? textDirection}) → Shader
    - নির্দিষ্ট Rect-এর জন্য sweep Shader তৈরি করে।
 
-2. fromColor(Color color) → SweepGradient
-   - সব gradient colors একই color দিয়ে replace করে।
+2. fromColor(Color color) → Gradient
+   - Gradient-এর সব colors একই color দিয়ে replace করে।
+   - Base class implementation একটি LinearGradient return করে; return type হলো Gradient।
 
 3. scale(double factor) → SweepGradient
    - Gradient colors-এর alpha scale করে।
@@ -191,10 +192,10 @@ const SweepGradient({
    - দুইটি SweepGradient-এর মধ্যে interpolation করে।
 
 6. lerpFrom(Gradient? a, double t) → Gradient?
-   - অন্য Gradient থেকে current SweepGradient-এ interpolate করে।
+   - Protected override hook; অন্য Gradient থেকে current SweepGradient-এ interpolate করতে ব্যবহৃত হয়।
 
 7. lerpTo(Gradient? b, double t) → Gradient?
-   - Current SweepGradient থেকে অন্য Gradient-এ interpolate করে।
+   - Protected override hook; current SweepGradient থেকে অন্য Gradient-এ interpolate করতে ব্যবহৃত হয়।
 
 ================================================================================
 🇧🇩 4.3 SWEEPGRADIENT – ANGLE AND TILEMODE
