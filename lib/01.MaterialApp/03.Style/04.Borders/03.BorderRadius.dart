@@ -1,224 +1,311 @@
-// File: 03.BorderRadius.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const BorderRadiusPracticeApp());
+
+class BorderRadiusPracticeApp extends StatelessWidget {
+  const BorderRadiusPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('03.BorderRadius Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Container(
-          width: 240,
-          height: 140,
-          decoration: BoxDecoration(
-            color: Colors.deepPurple.shade50,
-            border: Border.all(color: Colors.deepPurple, width: 3),
-            borderRadius: BorderRadius.circular(24),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('BorderRadius Practice')),
+        body: Center(
+          child: Container(
+            width: 260,
+            height: 160,
+            decoration: BoxDecoration(
+              color: Colors.deepPurple.shade50,
+              border: Border.all(color: Colors.deepPurple, width: 3),
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(32),
+                topRight: Radius.circular(8),
+                bottomLeft: Radius.circular(8),
+                bottomRight: Radius.circular(32),
+              ),
+            ),
+            child: const Center(child: Text('BorderRadius')),
           ),
-          child: const Center(child: Text("Border")),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 Section 2: লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget Focused Explanation)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Container ]
-
-📌 BorderRadius-এর মূল কাজ ও ভূমিকা (Purpose of BorderRadius):
-1. উদ্দেশ্য (Purpose):
-   - বক্সের কোণার ব dedicated (corner rounding)।
-   - BorderRadius.circular, BorderRadius.only, BorderRadius.all, BorderRadius.zero এর মাধ্যমে কোণ ব dedicated করা।
-
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - radius: বর্ডার রেডিয়াস (double, radius size)।
-   - topLeft, topRight, bottomLeft, bottomRight: প্রতিটি কোণের জন্য আলাদা radius (BorderRadius.only)।
-================================================================================
-*/
-
-/*
-================================================================================
-Section 3: BorderRadius – ALL PROPERTIES WITH DEFAULT VALUES
-================================================================================
-- r: double = 0.0  (values: any positive double)
-- topLeft: double = 0.0  (values: any positive double)
-- topRight: double = 0.0  (values: any positive double)
-- bottomLeft: double = 0.0  (values: any positive double)
-- bottomRight: double = 0.0  (values: any positive double)
-- const.zero: BorderRadius = BorderRadius.zero  (values: all corners 0)
-- const.all: BorderRadius = BorderRadius.all(16.0)  (values: all corners same radius)
-================================================================================
-*/
-
-/*
-================================================================================
-Section 4: BorderSide – ALL MAIN PROPERTIES WITH DEFAULT VALUES
-================================================================================
-- color: Color? = null  (values: any Color or null)
-- width: double? = null  (values: any double or null)
-- style: BorderStyle? = null  (values: BorderStyle.solid, .dashed, .dotted, .double, .inset, .outset, .ridge, .groove, .doubleDashed)
-================================================================================
-*/
-
-/*
-================================================================================
-Section 5: EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-🔗 Related Widgets: BorderRadius, Border, Container, BoxDecoration, CircleBorder, StadiumBorder, BeveledRectBorder, ContinuousRectBorder
-📝 Practice Tasks:
-1. BorderRadius.circular(20.0) দিয়ে বক্সের কোণ ব dedicated করুন।
-2. BorderRadius.only(topLeft: 10.0, bottomRight: 20.0) ব্যবহার করে প্রতিটি কোণ আলাদা করুন।
-3. BorderRadius.all(16.0) ব্যবহার করুন যাতে সমস্ত কোণ একইradius থাকে।
-💡 Snippet:
-```dart
-BoxDecoration(
-  borderRadius: BorderRadius.circular(24.0),
-  border: Border.all(color: Colors.blue, width: 2.0),
-)
-```
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: BorderRadius)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 BorderRadius ]
-
-📌 BorderRadius-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - BorderRadius কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `decoration`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `border`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `borderRadius`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `radius`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `bottomRight`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - BorderRadius-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. BorderRadius হলো চারটি visual corner-এর Radius configuration।
+2. BorderRadius.only() প্রতিটি corner-এর radius আলাদাভাবে নির্ধারণ করে।
+3. Radius.circular(32) circular corner radius তৈরি করে।
+4. BoxDecoration.borderRadius rectangular box-এর corner round করে।
+5. BorderRadius visual left/right corner ব্যবহার করে; TextDirection অনুযায়ী নিজে বদলায় না।
 
 ================================================================================
-🇧🇩 3. BORDERRADIUS – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – BORDERRADIUS
 ================================================================================
 
-BorderRadius:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. width: এই ফাইলে ব্যবহৃত named argument
-  // 6. height: এই ফাইলে ব্যবহৃত named argument
-  // 7. decoration: এই ফাইলে ব্যবহৃত named argument
-  // 8. color: এই ফাইলে ব্যবহৃত named argument
-  // 9. border: এই ফাইলে ব্যবহৃত named argument
-  // 10. borderRadius: এই ফাইলে ব্যবহৃত named argument
-  // 11. radius: এই ফাইলে ব্যবহৃত named argument
-  // 12. bottomRight: এই ফাইলে ব্যবহৃত named argument
-  // 13. r: এই ফাইলে ব্যবহৃত named argument
-  // 14. values: এই ফাইলে ব্যবহৃত named argument
+📌 BorderRadius কী?
+   - Rectangle-এর topLeft, topRight, bottomLeft ও bottomRight corner-এর radius নির্ধারণ করে।
+   - এটি Widget নয়; BorderRadiusGeometry-এর concrete implementation।
+   - BoxDecoration, ClipRRect, ShapeBorder ও অন্যান্য painting/layout API-তে ব্যবহৃত হয়।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Radius বনাম BorderRadius:
+   - Radius: একটি corner-এর horizontal/vertical radius describe করে।
+   - BorderRadius: চারটি corner-এর Radius একসঙ্গে রাখে।
+   - BorderRadius.circular(double) চার corner-এ একই circular radius দেয়।
+   - BorderRadius.only() প্রতিটি corner আলাদাভাবে configure করে।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – BOXDECORATION
-================================================================================
+📌 Important:
+   1. BorderRadius-এর corner properties-এর type Radius, double নয়।
+   2. Radius.circular(x) circular radius তৈরি করে।
+   3. Radius.elliptical(x, y) elliptical radius তৈরি করে।
+   4. BorderRadius visual left/right corners ব্যবহার করে; RTL-এ পরিবর্তন হয় না।
+   5. Direction-aware corners দরকার হলে BorderRadiusDirectional ব্যবহার করো।
+   6. BorderRadius শুধু shape describe করে; child automatically clip করে না।
+   7. ClipRRect/ClipPath ব্যবহার করে child clipping করতে হয়।
 
-BoxDecoration:
-  // এই ফাইলে শনাক্ত companion/configuration type: BoxDecoration
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - Uniform ও per-corner radius তৈরি করা।
+   - Circular ও elliptical Radius ব্যবহার করা।
+   - BorderRadius ও BorderRadiusDirectional-এর পার্থক্য বোঝা।
+   - RRect তৈরি ও interpolation করা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – BORDERRADIUS
 ================================================================================
 
-📌 A. Basic use
-   - `BorderRadius`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 A. BorderRadius.all()
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, width` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+const BorderRadius.all(Radius radius)
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+   - চারটি corner-এ একই Radius প্রয়োগ করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+📌 B. BorderRadius.circular()
 
-📌 G. Important Related Widgets / APIs:
-   - BorderRadius, BoxDecoration, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+BorderRadius.circular(double radius)
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে BorderRadius-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+   - চারটি corner-এ একই circular radius প্রয়োগ করে।
+   - const BorderRadius.all(Radius.circular(value)) বিকল্প।
+
+📌 C. BorderRadius.only()
+
+const BorderRadius.only({
+  Radius topLeft = Radius.zero,
+  Radius topRight = Radius.zero,
+  Radius bottomLeft = Radius.zero,
+  Radius bottomRight = Radius.zero,
+})
+
+   - নির্দিষ্ট corner-এর radius configure করে।
+   - অন্য corner-এর default Radius.zero।
+
+📌 D. BorderRadius.horizontal()
+
+const BorderRadius.horizontal({
+  Radius left = Radius.zero,
+  Radius right = Radius.zero,
+})
+
+   - left value topLeft ও bottomLeft-এ প্রয়োগ করে।
+   - right value topRight ও bottomRight-এ প্রয়োগ করে।
+
+📌 E. BorderRadius.vertical()
+
+const BorderRadius.vertical({
+  Radius top = Radius.zero,
+  Radius bottom = Radius.zero,
+})
+
+   - top value topLeft ও topRight-এ প্রয়োগ করে।
+   - bottom value bottomLeft ও bottomRight-এ প্রয়োগ করে।
+
+================================================================================
+🇧🇩 4.1 BORDERRADIUS – PROPERTIES
+================================================================================
+
+1. topLeft → Radius
+   - Top-left corner radius।
+
+2. topRight → Radius
+   - Top-right corner radius।
+
+3. bottomLeft → Radius
+   - Bottom-left corner radius।
+
+4. bottomRight → Radius
+   - Bottom-right corner radius।
+
+5. BorderRadius.zero → BorderRadius
+   - সব corner-এর radius zero।
+
+================================================================================
+🇧🇩 4.2 BORDERRADIUS – METHODS AND OPERATORS
+================================================================================
+
+1. copyWith({
+     Radius? topLeft,
+     Radius? topRight,
+     Radius? bottomLeft,
+     Radius? bottomRight,
+   }) → BorderRadius
+   - নির্দিষ্ট corner replace করে নতুন BorderRadius তৈরি করে।
+
+2. resolve(TextDirection? direction) → BorderRadius
+   - Direction-dependent BorderRadiusGeometry-কে physical corner-এ resolve করে।
+   - BorderRadius নিজে direction-dependent নয়।
+
+3. toRRect(Rect rect) → RRect
+   - নির্দিষ্ট Rect-এর জন্য rounded rectangle তৈরি করে।
+
+4. toRSuperellipse(Rect rect) → RSuperellipse
+   - নির্দিষ্ট Rect-এর জন্য rounded superellipse তৈরি করে।
+
+5. add(BorderRadiusGeometry other) → BorderRadiusGeometry
+   - অন্য radius geometry-এর সঙ্গে যোগ করে।
+
+6. subtract(BorderRadiusGeometry other) → BorderRadiusGeometry
+   - অন্য radius geometry বিয়োগ করে।
+
+7. BorderRadius.lerp(BorderRadius? a, BorderRadius? b, double t) → BorderRadius?
+   - দুইটি BorderRadius-এর মধ্যে interpolation করে।
+
+8. operator *(double other) → BorderRadius
+   - সব corner radius scale করে।
+
+9. operator +(BorderRadius other) → BorderRadius
+   - দুইটি BorderRadius যোগ করে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Radius
+   - একটি corner-এর circular/elliptical radius describe করে।
+
+2. BorderRadiusGeometry
+   - BorderRadius ও BorderRadiusDirectional-এর abstract base class।
+
+3. BorderRadiusDirectional
+   - TextDirection-aware start/end corners configure করে।
+
+4. RRect
+   - Rounded rectangle geometry।
+
+5. RSuperellipse
+   - Rounded superellipse geometry।
+
+6. BoxDecoration
+   - borderRadius property-তে BorderRadiusGeometry ব্যবহার করে।
+
+7. ClipRRect
+   - Child-কে rounded rectangle shape-এ clip করে।
+
+8. ShapeBorder
+   - Shape outline ও corner geometry configure করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Same radius for all corners
+
+const BorderRadius.all(Radius.circular(20));
+
+📌 B. Circular shortcut
+
+BorderRadius.circular(20);
+
+📌 C. Different corner radii
+
+const BorderRadius.only(
+  topLeft: Radius.circular(24),
+  topRight: Radius.circular(8),
+  bottomLeft: Radius.circular(8),
+  bottomRight: Radius.circular(24),
+);
+
+📌 D. Elliptical corner
+
+const BorderRadius.only(
+  topLeft: Radius.elliptical(30, 12),
+);
+
+📌 E. Horizontal symmetry
+
+const BorderRadius.horizontal(
+  left: Radius.circular(20),
+  right: Radius.circular(4),
+);
+
+📌 F. Vertical symmetry
+
+const BorderRadius.vertical(
+  top: Radius.circular(20),
+  bottom: Radius.circular(4),
+);
+
+📌 G. Copy and modify
+
+final updated = const BorderRadius.all(
+  Radius.circular(12),
+).copyWith(
+  topLeft: const Radius.circular(28),
+);
+
+📌 H. Convert to RRect
+
+final RRect roundedRect = BorderRadius.circular(20).toRRect(
+  const Rect.fromLTWH(0, 0, 200, 100),
+);
+
+📌 I. Animate radius
+
+final radius = BorderRadius.lerp(
+  BorderRadius.zero,
+  BorderRadius.circular(24),
+  0.5,
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- BorderRadius
+- BorderRadiusGeometry
+- BorderRadiusDirectional
+- Radius
+- RRect
+- RSuperellipse
+- BoxDecoration
+- ClipRRect
+- ClipPath
+- ShapeBorder
+- RoundedRectangleBorder
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create the same radius for all four corners.
+2. Use BorderRadius.only() to make each corner different.
+3. Compare Radius.circular() and Radius.elliptical().
+4. Create horizontal and vertical symmetric radius.
+5. Use copyWith() to change one corner.
+6. Convert BorderRadius to RRect.
+7. Compare BorderRadius and BorderRadiusDirectional in RTL layout.
+8. Animate between zero and circular radius.
+9. Clip a child using ClipRRect.
+10. Apply BorderRadius to BoxDecoration and RoundedRectangleBorder.
 
 ================================================================================
 */
