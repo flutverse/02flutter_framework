@@ -7,11 +7,16 @@ class TextDecorationPracticeApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final combinedDecoration = TextDecoration.combine([
+      TextDecoration.underline,
+      TextDecoration.overline,
+    ]);
+
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('TextDecoration Practice')),
-        body: const Center(
+        body: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -40,10 +45,7 @@ class TextDecorationPracticeApp extends StatelessWidget {
                 'Underline and overline',
                 style: TextStyle(
                   fontSize: 24,
-                  decoration: TextDecoration.combine([
-                    TextDecoration.underline,
-                    TextDecoration.overline,
-                  ]),
+                  decoration: combinedDecoration,
                 ),
               ),
             ],
