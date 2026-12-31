@@ -112,40 +112,40 @@ const Color color = Color.fromRGBO(66, 165, 245, 1.0);
 ================================================================================
 
 1. a → double
-   - Alpha channel; 0.0–1.0।
+   - Current alpha channel; 0.0–1.0।
 
 2. r → double
-   - Red channel; 0.0–1.0।
+   - Current red channel; 0.0–1.0।
 
 3. g → double
-   - Green channel; 0.0–1.0।
+   - Current green channel; 0.0–1.0।
 
 4. b → double
-   - Blue channel; 0.0–1.0।
+   - Current blue channel; 0.0–1.0।
 
-5. alpha → int
-   - Alpha channel-এর 8-bit value; 0–255।
+5. colorSpace → ColorSpace
+   - Color-এর color space।
 
-6. red → int
-   - Red channel-এর 8-bit value; 0–255।
+6. alpha → int (deprecated)
+   - Legacy 8-bit alpha channel; 0–255।
 
-7. green → int
-   - Green channel-এর 8-bit value; 0–255।
+7. red → int (deprecated)
+   - Legacy 8-bit red channel; 0–255।
 
-8. blue → int
-   - Blue channel-এর 8-bit value; 0–255।
+8. green → int (deprecated)
+   - Legacy 8-bit green channel; 0–255।
 
-9. opacity → double
-   - Alpha channel-এর 0.0–1.0 representation।
+9. blue → int (deprecated)
+   - Legacy 8-bit blue channel; 0–255।
 
-10. colorSpace → ColorSpace
-    - Color-এর color space।
+10. opacity → double (deprecated)
+    - Legacy alpha channel-এর 0.0–1.0 representation; a ব্যবহার করো।
 
-11. value → int
-    - Deprecated।
+11. value → int (deprecated)
     - Explicit 32-bit representation-এর জন্য toARGB32() ব্যবহার করো।
 
 ================================================================================
+
 🇧🇩 4. COLOR – IMPORTANT METHODS
 ================================================================================
 
