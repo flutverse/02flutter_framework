@@ -92,8 +92,7 @@ implementation-এর অংশ। Intent command কী বোঝায়; Action
 Actions({
   Key? key,
   required Map<Type, Action<Intent>> actions,
-  bool? dispatcher,
-  bool? debugLabel,
+  ActionDispatcher? dispatcher,
   required Widget child,
 })
 
