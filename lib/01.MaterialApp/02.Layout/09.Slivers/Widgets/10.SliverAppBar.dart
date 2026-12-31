@@ -318,11 +318,11 @@ FlexibleSpaceBar({
   Key? key,
   Widget? title,
   Widget? background,
-  Widget? centerTitle,
+  bool? centerTitle,
   CollapseMode collapseMode = CollapseMode.parallax,
-  StretchMode[] stretchModes = const [StretchMode.zoomBackground],
-  double? titlePadding,
-  double? expandedTitleScale = 1.5,
+  List<StretchMode> stretchModes = const [StretchMode.zoomBackground],
+  EdgeInsetsGeometry? titlePadding,
+  double expandedTitleScale = 1.5,
 })
 
 📌 Important properties:
