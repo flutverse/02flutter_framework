@@ -1,224 +1,286 @@
-// File: 09.BeveledRectBorder.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const BeveledRectangleBorderPracticeApp());
+
+class BeveledRectangleBorderPracticeApp extends StatelessWidget {
+  const BeveledRectangleBorderPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(title: const Text('09.BeveledRectBorder'), backgroundColor: Colors.deepPurple, foregroundColor: Colors.white),
-      body: Center(
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Container(
-            width: 220, height: 110,
-            decoration: ShapeDecoration(
-              shape: const BeveledRectangleBorder(side: BorderSide(color: Colors.deepPurple, width: 3), borderRadius: BorderRadius.all(Radius.circular(20))),
-              color: Colors.deepPurple.shade100,
-            ),
-            child: const Center(child: Text('Beveled Rectangle')),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('BeveledRectangleBorder Practice')),
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              DecoratedBox(
+                decoration: ShapeDecoration(
+                  color: Colors.deepPurple.shade100,
+                  shape: const BeveledRectangleBorder(
+                    side: BorderSide(color: Colors.deepPurple, width: 3),
+                    borderRadius: BorderRadius.all(Radius.circular(24)),
+                  ),
+                ),
+                child: const SizedBox(
+                  width: 240,
+                  height: 120,
+                  child: Center(child: Text('Beveled rectangle')),
+                ),
+              ),
+              const SizedBox(height: 24),
+              FilledButton(
+                style: FilledButton.styleFrom(
+                  shape: const BeveledRectangleBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(16)),
+                  ),
+                ),
+                onPressed: () {},
+                child: const Text('Beveled button'),
+              ),
+            ],
           ),
-          const SizedBox(height: 16),
-          FilledButton(style: FilledButton.styleFrom(shape: const BeveledRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(16)))), onPressed: () {}, child: const Text('Beveled Button')),
-        ]),
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 Section 2: লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget Focused Explanation)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ ShapeDecoration(shape: BeveledRectangleBorder) / Button shape
 
-📌 BeveledRectangleBorder এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য: কোণগুলো কেটে (chamfered) bevel আকৃতি দেওয়া — rounded নয়, straight diagonal cut। Card/Button-এ industrial / engraved লুক দেয়।
-2. প্যারামিটার ম্যাপিং: side = border, borderRadius = প্রতিটি corner-এর cut size (Radius.circular)। বড় radius মানে বড় cut।
+1. BeveledRectangleBorder একটি ShapeBorder, যা rectangle-এর corner-এ straight bevel cut তৈরি করে।
+2. side border outline-এর color ও width নির্ধারণ করে।
+3. borderRadius প্রতিটি corner-এর bevel size/extent নির্ধারণ করে।
+4. RoundedRectangleBorder-এর মতো curved arc নয়; beveled corner straight line দিয়ে যুক্ত হয়।
+5. ShapeDecoration shape parameter-এ BeveledRectangleBorder ব্যবহার করা হয়েছে।
+6. FilledButton.styleFrom(shape: ...) button shape configure করে।
 
-💡 ছোট key points:
-   - RoundedRectangleBorder হলো curve, Beveled হলো straight chamfer — একই radius value-তে লুক আলাদা।
-   - MaterialApp-এ Dialog shape হিসাবে কখনো ব্যবহৃত হয়।
 ================================================================================
-*/
+🇧🇩 3. LEARNING TOPIC – BEVELEDRECTANGLEBORDER
+================================================================================
 
-/*
+📌 BeveledRectangleBorder কী?
+   - Flattened/chamfered corner-সহ rectangular outline তৈরি করে।
+   - এটি ShapeBorder-এর concrete implementation।
+   - RoundedRectangleBorder-এর মতো arc ব্যবহার না করে corner-এর দুই side-কে straight
+     diagonal line দিয়ে connect করে।
+
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. side default BorderSide.none।
+   2. borderRadius default BorderRadius.zero।
+   3. borderRadius type BorderRadiusGeometry; directional radius-ও ব্যবহার করা যায়।
+   4. Corner radius যত বড়, bevel cut তত বড়।
+   5. সব radius rectangle-এর half width/height ছাড়িয়ে গেলে shape diamond-এর মতো হতে পারে।
+   6. side ও borderRadius দুটোই scale() এবং interpolation-এ প্রভাব ফেলে।
+
+📌 Shape comparison:
+   - RoundedRectangleBorder: curved corner arc।
+   - BeveledRectangleBorder: straight diagonal corner cut।
+   - ContinuousRectangleBorder: straight side থেকে corner-এ smooth continuous curve।
+
+📌 শেখার লক্ষ্য:
+   - Beveled corner-এর geometry বোঝা।
+   - side ও borderRadius configure করা।
+   - copyWith(), scale() ও ShapeBorder interpolation ব্যবহার করা।
+   - Rounded/Continuous rectangle-এর সঙ্গে compare করা।
+
 ================================================================================
-Section 3: BeveledRectangleBorder – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4. MAIN API REFERENCE – BEVELEDRECTANGLEBORDER
 ================================================================================
+
+📌 Constructor:
+
 const BeveledRectangleBorder({
-  BorderSide side = BorderSide.none,                       // Type: BorderSide | Default: BorderSide.none | Values: BorderSide(color:, width:)
-  BorderRadiusGeometry borderRadius = BorderRadius.zero,   // Type: BorderRadiusGeometry | Default: BorderRadius.zero | Values: BorderRadius.all(Radius.circular(x)), BorderRadius.only(...)
+  BorderSide side = BorderSide.none,
+  BorderRadiusGeometry borderRadius = BorderRadius.zero,
 })
-- borderRadius এর প্রতিটি corner Radius নির্দেশ করে chamfer এর দৈর্ঘ্য (x ও y একই হলে 45° cut)।
-- Radius.elliptical(x, y) ব্যবহার করলে non-45° bevel সম্ভব।
-- Inherited: dimensions = EdgeInsets.fromBorderSide(side)।
-================================================================================
-*/
 
-/*
-================================================================================
-Section 4: Radius – ALL MAIN PROPERTIES WITH DEFAULT VALUES
-================================================================================
-Radius.circular(double radius)   // x == y == radius | e.g. Radius.circular(20)
-Radius.elliptical(double x, double y) // আলাদা x/y | e.g. Radius.elliptical(30, 10)
-const Radius.zero                // x == 0, y == 0 (শার্প corner)
-- Type: Radius (dart:ui) | x: double, y: double
-BorderRadius.all(Radius.circular(16)) // সব corner-এ একই radius
-BorderRadius.only(topLeft: Radius.circular(20)) // নির্দিষ্ট corner
-================================================================================
-*/
+1. side → BorderSide
+   - Default BorderSide.none।
+   - Outline-এর color, width, style ও strokeAlign নির্ধারণ করে।
 
-/*
-================================================================================
-Section 5: EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-```dart
-const BeveledRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(24)), side: BorderSide())
-// Shadow সহ: Material(shape: BeveledRectangleBorder(...), elevation: 6, child: ...)
-Material(shape: BeveledRectangleBorder(borderRadius: BorderRadius.circular(20)), elevation: 8, child: ...)
-```
-
-🔗 Related Widgets: RoundedRectangleBorder, ContinuousRectangleBorder, StadiumBorder, CircleBorder, ShapeDecoration, Material
-
-📝 Practice Tasks:
-1. radius 10, 30, 50 দিয়ে chamfer size পরিবর্তন observe করুন।
-2. Radius.elliptical(40, 10) ব্যবহার করে asymmetric bevel বানান।
-3. একই widget-এ Beveled vs Rounded vs Continuous তুলনা করে screenshot নিন।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: BeveledRectBorder)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 BeveledRectBorder ]
-
-📌 BeveledRectBorder-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - BeveledRectBorder কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `mainAxisSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `decoration`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `shape`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `side`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `borderRadius`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - BeveledRectBorder-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+2. borderRadius → BorderRadiusGeometry
+   - Default BorderRadius.zero।
+   - চার corner-এর bevel extent নির্ধারণ করে।
+   - BorderRadius অথবা BorderRadiusDirectional ব্যবহার করা যায়।
 
 ================================================================================
-🇧🇩 3. BEVELEDRECTBORDER – API / CONFIGURATION REFERENCE
+🇧🇩 4.1 BEVELEDRECTANGLEBORDER – PROPERTIES
 ================================================================================
 
-BeveledRectBorder:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. mainAxisSize: এই ফাইলে ব্যবহৃত named argument
-  // 6. width: এই ফাইলে ব্যবহৃত named argument
-  // 7. height: এই ফাইলে ব্যবহৃত named argument
-  // 8. decoration: এই ফাইলে ব্যবহৃত named argument
-  // 9. shape: এই ফাইলে ব্যবহৃত named argument
-  // 10. side: এই ফাইলে ব্যবহৃত named argument
-  // 11. color: এই ফাইলে ব্যবহৃত named argument
-  // 12. borderRadius: এই ফাইলে ব্যবহৃত named argument
-  // 13. style: এই ফাইলে ব্যবহৃত named argument
-  // 14. onPressed: এই ফাইলে ব্যবহৃত named argument
+1. side → BorderSide
+   - Border outline configuration; inherited from OutlinedBorder।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+2. borderRadius → BorderRadiusGeometry
+   - Beveled corner radius।
+
+3. dimensions → EdgeInsetsGeometry
+   - BorderSide-এর width অনুযায়ী inset।
+
+4. preferPaintInterior → bool
+   - ShapeBorder interior painting support করে কি না।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – BEVELEDRECTBORDER
+🇧🇩 4.2 BEVELEDRECTANGLEBORDER – METHODS
 ================================================================================
 
-BeveledRectBorder:
-  // এই ফাইলে শনাক্ত companion/configuration type: BeveledRectBorder
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+1. copyWith({
+     BorderSide? side,
+     BorderRadiusGeometry? borderRadius,
+   }) → BeveledRectangleBorder
+   - Selected properties replace করে নতুন border তৈরি করে।
+
+2. scale(double t) → ShapeBorder
+   - BorderSide ও borderRadius scale করে।
+
+3. getInnerPath(Rect rect, {TextDirection? textDirection}) → Path
+   - Beveled shape-এর inner path তৈরি করে।
+
+4. getOuterPath(Rect rect, {TextDirection? textDirection}) → Path
+   - Beveled shape-এর outer path তৈরি করে।
+
+5. paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) → void
+   - Canvas-এ beveled border paint করে।
+
+6. paintInterior(
+     Canvas canvas,
+     Rect rect,
+     Paint paint, {
+       TextDirection? textDirection,
+     }
+   ) → void
+   - Shape-এর interior paint করে।
+
+7. add(ShapeBorder other, {bool reversed = false}) → ShapeBorder?
+   - অন্য ShapeBorder-এর সঙ্গে combine করার চেষ্টা করে।
+
+8. lerpFrom(ShapeBorder? a, double t) → ShapeBorder?
+   - অন্য ShapeBorder থেকে BeveledRectangleBorder-এ interpolate করে।
+
+9. lerpTo(ShapeBorder? b, double t) → ShapeBorder?
+   - BeveledRectangleBorder থেকে অন্য ShapeBorder-এ interpolate করে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 5. RELATED API REFERENCE
 ================================================================================
 
-📌 A. Basic use
-   - `BeveledRectBorder`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. ShapeBorder
+   - Shape outline-এর abstract base class।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, mainAxisSize` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+2. OutlinedBorder
+   - BorderSide-ভিত্তিক outline-এর base class।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+3. BorderSide
+   - Outline-এর color, width ও style configure করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+4. BorderRadius
+   - Physical corner radii configure করে।
 
-📌 G. Important Related Widgets / APIs:
-   - BeveledRectBorder, BeveledRectBorder, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+5. BorderRadiusDirectional
+   - Direction-aware corner radii configure করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে BeveledRectBorder-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+6. RoundedRectangleBorder
+   - Curved corner-সহ rectangle outline তৈরি করে।
+
+7. ContinuousRectangleBorder
+   - Smooth continuous corner তৈরি করে।
+
+8. ShapeDecoration
+   - BeveledRectangleBorder-কে decoration হিসেবে paint করে।
+
+9. FilledButton
+   - ButtonStyle.shape দিয়ে beveled shape ব্যবহার করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Small bevel
+
+const BeveledRectangleBorder(
+  borderRadius: BorderRadius.all(Radius.circular(8)),
+);
+
+📌 B. Large bevel
+
+const BeveledRectangleBorder(
+  borderRadius: BorderRadius.all(Radius.circular(32)),
+);
+
+📌 C. Directional bevel
+
+const BeveledRectangleBorder(
+  borderRadius: BorderRadiusDirectional.only(
+    topStart: Radius.circular(24),
+    bottomEnd: Radius.circular(24),
+  ),
+);
+
+📌 D. Custom side
+
+const BeveledRectangleBorder(
+  side: BorderSide(color: Colors.teal, width: 3),
+  borderRadius: BorderRadius.all(Radius.circular(20)),
+);
+
+📌 E. Copy with
+
+final updated = const BeveledRectangleBorder().copyWith(
+  side: const BorderSide(color: Colors.teal, width: 2),
+  borderRadius: BorderRadius.circular(24),
+);
+
+📌 F. Scale
+
+final scaled = const BeveledRectangleBorder(
+  side: BorderSide(width: 4),
+  borderRadius: BorderRadius.all(Radius.circular(20)),
+).scale(0.5);
+
+📌 G. Compare corner styles
+   - একই rectangle-এ RoundedRectangleBorder, BeveledRectangleBorder ও
+     ContinuousRectangleBorder compare করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- BeveledRectangleBorder
+- ShapeBorder
+- OutlinedBorder
+- BorderSide
+- BorderRadius
+- BorderRadiusDirectional
+- ShapeDecoration
+- DecoratedBox
+- FilledButton
+- RoundedRectangleBorder
+- ContinuousRectangleBorder
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a BeveledRectangleBorder with zero radius.
+2. Change borderRadius to 8, 20 and 40.
+3. Add a custom BorderSide.
+4. Use a directional border radius.
+5. Apply the shape to ShapeDecoration.
+6. Apply the shape to FilledButton.styleFrom().
+7. Use copyWith() to change borderRadius.
+8. Use scale() to reduce the shape and border.
+9. Compare with RoundedRectangleBorder and ContinuousRectangleBorder.
+10. Test very large radii in a narrow and wide rectangle.
 
 ================================================================================
 */
