@@ -7,6 +7,7 @@ class PopUntilLessonApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
+        theme: ThemeData(colorSchemeSeed: Colors.teal),
         debugShowCheckedModeBanner: false,
         initialRoute: '/',
         routes: {
