@@ -1,239 +1,166 @@
-// File: 03.Expanded.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const ExpandedPracticeApp());
+
+class ExpandedPracticeApp extends StatelessWidget {
+  const ExpandedPracticeApp({super.key});
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('03.Expanded Practice'),
-        backgroundColor: Colors.teal,
-  
-      ),
-      body: Center(
-        child: Row(
-          children: <Widget>[
-            Expanded(child: Container(height: 80, color: Colors.deepPurple)),
-            Expanded(child: Container(height: 80, color: Colors.orange)),
-          ],
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Expanded Widget Practice')),
+        body: Center(
+          child: Row(
+            children: [
+              Expanded(
+                child: Container(height: 80, color: Colors.deepPurple),
+              ),
+              Expanded(
+                child: Container(height: 80, color: Colors.orange),
+              ),
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
-================================================================
-1. LEARNING WIDGET FOCUSED EXPLANATION
-================================================================
+================================================================================
+🇧🇩 2. CODE BREAKDOWN
+================================================================================
 
-Widget:
-  Expanded
+1. MaterialApp অ্যাপের root widget।
+2. Scaffold page structure তৈরি করে।
+3. Center Row-কে available body space-এর মধ্যে রাখে।
+4. Row-এর দুটি Expanded child remaining horizontal space ভাগ করে নেয়।
+5. দুই Expanded-এর default flex value 1; তাই তারা সমান width পায়।
+6. Expanded child-কে allocated width পুরোপুরি ব্যবহার করতে বাধ্য করে।
+7. Container-এর height 80; Expanded শুধু Row-এর main axis অর্থাৎ width নিয়ন্ত্রণ করে।
 
-Category:
-  Parent Data Widget (Flex Layout Widget)
+================================================================================
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – EXPANDED
+================================================================================
 
-Purpose:
-  Expanded forces its child to fill the available space
-  along the main axis of a Row, Column, or Flex.
+📌 Expanded-এর কাজ:
+   - Row, Column বা Flex-এর remaining main-axis space child-কে fill করতে দেয়।
+   - Expanded হলো Flexible-এর specialized form; fit সবসময় FlexFit.tight।
+   - এটি ParentDataWidget<FlexParentData>।
 
-  It is commonly used to divide available space between
-  multiple widgets.
+📌 Flex space distribution:
+   1. Flex প্রথমে non-flex children layout করে।
+   2. Fixed spacing ও non-flex children-এর space বাদ দেয়।
+   3. Remaining finite main-axis space flex factor অনুযায়ী ভাগ করে।
+   4. Expanded child allocated space পুরোপুরি নেয়।
 
-Widget Hierarchy:
+📌 Formula:
 
-MaterialApp
- └── Scaffold
-      └── Row
-           ├── Expanded (flex: 1)
-           │    └── Container
-           └── Expanded (flex: 1)
-                └── Container
+   Child allocation =
+     Remaining main-axis space × (Child flex / Total flex)
 
-Important:
-  Expanded must be a descendant of Row, Column, or Flex.
+📌 Example:
+   Remaining width = 900
+   First flex = 1
+   Second flex = 2
+   Total flex = 3
 
-  Expanded cannot be used independently outside a Flex widget.
+   First child = 900 × (1 / 3) = 300
+   Second child = 900 × (2 / 3) = 600
 
-================================================================
-2. HOW EXPANDED WORKS
-================================================================
+📌 Important rules:
+   1. Expanded অবশ্যই Row, Column বা Flex-এর child হতে হবে।
+   2. Expanded-এর মাঝে অন্য RenderObjectWidget wrapper থাকলে ParentData error
+      হতে পারে; সাধারণত Expanded-কে Flex-এর direct child হিসেবে রাখো।
+   3. StatelessWidget বা StatefulWidget wrapper Expanded-এর আগে থাকতে পারে,
+      যদি final render tree-তে Expanded সঠিক Flex parent পায়।
+   4. Expanded-এর জন্য finite remaining main-axis space প্রয়োজন।
+   5. Vertical SingleChildScrollView-এর Column-এ Expanded ব্যবহার করলে unbounded
+      height-এর কারণে layout error হতে পারে।
+   6. Expanded child-কে main axis-এ tight constraints দেয়।
 
-Flex first lays out its non-flex children, then divides the
-remaining finite main-axis space among flex children
-according to their flex values.
+📌 শেখার লক্ষ্য:
+   - Remaining space ভাগ করা।
+   - flex ratio ব্যবহার করা।
+   - Row ও Column-এ Expanded ব্যবহার করা।
+   - Expanded ও Flexible-এর পার্থক্য বোঝা।
+   - Unbounded main-axis layout error এড়ানো।
 
-Example:
-
-Row(
-  children: [
-    Expanded(
-      flex: 1,
-      child: Container(color: Colors.red),
-    ),
-    Expanded(
-      flex: 2,
-      child: Container(color: Colors.green),
-    ),
-  ],
-)
-
-Total flex = 1 + 2 = 3
-
-Red Container:
-  Gets 1/3 of available width.
-
-Green Container:
-  Gets 2/3 of available width.
-
-Visual Representation:
-
-Available Width = 900 pixels
-
-┌──────────────┬────────────────────────────┐
-│              │                            │
-│   Flex: 1    │         Flex: 2            │
-│   300 px     │         600 px             │
-│              │                            │
-└──────────────┴────────────────────────────┘
-
-Formula:
-
-Child Space = Available Space × (Child Flex / Total Flex)
-
-Example:
-
-Remaining Space = 900
-Child Flex       = 2
-Total Flex       = 3
-
-Child Space = 900 × (2 / 3)
-            = 600 pixels
-
-================================================================
-3. MAIN PROPERTIES
-================================================================
-
-1. flex
-   - Type: int?
-   - Controls how much available space the child receives.
-   - Default: 1
-   - Higher flex value means more available space.
-
-2. child
-   - Type: Widget
-   - Contains the widget that Expanded should resize.
-   - Required property.
-
-================================================================
-4. ALL EXPANDED PROPERTIES WITH DEFAULT VALUES
-================================================================
+================================================================================
+🇧🇩 4. MAIN API REFERENCE – EXPANDED
+================================================================================
 
 Expanded({
   Key? key,
-
   int flex = 1,
-
   required Widget child,
 })
 
-Property Details:
+📌 Constructor Parameters:
 
 1. key
-   Type: Key?
-   Default: null
-   Purpose: Identifies the widget.
+   - Type: Key?
+   - Default: null
+   - Widget identity নির্ধারণ করে।
 
 2. flex
-   Type: int
-   Default: 1
-   Purpose: Determines the proportion of available
-            main-axis space allocated to this child.
+   - Type: int
+   - Default: 1
+   - Remaining main-axis space-এর কত অংশ child পাবে তা নির্ধারণ করে।
+   - Positive integer ব্যবহার করো।
 
 3. child
-   Type: Widget
-   Default: Required
-   Purpose: Widget that fills the allocated space.
+   - Type: Widget
+   - Required: Yes
+   - Allocated space পূরণ করবে এমন widget।
 
-Important:
-  Expanded is equivalent to Flexible with
-  FlexFit.tight.
+📌 Expanded-এর fit:
+   - FlexFit.tight
+   - Expanded-এর fit পরিবর্তন করা যায় না।
+   - Flexible ব্যবহার করলে FlexFit.loose বা FlexFit.tight বেছে নেওয়া যায়।
 
-  Expanded does not have mainAxisAlignment,
-  crossAxisAlignment, width, or height properties.
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
 
-================================================================
-5. EXPANDED INSIDE ROW
-================================================================
+1. Flexible
+   - Flex child-কে allocated space ব্যবহার করতে দেয়; default fit FlexFit.loose।
 
-Row(
-  children: [
-    Expanded(
-      child: Container(
-        height: 100,
-        color: Colors.red,
-      ),
-    ),
-    Expanded(
-      child: Container(
-        height: 100,
-        color: Colors.green,
-      ),
-    ),
-  ],
-)
+2. FlexFit
+   - tight: Child allocated space পুরোপুরি পূরণ করে।
+   - loose: Child allocated space-এর মধ্যে নিজের প্রয়োজনীয় size নিতে পারে।
 
-Result:
-  Both children share the available horizontal space equally.
+3. FlexParentData
+   - Flex-এর child-এর flex factor ও parent data ধারণ করে।
 
-Main Axis:
-  Horizontal
+4. Flex
+   - Row ও Column-এর base layout widget।
 
-Expanded controls:
-  Width
+5. MainAxisSize
+   - Flex main axis-এ min নাকি max size নেবে তা নির্ধারণ করে।
 
-================================================================
-6. EXPANDED INSIDE COLUMN
-================================================================
+6. MainAxisAlignment
+   - Main axis-এ children-এর position ও spacing নির্ধারণ করে।
 
-Column(
-  children: [
-    Expanded(
-      child: Container(
-        width: double.infinity,
-        color: Colors.red,
-        child: const Center(child: Text('Top')),
-      ),
-    ),
-    Expanded(
-      child: Container(
-        width: double.infinity,
-        color: Colors.green,
-        child: const Center(child: Text('Bottom')),
-      ),
-    ),
-  ],
-)
+7. CrossAxisAlignment
+   - Cross axis-এ children-এর alignment নির্ধারণ করে।
 
-Result:
-  Both children share the available vertical space equally.
+8. Spacer
+   - Flex-এর মধ্যে flexible empty space তৈরি করে; internally tight Flexible ব্যবহার করে।
 
-Main Axis:
-  Vertical
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
 
-Expanded controls:
-  Height
-
-================================================================
-7. EXTRA LEARNING — ADDITIONAL PRACTICE
-================================================================
-
-A. EXPANDED WITH DIFFERENT FLEX VALUES
+📌 A. Different flex values
 
 Row(
   children: [
@@ -242,35 +169,47 @@ Row(
       child: Container(height: 80, color: Colors.red),
     ),
     Expanded(
-      flex: 3,
+      flex: 2,
       child: Container(height: 80, color: Colors.green),
     ),
   ],
-)
+);
 
-Total flex = 4
+📌 B. Expanded inside Column
 
-Red:
-  1/4 of available width.
+Column(
+  children: [
+    Expanded(
+      child: Container(
+        width: double.infinity,
+        color: Colors.teal,
+        child: const Center(child: Text('Top')),
+      ),
+    ),
+    Expanded(
+      child: Container(
+        width: double.infinity,
+        color: Colors.orange,
+        child: const Center(child: Text('Bottom')),
+      ),
+    ),
+  ],
+);
 
-Green:
-  3/4 of available width.
-
-B. EXPANDED WITH TEXT
+📌 C. Expanded with Text
 
 Row(
   children: [
     Expanded(
-      child: Text('This is a long text that uses available space'),
+      child: Text(
+        'This is a long text that uses the available horizontal space.',
+      ),
     ),
-    Icon(Icons.arrow_forward),
+    const Icon(Icons.arrow_forward),
   ],
-)
+);
 
-The Text receives the remaining horizontal space
-and can wrap within its allocated width.
-
-C. EXPANDED WITH IMAGE
+📌 D. Expanded with Images
 
 Row(
   children: [
@@ -290,26 +229,19 @@ Row(
       ),
     ),
   ],
-)
+);
 
-Both images share the available width equally,
-except for the fixed spacing between them.
-
-D. EXPANDED WITH SPACER
+📌 E. Expanded with Spacer
 
 Row(
-  children: [
-    const Text('Home'),
-    const Spacer(),
-    const Icon(Icons.person),
+  children: const [
+    Text('Home'),
+    Spacer(),
+    Icon(Icons.person),
   ],
-)
+);
 
-Spacer is a convenient way to create flexible empty space.
-
-Spacer uses Expanded internally.
-
-E. EXPANDED INSIDE A CARD
+📌 F. Expanded inside a Card
 
 Card(
   child: Row(
@@ -324,69 +256,9 @@ Card(
       const Icon(Icons.arrow_forward_ios),
     ],
   ),
-)
+);
 
-Expanded allows ListTile to use the remaining
-horizontal space.
-
-================================================================
-8. IMPORTANT RULES AND COMMON ERRORS
-================================================================
-
-1. EXPANDED MUST BE INSIDE FLEX
-
-Correct:
-
-Row(
-  children: [
-    Expanded(
-      child: Container(color: Colors.teal),
-    ),
-  ],
-)
-
-Incorrect:
-
-Expanded(
-  child: Container(color: Colors.teal),
-)
-
-Reason:
-  Expanded requires a Flex parent such as Row or Column.
-
-2. AVOID UNBOUNDED MAIN-AXIS SPACE
-
-Expanded generally requires a finite amount of
-available main-axis space.
-
-Problem example:
-
-SingleChildScrollView(
-  child: Column(
-    children: [
-      Expanded(
-        child: Container(color: Colors.teal),
-      ),
-    ],
-  ),
-)
-
-Reason:
-  A vertical SingleChildScrollView gives its child
-  unbounded height. Expanded uses a tight flex fit and
-  cannot fill a finite remainder when no finite height exists.
-
-Solutions:
-  1. Use a normal, non-flex child when content should
-     determine its own height.
-  2. Give the Column a finite height (for example, with
-     SizedBox or a bounded parent) if a child must expand.
-  3. For a shrink-wrapping Column, Flexible with
-     FlexFit.loose may be used with mainAxisSize.min
-     when the layout allows it. This is not a general
-     replacement for Expanded in every unbounded layout.
-
-3. EXPANDED AND FIXED SIZE
+📌 G. Fixed size + Expanded
 
 Row(
   children: [
@@ -402,86 +274,54 @@ Row(
       ),
     ),
   ],
-)
+);
 
-The first Container gets fixed width.
-Expanded receives the remaining available width.
+📌 H. Expanded in a bounded scrollable region
 
-================================================================
-9. DIFFERENCE BETWEEN EXPANDED AND FLEXIBLE
-================================================================
-
-Expanded:
-  - Forces its child to fill allocated main-axis space.
-  - Uses FlexFit.tight.
-  - Child must occupy its allocated space.
-
-Flexible:
-  - Allows its child to use allocated space.
-  - Uses FlexFit.loose by default.
-  - Child does not have to fill all allocated space.
-
-Example:
-
-Expanded(
-  child: Container(color: Colors.teal),
-)
-
-Flexible(
-  child: Container(
-    width: 100,
-    height: 80,
-    color: Colors.orange,
+SizedBox(
+  height: 300,
+  child: Column(
+    children: [
+      Expanded(
+        child: Container(color: Colors.teal),
+      ),
+    ],
   ),
-)
+);
 
-================================================================
-10. RELATED WIDGETS AND CLASSES
-================================================================
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
 
-1. Row
-   Arranges children horizontally.
+- Expanded
+- Flexible
+- Flex
+- FlexFit
+- FlexParentData
+- Row
+- Column
+- Spacer
+- MainAxisSize
+- MainAxisAlignment
+- CrossAxisAlignment
+- SizedBox
+- SingleChildScrollView
 
-2. Column
-   Arranges children vertically.
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
 
-3. Flex
-   Base layout widget used by Row and Column.
+1. Divide a Row into two equal Expanded children.
+2. Use flex values 1:2 and compare widths.
+3. Use flex values 1:2:3 in three children.
+4. Place Expanded inside a Column and divide height.
+5. Combine a fixed-width Container with Expanded.
+6. Place Text inside Expanded and observe wrapping.
+7. Compare Expanded with Flexible(fit: FlexFit.loose).
+8. Use Spacer to create flexible empty space.
+9. Place Expanded inside a bounded SizedBox and inside an unbounded scroll view;
+   compare the results.
+10. Fix an Expanded ParentData or unbounded-constraint error.
 
-4. Flexible
-   Allows a child to occupy available Flex space.
-
-5. Spacer
-   Creates flexible empty space.
-
-6. FlexFit
-   Controls how a Flexible child fits its allocated space.
-   Values: tight, loose.
-
-7. MainAxisSize
-   Controls the size of the Flex widget along its main axis.
-
-8. MainAxisAlignment
-   Controls the alignment of Flex children.
-
-9. CrossAxisAlignment
-   Controls the alignment of Flex children on the cross axis.
-
-================================================================
-11. LEARNING OBJECTIVES
-================================================================
-
-After learning Expanded, you should understand:
-
-1. What Expanded does.
-2. Why Expanded is used inside Row and Column.
-3. How flex values divide available space.
-4. How to use Expanded inside Row.
-5. How to use Expanded inside Column.
-6. How to combine fixed-size and flexible widgets.
-7. Difference between Expanded and Flexible.
-8. Why Expanded cannot work in unbounded main-axis space.
-9. How Spacer uses flexible space.
-
-================================================================
+================================================================================
 */
