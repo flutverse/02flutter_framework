@@ -188,7 +188,7 @@ InteractiveViewer({
   GestureScaleUpdateCallback? onInteractionUpdate,
   bool panEnabled = true,
   bool scaleEnabled = true,
-  double scaleFactor = 200.0,
+  double scaleFactor = kDefaultMouseScrollToScaleFactor,
   TransformationController? transformationController,
   Alignment? alignment,
   bool trackpadScrollCausesScale = false,
@@ -231,7 +231,7 @@ InteractiveViewer({
 8. interactionEndFrictionCoefficient → double
    - Default framework drag coefficient।
    - Gesture শেষ হওয়ার পর pan deceleration নিয়ন্ত্রণ করে।
-   - Positive finite value হতে হবে।
+   - Positive value হতে হবে।
 
 9. onInteractionEnd → GestureScaleEndCallback?
    - Pan/scale gesture শেষ হলে callback।
