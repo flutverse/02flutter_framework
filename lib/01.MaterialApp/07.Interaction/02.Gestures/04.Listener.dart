@@ -8,6 +8,7 @@ class RootApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MaterialApp(
     debugShowCheckedModeBanner: false,
+    theme: ThemeData(colorSchemeSeed: Colors.teal),
     home: Scaffold(
       appBar: AppBar(
         title: const Text('04.Listener Practice'),
