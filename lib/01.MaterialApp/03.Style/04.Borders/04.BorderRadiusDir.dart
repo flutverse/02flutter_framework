@@ -172,7 +172,8 @@ const BorderRadiusDirectional.vertical({
 4. bottomEnd → Radius
    - Bottom trailing corner radius।
 
-5. BorderRadiusDirectional.zero
+📌 Static constant:
+   - BorderRadiusDirectional.zero → BorderRadiusDirectional
    - সব logical corner-এর radius zero।
 
 ================================================================================
