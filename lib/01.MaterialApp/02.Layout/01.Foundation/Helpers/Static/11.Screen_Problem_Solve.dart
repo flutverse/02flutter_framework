@@ -1,168 +1,271 @@
-// File: 11.Screen_Problem_Solve.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE – RESPONSIVE SCREEN PATTERN
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const ScreenProblemSolveApp());
+
+class ScreenProblemSolveApp extends StatelessWidget {
+  const ScreenProblemSolveApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('11.Screen Problem Solve Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: SafeArea(
-          child: SingleChildScrollView(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Text(
-                "Screen-safe layout",
-                style: Theme.of(context).textTheme.headlineSmall,
-              ),
-            ),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Screen Problem Solve')),
+        body: SafeArea(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final horizontalPadding =
+                  constraints.maxWidth >= 600 ? 24.0 : 16.0;
+
+              return SingleChildScrollView(
+                child: Align(
+                  alignment: Alignment.topCenter,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 640),
+                    child: Padding(
+                      padding: EdgeInsets.all(horizontalPadding),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(
+                            'Responsive Screen',
+                            style: Theme.of(context).textTheme.headlineSmall,
+                          ),
+                          const SizedBox(height: 8),
+                          const Text(
+                            'This page adapts to narrow and wide screens and '
+                            'can scroll when its content is taller than the viewport.',
+                          ),
+                          const SizedBox(height: 20),
+                          Card(
+                            child: Padding(
+                              padding: const EdgeInsets.all(16),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Screen layout checklist',
+                                    style: Theme.of(context).textTheme.titleMedium,
+                                  ),
+                                  const SizedBox(height: 8),
+                                  const Text('SafeArea protects content from system insets.'),
+                                  const Text('LayoutBuilder reads available constraints.'),
+                                  const Text('ConstrainedBox limits maximum content width.'),
+                                  const Text('SingleChildScrollView handles vertical overflow.'),
+                                ],
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          for (var index = 1; index <= 12; index++)
+                            Card(
+                              child: ListTile(
+                                leading: CircleAvatar(child: Text('$index')),
+                                title: Text('Content item $index'),
+                                subtitle: const Text('Scrollable responsive content'),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              );
+            },
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: SafeArea)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 SafeArea ]
-
-📌 SafeArea-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - screen overflow ও safe inset সমস্যা সমাধানের pattern দেখানো।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর layout, sizing, direction, child এবং callback parameter-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Screen Problem Solve)
+🇧🇩 2. PROBLEM BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Screen Problem Solve ]
+📌 এই screen pattern যে সমস্যাগুলো সমাধান করে:
+   1. Notch ও system UI-এর নিচে content চলে যাওয়া।
+   2. ছোট screen-এ content-এর height বেশি হলে overflow হওয়া।
+   3. বড় screen-এ content অতিরিক্ত চওড়া হয়ে যাওয়া।
+   4. Screen width অনুযায়ী padding সামঞ্জস্য করা।
 
-📌 Screen Problem Solve-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Screen Problem Solve কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Screen Problem Solve-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+📌 Widget hierarchy:
+   MaterialApp
+     → Scaffold
+       → SafeArea
+         → LayoutBuilder
+           → SingleChildScrollView
+             → Align
+               → ConstrainedBox
+                 → Padding
+                   → Column
 
 ================================================================================
-🇧🇩 3. SCREEN PROBLEM SOLVE – API / CONFIGURATION REFERENCE
+🇧🇩 3. LAYOUT STRATEGY
 ================================================================================
 
-Screen Problem Solve:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. padding: এই ফাইলে ব্যবহৃত named argument
-  // 6. style: এই ফাইলে ব্যবহৃত named argument
-  // 7. Widget: এই ফাইলে ব্যবহৃত named argument
+1. SafeArea
+   - Device safe insets-এর ভেতরে content রাখে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+2. LayoutBuilder
+   - Parent থেকে পাওয়া maxWidth পড়ে responsive decision নেয়।
+
+3. SingleChildScrollView
+   - Content viewport-এর height ছাড়ালে vertical scrolling দেয়।
+
+4. Align
+   - Wide screen-এ content area-কে top-center-এ রাখে।
+
+5. ConstrainedBox
+   - Content-এর maximum width 640 logical pixels-এ সীমাবদ্ধ করে।
+
+6. Padding
+   - Screen width অনুযায়ী inner spacing দেয়।
+
+7. Column
+   - Page content vertical sequence-এ সাজায়।
+
+📌 Important:
+   - SingleChildScrollView-এর vertical direction-এ child unbounded height পায়।
+   - তাই Column-এর mainAxisSize.min ব্যবহার উপযোগী হতে পারে, বিশেষত content
+     নিজের height অনুযায়ী রাখতে চাইলে।
+   - এই example-এ Column-এর default mainAxisSize.max; unbounded main-axis-এ
+     এটি max constraint না পেয়ে child content অনুযায়ী size নেয়।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 4. RESPONSIVE VALUE AND CONSTRAINT REFERENCE
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+1. LayoutBuilder
+   - LayoutBuilder.builder callback-এর constraints parameter হলো BoxConstraints।
+
+2. BoxConstraints.maxWidth
+   - Parent-এর maximum available width।
+
+3. ConstrainedBox.constraints
+   - Content-এর maximum width সীমিত করে।
+
+4. EdgeInsets.all(double value)
+   - Responsive padding তৈরি করে।
+
+5. SingleChildScrollView.scrollDirection
+   - Default Axis.vertical।
+
+6. Alignment.topCenter
+   - Content-কে horizontal center এবং top edge-এ রাখে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 5. RELATED API REFERENCE
 ================================================================================
 
-📌 A. Basic use
-   - `Screen Problem Solve`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. SafeArea
+   - System safe inset অনুযায়ী content padding দেয়।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, padding` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+2. LayoutBuilder
+   - Parent constraints অনুযায়ী layout তৈরি করে।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+3. MediaQuery
+   - Screen size, padding, viewInsets এবং viewPadding সরবরাহ করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+4. SingleChildScrollView
+   - একটি child subtree-কে scrollable করে।
 
-📌 G. Important Related Widgets / APIs:
-   - Screen Problem Solve, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+5. ConstrainedBox
+   - Child-এর min/max constraints নির্ধারণ করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Screen Problem Solve-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+6. Align
+   - Child-এর position নির্ধারণ করে।
+
+7. Wrap
+   - Available width অনুযায়ী children পরের line-এ wrap করে।
+
+8. CustomScrollView
+   - বড় বা complex scrolling layout-এর জন্য sliver-based alternative।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Responsive padding
+
+LayoutBuilder(
+  builder: (context, constraints) {
+    final padding = constraints.maxWidth >= 600 ? 24.0 : 12.0;
+
+    return Padding(
+      padding: EdgeInsets.all(padding),
+      child: const Text('Responsive padding'),
+    );
+  },
+);
+
+📌 B. Maximum content width
+
+Center(
+  child: ConstrainedBox(
+    constraints: const BoxConstraints(maxWidth: 640),
+    child: const Text('Centered, width-limited content'),
+  ),
+);
+
+📌 C. Scrollable content
+
+SingleChildScrollView(
+  child: Column(
+    children: List.generate(
+      20,
+      (index) => ListTile(title: Text('Item $index')),
+    ),
+  ),
+);
+
+📌 D. Responsive wrapping
+
+Wrap(
+  spacing: 12,
+  runSpacing: 12,
+  children: const [
+    Chip(label: Text('One')),
+    Chip(label: Text('Two')),
+    Chip(label: Text('Three')),
+  ],
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- SafeArea
+- LayoutBuilder
+- BoxConstraints
+- MediaQuery
+- SingleChildScrollView
+- ConstrainedBox
+- Align
+- Padding
+- Column
+- Wrap
+- CustomScrollView
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example on a narrow screen and a wide screen.
+2. Change the maximum content width from 640 to 480.
+3. Change the responsive padding breakpoint.
+4. Remove SafeArea and compare system inset behavior.
+5. Remove SingleChildScrollView and observe vertical overflow.
+6. Replace Column items with Wrap and compare responsive behavior.
+7. Use MediaQuery.sizeOf(context) and compare it with LayoutBuilder constraints.
+8. Create a responsive page with a header, content cards and a footer.
 
 ================================================================================
 */
