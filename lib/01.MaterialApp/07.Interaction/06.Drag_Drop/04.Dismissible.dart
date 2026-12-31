@@ -6,7 +6,8 @@ class DismissibleLessonApp extends StatelessWidget {
   const DismissibleLessonApp({super.key});
 
   @override
-  Widget build(BuildContext context) => const MaterialApp(
+  Widget build(BuildContext context) => MaterialApp(
+        theme: ThemeData(colorSchemeSeed: Colors.teal),
         debugShowCheckedModeBanner: false,
         home: DismissibleLessonPage(),
       );
@@ -37,7 +38,7 @@ class _DismissibleLessonPageState extends State<DismissibleLessonPage> {
                 child: const Icon(Icons.archive, color: Colors.white),
               ),
               secondaryBackground: Container(
-                color: Colors.red,
+                color: Colors.teal.shade900,
                 alignment: Alignment.centerRight,
                 padding: const EdgeInsets.only(right: 20),
                 child: const Icon(Icons.delete, color: Colors.white),
