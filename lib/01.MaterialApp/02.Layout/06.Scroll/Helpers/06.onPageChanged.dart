@@ -1,243 +1,307 @@
-// File: 06.onPageChanged.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const OnPageChangedPracticeApp());
+
+class OnPageChangedPracticeApp extends StatelessWidget {
+  const OnPageChangedPracticeApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return const MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text('06.onPageChanged Practice'),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
-        ),
-        body: StatefulPageViewDemo(),
+      home: OnPageChangedPage(),
+    );
+  }
+}
+
+class OnPageChangedPage extends StatefulWidget {
+  const OnPageChangedPage({super.key});
+
+  @override
+  State<OnPageChangedPage> createState() => _OnPageChangedPageState();
+}
+
+class _OnPageChangedPageState extends State<OnPageChangedPage> {
+  int _currentPage = 0;
+
+  static const List<Color> _colors = [
+    Colors.deepPurple,
+    Colors.teal,
+    Colors.orange,
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('onPageChanged Practice')),
+      body: Column(
+        children: [
+          Expanded(
+            child: PageView(
+              onPageChanged: (index) {
+                setState(() => _currentPage = index);
+              },
+              children: [
+                for (var index = 0; index < _colors.length; index++)
+                  ColoredBox(
+                    color: _colors[index],
+                    child: Center(
+                      child: Text(
+                        'Page ${index + 1}',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 32,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              children: [
+                Text('Current page: ${_currentPage + 1}'),
+                const SizedBox(height: 12),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: List.generate(
+                    _colors.length,
+                    (index) => Container(
+                      width: 10,
+                      height: 10,
+                      margin: const EdgeInsets.symmetric(horizontal: 4),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: _currentPage == index
+                            ? Colors.deepPurple
+                            : Colors.grey,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
 }
 
-class StatefulPageViewDemo extends StatefulWidget {
-  const StatefulPageViewDemo({super.key});
-
-  @override
-  State<StatefulPageViewDemo> createState() => _StatefulPageViewDemoState();
-}
-
-class _StatefulPageViewDemoState extends State<StatefulPageViewDemo> {
-  int _currentPage = 0;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Expanded(
-          child: PageView(
-            // 🏷️ onPageChanged: page change callback
-            // 🔹 Default: null
-            // 📋 All Options: ValueChanged<int>?
-            onPageChanged: (index) {
-              setState(() {
-                _currentPage = index;
-              });
-            },
-
-            // 🏷️ children: list of page children
-            // 🔹 Default: const <Widget>[]
-            // 📋 All Options: List<Widget>
-            children: const [
-              Center(child: Text("Page 1")),
-              Center(child: Text("Page 2")),
-              Center(child: Text("Page 3")),
-            ],
-          ),
-        ),
-        Text("Current page: $_currentPage"),
-        const SizedBox(height: 16),
-      ],
-    );
-  }
-}
-
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: onPageChanged)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ [ 🎯 PageView ➔ onPageChanged ]
 
-📌 onPageChanged-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - page change হলে callback trigger করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - onPageChanged, children
+1. OnPageChangedPage একটি StatefulWidget; কারণ current page index UI-তে দেখানো হয়।
+2. PageView-এর children list-এ তিনটি page রাখা হয়েছে।
+3. onPageChanged একটি callback; page পরিবর্তিত হলে নতুন zero-based index দেয়।
+4. setState() দিয়ে _currentPage update করা হয়।
+5. Text widget current page number দেখায়।
+6. নিচের indicator row-তে selected page-এর dot আলাদা color পায়।
+7. এখানে PageController ব্যবহার করা হয়নি; callback কাজ করার জন্য controller বাধ্যতামূলক নয়।
 
 ================================================================================
-Section 3: onPageChanged – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 3. LEARNING TOPIC – PAGEVIEW.ONPAGECHANGED
 ================================================================================
-onPageChanged({
+
+📌 onPageChanged-এর কাজ:
+   - PageView-এর current page index পরিবর্তিত হলে callback চালায়।
+   - Callback-এর argument হলো নতুন page-এর zero-based int index।
+   - Page indicator, title, progress বা selected tab update করতে ব্যবহার করা যায়।
+
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. onPageChanged-এর type ValueChanged<int>?।
+   2. Default value null; callback না দিলেও PageView কাজ করে।
+   3. প্রথম page দেখানোর সময় callback-কে initial state setter হিসেবে ধরে নেওয়া যাবে না।
+   4. Callback page change হলে চলে; প্রতিটি pixel scroll update-এ নয়।
+   5. Callback-এর index 0 থেকে শুরু হয়।
+   6. Callback-এর ভেতরে setState() করলে সংশ্লিষ্ট StatefulWidget rebuild হয়।
+   7. শুধু current page দেখাতে চাইলে ScrollController listener-এর বদলে onPageChanged
+      সাধারণত সহজ ও উপযুক্ত।
+
+📌 শেখার লক্ষ্য:
+   - ValueChanged<int> callback বোঝা।
+   - Page index update করা।
+   - Page indicator তৈরি করা।
+   - onPageChanged ও PageController-এর দায়িত্ব আলাদা করা।
+
+================================================================================
+🇧🇩 4. MAIN API REFERENCE – ONPAGECHANGED
+================================================================================
+
+PageView({
   ValueChanged<int>? onPageChanged,
+  ...
 })
 
-Section 4: PageController – ALL MAIN PROPERTIES WITH DEFAULT VALUES
-================================================================================
-PageController({
-  int initialPage = 0,
-  bool keepPage = true,
-  double viewportFraction = 1.0,
-})
+📌 onPageChanged
 
-Section 5: EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-Snippets:
-  PageView(
-    onPageChanged: (index) {
-      setState(() => _page = index);
-    },
-    children: [...],
-  )
+1. Type
+   - ValueChanged<int>?
 
-Related widgets: PageView, PageView.builder, PageController
+2. Default
+   - null
 
-Practice tasks:
-  1. onPageChanged দিয়ে dot indicator তৈরি করুন।
-  2. PageController দিয়ে next/previous button যোগ করুন।
-================================================================================
-*/
+3. Callback signature
+   - void Function(int index)
 
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: onPageChanged)
-================================================================================
+4. index
+   - Type: int
+   - Zero-based current page index।
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 onPageChanged ]
+5. কাজ
+   - PageView-এর current page পরিবর্তিত হলে নতুন index callback-এ পাঠায়।
 
-📌 onPageChanged-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+📌 Callback typedef:
 
-1. উদ্দেশ্য (Purpose):
-   - onPageChanged কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onPageChanged`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Default`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Options`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `page`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Snippets`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `widgets`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - এটি state, controller বা layout configuration-এর সঙ্গে সম্পর্কিত হতে পারে।
-   - Controller ব্যবহার করলে lifecycle শেষে `dispose()` করতে হবে; callback-এ state পরিবর্তন হলে parent rebuild হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - onPageChanged-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+typedef ValueChanged<T> = void Function(T value);
 
 ================================================================================
-🇧🇩 3. ONPAGECHANGED – API / CONFIGURATION REFERENCE
+🇧🇩 4.1 RELATED PAGEVIEW PARAMETERS
 ================================================================================
 
-onPageChanged:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. onPageChanged: এই ফাইলে ব্যবহৃত named argument
-  // 6. Default: এই ফাইলে ব্যবহৃত named argument
-  // 7. Options: এই ফাইলে ব্যবহৃত named argument
-  // 8. page: এই ফাইলে ব্যবহৃত named argument
-  // 9. height: এই ফাইলে ব্যবহৃত named argument
-  // 10. Widget: এই ফাইলে ব্যবহৃত named argument
-  // 11. Snippets: এই ফাইলে ব্যবহৃত named argument
-  // 12. widgets: এই ফাইলে ব্যবহৃত named argument
-  // 13. tasks: এই ফাইলে ব্যবহৃত named argument
+1. controller → PageController?
+   - Page navigation programmatically control করে।
+   - Default null; PageView নিজস্ব controller তৈরি করে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+2. children → List<Widget>
+   - PageView-এর page widgets-এর list।
+
+3. scrollDirection → Axis
+   - Default Axis.horizontal।
+   - Horizontal বা vertical page scrolling নির্ধারণ করে।
+
+4. pageSnapping → bool
+   - Default true।
+   - Scroll শেষ হলে page boundary-তে snap করবে কি না।
+
+5. reverse → bool
+   - Default false।
+   - Scroll direction reverse করে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – PAGECONTROLLER
+🇧🇩 5. RELATED API REFERENCE
 ================================================================================
 
-PageController:
-  // এই ফাইলে শনাক্ত companion/configuration type: PageController
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+1. PageView
+   - Page-based scrolling widget; onPageChanged callback গ্রহণ করে।
+
+2. PageView.builder
+   - itemBuilder দিয়ে page on demand তৈরি করে।
+
+3. PageController
+   - animateToPage(), jumpToPage(), nextPage() ও previousPage() দেয়।
+
+4. ValueChanged<int>
+   - একটি int value গ্রহণকারী void callback typedef।
+
+5. StatefulWidget / State
+   - Callback-এর result UI-তে দেখাতে state পরিচালনা করে।
+
+6. PageStorageKey
+   - PageView-এর scroll position restore করতে সাহায্য করে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
 
-📌 A. Basic use
-   - `onPageChanged`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 A. Print the selected page index
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, onPageChanged` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+PageView(
+  onPageChanged: (index) {
+    debugPrint('Selected page: $index');
+  },
+  children: const [
+    Text('Page 1'),
+    Text('Page 2'),
+    Text('Page 3'),
+  ],
+);
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+📌 B. Update a title
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+PageView(
+  onPageChanged: (index) {
+    setState(() {
+      _title = 'Page ${index + 1}';
+    });
+  },
+  children: const [
+    Text('First'),
+    Text('Second'),
+    Text('Third'),
+  ],
+);
 
-📌 G. Important Related Widgets / APIs:
-   - onPageChanged, PageController, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+📌 C. PageView.builder
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে onPageChanged-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+PageView.builder(
+  itemCount: 10,
+  onPageChanged: (index) {
+    setState(() => _currentPage = index);
+  },
+  itemBuilder: (context, index) {
+    return Center(child: Text('Page ${index + 1}'));
+  },
+);
+
+📌 D. Update a page indicator
+
+PageView(
+  onPageChanged: (index) {
+    setState(() => _currentPage = index);
+  },
+  children: const [
+    PageOne(),
+    PageTwo(),
+    PageThree(),
+  ],
+);
+
+// In the same State's build method, use _currentPage
+// to highlight the selected indicator.
+
+📌 E. Use callback with PageController
+   - PageController page change initiate করে।
+   - onPageChanged নতুন selected page index জানায়।
+   - দুই API-এর কাজ আলাদা; একে অপরের replacement নয়।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- PageView
+- PageController
+- PageView.builder
+- ValueChanged
+- StatefulWidget
+- State
+- PageStorageKey
+- PageMetrics
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a PageView with three pages.
+2. Print the selected index using onPageChanged.
+3. Display the current page number.
+4. Create a dot indicator that updates with the page.
+5. Change the page background color based on index.
+6. Use PageView.builder with ten pages.
+7. Combine onPageChanged with PageController.animateToPage().
+8. Compare onPageChanged with a ScrollController listener.
+9. Change scrollDirection to Axis.vertical and test the callback.
 
 ================================================================================
 */
