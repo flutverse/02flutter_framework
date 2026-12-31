@@ -1,185 +1,453 @@
-// File: 01.FilePicker.dart
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const FilePickerPracticeApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class FilePickerPracticeApp extends StatelessWidget {
+  const FilePickerPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('01.FilePicker Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Card(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.extension, size: 64, color: Colors.deepPurple),
-                const SizedBox(height: 12),
-                Text('01.FilePicker', textAlign: TextAlign.center),
-                const SizedBox(height: 12),
-                OutlinedButton(
-                  onPressed: () {},
-                  child: const Text('Plugin integration point'),
-                ),
-              ],
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: FilePickerPracticePage(),
+    );
+  }
+}
+
+class FilePickerPracticePage extends StatefulWidget {
+  const FilePickerPracticePage({super.key});
+
+  @override
+  State<FilePickerPracticePage> createState() => _FilePickerPracticePageState();
+}
+
+class _FilePickerPracticePageState extends State<FilePickerPracticePage> {
+  List<PlatformFile> _selectedFiles = [];
+  bool _isPicking = false;
+  String? _errorMessage;
+
+  Future<void> _pickFiles() async {
+    setState(() {
+      _isPicking = true;
+      _errorMessage = null;
+    });
+
+    try {
+      final files = await FilePicker.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: ['pdf', 'jpg', 'jpeg', 'png'],
+      );
+
+      if (!mounted) return;
+
+      setState(() => _selectedFiles = files);
+    } catch (error) {
+      if (!mounted) return;
+
+      setState(() => _errorMessage = error.toString());
+    } finally {
+      if (mounted) {
+        setState(() => _isPicking = false);
+      }
+    }
+  }
+
+  Future<void> _readFile(PlatformFile file) async {
+    try {
+      final bytes = await file.readAsBytes();
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('${file.name}: ${bytes.length} bytes read')),
+      );
+    } catch (error) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Could not read file: $error')),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('FilePicker Practice')),
+      body: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          children: [
+            FilledButton.icon(
+              onPressed: _isPicking ? null : _pickFiles,
+              icon: _isPicking
+                  ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.attach_file),
+              label: Text(_isPicking ? 'Opening picker...' : 'Choose files'),
             ),
-          ),
+            if (_errorMessage != null) ...[
+              const SizedBox(height: 12),
+              Text(
+                _errorMessage!,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+            ],
+            const SizedBox(height: 16),
+            Expanded(
+              child: _selectedFiles.isEmpty
+                  ? const Center(child: Text('No files selected'))
+                  : ListView.builder(
+                      itemCount: _selectedFiles.length,
+                      itemBuilder: (context, index) {
+                        final file = _selectedFiles[index];
+
+                        return ListTile(
+                          leading: const Icon(Icons.insert_drive_file),
+                          title: Text(file.name),
+                          subtitle: Text(
+                            '${file.extension ?? 'Unknown type'} • '
+                            '${file.lengthSync() ?? 'Size unavailable'} bytes',
+                          ),
+                          trailing: IconButton(
+                            tooltip: 'Read file',
+                            onPressed: () => _readFile(file),
+                            icon: const Icon(Icons.visibility),
+                          ),
+                        );
+                      },
+                    ),
+            ),
+          ],
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Card)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Card ]
-
-📌 Card-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - বর্তমান pubspec dependency না বদলে plugin integration-এর UI ও architectural boundary দেখানো।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর গুরুত্বপূর্ণ input, state, validation, callback ও accessibility parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: FilePicker)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 FilePicker ]
-
-📌 FilePicker-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - FilePicker কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `mainAxisSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `size`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `textAlign`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onPressed`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - FilePicker-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. file_picker package native/browser file selection API provide করে।
+2. FilePicker.pickFiles() multiple selected PlatformFile-এর List return করে।
+3. FileType.custom ও allowedExtensions extension filtering করে।
+4. Empty List মানে user selection cancel করেছে বা কোনো file select হয়নি।
+5. PlatformFile.name file name দেয়।
+6. PlatformFile.extension file extension দেয়।
+7. PlatformFile.lengthSync() available metadata size দিতে পারে; null হলে unknown।
+8. PlatformFile.readAsBytes() file content Uint8List হিসেবে read করে।
+9. Async picker/read operation-এর পরে mounted check করা হয়েছে।
+10. try/catch/finally error ও loading state manage করে।
 
 ================================================================================
-🇧🇩 3. FILEPICKER – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – FILE PICKER PACKAGE
 ================================================================================
 
-FilePicker:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. padding: এই ফাইলে ব্যবহৃত named argument
-  // 6. mainAxisSize: এই ফাইলে ব্যবহৃত named argument
-  // 7. size: এই ফাইলে ব্যবহৃত named argument
-  // 8. color: এই ফাইলে ব্যবহৃত named argument
-  // 9. height: এই ফাইলে ব্যবহৃত named argument
-  // 10. textAlign: এই ফাইলে ব্যবহৃত named argument
-  // 11. onPressed: এই ফাইলে ব্যবহৃত named argument
-  // 12. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 FilePicker কী?
+   - file_picker একটি external Flutter plugin/package।
+   - Native file explorer বা browser file chooser দিয়ে file select করে।
+   - Android, iOS, Windows, macOS, Linux ও Web support করে; exact features platform অনুযায়ী ভিন্ন।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Important distinction:
+   1. FilePicker Widget নয়; package-এর static API/class।
+   2. FilePicker.pickFile() একটি file select করে।
+   3. FilePicker.pickFiles() একাধিক file select করে এবং List<PlatformFile> দেয়।
+   4. v12+ API-তে FilePickerResult removed; pickFiles() direct List return করে।
+   5. PlatformFile.size removed; length()/lengthSync() ব্যবহার করো।
+   6. FilePicker.pickFiles() cancel হলে empty List return করে।
+   7. PlatformFile.readAsBytes() file content memory-তে load করে।
+   8. বড় file-এর জন্য readAsByteStream() ব্যবহার করে streaming করা যায়।
+   9. Web-এ local filesystem path পাওয়া/ব্যবহার করা যায় না; PlatformFile API ব্যবহার করো।
+   10. File bytes memory-তে load করলে বড় file-এর memory cost বিবেচনা করো।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
-================================================================================
-
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - Package dependency install করা।
+   - Single/multiple file select করা।
+   - Extension filter ব্যবহার করা।
+   - PlatformFile metadata/content access করা।
+   - Bytes বনাম stream ও platform differences বোঝা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – FILEPICKER
 ================================================================================
 
-📌 A. Basic use
-   - `FilePicker`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Package:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, padding` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+file_picker: ^13.6.3
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+📌 Import:
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+import 'package:file_picker/file_picker.dart';
 
-📌 G. Important Related Widgets / APIs:
-   - FilePicker, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+📌 Static methods:
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে FilePicker-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+1. FilePicker.pickFile({...}) → Future<PlatformFile?>
+   - Single file picker open করে।
+   - Cancel হলে null return করে।
+
+2. FilePicker.pickFiles({...}) → Future<List<PlatformFile>>
+   - Multiple file picker open করে।
+   - Cancel হলে empty List return করে।
+
+3. FilePicker.getDirectoryPath({...}) → Future<String?>
+   - Supported platform-এ directory path select করে।
+   - Web-এ supported নয়।
+
+4. FilePicker.pickDirectory({...}) → Future<String?>
+   - Directory selection API; platform support check করো।
+
+5. FilePicker.saveFile({...}) → Future<String?>
+   - Save dialog open করে এবং selected destination/path return করে; platform behavior ভিন্ন হতে পারে।
+
+6. FilePicker.clearTemporaryFiles() → Future<bool?>
+   - Android/iOS temporary files cleanup করে; সব platform support করে না।
+
+📌 Common picker parameters:
+
+1. type → FileType
+   - File category filter।
+
+2. allowedExtensions → List<String>?
+   - FileType.custom হলে extension allow-list।
+
+3. dialogTitle → String?
+   - Platform picker dialog title যেখানে supported।
+
+4. initialDirectory → String?
+   - Initial directory hint যেখানে supported।
+
+5. lockParentWindow / platform options
+   - Platform-specific window behavior; current package version অনুযায়ী options class ব্যবহার করো।
+
+📌 v13 migration:
+   - pickFiles() returns List<PlatformFile>; FilePickerResult ব্যবহার করো না।
+   - Single file-এর জন্য pickFile()।
+   - allowMultiple/withData/withReadStream parameters removed।
+   - PlatformFile.size removed; length() বা lengthSync() ব্যবহার করো।
+   - withData true-এর বদলে readAsBytes() call করো।
+   - withReadStream true-এর বদলে readAsByteStream() call করো।
+
+================================================================================
+🇧🇩 4.1 FILETYPE – ENUM
+================================================================================
+
+1. FileType.any
+   - Any file type।
+
+2. FileType.media
+   - Media files।
+
+3. FileType.image
+   - Image files।
+
+4. FileType.video
+   - Video files।
+
+5. FileType.audio
+   - Audio files।
+
+6. FileType.custom
+   - allowedExtensions list অনুযায়ী filter।
+
+📌 FileType.custom ব্যবহার করলে allowedExtensions provide করো।
+
+================================================================================
+🇧🇩 4.2 PLATFORMFILE – IMPORTANT PROPERTIES
+================================================================================
+
+1. name → String
+   - Selected file name।
+
+2. extension → String?
+   - File extension; extension না থাকলে null।
+
+3. identifier → String?
+   - Platform-specific file identifier।
+
+4. path → String?
+   - Available platform-এ file path; web-এ null হতে পারে।
+   - Cross-platform code-এ path-এর উপর নির্ভর করো না।
+
+5. xFile → XFile?
+   - cross_file package-এর XFile representation, যেখানে available।
+
+📌 size property v12+ এ removed; size-এর জন্য length() ব্যবহার করো।
+
+================================================================================
+🇧🇩 4.3 PLATFORMFILE – IMPORTANT METHODS
+================================================================================
+
+1. readAsBytes() → Future<Uint8List>
+   - File content memory-তে read করে।
+
+2. readAsByteStream() → Stream<Uint8List>
+   - File content chunks/stream হিসেবে read করে।
+
+3. length() → Future<int?>
+   - File length read করে; unavailable হলে null হতে পারে।
+
+4. lengthSync() → int?
+   - Picker-reported length synchronously দেয়; unavailable হলে null।
+
+5. clearTemporaryFiles()
+   - FilePicker static API; PlatformFile instance method নয়।
+
+================================================================================
+🇧🇩 4.4 FILEPICKER – IMPORTANT USAGE PATTERNS
+================================================================================
+
+📌 Single file:
+
+final PlatformFile? file = await FilePicker.pickFile();
+
+📌 Multiple files:
+
+final List<PlatformFile> files = await FilePicker.pickFiles();
+
+📌 Custom extensions:
+
+final files = await FilePicker.pickFiles(
+  type: FileType.custom,
+  allowedExtensions: ['pdf', 'jpg', 'png'],
+);
+
+📌 Read bytes:
+
+final Uint8List bytes = await file.readAsBytes();
+
+📌 Stream bytes:
+
+final stream = file.readAsByteStream();
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. PlatformFile
+   - Selected file metadata/content reader।
+
+2. FileType
+   - File category enum।
+
+3. XFile
+   - cross_file package file abstraction।
+
+4. Uint8List
+   - Binary file bytes।
+
+5. Stream<Uint8List>
+   - Chunked binary data।
+
+6. FilePickerOptions
+   - Picker configuration types।
+
+7. AndroidOptions
+   - Android-specific picker options।
+
+8. DarwinOptions
+   - iOS/macOS-specific options।
+
+9. WebOptions
+   - Browser-specific picker options।
+
+10. WindowsOptions/LinuxOptions
+    - Desktop-specific picker options।
+
+11. path_provider
+    - App-owned storage directories; file_picker-এর বিকল্প নয়।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Pick one file
+
+final PlatformFile? file = await FilePicker.pickFile();
+
+if (file == null) {
+  // User cancelled.
+  return;
+}
+
+📌 B. Pick multiple files
+
+final files = await FilePicker.pickFiles();
+
+if (files.isEmpty) {
+  // User cancelled or selected nothing.
+  return;
+}
+
+📌 C. Filter PDF files
+
+final files = await FilePicker.pickFiles(
+  type: FileType.custom,
+  allowedExtensions: ['pdf'],
+);
+
+📌 D. Read bytes
+
+final Uint8List bytes = await file.readAsBytes();
+
+📌 E. Stream large file
+
+final Stream<Uint8List> byteStream = file.readAsByteStream();
+
+📌 F. File size
+
+final int? knownLength = file.lengthSync();
+final int? actualLength = knownLength ?? await file.length();
+
+📌 G. Save file
+   - FilePicker.saveFile() platform support ও API version check করে ব্যবহার করো।
+   - User-selected save destination-এ bytes write করার package API অনুযায়ী implementation করো।
+
+📌 H. Security/privacy
+   - User-selected file contents trusted input নয়।
+   - Extension alone দিয়ে file type/security নিশ্চিত হয় না।
+   - Upload-এর আগে size/type/content validation করো।
+   - Large files পুরোটা memory-তে load না করে stream করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND APIS
+================================================================================
+
+- FilePicker
+- PlatformFile
+- FileType
+- XFile
+- Uint8List
+- Stream<Uint8List>
+- AndroidOptions
+- DarwinOptions
+- WebOptions
+- WindowsOptions
+- LinuxOptions
+- FilePicker.pickFile
+- FilePicker.pickFiles
+- FilePicker.saveFile
+- path_provider
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and choose a PDF/image file.
+2. Select multiple files.
+3. Select one file using pickFile().
+4. Filter only PDF extensions.
+5. Read a selected file using readAsBytes().
+6. Read a large file using readAsByteStream().
+7. Display name, extension and length.
+8. Handle cancel and platform errors.
+9. Compare Android, desktop and web behavior.
+10. Explain why PlatformFile.path and file size may be unavailable on some platforms.
 
 ================================================================================
 */
