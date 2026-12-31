@@ -59,13 +59,12 @@ SelectionContainer selectable content-এর selection participation ও boundar
 ================================================================================
 🇧🇩 4. MAIN API REFERENCE
 ================================================================================
-- SelectionContainer({Key? key, LocalKey? groupId, Widget? child}): selection
-  container তৈরি করে।
-- SelectionContainer.disabled({Key? key, Widget? child}): subtree selection disable।
-- groupId: LocalKey?; selection group identity।
-- child: Widget?; child subtree।
-- SelectionContainer.maybeOf(context): nearest selection container lookup।
-- SelectionContainer.of(context): nearest selection container lookup।
+- SelectionContainer({Key? key, SelectionRegistrar? registrar, required SelectionContainerDelegate delegate, required Widget child}): custom selection container তৈরি করে।
+- SelectionContainer.disabled({Key? key, required Widget child}): subtree selection disable করে।
+- registrar: SelectionRegistrar?; parent selection registrar; null হলে context থেকে resolve হয়।
+- delegate: SelectionContainerDelegate; child Selectables-এর selection events handle করে।
+- child: Widget; required child subtree।
+- SelectionContainer.maybeOf(BuildContext context) → SelectionRegistrar?: nearest selection registrar দেয়; না থাকলে null।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
@@ -73,6 +72,8 @@ SelectionContainer selectable content-এর selection participation ও boundar
 - SelectionArea: selectable region তৈরি করে।
 - SelectableRegion: lower-level selection region।
 - SelectionRegistrar: selectable clients register করে।
+- SelectionContainerDelegate: selection events-এর routing/handling customize করে।
+- StaticSelectionContainerDelegate: static selectable children-এর default delegate implementation।
 - SelectionListener: selection change observe করে।
 - SelectableText: single selectable text widget।
 
@@ -88,6 +89,9 @@ SelectionContainer selectable content-এর selection participation ও boundar
 🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
 ================================================================================
 - SelectionContainer
+- SelectionContainerDelegate
+- StaticSelectionContainerDelegate
+- SelectionRegistrar
 - SelectionArea
 - SelectableRegion
 - SelectionRegistrar
