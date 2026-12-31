@@ -136,7 +136,7 @@ AlignmentGeometry.lerp(
 )
 
    - দুই AlignmentGeometry-এর মধ্যে linear interpolation করে।
-   - Input null হলে Alignment.center থেকে বা পর্যন্ত interpolate করে।
+   - a null হলে AlignmentDirectional/Alignment-এর zero coordinate থেকে b পর্যন্ত interpolate করে; b null হলে a থেকে zero coordinate-এ interpolate করে।
    - Mixed subtype হলে result resolve() করে concrete Alignment-এ convert করা যায়।
 
 ================================================================================
