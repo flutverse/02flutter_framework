@@ -16,6 +16,7 @@ class VerticesPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('Vertices Practice')),
@@ -40,10 +41,10 @@ class _VerticesPainter extends CustomPainter {
         Offset(10, size.height - 10),
         Offset(size.width - 10, size.height - 10),
       ],
-      colors: const [
+      colors: [
+        Colors.teal.shade200,
         Colors.teal,
-        Colors.teal,
-        Colors.teal,
+        Colors.teal.shade900,
       ],
     );
 
