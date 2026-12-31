@@ -25,7 +25,7 @@ class LayerManagementPracticeApp extends StatelessWidget {
                 width: 240,
                 height: 140,
                 decoration: BoxDecoration(
-                  color: Colors.deepPurple,
+                  color: Colors.teal,
                   borderRadius: BorderRadius.circular(16),
                 ),
                 alignment: Alignment.center,
