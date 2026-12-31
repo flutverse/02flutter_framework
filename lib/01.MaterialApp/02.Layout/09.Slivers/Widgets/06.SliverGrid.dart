@@ -32,7 +32,7 @@ class SliverGridPracticeApp extends StatelessWidget {
               ),
               delegate: SliverChildBuilderDelegate(
                 (context, index) => Container(
-                  color: Colors.deepPurple.shade100,
+                  color: Colors.teal.shade100,
                   alignment: Alignment.center,
                   child: Text('Grid $index'),
                 ),
