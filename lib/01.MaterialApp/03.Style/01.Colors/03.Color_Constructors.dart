@@ -1,172 +1,255 @@
-// File: 03.Color_Constructors.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const ColorConstructorsApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class ColorConstructorsApp extends StatelessWidget {
+  const ColorConstructorsApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('03.Color Constructors Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: ColoredBox(
-          color: Colors.deepPurple.shade100,
-          child: const Padding(
-            padding: EdgeInsets.all(24),
-            child: Text(
-              "Color palette",
-              style: TextStyle(color: Colors.deepPurple, fontSize: 24),
-            ),
-          ),
+  Widget build(BuildContext context) {
+    const Color hexColor = Color(0xFF42A5F5);
+    const Color fromColor = Color.from(
+      alpha: 1,
+      red: 0.2588,
+      green: 0.6471,
+      blue: 0.9608,
+    );
+    const Color argbColor = Color.fromARGB(255, 66, 165, 245);
+    const Color rgboColor = Color.fromRGBO(66, 165, 245, 1);
+
+    const colors = [
+      hexColor,
+      fromColor,
+      argbColor,
+      rgboColor,
+    ];
+
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Color Constructors Practice')),
+        body: ListView.builder(
+          itemCount: colors.length,
+          itemBuilder: (context, index) {
+            final color = colors[index];
+
+            return ListTile(
+              leading: CircleAvatar(backgroundColor: color),
+              title: Text('Color constructor ${index + 1}'),
+              subtitle: Text(
+                'ARGB32: 0x${color.toARGB32().toRadixString(16).toUpperCase()}',
+              ),
+            );
+          },
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: ColoredBox)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 ColoredBox ]
-
-📌 ColoredBox-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - Color, Material palette ও ColorScheme-এর ব্যবহার দেখানো।
-
-2. প্যারামিটার ম্যাপিং:
-   - উদাহরণে বিষয়টির গুরুত্বপূর্ণ constructor বা rendering option-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-   - visual style, painting, layout এবং accessibility-এর সম্পর্ক ব্যাখ্যা করা হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Color Constructors)
+🇧🇩 1. COLOR – CONSTRUCTOR EXAMPLE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Color Constructors ]
-
-📌 Color Constructors-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Color Constructors কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `fontSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Color Constructors-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. Color(0xFF42A5F5) hexadecimal ARGB value থেকে Color তৈরি করে।
+2. Color.from() floating-point alpha/red/green/blue channel ব্যবহার করে।
+3. Color.fromARGB() integer ARGB channel ব্যবহার করে।
+4. Color.fromRGBO() integer RGB channel ও opacity ব্যবহার করে।
+5. একই color চারভাবে তৈরি করা হয়েছে।
+6. toARGB32() explicit 32-bit ARGB representation দেয়।
 
 ================================================================================
-🇧🇩 3. COLOR CONSTRUCTORS – API / CONFIGURATION REFERENCE
+🇧🇩 2. COLOR – CONSTRUCTORS
 ================================================================================
 
-Color Constructors:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. color: এই ফাইলে ব্যবহৃত named argument
-  // 6. padding: এই ফাইলে ব্যবহৃত named argument
-  // 7. style: এই ফাইলে ব্যবহৃত named argument
-  // 8. fontSize: এই ফাইলে ব্যবহৃত named argument
-  // 9. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 A. Color(int value)
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+const Color color = Color(0xFF42A5F5);
+
+   - Lower 32 bits থেকে sRGB color তৈরি করে।
+   - Format: 0xAARRGGBB।
+   - AA = Alpha, RR = Red, GG = Green, BB = Blue।
+   - Full 8 hexadecimal digits ব্যবহার করো।
+   - 0xFFFFFF দিলে alpha byte 0 হওয়ায় color transparent হবে।
+   - 0xFFFFFFFF দিলে fully opaque white হবে।
+
+📌 B. Color.from()
+
+const Color color = Color.from(
+  alpha: 1.0,
+  red: 0.2588,
+  green: 0.6471,
+  blue: 0.9608,
+  colorSpace: ColorSpace.sRGB,
+);
+
+   - Floating-point channel values ব্যবহার করে।
+   - alpha/red/green/blue-এর range 0.0–1.0।
+   - colorSpace default ColorSpace.sRGB।
+   - Wide-gamut color space প্রয়োজন হলে colorSpace নির্দিষ্ট করা যায়।
+
+📌 C. Color.fromARGB()
+
+const Color color = Color.fromARGB(255, 66, 165, 245);
+
+   - চারটি integer channel নেয়।
+   - Signature: Color.fromARGB(int a, int r, int g, int b)
+   - প্রতিটি channel-এর lower 8 bits ব্যবহার হয়।
+   - সাধারণ range: 0–255।
+
+📌 D. Color.fromRGBO()
+
+const Color color = Color.fromRGBO(66, 165, 245, 1.0);
+
+   - Red, Green, Blue integer channel এবং Opacity double নেয়।
+   - Signature: Color.fromRGBO(int r, int g, int b, double opacity)
+   - RGB channel range: 0–255।
+   - opacity range: 0.0–1.0।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – TEXTSTYLE
+🇧🇩 3. COLOR – IMPORTANT PROPERTIES
 ================================================================================
 
-TextStyle:
-  // এই ফাইলে শনাক্ত companion/configuration type: TextStyle
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+1. a → double
+   - Alpha channel; 0.0–1.0।
+
+2. r → double
+   - Red channel; 0.0–1.0।
+
+3. g → double
+   - Green channel; 0.0–1.0।
+
+4. b → double
+   - Blue channel; 0.0–1.0।
+
+5. alpha → int
+   - Alpha channel-এর 8-bit value; 0–255।
+
+6. red → int
+   - Red channel-এর 8-bit value; 0–255।
+
+7. green → int
+   - Green channel-এর 8-bit value; 0–255।
+
+8. blue → int
+   - Blue channel-এর 8-bit value; 0–255।
+
+9. opacity → double
+   - Alpha channel-এর 0.0–1.0 representation।
+
+10. colorSpace → ColorSpace
+    - Color-এর color space।
+
+11. value → int
+    - Deprecated।
+    - Explicit 32-bit representation-এর জন্য toARGB32() ব্যবহার করো।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. COLOR – IMPORTANT METHODS
 ================================================================================
 
-📌 A. Basic use
-   - `Color Constructors`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. withValues({
+     double? alpha,
+     double? red,
+     double? green,
+     double? blue,
+     ColorSpace? colorSpace,
+   }) → Color
+   - Selected color channel update করে নতুন Color ফেরত দেয়।
+   - নতুন code-এ opacity/channel update-এর জন্য preferred method।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, color` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+2. toARGB32() → int
+   - Color-এর 32-bit ARGB representation ফেরত দেয়।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+3. computeLuminance() → double
+   - Relative brightness value 0.0–1.0 ফেরত দেয়।
+   - Contrast/accessibility analysis-এ ব্যবহার হয়।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+4. Color.alphaBlend(Color foreground, Color background) → Color
+   - Transparent foreground color background-এর উপর blend করে।
 
-📌 G. Important Related Widgets / APIs:
-   - Color Constructors, TextStyle, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+5. Color.getAlphaFromOpacity(double opacity) → int
+   - Opacity থেকে 8-bit alpha value হিসাব করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Color Constructors-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+6. Color.lerp(Color? x, Color? y, double t) → Color?
+   - দুইটি color-এর মধ্যে linear interpolation করে।
+
+📌 Deprecated methods:
+   - withOpacity(double) → withValues(alpha: ...) ব্যবহার করো।
+   - value → toARGB32() ব্যবহার করো।
+   - Legacy withAlpha/withRed/withGreen/withBlue methods-এর পরিবর্তে withValues()
+     ব্যবহার করো।
+
+================================================================================
+🇧🇩 5. COLORSPACE – IMPORTANT ENUM VALUES
+================================================================================
+
+ColorSpace.sRGB
+   - Standard RGB color space।
+   - Color constructor ও from() constructor-এর default।
+
+ColorSpace.extendedSRGB
+   - Extended sRGB color space।
+
+ColorSpace.displayP3
+   - Display P3 wide-gamut color space।
+
+📌 ColorSpace-এর available values SDK version অনুযায়ী যাচাই করো; এই list-কে complete
+   enum inventory হিসেবে ধরো না।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING AND PRACTICE
+================================================================================
+
+📌 A. Alpha transparency
+
+const Color translucent = Color.fromARGB(128, 66, 165, 245);
+
+📌 B. Change alpha withValues
+
+final Color translucent = Colors.blue.withValues(alpha: 0.3);
+
+📌 C. Change one channel
+
+final Color customBlue = Colors.blue.withValues(
+  red: 0.2,
+  green: 0.4,
+);
+
+📌 D. Convert to ARGB32
+
+final int argb32 = Colors.teal.toARGB32();
+
+📌 E. Blend two colors
+
+final Color blended = Color.alphaBlend(
+  Colors.black.withValues(alpha: 0.2),
+  Colors.white,
+);
+
+📌 F. Interpolate colors
+
+final Color? middle = Color.lerp(
+  Colors.red,
+  Colors.blue,
+  0.5,
+);
+
+📌 G. Luminance
+
+final double brightness = Colors.teal.computeLuminance();
+
+📌 Practice Tasks:
+   1. একই RGB color চারটি constructor দিয়ে তৈরি করো।
+   2. 0xAARRGGBB format-এর প্রতিটি channel পরিবর্তন করো।
+   3. Alpha 0, 128 ও 255 compare করো।
+   4. Color.from() দিয়ে ColorSpace.sRGB color তৈরি করো।
+   5. withValues() দিয়ে alpha ও RGB channel পরিবর্তন করো।
+   6. value deprecated property-এর বদলে toARGB32() ব্যবহার করো।
+   7. Color.alphaBlend() দিয়ে foreground/background blend করো।
+   8. Color.lerp() দিয়ে animation-এর মাঝের color বের করো।
+   9. computeLuminance() দিয়ে দুইটি color compare করো।
 
 ================================================================================
 */
