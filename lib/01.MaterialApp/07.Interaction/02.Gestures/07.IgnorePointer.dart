@@ -11,13 +11,13 @@ class RootApp extends StatelessWidget {
     home: Scaffold(
       appBar: AppBar(
         title: const Text('07.IgnorePointer Practice'),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: Colors.teal,
         foregroundColor: Colors.white,
       ),
       body: Center(
         child: IgnorePointer(
           ignoring: true,
-          child: ElevatedButton(onPressed: () {}, child: const Text('Ignored')),
+          child: ElevatedButton(onPressed: () => debugPrint('This callback is ignored by IgnorePointer'), child: const Text('Ignored')),
         ),
       ),
     ),
