@@ -112,7 +112,7 @@ class _IgnorePointerPageState extends State<IgnorePointerPage> {
 IgnorePointer({
   Key? key,
   bool ignoring = true,
-  @Deprecated(...) bool? ignoringSemantics,
+  @Deprecated('Use ExcludeSemantics instead.') bool? ignoringSemantics,
   Widget? child,
 })
 
@@ -247,7 +247,7 @@ Stack(
 - ExcludeSemantics
 - Listener
 - GestureDetector
-- IgnoreFocus
+- ExcludeFocus
 - Visibility
 
 ================================================================================
