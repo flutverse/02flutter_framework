@@ -1,162 +1,256 @@
-// File: 08.SizedBox.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const SizedBoxPracticeApp());
+
+class SizedBoxPracticeApp extends StatelessWidget {
+  const SizedBoxPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('08.SizedBox Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: SizedBox(
-          width: 180,
-          height: 100,
-          child: const Center(child: Text("SizedBox")),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('SizedBox Practice')),
+        body: Center(
+          child: SizedBox(
+            width: 180,
+            height: 100,
+            child: ColoredBox(
+              color: Colors.deepPurple.shade100,
+              child: const Center(child: Text('SizedBox')),
+            ),
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: SizedBox)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 SizedBox ]
-
-📌 SizedBox-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - নির্দিষ্ট width ও height constraint দেওয়া।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর layout, sizing, direction, child এবং callback parameter-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: SizedBox)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 SizedBox ]
-
-📌 SizedBox-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - SizedBox কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - এটি state, controller বা layout configuration-এর সঙ্গে সম্পর্কিত হতে পারে।
-   - Controller ব্যবহার করলে lifecycle শেষে `dispose()` করতে হবে; callback-এ state পরিবর্তন হলে parent rebuild হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - SizedBox-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. MaterialApp অ্যাপের root widget।
+2. Scaffold একটি Material page structure তৈরি করে।
+3. Center SizedBox-কে available space-এর কেন্দ্রে রাখে।
+4. SizedBox width: 180 এবং height: 100 দিয়ে child-এর জন্য নির্দিষ্ট size
+   constraints তৈরি করে।
+5. ColoredBox ওই নির্ধারিত area-তে background color আঁকে।
+6. Inner Center Text-কে SizedBox-এর মাঝখানে রাখে।
 
 ================================================================================
-🇧🇩 3. SIZEDBOX – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – SIZEDBOX
 ================================================================================
 
-SizedBox:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. width: এই ফাইলে ব্যবহৃত named argument
-  // 6. height: এই ফাইলে ব্যবহৃত named argument
-  // 7. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 SizedBox-এর কাজ:
+   - নির্দিষ্ট width এবং height constraint তৈরি করে।
+   - Child-কে নির্দিষ্ট dimension-এর মধ্যে রাখে।
+   - Child ছাড়াও fixed gap বা empty space তৈরি করতে পারে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. SizedBox একটি SingleChildRenderObjectWidget।
+   2. width, height এবং child optional।
+   3. width ও height দেওয়া হলে child-এর জন্য tight constraints তৈরি হয়।
+   4. width বা height null হলে সেই axis-এ parent constraints কার্যকর থাকে।
+   5. child null হলে নির্দিষ্ট dimension-এর empty box তৈরি হয়।
+   6. SizedBox.expand parent-এর maximum available size নিতে চেষ্টা করে।
+   7. SizedBox.shrink zero size-এর box তৈরি করে।
+   8. SizedBox.square square dimension তৈরি করে।
+
+📌 গুরুত্বপূর্ণ পার্থক্য:
+   - SizedBox(width: 20) একটি width constraint তৈরি করে।
+   - const SizedBox(width: 20, height: 20) fixed-size empty space-ও হতে পারে।
+   - Container আরও বেশি decoration, padding, margin এবং alignment feature দেয়।
+   - Spacer হলো Flex layout-এর remaining space ভাগ করে নেওয়ার widget।
+
+📌 শেখার লক্ষ্য:
+   - Fixed width ও height নির্ধারণ করা।
+   - Empty spacing তৈরি করা।
+   - expand, shrink ও square constructor ব্যবহার করা।
+   - Parent constraints-এর সঙ্গে SizedBox-এর আচরণ বোঝা।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 4. MAIN API REFERENCE – SIZEDBOX
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+SizedBox({
+  Key? key,
+  double? width,
+  double? height,
+  Widget? child,
+})
+
+📌 Constructor Parameters:
+
+1. key
+   - Type: Key?
+   - Default: null
+   - Widget identity নির্ধারণে ব্যবহৃত হয়।
+
+2. width
+   - Type: double?
+   - Default: null
+   - Child-এর width constraint নির্ধারণ করে।
+
+3. height
+   - Type: double?
+   - Default: null
+   - Child-এর height constraint নির্ধারণ করে।
+
+4. child
+   - Type: Widget?
+   - Default: null
+   - যে widget-কে নির্দিষ্ট constraints-এর মধ্যে রাখা হবে।
+
+📌 Named Constructors:
+
+1. SizedBox.expand({Key? key, Widget? child})
+   - Parent-এর maximum available width ও height নেওয়ার চেষ্টা করে।
+
+2. SizedBox.shrink({Key? key, Widget? child})
+   - Zero width ও height constraints তৈরি করে।
+
+3. SizedBox.square({Key? key, double? dimension, Widget? child})
+   - একই dimension দিয়ে width ও height নির্ধারণ করে।
+
+4. SizedBox.fromSize({Key? key, Size? size, Widget? child})
+   - Size object থেকে width ও height নেয়।
+
+5. SizedBox(width: ..., height: ...)
+   - সাধারণ constructor দিয়ে custom dimension নির্ধারণ করে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 SIZE – RELATED VALUE CLASS
 ================================================================================
 
-📌 A. Basic use
-   - `SizedBox`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+Size(width, height)
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, width` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+📌 Common values:
+   - Size.zero
+   - Size.infinite
+   - Size.square(dimension)
+   - Size.fromWidth(width)
+   - Size.fromHeight(height)
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+📌 SizedBox.fromSize(size: const Size(160, 80)) ব্যবহার করে Size object থেকে
+   width ও height নির্ধারণ করা যায়।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
 
-📌 G. Important Related Widgets / APIs:
-   - SizedBox, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+1. ConstrainedBox
+   - Child-এর জন্য BoxConstraints নির্ধারণ করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে SizedBox-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+2. Container
+   - Size constraints-এর পাশাপাশি decoration, padding, margin ও alignment দেয়।
+
+3. Spacer
+   - Row, Column বা Flex-এর remaining space ভাগ করে নেয়।
+
+4. Expanded
+   - Flex-এর main axis-এ available space পূরণ করে।
+
+5. Flexible
+   - Flex child-এর available space ব্যবহার নিয়ন্ত্রণ করে।
+
+6. Size
+   - Width ও height-এর pair ধারণ করে।
+
+7. BoxConstraints
+   - Minimum ও maximum width/height constraint ধারণ করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Fixed size
+
+const SizedBox(
+  width: 160,
+  height: 80,
+  child: ColoredBox(color: Colors.teal),
+);
+
+📌 B. Empty horizontal gap
+
+Row(
+  children: const [
+    Text('First'),
+    SizedBox(width: 16),
+    Text('Second'),
+  ],
+);
+
+📌 C. Empty vertical gap
+
+Column(
+  children: const [
+    Text('First'),
+    SizedBox(height: 16),
+    Text('Second'),
+  ],
+);
+
+📌 D. Expand
+
+const SizedBox.expand(
+  child: ColoredBox(color: Colors.teal),
+);
+
+📌 E. Shrink
+
+const SizedBox.shrink();
+
+📌 F. Square
+
+const SizedBox.square(
+  dimension: 100,
+  child: ColoredBox(color: Colors.teal),
+);
+
+📌 G. From Size
+
+const SizedBox.fromSize(
+  size: Size(180, 100),
+  child: ColoredBox(color: Colors.teal),
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- SizedBox
+- Size
+- BoxConstraints
+- ConstrainedBox
+- Container
+- Spacer
+- Expanded
+- Flexible
+- Row
+- Column
+- Flex
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a SizedBox with fixed width and height.
+2. Create horizontal and vertical gaps between widgets.
+3. Compare SizedBox.expand() and SizedBox.shrink().
+4. Create a square using SizedBox.square().
+5. Use SizedBox.fromSize() with a Size object.
+6. Compare SizedBox with Container.
+7. Use SizedBox inside Row and Column.
+8. Test how parent constraints affect SizedBox dimensions.
 
 ================================================================================
 */
