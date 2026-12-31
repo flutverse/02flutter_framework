@@ -29,7 +29,7 @@ class GridViewBuilderPracticeApp extends StatelessWidget {
           itemCount: 100,
           itemBuilder: (context, index) {
             return Card(
-              color: Colors.deepPurple.shade100,
+              color: Colors.teal.shade100,
               child: Center(child: Text('Grid item $index')),
             );
           },
