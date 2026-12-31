@@ -14,6 +14,7 @@ class OverflowBoxPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('OverflowBox Practice')),
@@ -31,7 +32,7 @@ class OverflowBoxPracticeApp extends StatelessWidget {
               child: Container(
                 width: 240,
                 height: 140,
-                color: Colors.deepPurple,
+                color: Colors.teal,
                 alignment: Alignment.center,
                 child: const Text(
                   'Larger child',
