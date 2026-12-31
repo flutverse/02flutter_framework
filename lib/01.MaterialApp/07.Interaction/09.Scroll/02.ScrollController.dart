@@ -105,7 +105,8 @@ ScrollController({
   double initialScrollOffset = 0.0,
   bool keepScrollOffset = true,
   String? debugLabel,
-  double? oldInitialScrollOffset,
+  void Function(ScrollPosition position)? onAttach,
+  void Function(ScrollPosition position)? onDetach,
 })
 
 প্রধান parameter ও member:
