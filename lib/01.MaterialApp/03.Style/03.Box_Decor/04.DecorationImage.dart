@@ -116,6 +116,7 @@ class DecorationImagePracticeApp extends StatelessWidget {
 
 const DecorationImage({
   required ImageProvider<Object> image,
+  ImageProvider<Object>? placeholder,
   ImageErrorListener? onError,
   ColorFilter? colorFilter,
   BoxFit? fit,
@@ -134,50 +135,53 @@ const DecorationImage({
 
 1. image → ImageProvider<Object>
    - Required।
-   - Image source provider; AssetImage/NetworkImage/FileImage/MemoryImage ব্যবহার হয়।
+   - Main image source provider; AssetImage/NetworkImage/FileImage/MemoryImage ব্যবহার হয়।
 
-2. onError → ImageErrorListener?
-   - Image load/decode failure হলে error callback।
+2. placeholder → ImageProvider<Object>?
+   - Main image loading অবস্থায় optional placeholder image paint করে।
 
-3. colorFilter → ColorFilter?
+3. onError → ImageErrorListener?
+   - Main image বা placeholder load/decode failure হলে error callback।
+
+4. colorFilter → ColorFilter?
    - Image paint করার আগে color filter apply করে।
 
-4. fit → BoxFit?
+5. fit → BoxFit?
    - Image box-এর মধ্যে কীভাবে fit/crop হবে।
 
-5. alignment → AlignmentGeometry
+6. alignment → AlignmentGeometry
    - Default Alignment.center।
    - Image-এর alignment/position নির্ধারণ করে।
 
-6. centerSlice → Rect?
+7. centerSlice → Rect?
    - Nine-patch scaling-এর center region নির্ধারণ করে।
    - Resizable frame/button image-এ ব্যবহার হয়।
 
-7. repeat → ImageRepeat
+8. repeat → ImageRepeat
    - Default ImageRepeat.noRepeat।
    - Box-এর uncovered area-তে image repeat করবে কি না।
 
-8. matchTextDirection → bool
+9. matchTextDirection → bool
    - Default false।
    - TextDirection অনুযায়ী image horizontally flip করবে কি না।
 
-9. scale → double
-   - Default 1.0।
-   - Image pixel density scale factor।
+10. scale → double
+    - Default 1.0।
+    - Image pixel density scale factor।
 
-10. opacity → double
+11. opacity → double
     - Default 1.0।
     - Image pixel opacity multiplier।
 
-11. filterQuality → FilterQuality
+12. filterQuality → FilterQuality
     - Default FilterQuality.medium।
     - Image scaling-এর sampling quality/performance trade-off।
 
-12. invertColors → bool
+13. invertColors → bool
     - Default false।
     - Image colors invert করবে কি না।
 
-13. isAntiAlias → bool
+14. isAntiAlias → bool
     - Default false।
     - Image painting-এ anti-aliasing প্রয়োগ করবে কি না।
 
@@ -186,10 +190,13 @@ const DecorationImage({
 ================================================================================
 
 1. image → ImageProvider<Object>
-   - Image source।
+   - Main image source।
 
-2. onError → ImageErrorListener?
-   - Load failure callback।
+2. placeholder → ImageProvider<Object>?
+   - Main image loading অবস্থায় placeholder image।
+
+3. onError → ImageErrorListener?
+   - Main image/placeholder load failure callback।
 
 3. colorFilter → ColorFilter?
    - Color transformation।
@@ -333,7 +340,15 @@ DecorationImage(
   filterQuality: FilterQuality.high,
 );
 
-📌 G. Error handling
+📌 G. Placeholder while loading
+
+DecorationImage(
+  image: const NetworkImage('https://example.com/photo.jpg'),
+  placeholder: const AssetImage('assets/images/placeholder.jpg'),
+  fit: BoxFit.cover,
+);
+
+📌 H. Error handling
 
 DecorationImage(
   image: const NetworkImage('https://example.com/photo.jpg'),
@@ -342,7 +357,7 @@ DecorationImage(
   },
 );
 
-📌 H. Nine-patch image
+📌 I. Nine-patch image
    - centerSlice দিয়ে stretchable center region নির্ধারণ করো।
    - Button/frame background image resize করেও corner proportions বজায় রাখো।
 
