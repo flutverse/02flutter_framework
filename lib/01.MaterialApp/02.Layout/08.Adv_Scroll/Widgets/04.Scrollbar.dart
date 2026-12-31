@@ -14,9 +14,11 @@ class ScrollbarPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
+        colorSchemeSeed: Colors.teal,
         scrollbarTheme: const ScrollbarThemeData(
           thumbVisibility: WidgetStatePropertyAll(true),
           trackVisibility: WidgetStatePropertyAll(true),
@@ -425,7 +427,7 @@ Scrollbar(
       scrollDirection: Axis.horizontal,
       children: const [
         SizedBox(width: 120, child: ColoredBox(color: Colors.teal)),
-        SizedBox(width: 120, child: ColoredBox(color: Colors.orange)),
+        SizedBox(width: 120, child: ColoredBox(color: Colors.teal)),
       ],
     ),
   ),
