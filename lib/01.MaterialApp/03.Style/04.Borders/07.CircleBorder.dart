@@ -139,8 +139,8 @@ const CircleBorder({
    - Circle/oval deformation ratio।
 
 3. dimensions → EdgeInsetsGeometry
-   - ShapeBorder-এর border inset information।
-   - Circle-এর actual dimensions Rect না জানা পর্যন্ত নির্ভুলভাবে নির্ধারণ করা যায় না।
+   - OutlinedBorder থেকে inherited; side.strokeInset অনুযায়ী border inset ফেরত দেয়।
+   - এটি circle-এর actual width/height নয়।
 
 ================================================================================
 🇧🇩 4.2 CIRCLEBORDER – METHODS
