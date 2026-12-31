@@ -1,185 +1,441 @@
-// File: 01.ImagePicker.dart
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const ImagePickerPracticeApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class ImagePickerPracticeApp extends StatelessWidget {
+  const ImagePickerPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('01.ImagePicker Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Card(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: ImagePickerPracticePage(),
+    );
+  }
+}
+
+class ImagePickerPracticePage extends StatefulWidget {
+  const ImagePickerPracticePage({super.key});
+
+  @override
+  State<ImagePickerPracticePage> createState() => _ImagePickerPracticePageState();
+}
+
+class _ImagePickerPracticePageState extends State<ImagePickerPracticePage> {
+  final ImagePicker _picker = ImagePicker();
+
+  Uint8List? _imageBytes;
+  String? _imageName;
+  String? _errorMessage;
+  bool _isPicking = false;
+
+  Future<void> _pickImage(ImageSource source) async {
+    setState(() {
+      _isPicking = true;
+      _errorMessage = null;
+    });
+
+    try {
+      final XFile? image = await _picker.pickImage(
+        source: source,
+        maxWidth: 1600,
+        maxHeight: 1600,
+        imageQuality: 85,
+        requestFullMetadata: false,
+      );
+
+      if (image == null) return;
+
+      final bytes = await image.readAsBytes();
+
+      if (!mounted) return;
+
+      setState(() {
+        _imageBytes = bytes;
+        _imageName = image.name;
+      });
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _errorMessage = error.toString());
+    } finally {
+      if (mounted) {
+        setState(() => _isPicking = false);
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('ImagePicker Practice')),
+      body: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          children: [
+            Wrap(
+              spacing: 8,
               children: [
-                const Icon(Icons.extension, size: 64, color: Colors.deepPurple),
-                const SizedBox(height: 12),
-                Text('01.ImagePicker', textAlign: TextAlign.center),
-                const SizedBox(height: 12),
-                OutlinedButton(
-                  onPressed: () {},
-                  child: const Text('Plugin integration point'),
+                FilledButton.icon(
+                  onPressed: _isPicking
+                      ? null
+                      : () => _pickImage(ImageSource.gallery),
+                  icon: const Icon(Icons.photo_library),
+                  label: const Text('Gallery'),
+                ),
+                OutlinedButton.icon(
+                  onPressed: _isPicking
+                      ? null
+                      : () => _pickImage(ImageSource.camera),
+                  icon: const Icon(Icons.camera_alt),
+                  label: const Text('Camera'),
                 ),
               ],
             ),
-          ),
+            if (_isPicking) ...[
+              const SizedBox(height: 16),
+              const CircularProgressIndicator(),
+            ],
+            if (_errorMessage != null) ...[
+              const SizedBox(height: 12),
+              Text(
+                _errorMessage!,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+            ],
+            const SizedBox(height: 20),
+            Expanded(
+              child: _imageBytes == null
+                  ? const Center(child: Text('No image selected'))
+                  : Column(
+                      children: [
+                        Expanded(
+                          child: Image.memory(
+                            _imageBytes!,
+                            fit: BoxFit.contain,
+                          ),
+                        ),
+                        if (_imageName != null) Text(_imageName!),
+                      ],
+                    ),
+            ),
+          ],
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Card)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Card ]
-
-📌 Card-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - বর্তমান pubspec dependency না বদলে plugin integration-এর UI ও architectural boundary দেখানো।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর গুরুত্বপূর্ণ input, state, validation, callback ও accessibility parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: ImagePicker)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 ImagePicker ]
-
-📌 ImagePicker-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - ImagePicker কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `mainAxisSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `size`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `textAlign`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onPressed`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - ImagePicker-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. ImagePicker package native/browser image selection ও camera capture API দেয়।
+2. ImagePicker instance দিয়ে pickImage() call করা হয়েছে।
+3. ImageSource.gallery gallery picker open করে।
+4. ImageSource.camera camera capture flow open করে।
+5. pickImage() XFile? return করে; cancel করলে null।
+6. maxWidth/maxHeight image dimensions limit করে।
+7. imageQuality 0–100 quality setting দেয়; platform/format অনুযায়ী effect ভিন্ন।
+8. XFile.readAsBytes() image bytes memory-তে read করে।
+9. Image.memory() Uint8List দিয়ে image preview দেখায়; native path-এর উপর নির্ভর করে না।
+10. mounted check-এর পরে state update করা হয়েছে।
 
 ================================================================================
-🇧🇩 3. IMAGEPICKER – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – IMAGE PICKER
 ================================================================================
 
-ImagePicker:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. padding: এই ফাইলে ব্যবহৃত named argument
-  // 6. mainAxisSize: এই ফাইলে ব্যবহৃত named argument
-  // 7. size: এই ফাইলে ব্যবহৃত named argument
-  // 8. color: এই ফাইলে ব্যবহৃত named argument
-  // 9. height: এই ফাইলে ব্যবহৃত named argument
-  // 10. textAlign: এই ফাইলে ব্যবহৃত named argument
-  // 11. onPressed: এই ফাইলে ব্যবহৃত named argument
-  // 12. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 ImagePicker কী?
+   - image_picker external Flutter plugin।
+   - Gallery থেকে image select অথবা camera দিয়ে photo capture করে।
+   - Selected image XFile abstraction হিসেবে return করে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Important platform support:
+   - Android: SDK 24+
+   - iOS: iOS 13+
+   - Web: browser file chooser/camera input
+   - macOS: 10.15+
+   - Windows/Linux: limited image selection support
+   - Desktop camera capture default-এ supported নয়; custom camera delegate configure করা যায়।
+
+📌 Important behavior:
+   1. ImagePicker Widget নয়; plugin API class।
+   2. pickImage() single image; pickMultiImage() multiple images।
+   3. pickMedia() single image/video; pickMultipleMedia() multiple media।
+   4. pickVideo() video select/capture করে।
+   5. User cancel করলে single picker null return করে; multi picker empty list।
+   6. XFile path platform-specific; Web-এর জন্য path-based File API assume করো না।
+   7. XFile.readAsBytes() cross-platform image preview-এ ব্যবহার করা যায়।
+   8. Android activity memory pressure-এ destroy হলে retrieveLostData() ব্যবহার করো।
+   9. iOS-এ usage description keys Info.plist-এ প্রয়োজন।
+   10. Image quality/dimensions reduce করলে upload/storage/memory cost কমে।
+
+📌 শেখার লক্ষ্য:
+   - Gallery ও camera source ব্যবহার করা।
+   - XFile readAsBytes() দিয়ে preview করা।
+   - Multi-image/video picker methods বোঝা।
+   - Platform setup ও lost data recovery বোঝা।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 4. MAIN API REFERENCE – IMAGEPICKER
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 Package:
+
+image_picker: ^1.2.4
+
+📌 Import:
+
+import 'package:image_picker/image_picker.dart';
+
+📌 Constructor:
+
+ImagePicker()
+
+📌 Important methods:
+
+1. pickImage({
+     required ImageSource source,
+     double? maxWidth,
+     double? maxHeight,
+     int? imageQuality,
+     CameraDevice preferredCameraDevice = CameraDevice.rear,
+     bool requestFullMetadata = true,
+   }) → Future<XFile?>
+
+   - Single image select/capture করে।
+   - Cancel হলে null।
+
+2. pickMultiImage({
+     double? maxWidth,
+     double? maxHeight,
+     int? imageQuality,
+     bool requestFullMetadata = true,
+     int? limit,
+   }) → Future<List<XFile>>
+
+   - Multiple images select করে।
+   - Cancel হলে empty List।
+
+3. pickVideo({
+     required ImageSource source,
+     CameraDevice preferredCameraDevice = CameraDevice.rear,
+     Duration? maxDuration,
+   }) → Future<XFile?>
+
+   - Single video select/capture করে।
+
+4. pickMedia({
+     double? maxWidth,
+     double? maxHeight,
+     int? imageQuality,
+     bool requestFullMetadata = true,
+   }) → Future<XFile?>
+
+   - Single image/video select করে।
+
+5. pickMultipleMedia({int? limit}) → Future<List<XFile>>
+   - Multiple image/video select করে।
+
+6. retrieveLostData() → Future<LostDataResponse>
+   - Android activity restart-এর পরে lost picker result recover করে।
+
+7. supportsImageSource(ImageSource source) → bool
+   - Current platform-এ source support আছে কি না জানায়।
+
+📌 Note:
+   - ImagePicker 1.0+ XFile return করে; old PickedFile/getImage API removed।
+   - Current package version অনুযায়ী options/parameters verify করো।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 IMAGESOURCE – ENUM
 ================================================================================
 
-📌 A. Basic use
-   - `ImagePicker`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. ImageSource.gallery
+   - Photo library/gallery থেকে image select।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, padding` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+2. ImageSource.camera
+   - Camera দিয়ে photo capture।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 4.2 CAMERADEVICE – ENUM
+================================================================================
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+1. CameraDevice.rear
+   - Rear camera; default।
 
-📌 G. Important Related Widgets / APIs:
-   - ImagePicker, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+2. CameraDevice.front
+   - Front/selfie camera।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে ImagePicker-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+📌 CameraDevice preference সব platform-এ guarantee নয়।
+
+================================================================================
+🇧🇩 4.3 XFILE – IMPORTANT PROPERTIES AND METHODS
+================================================================================
+
+📌 XFile properties:
+
+1. path → String
+   - File path/platform reference; Web-এ native filesystem path নয়।
+
+2. name → String
+   - File name।
+
+3. mimeType → String?
+   - MIME type, যেখানে available।
+
+📌 XFile methods:
+
+1. readAsBytes() → Future<Uint8List>
+   - File bytes memory-তে read করে।
+
+2. readAsString() → Future<String>
+   - Text content read করে।
+
+3. length() → Future<int>
+   - File length bytes-এ।
+
+4. openRead([int? start, int? end]) → Stream<Uint8List>
+   - File bytes stream করে।
+
+5. saveTo(String path) → Future<void>
+   - File নির্দিষ্ট path-এ save করে; platform support বিবেচনা করো।
+
+================================================================================
+🇧🇩 4.4 LOSTDATARESPONSE – IMPORTANT PROPERTIES
+================================================================================
+
+1. files → List<XFile>?
+   - Recovered files, যেখানে available।
+
+2. exception → Object?
+   - Recovery error।
+
+3. isEmpty → bool
+   - Lost data response empty কি না।
+
+📌 Android app process/activity picker চলাকালে destroy হলে startup-এ retrieveLostData() check করো।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. ImagePicker
+   - Image/media picker plugin API।
+
+2. XFile
+   - cross_file package file abstraction।
+
+3. ImageSource
+   - Gallery/camera source enum।
+
+4. CameraDevice
+   - Front/rear camera preference enum।
+
+5. LostDataResponse
+   - Recovered picker data result।
+
+6. Image
+   - Widget দিয়ে image render করে।
+
+7. Image.memory
+   - Uint8List image preview।
+
+8. Image.file
+   - Native File image preview; Web-compatible নয়।
+
+9. FilePicker
+   - General file picker; image_picker-এর alternative নয়।
+
+10. ImagePickerCameraDelegate
+    - Desktop camera integration delegate।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Pick multiple images
+
+final List<XFile> images = await picker.pickMultiImage(
+  limit: 5,
+  imageQuality: 80,
+);
+
+📌 B. Pick video
+
+final XFile? video = await picker.pickVideo(
+  source: ImageSource.gallery,
+);
+
+📌 C. Pick media
+
+final XFile? media = await picker.pickMedia();
+
+📌 D. Read image bytes
+
+final bytes = await image.readAsBytes();
+
+📌 E. Recover lost data
+
+final response = await picker.retrieveLostData();
+
+if (response.isEmpty) {
+  // No lost data.
+} else if (response.files != null) {
+  // Restore recovered files.
+} else if (response.exception != null) {
+  // Handle recovery error.
+}
+
+📌 F. iOS configuration
+   - Info.plist-এ NSPhotoLibraryUsageDescription যোগ করো।
+   - Camera use করলে NSCameraUsageDescription যোগ করো।
+   - Video/audio recording use করলে NSMicrophoneUsageDescription প্রয়োজন হতে পারে।
+
+📌 G. Android
+   - Android Photo Picker modern Android-এ system UI ব্যবহার করে।
+   - Image picker flow-এর জন্য সাধারণত broad storage permission যোগ করার দরকার হয় না।
+   - Android activity destruction হলে retrieveLostData() handle করো।
+
+📌 H. Desktop/Web
+   - Desktop image selection support limited।
+   - Camera capture desktop-এ default supported নয়।
+   - Web-এ XFile bytes/data use করো; dart:io File path assume করো না।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND APIS
+================================================================================
+
+- ImagePicker
+- XFile
+- ImageSource
+- CameraDevice
+- LostDataResponse
+- ImagePickerCameraDelegate
+- Image
+- Image.memory
+- Image.file
+- Uint8List
+- Stream<Uint8List>
+- FilePicker
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and select an image from gallery.
+2. Capture an image using the camera.
+3. Preview image with Image.memory().
+4. Limit image width/height and quality.
+5. Pick multiple images with a limit.
+6. Pick a video from gallery.
+7. Pick a single media file.
+8. Implement retrieveLostData() startup recovery.
+9. Test Android, iOS, Web and desktop behavior.
+10. Explain why XFile is more portable than dart:io File.
 
 ================================================================================
 */
