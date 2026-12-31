@@ -32,7 +32,8 @@ class TypedCodeGenLessonApp extends StatelessWidget {
       );
 }
 
-@TypedGoRoute<ProfileRoute>(path: '/profile/:userId')
+// This runnable example wires the typed route manually.
+// Add the annotation, part directive, and generated mixin for code generation.
 class ProfileRoute extends GoRouteData {
   const ProfileRoute({required this.userId});
 
@@ -88,18 +89,19 @@ class ProfilePage extends StatelessWidget {
 🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 ProfileRoute typed data class userId field ধরে রাখে। Runnable example-এ GoRoute
-builder ওই class তৈরি করে build() call করে। Code generation-এর annotation-ও
-দেখানো হয়েছে; generated helper এখনো এই file-এ ব্যবহার করা হয়নি।
+builder ওই class তৈরি করে build() call করে। এটি ইচ্ছাকৃতভাবে manual setup, যাতে
+part file generate না করেও example run করা যায়। Code generation setup নিচে আলাদা
+করে দেখানো হয়েছে।
 
 ================================================================================
 🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-1. @TypedGoRoute route class-এর path metadata define করে।
-2. ProfileRoute extends GoRouteData।
-3. userId required constructor parameter।
-4. build() destination page তৈরি করে।
-5. GoRouter route table runnable example-এ manual builder ব্যবহার করে।
-6. Code generation setup করলে builder generated location/go/push helpers তৈরি করে।
+1. ProfileRoute extends GoRouteData এবং typed route data ধারণ করে।
+2. userId required constructor parameter।
+3. build() destination page তৈরি করে।
+4. GoRouter route table runnable example-এ manual builder ব্যবহার করে।
+5. Code generation setup-এ @TypedGoRoute annotation route metadata দেয়।
+6. Builder generated location/go/push helpers তৈরি করে।
 
 ================================================================================
 🇧🇩 3. LEARNING TOPIC – TYPED ROUTE CODE GENERATION
@@ -120,12 +122,26 @@ missing parameter compile-time-এ ধরতে সুবিধা হয়। Gen
 - GoRouteData.push<T>(context) (generated helper)
 
 Code generation setup:
-1. source file-এ part directive যোগ করো:
+Code generation version-এর source file-এ:
+
    part '04.Typed_Code_Gen.g.dart';
-2. GoRouteData class-এ generated mixin ব্যবহার করো:
-   class ProfileRoute extends GoRouteData with $ProfileRoute
-3. Generated route list দিয়ে router configure করো:
-   GoRouter(routes: $appRoutes)
+
+   @TypedGoRoute<ProfileRoute>(path: '/profile/:userId')
+   class ProfileRoute extends GoRouteData with $ProfileRoute {
+     const ProfileRoute({required this.userId});
+     final String userId;
+
+     @override
+     Widget build(BuildContext context, GoRouterState state) =>
+         ProfilePage(userId: userId);
+   }
+
+Generated route list দিয়ে router configure করো:
+
+   final router = GoRouter(routes: $appRoutes)
+
+এই file-এর runnable example-এ উপরের codegen annotation/mixin ইচ্ছাকৃতভাবে
+যোগ করা হয়নি; generated file না থাকলেও example compile ও run করতে পারে.
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
