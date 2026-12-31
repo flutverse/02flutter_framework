@@ -25,7 +25,7 @@ class SliverRevisionApp extends StatelessWidget {
               flexibleSpace: FlexibleSpaceBar(
                 title: const Text('Sliver Revision'),
                 background: Container(
-                  color: Colors.deepPurple,
+                  color: Colors.teal,
                   alignment: Alignment.center,
                   child: const Icon(
                     Icons.layers,
@@ -61,7 +61,7 @@ class SliverRevisionApp extends StatelessWidget {
               ),
               delegate: SliverChildBuilderDelegate(
                 (context, index) => Container(
-                  color: Colors.deepPurple.shade100,
+                  color: Colors.teal.shade100,
                   alignment: Alignment.center,
                   child: Text('Grid $index'),
                 ),
@@ -72,7 +72,7 @@ class SliverRevisionApp extends StatelessWidget {
               hasScrollBody: false,
               child: Container(
                 padding: const EdgeInsets.all(16),
-                color: Colors.amber.shade100,
+                color: Colors.teal.shade100,
                 alignment: Alignment.center,
                 child: const Text('SliverFillRemaining — fills remaining space'),
               ),
