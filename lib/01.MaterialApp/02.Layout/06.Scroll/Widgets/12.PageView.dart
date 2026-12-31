@@ -14,7 +14,8 @@ class PageViewPracticeApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: PageViewPracticePage(),
     );
@@ -404,7 +405,7 @@ PageView(
   pageSnapping: false,
   children: const [
     ColoredBox(color: Colors.teal),
-    ColoredBox(color: Colors.green),
+    ColoredBox(color: Colors.teal),
     ColoredBox(color: Colors.teal),
   ],
 );
