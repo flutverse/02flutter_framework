@@ -4,7 +4,8 @@ void main() => runApp(const SelectionToolbarApp());
 class SelectionToolbarApp extends StatelessWidget {
   const SelectionToolbarApp({super.key});
   @override
-  Widget build(BuildContext context) => const MaterialApp(
+  Widget build(BuildContext context) => MaterialApp(
+    theme: ThemeData(colorSchemeSeed: Colors.teal),
     debugShowCheckedModeBanner: false, home: SelectionToolbarPage());
 }
 class SelectionToolbarPage extends StatelessWidget {
