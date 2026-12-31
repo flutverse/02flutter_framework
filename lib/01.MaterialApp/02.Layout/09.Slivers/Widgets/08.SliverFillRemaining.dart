@@ -31,7 +31,7 @@ class SliverFillRemainingPracticeApp extends StatelessWidget {
             SliverFillRemaining(
               hasScrollBody: false,
               child: Container(
-                color: Colors.deepPurple.shade100,
+                color: Colors.teal.shade100,
                 alignment: Alignment.center,
                 child: const Text('Fills the remaining viewport space'),
               ),
@@ -210,7 +210,7 @@ SliverFillRemaining(
   hasScrollBody: false,
   fillOverscroll: true,
   child: const ColoredBox(
-    color: Colors.deepPurple,
+    color: Colors.teal,
     child: Center(child: Text('Overscroll background')),
   ),
 );
