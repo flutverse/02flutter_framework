@@ -1,167 +1,412 @@
-// File: 01.SearchBar.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const SearchBarPracticeApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class SearchBarPracticeApp extends StatelessWidget {
+  const SearchBarPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('01.SearchBar Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: SearchBar(
-          hintText: 'Search lessons',
-          leading: const Icon(Icons.search),
-          trailing: const [Icon(Icons.mic)],
-          onChanged: (value) {},
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: SearchBarPracticePage(),
+    );
+  }
+}
+
+class SearchBarPracticePage extends StatefulWidget {
+  const SearchBarPracticePage({super.key});
+
+  @override
+  State<SearchBarPracticePage> createState() => _SearchBarPracticePageState();
+}
+
+class _SearchBarPracticePageState extends State<SearchBarPracticePage> {
+  late final TextEditingController _controller = TextEditingController();
+  String _query = '';
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('SearchBar Practice')),
+      body: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SearchBar(
+              controller: _controller,
+              hintText: 'Search lessons',
+              leading: const Icon(Icons.search),
+              trailing: [
+                if (_controller.text.isNotEmpty)
+                  IconButton(
+                    tooltip: 'Clear search',
+                    onPressed: () {
+                      _controller.clear();
+                      setState(() => _query = '');
+                    },
+                    icon: const Icon(Icons.close),
+                  ),
+                IconButton(
+                  tooltip: 'Voice search',
+                  onPressed: () {},
+                  icon: const Icon(Icons.mic),
+                ),
+              ],
+              onChanged: (value) => setState(() => _query = value),
+              onSubmitted: (value) => setState(() => _query = value),
+              constraints: const BoxConstraints(
+                minHeight: 56,
+                maxWidth: 520,
+              ),
+            ),
+            const SizedBox(height: 20),
+            Text(_query.isEmpty ? 'Enter a search term' : 'Searching: $_query'),
+          ],
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: SearchBar)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 SearchBar ]
-
-📌 SearchBar-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - Material search input তৈরি করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর গুরুত্বপূর্ণ input, state, validation, callback ও accessibility parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: SearchBar)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 SearchBar ]
-
-📌 SearchBar-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - SearchBar কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `hintText`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `leading`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `trailing`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onChanged`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - SearchBar-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. SearchBar একটি StatefulWidget; ভিতরে editable text field manage করে।
+2. TextEditingController search text control করে।
+3. hintText empty search field-এ hint দেখায়।
+4. leading search icon দেখায়।
+5. trailing Iterable<Widget> হিসেবে action icons দেখায়।
+6. onChanged input change হলে query state update করে।
+7. onSubmitted keyboard submit action-এর value দেয়।
+8. constraints SearchBar-এর size limit করে।
+9. Controller State.dispose()-এ dispose করা হয়েছে।
 
 ================================================================================
-🇧🇩 3. SEARCHBAR – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – SEARCHBAR
 ================================================================================
 
-SearchBar:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. hintText: এই ফাইলে ব্যবহৃত named argument
-  // 6. leading: এই ফাইলে ব্যবহৃত named argument
-  // 7. trailing: এই ফাইলে ব্যবহৃত named argument
-  // 8. onChanged: এই ফাইলে ব্যবহৃত named argument
-  // 9. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 SearchBar কী?
+   - Material 3 search input widget; দেখতে TextField-এর মতো।
+   - এটি StatefulWidget।
+   - Search text, focus, leading/trailing actions ও state-based Material appearance manage করে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Important behavior:
+   1. controller optional; null হলে widget internal controller তৈরি/manage করে।
+   2. focusNode optional; supplied FocusNode caller-এর ownership-এ থাকে।
+   3. leading সাধারণত search icon বা navigation action।
+   4. trailing optional Iterable<Widget>; সাধারণত 1–2 actions।
+   5. onChanged user input change হলে call হয়।
+   6. onSubmitted keyboard submit action হলে call হয়।
+   7. SearchBar নিজে search route/suggestions view open করে না।
+   8. SearchAnchor.builder-এর সঙ্গে SearchBar ব্যবহার করলে SearchController দিয়ে view open করা যায়।
+   9. enabled false হলে interaction disabled।
+   10. readOnly true হলে text edit করা যায় না।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
-================================================================================
-
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - SearchBar constructor ও callbacks বোঝা।
+   - Controller দিয়ে search text manage করা।
+   - Leading/trailing actions তৈরি করা।
+   - SearchBar ও SearchAnchor-এর relationship বোঝা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – SEARCHBAR
 ================================================================================
 
-📌 A. Basic use
-   - `SearchBar`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Constructor:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, hintText` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+SearchBar({
+  Key? key,
+  TextEditingController? controller,
+  FocusNode? focusNode,
+  String? hintText,
+  Widget? leading,
+  Iterable<Widget>? trailing,
+  GestureTapCallback? onTap,
+  TapRegionCallback? onTapOutside,
+  ValueChanged<String>? onChanged,
+  ValueChanged<String>? onSubmitted,
+  BoxConstraints? constraints,
+  WidgetStateProperty<double?>? elevation,
+  WidgetStateProperty<Color?>? backgroundColor,
+  WidgetStateProperty<Color?>? shadowColor,
+  WidgetStateProperty<Color?>? surfaceTintColor,
+  WidgetStateProperty<Color?>? overlayColor,
+  WidgetStateProperty<BorderSide?>? side,
+  WidgetStateProperty<OutlinedBorder?>? shape,
+  WidgetStateProperty<EdgeInsetsGeometry?>? padding,
+  WidgetStateProperty<TextStyle?>? textStyle,
+  WidgetStateProperty<TextStyle?>? hintStyle,
+  TextCapitalization? textCapitalization,
+  bool enabled = true,
+  bool autoFocus = false,
+  TextInputAction? textInputAction,
+  TextInputType? keyboardType,
+  EdgeInsets scrollPadding = const EdgeInsets.all(20.0),
+  EditableTextContextMenuBuilder? contextMenuBuilder,
+  bool readOnly = false,
+  SmartDashesType? smartDashesType,
+  SmartQuotesType? smartQuotesType,
+})
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. controller → TextEditingController?
+   - Search input text/selection control করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. focusNode → FocusNode?
+   - Search field focus manage করে।
 
-📌 G. Important Related Widgets / APIs:
-   - SearchBar, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. hintText → String?
+   - Empty field-এর hint text।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে SearchBar-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+4. leading → Widget?
+   - Text field-এর আগে leading widget।
+
+5. trailing → Iterable<Widget>?
+   - Search bar-এর শেষে action widgets।
+
+6. onTap → GestureTapCallback?
+   - SearchBar tap হলে callback।
+
+7. onTapOutside → TapRegionCallback?
+   - SearchBar-এর বাইরে pointer tap হলে callback।
+
+8. onChanged → ValueChanged<String>?
+   - User input change callback।
+
+9. onSubmitted → ValueChanged<String>?
+   - User editing submit করলে callback।
+
+10. constraints → BoxConstraints?
+    - SearchBar size constraints।
+
+11. elevation → WidgetStateProperty<double?>?
+    - State-based Material elevation।
+
+12. backgroundColor → WidgetStateProperty<Color?>?
+    - State-based background fill।
+
+13. shadowColor → WidgetStateProperty<Color?>?
+    - State-based shadow color।
+
+14. surfaceTintColor → WidgetStateProperty<Color?>?
+    - Material surface tint।
+
+15. overlayColor → WidgetStateProperty<Color?>?
+    - Focus/hover/pressed overlay।
+
+16. side → WidgetStateProperty<BorderSide?>?
+    - State-based outline side।
+
+17. shape → WidgetStateProperty<OutlinedBorder?>?
+    - State-based shape।
+
+18. padding → WidgetStateProperty<EdgeInsetsGeometry?>?
+    - SearchBar content padding।
+
+19. textStyle → WidgetStateProperty<TextStyle?>?
+    - Input text style।
+
+20. hintStyle → WidgetStateProperty<TextStyle?>?
+    - Hint text style।
+
+21. textCapitalization → TextCapitalization?
+    - Input capitalization behavior।
+
+22. enabled → bool
+    - Default true; interaction enabled কি না।
+
+23. autoFocus → bool
+    - Default false; automatically focus request করবে কি না।
+
+24. textInputAction → TextInputAction?
+    - Keyboard action button।
+
+25. keyboardType → TextInputType?
+    - Virtual keyboard type।
+
+26. scrollPadding → EdgeInsets
+    - Field scroll into view হলে surrounding padding।
+
+27. contextMenuBuilder → EditableTextContextMenuBuilder?
+    - Text selection context menu build করে।
+
+28. readOnly → bool
+    - Default false; text edit করা যাবে কি না।
+
+29. smartDashesType/smartQuotesType
+    - Smart punctuation behavior।
+
+================================================================================
+🇧🇩 4.1 SEARCHBAR – IMPORTANT PROPERTIES
+================================================================================
+
+1. controller → TextEditingController?
+2. focusNode → FocusNode?
+3. hintText → String?
+4. leading → Widget?
+5. trailing → Iterable<Widget>?
+6. constraints → BoxConstraints?
+7. enabled → bool
+8. autoFocus → bool
+9. readOnly → bool
+10. keyboardType → TextInputType?
+11. textInputAction → TextInputAction?
+12. backgroundColor → WidgetStateProperty<Color?>?
+13. elevation → WidgetStateProperty<double?>?
+14. overlayColor → WidgetStateProperty<Color?>?
+15. shape → WidgetStateProperty<OutlinedBorder?>?
+16. side → WidgetStateProperty<BorderSide?>?
+17. padding → WidgetStateProperty<EdgeInsetsGeometry?>?
+18. textStyle → WidgetStateProperty<TextStyle?>?
+19. hintStyle → WidgetStateProperty<TextStyle?>?
+
+================================================================================
+🇧🇩 4.2 SEARCHBAR – IMPORTANT CALLBACKS
+================================================================================
+
+1. onTap()
+   - SearchBar tap হলে call হয়।
+
+2. onTapOutside(PointerDownEvent event)
+   - SearchBar-এর বাইরে pointer down হলে call হয়।
+
+3. onChanged(String value)
+   - Text change হলে call হয়।
+
+4. onSubmitted(String value)
+   - Keyboard submit action হলে call হয়।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. SearchAnchor
+   - SearchBar-এর সঙ্গে search view route manage করে।
+
+2. SearchController
+   - Search view open/close ও text control করে।
+
+3. SearchView
+   - Suggestions/results দেখানোর search view।
+
+4. SearchBarTheme
+   - SearchBar default theme override করে।
+
+5. SearchViewTheme
+   - SearchView appearance configure করে।
+
+6. TextEditingController
+   - Search text control করে।
+
+7. FocusNode
+   - Search field focus control করে।
+
+8. TextField
+   - Lower-level Material text input।
+
+9. WidgetStateProperty
+   - State-based color/style resolve করে।
+
+10. Autocomplete
+    - Text suggestions input pattern।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. SearchBar with SearchAnchor
+
+SearchAnchor(
+  builder: (context, controller) {
+    return SearchBar(
+      controller: controller,
+      hintText: 'Search',
+      leading: const Icon(Icons.search),
+      onTap: controller.openView,
+      onChanged: (_) => controller.openView(),
+    );
+  },
+  suggestionsBuilder: (context, controller) {
+    final query = controller.text.toLowerCase();
+
+    return [
+      for (final item in ['Dart', 'Flutter', 'Material'])
+        if (item.toLowerCase().contains(query))
+          ListTile(
+            title: Text(item),
+            onTap: () {
+              controller.closeView(item);
+            },
+          ),
+    ];
+  },
+);
+
+📌 B. State-based background
+
+SearchBar(
+  backgroundColor: WidgetStateProperty.resolveWith((states) {
+    if (states.contains(WidgetState.focused)) return Colors.teal.shade50;
+    return Colors.white;
+  }),
+);
+
+📌 C. Read-only search launcher
+
+SearchBar(
+  readOnly: true,
+  onTap: () {
+    // Open a dedicated search route/view.
+  },
+);
+
+📌 D. Controller
+   - Search text read/clear করতে controller ব্যবহার করো।
+   - Externally created controller dispose করো।
+
+📌 E. SearchBar vs TextField
+   - SearchBar: Material 3 search-specific UI ও leading/trailing actions।
+   - TextField: general text entry widget।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- SearchBar
+- SearchAnchor
+- SearchController
+- SearchView
+- SearchBarTheme
+- SearchViewTheme
+- TextEditingController
+- FocusNode
+- TextField
+- WidgetStateProperty
+- Autocomplete
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and type a query.
+2. Add a clear button in trailing.
+3. Add a voice-search action.
+4. Change SearchBar constraints and shape.
+5. Configure focus/hover overlay colors.
+6. Add a FocusNode and autofocus.
+7. Use readOnly SearchBar as a route launcher.
+8. Integrate SearchBar with SearchAnchor.
+9. Build dynamic suggestions from controller.text.
+10. Explain why SearchBar alone does not open a search view.
 
 ================================================================================
 */
