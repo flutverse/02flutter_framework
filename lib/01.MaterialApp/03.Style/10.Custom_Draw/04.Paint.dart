@@ -32,7 +32,7 @@ class _PaintPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final fillPaint = Paint()
-      ..color = Colors.deepPurple
+      ..color = Colors.teal
       ..style = PaintingStyle.fill
       ..isAntiAlias = true;
 
@@ -58,7 +58,7 @@ class _PaintPainter extends CustomPainter {
 
     final gradientPaint = Paint()
       ..shader = const LinearGradient(
-        colors: [Colors.orange, Colors.red],
+        colors: [Colors.teal, Colors.teal],
       ).createShader(
         Rect.fromLTWH(size.width * 0.5, 20, 100, 50),
       );
@@ -262,14 +262,14 @@ final paint = Paint()
 📌 B. Stroke paint
 
 final paint = Paint()
-  ..color = Colors.deepPurple
+  ..color = Colors.teal
   ..style = PaintingStyle.stroke
   ..strokeWidth = 4;
 
 📌 C. Rounded line
 
 final paint = Paint()
-  ..color = Colors.orange
+  ..color = Colors.teal
   ..strokeWidth = 8
   ..strokeCap = StrokeCap.round;
 
@@ -277,7 +277,7 @@ final paint = Paint()
 
 final paint = Paint()
   ..shader = const LinearGradient(
-    colors: [Colors.teal, Colors.deepPurple],
+    colors: [Colors.teal, Colors.teal],
   ).createShader(const Rect.fromLTWH(0, 0, 200, 100));
 
 📌 E. Color filter
