@@ -5,7 +5,9 @@ class SlidingSegmentedApp extends StatelessWidget {
   const SlidingSegmentedApp({super.key});
   @override
   Widget build(BuildContext context) => const CupertinoApp(
-    debugShowCheckedModeBanner: false, home: SlidingSegmentedPage());
+    debugShowCheckedModeBanner: false,
+    theme: const CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
+    home: SlidingSegmentedPage());
 }
 class SlidingSegmentedPage extends StatefulWidget {
   const SlidingSegmentedPage({super.key});
