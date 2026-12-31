@@ -26,6 +26,7 @@ class TextStylePracticeApp extends StatelessWidget {
     );
 
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('TextStyle Practice')),
