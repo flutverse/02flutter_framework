@@ -1,257 +1,181 @@
-// File: 03.defaultTargetPlat.dart
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-// ============================================================================
-// Section 1: COMPLETE RUNNABLE EXAMPLE
-// ============================================================================
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const DefaultTargetPlatformPracticeApp());
+
+class DefaultTargetPlatformPracticeApp extends StatelessWidget {
+  const DefaultTargetPlatformPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-        debugShowCheckedModeBanner: false,
-        home: Scaffold(
-          appBar: AppBar(
-            title: const Text('03.defaultTargetPlat Practice'),
-            backgroundColor: Colors.deepPurple,
-            foregroundColor: Colors.white,
-          ),
-          body: Center(
-            child: Builder(
-              builder: (context) => const Text("Platform-aware layout"),
-            ),
-          ),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('defaultTargetPlatform Practice')),
+        body: Builder(
+          builder: (context) {
+            final frameworkPlatform = defaultTargetPlatform;
+            final materialPlatform = Theme.of(context).platform;
+
+            return Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text('Framework platform: ${frameworkPlatform.name}'),
+                  Text('Material theme platform: ${materialPlatform.name}'),
+                  Text('Is Web: $kIsWeb'),
+                ],
+              ),
+            );
+          },
         ),
-      );
+      ),
+    );
+  }
 }
 
 /*
 ================================================================================
-Section 2: লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: defaultTargetPlatform)
+🇧🇩 2. DEFAULTTARGETPLATFORM – CONCEPT
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 defaultTargetPlatform helper ]
+📌 defaultTargetPlatform-এর কাজ:
+   - Flutter framework বর্তমানে কোন TargetPlatform-এ চলছে তা জানায়।
+   - Platform-specific behavior বা lower-level adaptive logic-এ ব্যবহার করা যায়।
+   - এটি Widget নয়; foundation library-এর top-level read-only property।
 
-📌 defaultTargetPlatform-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+📌 গুরুত্বপূর্ণ পার্থক্য:
+   1. defaultTargetPlatform
+      - Flutter framework-এর current TargetPlatform value।
+      - Web-এ browser যে platform-এ চলছে, সেটি অনুযায়ী value দেয়।
+      - Test environment-এ default value Android হতে পারে।
 
-1. উদ্দেশ্য (Purpose):
-   - Runtime-এ বর্তমান target platform জানায়।
-   - Adaptive UI ও platform-specific behavior এর জন্য ব্যবহৃত।
+   2. Theme.of(context).platform
+      - Material widget-এর adaptive styling/behavior-এর জন্য ব্যবহার করো।
+      - ThemeData.platform দিয়ে override করা যায়।
 
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - defaultTargetPlatform → TargetPlatform enum value
+   3. kIsWeb
+      - Application Web-এর জন্য compile হয়েছে কি না জানায়।
+      - এটি TargetPlatform value নয়; bool constant।
 
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - MaterialApp/CupertinoApp theme context থেকে platform নির্ধারণ করে।
-   - debugDefaultTargetPlatformOverride দিয়ে override করা যায়।
+📌 শেখার লক্ষ্য:
+   - TargetPlatform enum ব্যবহার করা।
+   - defaultTargetPlatform ও ThemeData.platform-এর পার্থক্য বোঝা।
+   - Web ও test environment-এর behavior বুঝতে পারা।
 
-4. Child Relationship:
-   - defaultTargetPlatform কোনো widget নয় — helper।
-
-5. State Management:
-   - নিজে state রাখে না।
-
-6. গুরুত্বপূর্ণ বিষয় (Important):
-   - ⚠️ Web এ সাধারণত Android হয় — kIsWeb দিয়ে আলাদা চেক করুন।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - defaultTargetPlatform বুঝতে পারা।
-   - Platform override debug technique জানা।
 ================================================================================
-*/
-
-/*
-================================================================================
-Section 3: defaultTargetPlatform – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 3. DEFAULTTARGETPLATFORM – API REFERENCE
 ================================================================================
 
-defaultTargetPlatform কোনো class নয় — foundation library-এর top-level getter:
+📌 A. defaultTargetPlatform
 
-  import 'package:flutter/foundation.dart'; // defaultTargetPlatform
+TargetPlatform get defaultTargetPlatform
 
-📋 Type: TargetPlatform
-📋 Values: TargetPlatform.android, .iOS, .macOS, .windows, .linux, .fuchsia
+   - Library: package:flutter/foundation.dart
+   - Type: TargetPlatform
+   - Read-only top-level property।
+   - Current framework platform ফেরত দেয়।
 
-📋 ব্যবহার (Usage):
-  if (defaultTargetPlatform == TargetPlatform.iOS) { ... }
-  debugDefaultTargetPlatformOverride = TargetPlatform.iOS; // debug override
-
-Default: runtime-determined (build target)।
-================================================================================
-*/
-
-/*
-================================================================================
-Section 4: TargetPlatform (enum) – ALL MAIN PROPERTIES WITH DEFAULT VALUES
-================================================================================
+📌 B. TargetPlatform
 
 enum TargetPlatform {
-  android,   // Android
-  fuchsia,   // Fuchsia
-  iOS,       // iOS
-  linux,     // Linux desktop
-  macOS,     // macOS desktop
-  windows,   // Windows desktop
+  android,
+  fuchsia,
+  iOS,
+  linux,
+  macOS,
+  windows,
 }
 
-📋 ব্যবহার (Usage):
-  defaultTargetPlatform == TargetPlatform.android
-  defaultTargetPlatform == TargetPlatform.iOS
+   - Platform-adaptive behavior-এর target enum।
 
-⚠️ Web এ defaultTargetPlatform সাধারণত Android হয়।
+📌 C. ThemeData.platform
+
+TargetPlatform get ThemeData.platform
+
+   - Material widgets-এর platform-adaptive style/behavior নির্ধারণ করে।
+   - ThemeData(platform: TargetPlatform.iOS) দিয়ে override করা যায়।
+
+📌 D. debugDefaultTargetPlatformOverride
+
+TargetPlatform? get/set debugDefaultTargetPlatformOverride
+
+   - Debug build-এ defaultTargetPlatform override করে।
+   - Test/debug use case-এর জন্য।
+   - null set করলে actual platform-এর default value restore হয়।
+   - Production runtime platform পরিবর্তনের জন্য ব্যবহার করো না।
+
 ================================================================================
-*/
-
-/*
-================================================================================
-Section 5: EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. TARGETPLATFORM – ENUM VALUES
 ================================================================================
 
-A. Debug platform override:
-   debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+1. TargetPlatform.android
+   - Android।
 
-B. ⚠️ Web guard:
-   if (kIsWeb) { /* web */ } else { switch (defaultTargetPlatform) {...} }
+2. TargetPlatform.fuchsia
+   - Fuchsia।
 
-📌 Related:
-   - defaultTargetPlatform, TargetPlatform, kIsWeb
+3. TargetPlatform.iOS
+   - iOS।
+
+4. TargetPlatform.linux
+   - Linux desktop।
+
+5. TargetPlatform.macOS
+   - macOS desktop।
+
+6. TargetPlatform.windows
+   - Windows desktop।
+
+📌 Common comparison:
+
+if (defaultTargetPlatform == TargetPlatform.android) {
+  // Android target behavior
+}
+
+if (Theme.of(context).platform == TargetPlatform.iOS) {
+  // Material widget-এর iOS-adaptive style
+}
+
+📌 Web:
+   - Web application-এ defaultTargetPlatform সবসময় Android নয়।
+   - Browser platform অনুযায়ী TargetPlatform value পাওয়া যায়।
+   - Web build শনাক্ত করতে kIsWeb ব্যবহার করো।
+
+================================================================================
+🇧🇩 5. IMPORTANT NOTES AND PRACTICE
+================================================================================
+
+📌 Material UI:
+   - Material widget-এর adaptive styling/behavior-এর জন্য Theme.of(context).platform
+     ব্যবহার করো।
+   - Lower-level framework logic-এর জন্য defaultTargetPlatform ব্যবহার করা যায়।
+
+📌 Test environment:
+   - Flutter tests-এ defaultTargetPlatform default হিসেবে Android হতে পারে,
+     host operating system আলাদা হলেও।
+   - Test-এ ThemeData.platform বা debugDefaultTargetPlatformOverride দিয়ে platform
+     behavior পরীক্ষা করা যায়।
+
+📌 Debug override example:
+
+debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+
+// Test শেষ হলে reset:
+debugDefaultTargetPlatformOverride = null;
 
 📌 Practice Tasks:
-   1. Platform অনুযায়ী theme বদলান।
-   2. Debug override দিয়ে iOS UI test করুন।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: defaultTargetPlat)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 defaultTargetPlat ]
-
-📌 defaultTargetPlat-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - defaultTargetPlat কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `builder`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Relationship`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Management`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `getter`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Type`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Values`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Default`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - defaultTargetPlat-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
-
-================================================================================
-🇧🇩 3. DEFAULTTARGETPLAT – API / CONFIGURATION REFERENCE
-================================================================================
-
-defaultTargetPlat:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. builder: এই ফাইলে ব্যবহৃত named argument
-  // 6. Widget: এই ফাইলে ব্যবহৃত named argument
-  // 7. Relationship: এই ফাইলে ব্যবহৃত named argument
-  // 8. Management: এই ফাইলে ব্যবহৃত named argument
-  // 9. getter: এই ফাইলে ব্যবহৃত named argument
-  // 10. Type: এই ফাইলে ব্যবহৃত named argument
-  // 11. Values: এই ফাইলে ব্যবহৃত named argument
-  // 12. Default: এই ফাইলে ব্যবহৃত named argument
-  // 13. override: এই ফাইলে ব্যবহৃত named argument
-  // 14. guard: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
-
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
-================================================================================
-
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
-
-================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-
-📌 A. Basic use
-   - `defaultTargetPlat`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
-
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, builder` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
-
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
-
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
-
-📌 G. Important Related Widgets / APIs:
-   - defaultTargetPlat, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
-
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে defaultTargetPlat-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+   1. defaultTargetPlatform-এর value print করো।
+   2. ThemeData.platform-এর value print করো।
+   3. ThemeData(platform: TargetPlatform.iOS) দিয়ে Material widget test করো।
+   4. Debug override দিয়ে platform-specific test চালাও।
+   5. Web build-এ kIsWeb এবং defaultTargetPlatform-এর value তুলনা করো।
 
 ================================================================================
 */
