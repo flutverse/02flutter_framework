@@ -1,177 +1,249 @@
-// File: 12.ConstrainedBox.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const ConstrainedBoxPracticeApp());
+
+class ConstrainedBoxPracticeApp extends StatelessWidget {
+  const ConstrainedBoxPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('12.ConstrainedBox Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            minWidth: 120,
-            maxWidth: 240,
-            minHeight: 80,
-            maxHeight: 160,
-          ),
-          child: Container(
-            color: Colors.deepPurple,
-            child: const Text("Constraints"),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('ConstrainedBox Practice')),
+        body: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minWidth: 120,
+              maxWidth: 240,
+              minHeight: 80,
+              maxHeight: 160,
+            ),
+            child: Container(
+              color: Colors.deepPurple,
+              child: const Text('Constraints'),
+            ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: ConstrainedBox)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 ConstrainedBox ]
-
-📌 ConstrainedBox-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - min ও max constraints প্রয়োগ করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর layout, sizing, direction, child এবং callback parameter-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: ConstrainedBox)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 ConstrainedBox ]
-
-📌 ConstrainedBox-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - ConstrainedBox কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `constraints`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `minWidth`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `maxWidth`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `minHeight`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `maxHeight`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - ConstrainedBox-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. MaterialApp অ্যাপের root widget।
+2. Scaffold একটি Material page structure তৈরি করে।
+3. Center child-কে available space-এর মধ্যে রাখে এবং loose constraints দেয়।
+4. ConstrainedBox-এর constraints property-তে BoxConstraints দেওয়া হয়েছে।
+5. minWidth ও minHeight child-এর minimum size নির্ধারণ করে।
+6. maxWidth ও maxHeight child-এর maximum size নির্ধারণ করে।
+7. Container এই effective constraints মেনে নিজের size নির্ধারণ করে।
 
 ================================================================================
-🇧🇩 3. CONSTRAINEDBOX – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – CONSTRAINEDBOX
 ================================================================================
 
-ConstrainedBox:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. constraints: এই ফাইলে ব্যবহৃত named argument
-  // 6. minWidth: এই ফাইলে ব্যবহৃত named argument
-  // 7. maxWidth: এই ফাইলে ব্যবহৃত named argument
-  // 8. minHeight: এই ফাইলে ব্যবহৃত named argument
-  // 9. maxHeight: এই ফাইলে ব্যবহৃত named argument
-  // 10. color: এই ফাইলে ব্যবহৃত named argument
-  // 11. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 ConstrainedBox-এর কাজ:
+   - Child-এর উপর additional BoxConstraints প্রয়োগ করে।
+   - Parent থেকে পাওয়া constraints-এর সঙ্গে নিজের constraints combine করে।
+   - Parent-এর constraints অতিক্রম করে child-কে arbitrary size দিতে পারে না।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. ConstrainedBox একটি SingleChildRenderObjectWidget।
+   2. constraints parameter required।
+   3. child optional।
+   4. Effective constraints হলো parent constraints এবং ConstrainedBox-এর
+      constraints-এর সমন্বয়।
+   5. minWidth <= maxWidth এবং minHeight <= maxHeight হতে হবে।
+   6. Tight constraints নির্দিষ্ট dimension বাধ্যতামূলক করে।
+   7. Loose constraints child-কে minimum zero পর্যন্ত ছোট হওয়ার সুযোগ দেয়।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – BOXCONSTRAINTS
-================================================================================
-
-BoxConstraints:
-  // এই ফাইলে শনাক্ত companion/configuration type: BoxConstraints
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - Minimum ও maximum constraints প্রয়োগ করা।
+   - Parent constraints কীভাবে child-এর size সীমিত করে তা বোঝা।
+   - BoxConstraints-এর named constructors ব্যবহার করা।
+   - ConstrainedBox ও SizedBox-এর পার্থক্য বোঝা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – CONSTRAINEDBOX
 ================================================================================
 
-📌 A. Basic use
-   - `ConstrainedBox`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+ConstrainedBox({
+  Key? key,
+  required BoxConstraints constraints,
+  Widget? child,
+})
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, constraints` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+📌 Constructor Parameters:
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. key
+   - Type: Key?
+   - Default: null
+   - Widget identity নির্ধারণে ব্যবহৃত হয়।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. constraints
+   - Type: BoxConstraints
+   - Required: Yes
+   - Child-এর জন্য additional minimum ও maximum width/height constraints দেয়।
 
-📌 G. Important Related Widgets / APIs:
-   - ConstrainedBox, BoxConstraints, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. child
+   - Type: Widget?
+   - Default: null
+   - যে widget-এর উপর constraints প্রয়োগ করা হবে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে ConstrainedBox-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+================================================================================
+🇧🇩 4.1 BOXCONSTRAINTS – RELEVANT PROPERTIES AND CONSTRUCTORS
+================================================================================
+
+📌 Properties:
+   - minWidth: minimum width।
+   - maxWidth: maximum width।
+   - minHeight: minimum height।
+   - maxHeight: maximum height।
+   - biggest: constraints-এর maximum Size।
+   - smallest: constraints-এর minimum Size।
+   - isTight: width ও height উভয় axis tight কি না।
+   - hasBoundedWidth: maxWidth finite কি না।
+   - hasBoundedHeight: maxHeight finite কি না।
+   - isNormalized: min values max values-এর বেশি নয় কি না।
+
+📌 Common Constructors:
+
+1. BoxConstraints(...)
+   - Minimum ও maximum width/height নির্ধারণ করে।
+
+2. BoxConstraints.tight(Size size)
+   - নির্দিষ্ট Size-এ tight constraints তৈরি করে।
+
+3. BoxConstraints.tightFor({width, height})
+   - নির্দিষ্ট width/height tight করে; বাকি axis unconstrained থাকে।
+
+4. BoxConstraints.tightForFinite({width, height})
+   - Finite dimension tight করে; infinity হলে tight করে না।
+
+5. BoxConstraints.loose(Size size)
+   - Maximum size নির্ধারণ করে; minimum width ও height zero।
+
+6. BoxConstraints.expand({width, height})
+   - নির্দিষ্ট বা সর্বোচ্চ available dimension-এ expand করে।
+
+7. BoxConstraints()
+   - Default unconstrained BoxConstraints তৈরি করে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. SizedBox
+   - নির্দিষ্ট width ও height-এর tight constraints তৈরি করার সহজ widget।
+
+2. UnconstrainedBox
+   - নির্দিষ্ট axis-এ parent constraints child-এর কাছে loosen বা remove করে।
+
+3. LimitedBox
+   - Unbounded constraints-এর ক্ষেত্রে maximum dimension সীমিত করতে পারে।
+
+4. FractionallySizedBox
+   - Parent constraints-এর fraction অনুযায়ী child size নির্ধারণ করে।
+
+5. LayoutBuilder
+   - Parent-এর BoxConstraints পড়তে ও layout অনুযায়ী সিদ্ধান্ত নিতে সাহায্য করে।
+
+6. RenderConstrainedBox
+   - ConstrainedBox-এর underlying render object।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Minimum and maximum size
+
+ConstrainedBox(
+  constraints: const BoxConstraints(
+    minWidth: 100,
+    maxWidth: 240,
+    minHeight: 60,
+    maxHeight: 140,
+  ),
+  child: const ColoredBox(color: Colors.teal),
+);
+
+📌 B. Tight constraints
+
+ConstrainedBox(
+  constraints: const BoxConstraints.tightFor(
+    width: 160,
+    height: 80,
+  ),
+  child: const ColoredBox(color: Colors.teal),
+);
+
+📌 C. Loose constraints
+
+ConstrainedBox(
+  constraints: const BoxConstraints.loose(
+    Size(240, 120),
+  ),
+  child: const Text('Loose constraints'),
+);
+
+📌 D. Expand constraints
+
+ConstrainedBox(
+  constraints: const BoxConstraints.expand(
+    width: 200,
+    height: 100,
+  ),
+  child: const ColoredBox(color: Colors.teal),
+);
+
+📌 E. Read constraints with LayoutBuilder
+
+LayoutBuilder(
+  builder: (context, constraints) {
+    return Text(
+      'Max width: ${constraints.maxWidth}',
+    );
+  },
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- ConstrainedBox
+- BoxConstraints
+- RenderConstrainedBox
+- SizedBox
+- UnconstrainedBox
+- LimitedBox
+- FractionallySizedBox
+- LayoutBuilder
+- Size
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Set only minWidth and observe the child size.
+2. Set minWidth and maxWidth together.
+3. Apply minHeight and maxHeight.
+4. Use BoxConstraints.tightFor() to create a fixed-size child.
+5. Compare BoxConstraints.tight() with BoxConstraints.loose().
+6. Use BoxConstraints.expand() inside a bounded parent.
+7. Compare ConstrainedBox with SizedBox.
+8. Use LayoutBuilder to print the incoming constraints.
+9. Test how ConstrainedBox behaves under tight and unbounded parent constraints.
 
 ================================================================================
 */
