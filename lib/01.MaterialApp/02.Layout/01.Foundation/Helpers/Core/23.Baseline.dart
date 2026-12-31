@@ -20,6 +20,7 @@ class BaselinePracticeApp extends StatelessWidget {
         body: Center(
           child: Row(
             mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: const [
               Baseline(
                 baseline: 56,
