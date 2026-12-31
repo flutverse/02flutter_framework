@@ -292,9 +292,9 @@ final matrix = Matrix4.diagonal3Values(1.5, 0.8, 1.0);
 📌 E. Chain operations
 
 final matrix = Matrix4.identity()
-  ..translate(30.0, 20.0, 0.0)
+  ..translateByDouble(30.0, 20.0, 0.0, 1.0)
   ..rotateZ(0.4)
-  ..scale(1.2, 1.2, 1.0);
+  ..scaleByDouble(1.2, 1.2, 1.0, 1.0);
 
 📌 F. Perspective
 
