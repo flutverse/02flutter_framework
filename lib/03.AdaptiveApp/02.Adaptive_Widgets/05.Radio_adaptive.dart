@@ -184,7 +184,7 @@ State Management:
 
 Radio নিজে application-এর selected value সংরক্ষণ করে না।
 
-Parent Widget-এর মাধ্যমে groupValue নিয়ন্ত্রণ করতে হয়।
+এই lesson-এর modern example-এ RadioGroup<T> ancestor selected value ও callback manage করে। Radio/RadioListTile-এর নিজস্ব groupValue/onChanged parameters deprecated; legacy code-এ দেখা যেতে পারে।
 
   value:
     - প্রতিটি option-এর নিজস্ব value।
