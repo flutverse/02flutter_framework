@@ -144,6 +144,7 @@ BottomNavigationBar({
   MouseCursor? mouseCursor,
   bool? enableFeedback,
   BottomNavigationBarLandscapeLayout? landscapeLayout,
+  bool useLegacyColorScheme = true,
 })
 
 📌 Constructor Parameters:
@@ -207,11 +208,11 @@ BottomNavigationBar({
 
 18. showSelectedLabels → bool?
     - Selected labels দেখাবে কি না।
-    - null হলে type/theme default ব্যবহার হয়।
+    - null হলে theme value; সেটিও null হলে true default হয়.
 
 19. showUnselectedLabels → bool?
     - Unselected labels দেখাবে কি না।
-    - null হলে type/theme default ব্যবহার হয়।
+    - null হলে theme value; সেটিও null হলে fixed type-এ true, shifting type-এ false default হয়.
 
 20. mouseCursor → MouseCursor?
     - Mouse hover/tap cursor।
@@ -266,7 +267,7 @@ BottomNavigationBarItem({
    - Selected item বেশি prominence পায়।
    - Selected item-এর backgroundColor bar background হিসেবে ব্যবহার হতে পারে।
 
-📌 type null হলে ThemeData ও item count অনুযায়ী default type নির্ধারিত হয়।
+📌 type null হলে 2–3টি item-এর জন্য fixed এবং 4 বা তার বেশি item-এর জন্য shifting default হয়।
 
 ================================================================================
 🇧🇩 4.3 BOTTOMNAVIGATIONBARLANDSCAPELAYOUT – ENUM VALUES
