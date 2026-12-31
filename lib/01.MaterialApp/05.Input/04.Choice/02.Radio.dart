@@ -1,172 +1,421 @@
-// File: 02.Radio.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+enum StudyLevel { diploma, bachelor, master }
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const RadioPracticeApp());
+
+class RadioPracticeApp extends StatelessWidget {
+  const RadioPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('02.Radio Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Radio<String>(
-          value: 'flutter',
-          groupValue: 'flutter',
-          fillColor: WidgetStateProperty.resolveWith((states) {
-            if (states.contains(WidgetState.selected)) {
-              return Colors.deepPurple;
-            }
-            return Colors.grey;
-          }),
-          onChanged: (value) {},
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: RadioPracticePage(),
+    );
+  }
+}
+
+class RadioPracticePage extends StatefulWidget {
+  const RadioPracticePage({super.key});
+
+  @override
+  State<RadioPracticePage> createState() => _RadioPracticePageState();
+}
+
+class _RadioPracticePageState extends State<RadioPracticePage> {
+  StudyLevel? _selectedLevel = StudyLevel.diploma;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Radio Practice')),
+      body: RadioGroup<StudyLevel>(
+        groupValue: _selectedLevel,
+        onChanged: (value) => setState(() => _selectedLevel = value),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: const [
+            ListTile(
+              title: Text('Diploma'),
+              leading: Radio<StudyLevel>(value: StudyLevel.diploma),
+            ),
+            ListTile(
+              title: Text('Bachelor'),
+              leading: Radio<StudyLevel>(value: StudyLevel.bachelor),
+            ),
+            ListTile(
+              title: Text('Master'),
+              leading: Radio<StudyLevel>(value: StudyLevel.master),
+            ),
+          ],
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Radio<String>)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Radio<String> ]
-
-📌 Radio<String>-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - একটি radio group থেকে single choice নেওয়া।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর গুরুত্বপূর্ণ input, state, validation, callback ও accessibility parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Radio)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Radio ]
-
-📌 Radio-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Radio কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `value`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `groupValue`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `fillColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onChanged`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Radio-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. StudyLevel enum radio option values type-safe করে।
+2. RadioGroup<StudyLevel> পুরো radio group-এর selected value manage করে।
+3. groupValue current selected enum value।
+4. onChanged selection change হলে new value দেয়।
+5. Radio<StudyLevel>.value প্রতিটি option-এর unique value।
+6. Matching Radio.value selected indicator দেখায়।
+7. setState() নতুন groupValue দিয়ে subtree rebuild করে।
+8. RadioGroup keyboard arrow/space navigation ও radio-group semantics provide করে।
 
 ================================================================================
-🇧🇩 3. RADIO – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – RADIO
 ================================================================================
 
-Radio:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. value: এই ফাইলে ব্যবহৃত named argument
-  // 6. groupValue: এই ফাইলে ব্যবহৃত named argument
-  // 7. fillColor: এই ফাইলে ব্যবহৃত named argument
-  // 8. onChanged: এই ফাইলে ব্যবহৃত named argument
-  // 9. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 Radio কী?
+   - Material Design single-choice selection control।
+   - একই RadioGroup-এর মধ্যে একটিমাত্র option selected থাকে।
+   - Radio<T> generic value type ব্যবহার করে।
+   - একটি Material ancestor প্রয়োজন।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Important behavior:
+   1. value required।
+   2. RadioGroup<T> ancestor groupValue ও onChanged manage করে।
+   3. Radio.value == RadioGroup.groupValue হলে selected।
+   4. Radio.groupValue ও Radio.onChanged deprecated after Flutter 3.32.0-0.0.pre।
+   5. নতুন code-এ RadioGroup ancestor ব্যবহার করো।
+   6. RadioGroup keyboard arrow/space navigation ও semantics provide করে।
+   7. toggleable true হলে selected radio আবার select করলে group onChanged(null) হতে পারে।
+   8. enabled false হলে radio interaction disabled।
+   9. Radio.adaptive iOS/macOS-এ CupertinoRadio render করতে পারে।
+   10. RadioGroup-এর মধ্যে একই T type-এর radios এক group হিসেবে কাজ করে।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – WIDGETSTATE
-================================================================================
-
-WidgetState:
-  // এই ফাইলে শনাক্ত companion/configuration type: WidgetState
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - RadioGroup দিয়ে single selection manage করা।
+   - Generic enum value ব্যবহার করা।
+   - toggleable/enabled behavior বোঝা।
+   - Keyboard navigation ও adaptive radio বোঝা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – RADIO<T>
 ================================================================================
 
-📌 A. Basic use
-   - `Radio`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Constructor:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, value` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+Radio<T>({
+  Key? key,
+  required T value,
+  @Deprecated('Use RadioGroup ancestor instead.') T? groupValue,
+  @Deprecated('Use RadioGroup.onChanged instead.')
+  ValueChanged<T?>? onChanged,
+  MouseCursor? mouseCursor,
+  bool toggleable = false,
+  Color? activeColor,
+  WidgetStateProperty<Color?>? fillColor,
+  Color? focusColor,
+  Color? hoverColor,
+  WidgetStateProperty<Color?>? overlayColor,
+  double? splashRadius,
+  MaterialTapTargetSize? materialTapTargetSize,
+  VisualDensity? visualDensity,
+  FocusNode? focusNode,
+  bool autofocus = false,
+  bool? enabled,
+  RadioGroupRegistry<T>? groupRegistry,
+  WidgetStateProperty<Color?>? backgroundColor,
+  BorderSide? side,
+  WidgetStateProperty<double?>? innerRadius,
+})
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. value → T
+   - Required।
+   - এই radio option-এর unique value।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. groupValue → T?
+   - Deprecated।
+   - New API-তে RadioGroup.groupValue ব্যবহার করো।
 
-📌 G. Important Related Widgets / APIs:
-   - Radio, WidgetState, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. onChanged → ValueChanged<T?>?
+   - Deprecated।
+   - New API-তে RadioGroup.onChanged ব্যবহার করো।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Radio-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+4. mouseCursor → MouseCursor?
+   - Pointer cursor।
+
+5. toggleable → bool
+   - Default false।
+   - Selected radio আবার tap করলে deselect/null selection allow করে।
+
+6. activeColor → Color?
+   - Selected radio color।
+
+7. fillColor → WidgetStateProperty<Color?>?
+   - Widget state অনুযায়ী radio fill color।
+
+8. focusColor → Color?
+   - Focus state color।
+
+9. hoverColor → Color?
+   - Hover state color।
+
+10. overlayColor → WidgetStateProperty<Color?>?
+    - Focus/hover/pressed overlay color।
+
+11. splashRadius → double?
+    - Splash radius।
+
+12. materialTapTargetSize → MaterialTapTargetSize?
+    - Interaction target sizing।
+
+13. visualDensity → VisualDensity?
+    - Compact/comfortable layout density।
+
+14. focusNode → FocusNode?
+    - Keyboard focus control।
+
+15. autofocus → bool
+    - Default false।
+
+16. enabled → bool?
+    - Explicit interaction enable/disable।
+
+17. groupRegistry → RadioGroupRegistry<T>?
+    - RadioGroup registry override।
+
+18. backgroundColor → WidgetStateProperty<Color?>?
+    - State-based background color।
+
+19. side → BorderSide?
+    - Radio outline side।
+
+20. innerRadius → WidgetStateProperty<double?>?
+    - State-based inner circle radius।
+
+================================================================================
+🇧🇩 4.1 RADIO.ADAPTIVE – NAMED CONSTRUCTOR
+================================================================================
+
+Radio<T>.adaptive({
+  Key? key,
+  required T value,
+  @Deprecated('Use RadioGroup ancestor instead.') T? groupValue,
+  @Deprecated('Use RadioGroup.onChanged instead.')
+  ValueChanged<T?>? onChanged,
+  MouseCursor? mouseCursor,
+  bool toggleable = false,
+  Color? activeColor,
+  WidgetStateProperty<Color?>? fillColor,
+  Color? focusColor,
+  Color? hoverColor,
+  WidgetStateProperty<Color?>? overlayColor,
+  double? splashRadius,
+  MaterialTapTargetSize? materialTapTargetSize,
+  VisualDensity? visualDensity,
+  FocusNode? focusNode,
+  bool autofocus = false,
+  bool useCupertinoCheckmarkStyle = false,
+  bool? enabled,
+  RadioGroupRegistry<T>? groupRegistry,
+  WidgetStateProperty<Color?>? backgroundColor,
+  BorderSide? side,
+  WidgetStateProperty<double?>? innerRadius,
+})
+
+📌 Behavior:
+   - ThemeData.platform অনুযায়ী adaptive widget তৈরি করে।
+   - iOS/macOS-এ CupertinoRadio style render করতে পারে।
+   - useCupertinoCheckmarkStyle Cupertino appearance customize করে।
+   - কিছু Material-specific parameters CupertinoRadio-তে ignored হতে পারে।
+
+================================================================================
+🇧🇩 4.2 RADIOGROUP<T> – GROUP API
+================================================================================
+
+📌 Constructor:
+
+RadioGroup<T>({
+  Key? key,
+  T? groupValue,
+  required ValueChanged<T?> onChanged,
+  required Widget child,
+})
+
+1. groupValue → T?
+   - Current selected option value।
+
+2. onChanged → ValueChanged<T?>
+   - Radio selection change callback।
+   - toggleable radio selected অবস্থায় আবার tap হলে null হতে পারে।
+
+3. child → Widget
+   - Radio widgets-এর subtree।
+
+📌 Static method:
+
+RadioGroup.maybeOf<T>(BuildContext context) → RadioGroupRegistry<T>?
+   - Nearest RadioGroup registry return করে; না থাকলে null।
+
+================================================================================
+🇧🇩 4.3 RADIOGROUPREGISTRY<T> – IMPORTANT MEMBERS
+================================================================================
+
+1. groupValue → T?
+   - Current selected value।
+
+2. onChanged → ValueChanged<T?>
+   - Selection callback।
+
+3. registerClient(RadioClient<T> radio) → void
+   - Radio client registry-তে register করে।
+
+4. unregisterClient(RadioClient<T> radio) → void
+   - Radio client unregister করে।
+
+📌 RadioGroupRegistry সাধারণত RadioGroup নিজে manage করে; manually registry manage করা
+   advanced use case ছাড়া প্রয়োজন হয় না।
+
+================================================================================
+🇧🇩 4.4 RADIO – IMPORTANT PROPERTIES
+================================================================================
+
+1. value → T
+2. groupValue → T? (deprecated)
+3. onChanged → ValueChanged<T?>? (deprecated)
+4. toggleable → bool
+5. activeColor → Color?
+6. fillColor → WidgetStateProperty<Color?>?
+7. focusColor → Color?
+8. hoverColor → Color?
+9. overlayColor → WidgetStateProperty<Color?>?
+10. enabled → bool?
+11. backgroundColor → WidgetStateProperty<Color?>?
+12. side → BorderSide?
+13. innerRadius → WidgetStateProperty<double?>?
+14. focusNode → FocusNode?
+15. autofocus → bool
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. RadioGroup<T>
+   - Related Radio widgets group করে; selected value manage করে।
+
+2. RadioListTile<T>
+   - Radio ও ListTile combined widget; groupValue/onChanged properties deprecated।
+
+3. Radio.adaptive
+   - Platform-adaptive radio constructor।
+
+4. RadioGroupRegistry<T>
+   - Radio group registration/selection interface।
+
+5. RadioClient<T>
+   - RadioGroup registry-এর client interface।
+
+6. RadioThemeData
+   - Radio widget visual defaults।
+
+7. RawRadio<T>
+   - Lower-level radio selection behavior।
+
+8. CupertinoRadio<T>
+   - Cupertino-style radio widget।
+
+9. ListTile
+   - Radio-এর পাশে label/content layout।
+
+10. Material
+    - Radio-এর required Material ancestor।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. RadioGroup with enum
+
+RadioGroup<StudyLevel>(
+  groupValue: selected,
+  onChanged: (value) => setState(() => selected = value),
+  child: Column(
+    children: const [
+      Radio<StudyLevel>(value: StudyLevel.diploma),
+      Radio<StudyLevel>(value: StudyLevel.bachelor),
+    ],
+  ),
+);
+
+📌 B. Disable an option
+
+Radio<StudyLevel>(
+  value: StudyLevel.master,
+  enabled: false,
+);
+
+📌 C. Toggleable selection
+
+RadioGroup<StudyLevel>(
+  groupValue: selected,
+  onChanged: (value) => setState(() => selected = value),
+  child: const Radio<StudyLevel>(
+    value: StudyLevel.diploma,
+    toggleable: true,
+  ),
+);
+
+📌 D. Adaptive radio
+
+Radio<StudyLevel>.adaptive(
+  value: StudyLevel.diploma,
+);
+
+📌 E. Deprecated migration
+
+// Old API (deprecated):
+Radio<int>(
+  value: 1,
+  // groupValue: selected,
+  // onChanged: (value) => setState(() => selected = value),
+);
+
+// New API:
+RadioGroup<int>(
+  groupValue: selected,
+  onChanged: (value) => setState(() => selected = value),
+  child: const Radio<int>(value: 1),
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Radio<T>
+- RadioGroup<T>
+- RadioGroupRegistry<T>
+- RadioClient<T>
+- RadioListTile<T>
+- RawRadio<T>
+- CupertinoRadio<T>
+- RadioThemeData
+- ListTile
+- Material
+- WidgetStateProperty
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and change selected study level.
+2. Use a String radio group.
+3. Use enum values for radio options.
+4. Disable one radio with enabled false.
+5. Set toggleable true and deselect the selected option.
+6. Customize fillColor with WidgetStateProperty.
+7. Change side and innerRadius.
+8. Compare Radio and Radio.adaptive.
+9. Add keyboard navigation test using arrow keys.
+10. Migrate an old groupValue/onChanged example to RadioGroup.
 
 ================================================================================
 */
