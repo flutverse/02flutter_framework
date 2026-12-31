@@ -91,11 +91,15 @@ class _LocalAuthPracticePageState extends State<LocalAuthPracticePage> {
   }
 
   Future<void> _cancelAuthentication() async {
-    await _auth.stopAuthentication();
-
-    if (!mounted) return;
-
-    setState(() => _isAuthenticating = false);
+    try {
+      await _auth.stopAuthentication();
+    } on LocalAuthException catch (error) {
+      if (mounted) setState(() => _errorMessage = error.code.name);
+    } catch (error) {
+      if (mounted) setState(() => _errorMessage = error.toString());
+    } finally {
+      if (mounted) setState(() => _isAuthenticating = false);
+    }
   }
 
   @override
