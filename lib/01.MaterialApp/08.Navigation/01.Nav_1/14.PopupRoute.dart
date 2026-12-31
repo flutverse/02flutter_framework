@@ -1,170 +1,135 @@
-// File: 14.PopupRoute.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const PopupRouteLessonApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class PopupRouteLessonApp extends StatelessWidget {
+  const PopupRouteLessonApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('14.PopupRoute Practice'),
-        backgroundColor: Colors.teal,
-        foregroundColor: Colors.white,
-      ),
+  Widget build(BuildContext context) => const MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: PopupRouteLessonPage(),
+      );
+}
+
+class PopupRouteLessonPage extends StatefulWidget {
+  const PopupRouteLessonPage({super.key});
+
+  @override
+  State<PopupRouteLessonPage> createState() => _PopupRouteLessonPageState();
+}
+
+class _PopupRouteLessonPageState extends State<PopupRouteLessonPage> {
+  String _selection = 'Nothing selected';
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('PopupRoute')),
       body: Center(
-        child: ElevatedButton(
-          onPressed: () => Navigator.of(context).push(
-            MaterialPageRoute(
-              settings: const RouteSettings(name: '/details'),
-              builder: (context) =>
-                  const Scaffold(body: Center(child: Text('Route settings'))),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            PopupMenuButton<String>(
+              tooltip: 'Open popup route',
+              onSelected: (value) => setState(() => _selection = value),
+              itemBuilder: (context) => const [
+                PopupMenuItem(value: 'Edit', child: Text('Edit')),
+                PopupMenuItem(value: 'Share', child: Text('Share')),
+                PopupMenuItem(value: 'Delete', child: Text('Delete')),
+              ],
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: Colors.teal.shade100,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Text('Open popup menu'),
+              ),
             ),
-          ),
-          child: const Text('Open route'),
+            const SizedBox(height: 16),
+            Text(_selection),
+          ],
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Route)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Route ]
-
-📌 Route-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - Route object ও RouteSettings ধারণা দেখানো।
-2. প্যারামিটার ম্যাপিং:
-   - route, navigator, dialog, overlay, settings এবং callback parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: PopupRoute)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 PopupRoute ]
-
-📌 PopupRoute-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - PopupRoute কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onPressed`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `settings`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `name`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `builder`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - PopupRoute-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+PopupMenuButton চাপলে popup menu route open হয়। Option নির্বাচন করলে result
+page-এ দেখানো হয়। PopupMenuRoute হলো PopupRoute-এর concrete implementation।
 
 ================================================================================
-🇧🇩 3. POPUPROUTE – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-
-PopupRoute:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. onPressed: এই ফাইলে ব্যবহৃত named argument
-  // 6. settings: এই ফাইলে ব্যবহৃত named argument
-  // 7. name: এই ফাইলে ব্যবহৃত named argument
-  // 8. builder: এই ফাইলে ব্যবহৃত named argument
-  // 9. Widget: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+1. PopupMenuButton menu trigger করে।
+2. itemBuilder PopupMenuEntry list তৈরি করে।
+3. PopupMenuItem.value selection result।
+4. onSelected নির্বাচিত value দেয়।
+5. PopupMenuRoute একটি PopupRoute subclass; এটি Navigator stack-এ overlay route যোগ করে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – POPUPROUTE
+🇧🇩 3. LEARNING TOPIC – POPUPROUTE
 ================================================================================
-
-PopupRoute:
-  // এই ফাইলে শনাক্ত companion/configuration type: PopupRoute
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+PopupRoute<T> হলো ModalRoute<T>-এর abstract subclass, যা current route-এর উপর
+popup overlay দেখায়। PopupMenuRoute ও RawDialogRoute-এর মতো concrete route
+এটির উপর ভিত্তি করে। সাধারণ app code-এ PopupRoute সরাসরি instantiate করা হয় না।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE
 ================================================================================
+PopupRoute<T>:
+- abstract class; সরাসরি constructor দিয়ে তৈরি করার জন্য নয়।
+- barrierDismissible → bool: barrier tap-এ dismiss হবে কি না।
+- barrierColor → Color?: modal barrier color।
+- barrierLabel → String?: accessibility label।
+- transitionDuration → Duration: transition duration।
+- buildPage(context, animation, secondaryAnimation) → Widget।
+- buildTransitions(context, animation, secondaryAnimation, child) → Widget।
 
-📌 A. Basic use
-   - `PopupRoute`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+Concrete examples:
+- PopupMenuRoute<T>
+- RawDialogRoute<T>
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, onPressed` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+- ModalRoute<T>: modal route base।
+- PopupMenuButton<T>: popup menu trigger widget।
+- PopupMenuItem<T>: menu item।
+- showMenu<T>(): popup menu route show করে।
+- RawDialogRoute<T>: lower-level dialog route।
+- Navigator: route stack manage করে।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 6. EXTRA LEARNING
+================================================================================
+- showMenu() দিয়ে custom popup position নির্ধারণ করো।
+- barrierDismissible behavior পরীক্ষা করো।
+- PopupRoute ও PageRoute-এর পার্থক্য বোঝো।
+- PopupMenuButton ও showMenu compare করো।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES
+================================================================================
+- PopupRoute<T>
+- ModalRoute<T>
+- PopupMenuRoute<T>
+- RawDialogRoute<T>
+- PopupMenuButton<T>
+- PopupMenuItem<T>
+- Navigator
 
-📌 G. Important Related Widgets / APIs:
-   - PopupRoute, PopupRoute, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
-
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে PopupRoute-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
-
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+1. PopupMenuButton-এ তিনটি action যোগ করো।
+2. Selected value page-এ দেখাও।
+3. showMenu() দিয়ে custom position menu তৈরি করো।
+4. PopupRoute ও PageRoute compare করো।
 ================================================================================
 */
