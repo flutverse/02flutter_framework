@@ -189,7 +189,7 @@ Transform({
      Key? key,
      bool flipX = false,
      bool flipY = false,
-     AlignmentGeometry? origin,
+     Offset? origin,
      bool transformHitTests = true,
      FilterQuality? filterQuality,
      Widget? child,
