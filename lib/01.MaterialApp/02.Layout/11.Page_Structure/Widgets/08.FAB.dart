@@ -121,7 +121,7 @@ FloatingActionButton({
   Color? focusColor,
   Color? hoverColor,
   Color? splashColor,
-  Object? heroTag = defaultHeroTag,
+  Object? heroTag,
   double? elevation,
   double? focusElevation,
   double? hoverElevation,
@@ -232,7 +232,7 @@ FloatingActionButton.small({
   Color? focusColor,
   Color? hoverColor,
   Color? splashColor,
-  Object? heroTag = defaultHeroTag,
+  Object? heroTag,
   double? elevation,
   double? focusElevation,
   double? hoverElevation,
@@ -274,6 +274,7 @@ FloatingActionButton.large({
   FocusNode? focusNode,
   bool autofocus = false,
   MaterialTapTargetSize? materialTapTargetSize,
+  bool? enableFeedback,
 })
 
    - Larger standard FAB।
@@ -303,6 +304,9 @@ FloatingActionButton.extended({
   FocusNode? focusNode,
   bool autofocus = false,
   MaterialTapTargetSize? materialTapTargetSize,
+  double? extendedIconLabelSpacing,
+  EdgeInsetsGeometry? extendedPadding,
+  TextStyle? extendedTextStyle,
   bool isExtended = true,
   bool? enableFeedback,
 })
@@ -314,32 +318,30 @@ FloatingActionButton.extended({
 🇧🇩 4.2 FLOATINGACTIONBUTTONLOCATION – COMMON POSITIONS
 ================================================================================
 
-1. FloatingActionButtonLocation.endFloat
-   - Bottom-right floating position।
+📌 Static locations:
 
-2. FloatingActionButtonLocation.centerFloat
-   - Bottom-center floating position।
+1. endFloat
+2. centerFloat
+3. startFloat
+4. endDocked
+5. centerDocked
+6. startDocked
+7. endTop
+8. centerTop
+9. startTop
+10. endContained
+11. miniEndFloat
+12. miniCenterFloat
+13. miniStartFloat
+14. miniEndDocked
+15. miniCenterDocked
+16. miniStartDocked
+17. miniEndTop
+18. miniCenterTop
+19. miniStartTop
 
-3. FloatingActionButtonLocation.endDocked
-   - Bottom-right; BottomAppBar-এর সঙ্গে docked।
-
-4. FloatingActionButtonLocation.centerDocked
-   - Bottom-center; BottomAppBar-এর সঙ্গে docked।
-
-5. FloatingActionButtonLocation.startFloat
-   - Bottom-left floating position।
-
-6. FloatingActionButtonLocation.miniEndFloat
-   - Bottom-right mini FAB position।
-
-7. FloatingActionButtonLocation.miniCenterFloat
-   - Bottom-center mini FAB position।
-
-8. FloatingActionButtonLocation.endTop
-   - Top-right position।
-
-9. FloatingActionButtonLocation.centerTop
-   - Top-center position।
+📌 end = trailing side, start = leading side; TextDirection অনুযায়ী visual position resolve হয়।
+📌 mini variants ছোট FAB-এর জন্য optimized; endContained BottomAppBar-এর সঙ্গে contained position দেয়।
 
 📌 Scaffold.floatingActionButtonLocation property দিয়ে position select করা হয়।
 
