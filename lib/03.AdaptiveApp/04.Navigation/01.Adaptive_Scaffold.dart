@@ -9,7 +9,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(home: AdaptiveScaffoldExample());
+    return MaterialApp(theme: ThemeData(colorSchemeSeed: Colors.teal), home: AdaptiveScaffoldExample());
   }
 }
 
