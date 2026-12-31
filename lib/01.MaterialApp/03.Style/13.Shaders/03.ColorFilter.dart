@@ -1,6 +1,3 @@
-// File: 03.ColorFilter.dart
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 
 /*
@@ -19,19 +16,18 @@ class ColorFilterPracticeApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
-        appBar: AppBar(
-          title: const Text('03.ColorFilter Practice'),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
-        ),
+        appBar: AppBar(title: const Text('ColorFilter Practice')),
         body: Center(
           child: ColorFiltered(
-            colorFilter: const ColorFilter.mode(Colors.blue, BlendMode.srcIn),
-            child: Container(
-              width: 200,
-              height: 150,
-              color: Colors.amber,
-              child: const Center(child: Text("Color Filter", style: TextStyle(fontSize: 20, color: Colors.white))),
+            colorFilter: const ColorFilter.mode(
+              Colors.teal,
+              BlendMode.srcATop,
+            ),
+            child: Image.network(
+              'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
+              width: 240,
+              height: 180,
+              fit: BoxFit.cover,
             ),
           ),
         ),
@@ -42,109 +38,240 @@ class ColorFilterPracticeApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: ColorFilter)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ ColorFiltered(colorFilter: ColorFilter.mode(...))
+1. ColorFilter হলো dart:ui-এর immutable color transformation configuration।
+2. ColorFilter.mode() source color ও BlendMode দিয়ে filter তৈরি করে।
+3. ColorFiltered widget child-এর painted output-এ filter apply করে।
+4. BlendMode.srcATop source tint ও destination image pixel combine করে।
+5. ColorFilter নিজে Widget নয়; ColorFiltered বা Paint.colorFilter-এ ব্যবহার হয়।
+6. ColorFilter ও ImageFilter আলাদা: প্রথমটি color values পরিবর্তন করে, দ্বিতীয়টি raster image
+   processing/geometry effects apply করে।
 
-📌 ColorFilter-এর মূল কাজ ও ভূমিকা:
+================================================================================
+🇧🇩 3. LEARNING TOPIC – COLORFILTER
+================================================================================
 
-1. উদ्दেশ্য:
-   - ColorFilter.mode() এবং ColorFilter.matrix() দিয়ে color transform তৈরি করা।
+📌 ColorFilter কী?
+   - Shape draw বা layer compositing-এর সময় color transformation describe করে।
+   - এটি dart:ui-এর immutable class।
+   - Paint.colorFilter এবং ColorFiltered widget-এর মাধ্যমে apply করা যায়।
 
-2. Constructor/Factory methods:
-   - ColorFilter.mode(Color color, BlendMode blendMode)
-   - ColorFilter.matrix(Float64List matrix)
-   - ColorFilter.linearToSrgbGamma()
-   - ColorFilter.srgbToLinearGamma()
+📌 Available constructors:
+   1. mode: একটি source Color ও BlendMode ব্যবহার করে।
+   2. matrix: 4x5 color transformation matrix ব্যবহার করে।
+   3. linearToSrgbGamma: RGB channel-এ sRGB gamma curve apply করে।
+   4. srgbToLinearGamma: sRGB gamma curve-এর inverse apply করে।
+   5. saturation: RGB channel-এর saturation পরিবর্তন করে।
 
-3. প্রধান বৈশিষ্ট্য:
-   - Blend-mode color filter
-   - Matrix color filter
-   - Gamma correction
-
-4. Child Relationship:
-   - ColorFilter কোনো widget নয়; ColorFiltered/BackdropFilter/Shader-এ ব্যবহার করা হয়।
-
-5. State Management:
-   - Immutable value, কোনো state নেই।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - dart:ui import প্রয়োজন।
-   - BlendMode.srcIn সাধারণত child কে রঙিন করতে ব্যবহৃত হয়।
+📌 Important:
+   - ColorFilter.matrix() একটি 20-element List<double> নেয়।
+   - Matrix row-major 4x5 format।
+   - ColorFilter.mode() source color ও destination layer color blend করে।
+   - ColorFiltered child-এর layout size পরিবর্তন করে না।
+   - Paint.colorFilter Canvas drawing-এর সময় filter apply করে।
+   - BackdropFilter ImageFilter নেয়; ColorFilter নয়।
 
 📌 শেখার লক্ষ্য:
-   - ColorFilter.mode ব্যবহার।
-   - ColorFilter.matrix বোঝা।
-   - ColorFiltered-এ প্রয়োগ করা।
+   - ColorFilter.mode() ও BlendMode ব্যবহার করা।
+   - Matrix দিয়ে grayscale/invert/tint তৈরি করা।
+   - Saturation ও gamma filters বোঝা।
+   - ColorFiltered ও Paint.colorFilter-এর পার্থক্য বোঝা।
 
 ================================================================================
-🇧🇩 3. COLORFILTER – ALL CONSTRUCTORS WITH DEFAULT VALUES
+🇧🇩 4. MAIN API REFERENCE – COLORFILTER
 ================================================================================
 
+📌 A. ColorFilter.mode()
 
-// 1. ColorFilter.mode(Color color, BlendMode blendMode)
-const ColorFilter.mode(Colors.blue, BlendMode.srcIn);
+const ColorFilter.mode(
+  Color color,
+  BlendMode blendMode,
+)
 
-// 2. ColorFilter.matrix(Float64List matrix)
-ColorFilter.matrix(Float64List.fromList([
-  1, 0, 0, 0, 0,
-  0, 1, 0, 0, 0,
-  0, 0, 1, 0, 0,
-  0, 0, 0, 1, 0,
-]));
+1. color → Color
+   - Source color।
 
-// 3. ColorFilter.linearToSrgbGamma()
-const ColorFilter.linearToSrgbGamma();
+2. blendMode → BlendMode
+   - Source color ও destination pixel কীভাবে combine হবে তা নির্ধারণ করে।
 
-// 4. ColorFilter.srgbToLinearGamma()
-const ColorFilter.srgbToLinearGamma();
+📌 B. ColorFilter.matrix()
 
-/*
+const ColorFilter.matrix(List<double> matrix)
+
+1. matrix → List<double>
+   - Required 20 values।
+   - 4x5 row-major color transformation matrix।
+   - RGB ও alpha channel-এর output নির্ধারণ করে।
+
+📌 C. ColorFilter.linearToSrgbGamma()
+
+const ColorFilter.linearToSrgbGamma()
+
+   - RGB channel-এ linear-to-sRGB gamma conversion apply করে।
+
+📌 D. ColorFilter.srgbToLinearGamma()
+
+const ColorFilter.srgbToLinearGamma()
+
+   - sRGB-to-linear gamma conversion apply করে।
+
+📌 E. ColorFilter.saturation()
+
+ColorFilter.saturation(double saturation)
+
+   - RGB saturation নির্ধারণ করে।
+   - 0.0 = grayscale।
+   - 1.0 = original saturation।
+   - 1.0-এর বেশি = increased saturation।
+
 ================================================================================
-🇧🇩 4. COLORIZED / IMAGE FILTERED COMPANION CLASS – ALL MAIN PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4.1 COLORFILTER – PROPERTIES
 ================================================================================
-*/
 
-ColorFiltered(
-  // 1. colorFilter
-  // Type: ColorFilter (required)
-  colorFilter: const ColorFilter.mode(Colors.blue, BlendMode.srcIn),
+1. debugShortDescription → String
+   - Composite ImageFilter-এর debug description।
 
-  // 2. child
-  // Type: Widget?
-  // Default: null
-  child: null,
+2. hashCode → int
+   - Object hash code।
+
+3. runtimeType → Type
+   - Runtime type।
+
+📌 ColorFilter-এর matrix/mode values-এর জন্য public getter নেই; filter immutable।
+
+================================================================================
+🇧🇩 4.2 COLORFILTER – MATRIX FORMAT
+================================================================================
+
+📌 4x5 matrix-এর row order:
+
+| Output channel | Coefficients |
+|---|---|
+| Red | R, G, B, A, Offset |
+| Green | R, G, B, A, Offset |
+| Blue | R, G, B, A, Offset |
+| Alpha | R, G, B, A, Offset |
+
+📌 Grayscale example:
+
+const ColorFilter.matrix([
+  0.2126, 0.7152, 0.0722, 0, 0,
+  0.2126, 0.7152, 0.0722, 0, 0,
+  0.2126, 0.7152, 0.0722, 0, 0,
+  0,      0,      0,      1, 0,
+]);
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. ColorFiltered
+   - Child widget-এর উপর ColorFilter apply করে।
+
+2. Paint.colorFilter
+   - Canvas drawing-এর সময় color filter apply করে।
+
+3. BlendMode
+   - Source ও destination pixel blending operation।
+
+4. ImageFilter
+   - Blur, dilate, erode ও matrix image filter।
+
+5. BackdropFilter
+   - Backdrop-এর উপর ImageFilter apply করে।
+
+6. ShaderMask
+   - Child output-এ Shader blend করে।
+
+7. Color
+   - RGBA color value।
+
+8. RenderColorFiltered
+   - ColorFiltered-এর RenderObject implementation।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Mode filter
+
+const ColorFilter.mode(
+  Colors.red,
+  BlendMode.srcATop,
 );
 
-/*
+📌 B. Grayscale
+
+const ColorFilter.matrix([
+  0.2126, 0.7152, 0.0722, 0, 0,
+  0.2126, 0.7152, 0.0722, 0, 0,
+  0.2126, 0.7152, 0.0722, 0, 0,
+  0, 0, 0, 1, 0,
+]);
+
+📌 C. Invert RGB
+
+const ColorFilter.matrix([
+  -1, 0, 0, 0, 255,
+  0, -1, 0, 0, 255,
+  0, 0, -1, 0, 255,
+  0, 0, 0, 1, 0,
+]);
+
+📌 D. Saturation
+
+ColorFilter.saturation(0.0); // Grayscale
+ColorFilter.saturation(1.0); // Original
+ColorFilter.saturation(1.8); // More saturated
+
+📌 E. Gamma conversion
+
+const ColorFilter.linearToSrgbGamma();
+const ColorFilter.srgbToLinearGamma();
+
+📌 F. Apply to Canvas Paint
+
+final paint = Paint()
+  ..colorFilter = const ColorFilter.mode(
+    Colors.teal,
+    BlendMode.srcATop,
+  );
+
+📌 G. Combine with ImageFiltered
+   - ColorFiltered ও ImageFiltered nested করে color transform ও blur একসঙ্গে পরীক্ষা করো।
+
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
 ================================================================================
-*/
 
-// 📌 A. Blend mode filter
-// ColorFilter(colorFilter: const ColorFilter.mode(Colors.red, BlendMode.srcIn), child: ...)
+- ColorFilter
+- ColorFiltered
+- RenderColorFiltered
+- Paint
+- BlendMode
+- Color
+- ImageFilter
+- ImageFiltered
+- BackdropFilter
+- ShaderMask
+- Canvas
 
-// 📌 B. Matrix filter (grayscale)
-// ColorFilter.matrix(Float64List.fromList([0.2126,0.7152,0.0722,0,0, ...]))
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
 
-// 📌 C. Gamma filters
-// ColorFilter.linearToSrgbGamma()
-// ColorFilter.srgbToLinearGamma()
-
-// 📌 G. Important Related Widgets:
-//   - ColorFilter, ColorFiltered, BackdropFilter, ImageFilter
-
-// 📌 H. Practice Tasks:
-//   1. Apply blend-mode tint to an image.
-//   2. Grayscale using matrix.
-//   3. Invert colors using matrix.
-//   4. Use linearToSrgbGamma.
-//   5. Use srgbToLinearGamma.
-//   6. Apply to Text via ColorFiltered.
-//   7. Combine multiple color filters.
+1. Apply ColorFilter.mode() to an image.
+2. Compare BlendMode.srcIn, srcATop and modulate.
+3. Create a grayscale matrix filter.
+4. Create an invert-color matrix.
+5. Change matrix offset values.
+6. Compare saturation 0.0, 1.0 and 2.0.
+7. Apply linearToSrgbGamma().
+8. Apply srgbToLinearGamma().
+9. Use Paint.colorFilter in CustomPainter.
+10. Combine ColorFiltered and ImageFiltered.
 
 ================================================================================
 */
