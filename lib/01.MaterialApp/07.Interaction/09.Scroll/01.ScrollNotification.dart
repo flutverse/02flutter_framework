@@ -17,7 +17,8 @@ class RootApp extends StatelessWidget {
       body: Center(
         child: NotificationListener<ScrollNotification>(
           onNotification: (notification) {
-            debugPrint('Scroll notification: ${notification.runtimeType}');\n            return false;
+            debugPrint('Scroll notification: ${notification.runtimeType}');
+            return false;
           },
           child: ListView(children: const [ListTile(title: Text('Scroll'))]),
         ),
