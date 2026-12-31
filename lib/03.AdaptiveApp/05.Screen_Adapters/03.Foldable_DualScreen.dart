@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'dart:ui' show DisplayFeatureType;
-// import 'package:flutter/material.dart';
+
+import 'package:flutter/material.dart';
 void main() => runApp(const RootApp());
 
 class RootApp extends StatelessWidget {
@@ -23,7 +23,7 @@ class FoldableDualScreenPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Foldable Dual Screen'),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: Colors.teal,
         foregroundColor: Colors.white,
       ),
       body: LayoutBuilder(
@@ -55,23 +55,47 @@ class FoldableDualScreenPage extends StatelessWidget {
   }
 
   Widget _buildDualScreenLayout(Rect featureBounds) {
-    final bool isVertical = featureBounds.height > featureBounds.width;
+    // A tall, narrow hinge separates left and right panes.
+    final bool isVerticalHinge = featureBounds.height > featureBounds.width;
 
-    return Row(
+    if (isVerticalHinge) {
+      return Row(
+        children: [
+          Expanded(
+            child: _buildPanel(
+              title: 'Primary Panel',
+              description: 'Main content area',
+              color: Colors.teal.shade100,
+            ),
+          ),
+          SizedBox(width: featureBounds.width),
+          Expanded(
+            child: _buildPanel(
+              title: 'Secondary Panel',
+              description: 'Additional content area',
+              color: Colors.teal.shade200,
+            ),
+          ),
+        ],
+      );
+    }
+
+    // A wide, short fold separates top and bottom panes.
+    return Column(
       children: [
         Expanded(
           child: _buildPanel(
             title: 'Primary Panel',
             description: 'Main content area',
-            color: Colors.blue.shade100,
+            color: Colors.teal.shade100,
           ),
         ),
-        if (!isVertical) SizedBox(height: featureBounds.height),
+        SizedBox(height: featureBounds.height),
         Expanded(
           child: _buildPanel(
             title: 'Secondary Panel',
             description: 'Additional content area',
-            color: Colors.orange.shade100,
+            color: Colors.teal.shade200,
           ),
         ),
       ],
