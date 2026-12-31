@@ -1,185 +1,447 @@
-// File: 02.Path_Provider.dart
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:path_provider/path_provider.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const PathProviderPracticeApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class PathProviderPracticeApp extends StatelessWidget {
+  const PathProviderPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('02.Path Provider Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Card(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.extension, size: 64, color: Colors.deepPurple),
-                const SizedBox(height: 12),
-                Text('02.Path_Provider', textAlign: TextAlign.center),
-                const SizedBox(height: 12),
-                OutlinedButton(
-                  onPressed: () {},
-                  child: const Text('Plugin integration point'),
-                ),
-              ],
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: PathProviderPracticePage(),
+    );
+  }
+}
+
+class PathProviderPracticePage extends StatefulWidget {
+  const PathProviderPracticePage({super.key});
+
+  @override
+  State<PathProviderPracticePage> createState() =>
+      _PathProviderPracticePageState();
+}
+
+class _PathProviderPracticePageState extends State<PathProviderPracticePage> {
+  String? _documentsPath;
+  String? _temporaryPath;
+  String? _savedFilePath;
+  String? _errorMessage;
+  bool _isLoading = false;
+
+  Future<void> _loadDirectoriesAndSaveFile() async {
+    setState(() {
+      _isLoading = true;
+      _errorMessage = null;
+    });
+
+    try {
+      final documentsDirectory = await getApplicationDocumentsDirectory();
+      final temporaryDirectory = await getTemporaryDirectory();
+
+      final file = File(
+        '${documentsDirectory.path}${Platform.pathSeparator}sample.txt',
+      );
+
+      await file.writeAsString(
+        'This file was created in the application documents directory.',
+      );
+
+      if (!mounted) return;
+
+      setState(() {
+        _documentsPath = documentsDirectory.path;
+        _temporaryPath = temporaryDirectory.path;
+        _savedFilePath = file.path;
+      });
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _errorMessage = error.toString());
+    } finally {
+      if (mounted) {
+        setState(() => _isLoading = false);
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Path Provider Practice')),
+      body: Padding(
+        padding: const EdgeInsets.all(20),
+        child: ListView(
+          children: [
+            FilledButton(
+              onPressed: _isLoading ? null : _loadDirectoriesAndSaveFile,
+              child: Text(_isLoading ? 'Loading...' : 'Get directories & save file'),
             ),
-          ),
+            const SizedBox(height: 20),
+            _PathResult(label: 'Documents', path: _documentsPath),
+            _PathResult(label: 'Temporary', path: _temporaryPath),
+            _PathResult(label: 'Saved file', path: _savedFilePath),
+            if (_errorMessage != null)
+              Text(
+                _errorMessage!,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+          ],
         ),
       ),
-    ),
-  );
+    );
+  }
+}
+
+class _PathResult extends StatelessWidget {
+  const _PathResult({required this.label, required this.path});
+
+  final String label;
+  final String? path;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: ListTile(
+        title: Text(label),
+        subtitle: SelectableText(path ?? 'Not loaded'),
+      ),
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Card)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Card ]
-
-📌 Card-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - বর্তমান pubspec dependency না বদলে plugin integration-এর UI ও architectural boundary দেখানো।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর গুরুত্বপূর্ণ input, state, validation, callback ও accessibility parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Path Provider)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Path Provider ]
-
-📌 Path Provider-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Path Provider কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `mainAxisSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `size`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `textAlign`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onPressed`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Path Provider-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. path_provider package platform-specific app directories-এর path দেয়।
+2. getApplicationDocumentsDirectory() app documents Directory return করে।
+3. getTemporaryDirectory() temporary Directory return করে।
+4. Directory.path absolute directory path দেয়।
+5. dart:io File দিয়ে ওই directory-তে file create করা হয়েছে।
+6. Platform.pathSeparator platform-specific path separator দেয়।
+7. writeAsString() text file create/write করে।
+8. Async operation-এর পরে mounted check করা হয়েছে।
+9. Directory/file I/O error try/catch দিয়ে handle করা হয়েছে।
+10. Path result SelectableText-এ দেখানো হয়েছে যাতে copy করা যায়।
 
 ================================================================================
-🇧🇩 3. PATH PROVIDER – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – PATH_PROVIDER
 ================================================================================
 
-Path Provider:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. padding: এই ফাইলে ব্যবহৃত named argument
-  // 6. mainAxisSize: এই ফাইলে ব্যবহৃত named argument
-  // 7. size: এই ফাইলে ব্যবহৃত named argument
-  // 8. color: এই ফাইলে ব্যবহৃত named argument
-  // 9. height: এই ফাইলে ব্যবহৃত named argument
-  // 10. textAlign: এই ফাইলে ব্যবহৃত named argument
-  // 11. onPressed: এই ফাইলে ব্যবহৃত named argument
-  // 12. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 path_provider কী?
+   - External Flutter plugin; app-এর জন্য common filesystem directories locate করে।
+   - এটি Widget নয়; asynchronous top-level functions provide করে।
+   - Android, iOS, Linux, macOS ও Windows support করে।
+   - Web platform support করে না।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Important directory purposes:
+   1. Temporary: short-lived/cache-like temporary files।
+   2. Application Support: app support/configuration data।
+   3. Application Documents: user-generated/app documents।
+   4. Application Cache: regeneratable cache data।
+   5. Library: iOS/macOS application library data।
+   6. Downloads: platform downloads directory, যেখানে supported।
+   7. External Storage: Android-specific external storage locations।
+
+📌 Important:
+   1. Functions Future<Directory> বা nullable Directory/List return করে।
+   2. Returned path absolute path।
+   3. Directory path পাওয়া মানেই application permission ছাড়াই যেকোনো location access সম্ভব নয়।
+   4. App-private directories-এর জন্য broad storage permission সাধারণত প্রয়োজন হয় না।
+   5. Cache/temporary data OS remove করতে পারে; important data সেখানে রাখবে না।
+   6. Documents/support data app uninstall হলে সাধারণত app data-এর সঙ্গে remove হয়।
+   7. Downloads/external storage availability platform-dependent।
+   8. Path separator manually hardcode না করে Platform.pathSeparator বা path package ব্যবহার করো।
+   9. File I/O-এর জন্য dart:io ব্যবহার করা হয়; এটি Flutter Web-এ available নয়।
+   10. Plugin path return করে; file create/read/write করতে dart:io File/Directory লাগে।
+
+📌 শেখার লক্ষ্য:
+   - App directory types বোঝা।
+   - get*Directory functions ব্যবহার করা।
+   - Directory/File API দিয়ে data save করা।
+   - Platform support ও storage lifecycle বোঝা।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 4. MAIN API REFERENCE – PATH PROVIDER FUNCTIONS
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 Package:
+
+path_provider: ^2.1.6
+
+📌 Import:
+
+import 'package:path_provider/path_provider.dart';
+
+1. getTemporaryDirectory() → Future<Directory>
+   - Temporary directory return করে।
+   - Cache/temporary files-এর জন্য।
+
+2. getApplicationSupportDirectory() → Future<Directory>
+   - App support files/configuration-এর directory।
+   - Android/iOS/Linux/macOS/Windows।
+
+3. getApplicationDocumentsDirectory() → Future<Directory>
+   - User-generated/app documents-এর directory।
+   - Android/iOS/Linux/macOS/Windows।
+
+4. getApplicationCacheDirectory() → Future<Directory>
+   - Application cache directory।
+   - Cache data regeneratable হওয়া উচিত।
+
+5. getLibraryDirectory() → Future<Directory>
+   - iOS/macOS application Library directory।
+   - অন্য platform-এ supported নয়।
+
+6. getDownloadsDirectory() → Future<Directory?>
+   - User downloads directory; platform implementation null return করতে পারে।
+
+7. getExternalStorageDirectory() → Future<Directory?>
+   - Android external storage directory।
+   - Android-specific।
+
+8. getExternalCacheDirectories() → Future<List<Directory>?>
+   - Android external cache directories।
+
+9. getExternalStorageDirectories({StorageDirectory? type})
+   → Future<List<Directory>?>
+   - Android external storage directories; optional storage type।
+
+📌 Note:
+   - Not all functions are supported on every platform.
+   - Unsupported platform call করলে UnsupportedError হতে পারে; nullable result-ও handle করো।
+   - Plugin version ও platform implementation অনুযায়ী availability যাচাই করো।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 STORAGE DIRECTORY – ENUM
 ================================================================================
 
-📌 A. Basic use
-   - `Path Provider`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+StorageDirectory values include:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, padding` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+1. StorageDirectory.music
+2. StorageDirectory.podcasts
+3. StorageDirectory.ringtones
+4. StorageDirectory.alarms
+5. StorageDirectory.notifications
+6. StorageDirectory.pictures
+7. StorageDirectory.movies
+8. StorageDirectory.downloads
+9. StorageDirectory.documents
+10. StorageDirectory.audiobooks
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+📌 StorageDirectory mainly external storage directory selection-এ ব্যবহার হয়।
+📌 Platform support ও returned directory availability ভিন্ন হতে পারে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+================================================================================
+🇧🇩 4.2 DART:IO – DIRECTORY CLASS
+================================================================================
 
-📌 G. Important Related Widgets / APIs:
-   - Path Provider, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+1. Directory(path)
+   - Path দিয়ে Directory object তৈরি করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Path Provider-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+2. path → String
+   - Directory path।
+
+3. exists() → Future<bool>
+   - Directory exists কি না।
+
+4. create({bool recursive = false}) → Future<Directory>
+   - Directory তৈরি করে।
+
+5. createSync({bool recursive = false}) → Directory
+   - Synchronous directory create।
+
+6. list({bool recursive = false, bool followLinks = true})
+   → Stream<FileSystemEntity>
+   - Directory contents stream করে।
+
+7. delete({bool recursive = false}) → Future<FileSystemEntity>
+   - Directory delete করে।
+
+8. absolute → Directory
+   - Absolute directory representation।
+
+================================================================================
+🇧🇩 4.3 DART:IO – FILE CLASS
+================================================================================
+
+1. File(path)
+   - File object তৈরি করে।
+
+2. path → String
+   - File path।
+
+3. exists() → Future<bool>
+   - File exists কি না।
+
+4. create({bool recursive = false, bool exclusive = false})
+   → Future<File>
+   - File create করে।
+
+5. readAsString() → Future<String>
+   - Text read করে।
+
+6. writeAsString(String contents) → Future<File>
+   - Text write করে।
+
+7. readAsBytes() → Future<Uint8List>
+   - Binary bytes read করে।
+
+8. writeAsBytes(List<int> bytes) → Future<File>
+   - Binary bytes write করে।
+
+9. openRead() → Stream<List<int>>
+   - File read stream।
+
+10. delete() → Future<File>
+    - File delete করে।
+
+11. length() → Future<int>
+    - File length bytes-এ।
+
+12. rename(String newPath) → Future<File>
+    - File rename/move করে।
+
+================================================================================
+🇧🇩 4.4 PLATFORM – PATH SEPARATOR
+================================================================================
+
+1. Platform.pathSeparator → String
+   - Current OS-এর path separator।
+
+2. Platform.isAndroid → bool
+3. Platform.isIOS → bool
+4. Platform.isLinux → bool
+5. Platform.isMacOS → bool
+6. Platform.isWindows → bool
+
+📌 dart:io Platform class Web-এ available নয়।
+📌 Cross-platform path join-এর জন্য package:path ব্যবহার করা যায়।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. path_provider
+   - App-specific directories locate করে।
+
+2. dart:io Directory
+   - Directory operations।
+
+3. dart:io File
+   - File read/write/create/delete।
+
+4. dart:io Platform
+   - OS information ও path separator।
+
+5. StorageDirectory
+   - External storage directory type enum।
+
+6. package:path
+   - Cross-platform path join/normalize utilities।
+
+7. FilePicker
+   - User-selected files choose করে; path_provider-এর কাজ আলাদা।
+
+8. XFile
+   - Cross-platform file abstraction।
+
+9. Directory.systemTemp
+   - Dart system temporary directory; app-specific temp-এর alternative নয়।
+
+10. SharedPreferences
+    - Small key-value preferences; large files-এর জন্য নয়।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Temporary directory
+
+final Directory temp = await getTemporaryDirectory();
+
+📌 B. Application support directory
+
+final Directory support = await getApplicationSupportDirectory();
+
+📌 C. Documents directory
+
+final Directory documents = await getApplicationDocumentsDirectory();
+
+📌 D. Create a file
+
+final file = File(
+  '${documents.path}${Platform.pathSeparator}notes.txt',
+);
+
+await file.writeAsString('Hello Flutter');
+
+📌 E. Read a file
+
+final text = await file.readAsString();
+
+📌 F. Create nested directory
+
+final directory = Directory(
+  '${documents.path}${Platform.pathSeparator}reports',
+);
+
+await directory.create(recursive: true);
+
+📌 G. Check before reading
+
+if (await file.exists()) {
+  final text = await file.readAsString();
+}
+
+📌 H. Storage choice
+   - Temporary/cache: regeneratable content।
+   - Application Support: app support/config files।
+   - Documents: user-created documents।
+   - Downloads: user-visible downloads, where supported।
+
+📌 I. Web limitation
+   - path_provider/dart:io File APIs web-এ কাজ করে না।
+   - Web app-এর জন্য browser download, IndexedDB বা web-compatible storage solution ব্যবহার করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND APIS
+================================================================================
+
+- getTemporaryDirectory
+- getApplicationSupportDirectory
+- getApplicationDocumentsDirectory
+- getApplicationCacheDirectory
+- getLibraryDirectory
+- getDownloadsDirectory
+- getExternalStorageDirectory
+- getExternalCacheDirectories
+- getExternalStorageDirectories
+- StorageDirectory
+- Directory
+- File
+- Platform
+- package:path
+- FilePicker
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example on Android or desktop.
+2. Read the documents directory path.
+3. Read the temporary directory path.
+4. Create a text file in application documents.
+5. Read the text file back.
+6. Create a nested directory recursively.
+7. Check whether a file exists before reading.
+8. Compare documents, support, cache and temporary directories.
+9. Use StorageDirectory.downloads where supported.
+10. Explain why path_provider and dart:io File APIs do not work on Flutter Web.
 
 ================================================================================
 */
