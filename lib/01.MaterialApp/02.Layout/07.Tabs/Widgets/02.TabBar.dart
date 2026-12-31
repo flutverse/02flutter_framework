@@ -28,10 +28,10 @@ class TabBarPracticeApp extends StatelessWidget {
                 Tab(icon: Icon(Icons.settings), text: 'Settings'),
               ],
               isScrollable: false,
-              indicatorColor: Colors.deepPurple,
+              indicatorColor: Colors.teal,
               indicatorWeight: 3,
               indicatorSize: TabBarIndicatorSize.tab,
-              labelColor: Colors.deepPurple,
+              labelColor: Colors.teal,
               unselectedLabelColor: Colors.grey,
               indicatorAnimation: TabIndicatorAnimation.linear,
               dividerColor: Colors.transparent,
@@ -348,7 +348,7 @@ TabBar(
 
 TabBar(
   indicator: BoxDecoration(
-    color: Colors.deepPurple.shade100,
+    color: Colors.teal.shade100,
     borderRadius: BorderRadius.circular(12),
   ),
   tabs: const [
