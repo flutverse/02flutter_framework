@@ -5,7 +5,9 @@ class SliderApp extends StatelessWidget {
   const SliderApp({super.key});
   @override
   Widget build(BuildContext context) => const CupertinoApp(
-    debugShowCheckedModeBanner: false, home: SliderPage());
+    debugShowCheckedModeBanner: false,
+    theme: const CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
+    home: SliderPage());
 }
 class SliderPage extends StatefulWidget {
   const SliderPage({super.key});
