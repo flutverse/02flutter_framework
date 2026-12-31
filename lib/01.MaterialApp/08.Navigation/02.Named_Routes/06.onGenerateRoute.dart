@@ -1,170 +1,133 @@
-// File: 06.onGenerateRoute.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const OnGenerateRouteLessonApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class OnGenerateRouteLessonApp extends StatelessWidget {
+  const OnGenerateRouteLessonApp({super.key});
+
   @override
   Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('06.onGenerateRoute Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: ElevatedButton(
-          onPressed: () => Navigator.of(context).push(
-            MaterialPageRoute(
-              settings: const RouteSettings(name: '/details'),
-              builder: (context) =>
-                  const Scaffold(body: Center(child: Text('Route settings'))),
+        debugShowCheckedModeBanner: false,
+        initialRoute: '/',
+        onGenerateRoute: (settings) {
+          switch (settings.name) {
+            case '/':
+              return MaterialPageRoute<void>(
+                settings: settings,
+                builder: (_) => const OnGenerateRouteHomePage(),
+              );
+            case '/details':
+              final message = settings.arguments as String? ?? 'Generated details page';
+              return MaterialPageRoute<void>(
+                settings: settings,
+                builder: (_) => OnGenerateRouteDetailsPage(message: message),
+              );
+            default:
+              return null;
+          }
+        },
+      );
+}
+
+class OnGenerateRouteHomePage extends StatelessWidget {
+  const OnGenerateRouteHomePage({super.key});
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: const Text('onGenerateRoute')),
+        body: Center(
+          child: ElevatedButton(
+            onPressed: () => Navigator.pushNamed(
+              context,
+              '/details',
+              arguments: 'Route generated with arguments',
             ),
+            child: const Text('Generate details route'),
           ),
-          child: const Text('Open route'),
         ),
-      ),
-    ),
-  );
+      );
+}
+
+class OnGenerateRouteDetailsPage extends StatelessWidget {
+  const OnGenerateRouteDetailsPage({super.key, required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: const Text('Generated details')),
+        body: Center(child: Text(message)),
+      );
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Route)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Route ]
-
-📌 Route-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - Route object ও RouteSettings ধারণা দেখানো।
-2. প্যারামিটার ম্যাপিং:
-   - route, navigator, dialog, overlay, settings এবং callback parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: onGenerateRoute)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 onGenerateRoute ]
-
-📌 onGenerateRoute-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - onGenerateRoute কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onPressed`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `settings`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `name`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `builder`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - onGenerateRoute-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+MaterialApp.onGenerateRoute route name ও arguments দেখে route object তৈরি করে।
 
 ================================================================================
-🇧🇩 3. ONGENERATEROUTE – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-
-onGenerateRoute:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. onPressed: এই ফাইলে ব্যবহৃত named argument
-  // 6. settings: এই ফাইলে ব্যবহৃত named argument
-  // 7. name: এই ফাইলে ব্যবহৃত named argument
-  // 8. builder: এই ফাইলে ব্যবহৃত named argument
-  // 9. Widget: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+1. RouteSettings.name requested route name দেয়।
+2. switch দিয়ে route name match করা হয়।
+3. settings.arguments destination data বহন করে।
+4. MaterialPageRoute destination page তৈরি করে।
+5. Unknown name হলে null return হয়; onUnknownRoute থাকলে সেটি fallback হতে পারে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – MATERIALPAGEROUTE
+🇧🇩 3. LEARNING TOPIC – ONGENERATEROUTE
 ================================================================================
-
-MaterialPageRoute:
-  // এই ফাইলে শনাক্ত companion/configuration type: MaterialPageRoute
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+Dynamic route generation-এর জন্য onGenerateRoute ব্যবহার হয়। Static routes map
+এর চেয়ে flexible; arguments, route validation ও centralized route creation করা যায়।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE
 ================================================================================
+RouteFactory:
+Route<dynamic>? Function(RouteSettings settings)
 
-📌 A. Basic use
-   - `onGenerateRoute`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+MaterialApp.onGenerateRoute → RouteFactory?
+- settings: requested route metadata।
+- return: matching Route; না থাকলে null।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, onPressed` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+RouteSettings:
+- name → String?
+- arguments → Object?
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+- MaterialPageRoute<T>: page route।
+- RouteSettings: route name/arguments।
+- Navigator.pushNamed(): route generation trigger করে।
+- onUnknownRoute: unresolved route fallback।
+- routes: static route map।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+================================================================================
+🇧🇩 6. EXTRA LEARNING
+================================================================================
+- arguments type validate করো; unsafe cast এড়াও।
+- route names constants হিসেবে রাখো।
+- authentication guard দিয়ে protected route handle করো।
+- unknown route-এর জন্য onUnknownRoute configure করো।
 
-📌 G. Important Related Widgets / APIs:
-   - onGenerateRoute, MaterialPageRoute, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES
+================================================================================
+- MaterialApp
+- RouteFactory
+- RouteSettings
+- Route<T>
+- MaterialPageRoute<T>
+- Navigator
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে onGenerateRoute-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
-
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+1. '/profile' route generate করো।
+2. arguments দিয়ে user ID পাঠাও।
+3. invalid route-এ null return করো।
+4. onUnknownRoute fallback যোগ করো।
 ================================================================================
 */
