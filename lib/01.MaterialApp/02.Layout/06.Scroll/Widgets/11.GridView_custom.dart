@@ -28,7 +28,7 @@ class GridViewCustomPracticeApp extends StatelessWidget {
           childrenDelegate: SliverChildBuilderDelegate(
             (context, index) {
               return Card(
-                color: Colors.deepPurple.shade100,
+                color: Colors.teal.shade100,
                 child: Center(child: Text('Grid item $index')),
               );
             },
