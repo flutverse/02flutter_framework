@@ -1,155 +1,139 @@
-// File: 05.TextButton.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const TextButtonPracticeApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class TextButtonPracticeApp extends StatelessWidget {
+  const TextButtonPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('05.TextButton Practice'),
-        backgroundColor: Colors.teal,
-        foregroundColor: Colors.white,
-      ),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
+      home: const TextButtonPracticePage(),
+    );
+  }
+}
+
+class TextButtonPracticePage extends StatefulWidget {
+  const TextButtonPracticePage({super.key});
+
+  @override
+  State<TextButtonPracticePage> createState() => _TextButtonPracticePageState();
+}
+
+class _TextButtonPracticePageState extends State<TextButtonPracticePage> {
+  String _message = 'Choose a text action';
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('TextButton Practice')),
       body: Center(
-        child: TextButton(onPressed: () => debugPrint('Button pressed'), child: const Text('Text action')),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(_message),
+            const SizedBox(height: 16),
+            TextButton(
+              onPressed: () => setState(() => _message = 'Learn more selected'),
+              child: const Text('Learn more'),
+            ),
+            TextButton.icon(
+              onPressed: () => setState(() => _message = 'Open selected'),
+              icon: const Icon(Icons.open_in_new),
+              label: const Text('Open'),
+            ),
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: TextButton)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 TextButton ]
-
-📌 TextButton-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - low-emphasis text action তৈরি করা।
-2. প্যারামিটার ম্যাপিং:
-   - event, callback, focus, gesture, action এবং accessibility parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: TextButton)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 TextButton ]
-
-📌 TextButton-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - TextButton কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onPressed`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - TextButton-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+TextButton ও TextButton.icon দিয়ে low-emphasis action দেখানো হয়েছে। Tap করলে
+message update হয়।
 
 ================================================================================
-🇧🇩 3. TEXTBUTTON – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-
-TextButton:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. onPressed: এই ফাইলে ব্যবহৃত named argument
-  // 6. Widget: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+1. MaterialApp teal ColorScheme provide করে।
+2. TextButton সাধারণত transparent background-এ text action দেখায়।
+3. TextButton.icon icon ও label একসঙ্গে দেখায়।
+4. onPressed tap callback।
+5. style দিয়ে foreground, text style, padding ও overlay customize করা যায়।
+6. onPressed null হলে button disabled হয়।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – TEXTBUTTON
 ================================================================================
-
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+- TextButton হলো Material Design low-emphasis action button।
+- যেখানে filled background বা prominent outline প্রয়োজন নেই, সেখানে ব্যবহার করো।
+- Dialog action, secondary navigation বা compact inline action-এর জন্য উপযোগী।
+- এটি parent-controlled; onPressed callback action trigger করে।
+- ButtonStyle দিয়ে state-based foreground, overlay ও typography customize করা যায়।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE
 ================================================================================
+TextButton({Key? key, required VoidCallback? onPressed,
+  VoidCallback? onLongPress, ValueChanged<bool>? onHover,
+  ValueChanged<bool>? onFocusChange, ButtonStyle? style,
+  FocusNode? focusNode, bool autofocus = false,
+  Clip clipBehavior = Clip.none, WidgetStatesController? statesController,
+  required Widget? child})
 
-📌 A. Basic use
-   - `TextButton`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+- onPressed: VoidCallback?; tap callback।
+- onLongPress: VoidCallback?; long-press callback।
+- onHover/onFocusChange: hover ও focus callbacks।
+- style: ButtonStyle?; visual configuration।
+- focusNode/autofocus: keyboard focus management।
+- clipBehavior: child clipping।
+- statesController: button state controller।
+- child: button content।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, onPressed` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
-
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
-
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
-
-📌 G. Important Related Widgets / APIs:
-   - TextButton, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
-
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে TextButton-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+TextButton.icon({required Widget icon, required Widget label, ...})
+- icon: icon widget।
+- label: button content।
+- iconAlignment: icon ও label-এর relative position।
 
 ================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+- TextButton.styleFrom(): common ButtonStyle তৈরি করে।
+- TextButtonThemeData: app-wide text button theme।
+- ButtonStyle: state-aware visual configuration।
+- ButtonStyleButton: Material button base class।
+- FilledButton/OutlinedButton: higher emphasis alternatives।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+- styleFrom() দিয়ে foregroundColor ও padding পরিবর্তন করুন।
+- Disabled state পরীক্ষা করুন।
+- TextButton.icon দিয়ে leading icon যোগ করুন।
+- WidgetStateProperty দিয়ে pressed/hovered style তৈরি করুন।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+- TextButton
+- TextButtonThemeData
+- ButtonStyle
+- ButtonStyleButton
+- WidgetStateProperty
+- FocusNode
+- WidgetStatesController
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+1. Dialog-এর জন্য Cancel TextButton তৈরি করুন।
+2. TextButton.icon দিয়ে Help action তৈরি করুন।
+3. Hover ও pressed overlay customize করুন।
+4. একই action-কে FilledButton, OutlinedButton ও TextButton-এ তুলনা করুন।
 */
