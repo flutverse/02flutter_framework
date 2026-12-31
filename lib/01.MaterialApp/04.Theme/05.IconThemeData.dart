@@ -1,192 +1,313 @@
-// File: 05.IconThemeData.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const IconThemeDataPracticeApp());
+
+class IconThemeDataPracticeApp extends StatelessWidget {
+  const IconThemeDataPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('05.IconThemeData Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Theme(
-          data: ThemeData(
-            iconTheme: const IconThemeData(size: 64, color: Colors.deepPurple),
-            useMaterial3: true,
-          ),
-          child: const Icon(Icons.flutter_dash),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        iconTheme: const IconThemeData(
+          size: 64,
+          color: Colors.teal,
+          fill: 1,
+          weight: 600,
+          grade: 0,
+          opticalSize: 48,
         ),
       ),
-    ),
-  );
+      home: Builder(
+        builder: (context) {
+          final iconTheme = Theme.of(context).iconTheme;
+
+          return Scaffold(
+            appBar: AppBar(title: const Text('IconThemeData Practice')),
+            body: Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.flutter_dash),
+                  const SizedBox(height: 20),
+                  Text('Inherited size: ${iconTheme.size}'),
+                  Text('Inherited color: ${iconTheme.color}'),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
 }
 
 /*
 ================================================================================
-Section 3: IconThemeData – ALL MAIN PROPERTIES WITH DEFAULT VALUES
-================================================================================
-- size: double? = null
-- fill: double? = null
-- weight: double? = null
-- grade: double? = null
-- opticalSize: double? = null
-- color: Color? = null
-- opacity: double? = null
-- shadows: List<Shadow>? = null
-================================================================================
-*/
-
-/*
-================================================================================
-Section 4: IconTheme – ALL MAIN PROPERTIES WITH DEFAULT VALUES
-================================================================================
-- data: IconThemeData (required)
-- child: Widget (required)
-================================================================================
-*/
-
-/*
-================================================================================
-Section 5: EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-🔗 Related: Theme, ThemeData, IconTheme, Icon
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: IconThemeData)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 IconThemeData ]
-
-📌 IconThemeData-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - IconThemeData কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `data`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `iconTheme`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `size`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `useMaterial3`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `fill`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `weight`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `grade`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - IconThemeData-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. IconThemeData হলো icon appearance configuration object।
+2. ThemeData.iconTheme-এ app-wide default icon configuration দেওয়া হয়েছে।
+3. Icon widget নিজের size/color না পেলে nearest IconTheme থেকে values inherit করে।
+4. fill, weight, grade ও opticalSize variable icon fonts-এর axes configure করে।
+5. Theme.of(context).iconTheme দিয়ে current IconThemeData access করা হয়।
+6. IconThemeData নিজে Widget নয়; IconTheme widget বা ThemeData-এর মাধ্যমে provide হয়।
 
 ================================================================================
-🇧🇩 3. ICONTHEMEDATA – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – ICONTHMEDATA
 ================================================================================
 
-IconThemeData:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. data: এই ফাইলে ব্যবহৃত named argument
-  // 6. iconTheme: এই ফাইলে ব্যবহৃত named argument
-  // 7. size: এই ফাইলে ব্যবহৃত named argument
-  // 8. color: এই ফাইলে ব্যবহৃত named argument
-  // 9. useMaterial3: এই ফাইলে ব্যবহৃত named argument
-  // 10. fill: এই ফাইলে ব্যবহৃত named argument
-  // 11. weight: এই ফাইলে ব্যবহৃত named argument
-  // 12. grade: এই ফাইলে ব্যবহৃত named argument
-  // 13. opticalSize: এই ফাইলে ব্যবহৃত named argument
-  // 14. opacity: এই ফাইলে ব্যবহৃত named argument
+📌 IconThemeData কী?
+   - Icon widgets-এর common visual properties ধারণকারী immutable configuration class।
+   - Size, color, opacity, shadows এবং variable icon font axes configure করে।
+   - ThemeData.iconTheme/primaryIconTheme অথবা IconTheme widget-এর মাধ্যমে inherit হয়।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Important properties:
+   1. size: Icon-এর default size।
+   2. color: Icon-এর default color।
+   3. opacity: Icon opacity।
+   4. shadows: Icon-এর shadow list।
+   5. fill: Variable icon font fill axis।
+   6. weight: Variable icon font weight axis।
+   7. grade: Variable icon font grade axis।
+   8. opticalSize: Variable icon font optical size axis।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – ICONTHEMEDATA
-================================================================================
+📌 Important:
+   1. IconThemeData Widget নয়।
+   2. Constructor-এর properties optional; default null।
+   3. Icon-এর explicit property inherited IconThemeData-কে override করতে পারে।
+   4. IconTheme.of(context) nearest IconThemeData access করে।
+   5. IconTheme.merge() parent icon theme-এর সঙ্গে local values merge করে।
+   6. fill/weight/grade/opticalSize variable font support-এর উপর নির্ভর করে।
 
-IconThemeData:
-  // এই ফাইলে শনাক্ত companion/configuration type: IconThemeData
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - IconThemeData ও IconTheme-এর পার্থক্য বোঝা।
+   - Icon-এর inherited defaults configure করা।
+   - Variable icon axes বোঝা।
+   - copyWith/merge/lerp ব্যবহার করা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – ICONTHMEDATA
 ================================================================================
 
-📌 A. Basic use
-   - `IconThemeData`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Constructor:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, data` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+const IconThemeData({
+  double? size,
+  double? fill,
+  double? weight,
+  double? grade,
+  double? opticalSize,
+  Color? color,
+  double? opacity,
+  List<Shadow>? shadows,
+})
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+📌 সব constructor parameter optional; default null।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+1. size → double?
+   - Icon default size।
 
-📌 G. Important Related Widgets / APIs:
-   - IconThemeData, IconThemeData, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+2. fill → double?
+   - Variable icon font fill axis।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে IconThemeData-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+3. weight → double?
+   - Variable icon font weight axis।
+
+4. grade → double?
+   - Variable icon font grade axis।
+
+5. opticalSize → double?
+   - Variable icon font optical-size axis।
+
+6. color → Color?
+   - Default icon color।
+
+7. opacity → double?
+   - Icon opacity।
+
+8. shadows → List<Shadow>?
+   - Icon shadow effects।
+
+================================================================================
+🇧🇩 4.1 ICONTHMEDATA – IMPORTANT METHODS
+================================================================================
+
+1. copyWith({
+     double? size,
+     double? fill,
+     double? weight,
+     double? grade,
+     double? opticalSize,
+     Color? color,
+     double? opacity,
+     List<Shadow>? shadows,
+   }) → IconThemeData
+   - Selected values override করে নতুন instance তৈরি করে।
+
+2. merge(IconThemeData? other) → IconThemeData
+   - Other-এর non-null properties current values-এর সঙ্গে merge করে।
+
+3. IconThemeData.lerp(
+     IconThemeData? a,
+     IconThemeData? b,
+     double t,
+   ) → IconThemeData?
+   - দুইটি icon theme-এর মধ্যে interpolation করে।
+
+4. IconThemeData.fallback() → IconThemeData
+   - Fallback icon theme configuration তৈরি করে।
+
+================================================================================
+🇧🇩 4.2 ICONTHEME – INHERITED WIDGET API
+================================================================================
+
+📌 Constructor:
+
+const IconTheme({
+  Key? key,
+  required IconThemeData data,
+  required Widget child,
+})
+
+1. data → IconThemeData
+   - Required।
+   - Descendant icons-এর inherited style।
+
+2. child → Widget
+   - Required।
+   - যে subtree icon theme inherit করবে।
+
+📌 Static methods:
+
+1. IconTheme.of(BuildContext context) → IconThemeData
+   - Nearest IconTheme ancestor-এর data ফেরত দেয়।
+
+2. IconTheme.maybeOf(BuildContext context) → IconThemeData?
+   - Ancestor থাকলে data, না থাকলে null।
+
+3. IconTheme.merge({
+     Key? key,
+     IconThemeData? data,
+     required Widget child,
+   }) → Widget
+   - Parent IconThemeData-এর সঙ্গে supplied values merge করে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. IconTheme
+   - IconThemeData descendant widgets-এ provide করে।
+
+2. ThemeData
+   - iconTheme ও primaryIconTheme ধারণ করে।
+
+3. Icon
+   - IconThemeData থেকে default values inherit করে।
+
+4. IconButton
+   - IconTheme/ThemeData-এর icon styling inherit করতে পারে।
+
+5. Shadow
+   - Icon shadow configuration।
+
+6. Color
+   - Icon color value।
+
+7. Theme
+   - App/local theme lookup।
+
+8. BuildContext
+   - Nearest inherited IconTheme lookup করে।
+
+9. IconData
+   - Icon glyph identity।
+
+10. IconThemeData.lerp()
+    - Theme animation/interpolation।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Local IconTheme
+
+IconTheme(
+  data: const IconThemeData(
+    size: 48,
+    color: Colors.teal,
+  ),
+  child: const Icon(Icons.home),
+);
+
+📌 B. Merge icon theme
+
+IconTheme.merge(
+  data: const IconThemeData(size: 36),
+  child: const Icon(Icons.settings),
+);
+
+📌 C. Copy current icon theme
+
+final updated = IconTheme.of(context).copyWith(
+  color: Colors.deepPurple,
+  size: 40,
+);
+
+📌 D. Variable icon axes
+
+const IconThemeData(
+  fill: 1,
+  weight: 600,
+  grade: 0,
+  opticalSize: 24,
+);
+
+📌 E. Explicit Icon override
+   - Icon(size: ..., color: ...) দিলে inherited defaults override হয়।
+
+📌 F. Primary icon theme
+   - ThemeData.primaryIconTheme primary surface/context-এর icon style configure করে।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- IconThemeData
+- IconTheme
+- ThemeData
+- Theme
+- Icon
+- IconButton
+- IconData
+- Shadow
+- Color
+- BuildContext
+- InheritedTheme
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and inspect inherited icon size/color.
+2. Change size and color.
+3. Configure fill/weight/grade/opticalSize.
+4. Create a local IconTheme.
+5. Use IconTheme.merge().
+6. Use IconTheme.of() and maybeOf().
+7. Override inherited size/color on one Icon.
+8. Compare iconTheme and primaryIconTheme.
+9. Add shadows to IconThemeData.
+10. Build a navigation row using one shared IconTheme.
 
 ================================================================================
 */
