@@ -54,11 +54,6 @@ class _SearchBarPracticePageState extends State<SearchBarPracticePage> {
                     },
                     icon: const Icon(Icons.close),
                   ),
-                IconButton(
-                  tooltip: 'Voice search',
-                  onPressed: () {},
-                  icon: const Icon(Icons.mic),
-                ),
               ],
               onChanged: (value) => setState(() => _query = value),
               onSubmitted: (value) => setState(() => _query = value),
