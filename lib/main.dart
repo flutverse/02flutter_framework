@@ -23,8 +23,8 @@ class RootApp extends StatelessWidget {
             style: const TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.bold,
-              color: Colors.deepPurple,
-              backgroundColor: Color(0x33FFEB3B),
+              color: Colors.teal,
+              backgroundColor: Color(0x3333B5A4),
               letterSpacing: 1.2,
               wordSpacing: 2.0,
             ),
@@ -65,7 +65,7 @@ class RootApp extends StatelessWidget {
             textWidthBasis: TextWidthBasis.parent,
 
             // 🏷️ selectionColor: টেক্সট সিলেক্ট করা হলে তার পেছনের ব্যাকগ্রাউন্ড কালার
-            selectionColor: Colors.redAccent.withValues(alpha: 0.4),
+            selectionColor: Colors.teal.withValues(alpha: 0.4),
           ),
         ),
       ),
