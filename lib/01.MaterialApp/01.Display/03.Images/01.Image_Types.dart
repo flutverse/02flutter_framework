@@ -148,7 +148,7 @@ Image(
 
   // 7. fit
   // Type: BoxFit?
-  // Default: null (constructor-এ null থাকে; rendering-এর effective fit layout অনুযায়ী নির্ধারিত হয়, সাধারণত BoxFit.contain).
+  // Default: null; effective behavior depends on layout and centerSlice (see paintImage).
   // Values:
   // BoxFit.contain
   // BoxFit.cover
@@ -280,6 +280,7 @@ Image(
 ================================================================================
 */
 
+/*
 🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
 
@@ -329,6 +330,7 @@ Image.network(
 
 
 ================================================================================
+*/
 /*
 ================================================================================
 🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
@@ -367,5 +369,4 @@ Image.network(
    decoded image memory usage.
 
 ================================================================================
-*/
 */
