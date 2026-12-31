@@ -13,7 +13,8 @@ class ShouldRepaintPracticeApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: ShouldRepaintPage(),
     );
@@ -33,7 +34,7 @@ class _ShouldRepaintPageState extends State<ShouldRepaintPage> {
 
   void _changePainter() {
     setState(() {
-      _color = _color == Colors.teal ? Colors.teal : Colors.teal;
+      _color = _color == Colors.teal ? Colors.teal.shade700 : Colors.teal;
       _radius = _radius == 40 ? 60 : 40;
     });
   }
