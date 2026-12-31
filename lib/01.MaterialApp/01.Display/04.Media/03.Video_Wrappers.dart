@@ -17,6 +17,7 @@ class VideoWrappersPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('Video Wrappers Practice')),
@@ -215,7 +216,7 @@ AspectRatio(
 📌 C. AspectRatio 4:3, 1:1
 
 AspectRatio(aspectRatio: 4 / 3, child: Container(color: Colors.red));
-AspectRatio(aspectRatio: 1.0, child: Container(color: Colors.blue));
+AspectRatio(aspectRatio: 1.0, child: Container(color: Colors.teal));
 
 📌 D. AspectRatio inside Column with width
 
