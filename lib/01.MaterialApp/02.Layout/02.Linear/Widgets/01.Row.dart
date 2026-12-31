@@ -14,6 +14,7 @@ class RowPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('Row Widget Practice')),
@@ -275,7 +276,7 @@ Row(
     Expanded(
       child: Container(
         height: 60,
-        color: Colors.orange,
+        color: Colors.teal,
         child: const Center(child: Text('Right')),
       ),
     ),
@@ -293,7 +294,7 @@ Row(
         child: const Text('Flexible Widget'),
       ),
     ),
-    Container(width: 80, height: 60, color: Colors.orange),
+    Container(width: 80, height: 60, color: Colors.teal),
   ],
 );
 
