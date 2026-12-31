@@ -188,7 +188,9 @@ try {
   image.dispose();
 }
 
-📌 এই context অবশ্যই সংশ্লিষ্ট RepaintBoundary-এর descendant context হতে হবে।
+📌 এই context-এ findRenderObject() যেন RepaintBoundary-এর RenderObject ফেরত দেয়, সে জন্য
+   GlobalKey RepaintBoundary widget-এ attach করে key.currentContext ব্যবহার করো।
+   Arbitrary descendant context ব্যবহার করলে তার নিকটতম child RenderObject পাওয়া যেতে পারে।
 📌 Capture-এর আগে boundary-এর painting complete হয়েছে তা নিশ্চিত করো।
 
 ================================================================================
