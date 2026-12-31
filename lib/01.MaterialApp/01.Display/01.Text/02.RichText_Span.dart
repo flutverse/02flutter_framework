@@ -81,7 +81,40 @@ class RichTextPracticeApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: RichText & TextSpan)
+🇧🇩 2. CODE BREAKDOWN
+================================================================================
+
+📌 Complete Runnable Example-এর গুরুত্বপূর্ণ অংশ:
+
+1. main()
+   - runApp() দিয়ে Flutter Application চালু করে।
+
+2. RichTextPracticeApp
+   - StatelessWidget হিসেবে MaterialApp তৈরি করে।
+   - Scaffold-এর মাধ্যমে AppBar ও Body নির্ধারণ করে।
+
+3. Padding ও Center
+   - Text-এর চারপাশে spacing এবং screen-এর মাঝখানে অবস্থান নিয়ন্ত্রণ করে।
+
+4. RichText
+   - text parameter-এ একটি InlineSpan গ্রহণ করে।
+   - textAlign দিয়ে Text-এর Alignment নিয়ন্ত্রণ করে।
+
+5. Root TextSpan
+   - মূল Text Content এবং Default TextStyle নির্ধারণ করে।
+
+6. Nested TextSpan
+   - children List-এর মাধ্যমে একাধিক TextSpan যুক্ত করে।
+   - প্রতিটি Child নিজের আলাদা TextStyle দিতে পারে।
+   - Child-এর Style না দেওয়া বৈশিষ্ট্য Parent থেকে inherit হয়।
+
+📌 মনে রাখবে:
+RichText হলো Widget; TextSpan হলো InlineSpan-এর একটি ধরন, Widget নয়।
+================================================================================
+*/
+/*
+================================================================================
+🇧🇩 3. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: RichText & TextSpan)
 ================================================================================
 
 📌 উইজেটটির অবস্থান (Widget Hierarchy):
@@ -185,7 +218,7 @@ class RichTextPracticeApp extends StatelessWidget {
 */
 /*
 ================================================================================
-🇧🇩 3. RICHTEXT – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4. RICHTEXT – ALL PROPERTIES WITH DEFAULT VALUES
 ================================================================================
 
 RichText(
@@ -266,11 +299,17 @@ RichText(
   // Type: Color?
   // Default: null
   selectionColor: null,
+
+  // 13. selectionRegistrar
+  // Type: SelectionRegistrar?
+  // Default: null
+  // Registers this RichText with a selection container when provided.
+  selectionRegistrar: null,
 );
 */
 /*
 ================================================================================
-🇧🇩 4. TEXTSPAN – ALL MAIN PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4b. TEXTSPAN – ALL MAIN PROPERTIES WITH DEFAULT VALUES
 ================================================================================
 
 TextSpan(
@@ -339,7 +378,7 @@ TextSpan(
 */
 /*
 ================================================================================
-🇧🇩 4b. TEXTSTYLE – ALL MAIN PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4c. TEXTSTYLE – ALL MAIN PROPERTIES WITH DEFAULT VALUES
 ================================================================================
 
 TextStyle(
@@ -468,7 +507,7 @@ TextStyle(
 */
 /*
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 6. EXTRA LEARNING (ADDITIONAL PRACTICE)
 ================================================================================
 
 📌 A. Parent and Child Style Inheritance
@@ -584,27 +623,81 @@ const Text.rich(
   ),
 );
 
-📌 G. Important Related Widgets:
-   - RichText
-   - TextSpan
-   - WidgetSpan
-   - InlineSpan
-   - Text
-   - Text.rich()
-   - SelectableText.rich()
-   - DefaultTextStyle
 
-📌 H. Practice Tasks:
-   1. Create RichText with five different colors.
-   2. Create Parent TextSpan with fontSize 24.
-   3. Create three Child TextSpan with different font weights.
-   4. Use TextDecoration.underline, overline and lineThrough.
-   5. Create nested TextSpan with three levels.
-   6. Create a clickable TextSpan using GestureRecognizer.
-   7. Insert an Icon between two TextSpan using WidgetSpan.
-   8. Create the same design using Text.rich().
-   9. Create selectable rich text using SelectableText.rich().
-   10. Create a Bangla and English mixed RichText example.
 
+================================================================================
+*/
+/*
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. InlineSpan
+   - TextSpan ও WidgetSpan-এর Base Class।
+   - Text-এর Inline Content ও Span Structure নির্ধারণ করে।
+
+2. WidgetSpan
+   - RichText-এর মধ্যে Widget যুক্ত করতে ব্যবহৃত হয়।
+   - alignment, baseline ও child গুরুত্বপূর্ণ বৈশিষ্ট্য।
+
+3. Text.rich()
+   - Text Widget-এর মাধ্যমে InlineSpan প্রদর্শন করে।
+   - সাধারণ RichText ব্যবহারের বিকল্প হতে পারে।
+
+4. SelectableText.rich()
+   - Rich Text-কে Selectable করে প্রদর্শন করে।
+
+5. TextAlign
+   - Text Alignment নির্ধারণ করে।
+
+6. TextOverflow
+   - Text সীমা অতিক্রম করলে কীভাবে প্রদর্শিত হবে তা নির্ধারণ করে।
+
+7. TextScaler
+   - Text Scaling নিয়ন্ত্রণ করে।
+
+8. TextStyle
+   - Text-এর Font, Color, Decoration ও অন্যান্য Style নির্ধারণ করে।
+
+9. GestureRecognizer / TapGestureRecognizer
+   - TextSpan-এর নির্দিষ্ট অংশে Gesture Interaction যোগ করে।
+   - তৈরি করা Recognizer-এর dispose() অবশ্যই owner Widget-এ call করতে হবে।
+================================================================================
+*/
+/*
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- InlineSpan
+- TextSpan
+- WidgetSpan
+- RichText
+- Text
+- DefaultTextStyle
+- SelectableText
+- TextStyle
+- TextScaler
+- StrutStyle
+- TextHeightBehavior
+- GestureRecognizer
+- TapGestureRecognizer
+================================================================================
+*/
+/*
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create RichText with five different colors.
+2. Create Parent TextSpan with fontSize 24.
+3. Create three Child TextSpan with different font weights.
+4. Use TextDecoration.underline, overline and lineThrough.
+5. Create nested TextSpan with three levels.
+6. Create a clickable TextSpan using GestureRecognizer.
+7. Insert an Icon between two TextSpan using WidgetSpan.
+8. Create the same design using Text.rich().
+9. Create selectable rich text using SelectableText.rich().
+10. Create a Bangla and English mixed RichText example.
 ================================================================================
 */
