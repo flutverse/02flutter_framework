@@ -1,164 +1,487 @@
-// File: 03.SearchDelegate.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+const List<String> _lessons = [
+  'Flutter widgets',
+  'Dart language',
+  'Material design',
+  'Cupertino widgets',
+  'State management',
+];
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const SearchDelegatePracticeApp());
+
+class SearchDelegatePracticeApp extends StatelessWidget {
+  const SearchDelegatePracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('03.SearchDelegate Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: SearchDelegatePracticePage(),
+    );
+  }
+}
+
+class SearchDelegatePracticePage extends StatefulWidget {
+  const SearchDelegatePracticePage({super.key});
+
+  @override
+  State<SearchDelegatePracticePage> createState() =>
+      _SearchDelegatePracticePageState();
+}
+
+class _SearchDelegatePracticePageState extends State<SearchDelegatePracticePage> {
+  String? _selectedLesson;
+
+  Future<void> _openSearch() async {
+    final result = await showSearch<String>(
+      context: context,
+      delegate: LessonSearchDelegate(_lessons),
+    );
+
+    if (!mounted || result == null) return;
+
+    setState(() => _selectedLesson = result);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('SearchDelegate Practice')),
       body: Center(
-        child: SearchBar(
-          hintText: 'SearchDelegate concept',
-          leading: const Icon(Icons.search),
-          onTap: () {},
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            FilledButton.icon(
+              onPressed: _openSearch,
+              icon: const Icon(Icons.search),
+              label: const Text('Open search'),
+            ),
+            const SizedBox(height: 20),
+            Text(_selectedLesson == null
+                ? 'No lesson selected'
+                : 'Selected: $_selectedLesson'),
+          ],
         ),
       ),
-    ),
-  );
+    );
+  }
+}
+
+class LessonSearchDelegate extends SearchDelegate<String> {
+  LessonSearchDelegate(this.lessons)
+      : super(
+          searchFieldLabel: 'Search lessons',
+          keyboardType: TextInputType.text,
+          textInputAction: TextInputAction.search,
+        );
+
+  final List<String> lessons;
+
+  List<String> _matchingLessons() {
+    final search = query.trim().toLowerCase();
+
+    if (search.isEmpty) return lessons;
+
+    return lessons
+        .where((lesson) => lesson.toLowerCase().contains(search))
+        .toList();
+  }
+
+  @override
+  List<Widget> buildActions(BuildContext context) {
+    return [
+      if (query.isNotEmpty)
+        IconButton(
+          tooltip: 'Clear search',
+          onPressed: () {
+            query = '';
+            showSuggestions(context);
+          },
+          icon: const Icon(Icons.clear),
+        ),
+    ];
+  }
+
+  @override
+  Widget? buildLeading(BuildContext context) {
+    return IconButton(
+      tooltip: 'Back',
+      onPressed: () => close(context, ''),
+      icon: const BackButtonIcon(),
+    );
+  }
+
+  @override
+  Widget buildSuggestions(BuildContext context) {
+    final suggestions = _matchingLessons();
+
+    return ListView.builder(
+      itemCount: suggestions.length,
+      itemBuilder: (context, index) {
+        final suggestion = suggestions[index];
+
+        return ListTile(
+          leading: const Icon(Icons.lightbulb_outline),
+          title: Text(suggestion),
+          onTap: () {
+            query = suggestion;
+            showResults(context);
+          },
+        );
+      },
+    );
+  }
+
+  @override
+  Widget buildResults(BuildContext context) {
+    final results = _matchingLessons();
+
+    if (results.isEmpty) {
+      return const Center(child: Text('No results found'));
+    }
+
+    return ListView.builder(
+      itemCount: results.length,
+      itemBuilder: (context, index) {
+        final result = results[index];
+
+        return ListTile(
+          leading: const Icon(Icons.menu_book),
+          title: Text(result),
+          onTap: () => close(context, result),
+        );
+      },
+    );
+  }
+
+  @override
+  ThemeData appBarTheme(BuildContext context) {
+    return Theme.of(context).copyWith(
+      appBarTheme: const AppBarThemeData(
+        backgroundColor: Colors.teal,
+        foregroundColor: Colors.white,
+      ),
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: SearchDelegate<String>)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 SearchDelegate<String> ]
-
-📌 SearchDelegate<String>-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - SearchDelegate architecture-এর UI ধারণা দেখানো।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর গুরুত্বপূর্ণ input, state, validation, callback ও accessibility parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: SearchDelegate)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 SearchDelegate ]
-
-📌 SearchDelegate-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - SearchDelegate কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `hintText`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `leading`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onTap`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - এটি state, controller বা layout configuration-এর সঙ্গে সম্পর্কিত হতে পারে।
-   - Controller ব্যবহার করলে lifecycle শেষে `dispose()` করতে হবে; callback-এ state পরিবর্তন হলে parent rebuild হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - SearchDelegate-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. showSearch<String>() SearchDelegate-এর জন্য full-screen search route push করে।
+2. LessonSearchDelegate extends SearchDelegate<String>।
+3. query current search text ধারণ করে।
+4. buildActions AppBar-এর trailing clear action তৈরি করে।
+5. buildLeading back/close action তৈরি করে।
+6. buildSuggestions typing চলাকালে suggestions দেখায়।
+7. buildResults submit করার পরে search results দেখায়।
+8. showResults()/showSuggestions() body mode switch করে।
+9. close(context, result) route close করে selected result ফেরত দেয়।
+10. showSearch Future complete হলে caller selected result পায়।
 
 ================================================================================
-🇧🇩 3. SEARCHDELEGATE – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – SEARCHDELEGATE<T>
 ================================================================================
 
-SearchDelegate:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. hintText: এই ফাইলে ব্যবহৃত named argument
-  // 6. leading: এই ফাইলে ব্যবহৃত named argument
-  // 7. onTap: এই ফাইলে ব্যবহৃত named argument
-  // 8. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 SearchDelegate কী?
+   - Abstract delegate class; showSearch() search page-এর UI/content define করতে ব্যবহার করে।
+   - এটি Widget নয়।
+   - AppBar search field, actions, leading, suggestions ও results customize করে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Search page flow:
+   1. showSearch() SearchDelegate route open করে।
+   2. buildSuggestions() query typing-এর সময় call হয়।
+   3. User suggestion tap করলে query update করো।
+   4. showResults() results body দেখায়।
+   5. buildResults() submitted query-এর results তৈরি করে।
+   6. User result select করলে close(context, result) call করো।
+   7. showSearch() Future result caller-এ return হয়।
+
+📌 Important:
+   1. SearchDelegate<T> abstract class।
+   2. T হলো close() থেকে ফেরত দেওয়া result type।
+   3. query getter/setter current query manage করে।
+   4. buildActions/buildLeading optional return null হতে পারে।
+   5. buildSuggestions/buildResults implement করতে হয়।
+   6. buildBottom/buildFlexibleSpace optional AppBar customization।
+   7. showResults/showSuggestions body transition করে।
+   8. একটি SearchDelegate instance এক সময়ে একটি active showSearch-এর সঙ্গে associate হতে পারে।
+   9. Reuse করার আগে previous search close হওয়া প্রয়োজন।
+   10. Emoji/grapheme count-এর জন্য String.length নয়, characters package ব্যবহার করো।
+
+📌 শেখার লক্ষ্য:
+   - SearchDelegate subclass তৈরি করা।
+   - Suggestions/results আলাদা implement করা।
+   - showSearch() result handle করা।
+   - close/showResults/showSuggestions lifecycle বোঝা।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – SEARCHDELEGATE
+🇧🇩 4. MAIN API REFERENCE – SEARCHDELEGATE<T>
 ================================================================================
 
-SearchDelegate:
-  // এই ফাইলে শনাক্ত companion/configuration type: SearchDelegate
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 Constructor:
+
+SearchDelegate<T>({
+  String? searchFieldLabel,
+  TextStyle? searchFieldStyle,
+  InputDecorationTheme? searchFieldDecorationTheme,
+  TextInputType? keyboardType,
+  TextInputAction textInputAction = TextInputAction.search,
+  bool autocorrect = true,
+  bool enableSuggestions = true,
+})
+
+1. searchFieldLabel → String?
+   - Search field empty থাকলে hint text।
+
+2. searchFieldStyle → TextStyle?
+   - Search field input text style।
+
+3. searchFieldDecorationTheme → InputDecorationTheme?
+   - Search field decoration theme।
+   - searchFieldStyle-এর সঙ্গে একসঙ্গে non-null দেওয়া যাবে না।
+
+4. keyboardType → TextInputType?
+   - Search keyboard type।
+
+5. textInputAction → TextInputAction
+   - Default TextInputAction.search।
+
+6. autocorrect → bool
+   - Default true।
+
+7. enableSuggestions → bool
+   - Default true; keyboard suggestions enable করে।
+
+📌 Abstract methods:
+
+1. buildActions(BuildContext context) → List<Widget>?
+   - Search query-এর পরে AppBar actions।
+
+2. buildLeading(BuildContext context) → Widget?
+   - Query-এর আগে AppBar leading widget।
+
+3. buildResults(BuildContext context) → Widget
+   - Submitted search result UI।
+
+4. buildSuggestions(BuildContext context) → Widget
+   - Typing-এর সময় suggestion UI।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 SEARCHDELEGATE – IMPORTANT PROPERTIES
 ================================================================================
 
-📌 A. Basic use
-   - `SearchDelegate`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. query ↔ String
+   - Current search query; getter/setter।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, hintText` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+2. searchFieldLabel → String?
+   - Empty search field hint।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+3. searchFieldStyle → TextStyle?
+   - Input text style।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+4. searchFieldDecorationTheme → InputDecorationTheme?
+   - Search input decoration।
 
-📌 G. Important Related Widgets / APIs:
-   - SearchDelegate, SearchDelegate, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+5. keyboardType → TextInputType?
+   - Keyboard layout।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে SearchDelegate-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+6. textInputAction → TextInputAction
+   - Keyboard action button।
+
+7. autocorrect → bool
+   - Auto-correction enable/disable।
+
+8. enableSuggestions → bool
+   - Keyboard suggestions enable/disable।
+
+9. transitionAnimation → Animation<double>
+   - Search route transition animation।
+
+10. automaticallyImplyLeading ↔ bool?
+    - AppBar leading automatically infer হবে কি না।
+
+11. leadingWidth ↔ double?
+    - AppBar leading width।
+
+================================================================================
+🇧🇩 4.2 SEARCHDELEGATE – OPTIONAL OVERRIDE METHODS
+================================================================================
+
+1. appBarTheme(BuildContext context) → ThemeData
+   - Search page AppBar theme।
+
+2. buildBottom(BuildContext context) → PreferredSizeWidget?
+   - AppBar-এর নিচে bottom widget।
+
+3. buildFlexibleSpace(BuildContext context) → Widget?
+   - AppBar flexibleSpace widget।
+
+4. dispose() → void
+   - Delegate resources release করে।
+   - Custom controller/listener create করলে override করে cleanup করো এবং super.dispose() call করো।
+
+================================================================================
+🇧🇩 4.3 SEARCHDELEGATE – IMPORTANT METHODS
+================================================================================
+
+1. showResults(BuildContext context) → void
+   - Suggestions থেকে results body-তে switch করে।
+
+2. showSuggestions(BuildContext context) → void
+   - Results থেকে suggestions body-তে switch করে।
+
+3. close(BuildContext context, T result) → void
+   - Search route close করে result caller-এ ফেরত দেয়।
+
+================================================================================
+🇧🇩 4.4 SHOWSEARCH<T> – FUNCTION
+================================================================================
+
+Future<T?> showSearch<T>({
+  required BuildContext context,
+  required SearchDelegate<T> delegate,
+  String? query = '',
+  bool useRootNavigator = false,
+  bool maintainState = false,
+})
+
+1. context → BuildContext
+   - Required; Navigator access।
+
+2. delegate → SearchDelegate<T>
+   - Required; search page UI/content delegate।
+
+3. query → String?
+   - Initial query; default empty string।
+   - null দিলে delegate.query initial value হিসেবে ব্যবহৃত হয়।
+
+4. useRootNavigator → bool
+   - Default false; root Navigator ব্যবহার করবে কি না।
+
+5. maintainState → bool
+   - Default false; route covered হলে state maintain করবে কি না।
+
+📌 Return:
+   - Future<T?>; close(context, result)-এর result ফেরত দেয়।
+   - System back দিয়ে close হলে null return হয়।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. showSearch<T>()
+   - SearchDelegate route open করে।
+
+2. SearchDelegate<T>
+   - Search page content delegate।
+
+3. SearchController
+   - SearchAnchor-এর search controller; SearchDelegate-এর controller নয়।
+
+4. SearchAnchor
+   - Material 3 search view pattern।
+
+5. SearchBar
+   - Material 3 search input।
+
+6. AppBar
+   - Search page top bar।
+
+7. TextInputAction
+   - Keyboard action enum।
+
+8. InputDecorationTheme
+   - Search field decoration theme।
+
+9. Navigator
+   - Search route push/pop।
+
+10. Animation<double>
+    - Route transition animation।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Open search and receive result
+
+final result = await showSearch<String>(
+  context: context,
+  delegate: LessonSearchDelegate(lessons),
+);
+
+📌 B. Clear query
+
+IconButton(
+  onPressed: () {
+    query = '';
+    showSuggestions(context);
+  },
+  icon: const Icon(Icons.clear),
+);
+
+📌 C. Select suggestion
+
+ListTile(
+  title: Text(suggestion),
+  onTap: () {
+    query = suggestion;
+    showResults(context);
+  },
+);
+
+📌 D. Return result
+
+ListTile(
+  title: Text(result),
+  onTap: () => close(context, result),
+);
+
+📌 E. Custom AppBar theme
+   - appBarTheme(context) override করে search page AppBar style customize করো।
+
+📌 F. Cache expensive results
+   - buildResults একই query-এর জন্য একাধিকবার call হতে পারে।
+   - Expensive result calculation cache করো।
+
+📌 G. SearchDelegate vs SearchAnchor
+   - SearchDelegate: showSearch() route, abstract delegate।
+   - SearchAnchor: Material 3 anchored search view, SearchController-based।
+   - New Material 3 search UI-তে SearchAnchor সাধারণত বেশি flexible।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- SearchDelegate<T>
+- showSearch<T>
+- SearchAnchor
+- SearchController
+- SearchBar
+- AppBar
+- InputDecorationTheme
+- TextInputAction
+- Navigator
+- Animation<double>
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and open search.
+2. Type a query and inspect suggestions.
+3. Tap a suggestion and show results.
+4. Add a clear query action.
+5. Add a search result and close with a String result.
+6. Receive the result from showSearch().
+7. Override appBarTheme().
+8. Add buildBottom() to the search AppBar.
+9. Cache expensive results.
+10. Compare SearchDelegate with SearchAnchor.
 
 ================================================================================
 */
