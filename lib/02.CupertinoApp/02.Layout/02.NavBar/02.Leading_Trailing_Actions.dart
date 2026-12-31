@@ -9,6 +9,7 @@ class RootApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => const CupertinoApp(
         debugShowCheckedModeBanner: false,
+        theme: CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
         home: ActionsPage(),
       );
 }
