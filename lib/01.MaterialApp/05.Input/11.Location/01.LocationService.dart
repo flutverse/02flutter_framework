@@ -16,7 +16,8 @@ class LocationService {
     }
 
     if (permission == LocationPermission.denied ||
-        permission == LocationPermission.deniedForever) {
+        permission == LocationPermission.deniedForever ||
+        permission == LocationPermission.unableToDetermine) {
       throw Exception('Location permission was not granted');
     }
 
