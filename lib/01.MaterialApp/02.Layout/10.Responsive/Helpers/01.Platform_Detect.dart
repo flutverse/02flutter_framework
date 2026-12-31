@@ -1,93 +1,114 @@
-// File: 01.Platform_Detect.dart
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-// ============================================================================
-// Section 1: COMPLETE RUNNABLE EXAMPLE
-// ============================================================================
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const PlatformDetectPracticeApp());
+
+class PlatformDetectPracticeApp extends StatelessWidget {
+  const PlatformDetectPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-        debugShowCheckedModeBanner: false,
-        home: Scaffold(
-          appBar: AppBar(
-            title: const Text('01.Platform Detect Practice'),
-            backgroundColor: Colors.deepPurple,
-            foregroundColor: Colors.white,
-          ),
-          body: Center(
-            child: Builder(
-              builder: (context) => const Text("Platform-aware layout"),
-            ),
-          ),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Platform Detection Practice')),
+        body: Builder(
+          builder: (context) {
+            final platform = defaultTargetPlatform;
+            final isWeb = kIsWeb;
+
+            return Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text('Target platform: ${platform.name}'),
+                  Text('Running on Web: $isWeb'),
+                  const SizedBox(height: 16),
+                  if (isWeb)
+                    const Text('Web-specific layout')
+                  else if (platform == TargetPlatform.iOS)
+                    const Text('iOS-specific layout')
+                  else if (platform == TargetPlatform.android)
+                    const Text('Android-specific layout')
+                  else
+                    const Text('Desktop or other platform layout'),
+                ],
+              ),
+            );
+          },
         ),
-      );
+      ),
+    );
+  }
 }
 
 /*
 ================================================================================
-Section 2: লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Platform_Detect)
+🇧🇩 2. PLATFORM DETECTION – CONCEPT
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Platform_Detect helper ]
+📌 Platform detection-এর কাজ:
+   - Application কোন target platform-এ চলছে তা শনাক্ত করা।
+   - Platform অনুযায়ী UI convention, interaction বা feature নির্বাচন করতে সাহায্য করে।
+   - Web-এ application চলছে কি না তা আলাদাভাবে শনাক্ত করতে kIsWeb ব্যবহার করা হয়।
 
-📌 Platform_Detect-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+📌 এটি Widget নয়:
+   - Platform detection একটি helper/API concept।
+   - defaultTargetPlatform একটি TargetPlatform value ফেরত দেয়।
+   - kIsWeb একটি compile-time bool constant।
+   - TargetPlatform একটি enum।
 
-1. উদ্দেশ্য (Purpose):
-   - Platform সনাক্ত করে UI নির্বাচন করার ধারণা দেখানো।
-   - defaultTargetPlatform ব্যবহার করে বর্তমান platform জানা যায়।
+📌 গুরুত্বপূর্ণ পার্থক্য:
+   1. defaultTargetPlatform
+      - Flutter framework-এর current target platform ফেরত দেয়।
+      - Web-এ browser যে platform-এ চলছে, সেটি অনুযায়ী value দেয়।
+      - Test environment-এ default value Android হতে পারে।
 
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - defaultTargetPlatform → TargetPlatform.android / .iOS / .macOS / .windows / .linux / .fuchsia
+   2. kIsWeb
+      - Application Web-এর জন্য compile হয়েছে কি না জানায়।
+      - Web শনাক্ত করার জন্য নির্ভরযোগ্য compile-time flag।
 
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - Runtime platform detection helper।
-   - Adaptive UI তৈরিতে ব্যবহৃত হয়।
+   3. Theme.of(context).platform
+      - Material widget-এর adaptive styling/behavior-এর জন্য platform value দেয়।
+      - ThemeData.platform override করা যেতে পারে।
 
-4. Child Relationship:
-   - Platform_Detect কোনো widget নয় — এটি একটি helper concept।
+   4. dart:io Platform
+      - Native operating system-এর platform information দেয়।
+      - Web-compatible source file-এ সরাসরি dart:io import করা যাবে না।
+      - Critical native system API call-এর প্রয়োজন হলে ব্যবহার করো।
 
-5. State Management:
-   - নিজে state রাখে না।
+📌 শেখার লক্ষ্য:
+   - Web detection ও target platform detection আলাদা করা।
+   - Material UI-এর জন্য Theme.of(context).platform ব্যবহার করা।
+   - Test platform override-এর সীমাবদ্ধতা বোঝা।
 
-6. গুরুত্বপূর্ণ বিষয় (Important):
-   - ⚠️ Web এ defaultTargetPlatform সবসময় Android হতে পারে — kIsWeb দিয়ে আলাদা চেক করুন।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Platform detection বুঝতে পারা।
-   - defaultTargetPlatform ব্যবহার করা।
 ================================================================================
-*/
-
-/*
-================================================================================
-Section 3: Platform_Detect – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 3. PLATFORM DETECTION – API REFERENCE
 ================================================================================
 
-Platform_Detect কোনো class বা widget নয় — এটি একটি helper concept:
-  import 'package:flutter/foundation.dart'; // defaultTargetPlatform, kIsWeb
+📌 A. defaultTargetPlatform
 
-📋 Platform detection helpers:
-  defaultTargetPlatform        // TargetPlatform (runtime)
-  kIsWeb                      // bool (compile-time)
-  Platform.isAndroid          // dart:io Platform (native only)
-  Platform.isIOS
+TargetPlatform get defaultTargetPlatform
 
-📋 ব্যবহার (Usage):
-  if (defaultTargetPlatform == TargetPlatform.iOS) { ... }
-  if (kIsWeb) { ... }
+   - Flutter framework বর্তমানে কোন target platform-এ চলছে তা ফেরত দেয়।
+   - Import: package:flutter/foundation.dart
+   - Read-only top-level property।
 
-Default: প্রযোজ্য নয় (helper)।
-================================================================================
-*/
+📌 B. kIsWeb
 
-/*
-================================================================================
-Section 4: TargetPlatform (enum) – ALL MAIN PROPERTIES WITH DEFAULT VALUES
-================================================================================
+const bool kIsWeb
+
+   - Application Web-এর জন্য compile হয়েছে কি না জানায়।
+   - Import: package:flutter/foundation.dart
+   - Compile-time constant।
+
+📌 C. TargetPlatform
 
 enum TargetPlatform {
   android,
@@ -98,164 +119,87 @@ enum TargetPlatform {
   windows,
 }
 
-📋 ব্যবহার (Usage):
-  defaultTargetPlatform == TargetPlatform.android
-  defaultTargetPlatform == TargetPlatform.iOS
+   - defaultTargetPlatform এবং ThemeData.platform-এর value type।
+   - এটি enum; Widget নয়।
 
-⚠️ Web এ defaultTargetPlatform সাধারণত Android হয়।
+📌 D. Theme.of(context).platform
+
+TargetPlatform get ThemeData.platform
+
+   - Material widget-এর platform-adaptive styling ও behavior-এর জন্য ব্যবহার হয়।
+   - ThemeData(platform: TargetPlatform.iOS) দিয়ে override করা যায়।
+
+📌 E. debugDefaultTargetPlatformOverride
+
+TargetPlatform? get/set debugDefaultTargetPlatformOverride
+
+   - Debug build-এ defaultTargetPlatform override করে।
+   - Test/debug use case-এর জন্য; production runtime platform পরিবর্তনের জন্য নয়।
+   - null set করলে actual platform-এর default value restore হয়।
+   - Import: package:flutter/foundation.dart
+
 ================================================================================
-*/
-
-/*
-================================================================================
-Section 5: EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. TARGETPLATFORM – ENUM VALUES
 ================================================================================
 
-A. Platform-aware button:
-   defaultTargetPlatform == TargetPlatform.iOS
-     ? CupertinoButton(...)
-     : ElevatedButton(...)
+1. TargetPlatform.android
+   - Android।
 
-B. ⚠️ Web detection:
-   if (kIsWeb) { /* web-specific */ }
+2. TargetPlatform.fuchsia
+   - Fuchsia।
 
-📌 Related:
-   - defaultTargetPlatform, kIsWeb, TargetPlatform
+3. TargetPlatform.iOS
+   - iOS।
+
+4. TargetPlatform.linux
+   - Linux।
+
+5. TargetPlatform.macOS
+   - macOS।
+
+6. TargetPlatform.windows
+   - Windows।
+
+📌 Common comparison:
+
+defaultTargetPlatform == TargetPlatform.android
+defaultTargetPlatform == TargetPlatform.iOS
+Theme.of(context).platform == TargetPlatform.macOS
+
+📌 Web check:
+
+if (kIsWeb) {
+  // Web-specific behavior
+}
+
+================================================================================
+🇧🇩 5. IMPORTANT NOTES AND PRACTICE
+================================================================================
+
+📌 Web behavior:
+   - Web-এ defaultTargetPlatform সবসময় Android নয়।
+   - এটি browser যে platform-এ চলছে তার উপযুক্ত TargetPlatform value দেয়।
+   - Web application শনাক্ত করতে kIsWeb ব্যবহার করো।
+
+📌 Test behavior:
+   - Flutter test environment-এ defaultTargetPlatform default হিসেবে Android হতে পারে,
+     host operating system আলাদা হলেও।
+   - Test-এ ThemeData.platform বা debugDefaultTargetPlatformOverride ব্যবহার করা যায়।
+
+📌 Material UI:
+   - Material widget-এর platform adaptation-এর জন্য Theme.of(context).platform
+     ব্যবহার করো; সরাসরি defaultTargetPlatform পড়া সব ক্ষেত্রে প্রয়োজন নেই।
+
+📌 dart:io:
+   - Platform.isAndroid/Platform.isIOS native OS check-এর জন্য।
+   - dart:io web-এ ব্যবহারযোগ্য নয়; Web-compatible shared file-এ সরাসরি import কোরো না।
 
 📌 Practice Tasks:
-   1. Platform অনুযায়ী widget বদলান।
-   2. kIsWeb দিয়ে web guard যোগ করুন।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Platform Detect)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Platform Detect ]
-
-📌 Platform Detect-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Platform Detect কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `builder`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Relationship`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Management`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `concept`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `helpers`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `dart`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Default`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Platform Detect-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
-
-================================================================================
-🇧🇩 3. PLATFORM DETECT – API / CONFIGURATION REFERENCE
-================================================================================
-
-Platform Detect:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. builder: এই ফাইলে ব্যবহৃত named argument
-  // 6. Widget: এই ফাইলে ব্যবহৃত named argument
-  // 7. Relationship: এই ফাইলে ব্যবহৃত named argument
-  // 8. Management: এই ফাইলে ব্যবহৃত named argument
-  // 9. concept: এই ফাইলে ব্যবহৃত named argument
-  // 10. helpers: এই ফাইলে ব্যবহৃত named argument
-  // 11. dart: এই ফাইলে ব্যবহৃত named argument
-  // 12. Default: এই ফাইলে ব্যবহৃত named argument
-  // 13. button: এই ফাইলে ব্যবহৃত named argument
-  // 14. detection: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
-
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
-================================================================================
-
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
-
-================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-
-📌 A. Basic use
-   - `Platform Detect`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
-
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, builder` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
-
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
-
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
-
-📌 G. Important Related Widgets / APIs:
-   - Platform Detect, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
-
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Platform Detect-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+   1. defaultTargetPlatform দিয়ে target platform print করো।
+   2. kIsWeb দিয়ে Web-specific content দেখাও।
+   3. ThemeData.platform override করে Material widget-এর behavior পরীক্ষা করো।
+   4. Test environment-এ debugDefaultTargetPlatformOverride ব্যবহার করে platform test করো।
+   5. Web এবং native build-এ platform detection result তুলনা করো।
 
 ================================================================================
 */
