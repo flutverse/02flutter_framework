@@ -5,7 +5,8 @@ class BuilderPickerApp extends StatelessWidget {
   const BuilderPickerApp({super.key});
   @override
   Widget build(BuildContext context) => const CupertinoApp(
-    debugShowCheckedModeBanner: false, home: BuilderPickerPage());
+    debugShowCheckedModeBanner: false,
+    theme: CupertinoThemeData(primaryColor: CupertinoColors.systemTeal), home: BuilderPickerPage());
 }
 class BuilderPickerPage extends StatefulWidget {
   const BuilderPickerPage({super.key});
