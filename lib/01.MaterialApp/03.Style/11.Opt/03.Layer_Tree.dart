@@ -23,7 +23,7 @@ class LayerTreePracticeApp extends StatelessWidget {
             children: [
               const RepaintBoundary(
                 child: _StaticLayerContent(
-                  color: Colors.deepPurple,
+                  color: Colors.teal,
                   label: 'Static subtree',
                 ),
               ),
