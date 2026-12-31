@@ -14,6 +14,7 @@ class ClipRectPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('ClipRect Practice')),
@@ -24,9 +25,9 @@ class ClipRectPracticeApp extends StatelessWidget {
             child: Container(
               width: 260,
               height: 180,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [Colors.teal, Colors.teal],
+                  colors: [Colors.teal.shade200, Colors.teal.shade900],
                 ),
               ),
               alignment: Alignment.center,
