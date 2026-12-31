@@ -100,6 +100,8 @@ warning ও short decision-এর জন্য ব্যবহার করো�
 ================================================================================
 AlertDialog({
   Widget? icon,
+  EdgeInsetsGeometry? iconPadding,
+  Color? iconColor,
   Widget? title,
   EdgeInsetsGeometry? titlePadding,
   TextStyle? titleTextStyle,
@@ -109,24 +111,34 @@ AlertDialog({
   List<Widget>? actions,
   MainAxisAlignment? actionsAlignment,
   OverflowBarAlignment? actionsOverflowAlignment,
-  VerticalDirection actionsOverflowDirection = VerticalDirection.down,
+  VerticalDirection? actionsOverflowDirection,
   double? actionsOverflowButtonSpacing,
+  EdgeInsetsGeometry? buttonPadding,
   EdgeInsetsGeometry? actionsPadding,
   Color? backgroundColor,
   double? elevation,
   Color? shadowColor,
   Color? surfaceTintColor,
-  ShapeBorder? shape,
-  bool scrollable = false,
+  String? semanticLabel,
   EdgeInsets? insetPadding,
-  Clip clipBehavior = Clip.none,
+  Clip? clipBehavior,
+  ShapeBorder? shape,
+  AlignmentGeometry? alignment,
+  BoxConstraints? constraints,
+  bool scrollable = false,
 })
 
-- icon/title/content: dialog content sections।
+- icon/iconPadding/iconColor: dialog icon configuration।
+- title/titlePadding/titleTextStyle: title configuration।
+- content/contentPadding/contentTextStyle: content configuration।
 - actions: action widget list।
+- actionsOverflowDirection/buttonPadding: action overflow layout configuration।
 - scrollable: title/content scrolling enable করে।
-- insetPadding: screen edge থেকে dialog inset।
-- shape/elevation/colors: dialog surface styling।
+- insetPadding: screen edge থেকে dialog inset; EdgeInsets? type।
+- shape/alignment/constraints: dialog surface geometry ও size।
+- semanticLabel: accessibility dialog label।
+- clipBehavior: dialog content clipping behavior; nullable।
+- elevation/colors: dialog surface styling।
 
 showDialog<T>({
   required BuildContext context,
