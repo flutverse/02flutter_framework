@@ -1,175 +1,335 @@
-// File: 04.Paint.dart
 import 'package:flutter/material.dart';
-
-void main() => runApp(const RootApp());
-
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
-  @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('04.Paint Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: CustomPaint(
-          size: const Size(240, 160),
-          painter: _StylePainter(),
-        ),
-      ),
-    ),
-  );
-}
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: CustomPaint)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 CustomPaint ]
-
-📌 CustomPaint-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - Canvas painting, Paint, Path ও CustomPainter-এর ভিত্তি দেখানো।
-
-2. প্যারামিটার ম্যাপিং:
-   - উদাহরণে বিষয়টির গুরুত্বপূর্ণ constructor বা rendering option-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-   - visual style, painting, layout এবং accessibility-এর সম্পর্ক ব্যাখ্যা করা হয়েছে।
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 */
 
-class _StylePainter extends CustomPainter {
+void main() => runApp(const PaintPracticeApp());
+
+class PaintPracticeApp extends StatelessWidget {
+  const PaintPracticeApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Paint Practice')),
+        body: Center(
+          child: CustomPaint(
+            size: const Size(280, 200),
+            painter: _PaintPainter(),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PaintPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()
+    final fillPaint = Paint()
       ..color = Colors.deepPurple
-      ..style = PaintingStyle.fill;
-    canvas.drawCircle(size.center(Offset.zero), size.shortestSide * 0.3, paint);
+      ..style = PaintingStyle.fill
+      ..isAntiAlias = true;
+
+    canvas.drawCircle(
+      Offset(size.width * 0.25, size.height * 0.5),
+      42,
+      fillPaint,
+    );
+
+    final strokePaint = Paint()
+      ..color = Colors.teal
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 6
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..isAntiAlias = true;
+
+    canvas.drawLine(
+      Offset(size.width * 0.5, size.height * 0.35),
+      Offset(size.width * 0.9, size.height * 0.65),
+      strokePaint,
+    );
+
+    final gradientPaint = Paint()
+      ..shader = const LinearGradient(
+        colors: [Colors.orange, Colors.red],
+      ).createShader(
+        Rect.fromLTWH(size.width * 0.5, 20, 100, 50),
+      );
+
+    canvas.drawRect(
+      Rect.fromLTWH(size.width * 0.5, 20, 100, 50),
+      gradientPaint,
+    );
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant _PaintPainter oldDelegate) => false;
 }
 
 /*
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Paint)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Paint ]
-
-📌 Paint-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Paint কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `size`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `painter`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Paint-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. Paint একটি dart:ui configuration object, যা Canvas drawing-এর appearance নির্ধারণ করে।
+2. color ও style দিয়ে filled circle আঁকা হয়েছে।
+3. strokeWidth, strokeCap ও strokeJoin দিয়ে line appearance configure করা হয়েছে।
+4. isAntiAlias edges smooth করতে সাহায্য করে।
+5. shader property-তে LinearGradient Shader দেওয়া হয়েছে।
+6. Canvas.drawCircle/drawLine/drawRect Paint object ব্যবহার করে drawing করে।
 
 ================================================================================
-🇧🇩 3. PAINT – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – PAINT
 ================================================================================
 
-Paint:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. size: এই ফাইলে ব্যবহৃত named argument
-  // 6. painter: এই ফাইলে ব্যবহৃত named argument
-  // 7. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 Paint কী?
+   - Canvas drawing operations-এর visual configuration object।
+   - Color, fill/stroke, line width, shader, blend mode, filters ও anti-aliasing নির্ধারণ করে।
+   - এটি Widget নয়; Canvas drawing methods-এ parameter হিসেবে ব্যবহৃত হয়।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 PaintingStyle:
+   - fill: Shape-এর interior fill করে।
+   - stroke: Shape-এর outline আঁকে।
+
+📌 Important:
+   1. Paint() default black color ও fill style ব্যবহার করে।
+   2. strokeWidth শুধু stroke drawing-এ প্রাসঙ্গিক।
+   3. strokeCap line-এর endpoint shape নির্ধারণ করে।
+   4. strokeJoin connected line segment-এর corner shape নির্ধারণ করে।
+   5. shader থাকলে shader drawing color source হিসেবে ব্যবহৃত হয়।
+   6. colorFilter shader/color output-এ color effect apply করে।
+   7. blendMode source ও destination pixels কীভাবে combine হবে তা নির্ধারণ করে।
+   8. isAntiAlias smooth edge rendering-এর hint।
+   9. imageFilter ও maskFilter drawing output-এ filter effect apply করে।
+
+📌 শেখার লক্ষ্য:
+   - Fill ও stroke configure করা।
+   - Line cap/join বোঝা।
+   - Shader ও ColorFilter ব্যবহার করা।
+   - BlendMode ও filter properties-এর ভূমিকা বোঝা।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – PAINTINGSTYLE
+🇧🇩 4. MAIN API REFERENCE – PAINT
 ================================================================================
 
-PaintingStyle:
-  // এই ফাইলে শনাক্ত companion/configuration type: PaintingStyle
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 Constructor:
+
+Paint()
+
+   - Default Paint object তৈরি করে।
+   - Constructor-এ named parameters নেই; properties পরে set করা হয়।
+
+📌 Properties:
+
+1. color → Color
+   - Default opaque black।
+   - Solid drawing color।
+
+2. blendMode → BlendMode
+   - Source/destination pixel blending behavior।
+   - Default BlendMode.srcOver।
+
+3. style → PaintingStyle
+   - Default PaintingStyle.fill।
+   - fill অথবা stroke।
+
+4. strokeWidth → double
+   - Default 0.0।
+   - Stroke-এর width; 0.0 hairline।
+
+5. strokeCap → StrokeCap
+   - Default StrokeCap.butt।
+   - Line endpoint shape।
+
+6. strokeJoin → StrokeJoin
+   - Default StrokeJoin.miter।
+   - Connected stroke segments-এর join shape।
+
+7. strokeMiterLimit → double
+   - Default 4.0।
+   - Miter join-এর maximum miter ratio।
+
+8. shader → Shader?
+   - Drawing-এর color source হিসেবে shader।
+
+9. colorFilter → ColorFilter?
+   - Color transformation।
+
+10. imageFilter → ImageFilter?
+    - Image/filter effect।
+
+11. maskFilter → MaskFilter?
+    - Blur/mask effect।
+
+12. filterQuality → FilterQuality
+    - Image/shader filtering quality; default FilterQuality.none।
+
+13. isAntiAlias → bool
+    - Default true।
+    - Edge anti-aliasing enable করে।
+
+14. invertColors → bool
+    - Default false।
+    - Color inversion hint।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 PAINTINGSTYLE – ENUM VALUES
 ================================================================================
 
-📌 A. Basic use
-   - `Paint`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. PaintingStyle.fill
+   - Shape interior fill করে।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, size` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+2. PaintingStyle.stroke
+   - Shape outline আঁকে।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 4.2 STROKECAP – ENUM VALUES
+================================================================================
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+1. StrokeCap.butt
+   - Line endpoint ঠিক endpoint-এ শেষ হয়।
 
-📌 G. Important Related Widgets / APIs:
-   - Paint, PaintingStyle, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+2. StrokeCap.round
+   - Line endpoint rounded হয়।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Paint-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+3. StrokeCap.square
+   - Line endpoint square extension পায়।
+
+================================================================================
+🇧🇩 4.3 STROKEJOIN – ENUM VALUES
+================================================================================
+
+1. StrokeJoin.miter
+   - Connected line segments sharp corner তৈরি করে।
+
+2. StrokeJoin.round
+   - Corner rounded হয়।
+
+3. StrokeJoin.bevel
+   - Corner clipped/flattened হয়।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Canvas
+   - Paint object দিয়ে drawing operations execute করে।
+
+2. PaintingStyle
+   - Fill/stroke mode।
+
+3. StrokeCap
+   - Line endpoint style।
+
+4. StrokeJoin
+   - Connected stroke corner style।
+
+5. BlendMode
+   - Pixel compositing behavior।
+
+6. Shader
+   - Gradient/image-based color source।
+
+7. ColorFilter
+   - Color transformation।
+
+8. ImageFilter
+   - Image processing filter।
+
+9. MaskFilter
+   - Blur/mask effect।
+
+10. FilterQuality
+    - Sampling quality।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Fill paint
+
+final paint = Paint()
+  ..color = Colors.teal
+  ..style = PaintingStyle.fill;
+
+📌 B. Stroke paint
+
+final paint = Paint()
+  ..color = Colors.deepPurple
+  ..style = PaintingStyle.stroke
+  ..strokeWidth = 4;
+
+📌 C. Rounded line
+
+final paint = Paint()
+  ..color = Colors.orange
+  ..strokeWidth = 8
+  ..strokeCap = StrokeCap.round;
+
+📌 D. Gradient shader
+
+final paint = Paint()
+  ..shader = const LinearGradient(
+    colors: [Colors.teal, Colors.deepPurple],
+  ).createShader(const Rect.fromLTWH(0, 0, 200, 100));
+
+📌 E. Color filter
+
+final paint = Paint()
+  ..colorFilter = const ColorFilter.mode(
+    Colors.teal,
+    BlendMode.srcATop,
+  );
+
+📌 F. Blend mode
+   - BlendMode.srcOver, multiply, screen, dstOut ইত্যাদি compare করো।
+   - saveLayer() ছাড়া কিছু blend mode পূর্ববর্তী drawing-এর উপর প্রভাব ফেলতে পারে।
+
+📌 G. Anti-aliasing
+   - isAntiAlias true/false করে diagonal line ও circle edge compare করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Paint
+- Canvas
+- PaintingStyle
+- StrokeCap
+- StrokeJoin
+- BlendMode
+- Shader
+- ColorFilter
+- ImageFilter
+- MaskFilter
+- FilterQuality
+- LinearGradient
+- RadialGradient
+- SweepGradient
+- CustomPainter
+- CustomPaint
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Draw the same shape using fill and stroke.
+2. Change strokeWidth from 1 to 12.
+3. Compare all StrokeCap values.
+4. Compare all StrokeJoin values.
+5. Use strokeMiterLimit with sharp corners.
+6. Apply a LinearGradient shader.
+7. Test ColorFilter with different BlendMode values.
+8. Compare anti-aliasing on circles and diagonal lines.
+9. Use imageFilter and maskFilter.
+10. Create a small icon using different Paint configurations.
 
 ================================================================================
 */
