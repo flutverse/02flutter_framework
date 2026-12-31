@@ -14,7 +14,7 @@ class ColorIntroApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const Color primaryColor = Colors.deepPurple;
-    const Color lightColor = Colors.deepPurple.shade100;
+    final Color lightColor = Colors.deepPurple.shade100;
 
     return MaterialApp(
       debugShowCheckedModeBanner: false,
