@@ -1,220 +1,268 @@
-// File: 08.SliverFillRemaining.dart
 import 'package:flutter/material.dart';
 
-// ============================================================================
-// Section 1: COMPLETE RUNNABLE EXAMPLE
-// ============================================================================
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const SliverFillRemainingPracticeApp());
+
+class SliverFillRemainingPracticeApp extends StatelessWidget {
+  const SliverFillRemainingPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-        debugShowCheckedModeBanner: false,
-        home: Scaffold(
-          appBar: AppBar(
-            title: const Text('08.SliverFillRemaining Practice'),
-            backgroundColor: Colors.deepPurple,
-            foregroundColor: Colors.white,
-          ),
-          body: CustomScrollView(
-            slivers: [
-              const SliverAppBar(title: Text('Sliver'), pinned: true),
-              SliverList(
-                delegate: SliverChildBuilderDelegate(
-                  (context, index) => ListTile(title: Text('Item $index')),
-                  childCount: 3,
-                ),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        body: CustomScrollView(
+          slivers: [
+            const SliverAppBar(
+              title: Text('SliverFillRemaining Practice'),
+              pinned: true,
+            ),
+            SliverList(
+              delegate: SliverChildBuilderDelegate(
+                (context, index) => ListTile(title: Text('Item $index')),
+                childCount: 3,
               ),
-              SliverFillRemaining(
-                child: Container(
-                  color: Colors.deepPurple.shade100,
-                  alignment: Alignment.center,
-                  child: const Text('Fills remaining space'),
-                ),
+            ),
+            SliverFillRemaining(
+              hasScrollBody: false,
+              child: Container(
+                color: Colors.deepPurple.shade100,
+                alignment: Alignment.center,
+                child: const Text('Fills the remaining viewport space'),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
-      );
+      ),
+    );
+  }
 }
 
 /*
 ================================================================================
-Section 2: LEARNING (Bengali + English)
-================================================================================
-উইজেট: SliverFillRemaining
-
-1. উদ্দেশ্য (Purpose):
-   - ScrollView-এর বাকি জায়গা পূরণ করে একটি child দিয়ে।
-
-2. প্রধান প্যারামিটার:
-   - child: Widget? — remaining space-এ দেখানো widget।
-   - hasScrollBody: bool — child scroll করবে কিনা।
-   - fillOverscroll: bool — overscroll পূরণ করবে কিনা।
-
-3. Companion classes: CustomScrollView।
-
-4. State management: StatelessWidget।
-================================================================================
-*/
-
-/*
-================================================================================
-Section 3: PARAMETER DICTIONARY (Type / Default / Values)
-================================================================================
-child            : Widget?   | null  | any Widget
-hasScrollBody    : bool      | true  | true, false
-fillOverscroll   : bool      | false | true, false
-key              : Key?      | null  | any Key
-================================================================================
-*/
-
-/*
-================================================================================
-Section 4: COMPANION CLASSES
-================================================================================
-CustomScrollView, SliverList, SliverAppBar
-================================================================================
-*/
-
-/*
-================================================================================
-Section 5: EXTRA LEARNING
-================================================================================
-- hasScrollBody: true হলে child-এর ভেতরে scroll করা যায়।
-- Footer/empty state দেখাতে ব্যবহৃত হয়।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: SliverFillRemaining)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 SliverFillRemaining ]
-
-📌 SliverFillRemaining-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - SliverFillRemaining কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `slivers`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `pinned`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `delegate`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `childCount`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `alignment`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `hasScrollBody`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `fillOverscroll`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - SliverFillRemaining-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. CustomScrollView একটি sliver-based scrollable viewport তৈরি করে।
+2. SliverAppBar pinned অবস্থায় top-এ থাকে।
+3. SliverList তিনটি list item তৈরি করে।
+4. SliverFillRemaining বাকি viewport space-এর জন্য child layout করে।
+5. hasScrollBody: false non-scrollable child-কে remaining space fill করতে দেয়।
+6. Container remaining area-তে center aligned text দেখায়।
 
 ================================================================================
-🇧🇩 3. SLIVERFILLREMAINING – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – SLIVERFILLREMAINING
 ================================================================================
 
-SliverFillRemaining:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. slivers: এই ফাইলে ব্যবহৃত named argument
-  // 6. pinned: এই ফাইলে ব্যবহৃত named argument
-  // 7. delegate: এই ফাইলে ব্যবহৃত named argument
-  // 8. childCount: এই ফাইলে ব্যবহৃত named argument
-  // 9. color: এই ফাইলে ব্যবহৃত named argument
-  // 10. alignment: এই ফাইলে ব্যবহৃত named argument
-  // 11. hasScrollBody: এই ফাইলে ব্যবহৃত named argument
-  // 12. fillOverscroll: এই ফাইলে ব্যবহৃত named argument
-  // 13. classes: এই ফাইলে ব্যবহৃত named argument
-  // 14. management: এই ফাইলে ব্যবহৃত named argument
+📌 SliverFillRemaining-এর কাজ:
+   - CustomScrollView-এর remaining viewport space-এ একটি child layout করে।
+   - Short content-এর পর footer, empty state বা full-height message দেখাতে উপযোগী।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Widget type:
+   - SliverFillRemaining একটি SingleChildRenderObjectWidget।
+   - এটি child ও hasScrollBody অনুযায়ী উপযুক্ত render sliver তৈরি করে।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – SLIVERCHILDBUILDERDELEGATE
-================================================================================
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. child optional; default null।
+   2. hasScrollBody default true।
+   3. fillOverscroll default false।
+   4. hasScrollBody true হলে child scrollable content হিসেবে বিবেচিত হয়।
+   5. hasScrollBody false হলে non-scrollable child remaining viewport space fill করে।
+   6. Preceding slivers viewport-এর অধিকাংশ/পুরোটা consume করলে remaining space কমে
+      যেতে পারে; তখন child স্বাভাবিকভাবে অতিরিক্ত scroll extent নিতে পারে।
+   7. fillOverscroll true হলে supported overscroll behavior-এ child overscroll area
+      পর্যন্ত fill করতে পারে।
 
-SliverChildBuilderDelegate:
-  // এই ফাইলে শনাক্ত companion/configuration type: SliverChildBuilderDelegate
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 hasScrollBody নির্বাচন:
+   - Inner ListView/CustomScrollView-এর মতো scrollable child হলে true (default)।
+   - Static footer, empty state বা centered message হলে false।
+
+📌 শেখার লক্ষ্য:
+   - Remaining viewport space fill করা।
+   - hasScrollBody true/false-এর পার্থক্য বোঝা।
+   - Empty state ও footer layout তৈরি করা।
+   - Overscroll fill behavior বোঝা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – SLIVERFILLREMAINING
 ================================================================================
 
-📌 A. Basic use
-   - `SliverFillRemaining`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+SliverFillRemaining({
+  Key? key,
+  Widget? child,
+  bool hasScrollBody = true,
+  bool fillOverscroll = false,
+})
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, slivers` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+📌 Constructor Parameters:
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. key
+   - Type: Key?
+   - Default: null
+   - Widget identity নির্ধারণ করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. child
+   - Type: Widget?
+   - Default: null
+   - Remaining viewport space-এ layout করা widget।
 
-📌 G. Important Related Widgets / APIs:
-   - SliverFillRemaining, SliverChildBuilderDelegate, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. hasScrollBody
+   - Type: bool
+   - Default true।
+   - Child-এর নিজস্ব scroll body আছে কি না নির্ধারণ করে।
+   - false হলে non-scrollable child remaining space fill করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে SliverFillRemaining-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+4. fillOverscroll
+   - Type: bool
+   - Default false।
+   - Overscroll area-তেও child fill করবে কি না নির্ধারণ করে।
+   - hasScrollBody false configuration-এ প্রাসঙ্গিক।
+
+================================================================================
+🇧🇩 4.1 SLIVERFILLREMAINING – LAYOUT MODES
+================================================================================
+
+1. hasScrollBody: true
+   - Child scrollable content হতে পারে।
+   - Remaining viewport extent-এর বাইরে child-এর scroll extent থাকতে পারে।
+   - Nested scrollable child-এর জন্য উপযোগী।
+
+2. hasScrollBody: false
+   - Child non-scrollable content।
+   - Remaining viewport space fill করার জন্য child layout হয়।
+   - Footer, empty state ও centered message-এর জন্য উপযোগী।
+
+3. fillOverscroll: true
+   - Supported overscroll effect-এর সময় remaining child overscroll region-এও extend করতে পারে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. CustomScrollView
+   - SliverFillRemaining-সহ sliver widgets এক viewport-এ scroll করে।
+
+2. SliverList
+   - Lazy linear list তৈরি করে।
+
+3. SliverToBoxAdapter
+   - Normal box widget-কে sliver sequence-এ যুক্ত করে।
+
+4. SliverFillViewport
+   - প্রতিটি child-কে viewport-এর নির্দিষ্ট fraction অনুযায়ী layout করে।
+
+5. SliverAppBar
+   - Expandable/pinned/floating header তৈরি করে।
+
+6. ListView
+   - Scrollable linear list; hasScrollBody true child-এর উদাহরণ।
+
+7. RenderSliverFillRemaining
+   - SliverFillRemaining-এর render implementation।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Static footer
+
+SliverFillRemaining(
+  hasScrollBody: false,
+  child: const Center(child: Text('Footer')),
+);
+
+📌 B. Empty state
+
+SliverFillRemaining(
+  hasScrollBody: false,
+  child: Center(
+    child: Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: const [
+        Icon(Icons.inbox_outlined, size: 48),
+        SizedBox(height: 12),
+        Text('No items found'),
+      ],
+    ),
+  ),
+);
+
+📌 C. Scrollable child
+
+SliverFillRemaining(
+  hasScrollBody: true,
+  child: ListView(
+    children: const [
+      ListTile(title: Text('Inner item 1')),
+      ListTile(title: Text('Inner item 2')),
+    ],
+  ),
+);
+
+📌 D. Fill overscroll
+
+SliverFillRemaining(
+  hasScrollBody: false,
+  fillOverscroll: true,
+  child: const ColoredBox(
+    color: Colors.deepPurple,
+    child: Center(child: Text('Overscroll background')),
+  ),
+);
+
+📌 E. Footer after short list
+
+CustomScrollView(
+  slivers: [
+    SliverList(
+      delegate: SliverChildListDelegate(
+        const [
+          ListTile(title: Text('One')),
+          ListTile(title: Text('Two')),
+        ],
+      ),
+    ),
+    const SliverFillRemaining(
+      hasScrollBody: false,
+      child: Center(child: Text('End of content')),
+    ),
+  ],
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- SliverFillRemaining
+- RenderSliverFillRemaining
+- CustomScrollView
+- SliverList
+- SliverToBoxAdapter
+- SliverFillViewport
+- SliverAppBar
+- ListView
+- Column
+- Center
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a static footer using hasScrollBody: false.
+2. Create an empty state that fills the remaining viewport.
+3. Change hasScrollBody to true and compare behavior.
+4. Put a ListView inside SliverFillRemaining.
+5. Test with zero, one and many preceding list items.
+6. Enable fillOverscroll and test on a bouncing scroll platform.
+7. Combine SliverFillRemaining with SliverAppBar.
+8. Build a full-height empty search result page.
+9. Compare SliverFillRemaining with SliverToBoxAdapter.
+10. Choose the correct hasScrollBody value for a footer and for an inner scrollable.
 
 ================================================================================
 */
