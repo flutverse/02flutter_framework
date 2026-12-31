@@ -1,11 +1,5 @@
 import 'package:flutter/material.dart';
 
-/*
-================================================================================
-🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
-================================================================================
-*/
-
 void main() => runApp(const TextButtonThemePracticeApp());
 
 class TextButtonThemePracticeApp extends StatelessWidget {
@@ -26,26 +20,30 @@ class TextButtonThemePracticeApp extends StatelessWidget {
               fontSize: 16,
             ),
             padding: const EdgeInsets.symmetric(
-              horizontal: 20,
-              vertical: 12,
+              horizontal: 16,
+              vertical: 10,
             ),
           ),
         ),
       ),
       home: Scaffold(
         appBar: AppBar(title: const Text('TextButtonTheme Practice')),
-        body: Center(
+        body: const Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               TextButton(
-                onPressed: () {},
-                child: const Text('Text action'),
+                onPressed: null,
+                child: Text('Disabled action'),
               ),
-              const SizedBox(height: 8),
               TextButton(
-                onPressed: () {},
-                child: const Text('Second action'),
+                onPressed: _handleTap,
+                child: Text('Text action'),
+              ),
+              TextButton.icon(
+                onPressed: _handleTap,
+                icon: Icon(Icons.edit),
+                label: Text('Edit'),
               ),
             ],
           ),
@@ -53,6 +51,8 @@ class TextButtonThemePracticeApp extends StatelessWidget {
       ),
     );
   }
+
+  static void _handleTap() {}
 }
 
 /*
@@ -60,13 +60,13 @@ class TextButtonThemePracticeApp extends StatelessWidget {
 🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-1. TextButtonThemeData হলো TextButton-এর shared ButtonStyle configuration।
-2. ThemeData.textButtonTheme-এ app-wide style দেওয়া হয়েছে।
-3. TextButton.styleFrom() common ButtonStyle তৈরি করে।
-4. foregroundColor button label/icon color নির্ধারণ করে।
-5. textStyle typography configure করে।
-6. padding content-এর চারপাশের spacing নির্ধারণ করে।
-7. TextButton-এর explicit style inherited theme style override করতে পারে।
+1. ThemeData.textButtonTheme-এ TextButtonThemeData assign করা হয়েছে।
+2. TextButtonThemeData.style হলো shared ButtonStyle।
+3. TextButton.styleFrom() common style তৈরি করে।
+4. foregroundColor text/icon color নির্ধারণ করে।
+5. textStyle ও padding button content appearance/spacing control করে।
+6. onPressed null হলে button disabled হয়।
+7. TextButton.icon() icon ও label পাশাপাশি দেখায়।
 
 ================================================================================
 🇧🇩 3. LEARNING TOPIC – TEXTBUTTONTHEMEDATA
@@ -79,7 +79,7 @@ class TextButtonThemePracticeApp extends StatelessWidget {
 📌 Relationship:
    - TextButtonThemeData: theme configuration object।
    - TextButtonTheme: InheritedTheme widget।
-   - TextButton: low-emphasis text-style action button।
+   - TextButton: low-emphasis Material action button।
    - ButtonStyle: widget states অনুযায়ী visual properties resolve করে।
 
 📌 Important:
@@ -87,15 +87,16 @@ class TextButtonThemePracticeApp extends StatelessWidget {
    2. style null হলে TextButton framework/ThemeData defaults ব্যবহার করে।
    3. TextButton.styleFrom() সহজে ButtonStyle তৈরি করে।
    4. ButtonStyle properties WidgetStateProperty হতে পারে।
-   5. Pressed/hovered/focused/disabled states-এর জন্য state-based styles configure করা যায়।
-   6. TextButton-এর default surface elevation নেই।
-   7. onPressed null হলে TextButton disabled হয়।
+   5. Disabled/hovered/focused/pressed states-এর জন্য state-based style configure করা যায়।
+   6. TextButton background সাধারণত transparent; এটি ElevatedButton-এর মতো elevated surface নয়।
+   7. TextButton onPressed null হলে disabled হয়।
+   8. Local TextButton.style inherited theme style override করতে পারে।
 
 📌 শেখার লক্ষ্য:
    - TextButtonThemeData ও TextButtonTheme-এর পার্থক্য বোঝা।
    - ThemeData.textButtonTheme configure করা।
    - ButtonStyle ও styleFrom() ব্যবহার করা।
-   - TextButton state styles বোঝা।
+   - WidgetState-based button appearance বোঝা।
 
 ================================================================================
 🇧🇩 4. MAIN API REFERENCE – TEXTBUTTONTHEMEDATA
@@ -109,7 +110,7 @@ const TextButtonThemeData({
 
 1. style → ButtonStyle?
    - Default null।
-   - Descendant TextButton-এর default style।
+   - Descendant TextButton-এর default visual style।
 
 📌 Methods:
 
@@ -121,7 +122,7 @@ const TextButtonThemeData({
      TextButtonThemeData? b,
      double t,
    ) → TextButtonThemeData?
-   - দুইটি theme data-এর মধ্যে interpolation করে।
+   - দুই theme data-এর মধ্যে interpolation করে।
 
 ================================================================================
 🇧🇩 4.1 TEXTBUTTONTHEME – INHERITED WIDGET API
@@ -137,11 +138,11 @@ const TextButtonTheme({
 
 1. data → TextButtonThemeData
    - Required।
-   - Descendant TextButton-এর theme configuration।
+   - Descendant TextButton-এর style configuration।
 
 2. child → Widget
    - Required।
-   - Theme inherit করা subtree।
+   - যে subtree theme inherit করবে।
 
 📌 Static method:
 
@@ -166,6 +167,14 @@ TextButton({
   WidgetStatesController? statesController,
 })
 
+📌 TextButton.icon({
+  Key? key,
+  required Widget icon,
+  required Widget label,
+  required VoidCallback? onPressed,
+  ...
+})
+
 1. child → Widget?
    - Button content।
 
@@ -175,23 +184,23 @@ TextButton({
 3. onLongPress → VoidCallback?
    - Long-press callback।
 
-4. onHover/onFocusChange
-   - Hover/focus state callbacks।
+4. onHover → ValueChanged<bool>?
+   - Hover state callback।
 
-5. style → ButtonStyle?
-   - Local style; theme style override করে।
+5. onFocusChange → ValueChanged<bool>?
+   - Focus state callback।
 
-6. focusNode → FocusNode?
-   - Keyboard focus node।
+6. style → ButtonStyle?
+   - Local style; inherited theme override করে।
 
-7. autofocus → bool
-   - Default false।
+7. focusNode/autofocus
+   - Keyboard focus configuration।
 
 8. clipBehavior → Clip
    - Default Clip.none।
 
 9. statesController → WidgetStatesController?
-   - Interactive states observe/control করার controller।
+   - Button state externally observe/control করার controller।
 
 ================================================================================
 🇧🇩 4.3 TEXTBUTTON.STYLEFROM – COMMON PARAMETERS
@@ -202,7 +211,10 @@ TextButton.styleFrom({
   Color? backgroundColor,
   Color? disabledForegroundColor,
   Color? disabledBackgroundColor,
+  Color? shadowColor,
+  Color? surfaceTintColor,
   Color? overlayColor,
+  double? elevation,
   TextStyle? textStyle,
   EdgeInsetsGeometry? padding,
   Size? minimumSize,
@@ -220,8 +232,7 @@ TextButton.styleFrom({
   InteractiveInkFeatureFactory? splashFactory,
 })
 
-📌 TextButton.styleFrom() ButtonStyle ফেরত দেয়; elevation/shadow configuration ElevatedButton-এর
-   মতো TextButton-এর common styleFrom API নয়।
+📌 styleFrom() একটি helper; ButtonStyle object ফেরত দেয়।
 
 ================================================================================
 🇧🇩 4.4 BUTTONSTYLE – IMPORTANT PROPERTIES
@@ -230,20 +241,23 @@ TextButton.styleFrom({
 1. foregroundColor → WidgetStateProperty<Color?>?
 2. backgroundColor → WidgetStateProperty<Color?>?
 3. overlayColor → WidgetStateProperty<Color?>?
-4. textStyle → WidgetStateProperty<TextStyle?>?
-5. padding → WidgetStateProperty<EdgeInsetsGeometry?>?
-6. minimumSize → WidgetStateProperty<Size?>?
-7. fixedSize → WidgetStateProperty<Size?>?
-8. maximumSize → WidgetStateProperty<Size?>?
-9. side → WidgetStateProperty<BorderSide?>?
-10. shape → WidgetStateProperty<OutlinedBorder?>?
-11. mouseCursor → WidgetStateProperty<MouseCursor?>?
-12. visualDensity → VisualDensity?
-13. tapTargetSize → MaterialTapTargetSize?
-14. animationDuration → Duration?
-15. enableFeedback → bool?
-16. alignment → AlignmentGeometry?
-17. splashFactory → InteractiveInkFeatureFactory?
+4. shadowColor → WidgetStateProperty<Color?>?
+5. surfaceTintColor → WidgetStateProperty<Color?>?
+6. elevation → WidgetStateProperty<double?>?
+7. textStyle → WidgetStateProperty<TextStyle?>?
+8. padding → WidgetStateProperty<EdgeInsetsGeometry?>?
+9. minimumSize → WidgetStateProperty<Size?>?
+10. fixedSize → WidgetStateProperty<Size?>?
+11. maximumSize → WidgetStateProperty<Size?>?
+12. side → WidgetStateProperty<BorderSide?>?
+13. shape → WidgetStateProperty<OutlinedBorder?>?
+14. mouseCursor → WidgetStateProperty<MouseCursor?>?
+15. visualDensity → VisualDensity?
+16. tapTargetSize → MaterialTapTargetSize?
+17. animationDuration → Duration?
+18. enableFeedback → bool?
+19. alignment → AlignmentGeometry?
+20. splashFactory → InteractiveInkFeatureFactory?
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
@@ -253,7 +267,7 @@ TextButton.styleFrom({
    - Low-emphasis text action button।
 
 2. TextButtonTheme
-   - Theme data descendant TextButton-এ provide করে।
+   - Theme data descendant buttons-এ provide করে।
 
 3. TextButtonThemeData
    - ButtonStyle theme configuration।
@@ -265,10 +279,10 @@ TextButton.styleFrom({
    - Material button family base implementation।
 
 6. WidgetStateProperty
-   - Widget states অনুযায়ী style resolve করে।
+   - Widget states অনুযায়ী style value resolve করে।
 
 7. WidgetStatesController
-   - Button states observe/control করে।
+   - Button state externally manage/observe করে।
 
 8. FocusNode
    - Keyboard focus management।
@@ -277,19 +291,19 @@ TextButton.styleFrom({
    - Button shape।
 
 10. MaterialTapTargetSize
-    - Minimum interaction target sizing।
+    - Minimum interaction target sizing behavior।
 
 ================================================================================
 🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
 
-📌 A. Global text button theme
+📌 A. Global button theme
 
 ThemeData(
   textButtonTheme: TextButtonThemeData(
     style: TextButton.styleFrom(
       foregroundColor: Colors.teal,
-      textStyle: const TextStyle(fontWeight: FontWeight.bold),
+      padding: const EdgeInsets.all(16),
     ),
   ),
 );
@@ -298,14 +312,14 @@ ThemeData(
 
 TextButton(
   style: TextButton.styleFrom(
-    padding: const EdgeInsets.all(20),
-    shape: const StadiumBorder(),
+    foregroundColor: Colors.deepPurple,
+    textStyle: const TextStyle(fontWeight: FontWeight.bold),
   ),
   onPressed: () {},
   child: const Text('Local style'),
 );
 
-📌 C. State-based style
+📌 C. State-based ButtonStyle
 
 ButtonStyle(
   foregroundColor: WidgetStateProperty.resolveWith((states) {
@@ -321,11 +335,11 @@ TextButtonTheme(
   data: TextButtonThemeData(
     style: TextButton.styleFrom(foregroundColor: Colors.teal),
   ),
-  child: const MyTextButtonGroup(),
+  child: const MyButtonGroup(),
 );
 
 📌 E. Disabled state
-   - onPressed: null দিয়ে disabled style observe করো।
+   - onPressed: null দিয়ে disabled appearance observe করো।
 
 ================================================================================
 🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
@@ -347,16 +361,16 @@ TextButtonTheme(
 🇧🇩 8. PRACTICE TASKS
 ================================================================================
 
-1. Run the example and inspect themed TextButtons.
-2. Change foregroundColor.
-3. Change textStyle and padding.
-4. Configure hover/pressed/disabled states.
-5. Change shape and minimumSize.
+1. Run the example and inspect themed buttons.
+2. Change foregroundColor and textStyle.
+3. Change padding and shape.
+4. Create disabled button styling.
+5. Use WidgetStateProperty for pressed/disabled colors.
 6. Create a local TextButtonTheme.
-7. Override style on one button.
-8. Test keyboard focus and hover.
-9. Compare TextButton and ElevatedButton.
-10. Build a consistent text-action button theme.
+7. Override theme style on one button.
+8. Add icon using TextButton.icon().
+9. Test keyboard focus and hover.
+10. Compare TextButton with ElevatedButton and OutlinedButton.
 
 ================================================================================
 */
