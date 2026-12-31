@@ -1,166 +1,310 @@
-// File: 05.SingleChildROW.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const SingleChildRenderObjectWidgetPracticeApp());
+
+class SingleChildRenderObjectWidgetPracticeApp extends StatelessWidget {
+  const SingleChildRenderObjectWidgetPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('05.SingleChildROW Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Container(
-          width: 240,
-          height: 140,
-          color: Colors.deepPurple,
-          child: const Center(child: Text("Style")),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('SingleChildRenderObjectWidget')),
+        body: const Center(
+          child: BorderBoxWidget(
+            color: Colors.deepPurple,
+            borderWidth: 3,
+            child: Padding(
+              padding: EdgeInsets.all(24),
+              child: Text('Single child render widget'),
+            ),
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
+}
+
+class BorderBoxWidget extends SingleChildRenderObjectWidget {
+  const BorderBoxWidget({
+    super.key,
+    required this.color,
+    this.borderWidth = 2,
+    super.child,
+  });
+
+  final Color color;
+  final double borderWidth;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) {
+    return RenderBorderBox(
+      color: color,
+      borderWidth: borderWidth,
+    );
+  }
+
+  @override
+  void updateRenderObject(
+    BuildContext context,
+    covariant RenderBorderBox renderObject,
+  ) {
+    renderObject
+      ..color = color
+      ..borderWidth = borderWidth;
+  }
+}
+
+class RenderBorderBox extends RenderProxyBox {
+  RenderBorderBox({
+    required Color color,
+    required double borderWidth,
+  })  : _color = color,
+        _borderWidth = borderWidth;
+
+  Color _color;
+  double _borderWidth;
+
+  set color(Color value) {
+    if (_color == value) return;
+    _color = value;
+    markNeedsPaint();
+  }
+
+  set borderWidth(double value) {
+    if (_borderWidth == value) return;
+    _borderWidth = value;
+    markNeedsPaint();
+  }
+
+  @override
+  void paint(PaintingContext context, Offset offset) {
+    super.paint(context, offset);
+
+    if (_borderWidth <= 0) return;
+
+    final rect = (offset & size).deflate(_borderWidth / 2);
+    final paint = Paint()
+      ..color = _color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = _borderWidth;
+
+    context.canvas.drawRect(rect, paint);
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Container)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Container ]
-
-📌 Container-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - Flutter visual style ও rendering ধারণা প্রদর্শন করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - উদাহরণে বিষয়টির গুরুত্বপূর্ণ constructor বা rendering option-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-   - visual style, painting, layout এবং accessibility-এর সম্পর্ক ব্যাখ্যা করা হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: SingleChildROW)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 SingleChildROW ]
-
-📌 SingleChildROW-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - SingleChildROW কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - SingleChildROW-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. BorderBoxWidget হলো SingleChildRenderObjectWidget-এর subclass।
+2. super.child একটি child widget গ্রহণ করে।
+3. createRenderObject() RenderBorderBox তৈরি করে।
+4. RenderBorderBox extends RenderProxyBox; এটি একটি child RenderBox wrap করে।
+5. paint() প্রথমে super.paint() দিয়ে child paint করে।
+6. এরপর child-এর size অনুযায়ী border draw করে।
+7. Color বা borderWidth change হলে updateRenderObject() setter call করে।
+8. Border appearance বদলায়, কিন্তু child layout size বদলায় না; তাই markNeedsPaint() যথেষ্ট।
 
 ================================================================================
-🇧🇩 3. SINGLECHILDROW – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – SINGLECHILDRENDEROBJECTWIDGET
 ================================================================================
 
-SingleChildROW:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. width: এই ফাইলে ব্যবহৃত named argument
-  // 6. height: এই ফাইলে ব্যবহৃত named argument
-  // 7. color: এই ফাইলে ব্যবহৃত named argument
-  // 8. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 SingleChildRenderObjectWidget কী?
+   - RenderObjectWidget-এর subclass, যা ঠিক একটি child widget গ্রহণ করে।
+   - Child-এর RenderObject-কে wrap/modify করা বা child-এর layout/paint behavior augment
+     করার জন্য ব্যবহার হয়।
+   - এটি নিজে RenderObject নয়; createRenderObject() দিয়ে RenderObject তৈরি করে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Typical relationship:
+   SingleChildRenderObjectWidget
+       ├── child: Widget
+       └── createRenderObject()
+                └── RenderObject (সাধারণত RenderBox subclass)
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
-================================================================================
-
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
-
-================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-
-📌 A. Basic use
-   - `SingleChildROW`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
-
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, width` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
-
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
-
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
-
-📌 G. Important Related Widgets / APIs:
-   - SingleChildROW, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
+📌 Common framework widgets:
    - Padding
+   - Align
    - SizedBox
-   - Center
-   - LayoutBuilder
+   - ConstrainedBox
+   - DecoratedBox
+   - Transform
+   - ClipRRect
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে SingleChildROW-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+📌 শেখার লক্ষ্য:
+   - Single child widget wrapper তৈরি করা।
+   - RenderProxyBox subclass ব্যবহার করা।
+   - createRenderObject/updateRenderObject lifecycle বোঝা।
+   - Layout-affecting ও paint-only property আলাদা করা।
+
+================================================================================
+🇧🇩 4. MAIN API REFERENCE – SINGLECHILDRENDEROBJECTWIDGET
+================================================================================
+
+📌 Abstract constructor:
+
+const SingleChildRenderObjectWidget({
+  Key? key,
+  Widget? child,
+})
+
+1. key → Key?
+   - Widget identity নির্ধারণ করে।
+
+2. child → Widget?
+   - একমাত্র child widget।
+   - null হলে child অনুপস্থিত।
+
+📌 Inherited abstract methods from RenderObjectWidget:
+
+1. createRenderObject(BuildContext context) → RenderObject
+   - প্রথমবার RenderObject তৈরি করে।
+
+2. updateRenderObject(
+     BuildContext context,
+     covariant RenderObject renderObject,
+   ) → void
+   - Existing RenderObject update করে।
+
+3. didUnmountRenderObject(covariant RenderObject renderObject) → void
+   - Unmount-এর পর optional cleanup hook।
+
+================================================================================
+🇧🇩 4.1 SINGLECHILDRENDEROBJECTWIDGET – RELATED SUBCLASSES
+================================================================================
+
+1. RenderProxyBox
+   - Single child RenderBox proxy base class।
+   - Child layout/paint behavior wrap বা extend করতে সুবিধা দেয়।
+
+2. RenderShiftedBox
+   - Child-কে offset/position করে এমন RenderBox base class।
+
+3. RenderConstrainedBox
+   - Child-এর constraints modify করে।
+
+4. RenderPadding
+   - Child-এর চারপাশে padding layout করে।
+
+5. RenderDecoratedBox
+   - Child-এর background/foreground decoration paint করে।
+
+================================================================================
+🇧🇩 4.2 IMPLEMENTATION GUIDELINES
+================================================================================
+
+1. Constructor
+   - Widget configuration fields final রাখো।
+   - child super.child দিয়ে parent class-এ পাঠাও।
+
+2. createRenderObject()
+   - Configuration দিয়ে RenderObject create করো।
+
+3. updateRenderObject()
+   - Existing RenderObject-এর properties update করো।
+   - অকারণে নতুন RenderObject create করো না।
+
+4. RenderProxyBox
+   - Child layout/paint pass-through করতে super implementation ব্যবহার করো।
+
+5. Invalidation:
+   - Size/constraints/child layout বদলালে markNeedsLayout()।
+   - শুধু color/paint বদলালে markNeedsPaint()।
+   - Accessibility information বদলালে markNeedsSemanticsUpdate()।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. RenderObjectWidget
+   - RenderObject তৈরি/আপডেট করার abstract Widget base class।
+
+2. RenderProxyBox
+   - Single-child RenderBox proxy।
+
+3. RenderShiftedBox
+   - Child positioning-এর RenderBox base।
+
+4. RenderBox
+   - Box layout protocol।
+
+5. RenderObject
+   - Rendering tree node-এর base class।
+
+6. RenderObjectElement
+   - Widget ও RenderObject lifecycle connect করে।
+
+7. ParentData
+   - Parent layout-এর child-specific data।
+
+8. LeafRenderObjectWidget
+   - Child-less RenderObjectWidget।
+
+9. MultiChildRenderObjectWidget
+   - Multiple child RenderObjectWidget।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Modify child constraints
+   - RenderConstrainedBox-এর মতো RenderProxyBox subclass তৈরি করো।
+   - performLayout() বা constraints transform করে child layout করো।
+
+📌 B. Modify child position
+   - RenderShiftedBox subclass তৈরি করো।
+   - Child layout শেষে parentData.offset set করো।
+
+📌 C. Paint behind child
+   - RenderProxyBox.paint() override করে super.paint()-এর আগে background আঁকো।
+
+📌 D. Paint over child
+   - super.paint() call করার পরে foreground border/overlay আঁকো।
+
+📌 E. Single-child rule
+   - SingleChildRenderObjectWidget একটিমাত্র child নেয়।
+   - Multiple child দরকার হলে MultiChildRenderObjectWidget ব্যবহার করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- SingleChildRenderObjectWidget
+- RenderObjectWidget
+- RenderObjectElement
+- RenderObject
+- RenderBox
+- RenderProxyBox
+- RenderShiftedBox
+- RenderConstrainedBox
+- RenderPadding
+- RenderDecoratedBox
+- LeafRenderObjectWidget
+- MultiChildRenderObjectWidget
+- ParentData
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the BorderBoxWidget example.
+2. Change border color and width.
+3. Add a different child widget.
+4. Compare RenderProxyBox and RenderShiftedBox.
+5. Create a custom background wrapper.
+6. Create a custom child offset wrapper.
+7. Add a layout-affecting property and call markNeedsLayout().
+8. Add a paint-only property and call markNeedsPaint().
+9. Compare SingleChildRenderObjectWidget and LeafRenderObjectWidget.
+10. Explain createRenderObject() and updateRenderObject().
 
 ================================================================================
 */
