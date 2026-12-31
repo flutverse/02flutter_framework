@@ -16,6 +16,7 @@ class IconThemeDataPracticeApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
+        colorSchemeSeed: Colors.teal,
         iconTheme: const IconThemeData(
           size: 64,
           color: Colors.teal,
