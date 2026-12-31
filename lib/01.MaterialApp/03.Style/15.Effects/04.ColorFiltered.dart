@@ -1,4 +1,4 @@
-import 'dart:ui' show BlendMode, ColorFilter;
+import 'dart:ui' show BlendMode, ColorFilter, ImageFilter;
 
 import 'package:flutter/material.dart';
 
@@ -157,11 +157,9 @@ ColorFiltered({
 5. ColorFilter.srgbToLinearGamma()
    - sRGB gamma থেকে linear color conversion।
 
-6. ColorFilter.compose({
-     required ColorFilter outer,
-     required ColorFilter inner,
-   })
-   - প্রথমে inner, পরে outer filter apply করে।
+📌 ColorFilter নিজস্ব compose constructor দেয় না।
+   - ColorFilter implements ImageFilter; ImageFilter.compose() দিয়ে ColorFilter
+     অন্য ImageFilter-এর সঙ্গে compose করা যায়।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
@@ -234,9 +232,9 @@ ColorFiltered(
 
 📌 D. Compose filters
 
-ColorFiltered(
-  colorFilter: ColorFilter.compose(
-    outer: const ColorFilter.mode(Colors.teal, BlendMode.color),
+ImageFiltered(
+  imageFilter: ImageFilter.compose(
+    outer: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
     inner: ColorFilter.saturation(0.4),
   ),
   child: const FlutterLogo(size: 140),
