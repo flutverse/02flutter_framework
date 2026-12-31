@@ -95,7 +95,7 @@ class BoxShapePracticeApp extends StatelessWidget {
    2. BoxShape.circle
       - Available Rect-এর মধ্যে circle।
       - Circle-এর diameter shortest side-এর সমান।
-      - borderRadius উপেক্ষিত হয়।
+      - borderRadius non-null দেওয়া যাবে না; BoxDecoration constructor assertion হবে।
 
 📌 Important distinction:
    - BoxShape.circle: BoxDecoration-এর painted box shape।
