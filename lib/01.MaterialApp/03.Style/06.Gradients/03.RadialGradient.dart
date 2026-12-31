@@ -25,9 +25,9 @@ class RadialGradientPracticeApp extends StatelessWidget {
             decoration: const BoxDecoration(
               gradient: RadialGradient(
                 colors: [
-                  Colors.teal.shade200,
+                  Color(0xFF80CBC4),
                   Colors.teal,
-                  Colors.teal.shade900,
+                  Color(0xFF004D40),
                 ],
                 stops: [0.0, 0.55, 1.0],
                 center: Alignment.topLeft,
@@ -175,8 +175,9 @@ const RadialGradient({
 1. createShader(Rect rect, {TextDirection? textDirection}) → Shader
    - নির্দিষ্ট Rect-এর জন্য radial Shader তৈরি করে।
 
-2. fromColor(Color color) → RadialGradient
-   - সব gradient colors একই color দিয়ে replace করে।
+2. fromColor(Color color) → Gradient
+   - Gradient-এর সব colors একই color দিয়ে replace করে।
+   - Base class implementation একটি LinearGradient return করে; return type হলো Gradient।
 
 3. scale(double factor) → RadialGradient
    - Gradient colors-এর alpha scale করে।
@@ -192,10 +193,10 @@ const RadialGradient({
    - দুইটি RadialGradient-এর মধ্যে interpolation করে।
 
 6. lerpFrom(Gradient? a, double t) → Gradient?
-   - অন্য Gradient থেকে current RadialGradient-এ interpolate করে।
+   - Protected override hook; অন্য Gradient থেকে current RadialGradient-এ interpolate করতে ব্যবহৃত হয়।
 
 7. lerpTo(Gradient? b, double t) → Gradient?
-   - Current RadialGradient থেকে অন্য Gradient-এ interpolate করে।
+   - Protected override hook; current RadialGradient থেকে অন্য Gradient-এ interpolate করতে ব্যবহৃত হয়।
 
 ================================================================================
 🇧🇩 4.3 RADIALGRADIENT – FOCAL POINT
