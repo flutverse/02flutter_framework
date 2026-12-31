@@ -9,6 +9,7 @@ class RootApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => const CupertinoApp(
         debugShowCheckedModeBanner: false,
+        theme: CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
         home: TabBarDemo(),
       );
 }
@@ -49,7 +50,7 @@ class _TabBarDemoState extends State<TabBarDemo> {
               CupertinoTabBar(
                 currentIndex: _selectedIndex,
                 onTap: (index) => setState(() => _selectedIndex = index),
-                activeColor: CupertinoColors.activeBlue,
+                activeColor: CupertinoColors.systemTeal,
                 inactiveColor: CupertinoColors.systemGrey,
                 items: List.generate(
                   _labels.length,
