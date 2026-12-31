@@ -63,7 +63,7 @@ class SpacerPracticeApp extends StatelessWidget {
 
 📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
    1. flex-এর default value 1।
-   2. flex অবশ্যই positive integer হতে হবে।
+   2. flex > 0 হলে Spacer remaining space নেয়; flex = 0 হলে flexible space নেয় না।
    3. Spacer অবশ্যই Row, Column বা Flex-এর child হতে হবে।
    4. Parent Flex-এর main axis-এ finite available space থাকতে হবে।
    5. Spacer child widget গ্রহণ করে না।
@@ -98,7 +98,7 @@ Spacer({
    - Type: int
    - Default: 1
    - Sibling flex children-এর তুলনায় Spacer কতটুকু remaining space পাবে তা নির্ধারণ করে।
-   - Positive integer হতে হবে।
+   - flex > 0 হলে remaining space নেয়; flex = 0 হলে space allocate হয় না।
 
 📌 Spacer-এর child, width, height, alignment বা fit parameter নেই।
 
