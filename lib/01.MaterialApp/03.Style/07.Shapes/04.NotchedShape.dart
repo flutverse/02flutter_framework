@@ -1,175 +1,253 @@
-// File: 04.NotchedShape.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const NotchedShapePracticeApp());
+
+class NotchedShapePracticeApp extends StatelessWidget {
+  const NotchedShapePracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('04.NotchedShape Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Material(
-          color: Colors.deepPurple.shade100,
-          shape: const StadiumBorder(),
-          clipBehavior: Clip.antiAlias,
-          child: const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 32, vertical: 20),
-            child: Text("Shape"),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('NotchedShape Practice')),
+        body: const Center(
+          child: Text('The BottomAppBar has a notch for the FAB.'),
+        ),
+        floatingActionButton: FloatingActionButton(
+          onPressed: () {},
+          child: const Icon(Icons.add),
+        ),
+        floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+        bottomNavigationBar: BottomAppBar(
+          shape: const CircularNotchedRectangle(),
+          notchMargin: 8,
+          child: const SizedBox(
+            height: 56,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Icon(Icons.home),
+                Icon(Icons.search),
+                SizedBox(width: 48),
+                Icon(Icons.favorite),
+                Icon(Icons.person),
+              ],
+            ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Material)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Material ]
-
-📌 Material-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - ShapeBorder ও material shape দিয়ে custom surface তৈরি করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - উদাহরণে বিষয়টির গুরুত্বপূর্ণ constructor বা rendering option-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-   - visual style, painting, layout এবং accessibility-এর সম্পর্ক ব্যাখ্যা করা হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: NotchedShape)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 NotchedShape ]
-
-📌 NotchedShape-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - NotchedShape কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `shape`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `clipBehavior`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `horizontal`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `vertical`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - NotchedShape-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. Scaffold-এর floatingActionButton একটি FAB তৈরি করে।
+2. FloatingActionButtonLocation.centerDocked FAB-কে BottomAppBar-এর মাঝখানে বসায়।
+3. BottomAppBar.shape একটি NotchedShape গ্রহণ করে।
+4. CircularNotchedRectangle FAB-এর চারপাশে circular notch তৈরি করে।
+5. notchMargin FAB ও notch-এর মাঝে gap নির্ধারণ করে।
+6. BottomAppBar-এর child Row navigation icons দেখায়।
 
 ================================================================================
-🇧🇩 3. NOTCHEDSHAPE – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – NOTCHEDSHAPE
 ================================================================================
 
-NotchedShape:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. color: এই ফাইলে ব্যবহৃত named argument
-  // 6. shape: এই ফাইলে ব্যবহৃত named argument
-  // 7. clipBehavior: এই ফাইলে ব্যবহৃত named argument
-  // 8. padding: এই ফাইলে ব্যবহৃত named argument
-  // 9. horizontal: এই ফাইলে ব্যবহৃত named argument
-  // 10. vertical: এই ফাইলে ব্যবহৃত named argument
-  // 11. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 NotchedShape কী?
+   - একটি abstract class, যা host rectangle-এর outline-এ guest widget-এর জন্য notch তৈরি করে।
+   - এটি ShapeBorder নয়; এটি একটি আলাদা shape-generation API।
+   - BottomAppBar-এর মতো widget notch shape ব্যবহার করতে পারে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Host ও Guest:
+   - host: যে বড় shape-এর মধ্যে notch তৈরি হবে; যেমন BottomAppBar।
+   - guest: যে ছোট shape-এর জন্য notch তৈরি হবে; যেমন FloatingActionButton।
+   - guest null হলে notch তৈরি করার মতো guest shape থাকে না।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – STADIUMBORDER
-================================================================================
+📌 Common implementations:
+   1. CircularNotchedRectangle
+      - Circular guest-এর জন্য circular notch তৈরি করে।
 
-StadiumBorder:
-  // এই ফাইলে শনাক্ত companion/configuration type: StadiumBorder
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+   2. AutomaticNotchedShape
+      - Host ShapeBorder ও guest ShapeBorder থেকে notch geometry তৈরি করে।
+
+📌 শেখার লক্ষ্য:
+   - NotchedShape ও ShapeBorder-এর পার্থক্য বোঝা।
+   - host/guest geometry বোঝা।
+   - BottomAppBar-এর সঙ্গে CircularNotchedRectangle ব্যবহার করা।
+   - Custom NotchedShape তৈরি করার API বোঝা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – NOTCHEDSHAPE
 ================================================================================
 
-📌 A. Basic use
-   - `NotchedShape`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Abstract constructor:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, color` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+const NotchedShape()
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+   - Abstract const constructor।
+   - Subclass-কে const constructor support করতে সক্ষম করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+📌 Abstract method:
 
-📌 G. Important Related Widgets / APIs:
-   - NotchedShape, StadiumBorder, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+Path getOuterPath(Rect host, Rect? guest)
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে NotchedShape-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+1. host → Rect
+   - Host shape-এর rectangular bounds।
+
+2. guest → Rect?
+   - Notch তৈরি করার guest bounds।
+   - null হলে guest/notch অনুপস্থিত।
+
+3. Return → Path
+   - Host-এর outer outline এবং guest-এর notch-সহ Path।
+
+================================================================================
+🇧🇩 4.1 CIRCULARNOTCHEDRECTANGLE – RELATED IMPLEMENTATION
+================================================================================
+
+📌 Constructor:
+
+const CircularNotchedRectangle({
+  double inverted = 0.0,
+})
+
+1. inverted → double
+   - Default 0.0।
+   - Notch-এর orientation invert করার amount।
+   - 0.0 normal notch; 1.0 inverted notch।
+
+📌 Method:
+   - getOuterPath(Rect host, Rect? guest) → Path
+   - Circular guest-এর জন্য host rectangle-এর notch path তৈরি করে।
+
+================================================================================
+🇧🇩 4.2 AUTOMATICNOTCHEDSHAPE – RELATED IMPLEMENTATION
+================================================================================
+
+📌 Constructor:
+
+AutomaticNotchedShape(
+  ShapeBorder host,
+  [ShapeBorder? guest],
+)
+
+1. host → ShapeBorder
+   - Required host outline।
+
+2. guest → ShapeBorder?
+   - Optional guest outline।
+
+📌 Method:
+   - getOuterPath(Rect hostRect, Rect? guestRect) → Path
+   - Host ও guest shape-এর geometry ব্যবহার করে notch path তৈরি করে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. BottomAppBar
+   - shape property-তে NotchedShape ব্যবহার করে।
+
+2. CircularNotchedRectangle
+   - Circular FAB-এর জন্য notch তৈরি করে।
+
+3. AutomaticNotchedShape
+   - ShapeBorder-based host/guest notch তৈরি করে।
+
+4. FloatingActionButton
+   - BottomAppBar-এর notch-এ বসানো যায়।
+
+5. FloatingActionButtonLocation
+   - FAB-এর অবস্থান নির্ধারণ করে।
+
+6. ShapeBorder
+   - Host/guest-এর outline geometry describe করে; NotchedShape-এর সঙ্গে এক নয়।
+
+7. Path
+   - Notched outline-এর geometry ধারণ করে।
+
+8. Rect
+   - Host ও guest bounds describe করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Circular notch
+
+BottomAppBar(
+  shape: const CircularNotchedRectangle(),
+  child: const SizedBox(height: 56),
+);
+
+📌 B. Change notch margin
+
+BottomAppBar(
+  shape: const CircularNotchedRectangle(),
+  notchMargin: 12,
+  child: const SizedBox(height: 56),
+);
+
+📌 C. Inverted notch
+
+const CircularNotchedRectangle(
+  inverted: 1.0,
+);
+
+📌 D. Automatic notch
+
+AutomaticNotchedShape(
+  const RoundedRectangleBorder(
+    borderRadius: BorderRadius.all(Radius.circular(16)),
+  ),
+  const CircleBorder(),
+);
+
+📌 E. Custom NotchedShape
+   - NotchedShape subclass তৈরি করো।
+   - getOuterPath(host, guest) implement করো।
+   - Path দিয়ে host boundary এবং guest notch describe করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- NotchedShape
+- CircularNotchedRectangle
+- AutomaticNotchedShape
+- BottomAppBar
+- FloatingActionButton
+- FloatingActionButtonLocation
+- ShapeBorder
+- RoundedRectangleBorder
+- CircleBorder
+- Path
+- Rect
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and inspect the FAB notch.
+2. Change FloatingActionButtonLocation.
+3. Change BottomAppBar.notchMargin.
+4. Compare CircularNotchedRectangle with no notch.
+5. Test CircularNotchedRectangle.inverted.
+6. Create an AutomaticNotchedShape with RoundedRectangleBorder host and CircleBorder guest.
+7. Read getOuterPath() parameters and return type.
+8. Create a custom NotchedShape subclass.
+9. Use a different guest shape.
+10. Build a custom bottom navigation bar with a centered floating action button.
 
 ================================================================================
 */
