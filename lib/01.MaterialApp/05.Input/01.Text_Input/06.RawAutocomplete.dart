@@ -1,205 +1,373 @@
-// File: 06.RawAutocomplete.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+const List<String> _frameworkOptions = [
+  'Dart',
+  'Flutter',
+  'Material',
+  'Widgets',
+  'Cupertino',
+];
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const RawAutocompletePracticeApp());
+
+class RawAutocompletePracticeApp extends StatelessWidget {
+  const RawAutocompletePracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('06.RawAutocomplete Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: RawAutocompletePracticePage(),
+    );
+  }
+}
+
+class RawAutocompletePracticePage extends StatelessWidget {
+  const RawAutocompletePracticePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('RawAutocomplete Practice')),
+      body: Padding(
+        padding: const EdgeInsets.all(20),
         child: RawAutocomplete<String>(
-          optionsBuilder: (value) => ['Dart', 'Flutter', 'Material', 'Widgets']
-              .where((item) => item.toLowerCase().contains(value.text.toLowerCase())),
+          optionsBuilder: (value) {
+            final query = value.text.trim().toLowerCase();
+
+            if (query.isEmpty) return const Iterable<String>.empty();
+
+            return _frameworkOptions.where(
+              (item) => item.toLowerCase().contains(query),
+            );
+          },
           displayStringForOption: (option) => option,
-          onSelected: (option) {},
-          fieldViewBuilder: (context, controller, focusNode, onFieldSubmitted) =>
-              TextField(
-            controller: controller,
-            focusNode: focusNode,
-            decoration: const InputDecoration(
-              labelText: 'RawAutocomplete',
-              border: OutlineInputBorder(),
-            ),
-          ),
-          optionsViewBuilder: (context, onSelected, options) => Align(
-            alignment: Alignment.topLeft,
-            child: Material(
-              elevation: 4,
-              child: SizedBox(
-                width: 200,
-                child: ListView.builder(
-                  padding: EdgeInsets.zero,
-                  shrinkWrap: true,
-                  itemCount: options.length,
-                  itemBuilder: (context, index) {
-                    final option = options.elementAt(index);
-                    return ListTile(
-                      title: Text(option),
-                      onTap: () => onSelected(option),
-                    );
-                  },
+          fieldViewBuilder: (
+            context,
+            controller,
+            focusNode,
+            onFieldSubmitted,
+          ) {
+            return TextField(
+              controller: controller,
+              focusNode: focusNode,
+              onSubmitted: (_) => onFieldSubmitted(),
+              decoration: const InputDecoration(
+                labelText: 'Framework',
+                border: OutlineInputBorder(),
+              ),
+            );
+          },
+          optionsViewBuilder: (context, onSelected, options) {
+            final highlightedIndex = AutocompleteHighlightedOption.of(context);
+
+            return Align(
+              alignment: Alignment.topLeft,
+              child: Material(
+                elevation: 4,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxHeight: 180),
+                  child: ListView.builder(
+                    padding: EdgeInsets.zero,
+                    shrinkWrap: true,
+                    itemCount: options.length,
+                    itemBuilder: (context, index) {
+                      final option = options.elementAt(index);
+
+                      return ListTile(
+                        selected: index == highlightedIndex,
+                        title: Text(option),
+                        onTap: () => onSelected(option),
+                      );
+                    },
+                  ),
                 ),
               ),
-            ),
-          ),
+            );
+          },
+          onSelected: (option) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text('Selected: $option')),
+            );
+          },
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: RawAutocomplete<String>)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 RawAutocomplete<String> ]
-
-📌 RawAutocomplete<String>-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - low-level autocomplete behavior with custom field/options view।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর গুরুত্বপূর্ণ input, state, validation, callback ও accessibility parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: RawAutocomplete)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 RawAutocomplete ]
-
-📌 RawAutocomplete-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - RawAutocomplete কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `optionsBuilder`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `displayStringForOption`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onSelected`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `fieldViewBuilder`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `controller`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `focusNode`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `decoration`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `labelText`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - RawAutocomplete-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. RawAutocomplete<String> low-level autocomplete state/overlay manage করে।
+2. optionsBuilder current TextEditingValue থেকে suggestions return করে।
+3. fieldViewBuilder controller ও focusNode দিয়ে custom TextField তৈরি করে।
+4. onFieldSubmitted() keyboard action-এ autocomplete submit flow trigger করে।
+5. optionsViewBuilder suggestion overlay UI তৈরি করে।
+6. AutocompleteHighlightedOption.of(context) keyboard-selected option index দেয়।
+7. onSelected selected option callback দেয়।
+8. RawAutocomplete নিজে default field/options Material UI দেয় না; builder provide করতে হয়।
 
 ================================================================================
-🇧🇩 3. RAWAUTOCOMPLETE – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – RAWAUTOCOMPLETE
 ================================================================================
 
-RawAutocomplete:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. optionsBuilder: এই ফাইলে ব্যবহৃত named argument
-  // 6. displayStringForOption: এই ফাইলে ব্যবহৃত named argument
-  // 7. onSelected: এই ফাইলে ব্যবহৃত named argument
-  // 8. fieldViewBuilder: এই ফাইলে ব্যবহৃত named argument
-  // 9. controller: এই ফাইলে ব্যবহৃত named argument
-  // 10. focusNode: এই ফাইলে ব্যবহৃত named argument
-  // 11. decoration: এই ফাইলে ব্যবহৃত named argument
-  // 12. labelText: এই ফাইলে ব্যবহৃত named argument
-  // 13. border: এই ফাইলে ব্যবহৃত named argument
-  // 14. optionsViewBuilder: এই ফাইলে ব্যবহৃত named argument
+📌 RawAutocomplete কী?
+   - Flutter widgets library-এর low-level autocomplete widget।
+   - User text input অনুযায়ী options filter/resolve করে।
+   - এটি StatefulWidget।
+   - Autocomplete<T> Material wrapper-এর underlying implementation।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Important behavior:
+   1. optionsBuilder required।
+   2. optionsViewBuilder required।
+   3. fieldViewBuilder optional; null হলে external field/key/focus/controller setup করতে হয়।
+   4. optionsBuilder current TextEditingValue পায়।
+   5. displayStringForOption selected option-এর field text নির্ধারণ করে।
+   6. textEditingController ও focusNode একসঙ্গে দিতে হয়।
+   7. initialValue ও textEditingController একসঙ্গে non-null দেওয়া যাবে না।
+   8. Field submit callback onFieldSubmitted() দিয়ে trigger করতে হয়।
+   9. optionsViewBuilder নিজে overlay layout/constraints manage করে।
+   10. Custom object options-এর equality/hashCode সঠিক হতে হবে।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – INPUTDECORATION
-================================================================================
-
-InputDecoration:
-  // এই ফাইলে শনাক্ত companion/configuration type: InputDecoration
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - RawAutocomplete low-level API বোঝা।
+   - External field/controller/focus integration করা।
+   - Custom options overlay তৈরি করা।
+   - Autocomplete<T> ও RawAutocomplete<T>-এর পার্থক্য বোঝা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – RAWAUTOCOMPLETE<T>
 ================================================================================
 
-📌 A. Basic use
-   - `RawAutocomplete`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Constructor:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, optionsBuilder` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+RawAutocomplete<T extends Object>({
+  Key? key,
+  required AutocompleteOptionsViewBuilder<T> optionsViewBuilder,
+  required AutocompleteOptionsBuilder<T> optionsBuilder,
+  OptionsViewOpenDirection optionsViewOpenDirection =
+      OptionsViewOpenDirection.down,
+  AutocompleteOptionToString<T> displayStringForOption =
+      defaultStringForOption,
+  AutocompleteFieldViewBuilder? fieldViewBuilder,
+  FocusNode? focusNode,
+  AutocompleteOnSelected<T>? onSelected,
+  TextEditingController? textEditingController,
+  TextEditingValue? initialValue,
+})
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. optionsViewBuilder → AutocompleteOptionsViewBuilder<T>
+   - Required।
+   - Selectable options overlay build করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. optionsBuilder → AutocompleteOptionsBuilder<T>
+   - Required।
+   - Current TextEditingValue থেকে options return করে।
 
-📌 G. Important Related Widgets / APIs:
-   - RawAutocomplete, InputDecoration, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. optionsViewOpenDirection → OptionsViewOpenDirection
+   - Default down।
+   - Options overlay up/down direction।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে RawAutocomplete-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+4. displayStringForOption → AutocompleteOptionToString<T>
+   - Default defaultStringForOption।
+   - Selected option-এর display string।
+
+5. fieldViewBuilder → AutocompleteFieldViewBuilder?
+   - Optional।
+   - Input field build করে।
+   - null হলে external field integration-এর জন্য key, focusNode ও controller দিতে হয়।
+
+6. focusNode → FocusNode?
+   - Field focus control করে।
+   - textEditingController-এর সঙ্গে pair হিসেবে দিতে হয়।
+
+7. onSelected → AutocompleteOnSelected<T>?
+   - Option selected callback।
+
+8. textEditingController → TextEditingController?
+   - Input text control করে।
+   - focusNode থাকলে এটিও দিতে হবে।
+
+9. initialValue → TextEditingValue?
+   - Initial text/selection value।
+   - Controller-এর সঙ্গে একসঙ্গে non-null হতে পারে না।
+
+📌 Constructor assertions:
+   - fieldViewBuilder null হলে key, focusNode ও textEditingController প্রয়োজন।
+   - focusNode এবং textEditingController দুটোই null অথবা দুটোই non-null হতে হবে।
+   - textEditingController ও initialValue একসঙ্গে non-null দেওয়া যাবে না।
+
+================================================================================
+🇧🇩 4.1 RAWAUTOCOMPLETE – STATIC METHOD
+================================================================================
+
+RawAutocomplete.onFieldSubmitted<T>(
+  GlobalKey<State<StatefulWidget>> key,
+) → void
+
+📌 কাজ:
+   - নির্দিষ্ট RawAutocomplete state-এর field submit callback invoke করে।
+   - fieldViewBuilder null হলে external TextField-এর onSubmitted থেকে ব্যবহার করা যায়।
+   - RawAutocomplete widget-এ matching GlobalKey provide করতে হবে।
+
+📌 Example:
+
+final key = GlobalKey();
+
+RawAutocomplete<String>(
+  key: key,
+  fieldViewBuilder: null,
+  focusNode: focusNode,
+  textEditingController: controller,
+  optionsBuilder: optionsBuilder,
+  optionsViewBuilder: optionsViewBuilder,
+);
+
+// External TextField:
+TextField(
+  controller: controller,
+  focusNode: focusNode,
+  onSubmitted: (_) => RawAutocomplete.onFieldSubmitted<String>(key),
+);
+
+================================================================================
+🇧🇩 4.2 RELATED CALLBACK TYPES
+================================================================================
+
+1. AutocompleteOptionsBuilder<T>
+   - FutureOr<Iterable<T>> Function(TextEditingValue textEditingValue)
+
+2. AutocompleteOptionsViewBuilder<T>
+   - Widget Function(
+       BuildContext context,
+       AutocompleteOnSelected<T> onSelected,
+       Iterable<T> options,
+     )
+
+3. AutocompleteFieldViewBuilder
+   - Widget Function(
+       BuildContext context,
+       TextEditingController controller,
+       FocusNode focusNode,
+       VoidCallback onFieldSubmitted,
+     )
+
+4. AutocompleteOptionToString<T>
+   - String Function(T option)
+
+5. AutocompleteOnSelected<T>
+   - void Function(T option)
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Autocomplete<T>
+   - Material-styled higher-level wrapper around RawAutocomplete।
+
+2. AutocompleteHighlightedOption
+   - Keyboard-highlighted option index access করে।
+
+3. TextEditingController
+   - Input text control করে।
+
+4. FocusNode
+   - Input focus control করে।
+
+5. TextEditingValue
+   - Text/selection/composing state।
+
+6. TextField
+   - Custom input field।
+
+7. Overlay
+   - Options floating overlay-তে দেখায়।
+
+8. OptionsViewOpenDirection
+   - Overlay open direction enum।
+
+9. AutocompleteOptionsBuilder<T>
+   - Options source callback।
+
+10. AutocompleteOptionsViewBuilder<T>
+    - Options UI callback।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Use external controller and focus
+
+final controller = TextEditingController();
+final focusNode = FocusNode();
+
+RawAutocomplete<String>(
+  textEditingController: controller,
+  focusNode: focusNode,
+  optionsBuilder: optionsBuilder,
+  optionsViewBuilder: optionsViewBuilder,
+);
+
+📌 B. Use initial value
+
+RawAutocomplete<String>(
+  initialValue: const TextEditingValue(text: 'Fl'),
+  optionsBuilder: optionsBuilder,
+  optionsViewBuilder: optionsViewBuilder,
+);
+
+📌 C. External field without fieldViewBuilder
+   - RawAutocomplete-এ GlobalKey, FocusNode ও TextEditingController provide করো।
+   - External TextField-এ matching controller/focusNode ব্যবহার করো।
+   - onSubmitted-এ RawAutocomplete.onFieldSubmitted<T>(key) call করো।
+
+📌 D. Custom options
+   - Custom model type ব্যবহার করো।
+   - displayStringForOption configure করো।
+   - == ও hashCode implement করো।
+
+📌 E. Async options
+   - optionsBuilder FutureOr<Iterable<T>> return করতে পারে।
+   - Network search-এর জন্য debounce, loading/error state নিজে handle করো।
+
+📌 F. Autocomplete vs RawAutocomplete
+   - Autocomplete: Material default field/options view।
+   - RawAutocomplete: required custom options view; full layout control।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- RawAutocomplete<T>
+- Autocomplete<T>
+- AutocompleteHighlightedOption
+- TextEditingController
+- FocusNode
+- TextEditingValue
+- TextField
+- Overlay
+- OptionsViewOpenDirection
+- AutocompleteOptionsBuilder<T>
+- AutocompleteOptionsViewBuilder<T>
+- AutocompleteFieldViewBuilder
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and search for Flutter.
+2. Remove fieldViewBuilder and use an external TextField.
+3. Add GlobalKey, controller and focusNode.
+4. Trigger RawAutocomplete.onFieldSubmitted().
+5. Create custom options view with keyboard highlight.
+6. Change optionsViewOpenDirection.
+7. Use initialValue instead of controller.
+8. Build autocomplete for a custom model type.
+9. Implement async options with debounce.
+10. Explain why RawAutocomplete requires optionsViewBuilder.
 
 ================================================================================
 */
