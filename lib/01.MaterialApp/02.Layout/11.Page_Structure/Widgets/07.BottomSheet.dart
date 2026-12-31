@@ -1,166 +1,512 @@
-// File: 07.BottomSheet.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const BottomSheetPracticeApp());
+
+class BottomSheetPracticeApp extends StatelessWidget {
+  const BottomSheetPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('07.BottomSheet Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(useMaterial3: true),
+      home: const BottomSheetPracticePage(),
+    );
+  }
+}
+
+class BottomSheetPracticePage extends StatelessWidget {
+  const BottomSheetPracticePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final scaffoldKey = GlobalKey<ScaffoldState>();
+
+    return Scaffold(
+      key: scaffoldKey,
+      appBar: AppBar(title: const Text('BottomSheet Practice')),
       body: Center(
-        child: BottomSheet(
-          onClosing: () {},
-          builder: (context) => const SizedBox(
-            height: 120,
-            child: Center(child: Text("Bottom sheet content")),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ElevatedButton(
+              onPressed: () {
+                scaffoldKey.currentState?.showBottomSheet(
+                  (context) => const _SheetContent(
+                    title: 'Persistent bottom sheet',
+                  ),
+                  showDragHandle: true,
+                  enableDrag: true,
+                );
+              },
+              child: const Text('Show persistent sheet'),
+            ),
+            const SizedBox(height: 12),
+            ElevatedButton(
+              onPressed: () {
+                showModalBottomSheet<void>(
+                  context: context,
+                  isScrollControlled: true,
+                  showDragHandle: true,
+                  builder: (context) => const _SheetContent(
+                    title: 'Modal bottom sheet',
+                  ),
+                );
+              },
+              child: const Text('Show modal sheet'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _SheetContent extends StatelessWidget {
+  const _SheetContent({required this.title});
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: SizedBox(
+        width: double.infinity,
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(title, style: Theme.of(context).textTheme.titleLarge),
+              const SizedBox(height: 16),
+              const Text('Bottom sheet content'),
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('Close'),
+              ),
+            ],
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: BottomSheet)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 BottomSheet ]
-
-📌 BottomSheet-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - persistent bottom sheet surface তৈরি করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর layout, sizing, direction, child এবং callback parameter-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: BottomSheet)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 BottomSheet ]
-
-📌 BottomSheet-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - BottomSheet কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onClosing`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `builder`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - BottomSheet-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. ScaffoldState.showBottomSheet() persistent bottom sheet দেখায়।
+2. showModalBottomSheet() modal route হিসেবে bottom sheet দেখায়।
+3. showDragHandle: true drag handle দেখায়।
+4. enableDrag: true user drag করে persistent sheet dismiss করতে দেয়।
+5. isScrollControlled: true modal sheet-কে scrollable/DraggableScrollableSheet-এর
+   জন্য বেশি height নিতে দেয়।
+6. _SheetContent reusable sheet content তৈরি করে।
+7. Modal sheet-এর Close button Navigator.pop(context) দিয়ে modal route বন্ধ করে।
+8. Persistent sheet drag করে dismiss করা যায়; controller ব্যবহার করলে close() দিয়েও
+   programmatically বন্ধ করা যায়।
 
 ================================================================================
-🇧🇩 3. BOTTOMSHEET – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – BOTTOMSHEET
 ================================================================================
 
-BottomSheet:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. onClosing: এই ফাইলে ব্যবহৃত named argument
-  // 6. builder: এই ফাইলে ব্যবহৃত named argument
-  // 7. height: এই ফাইলে ব্যবহৃত named argument
-  // 8. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 BottomSheet-এর কাজ:
+   - Screen-এর bottom থেকে supplementary content দেখায়।
+   - Persistent ও modal—দুই ধরনের bottom sheet তৈরি করা যায়।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 দুই ধরনের BottomSheet:
+   1. Persistent:
+      - Main page-এর অংশ হিসেবে visible থাকে।
+      - Scaffold.bottomSheet অথবা ScaffoldState.showBottomSheet() ব্যবহার করো।
+      - showBottomSheet() local history entry তৈরি করে; AppBar-এ back button দেখা যেতে পারে।
+
+   2. Modal:
+      - Main content-এর উপর modal route হিসেবে দেখায়।
+      - Background content-এর interaction block করে।
+      - showModalBottomSheet() ব্যবহার করো।
+
+📌 Widget type:
+   - BottomSheet একটি StatefulWidget।
+   - Framework সাধারণত Scaffold/showBottomSheet/showModalBottomSheet-এর মাধ্যমে এটি তৈরি করে।
+   - BottomSheet widget নিজে সরাসরি instantiate করা সাধারণত প্রয়োজন হয় না।
+
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. onClosing required।
+   2. builder required।
+   3. enableDrag default true।
+   4. showDragHandle null হলে theme/default behavior।
+   5. drag handle default size Size(32, 4)।
+   6. enableDrag true বা showDragHandle true হলে animationController প্রয়োজন।
+   7. Scaffold/showModalBottomSheet helper এই controller internally manage করে।
+   8. isScrollControlled true হলে modal sheet scrollable content-এর জন্য বেশি height নিতে পারে।
+   9. DraggableScrollableSheet দিয়ে resizable modal bottom sheet তৈরি করা যায়।
+   10. BottomSheetThemeData দিয়ে app-wide appearance configure করা যায়।
+
+📌 শেখার লক্ষ্য:
+   - Persistent ও modal sheet-এর পার্থক্য বোঝা।
+   - showBottomSheet ও showModalBottomSheet ব্যবহার করা।
+   - Drag handle ও drag behavior configure করা।
+   - PersistentBottomSheetController lifecycle বোঝা।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 4. MAIN API REFERENCE – BOTTOMSHEET
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+BottomSheet({
+  Key? key,
+  AnimationController? animationController,
+  bool enableDrag = true,
+  bool? showDragHandle,
+  Color? dragHandleColor,
+  Size? dragHandleSize,
+  BottomSheetDragStartHandler? onDragStart,
+  BottomSheetDragEndHandler? onDragEnd,
+  Color? backgroundColor,
+  Color? shadowColor,
+  double? elevation,
+  ShapeBorder? shape,
+  Clip? clipBehavior,
+  BoxConstraints? constraints,
+  required VoidCallback onClosing,
+  required WidgetBuilder builder,
+})
+
+📌 Constructor Parameters:
+
+1. key → Key?
+   - Widget identity নির্ধারণ করে।
+
+2. animationController → AnimationController?
+   - Sheet entrance/exit animation control করে।
+   - enableDrag/showDragHandle true হলে non-null controller প্রয়োজন।
+
+3. enableDrag → bool
+   - Default true।
+   - User drag করে sheet dismiss করতে পারবে কি না।
+
+4. showDragHandle → bool?
+   - Drag handle show করবে কি না।
+   - null হলে BottomSheetThemeData/default false।
+
+5. dragHandleColor → Color?
+   - Drag handle color।
+   - null হলে theme বা ColorScheme.onSurfaceVariant।
+
+6. dragHandleSize → Size?
+   - Drag handle size।
+   - null হলে theme বা Size(32, 4)।
+
+7. onDragStart → BottomSheetDragStartHandler?
+   - User drag শুরু করলে callback।
+
+8. onDragEnd → BottomSheetDragEndHandler?
+   - User drag শেষ করলে callback; isClosing জানায় sheet close হচ্ছে কি না।
+
+9. backgroundColor → Color?
+   - Sheet background color।
+
+10. shadowColor → Color?
+    - Sheet shadow color।
+
+11. elevation → double?
+    - Sheet Material elevation; non-negative হতে হবে।
+
+12. shape → ShapeBorder?
+    - Sheet-এর outer shape।
+
+13. clipBehavior → Clip?
+    - Child clipping behavior।
+
+14. constraints → BoxConstraints?
+    - Sheet-এর min/max size constraints।
+    - Material 3-এ constraints null হলে default max width 640 logical pixels হতে পারে।
+
+15. onClosing → VoidCallback
+    - Sheet close শুরু হলে callback।
+
+16. builder → WidgetBuilder
+    - Required।
+    - Sheet content তৈরি করে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 BOTTOMSHEET – STATIC METHOD
 ================================================================================
 
-📌 A. Basic use
-   - `BottomSheet`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+BottomSheet.createAnimationController(
+  TickerProvider vsync, {
+  AnimationStyle? sheetAnimationStyle,
+}) → AnimationController
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, onClosing` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+📌 কাজ:
+   - BottomSheet-এর entrance/exit animation-এর জন্য AnimationController তৈরি করে।
+   - Direct BottomSheet construction-এ controller প্রয়োজন হলে ব্যবহার করা যায়।
+   - সাধারণ application-এ Scaffold/showModalBottomSheet helper controller manage করে।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 4.2 SHOWBOTTOMSHEET – PERSISTENT SHEET
+================================================================================
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+ScaffoldState.showBottomSheet(
+  WidgetBuilder builder, {
+  Color? backgroundColor,
+  double? elevation,
+  ShapeBorder? shape,
+  Clip? clipBehavior,
+  BoxConstraints? constraints,
+  bool? enableDrag,
+  bool? showDragHandle,
+  AnimationController? transitionAnimationController,
+  AnimationStyle? sheetAnimationStyle,
+}) → PersistentBottomSheetController
 
-📌 G. Important Related Widgets / APIs:
-   - BottomSheet, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+📌 Important Parameters:
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে BottomSheet-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+1. builder → WidgetBuilder
+   - Required; persistent sheet content তৈরি করে।
+
+2. enableDrag → bool?
+   - User drag করে dismiss করতে পারবে কি না।
+
+3. showDragHandle → bool?
+   - Drag handle দেখাবে কি না।
+
+4. transitionAnimationController → AnimationController?
+   - Sheet transition animation control করে।
+
+5. sheetAnimationStyle → AnimationStyle?
+   - Entrance/reverse animation duration ও curve style override করে।
+
+📌 PersistentBottomSheetController:
+
+1. close() → void
+   - Persistent sheet close করে।
+
+2. setState(VoidCallback fn) → void
+   - Persistent sheet content rebuild করে।
+
+3. closed → Future<void>
+   - Sheet close হলে complete হয়।
+
+================================================================================
+🇧🇩 4.3 SHOWMODALBOTTOMSHEET – MODAL SHEET
+================================================================================
+
+Future<T?> showModalBottomSheet<T>({
+  required BuildContext context,
+  required WidgetBuilder builder,
+  Color? backgroundColor,
+  String? barrierLabel,
+  double? elevation,
+  ShapeBorder? shape,
+  Clip? clipBehavior,
+  BoxConstraints? constraints,
+  Color? barrierColor,
+  bool isScrollControlled = false,
+  double scrollControlDisabledMaxHeightRatio =
+      _defaultScrollControlDisabledMaxHeightRatio,
+  bool useRootNavigator = false,
+  bool isDismissible = true,
+  bool enableDrag = true,
+  bool? showDragHandle,
+  bool useSafeArea = false,
+  RouteSettings? routeSettings,
+  AnimationController? transitionAnimationController,
+  Offset? anchorPoint,
+  AnimationStyle? sheetAnimationStyle,
+  bool? requestFocus,
+})
+
+📌 Important Parameters:
+
+1. context → BuildContext
+   - Required; Navigator ও Theme locate করে।
+
+2. builder → WidgetBuilder
+   - Required; modal sheet content তৈরি করে।
+
+3. backgroundColor → Color?
+   - Modal sheet background।
+
+4. barrierColor → Color?
+   - Background scrim color।
+
+5. isScrollControlled → bool
+   - Default false।
+   - true হলে scrollable/draggable sheet full available height ব্যবহার করতে পারে।
+
+6. isDismissible → bool
+   - Default true।
+   - Barrier tap করলে modal sheet dismiss হবে কি না।
+
+7. enableDrag → bool
+   - Default true।
+   - Drag করে modal sheet dismiss করা যাবে কি না।
+
+8. showDragHandle → bool?
+   - Drag handle দেখাবে কি না।
+
+9. useSafeArea → bool
+   - Default false।
+   - Top/left/right safe area apply করবে কি না।
+
+10. useRootNavigator → bool
+    - Root Navigator ব্যবহার করবে কি না।
+
+11. sheetAnimationStyle → AnimationStyle?
+    - Modal sheet animation duration override করে।
+
+12. requestFocus → bool?
+    - Sheet route focus request করবে কি না।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Scaffold.bottomSheet
+   - Scaffold-এর সঙ্গে persistent sheet স্থায়ীভাবে attach করে।
+
+2. ScaffoldState.showBottomSheet
+   - Temporary persistent sheet দেখায়।
+
+3. showBottomSheet
+   - Nearest Scaffold-এ persistent sheet দেখায়।
+
+4. showModalBottomSheet
+   - Modal route হিসেবে sheet দেখায়।
+
+5. PersistentBottomSheetController
+   - Persistent sheet close/rebuild control করে।
+
+6. BottomSheetThemeData
+   - Bottom sheet-এর common theme configuration।
+
+7. DraggableScrollableSheet
+   - Drag করে resize করা যায় এমন scrollable sheet content।
+
+8. AnimationStyle
+   - Sheet animation duration/curve configure করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Scaffold.bottomSheet
+
+Scaffold(
+  bottomSheet: Material(
+    elevation: 8,
+    child: SizedBox(
+      height: 120,
+      width: double.infinity,
+      child: Center(child: Text('Persistent scaffold sheet')),
+    ),
+  ),
+);
+
+📌 B. Show persistent bottom sheet
+
+Scaffold.of(context).showBottomSheet(
+  (context) => const SizedBox(
+    height: 180,
+    child: Center(child: Text('Persistent content')),
+  ),
+  showDragHandle: true,
+);
+
+📌 C. Show modal bottom sheet
+
+showModalBottomSheet<void>(
+  context: context,
+  builder: (context) => const SizedBox(
+    height: 200,
+    child: Center(child: Text('Modal content')),
+  ),
+);
+
+📌 D. Scroll-controlled modal sheet
+
+showModalBottomSheet<void>(
+  context: context,
+  isScrollControlled: true,
+  showDragHandle: true,
+  builder: (context) => DraggableScrollableSheet(
+    expand: false,
+    builder: (context, controller) {
+      return ListView.builder(
+        controller: controller,
+        itemCount: 30,
+        itemBuilder: (context, index) => ListTile(
+          title: Text('Item $index'),
+        ),
+      );
+    },
+  ),
+);
+
+📌 E. Custom sheet shape and constraints
+
+showModalBottomSheet<void>(
+  context: context,
+  constraints: const BoxConstraints(maxWidth: 600),
+  shape: const RoundedRectangleBorder(
+    borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+  ),
+  builder: (context) => const _SheetContent(title: 'Custom sheet'),
+);
+
+📌 F. Theme-wide bottom sheet style
+
+ThemeData(
+  bottomSheetTheme: const BottomSheetThemeData(
+    showDragHandle: true,
+    dragHandleSize: Size(40, 4),
+    elevation: 8,
+  ),
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- BottomSheet
+- BottomSheetTheme
+- BottomSheetThemeData
+- BottomSheetDragStartHandler
+- BottomSheetDragEndHandler
+- PersistentBottomSheetController
+- Scaffold
+- ScaffoldState
+- showBottomSheet
+- showModalBottomSheet
+- DraggableScrollableSheet
+- AnimationController
+- AnimationStyle
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Show a persistent sheet using ScaffoldState.showBottomSheet().
+2. Show a modal sheet using showModalBottomSheet().
+3. Compare persistent and modal interaction.
+4. Add a drag handle.
+5. Disable dragging and test dismissal.
+6. Change sheet shape and elevation.
+7. Use PersistentBottomSheetController.close().
+8. Use PersistentBottomSheetController.setState().
+9. Add DraggableScrollableSheet inside a scroll-controlled modal sheet.
+10. Configure BottomSheetThemeData.
+11. Compare Scaffold.bottomSheet and showBottomSheet().
+12. Try AnimationStyle.noAnimation.
 
 ================================================================================
 */
