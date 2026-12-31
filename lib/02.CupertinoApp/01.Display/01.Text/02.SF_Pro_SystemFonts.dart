@@ -1,60 +1,48 @@
 // File: 02.SF_Pro_SystemFonts.dart
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const SystemFontApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class SystemFontApp extends StatelessWidget {
+  const SystemFontApp({super.key});
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
+  Widget build(BuildContext context) => const CupertinoApp(
     debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('SF Pro / System Fonts Practice'),
-        backgroundColor: Colors.indigo,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
+    home: SystemFontPage(),
+  );
+}
+
+class SystemFontPage extends StatelessWidget {
+  const SystemFontPage({super.key});
+
+  @override
+  Widget build(BuildContext context) => CupertinoPageScaffold(
+    navigationBar: const CupertinoNavigationBar(
+      middle: Text('System Fonts'),
+    ),
+    child: SafeArea(
+      child: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-              'SF Pro Text',
-              // 🏷️ style: SF Pro text rendering style
-              // 🔹 Default: ambient DefaultTextStyle
-              // 📋 All Options: [TextStyle বা null]
-              style: const TextStyle(
-                // 🏷️ fontFamily: platform font family
-                // 🔹 Default: inherited font family
-                // 📋 All Options: [String বা null]
-                fontFamily: '.SF Pro Text',
-                // 🏷️ fontSize: অক্ষরের মাপ
-                // 🔹 Default: 14.0
-                // 📋 All Options: [double বা null]
-                fontSize: 26,
+            const Text(
+              'Platform default font',
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
+            ),
+            const SizedBox(height: 16),
+            const Text(
+              'Text with a font-family preference',
+              style: TextStyle(
+                fontFamily: 'Arial',
+                fontFamilyFallback: <String>['Helvetica', 'sans-serif'],
+                fontSize: 20,
               ),
             ),
             const SizedBox(height: 16),
             Text(
-              'System UI fallback',
-              // 🏷️ style: system font stack-এর style
-              // 🔹 Default: ambient DefaultTextStyle
-              // 📋 All Options: [TextStyle বা null]
-              style: const TextStyle(
-                // 🏷️ fontFamily: system family name
-                // 🔹 Default: platform default
-                // 📋 All Options: [String বা null]
-                fontFamily: 'System',
-                // 🏷️ fontFamilyFallback: বিকল্প font-এর তালিকা
-                // 🔹 Default: null
-                // 📋 All Options: [List<String> বা null]
-                fontFamilyFallback: <String>['.SF Pro Text', 'Arial'],
-                // 🏷️ fontSize: অক্ষরের মাপ
-                // 🔹 Default: 14.0
-                // 📋 All Options: [double বা null]
-                fontSize: 20,
-              ),
+              'Cupertino theme typography',
+              style: CupertinoTheme.of(context).textTheme.textStyle,
             ),
           ],
         ),
@@ -65,148 +53,167 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 আর্কিটেকচারাল সামারি (Learning Widget: SF Pro/System Fonts)
-================================================================================
-📌 উইজেট ট্রি:
-   MaterialApp ➔ Scaffold ➔ AppBar ➔ Center ➔ Column ➔ Text
-
-📌 মূল উদ্দেশ্য:
-   iOS-এর .SF Pro Text family এবং System family দেখানো। নির্দিষ্ট font না
-   পেলে fontFamilyFallback platform-সমর্থিত বিকল্প ব্যবহার করে।
-
-📌 প্যারামিটার ম্যাপিং:
-   TextStyle-এর fontFamily, fontFamilyFallback ও fontSize অক্ষরের family,
-   fallback এবং visual scale নিয়ন্ত্রণ করে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: SF Pro SystemFonts)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   CupertinoApp ➔ CupertinoPageScaffold ➔ ... ➔ [ 🎯 SF Pro SystemFonts ]
-
-📌 SF Pro SystemFonts-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - SF Pro SystemFonts কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `mainAxisSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Default`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Options`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `fontFamily`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `fontSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `fontFamilyFallback`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - SF Pro SystemFonts-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+এই উদাহরণে তিনভাবে লেখা দেখানো হয়েছে:
+1. TextStyle-এর fontFamily না দিলে platform-এর default font ব্যবহৃত হয়।
+2. fontFamily ও fontFamilyFallback দিয়ে font preference এবং fallback দেওয়া হয়।
+3. CupertinoTheme থেকে textStyle নিয়ে theme typography ব্যবহার করা হয়।
 
 ================================================================================
-🇧🇩 3. SF PRO SYSTEMFONTS – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-SF Pro SystemFonts:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. mainAxisSize: এই ফাইলে ব্যবহৃত named argument
-  // 6. style: এই ফাইলে ব্যবহৃত named argument
-  // 7. Default: এই ফাইলে ব্যবহৃত named argument
-  // 8. Options: এই ফাইলে ব্যবহৃত named argument
-  // 9. fontFamily: এই ফাইলে ব্যবহৃত named argument
-  // 10. fontSize: এই ফাইলে ব্যবহৃত named argument
-  // 11. height: এই ফাইলে ব্যবহৃত named argument
-  // 12. fontFamilyFallback: এই ফাইলে ব্যবহৃত named argument
-  // 13. Widget: এই ফাইলে ব্যবহৃত named argument
+1. CupertinoApp:
+   - Cupertino application-এর root widget।
+   - iOS-style theme ও navigation environment সরবরাহ করে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+2. Text:
+   - text প্রদর্শন করে।
+   - style property দিয়ে TextStyle গ্রহণ করে।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – DEFAULTTEXTSTYLE
-================================================================================
+3. TextStyle.fontFamily:
+   - নির্দিষ্ট font family-এর নামের preference দেয়।
+   - font family target platform-এ উপলভ্য না হলে সেটি নির্ভরযোগ্যভাবে render
+     হবে—এমন নিশ্চয়তা নেই।
 
-DefaultTextStyle:
-  // এই ফাইলে শনাক্ত companion/configuration type: DefaultTextStyle
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+4. TextStyle.fontFamilyFallback:
+   - preferred family পাওয়া না গেলে চেষ্টা করার জন্য অতিরিক্ত family-এর list।
+   - প্রতিটি platform-এ একই font installed থাকবে এমন নিশ্চয়তা নেই।
+
+5. CupertinoTheme.of(context):
+   - বর্তমান Cupertino theme থেকে textTheme পাওয়া যায়।
+   - textTheme.textStyle সাধারণ Cupertino text-এর style সরবরাহ করে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 3. LEARNING TOPIC – SF PRO AND PLATFORM SYSTEM FONTS
 ================================================================================
 
-📌 A. Basic use
-   - `SF Pro SystemFonts`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 SF Pro কী?
+SF Pro হলো Apple-এর San Francisco typeface family। Apple platform-এ system
+font ব্যবহার করলে OS typography ও rendering-এর উপযুক্ত default নির্বাচন করে।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, mainAxisSize` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+📌 Flutter-এ system font:
+- TextStyle-এ fontFamily না দিলে Flutter target platform-এর default font
+  ব্যবহার করে।
+- Cupertino UI-তে iOS-এর platform typography স্বাভাবিকভাবে পাওয়া যায়।
+- Android, Windows, macOS, Linux ও web-এ font availability আলাদা হতে পারে।
+- 'System', '.SF Pro Text' বা অন্য কোনো internal family name সব platform-এ
+  portable বা public API হিসেবে ধরে নেওয়া যাবে না।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+📌 নির্দিষ্ট font ব্যবহার:
+- নির্দিষ্ট font project-এর সঙ্গে নিশ্চিতভাবে সরবরাহ করতে চাইলে font file
+  assets/fonts/ এ রাখুন এবং pubspec.yaml-এর fonts section-এ declare করুন।
+- fontFamilyFallback কেবল fallback preference; এটি font file bundle করে না।
+- Font licensing ও redistribution permission যাচাই করুন।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+📌 গুরুত্বপূর্ণ পার্থক্য:
+- System font: OS/platform সরবরাহ করে।
+- Bundled custom font: application-এর asset হিসেবে সরবরাহ করা হয়।
+- fontFamilyFallback: font lookup-এর বিকল্প family list।
+- CupertinoTextThemeData: Cupertino widget-গুলোর typography style collection।
 
-📌 G. Important Related Widgets / APIs:
-   - SF Pro SystemFonts, DefaultTextStyle, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+================================================================================
+🇧🇩 4. MAIN API REFERENCE – TEXTSTYLE FONT PROPERTIES
+================================================================================
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে SF Pro SystemFonts-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+TextStyle({
+  String? fontFamily,
+  List<String>? fontFamilyFallback,
+  double? fontSize,
+  FontWeight? fontWeight,
+  FontStyle? fontStyle,
+  Color? color,
+  double? height,
+  double? letterSpacing,
+  double? wordSpacing,
+  TextDecoration? decoration,
+})
+
+প্রধান properties:
+- fontFamily: preferred font family-এর নাম।
+- fontFamilyFallback: বিকল্প font family-এর list।
+- fontSize: logical pixel-এ font size।
+- fontWeight: font-এর weight, যেমন FontWeight.w400 বা FontWeight.w600।
+- fontStyle: normal অথবা italic।
+- color: text color।
+- height: font size-এর তুলনায় line height multiplier।
+- letterSpacing: অক্ষরের মধ্যবর্তী অতিরিক্ত spacing।
+- wordSpacing: শব্দের মধ্যবর্তী অতিরিক্ত spacing।
+- decoration: underline, overline বা line-through decoration।
+
+নোট:
+উপরের constructor অংশটি শেখার সুবিধার্থে নির্বাচিত parameter-এর তালিকা;
+এটি সম্পূর্ণ constructor signature নয়।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Text
+   - style: TextStyle গ্রহণ করে।
+   - data: প্রদর্শনের String।
+
+2. DefaultTextStyle
+   - style: descendant Text widget-এর inherited default style।
+   - Text-এর নিজস্ব style দিলে local style প্রাধান্য পায়।
+
+3. CupertinoTextThemeData
+   - textStyle: সাধারণ Cupertino text-এর style।
+   - navTitleTextStyle: navigation title-এর style।
+
+4. CupertinoTheme
+   - CupertinoTheme.of(context): বর্তমান Cupertino theme ফেরত দেয়।
+
+5. pubspec.yaml font declaration
+   - fonts: custom font family declare করার section।
+   - family: TextStyle.fontFamily-তে ব্যবহৃত family name।
+   - fonts: font asset path ও optional weight/style metadata।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+A. fontFamily বাদ দিয়ে Android ও iOS-এ default font-এর পার্থক্য দেখুন।
+
+B. fontFamilyFallback-এর family order পরিবর্তন করে পরীক্ষা করুন।
+
+C. নিজের licensed font file assets/fonts/ এ যোগ করে pubspec.yaml-এ declare
+   করুন; তারপর সেই family TextStyle.fontFamily-তে ব্যবহার করুন।
+
+D. বড় fontSize, বিভিন্ন FontWeight এবং line height দিয়ে readability পরীক্ষা করুন।
+
+E. একই font configuration Android, iOS, Windows ও web-এ পরীক্ষা করে
+   platform availability নথিবদ্ধ করুন।
+
+F. শুধু fontFamilyFallback সেট করলে font asset bundle হয় না—এটি আলাদা করে
+   পরীক্ষা করে বুঝুন।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Text: text render করে।
+- TextStyle: text-এর visual style নির্ধারণ করে।
+- DefaultTextStyle: descendant text-এর inherited default style।
+- CupertinoApp: Cupertino application root।
+- CupertinoTheme: Cupertino theme সরবরাহ করে।
+- CupertinoTextThemeData: Cupertino typography-এর style collection।
+- FontWeight: font-এর weight নির্ধারণ করে।
+- FontStyle: normal বা italic style নির্ধারণ করে।
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. fontFamily বাদ দিয়ে platform default font পর্যবেক্ষণ করুন।
+2. fontFamilyFallback-এর order পরিবর্তন করুন।
+3. একটি custom font asset declare করে Text widget-এ ব্যবহার করুন।
+4. fontSize, fontWeight ও height পরিবর্তন করে readability তুলনা করুন।
+5. Android ও iOS-এ একই example run করে font rendering তুলনা করুন।
+6. CupertinoTextThemeData.textStyle ব্যবহার করে theme typography প্রয়োগ করুন।
+7. আপনার custom font-এর license ও redistribution permission যাচাই করুন।
 
 ================================================================================
 */
