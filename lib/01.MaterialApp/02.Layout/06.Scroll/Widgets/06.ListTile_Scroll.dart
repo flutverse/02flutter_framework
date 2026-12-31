@@ -150,7 +150,7 @@ ListTile({
   double? minTileHeight,
   ListTileTitleAlignment? titleAlignment,
   bool internalAddSemanticForOnTap = true,
-  MaterialStatesController? statesController,
+  WidgetStatesController? statesController,
 })
 
 📌 Constructor Parameters:
@@ -271,8 +271,10 @@ ListTile({
     - Default true।
     - onTap থাকলে semantics-এ button role যোগ করার behavior নিয়ন্ত্রণ করে।
 
-38. statesController → MaterialStatesController?
+38. statesController → WidgetStatesController?
     - WidgetStates/interactive state externally control করতে ব্যবহৃত হয়।
+    - পুরোনো MaterialStatesController একই type-এর deprecated alias; নতুন code-এ
+      WidgetStatesController ব্যবহার করো।
 
 ================================================================================
 🇧🇩 4.1 LISTTILETITLEALIGNMENT – ENUM VALUES
@@ -429,7 +431,8 @@ ListView.builder(
 - ListTileThemeData
 - ListTileTitleAlignment
 - ListTileStyle
-- MaterialStatesController
+- WidgetStatesController
+- MaterialStatesController (deprecated alias)
 - VisualDensity
 - CircleAvatar
 - ListView
