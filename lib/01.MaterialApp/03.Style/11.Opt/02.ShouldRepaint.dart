@@ -28,12 +28,12 @@ class ShouldRepaintPage extends StatefulWidget {
 }
 
 class _ShouldRepaintPageState extends State<ShouldRepaintPage> {
-  Color _color = Colors.deepPurple;
+  Color _color = Colors.teal;
   double _radius = 40;
 
   void _changePainter() {
     setState(() {
-      _color = _color == Colors.deepPurple ? Colors.teal : Colors.deepPurple;
+      _color = _color == Colors.teal ? Colors.teal : Colors.teal;
       _radius = _radius == 40 ? 60 : 40;
     });
   }
