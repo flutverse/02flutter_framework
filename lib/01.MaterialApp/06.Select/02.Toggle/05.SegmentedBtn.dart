@@ -5,7 +5,8 @@ void main() => runApp(const SegmentedBtnApp());
 class SegmentedBtnApp extends StatelessWidget {
   const SegmentedBtnApp({super.key});
   @override
-  Widget build(BuildContext context) => const MaterialApp(
+  Widget build(BuildContext context) => MaterialApp(
+    theme: ThemeData(colorSchemeSeed: Colors.teal),
     debugShowCheckedModeBanner: false, home: SegmentedBtnPage());
 }
 class SegmentedBtnPage extends StatefulWidget {
