@@ -37,7 +37,7 @@ class _ComplexStaticPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.deepPurple
+      ..color = Colors.teal
       ..style = PaintingStyle.stroke
       ..strokeWidth = 3;
 
