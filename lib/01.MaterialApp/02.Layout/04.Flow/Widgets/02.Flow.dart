@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 /*
@@ -39,6 +41,11 @@ class FlowPracticeApp extends StatelessWidget {
 
 class SimpleFlowDelegate extends FlowDelegate {
   const SimpleFlowDelegate();
+
+  @override
+  BoxConstraints getConstraintsForChild(int i, BoxConstraints constraints) {
+    return constraints.loosen();
+  }
 
   @override
   void paintChildren(FlowPaintingContext context) {
@@ -101,7 +108,9 @@ class SimpleFlowDelegate extends FlowDelegate {
    2. clipBehavior default Clip.hardEdge।
    3. Flow-এর size bounded constraints-এর উপর নির্ভর করে।
    4. Flow নিজে automatic row/column wrapping করে না।
-   5. AnimationController বা অন্য Listenable-কে FlowDelegate-এর repaint parameter
+   5. Flow constructor children-কে RepaintBoundary দিয়ে wrap করে; Flow.unwrapped
+      এই wrapper দেয় না।
+   6. AnimationController বা অন্য Listenable-কে FlowDelegate-এর repaint parameter
       দিলে animation frame-এ widget rebuild ছাড়াই repaint trigger করা যায়।
    6. Complex custom layout-এর জন্য Flow ব্যবহার করো; সাধারণ layout-এর জন্য Row,
       Column, Wrap বা CustomMultiChildLayout সহজ হতে পারে।
@@ -162,7 +171,7 @@ Flow.unwrapped({
 🇧🇩 4.1 FLOWDELEGATE – CONSTRUCTOR AND METHODS
 ================================================================================
 
-FlowDelegate({Listenable? repaint})
+const FlowDelegate({Listenable? repaint})
 
 📌 Constructor Parameter:
 
@@ -192,7 +201,7 @@ FlowDelegate({Listenable? repaint})
 
 5. shouldRepaint(covariant FlowDelegate oldDelegate) → bool
    - নতুন delegate-এর paint output বদলেছে কি না জানায়।
-   - Custom delegate-এ override করতে হয়।
+   - Abstract method; custom delegate-এ অবশ্যই override করতে হয়।
 
 ================================================================================
 🇧🇩 4.2 FLOWPAINTINGCONTEXT – PROPERTIES AND METHODS
@@ -218,6 +227,7 @@ FlowDelegate({Listenable? repaint})
      }
    ) → void
    - Child-কে optional transform ও opacity দিয়ে paint করে।
+   - transform না দিলে identity transform ব্যবহার হয়।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
