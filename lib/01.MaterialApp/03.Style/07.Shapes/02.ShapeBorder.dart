@@ -1,176 +1,311 @@
-// File: 02.ShapeBorder.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const ShapeBorderPracticeApp());
+
+class ShapeBorderPracticeApp extends StatelessWidget {
+  const ShapeBorderPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('02.ShapeBorder Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Container(
-          width: 240,
-          height: 140,
-          decoration: BoxDecoration(
-            color: Colors.deepPurple.shade50,
-            border: Border.all(color: Colors.deepPurple, width: 3),
-            borderRadius: BorderRadius.circular(24),
+  Widget build(BuildContext context) {
+    final ShapeBorder roundedShape = RoundedRectangleBorder(
+      side: const BorderSide(color: Colors.deepPurple, width: 3),
+      borderRadius: BorderRadius.circular(24),
+    );
+
+    final ShapeBorder circleShape = const CircleBorder(
+      side: BorderSide(color: Colors.teal, width: 3),
+    );
+
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('ShapeBorder Practice')),
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              DecoratedBox(
+                decoration: ShapeDecoration(
+                  color: Colors.deepPurple.shade50,
+                  shape: roundedShape,
+                ),
+                child: const SizedBox(
+                  width: 240,
+                  height: 120,
+                  child: Center(child: Text('Rounded shape')),
+                ),
+              ),
+              const SizedBox(height: 24),
+              DecoratedBox(
+                decoration: ShapeDecoration(
+                  color: Colors.teal.shade50,
+                  shape: circleShape,
+                ),
+                child: const SizedBox(
+                  width: 140,
+                  height: 140,
+                  child: Center(child: Text('Circle')),
+                ),
+              ),
+            ],
           ),
-          child: const Center(child: Text("Border")),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Container)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Container ]
-
-📌 Container-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - Border, BorderSide, radius এবং ShapeBorder দিয়ে outline তৈরি করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - উদাহরণে বিষয়টির গুরুত্বপূর্ণ constructor বা rendering option-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-   - visual style, painting, layout এবং accessibility-এর সম্পর্ক ব্যাখ্যা করা হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: ShapeBorder)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 ShapeBorder ]
-
-📌 ShapeBorder-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - ShapeBorder কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `decoration`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `border`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `borderRadius`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - ShapeBorder-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. ShapeBorder একটি abstract base class; সরাসরি instantiate করা যায় না।
+2. RoundedRectangleBorder ও CircleBorder হলো concrete ShapeBorder implementations।
+3. ShapeBorder variable-এ যেকোনো compatible shape রাখা যায়।
+4. ShapeDecoration.shape একটি ShapeBorder গ্রহণ করে।
+5. ShapeBorder shape-এর outer/inner path, painting ও interpolation behavior নির্ধারণ করে।
+6. ShapeBorder নিজে Widget নয়; DecoratedBox/ShapeDecoration/Material-এর মাধ্যমে render হয়।
 
 ================================================================================
-🇧🇩 3. SHAPEBORDER – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – SHAPEBORDER
 ================================================================================
 
-ShapeBorder:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. width: এই ফাইলে ব্যবহৃত named argument
-  // 6. height: এই ফাইলে ব্যবহৃত named argument
-  // 7. decoration: এই ফাইলে ব্যবহৃত named argument
-  // 8. color: এই ফাইলে ব্যবহৃত named argument
-  // 9. border: এই ফাইলে ব্যবহৃত named argument
-  // 10. borderRadius: এই ফাইলে ব্যবহৃত named argument
-  // 11. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 ShapeBorder কী?
+   - Flutter painting library-এর abstract class, যা shape outline describe ও paint করে।
+   - এটি shape geometry, border thickness, clipping paths ও interpolation-এর common API দেয়।
+   - Concrete subclasses নিজেদের geometry implement করে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Common implementations:
+   - RoundedRectangleBorder
+   - BeveledRectangleBorder
+   - ContinuousRectangleBorder
+   - CircleBorder
+   - StadiumBorder
+   - OvalBorder
+   - RoundedSuperellipseBorder
+
+📌 ShapeBorder বনাম BoxBorder:
+   - ShapeBorder general shape outline-এর base class।
+   - BoxBorder box edge-এর চার side নিয়ে কাজ করে; Border/BorderDirectional implement করে।
+   - Border হলো ShapeBorder-এর subclass এবং BoxBorder implement করে।
+
+📌 কোথায় ব্যবহার হয়?
+   - ShapeDecoration.shape
+   - Material.shape
+   - ButtonStyle.shape
+   - Dialog/other Material surfaces-এর shape configuration।
+
+📌 শেখার লক্ষ্য:
+   - Abstract ShapeBorder API বোঝা।
+   - Concrete shape classes শনাক্ত করা।
+   - Outer/inner path ও paint methods-এর কাজ বোঝা।
+   - ShapeBorder.lerp() দিয়ে shape transition করা।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – SHAPEBORDER
+🇧🇩 4. MAIN API REFERENCE – SHAPEBORDER
 ================================================================================
 
-ShapeBorder:
-  // এই ফাইলে শনাক্ত companion/configuration type: ShapeBorder
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 Abstract constructor:
+
+const ShapeBorder()
+
+   - Abstract const constructor।
+   - Subclass-কে const constructor support করতে সক্ষম করে।
+
+📌 Properties:
+
+1. dimensions → EdgeInsetsGeometry
+   - Border width-এর জন্য প্রয়োজনীয় inset।
+   - Border paint-এর গুরুত্বপূর্ণ অংশ ঢেকে না ফেলতে content inset নির্ধারণে ব্যবহার হয়।
+
+2. preferPaintInterior → bool
+   - ShapeBorder নিজস্ব paintInterior implementation সরবরাহ করে কি না জানায়।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 SHAPEBORDER – ABSTRACT METHODS
 ================================================================================
 
-📌 A. Basic use
-   - `ShapeBorder`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. getInnerPath(
+     Rect rect, {
+       TextDirection? textDirection,
+     }
+   ) → Path
+   - Shape-এর inner edge describe করা Path তৈরি করে।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, width` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+2. getOuterPath(
+     Rect rect, {
+       TextDirection? textDirection,
+     }
+   ) → Path
+   - Shape-এর outer edge describe করা Path তৈরি করে।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+3. paint(
+     Canvas canvas,
+     Rect rect, {
+       TextDirection? textDirection,
+     }
+   ) → void
+   - Canvas-এ border outline paint করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+4. paintInterior(
+     Canvas canvas,
+     Rect rect,
+     Paint paint, {
+       TextDirection? textDirection,
+     }
+   ) → void
+   - Shape-এর interior paint করে।
+   - preferPaintInterior true হলে custom interior paint support থাকে।
 
-📌 G. Important Related Widgets / APIs:
-   - ShapeBorder, ShapeBorder, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+📌 textDirection:
+   - BorderRadiusDirectional-এর মতো logical direction-dependent geometry resolve করতে লাগে।
+   - Shape direction-independent হলে null থাকতে পারে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে ShapeBorder-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+================================================================================
+🇧🇩 4.2 SHAPEBORDER – METHODS
+================================================================================
+
+1. add(ShapeBorder other, {bool reversed = false}) → ShapeBorder?
+   - দুইটি border amalgamate করে নতুন ShapeBorder তৈরি করার চেষ্টা করে।
+   - Support না করলে null ফেরত দিতে পারে।
+
+2. scale(double t) → ShapeBorder
+   - Border-এর dimensions/visual values scale করে।
+
+3. lerpFrom(ShapeBorder? a, double t) → ShapeBorder?
+   - অন্য ShapeBorder থেকে current shape-এ interpolate করে।
+
+4. lerpTo(ShapeBorder? b, double t) → ShapeBorder?
+   - Current shape থেকে অন্য ShapeBorder-এ interpolate করে।
+
+5. ShapeBorder.lerp(ShapeBorder? a, ShapeBorder? b, double t) → ShapeBorder?
+   - দুইটি ShapeBorder-এর মধ্যে interpolation করে।
+   - Subclass-এর lerpFrom/lerpTo implementation ব্যবহার করে।
+
+6. operator +(ShapeBorder other) → ShapeBorder
+   - দুইটি shape border combine করার চেষ্টা করে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. OutlinedBorder
+   - BorderSide-based outlined shape-এর abstract subclass।
+
+2. BoxBorder
+   - Rectangular box border-এর abstract class।
+
+3. Border
+   - Four-sided box border; ShapeBorder ও BoxBorder API implement করে।
+
+4. RoundedRectangleBorder
+   - Rounded corner-সহ rectangle outline।
+
+5. CircleBorder
+   - Circle/oval outline।
+
+6. StadiumBorder
+   - Capsule outline।
+
+7. ShapeDecoration
+   - ShapeBorder-কে Decoration হিসেবে render করে।
+
+8. Material
+   - Material surface-এর shape configure করে।
+
+9. NotchedShape
+   - Notch-সহ custom shape outline describe করে; এটি ShapeBorder-এর subclass নয়।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Use a ShapeBorder variable
+
+ShapeBorder shape = const StadiumBorder();
+
+📌 B. Use in ShapeDecoration
+
+ShapeDecoration(
+  color: Colors.teal.shade100,
+  shape: const CircleBorder(),
+);
+
+📌 C. Use in Material
+
+Material(
+  shape: const RoundedRectangleBorder(
+    borderRadius: BorderRadius.all(Radius.circular(20)),
+  ),
+  child: const Padding(
+    padding: EdgeInsets.all(20),
+    child: Text('Material shape'),
+  ),
+);
+
+📌 D. Read dimensions
+
+final EdgeInsetsGeometry insets =
+    const RoundedRectangleBorder(
+      side: BorderSide(width: 3),
+    ).dimensions;
+
+📌 E. Interpolate shapes
+
+final ShapeBorder? middle = ShapeBorder.lerp(
+  const CircleBorder(),
+  const RoundedRectangleBorder(
+    borderRadius: BorderRadius.all(Radius.circular(24)),
+  ),
+  0.5,
+);
+
+📌 F. Inspect paths
+   - getOuterPath() ও getInnerPath() দিয়ে custom clip/border geometry বুঝে নাও।
+   - Path নিজে paint করতে CustomPainter ব্যবহার করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- ShapeBorder
+- OutlinedBorder
+- BoxBorder
+- Border
+- BorderDirectional
+- BorderSide
+- RoundedRectangleBorder
+- BeveledRectangleBorder
+- ContinuousRectangleBorder
+- CircleBorder
+- StadiumBorder
+- OvalBorder
+- RoundedSuperellipseBorder
+- ShapeDecoration
+- Material
+- NotchedShape
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a ShapeBorder variable holding RoundedRectangleBorder.
+2. Replace it with CircleBorder and StadiumBorder.
+3. Use the shape in ShapeDecoration.
+4. Use the shape in Material.shape.
+5. Read dimensions from a bordered shape.
+6. Compare getInnerPath() and getOuterPath().
+7. Use ShapeBorder.lerp() to animate between two shapes.
+8. Compare ShapeBorder and BoxBorder.
+9. Inspect OutlinedBorder and its subclasses.
+10. Build a card whose shape transitions between rounded rectangle and circle.
 
 ================================================================================
 */
