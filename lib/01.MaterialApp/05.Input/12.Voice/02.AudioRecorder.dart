@@ -1,185 +1,533 @@
-// File: 02.AudioRecorder.dart
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:record/record.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const AudioRecorderPracticeApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class AudioRecorderPracticeApp extends StatelessWidget {
+  const AudioRecorderPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('02.AudioRecorder Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Card(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: AudioRecorderPracticePage(),
+    );
+  }
+}
+
+class AudioRecorderPracticePage extends StatefulWidget {
+  const AudioRecorderPracticePage({super.key});
+
+  @override
+  State<AudioRecorderPracticePage> createState() =>
+      _AudioRecorderPracticePageState();
+}
+
+class _AudioRecorderPracticePageState extends State<AudioRecorderPracticePage> {
+  final AudioRecorder _recorder = AudioRecorder();
+
+  StreamSubscription<Amplitude>? _amplitudeSubscription;
+
+  bool _isRecording = false;
+  bool _isPaused = false;
+  String? _recordingPath;
+  String? _errorMessage;
+  double? _amplitude;
+
+  Future<void> _startRecording() async {
+    setState(() => _errorMessage = null);
+
+    try {
+      if (!await _recorder.hasPermission()) {
+        throw Exception('Microphone permission was not granted');
+      }
+
+      final path = kIsWeb
+          ? ''
+          : '${(await getTemporaryDirectory()).path}/voice-recording.m4a';
+
+      await _recorder.start(
+        const RecordConfig(
+          encoder: AudioEncoder.aacLc,
+          bitRate: 128000,
+          sampleRate: 44100,
+          numChannels: 1,
+        ),
+        path: path,
+      );
+
+      await _amplitudeSubscription?.cancel();
+      _amplitudeSubscription = _recorder
+          .onAmplitudeChanged(const Duration(milliseconds: 200))
+          .listen((amplitude) {
+        if (!mounted) return;
+        setState(() => _amplitude = amplitude.current);
+      });
+
+      if (!mounted) return;
+
+      setState(() {
+        _isRecording = true;
+        _isPaused = false;
+      });
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _errorMessage = error.toString());
+    }
+  }
+
+  Future<void> _pauseRecording() async {
+    try {
+      await _recorder.pause();
+      if (!mounted) return;
+      setState(() => _isPaused = true);
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _errorMessage = error.toString());
+    }
+  }
+
+  Future<void> _resumeRecording() async {
+    try {
+      await _recorder.resume();
+      if (!mounted) return;
+      setState(() => _isPaused = false);
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _errorMessage = error.toString());
+    }
+  }
+
+  Future<void> _stopRecording() async {
+    try {
+      final path = await _recorder.stop();
+      await _amplitudeSubscription?.cancel();
+
+      if (!mounted) return;
+
+      setState(() {
+        _recordingPath = path;
+        _isRecording = false;
+        _isPaused = false;
+      });
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _errorMessage = error.toString());
+    }
+  }
+
+  @override
+  void dispose() {
+    _amplitudeSubscription?.cancel();
+    _recorder.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('AudioRecorder Practice')),
+      body: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              _isRecording
+                  ? (_isPaused ? 'Recording paused' : 'Recording...')
+                  : 'Recorder stopped',
+            ),
+            const SizedBox(height: 12),
+            if (_amplitude != null)
+              Text('Amplitude: ${_amplitude!.toStringAsFixed(1)} dB'),
+            const SizedBox(height: 16),
+            Wrap(
+              spacing: 8,
               children: [
-                const Icon(Icons.extension, size: 64, color: Colors.deepPurple),
-                const SizedBox(height: 12),
-                Text('02.AudioRecorder', textAlign: TextAlign.center),
-                const SizedBox(height: 12),
+                FilledButton(
+                  onPressed: _isRecording ? null : _startRecording,
+                  child: const Text('Start'),
+                ),
                 OutlinedButton(
-                  onPressed: () {},
-                  child: const Text('Plugin integration point'),
+                  onPressed: !_isRecording || _isPaused
+                      ? null
+                      : _pauseRecording,
+                  child: const Text('Pause'),
+                ),
+                OutlinedButton(
+                  onPressed: !_isRecording || !_isPaused
+                      ? null
+                      : _resumeRecording,
+                  child: const Text('Resume'),
+                ),
+                TextButton(
+                  onPressed: _isRecording ? _stopRecording : null,
+                  child: const Text('Stop'),
                 ),
               ],
             ),
-          ),
+            if (_recordingPath != null) ...[
+              const SizedBox(height: 16),
+              SelectableText('Recording path/result: $_recordingPath'),
+            ],
+            if (_errorMessage != null) ...[
+              const SizedBox(height: 12),
+              Text(
+                _errorMessage!,
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+            ],
+          ],
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Card)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Card ]
-
-📌 Card-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - বর্তমান pubspec dependency না বদলে plugin integration-এর UI ও architectural boundary দেখানো।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর গুরুত্বপূর্ণ input, state, validation, callback ও accessibility parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: AudioRecorder)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 AudioRecorder ]
-
-📌 AudioRecorder-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - AudioRecorder কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `mainAxisSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `size`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `textAlign`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onPressed`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - AudioRecorder-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. AudioRecorder instance audio capture manage করে।
+2. hasPermission() microphone permission check/request করে।
+3. RecordConfig encoder/bitrate/sample rate/channel configure করে।
+4. start(config, path) recording শুরু করে।
+5. onAmplitudeChanged() microphone sound level stream দেয়।
+6. pause()/resume() recording pause/resume করে।
+7. stop() recording stop করে output path return করে।
+8. StreamSubscription cancel করলে amplitude listener বন্ধ হয়।
+9. dispose() recorder native resources release করে।
+10. kIsWeb check করে Web-এ path_provider/dart:io path ব্যবহার এড়ানো হয়েছে।
 
 ================================================================================
-🇧🇩 3. AUDIORECORDER – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – AUDIO RECORDER
 ================================================================================
 
-AudioRecorder:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. padding: এই ফাইলে ব্যবহৃত named argument
-  // 6. mainAxisSize: এই ফাইলে ব্যবহৃত named argument
-  // 7. size: এই ফাইলে ব্যবহৃত named argument
-  // 8. color: এই ফাইলে ব্যবহৃত named argument
-  // 9. height: এই ফাইলে ব্যবহৃত named argument
-  // 10. textAlign: এই ফাইলে ব্যবহৃত named argument
-  // 11. onPressed: এই ফাইলে ব্যবহৃত named argument
-  // 12. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 AudioRecorder কী?
+   - record external Flutter package-এর AudioRecorder class।
+   - Microphone input capture করে audio file অথবা audio stream তৈরি করে।
+   - এটি Widget নয়; stateful recording service/controller object।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Important behavior:
+   1. AudioRecorder instance create করে permission check করো।
+   2. start() করার আগে microphone permission প্রয়োজন।
+   3. RecordConfig encoder/sample rate/bitrate/channel configure করে।
+   4. start() একবারে একটি active recording session শুরু করে।
+   5. pause/resume supported platform-এ recording control করে।
+   6. stop() recording বন্ধ করে output path return করে।
+   7. cancel() stop-এর মতো file finalize না করে current recording discard করতে পারে, package version অনুযায়ী।
+   8. onAmplitudeChanged() audio amplitude stream দেয়।
+   9. AudioRecorder.dispose() resources release করে।
+   10. Web recording browser MediaRecorder support ও MIME/encoder compatibility-এর উপর নির্ভর করে।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
-================================================================================
-
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - AudioRecorder permission/start/stop flow বোঝা।
+   - RecordConfig configure করা।
+   - Pause/resume ও amplitude stream ব্যবহার করা।
+   - Native/Web storage differences বোঝা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – AUDIORECORDER
 ================================================================================
 
-📌 A. Basic use
-   - `AudioRecorder`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Package:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, padding` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+record: ^6.2.1
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+📌 Import:
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+import 'package:record/record.dart';
 
-📌 G. Important Related Widgets / APIs:
-   - AudioRecorder, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+📌 Constructor:
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে AudioRecorder-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+AudioRecorder()
+
+📌 Important methods:
+
+1. hasPermission() → Future<bool>
+   - Microphone permission আছে কি না check/request করে।
+
+2. start(RecordConfig config, {required String path}) → Future<void>
+   - Audio recording শুরু করে।
+
+3. startStream(RecordConfig config) → Future<Stream<Uint8List>>
+   - Audio data stream হিসেবে capture করে।
+
+4. stop() → Future<String?>
+   - Recording stop করে output file path return করে।
+
+5. cancel() → Future<void>
+   - Current recording cancel করে।
+
+6. pause() → Future<void>
+   - Recording pause করে।
+
+7. resume() → Future<void>
+   - Paused recording resume করে।
+
+8. isRecording() → Future<bool>
+   - Recording চলছে কি না।
+
+9. isPaused() → Future<bool>
+   - Recording paused কি না।
+
+10. getAmplitude() → Future<Amplitude>
+    - Current audio amplitude।
+
+11. onAmplitudeChanged(Duration interval) → Stream<Amplitude>
+    - Periodic amplitude updates।
+
+12. onStateChanged() → Stream<RecordState>
+    - Recorder state changes।
+
+13. listInputDevices() → Future<List<InputDevice>>
+    - Available audio input devices।
+
+14. isEncoderSupported(AudioEncoder encoder) → Future<bool>
+    - Encoder supported কি না।
+
+15. dispose() → Future<void>
+    - Recorder resources release করে।
+
+================================================================================
+🇧🇩 4.1 RECORDCONFIG – RECORDING CONFIGURATION
+================================================================================
+
+RecordConfig({
+  AudioEncoder encoder = AudioEncoder.aacLc,
+  int bitRate = 128000,
+  int sampleRate = 44100,
+  int numChannels = 2,
+  bool autoGain = false,
+  bool echoCancel = false,
+  bool noiseSuppress = false,
+  AndroidRecordConfig androidConfig = const AndroidRecordConfig(),
+  IosRecordConfig iosConfig = const IosRecordConfig(),
+  ...
+})
+
+1. encoder → AudioEncoder
+   - Output audio format/codec।
+
+2. bitRate → int
+   - Audio bitrate bits/second।
+
+3. sampleRate → int
+   - Audio samples per second।
+
+4. numChannels → int
+   - Audio channel count; mono=1, stereo=2।
+
+5. autoGain → bool
+   - Automatic gain control preference।
+
+6. echoCancel → bool
+   - Echo cancellation preference।
+
+7. noiseSuppress → bool
+   - Noise suppression preference।
+
+8. androidConfig/iosConfig
+   - Platform-specific recording configuration।
+
+================================================================================
+🇧🇩 4.2 AUDIOENCODER – ENUM
+================================================================================
+
+Common AudioEncoder values:
+
+1. AudioEncoder.aacLc
+   - AAC Low Complexity।
+
+2. AudioEncoder.aacEld
+   - AAC Enhanced Low Delay।
+
+3. AudioEncoder.aacHe
+   - AAC High Efficiency।
+
+4. AudioEncoder.amrNb
+   - AMR Narrow Band।
+
+5. AudioEncoder.amrWb
+   - AMR Wide Band।
+
+6. AudioEncoder.opus
+   - Opus codec।
+
+7. AudioEncoder.wav
+   - WAV container/PCM audio।
+
+8. AudioEncoder.flac
+   - FLAC lossless audio।
+
+9. AudioEncoder.pcm16bits
+   - 16-bit PCM।
+
+10. AudioEncoder.pcm8bits
+    - 8-bit PCM।
+
+📌 Encoder support platform/OS অনুযায়ী ভিন্ন; isEncoderSupported() দিয়ে check করো।
+
+================================================================================
+🇧🇩 4.3 AMPLITUDE – IMPORTANT PROPERTIES
+================================================================================
+
+1. current → double
+   - Current amplitude in decibels (dB)।
+
+2. max → double
+   - Maximum amplitude in decibels (dB)।
+
+📌 Amplitude dB value সাধারণত negative হতে পারে; UI meter-এর জন্য normalize করো।
+
+================================================================================
+🇧🇩 4.4 RECORDSTATE / INPUTDEVICE
+================================================================================
+
+📌 RecordState:
+1. RecordState.record
+   - Recording চলছে।
+2. RecordState.pause
+   - Recording paused।
+3. RecordState.stop
+   - Recording stopped।
+
+📌 InputDevice:
+1. id → String
+   - Audio input device identifier।
+2. label → String
+   - Human-readable device label।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. AudioRecorder
+   - Audio recording controller।
+
+2. RecordConfig
+   - Audio recording options।
+
+3. AudioEncoder
+   - Audio codec enum।
+
+4. Amplitude
+   - Audio amplitude result।
+
+5. RecordState
+   - Recorder state enum।
+
+6. InputDevice
+   - Microphone/audio input device data।
+
+7. AndroidRecordConfig
+   - Android-specific recording config।
+
+8. IosRecordConfig
+   - iOS-specific recording config।
+
+9. Stream<Uint8List>
+   - Live audio bytes stream।
+
+10. path_provider
+    - Native app storage directory provider।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Check permission
+
+final hasPermission = await recorder.hasPermission();
+
+📌 B. Start recording
+
+await recorder.start(
+  const RecordConfig(encoder: AudioEncoder.aacLc),
+  path: outputPath,
+);
+
+📌 C. Pause/resume
+
+await recorder.pause();
+await recorder.resume();
+
+📌 D. Stop
+
+final path = await recorder.stop();
+
+📌 E. Cancel
+
+await recorder.cancel();
+
+📌 F. Amplitude stream
+
+final subscription = recorder
+    .onAmplitudeChanged(const Duration(milliseconds: 200))
+    .listen((amplitude) {
+  debugPrint('${amplitude.current} dB');
+});
+
+await subscription.cancel();
+
+📌 G. Audio stream
+
+final audioStream = await recorder.startStream(
+  const RecordConfig(encoder: AudioEncoder.pcm16bits),
+);
+
+📌 H. Platform configuration
+   - AndroidManifest.xml-এ android.permission.RECORD_AUDIO যোগ করো।
+   - iOS Info.plist-এ NSMicrophoneUsageDescription যোগ করো।
+   - macOS Info.plist/entitlements-এ microphone permission configure করো।
+   - Web browser microphone permission ও secure context প্রয়োজন।
+
+📌 I. Storage
+   - Native file path-এর জন্য getTemporaryDirectory()/getApplicationDocumentsDirectory() ব্যবহার করো।
+   - Web-এ path_provider/dart:io path use করো না; browser recording output handling আলাদা।
+
+📌 J. Privacy
+   - Recording শুরু হওয়ার আগে user-কে clear indication দাও।
+   - Permission ছাড়া/ব্যবহারকারীকে না জানিয়ে audio capture করো না।
+   - Recording files secure storage-এ রাখো; retention policy define করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND APIS
+================================================================================
+
+- AudioRecorder
+- RecordConfig
+- AudioEncoder
+- Amplitude
+- RecordState
+- InputDevice
+- AndroidRecordConfig
+- IosRecordConfig
+- Stream<Uint8List>
+- StreamSubscription
+- getTemporaryDirectory
+- Uint8List
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and grant microphone permission.
+2. Start and stop an audio recording.
+3. Pause and resume recording.
+4. Display live amplitude values.
+5. Select a different AudioEncoder.
+6. Check encoder support before recording.
+7. List available input devices.
+8. Record audio using startStream().
+9. Save recording to application documents directory.
+10. Explain the difference between stop() and cancel().
 
 ================================================================================
 */
