@@ -115,19 +115,19 @@ SliverList({
 ================================================================================
 
 SliverChildBuilderDelegate(
-  IndexedWidgetBuilder builder, {
+  NullableIndexedWidgetBuilder builder, {
+  ChildIndexGetter? findChildIndexCallback,
   int? childCount,
   bool addAutomaticKeepAlives = true,
   bool addRepaintBoundaries = true,
   bool addSemanticIndexes = true,
-  SemanticIndexCallback? semanticIndexCallback,
+  SemanticIndexCallback semanticIndexCallback,
   int semanticIndexOffset = 0,
-  ChildIndexGetter? findChildIndexCallback,
 })
 
-1. builder → IndexedWidgetBuilder
+1. builder → NullableIndexedWidgetBuilder
    - Required।
-   - BuildContext ও index নিয়ে child তৈরি করে।
+   - BuildContext ও index নিয়ে child তৈরি করে; out-of-range হলে null ফেরত দিতে পারে।
 
 2. childCount → int?
    - Default null।
@@ -145,8 +145,9 @@ SliverChildBuilderDelegate(
    - Default true।
    - IndexedSemantics wrapper যোগ করে।
 
-6. semanticIndexCallback → SemanticIndexCallback?
-   - Child-এর semantic index নির্ধারণ করে।
+6. semanticIndexCallback → SemanticIndexCallback
+   - Framework-এর built-in default callback ব্যবহার হয়।
+   - Child-এর semantic index নির্ধারণ করে; null return করলে child index পায় না।
 
 7. semanticIndexOffset → int
    - Default 0।
@@ -164,7 +165,7 @@ SliverChildListDelegate(
   bool addAutomaticKeepAlives = true,
   bool addRepaintBoundaries = true,
   bool addSemanticIndexes = true,
-  SemanticIndexCallback? semanticIndexCallback,
+  SemanticIndexCallback semanticIndexCallback,
   int semanticIndexOffset = 0,
 })
 
