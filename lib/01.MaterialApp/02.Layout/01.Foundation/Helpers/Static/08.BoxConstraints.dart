@@ -21,6 +21,7 @@ class BoxConstraintsPracticeApp extends StatelessWidget {
     );
 
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('BoxConstraints Practice')),
@@ -28,7 +29,7 @@ class BoxConstraintsPracticeApp extends StatelessWidget {
           child: ConstrainedBox(
             constraints: boxConstraints,
             child: Container(
-              color: Colors.deepPurple,
+              color: Colors.teal,
               alignment: Alignment.center,
               child: const Text(
                 'Constraints',
