@@ -1,175 +1,197 @@
-// File: 01.Stack.dart
-// 🎯 Learning Widget: Stack
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const StackPracticeApp());
+
+class StackPracticeApp extends StatelessWidget {
+  const StackPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('01.Stack Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body:  Center(
-        child: Stack(
-          // 🏷️ alignment 🔹 Type: AlignmentGeometry | Default: AlignmentDirectional.topStart | Values: topStart, topCenter, topEnd, centerStart, center, centerEnd, bottomStart, bottomCenter, bottomEnd 📋 how unpositioned children are aligned
-          alignment: AlignmentDirectional.center,
-          // 🏷️ textDirection 🔹 Type: TextDirection? | Default: null | Values: TextDirection.ltr, TextDirection.rtl 📋 direction used to resolve AlignmentDirectional
-          textDirection: null,
-          // 🏷️ children 🔹 Type: List<Widget> | Default: const [] | Values: any list of Widgets 📋 the stacked children
-          children: [
-            Container(width: 250, height: 250, color: Colors.blue),
-            Container(width: 170, height: 170, color: Colors.orange),
-            Container(width: 90, height: 90, color: Colors.green),
-          ],
-          // 🏷️ clipBehavior 🔹 Type: Clip | Default: Clip.hardEdge | Values: Clip.none, Clip.hardEdge, Clip.antiAlias, Clip.antiAliasWithSaveLayer 📋 clips children whose geometry overflows the Stack
-          clipBehavior: Clip.hardEdge,
-          // 🏷️ fit 🔹 Type: StackFit | Default: StackFit.loose | Values: StackFit.expand, StackFit.loose, StackFit.passthrough 📋 how non-positioned children are sized
-          fit: StackFit.loose,
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Stack Widget Practice')),
+        body: Center(
+          child: Stack(
+            alignment: Alignment.center,
+            fit: StackFit.loose,
+            clipBehavior: Clip.hardEdge,
+            children: [
+              Container(width: 250, height: 250, color: Colors.blue),
+              Container(width: 170, height: 170, color: Colors.orange),
+              Container(width: 90, height: 90, color: Colors.green),
+              const Icon(Icons.star, color: Colors.white, size: 36),
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Stack)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটের অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Stack ]
+1. MaterialApp ও Scaffold app structure তৈরি করে।
+2. Center Stack-কে body-এর মধ্যে রাখে।
+3. Stack-এর children list-এ চারটি non-positioned child রয়েছে।
+4. alignment: Alignment.center সব non-positioned child-কে center-এ রাখে।
+5. প্রথম child নিচে paint হয়; পরের children তার উপরে paint হয়।
+6. StackFit.loose non-positioned children-কে loosened constraints দেয়।
+7. Clip.hardEdge Stack bounds-এর বাইরে child geometry clip করে।
 
-📌 Stack-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+================================================================================
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – STACK
+================================================================================
 
-1. উদ্দেশ্য (Purpose):
-   - একাধিক child-কে overlapped (পরস্পর আড় আড় করে) layout করার জন্য ব্যবহৃত হয়।
-   - child-গুলো একের ওপর এক জমা হয় (z-order মতো)।
-   - Stack-এর ভিতরে Positioned ব্যবহার করে child-কে নির্দিষ্ট জায়গায় রাখা যায়।
+📌 Stack-এর কাজ:
+   - একাধিক child-কে একই area-তে overlap করে সাজায়।
+   - Children list-এর প্রথম child সবচেয়ে নিচে paint হয়; পরের child তার উপরে paint হয়।
+   - Positioned ও PositionedDirectional দিয়ে child-এর exact position নির্ধারণ করা যায়।
 
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - alignment: positioned না থাকা child-গুলোর placement ও alignment নির্ধারণ করে।
-   - textDirection: AlignmentDirectional রেজলভ করার জন্য দিক (ltr/rtl)।
-   - children: stack-এ থাকা child-গুলোর তালিকা (List<Widget>)।
-   - clipBehavior: child-গুলো boundary-র বাইরে গেলে clip হবে কি না।
-   - fit: non-positioned child-গুলো কীভাবে size নেবে (expand/loose/passthrough)।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - Multiple children একটির ওপর আরেকটি paint হয়; children list-এর
-     প্রথম child নিচে এবং পরের child তার ওপর paint হয়।
-   - Clipping behavior (optional)।
-   - Fit options (expand, loose, passthrough)।
-   - Positioned child সাপোর্ট করে।
-
-4. Child Relationship:
+📌 Widget type:
    - Stack একটি MultiChildRenderObjectWidget।
-   - Stack-এ একাধিক child parameter থাকে (List<Widget>)।
-   - Row, Column, Stack, Flex, Wrap, ListView, GridView-এর মতো layout widget-র child হিসেবে ব্যবহার করা যায়।
+   - এটি children: List<Widget> গ্রহণ করে।
+   - Stack নিজে mutable state পরিচালনা করে না; child-এর state child widget-এর নিজস্ব
+     implementation দ্বারা পরিচালিত হয়।
 
-5. State Management:
-   - Stack নিজে StatefulWidget বা StatelessWidget নয়; এটি একটি
-     MultiChildRenderObjectWidget, যা render object তৈরি করে।
-   - Stack নিজে mutable state পরিচালনা করে না; child widget-এর state
-     তাদের নিজস্ব widget implementation দ্বারা পরিচালিত হয়।
+📌 Size behavior:
+   - Stack-এর size সাধারণত non-positioned children-এর layout থেকে নির্ধারিত হয়।
+   - Positioned children Stack-এর size নির্ধারণ করে না।
+   - Non-positioned child না থাকলে parent constraints Stack-এর size নির্ধারণে গুরুত্বপূর্ণ।
 
-6. গুরুত্বপূর্ণ বিষয়:
-   - Stack-এর default alignment: AlignmentDirectional.topStart।
-   - stack-এর children default clipBehavior: Clip.hardEdge।
-   - stack-এর default fit: StackFit.loose।
-   - Positioned শুধুমাত্র Stack- এর ভিতরে ব্যবহার করা যায়।
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. alignment default AlignmentDirectional.topStart।
+   2. textDirection default null; null হলে ambient Directionality ব্যবহার হয়।
+   3. fit default StackFit.loose।
+   4. clipBehavior default Clip.hardEdge।
+   5. Positioned child alignment property অনুসরণ করে না।
+   6. Stack নিজে scroll বা wrap করে না।
+   7. Positioned অবশ্যই Stack-এর descendant হতে হবে; সাধারণত direct child হিসেবে রাখো।
 
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Stack Constructor বুঝতে পারা।
-   - alignment এবং clipBehavior সঠিকভাবে ব্যবহার করা।
-   - Stack-এ child-গুলোর placement নিয়ন্ত্রণ করা।
-   - বাস্তব Application-এ Stack ব্যবহার করা।
-*/
+📌 শেখার লক্ষ্য:
+   - Overlapping layout তৈরি করা।
+   - alignment ও fit ব্যবহার করা।
+   - Positioned child position করা।
+   - Paint order ও clipping behavior বোঝা।
 
-/*
 ================================================================================
-🇧🇩 3. STACK – ALL PROPERTIES WITH DEFAULT VALUES
-================================================================================
-
-Stack(
-  // 1. key
-  // Type: Key?
-  // Default: null
-  key: null,
-
-  // 2. alignment
-  // Type: AlignmentGeometry
-  // Default: AlignmentDirectional.topStart
-  // Values: AlignmentDirectional.topStart, topCenter, topEnd, centerStart, center, centerEnd, bottomStart, bottomCenter, bottomEnd
-  alignment: AlignmentDirectional.topStart,
-
-  // 3. textDirection
-  // Type: TextDirection?
-  // Default: null (uses ambient Directionality)
-  // Values: TextDirection.ltr, TextDirection.rtl
-  textDirection: null,
-
-  // 4. children
-  // Type: List<Widget>
-  // Default: const []
-  // Values: any list of Widgets
-  children: const [],
-
-  // 5. clipBehavior
-  // Type: Clip
-  // Default: Clip.hardEdge
-  // Values: Clip.none, Clip.hardEdge, Clip.antiAlias, Clip.antiAliasWithSaveLayer
-  clipBehavior: Clip.hardEdge,
-
-  // 6. fit
-  // Type: StackFit
-  // Default: StackFit.loose
-  // Values: StackFit.expand, StackFit.loose, StackFit.passthrough
-  fit: StackFit.loose,
-);
-*/
-
-/*
-================================================================================
-🇧🇩 4. COMPANION CLASS – ALIGNMENT, ALIGNMENTDIRECTIONAL, STACKFIT, CLIP
+🇧🇩 4. MAIN API REFERENCE – STACK
 ================================================================================
 
-Alignment:
-  // Alignment(x, y) constructor arguments:
-  // x: double (-1.0 = left edge, 0.0 = center, 1.0 = right edge)
-  // y: double (-1.0 = top edge, 0.0 = center, 1.0 = bottom edge)
-  // Any double is allowed; values outside -1.0 to 1.0 extend beyond an edge.
-  Constants: topLeft, topCenter, topRight, centerLeft, center, centerRight, bottomLeft, bottomCenter, bottomRight.
+Stack({
+  Key? key,
+  AlignmentGeometry alignment = AlignmentDirectional.topStart,
+  TextDirection? textDirection,
+  StackFit fit = StackFit.loose,
+  Clip clipBehavior = Clip.hardEdge,
+  List<Widget> children = const <Widget>[],
+})
 
-AlignmentDirectional:
-  // AlignmentDirectional(start, y) constructor arguments:
-  // start: double (-1.0 = start edge, 0.0 = center, 1.0 = end edge)
-  // y: double (-1.0 = top edge, 0.0 = center, 1.0 = bottom edge)
-  // Any double is allowed. TextDirection resolves start/end as left/right.
-  Constants: topStart, topCenter, topEnd, centerStart, center, centerEnd, bottomStart, bottomCenter, bottomEnd.
+📌 Constructor Parameters:
 
-StackFit (enum):
-  // StackFit.expand     -> gives non-positioned children tight constraints
-  // StackFit.loose      -> loosens constraints for non-positioned children (default)
-  // StackFit.passthrough -> passes incoming constraints through unchanged
+1. key
+   - Type: Key?
+   - Default: null
+   - Widget identity নির্ধারণ করে।
 
-Clip (enum):
-  // Clip.none                    -> no clipping by the Stack itself
-  // Clip.hardEdge                -> Clip with hard edges (fast)
-  // Clip.antiAlias               -> Clip with anti-aliasing (smooth edges)
-  // Clip.antiAliasWithSaveLayer  -> Clip with save layer (highest quality)
-*/
+2. alignment
+   - Type: AlignmentGeometry
+   - Default: AlignmentDirectional.topStart
+   - Non-positioned children-এর alignment নির্ধারণ করে।
 
-/*
+3. textDirection
+   - Type: TextDirection?
+   - Default: null
+   - AlignmentDirectional resolve করার direction।
+   - null হলে ambient Directionality থেকে নেয়।
+
+4. fit
+   - Type: StackFit
+   - Default: StackFit.loose
+   - Non-positioned children কী constraints পাবে তা নির্ধারণ করে।
+
+5. clipBehavior
+   - Type: Clip
+   - Default: Clip.hardEdge
+   - Stack boundary ছাড়ানো child geometry clip করবে কি না নির্ধারণ করে।
+
+6. children
+   - Type: List<Widget>
+   - Default: const <Widget>[]
+   - Stack-এর child widgets-এর list।
+
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 STACKFIT – ENUM VALUES
 ================================================================================
 
-📌 A. Basic Stack with alignment
+1. StackFit.loose
+   - Incoming constraints loosen করে non-positioned children-কে দেয়।
+   - Default value।
+
+2. StackFit.expand
+   - Non-positioned children-কে tight constraints দেয়; তারা available Stack size fill করে।
+
+3. StackFit.passthrough
+   - Incoming constraints non-positioned children-এর কাছে unchanged pass করে।
+
+================================================================================
+🇧🇩 4.2 CLIP – ENUM VALUES
+================================================================================
+
+1. Clip.none
+   - Stack নিজে child geometry clip করে না।
+
+2. Clip.hardEdge
+   - Sharp edge clipping; Stack-এর default।
+
+3. Clip.antiAlias
+   - Smooth edge clipping।
+
+4. Clip.antiAliasWithSaveLayer
+   - Offscreen save layer-সহ anti-aliased clipping; performance cost বেশি।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Positioned
+   - top/right/bottom/left/width/height দিয়ে Stack child position করে।
+
+2. Positioned.fill
+   - Stack-এর available area পুরো fill করে।
+
+3. PositionedDirectional
+   - start/end ব্যবহার করে direction-aware positioning করে।
+
+4. Alignment / AlignmentDirectional
+   - Non-positioned children-এর alignment value নির্ধারণ করে।
+
+5. Align
+   - একটি child-কে available area-এর মধ্যে position করে।
+
+6. StackFit
+   - Non-positioned children-এর constraints নির্ধারণ করে।
+
+7. Clip
+   - Child overflow clipping behavior নির্ধারণ করে।
+
+8. Directionality
+   - Ambient TextDirection সরবরাহ করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Stack with center alignment
 
 Stack(
   alignment: Alignment.center,
@@ -179,23 +201,23 @@ Stack(
   ],
 );
 
-📌 B. Stack with clipBehavior
-
-Stack(
-  clipBehavior: Clip.hardEdge,
-  children: [
-    Container(width: 200, height: 200, color: Colors.blue),
-    Container(width: 100, height: 100, color: Colors.red),
-  ],
-);
-
-📌 C. Stack with fit expand
+📌 B. StackFit.expand
 
 Stack(
   fit: StackFit.expand,
   children: [
-    Container(width: 100, height: 100, color: Colors.green),
-    Container(width: 50, height: 50, color: Colors.orange),
+    Container(color: Colors.green),
+    Container(color: Colors.orange),
+  ],
+);
+
+📌 C. StackFit.passthrough
+
+Stack(
+  fit: StackFit.passthrough,
+  children: [
+    const SizedBox(width: 200, height: 150),
+    const Icon(Icons.star),
   ],
 );
 
@@ -203,32 +225,73 @@ Stack(
 
 Stack(
   children: [
-    Container(width: 100, height: 100, color: Colors.blue),
-    Positioned(
-      top: 20,
-      left: 20,
-      child: Container(width: 50, height: 50, color: Colors.red),
+    Container(width: 250, height: 200, color: Colors.blue),
+    const Positioned(
+      top: 12,
+      right: 12,
+      child: Icon(Icons.close),
     ),
   ],
 );
 
-📌 Important Related Widgets:
-   - Positioned
-   - Align
-   - FractionallySizedBox
-   - Row
-   - Column
-   - ListView
-   - GridView
+📌 E. Stack with directional alignment
 
-📌 H. Practice Tasks:
-   1. Create a Stack with 3 overlapping containers of different colors.
-   2. Set alignment to center for a Stack.
-   3. Use clipBehavior to clip children outside bounds.
-   4. Use StackFit.expand to fill available space.
-   5. Use Positioned to place a child at a specific location.
-   6. Use Stack with alignment and clipBehavior together.
-   7. Create a stacked card UI using Stack and Positioned.
+Directionality(
+  textDirection: TextDirection.rtl,
+  child: Stack(
+    alignment: AlignmentDirectional.topStart,
+    children: [
+      Container(width: 200, height: 150, color: Colors.blue),
+      const Icon(Icons.star),
+    ],
+  ),
+);
+
+📌 F. Stack with overflow
+
+Stack(
+  clipBehavior: Clip.none,
+  children: [
+    Container(width: 200, height: 150, color: Colors.blue),
+    const Positioned(
+      top: -20,
+      right: -20,
+      child: Icon(Icons.notifications, size: 48),
+    ),
+  ],
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Stack
+- StackFit
+- Positioned
+- Positioned.fill
+- PositionedDirectional
+- AlignmentGeometry
+- Alignment
+- AlignmentDirectional
+- Clip
+- Directionality
+- TextDirection
+- Align
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a Stack with three overlapping colored Containers.
+2. Apply all common alignment values.
+3. Compare StackFit.loose, expand and passthrough.
+4. Place an Icon at each corner using Positioned.
+5. Compare Positioned and non-positioned children.
+6. Test Clip.none and Clip.hardEdge.
+7. Create a notification badge outside a CircleAvatar.
+8. Use AlignmentDirectional in both LTR and RTL.
+9. Observe which child is painted on top.
+10. Build a card with image, title and overlay action button.
 
 ================================================================================
 */
