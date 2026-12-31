@@ -195,6 +195,10 @@ import 'package:image_picker/image_picker.dart';
 
 ImagePicker()
 
+📌 Static property:
+1. ImagePicker.platform → ImagePickerPlatform
+   - Plugin-এর platform implementation interface; সাধারণ usage-এ সরাসরি দরকার হয় না।
+
 📌 Important methods:
 
 1. pickImage({
@@ -240,10 +244,16 @@ ImagePicker()
 5. pickMultipleMedia({int? limit}) → Future<List<XFile>>
    - Multiple image/video select করে।
 
-6. retrieveLostData() → Future<LostDataResponse>
+6. pickMultiVideo({
+     Duration? maxDuration,
+     int? limit,
+   }) → Future<List<XFile>>
+   - Multiple videos select করে।
+
+7. retrieveLostData() → Future<LostDataResponse>
    - Android activity restart-এর পরে lost picker result recover করে।
 
-7. supportsImageSource(ImageSource source) → bool
+8. supportsImageSource(ImageSource source) → bool
    - Current platform-এ source support আছে কি না জানায়।
 
 📌 Note:
@@ -384,8 +394,10 @@ final response = await picker.retrieveLostData();
 
 if (response.isEmpty) {
   // No lost data.
+} else if (response.file != null) {
+  // Restore one recovered file.
 } else if (response.files != null) {
-  // Restore recovered files.
+  // Restore recovered multiple files.
 } else if (response.exception != null) {
   // Handle recovery error.
 }
