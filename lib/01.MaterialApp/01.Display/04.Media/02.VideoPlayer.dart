@@ -119,7 +119,30 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
 
 /*
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: VideoPlayer)
+🇧🇩 2. CODE BREAKDOWN
+================================================================================
+
+1. VideoPlayerPage একটি StatefulWidget; controller-এর lifecycle এটি পরিচালনা করে।
+2. initState()-এ VideoPlayerController.networkUrl দিয়ে network video source
+   তৈরি করা হয়েছে।
+3. initialize() asynchronous; প্রস্তুত হলে setState() UI rebuild করে।
+4. addListener(_updateUI) controller-এর value পরিবর্তনে UI update করে।
+5. AspectRatio controller.value.aspectRatio অনুযায়ী video-এর অনুপাত বজায় রাখে।
+6. Stack video-এর উপর play/pause IconButton বসায়।
+7. dispose()-এ listener সরিয়ে controller.dispose() দিয়ে native/platform resource
+   release করা হয়।
+
+📌 Network video ব্যবহার করলে platform অনুযায়ী internet permission বা network
+   entitlement প্রয়োজন হতে পারে। Web-এ supported video format/browser behavior
+   ভিন্ন হতে পারে।
+
+================================================================================
+*/
+
+
+/*
+================================================================================
+🇧🇩 3. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: VideoPlayer)
 ================================================================================
 
 📌 উইজেটটির অবস্থান (Widget Hierarchy):
@@ -177,7 +200,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
    - Video Position ও Duration নিয়ন্ত্রণ করা।
 
 ================================================================================
-🇧🇩 3. VIDEOPLAYER – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4. MAIN API REFERENCE – VIDEOPLAYER
 ================================================================================
 
 VideoPlayer(
@@ -195,7 +218,7 @@ VideoPlayer(
 
 
 ================================================================================
-🇧🇩 4. VIDEOPLAYERCONTROLLER – ALL MAIN PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4.1 VIDEOPLAYERCONTROLLER – CONSTRUCTORS, PROPERTIES AND METHODS
 ================================================================================
 
 // VideoPlayerController.networkUrl
@@ -280,7 +303,38 @@ controller.value.errorDescription; // String?
 
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+/*
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. VideoPlayerController
+   - Video source এবং playback পরিচালনা করে।
+   - VideoPlayer widget-এ controller সরবরাহ করতে হয়।
+
+2. VideoPlayerValue
+   - isInitialized, isPlaying, duration, position, aspectRatio, volume,
+     playbackSpeed, isLooping, isBuffering এবং error information ধারণ করে।
+
+3. VideoProgressIndicator
+   - Video playback progress দেখায় এবং allowScrubbing: true হলে seek করতে দেয়।
+
+4. ValueListenableBuilder<VideoPlayerValue>
+   - Controller-এর value পরিবর্তনে নির্দিষ্ট UI rebuild করে।
+
+5. AspectRatio
+   - Video-এর aspect ratio বজায় রাখে।
+
+6. VideoPlayerOptions
+   - Platform playback behavior-এর কিছু option নির্ধারণ করে।
+
+7. VideoViewType
+   - Video rendering view-এর ধরন নির্ধারণ করে; platform অনুযায়ী support ভিন্ন হতে পারে।
+
+================================================================================
+*/
+
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
 
 📌 A. Display Video
@@ -322,26 +376,49 @@ controller.setVolume(0.5);
 controller.setPlaybackSpeed(1.5);
 controller.setLooping(true);
 
-📌 G. Important Related Widgets:
-   - VideoPlayer
-   - VideoPlayerController
-   - VideoPlayerValue
-   - VideoProgressIndicator
-   - AspectRatio
-   - ValueListenableBuilder
-   - Chewie (external package)
-   - Platform support depends on video_player and its platform implementations; check the package documentation before targeting desktop platforms.
 
-📌 H. Practice Tasks:
-   1. Play a Network Video.
-   2. Play an Asset Video.
-   3. Implement Play and Pause.
-   4. Implement Video Seeking.
-   5. Create a Volume Slider.
-   6. Display Video Duration.
-   7. Create a Video Progress Bar.
-   8. Enable Video Looping.
-   9. Change Playback Speed.
 
 ================================================================================
+/*
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- VideoPlayer
+- VideoPlayerController
+- VideoPlayerValue
+- VideoPlayerOptions
+- VideoProgressIndicator
+- VideoViewType
+- AspectRatio
+- ValueListenableBuilder
+- IconButton
+- Slider
+- Chewie (external package)
+
+📌 Platform support:
+   video_player 2.14.1 supports Android, iOS, macOS and Web. Do not assume
+   official Linux or Windows support for this package version.
+
+================================================================================
+*/
+
+/*
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Play a Network Video.
+2. Play an Asset Video.
+3. Implement Play and Pause.
+4. Implement Video Seeking.
+5. Create a Volume Slider.
+6. Display Video Duration.
+7. Create a Video Progress Bar.
+8. Enable Video Looping.
+9. Change Playback Speed.
+10. Display a useful error state when controller.value.hasError is true.
+
+================================================================================
+*/
 */
