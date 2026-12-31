@@ -4,7 +4,8 @@ void main() => runApp(const MaterialSliderApp());
 class MaterialSliderApp extends StatelessWidget {
   const MaterialSliderApp({super.key});
   @override
-  Widget build(BuildContext context) => const MaterialApp(
+  Widget build(BuildContext context) => MaterialApp(
+    theme: ThemeData(colorSchemeSeed: Colors.teal),
     debugShowCheckedModeBanner: false, home: MaterialSliderPage());
 }
 class MaterialSliderPage extends StatefulWidget {
