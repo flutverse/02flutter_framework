@@ -22,10 +22,10 @@ class BorderSidePracticeApp extends StatelessWidget {
             width: 240,
             height: 140,
             decoration: BoxDecoration(
-              color: Colors.deepPurple.shade50,
+              color: Colors.teal.shade50,
               border: const Border(
                 top: BorderSide(
-                  color: Colors.deepPurple,
+                  color: Colors.teal,
                   width: 4,
                   strokeAlign: BorderSide.strokeAlignInside,
                 ),
@@ -35,7 +35,7 @@ class BorderSidePracticeApp extends StatelessWidget {
                   strokeAlign: BorderSide.strokeAlignOutside,
                 ),
                 left: BorderSide(
-                  color: Colors.orange,
+                  color: Colors.teal,
                   width: 3,
                 ),
                 right: BorderSide.none,
@@ -245,7 +245,7 @@ const BorderSide(
 📌 D. Outside stroke
 
 const BorderSide(
-  color: Colors.deepPurple,
+  color: Colors.teal,
   width: 4,
   strokeAlign: BorderSide.strokeAlignOutside,
 );
@@ -268,7 +268,7 @@ final scaledSide = const BorderSide(
 
 final middleSide = BorderSide.lerp(
   const BorderSide(color: Colors.teal, width: 1),
-  const BorderSide(color: Colors.deepPurple, width: 5),
+  const BorderSide(color: Colors.teal, width: 5),
   0.5,
 );
 
