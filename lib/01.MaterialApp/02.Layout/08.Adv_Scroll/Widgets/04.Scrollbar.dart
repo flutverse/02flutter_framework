@@ -15,7 +15,15 @@ class ScrollbarPracticeApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(useMaterial3: true),
+      theme: ThemeData(
+        useMaterial3: true,
+        scrollbarTheme: const ScrollbarThemeData(
+          thumbVisibility: WidgetStatePropertyAll(true),
+          trackVisibility: WidgetStatePropertyAll(true),
+          thickness: WidgetStatePropertyAll(6),
+          radius: Radius.circular(8),
+        ),
+      ),
       home: const ScrollbarPracticePage(),
     );
   }
@@ -69,12 +77,11 @@ class _ScrollbarPracticePageState extends State<ScrollbarPracticePage> {
 
 1. ScrollbarPracticePage একটি StatefulWidget।
 2. ScrollController ListView ও Scrollbar-এর মধ্যে shared করা হয়েছে।
-3. thumbVisibility: true scrollbar thumb সবসময় visible রাখে।
-4. trackVisibility: true scrollbar-এর track visible রাখে।
+3. thumbVisibility: true scrollbar thumb visible রাখে।
+4. trackVisibility: true scrollbar track visible রাখে।
 5. interactive: true thumb drag করে scroll করতে দেয়।
-6. radius thumb-এর corner round করে।
-7. thickness scrollbar-এর cross-axis width নির্ধারণ করে।
-8. dispose() method-এ ScrollController dispose করা হয়েছে।
+6. radius ও thickness ScrollbarThemeData/Scrollbar properties দিয়ে configure করা হয়েছে।
+7. dispose() method-এ ScrollController dispose করা হয়েছে।
 
 ================================================================================
 🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – SCROLLBAR
@@ -87,30 +94,29 @@ class _ScrollbarPracticePageState extends State<ScrollbarPracticePage> {
 
 📌 Widget type:
    - Scrollbar একটি StatefulWidget।
-   - এটি নিজে scrollable নয়; child Scrollable-এর notification/metrics ব্যবহার করে।
+   - এটি নিজে scrollable নয়; child-এর ScrollNotification/ScrollMetrics ব্যবহার করে।
+   - Child সাধারণত Scrollable widget হতে হয়।
 
 📌 Controller:
-   1. Scrollbar ও child scrollable-এ একই ScrollController দিতে হবে, যদি explicit
-      controller ব্যবহার করো।
-   2. Controller না দিলে inherited PrimaryScrollController থেকে controller পাওয়া যেতে পারে।
-   3. thumbVisibility true হলে scrollbar-এর scrollable position জানতে controller
-      প্রয়োজন; primary controller ব্যবহার না হলে explicit controller দাও।
+   1. Scrollbar ও child scrollable-এ একই ScrollController দিতে পারো।
+   2. controller null হলে Scrollbar child-এর nearest Scrollable-এর সঙ্গে connect করে।
+   3. controller null হলে PrimaryScrollController থেকে drag interaction enable হতে পারে।
    4. Nested scrollable-এর জন্য আলাদা controller ব্যবহার করো।
 
 📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
    1. child required।
-   2. thumbVisibility null হলে theme/platform default behavior ব্যবহার হয়।
-   3. trackVisibility null হলে theme/default behavior ব্যবহার হয়।
-   4. interactive null হলে theme/platform default behavior ব্যবহার হয়।
-   5. thickness ও radius null হলে ScrollbarThemeData/default style ব্যবহার হয়।
-   6. scrollbarOrientation null হলে scroll direction ও TextDirection অনুযায়ী placement হয়।
-   7. notificationPredicate default defaultScrollNotificationPredicate।
-   8. ScrollbarThemeData দিয়ে app-wide appearance configure করা যায়।
-   9. CupertinoScrollbar iOS-style scrollbar দেখায়।
+   2. thumbVisibility ও trackVisibility null হলে theme/platform default behavior।
+   3. interactive null হলে platform/theme default behavior।
+   4. thickness null হলে desktop/web-এ default 8 এবং mobile-এ default 4 logical pixels।
+   5. radius null হলে সাধারণত 8 logical pixel radius; Android-এ default thumb square হতে পারে।
+   6. notificationPredicate null হলে defaultScrollNotificationPredicate ব্যবহার হয়।
+   7. scrollbarOrientation null হলে scroll direction/Directionality অনুযায়ী placement হয়।
+   8. App-wide style-এর জন্য ScrollbarThemeData ব্যবহার করো।
+   9. thumbShape/trackShape-এর মতো low-level custom shape দরকার হলে RawScrollbar দেখো।
 
 📌 Platform behavior:
    - Mobile-এ scroll করার সময় thumb দেখা যায় এবং পরে fade হতে পারে।
-   - Desktop-এ pointer hover/scroll behavior অনুযায়ী scrollbar দেখা যায়।
+   - Desktop/web-এ pointer hover/scroll behavior অনুযায়ী scrollbar দেখা যায়।
    - thumbVisibility true করলে thumb স্থায়ীভাবে visible থাকে।
 
 📌 শেখার লক্ষ্য:
@@ -131,18 +137,9 @@ Scrollbar({
   bool? trackVisibility,
   double? thickness,
   Radius? radius,
-  ScrollNotificationPredicate notificationPredicate =
-      defaultScrollNotificationPredicate,
+  ScrollNotificationPredicate? notificationPredicate,
   bool? interactive,
   ScrollbarOrientation? scrollbarOrientation,
-  WidgetStateProperty<Color?>? trackColor,
-  WidgetStateProperty<Color?>? trackBorderColor,
-  WidgetStateProperty<Color?>? thumbColor,
-  OutlinedBorder? trackShape,
-  OutlinedBorder? thumbShape,
-  double? crossAxisMargin,
-  double? mainAxisMargin,
-  double? minThumbLength,
 })
 
 📌 Constructor Parameters:
@@ -152,14 +149,15 @@ Scrollbar({
 
 2. child → Widget
    - Required।
-   - Scrollable child widget।
+   - ScrollNotification emit করে এমন Scrollable child।
 
 3. controller → ScrollController?
    - Scroll position/metrics observe ও control করার controller।
+   - null হলে nearest Scrollable descendant-এর controller/PrimaryScrollController behavior।
 
 4. thumbVisibility → bool?
    - true হলে thumb সবসময় visible থাকে।
-   - null হলে theme/platform default behavior।
+   - null হলে theme/default behavior।
 
 5. trackVisibility → bool?
    - true হলে scrollbar track visible থাকে।
@@ -167,51 +165,22 @@ Scrollbar({
 
 6. thickness → double?
    - Scrollbar-এর cross-axis thickness।
-   - null হলে theme/default thickness।
+   - null হলে desktop/web default 8 এবং mobile default 4 logical pixels।
 
 7. radius → Radius?
    - Thumb-এর corner radius।
-   - null হলে theme/default radius।
+   - null হলে platform/theme default।
 
-8. notificationPredicate → ScrollNotificationPredicate
+8. notificationPredicate → ScrollNotificationPredicate?
    - কোন ScrollNotification scrollbar গ্রহণ করবে তা নির্ধারণ করে।
-   - Default defaultScrollNotificationPredicate।
+   - null হলে defaultScrollNotificationPredicate ব্যবহার হয়।
 
 9. interactive → bool?
    - true হলে thumb drag করে scroll করা যায়।
-   - null হলে theme/platform default behavior।
+   - null হলে platform/theme default behavior।
 
 10. scrollbarOrientation → ScrollbarOrientation?
     - Scrollbar কোন edge-এ থাকবে তা নির্ধারণ করে।
-
-11. trackColor → WidgetStateProperty<Color?>?
-    - Track-এর state-dependent color।
-
-12. trackBorderColor → WidgetStateProperty<Color?>?
-    - Track border-এর state-dependent color।
-
-13. thumbColor → WidgetStateProperty<Color?>?
-    - Thumb-এর state-dependent color।
-
-14. trackShape → OutlinedBorder?
-    - Track shape customize করে।
-
-15. thumbShape → OutlinedBorder?
-    - Thumb shape customize করে।
-
-16. crossAxisMargin → double?
-    - Scrollbar-এর cross-axis edge margin।
-
-17. mainAxisMargin → double?
-    - Scrollbar-এর main-axis start/end margin।
-
-18. minThumbLength → double?
-    - Thumb-এর minimum length।
-
-📌 Important:
-   - Scrollbar constructor-এ fadeDuration parameter নেই।
-   - Fade behavior Scrollbar-এর internal animation/theme/platform behavior দ্বারা
-     পরিচালিত হয়।
 
 ================================================================================
 🇧🇩 4.1 SCROLLBARORIENTATION – ENUM VALUES
@@ -232,7 +201,64 @@ Scrollbar({
 📌 Orientation scroll direction-এর সঙ্গে compatible হতে হবে।
 
 ================================================================================
-🇧🇩 4.2 SCROLLCONTROLLER – CONSTRUCTOR, PROPERTIES AND METHODS
+🇧🇩 4.2 SCROLLBARTHEMEDATA – CONSTRUCTOR
+================================================================================
+
+ScrollbarThemeData({
+  WidgetStateProperty<bool?>? thumbVisibility,
+  WidgetStateProperty<double?>? thickness,
+  WidgetStateProperty<bool?>? trackVisibility,
+  Radius? radius,
+  WidgetStateProperty<Color?>? thumbColor,
+  WidgetStateProperty<Color?>? trackColor,
+  WidgetStateProperty<Color?>? trackBorderColor,
+  double? crossAxisMargin,
+  double? mainAxisMargin,
+  double? minThumbLength,
+  bool? interactive,
+})
+
+📌 Constructor Parameters:
+
+1. thumbVisibility → WidgetStateProperty<bool?>?
+   - State অনুযায়ী thumb visibility নির্ধারণ করে।
+
+2. thickness → WidgetStateProperty<double?>?
+   - State অনুযায়ী scrollbar thickness।
+
+3. trackVisibility → WidgetStateProperty<bool?>?
+   - State অনুযায়ী track visibility।
+
+4. radius → Radius?
+   - Thumb corner radius।
+
+5. thumbColor → WidgetStateProperty<Color?>?
+   - State অনুযায়ী thumb color।
+
+6. trackColor → WidgetStateProperty<Color?>?
+   - State অনুযায়ী track color।
+
+7. trackBorderColor → WidgetStateProperty<Color?>?
+   - State অনুযায়ী track border color।
+
+8. crossAxisMargin → double?
+   - Scrollbar-এর cross-axis margin।
+
+9. mainAxisMargin → double?
+   - Scrollbar-এর main-axis start/end margin।
+
+10. minThumbLength → double?
+    - Thumb-এর minimum length।
+
+11. interactive → bool?
+    - Thumb drag interaction enable করবে কি না।
+
+📌 Important:
+   - thumbShape ও trackShape ScrollbarThemeData/Scrollbar constructor parameter নয়।
+   - Custom painter shape দরকার হলে RawScrollbar-এর API দেখো।
+
+================================================================================
+🇧🇩 4.3 SCROLLCONTROLLER – CONSTRUCTOR, PROPERTIES AND METHODS
 ================================================================================
 
 ScrollController({
@@ -265,12 +291,10 @@ ScrollController({
 📌 Properties:
 
 1. offset → double
-   - Attached position-এর current scroll offset।
-   - একাধিক position থাকলে read করা যায় না।
+   - Single attached position-এর current scroll offset।
 
 2. position → ScrollPosition
    - Single attached scroll position।
-   - hasClients check করা উচিত।
 
 3. positions → Iterable<ScrollPosition>
    - Attached scroll positions-এর iterable।
@@ -306,9 +330,6 @@ ScrollController({
 5. dispose() → void
    - Controller resources release করে।
 
-6. addListener(VoidCallback listener) / removeListener(...)
-   - Scroll position পরিবর্তন observe করে।
-
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
 ================================================================================
@@ -331,10 +352,13 @@ ScrollController({
 6. ScrollNotification
    - Scroll update notification সরবরাহ করে।
 
-7. CupertinoScrollbar
+7. RawScrollbar
+   - Low-level scrollbar customization; thumbShape/trackShape support করে।
+
+8. CupertinoScrollbar
    - iOS-style scrollbar।
 
-8. ListView / GridView / CustomScrollView
+9. ListView / GridView / CustomScrollView
    - Scrollable child widgets।
 
 ================================================================================
@@ -368,16 +392,20 @@ Scrollbar(
   ),
 );
 
-📌 C. Custom colors
+📌 C. Custom colors using ScrollbarTheme
 
-Scrollbar(
-  thumbColor: WidgetStateProperty.all(Colors.deepPurple),
-  trackColor: WidgetStateProperty.all(Colors.deepPurple.shade50),
-  child: ListView(
-    children: const [
-      ListTile(title: Text('One')),
-      ListTile(title: Text('Two')),
-    ],
+ScrollbarTheme(
+  data: ScrollbarThemeData(
+    thumbColor: WidgetStatePropertyAll(Colors.deepPurple),
+    trackColor: WidgetStatePropertyAll(Colors.deepPurple.shade50),
+  ),
+  child: Scrollbar(
+    child: ListView(
+      children: const [
+        ListTile(title: Text('One')),
+        ListTile(title: Text('Two')),
+      ],
+    ),
   ),
 );
 
@@ -429,7 +457,7 @@ ThemeData(
 - ScrollPosition
 - ScrollMetrics
 - ScrollNotification
-- ScrollPhysics
+- RawScrollbar
 - CupertinoScrollbar
 - ListView
 - GridView
@@ -448,8 +476,10 @@ ThemeData(
 6. Place a horizontal scrollbar at the bottom.
 7. Use a shared ScrollController for Scrollbar and ListView.
 8. Animate the controller to the top.
-9. Customize thumb and track colors.
+9. Customize thumb and track colors using ScrollbarThemeData.
 10. Configure ScrollbarThemeData for the whole app.
+11. Compare Scrollbar and RawScrollbar.
+12. Compare Material Scrollbar with CupertinoScrollbar.
 
 ================================================================================
 */
