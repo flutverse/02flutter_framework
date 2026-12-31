@@ -247,7 +247,8 @@ class AnimatedCirclePainter extends CustomPainter {
      পরীক্ষা করো।
 
 📌 D. Semantics
-   - semanticsBuilder() দিয়ে custom chart/diagram-এর meaningful accessibility labels তৈরি করো।
+   - semanticsBuilder getter override করে custom chart/diagram-এর meaningful accessibility labels
+     তৈরির SemanticsBuilderCallback দাও।
 
 📌 E. Performance
    - paint() method-এ expensive object creation কমাও।
