@@ -235,7 +235,7 @@ final Color blended = Color.alphaBlend(
 📌 F. Interpolate colors
 
 final Color? middle = Color.lerp(
-  Colors.red,
+  Colors.teal.shade200,
   Colors.teal,
   0.5,
 );
