@@ -27,10 +27,10 @@ class SweepGradientPracticeApp extends StatelessWidget {
               shape: BoxShape.circle,
               gradient: SweepGradient(
                 colors: [
-                  Colors.deepPurple,
-                  Colors.orange,
                   Colors.teal,
-                  Colors.deepPurple,
+                  Colors.teal,
+                  Colors.teal,
+                  Colors.teal,
                 ],
                 stops: [0.0, 0.33, 0.66, 1.0],
                 center: Alignment.center,
@@ -255,7 +255,7 @@ const SweepGradient({
 📌 A. Full circle
 
 const SweepGradient(
-  colors: [Colors.red, Colors.yellow, Colors.green, Colors.red],
+  colors: [Colors.teal, Colors.yellow, Colors.teal, Colors.teal],
   startAngle: 0,
   endAngle: math.pi * 2,
 );
@@ -263,7 +263,7 @@ const SweepGradient(
 📌 B. Half sweep
 
 const SweepGradient(
-  colors: [Colors.teal, Colors.deepPurple],
+  colors: [Colors.teal, Colors.teal],
   startAngle: 0,
   endAngle: math.pi,
 );
@@ -271,21 +271,21 @@ const SweepGradient(
 📌 C. Custom center
 
 const SweepGradient(
-  colors: [Colors.teal, Colors.deepPurple, Colors.teal],
+  colors: [Colors.teal, Colors.teal, Colors.teal],
   center: Alignment.topLeft,
 );
 
 📌 D. Custom stops
 
 const SweepGradient(
-  colors: [Colors.red, Colors.yellow, Colors.green, Colors.blue],
+  colors: [Colors.teal, Colors.yellow, Colors.teal, Colors.teal],
   stops: [0.0, 0.2, 0.6, 1.0],
 );
 
 📌 E. Repeated sector
 
 const SweepGradient(
-  colors: [Colors.teal, Colors.deepPurple],
+  colors: [Colors.teal, Colors.teal],
   startAngle: 0,
   endAngle: math.pi,
   tileMode: TileMode.repeated,
@@ -294,7 +294,7 @@ const SweepGradient(
 📌 F. Rotated sweep
 
 const SweepGradient(
-  colors: [Colors.teal, Colors.deepPurple, Colors.teal],
+  colors: [Colors.teal, Colors.teal, Colors.teal],
   transform: GradientRotation(math.pi / 4),
 );
 
