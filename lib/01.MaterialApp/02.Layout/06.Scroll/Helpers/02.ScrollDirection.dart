@@ -1,401 +1,314 @@
-// File: 02.ScrollDirection.dart
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart' show ScrollDirection;
+import 'package:flutter/rendering.dart' show AxisDirection, ScrollDirection;
 
-// ============================================================================
-// Section 1: COMPLETE RUNNABLE EXAMPLE
-// ============================================================================
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const ScrollDirectionPracticeApp());
 
-  @override
-  Widget build(BuildContext context) => MaterialApp(
-    // 🏷️ debugShowCheckedModeBanner: debug banner লুকায়
-    // 🔹 Default: true
-    // 📋 Values: true, false
-    debugShowCheckedModeBanner: false,
-    home: const ScrollDirectionDemo(),
-  );
-}
-
-class ScrollDirectionDemo extends StatefulWidget {
-  const ScrollDirectionDemo({super.key});
+class ScrollDirectionPracticeApp extends StatelessWidget {
+  const ScrollDirectionPracticeApp({super.key});
 
   @override
-  State<ScrollDirectionDemo> createState() => _ScrollDirectionDemoState();
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: ScrollDirectionPage(),
+    );
+  }
 }
 
-class _ScrollDirectionDemoState extends State<ScrollDirectionDemo> {
-  // সর্বশেষ ScrollDirection — স্ক্রল করার সময় আপডেট হবে
+class ScrollDirectionPage extends StatefulWidget {
+  const ScrollDirectionPage({super.key});
+
+  @override
+  State<ScrollDirectionPage> createState() => _ScrollDirectionPageState();
+}
+
+class _ScrollDirectionPageState extends State<ScrollDirectionPage> {
   ScrollDirection _direction = ScrollDirection.idle;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      title: const Text('02.ScrollDirection Practice'),
-      backgroundColor: Colors.deepPurple,
-      foregroundColor: Colors.white,
-    ),
-    body: Column(
-      children: <Widget>[
-        // বর্তমান ScrollDirection প্রদর্শন
-        Padding(
-          padding: const EdgeInsets.all(12),
-          child: Text(
-            'ScrollDirection: $_direction',
-            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-          ),
-        ),
-        // 🎯 NotificationListener দিয়ে ScrollNotification ধরে direction পড়া হয়
-        Expanded(
-          child: NotificationListener<ScrollNotification>(
-            // 🏷️ onNotification: প্রতি scroll notification callback
-            // 🔹 Default: null
-            // 📋 Values: (ScrollNotification) => bool ; false = bubble হতে দাও
-            onNotification: (ScrollNotification notification) {
-              // UserScrollNotification.direction → ScrollDirection (forward / reverse / idle)
-              // notification.metrics.axis → Axis (vertical / horizontal)
-              if (notification is UserScrollNotification) {
-                setState(() => _direction = notification.direction);
-              }
-              return false;
-            },
-            child: ListView(
-              // 🏷️ scrollDirection: স্ক্রলের অক্ষ নির্ধারণ করে
-              // 🔹 Default: Axis.vertical
-              // 📋 Values: Axis.vertical, Axis.horizontal
-              scrollDirection: Axis.vertical,
-              children: const <Widget>[
-                ListTile(title: Text('Vertical 1 — নিচে স্ক্রল করুন')),
-                ListTile(title: Text('Vertical 2')),
-                ListTile(title: Text('Vertical 3')),
-                ListTile(title: Text('Vertical 4')),
-                ListTile(title: Text('Vertical 5')),
-                ListTile(title: Text('Vertical 6')),
-                ListTile(title: Text('Vertical 7')),
-                ListTile(title: Text('Vertical 8')),
-              ],
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('ScrollDirection Practice')),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(12),
+            child: Text(
+              'ScrollDirection: $_direction',
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
           ),
-        ),
-        // 🎯 Horizontal ListView — Axis.horizontal
-        SizedBox(
-          // 🏷️ height: horizontal scroll-এর জন্য সীমিত height আবশ্যক
-          // 🔹 Default: (required — না দিলে unbounded height error)
-          // 📋 Values: 80.0, 100.0 ইত্যাদি
-          height: 100,
-          child: ListView(
-            // 🏷️ scrollDirection: অনুভূমিক স্ক্রল
-            // 🔹 Default: Axis.vertical
-            // 📋 Values: Axis.vertical, Axis.horizontal
-            scrollDirection: Axis.horizontal,
-            children: <Widget>[
-              for (int i = 0; i < 6; i++)
-                Container(
-                  width: 90,
-                  margin: const EdgeInsets.all(8),
-                  color: Colors.deepPurple,
-                  child: Center(
+          Expanded(
+            child: NotificationListener<ScrollNotification>(
+              onNotification: (notification) {
+                if (notification is UserScrollNotification) {
+                  setState(() => _direction = notification.direction);
+                }
+                return false;
+              },
+              child: ListView(
+                children: const [
+                  ListTile(title: Text('Vertical item 1 — scroll down')),
+                  ListTile(title: Text('Vertical item 2')),
+                  ListTile(title: Text('Vertical item 3')),
+                  ListTile(title: Text('Vertical item 4')),
+                  ListTile(title: Text('Vertical item 5')),
+                  ListTile(title: Text('Vertical item 6')),
+                  ListTile(title: Text('Vertical item 7')),
+                  ListTile(title: Text('Vertical item 8')),
+                ],
+              ),
+            ),
+          ),
+          SizedBox(
+            height: 100,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              children: [
+                for (var index = 0; index < 6; index++)
+                  Container(
+                    width: 90,
+                    margin: const EdgeInsets.all(8),
+                    color: Colors.deepPurple,
+                    alignment: Alignment.center,
                     child: Text(
-                      'H$i',
+                      'H$index',
                       style: const TextStyle(color: Colors.white),
                     ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
-        ),
-      ],
-    ),
-  );
+        ],
+      ),
+    );
+  }
 }
 
 /*
 ================================================================================
-Section 2: লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: ScrollDirection / Axis)
+🇧🇩 2. ENUM OVERVIEW – SCROLLDIRECTION
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ Column ➔ NotificationListener ➔ [ 🎯 ListView ]
-                                                └➔ [ 🎯 ListView (horizontal) ]
+📌 ScrollDirection কী?
+   - ScrollDirection হলো scroll movement-এর logical direction বোঝানোর enum।
+   - এটি Widget নয়; UserScrollNotification.direction এবং rendering/scrolling API-তে
+     ব্যবহৃত হয়।
 
-📌 ScrollDirection-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+📌 Enum values:
 
-1. উদ্দেশ্য (Purpose) / Purpose:
-   - বাংলা: ScrollDirection হলো একটি enum যা বলে স্ক্রল কোন দিকে যাচ্ছে —
-     সামনে (forward), পেছনে (reverse), নাকি স্থির (idle)।
-   - English: ScrollDirection is an enum describing the direction of scrolling:
-     forward, reverse, or idle. It is read from UserScrollNotification.direction.
-   - Axis হলো এর companion enum যা বলে স্ক্রল কোন অক্ষে হচ্ছে (vertical/horizontal)।
+1. ScrollDirection.forward
+   - Scrollable-এর positive axis direction বরাবর movement।
 
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - scrollDirection: Axis.vertical  → উপরে-নিচে স্ক্রল (default) / vertical scrolling
-   - scrollDirection: Axis.horizontal → বামে-ডানে স্ক্রল / horizontal scrolling
-   - UserScrollNotification.direction == ScrollDirection.forward → ব্যবহারকারী সামনে স্ক্রল করছে
-   - UserScrollNotification.direction == ScrollDirection.reverse → পেছনে স্ক্রল করছে
-   - UserScrollNotification.direction == ScrollDirection.idle → স্ক্রল বন্ধ / থামা অবস্থা
+2. ScrollDirection.reverse
+   - Scrollable-এর axis direction-এর বিপরীত দিকে movement।
 
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - ListView, GridView, SingleChildScrollView, CustomScrollView, PageView
-     সব scrollable widget-এই scrollDirection property আছে।
-   - UserScrollNotification.direction দিয়ে runtime-এ direction জানা যায় —
-     যেমন: উপরে স্ক্রল করলে AppBar লুকানো, scroll-to-top button দেখানো।
-   - ScrollMetrics.axis দিয়ে কোন অক্ষে স্ক্রল হচ্ছে তাও জানা যায়।
+3. ScrollDirection.idle
+   - User scroll movement বর্তমানে নেই।
 
-4. Child Relationship:
-   - ScrollDirection কোনো widget নয় — এটি একটি enum value।
-   - NotificationListener<ScrollNotification> এর onNotification callback-এ পড়া হয়।
-
-5. State Management:
-   - নিজে state রাখে না। StatefulWidget-এ setState দিয়ে direction UI-তে দেখানো যায়।
-
-6. গুরুত্বপূর্ণ বিষয় (Important):
-   - ⚠️ Horizontal ListView-এর parent-এ সীমিত height দিতে হয় (SizedBox(height: ...)),
-     নাহলে "unbounded height" error আসে।
-   - GridView-তে scrollDirection বদলালে crossAxisCount-এর অর্থ বদলে যায়:
-     vertical → প্রতি row-তে count; horizontal → প্রতি column-এ count।
-   - PageView-তে scrollDirection: Axis.vertical দিলে পাতা উপর-নিচে বদলায়।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - ScrollDirection (forward/reverse/idle) বোঝা।
-   - Axis.vertical বনাম Axis.horizontal পার্থক্য বোঝা।
-   - NotificationListener দিয়ে scroll direction ধরা।
-   - Horizontal ListView তৈরি করা (SizedBox height সহ)।
-================================================================================
-*/
-
-/*
-================================================================================
-Section 3: ScrollDirection – ALL PROPERTIES WITH DEFAULT VALUES
-================================================================================
-
-ScrollDirection কোনো constructor/class নয় — এটি একটি enum:
-
-enum ScrollDirection {
-  forward,  // সামনের দিকে স্ক্রল (vertical: নিচে, horizontal: ডানে)
-  reverse,  // পেছনের দিকে স্ক্রল (vertical: উপরে, horizontal: বামে)
-  idle,     // স্ক্রল হচ্ছে না / থেমে গেছে
-}
-
-📋 কোথা থেকে পড়া যায় (Where to read it):
-  UserScrollNotification.direction // ScrollDirection
-  notification.metrics.axis      // Axis (vertical / horizontal)
-  notification.metrics.axisDirection // AxisDirection (up/down/left/right)
-
-📋 ব্যবহার (Usage):
-  if (notification.direction == ScrollDirection.forward) { ... }
-  if (notification.direction == ScrollDirection.reverse) { ... }
-  if (notification.direction == ScrollDirection.idle) { ... }
-
-Default: প্রযোজ্য নয় (enum) — স্ক্রল না হলে idle থাকে।
+📌 Important:
+   - forward মানেই সবসময় নিচে বা ডানে নয়।
+   - Actual physical movement বোঝার জন্য ScrollMetrics.axisDirection-ও দেখতে হবে।
+   - reverse:true বা AxisDirection পরিবর্তিত হলে forward/reverse-এর physical
+     interpretation-ও বদলাতে পারে।
 
 ================================================================================
-*/
-
-/*
-================================================================================
-Section 4: Axis (enum) – ALL MAIN PROPERTIES WITH DEFAULT VALUES
+🇧🇩 3. AXIS AND AXISDIRECTION – RELATED ENUMS
 ================================================================================
 
-Axis হলো ScrollDirection-এর companion enum — scrollable widget-এর
-scrollDirection property এই enum-এর মান নেয়।
+📌 Axis:
+   1. Axis.horizontal
+      - Horizontal scrolling axis।
 
-enum Axis {
-  vertical,    // উল্লম্ব অক্ষ (উপরে-নিচে) — default
-  horizontal,  // অনুভূমিক অক্ষ (বামে-ডানে)
-}
+   2. Axis.vertical
+      - Vertical scrolling axis।
 
-📋 Properties / Values:
-  Axis.vertical      // default — ListView, GridView, SingleChildScrollView
-  Axis.horizontal    // PageView-এর default
-  Axis.values        // [Axis.vertical, Axis.horizontal]
-  axis.index         // vertical = 0, horizontal = 1
+📌 AxisDirection:
+   1. AxisDirection.up
+   2. AxisDirection.right
+   3. AxisDirection.down
+   4. AxisDirection.left
 
-📋 ব্যবহার (Usage):
-  ListView(scrollDirection: Axis.vertical)       // default
-  ListView(scrollDirection: Axis.horizontal)
-  GridView(scrollDirection: Axis.vertical)
-  SingleChildScrollView(scrollDirection: Axis.horizontal)
-  PageView(scrollDirection: Axis.horizontal)     // PageView default horizontal
+📌 পার্থক্য:
 
-⚠️ সতর্কতা: horizontal scroll-এ cross-axis-এ সীমিত size দিন
-   (ListView/GridView হলে height, অন্যথায় unbounded error)।
+1. Axis
+   - Scroll horizontal নাকি vertical তা বোঝায়।
 
-================================================================================
-*/
+2. AxisDirection
+   - Physical direction up/right/down/left বোঝায়।
 
-/*
-================================================================================
-Section 5: EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-
-A. Direction দিয়ে AppBar লুকানো (সাধারণ use-case):
-   NotificationListener<UserScrollNotification>(
-     onNotification: (n) {
-       if (n.direction == ScrollDirection.reverse) hideAppBar();
-       if (n.direction == ScrollDirection.forward) showAppBar();
-       return false;
-     },
-     child: ListView(...),
-   )
-
-B. Horizontal chips row:
-   SizedBox(
-     height: 50,
-     child: ListView(
-       scrollDirection: Axis.horizontal,
-       children: const [Chip(label: Text('Food')), Chip(label: Text('Travel'))],
-     ),
-   )
-
-C. Vertical PageView:
-   PageView(scrollDirection: Axis.vertical, children: [...])
-
-D. ⚠️ GridView horizontal হলে crossAxisCount = প্রতি column-এর item সংখ্যা।
-
-📌 Related Widgets:
-   - ListView, GridView, SingleChildScrollView, CustomScrollView, PageView
-   - NotificationListener, ScrollController, ScrollNotification
-
-📌 Practice Tasks:
-   1. উপরের demo চালিয়ে forward/reverse/idle পরিবর্তন লক্ষ্য করুন।
-   2. Horizontal GridView তৈরি করুন (scrollDirection: Axis.horizontal)।
-   3. reverse স্ক্রলে একটি floating "top" button দেখান।
-   4. PageView vertical করে দেখুন।
+3. ScrollDirection
+   - AxisDirection বরাবর forward, বিপরীত দিকে reverse, অথবা idle বোঝায়।
 
 ================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: ScrollDirection)
+🇧🇩 4. ENUM PROPERTIES AND METHODS
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 ScrollDirection ]
+Dart enum-এর inherited API:
 
-📌 ScrollDirection-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+1. name → String
+   - Enum value-এর নাম; যেমন 'forward'।
 
-1. উদ্দেশ্য (Purpose):
-   - ScrollDirection কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
+2. index → int
+   - Declaration order অনুযায়ী zero-based index।
 
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Default`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Values`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `ScrollDirection`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `fontSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `fontWeight`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onNotification`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
+3. values → List<ScrollDirection>
+   - সব enum value-এর immutable list।
 
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
+4. values.byName(String name)
+   - Name দিয়ে enum value খুঁজে দেয়; না পেলে ArgumentError throw করে।
 
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - এটি state, controller বা layout configuration-এর সঙ্গে সম্পর্কিত হতে পারে।
-   - Controller ব্যবহার করলে lifecycle শেষে `dispose()` করতে হবে; callback-এ state পরিবর্তন হলে parent rebuild হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - ScrollDirection-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+5. toString() → String
+   - Enum value-এর string representation দেয়।
 
 ================================================================================
-🇧🇩 3. SCROLLDIRECTION – API / CONFIGURATION REFERENCE
+🇧🇩 5. RELATED SCROLL NOTIFICATION API
 ================================================================================
 
-ScrollDirection:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. Default: এই ফাইলে ব্যবহৃত named argument
-  // 4. Values: এই ফাইলে ব্যবহৃত named argument
-  // 5. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 6. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 7. padding: এই ফাইলে ব্যবহৃত named argument
-  // 8. ScrollDirection: এই ফাইলে ব্যবহৃত named argument
-  // 9. style: এই ফাইলে ব্যবহৃত named argument
-  // 10. fontSize: এই ফাইলে ব্যবহৃত named argument
-  // 11. fontWeight: এই ফাইলে ব্যবহৃত named argument
-  // 12. onNotification: এই ফাইলে ব্যবহৃত named argument
-  // 13. scrollDirection: এই ফাইলে ব্যবহৃত named argument
-  // 14. height: এই ফাইলে ব্যবহৃত named argument
+1. UserScrollNotification
+   - User scroll direction পরিবর্তিত হলে notification পাঠায়।
+   - direction property-এর type ScrollDirection।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+2. ScrollNotification
+   - Scroll event notification-এর base class।
+   - metrics property দিয়ে ScrollMetrics পাওয়া যায়।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – TEXTSTYLE
-================================================================================
+3. ScrollMetrics
+   - axis: Axis
+   - axisDirection: AxisDirection
+   - pixels: current scroll offset
+   - minScrollExtent / maxScrollExtent
+   - extentBefore / extentAfter / extentInside
+   - viewportDimension
 
-TextStyle:
-  // এই ফাইলে শনাক্ত companion/configuration type: TextStyle
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+4. ScrollUpdateNotification
+   - Scroll position update হলে notification পাঠায়।
+   - scrollDelta দিয়ে update-এর delta জানা যায়।
+
+5. NotificationListener<ScrollNotification>
+   - Scroll notification intercept করে।
+   - onNotification true দিলে notification bubbling বন্ধ হয়; false দিলে bubble চলতে থাকে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
 
-📌 A. Basic use
-   - `ScrollDirection`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 A. Read UserScrollNotification direction
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, Default, Values, backgroundColor` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+NotificationListener<UserScrollNotification>(
+  onNotification: (notification) {
+    final direction = notification.direction;
+    debugPrint('$direction');
+    return false;
+  },
+  child: ListView(
+    children: const [
+      ListTile(title: Text('One')),
+      ListTile(title: Text('Two')),
+      ListTile(title: Text('Three')),
+    ],
+  ),
+);
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+📌 B. Read axis and axisDirection
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+NotificationListener<ScrollNotification>(
+  onNotification: (notification) {
+    final axis = notification.metrics.axis;
+    final axisDirection = notification.metrics.axisDirection;
 
-📌 G. Important Related Widgets / APIs:
-   - ScrollDirection, TextStyle, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+    debugPrint('Axis: $axis, AxisDirection: $axisDirection');
+    return false;
+  },
+  child: ListView(
+    children: const [
+      ListTile(title: Text('One')),
+      ListTile(title: Text('Two')),
+    ],
+  ),
+);
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে ScrollDirection-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+📌 C. Horizontal scroll
+
+SizedBox(
+  height: 100,
+  child: ListView(
+    scrollDirection: Axis.horizontal,
+    children: const [
+      SizedBox(width: 120, child: ColoredBox(color: Colors.teal)),
+      SizedBox(width: 120, child: ColoredBox(color: Colors.orange)),
+    ],
+  ),
+);
+
+📌 D. Reverse scrolling
+
+ListView(
+  reverse: true,
+  children: const [
+    ListTile(title: Text('One')),
+    ListTile(title: Text('Two')),
+    ListTile(title: Text('Three')),
+  ],
+);
+
+📌 E. Use direction to control UI
+
+NotificationListener<UserScrollNotification>(
+  onNotification: (notification) {
+    if (notification.direction == ScrollDirection.reverse) {
+      // Hide a header or show a compact toolbar.
+    } else if (notification.direction == ScrollDirection.forward) {
+      // Show the header again.
+    }
+    return false;
+  },
+  child: ListView(
+    children: const [
+      ListTile(title: Text('Content')),
+      ListTile(title: Text('More content')),
+    ],
+  ),
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- ScrollDirection
+- Axis
+- AxisDirection
+- UserScrollNotification
+- ScrollNotification
+- ScrollMetrics
+- ScrollUpdateNotification
+- NotificationListener
+- ScrollController
+- ScrollPosition
+- ListView
+- GridView
+- CustomScrollView
+- PageView
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and observe forward, reverse and idle.
+2. Compare Axis.vertical and Axis.horizontal.
+3. Read ScrollMetrics.axis and axisDirection.
+4. Test reverse: true and observe physical movement.
+5. Create a horizontal ListView with a bounded height.
+6. Hide an AppBar when direction is reverse.
+7. Show the AppBar when direction is forward.
+8. Compare UserScrollNotification with ScrollUpdateNotification.
+9. Iterate over ScrollDirection.values and print each name.
 
 ================================================================================
 */
