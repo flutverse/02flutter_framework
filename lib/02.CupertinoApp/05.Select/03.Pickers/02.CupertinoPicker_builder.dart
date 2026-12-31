@@ -1,225 +1,116 @@
 // File: 02.CupertinoPicker_builder.dart
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-
-void main() => runApp(const RootApp());
-
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
-
+void main() => runApp(const BuilderPickerApp());
+class BuilderPickerApp extends StatelessWidget {
+  const BuilderPickerApp({super.key});
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(
-          // 🏷️ title: অ্যাপ বারের শিরোনাম
-          // 🔹 Default: null
-          // 📋 All Options: [Widget?, null]
-          title: const Text('CupertinoPicker.builder'),
-          // 🏷️ backgroundColor: অ্যাপ বারের রঙ
-          // 🔹 Default: ThemeData.primaryColor
-          // 📋 All Options: [Color?, null]
-          backgroundColor: CupertinoColors.systemTeal,
-          // 🏷️ foregroundColor: আইকন/টেক্সট রঙ
-          // 🔹 Default: null
-          // 📋 All Options: [Color?, null]
-          foregroundColor: Colors.white,
-        ),
-        body: Center(
-          child: SizedBox(
-            height: 180,
-            width: 220,
-            child: CupertinoPicker.builder(
-              // 🏷️ itemExtent: প্রতিটি আইটেমের উচ্চতা
-              // 🔹 Default: required
-              // 📋 All Options: [double]
-              itemExtent: 44,
-              // 🏷️ onSelectedItemChanged: নির্বাচিত আইটেম বদলে গেলে কলব্যাক
-              // 🔹 Default: required
-              // 📋 All Options: [ValueChanged<int>]
-              onSelectedItemChanged: (value) {},
-              // 🏷️ childCount: নির্মিত child-এর সংখ্যা
-              // 🔹 Default: required
-              // 📋 All Options: [int?]
-              childCount: 12,
-              // 🏷️ itemBuilder: প্রতিটি child তৈরি করার callback
-              // 🔹 Default: required
-              // 📋 All Options: [IndexedWidgetBuilder]
-              itemBuilder: (context, index) {
-                return Center(
-                  child: Text(
-                    '${index + 1}',
-                    style: const TextStyle(
-                      color: CupertinoColors.label,
-                      fontSize: 20,
-                    ),
-                  ),
-                );
-              },
-              // 🏷️ backgroundColor: পিকারের ব্যাকগ্রাউন্ড
-              // 🔹 Default: null
-              // 📋 All Options: [Color?, null]
-              backgroundColor: CupertinoColors.systemGroupedBackground,
-              // 🏷️ selectionOverlay: নির্বাচিত row-এর overlay
-              // 🔹 Default: CupertinoPickerDefaultSelectionOverlay
-              // 📋 All Options: [Widget?, null]
-              selectionOverlay: const CupertinoPickerDefaultSelectionOverlay(
-                capStartEdge: false,
-                capEndEdge: false,
-              ),
+  Widget build(BuildContext context) => const CupertinoApp(
+    debugShowCheckedModeBanner: false, home: BuilderPickerPage());
+}
+class BuilderPickerPage extends StatefulWidget {
+  const BuilderPickerPage({super.key});
+  @override
+  State<BuilderPickerPage> createState() => _BuilderPickerPageState();
+}
+class _BuilderPickerPageState extends State<BuilderPickerPage> {
+  int _selected = 0;
+  @override
+  Widget build(BuildContext context) => CupertinoPageScaffold(
+    navigationBar: const CupertinoNavigationBar(middle: Text('Picker Builder')),
+    child: SafeArea(child: Center(child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SizedBox(
+          height: 190,
+          width: 220,
+          child: CupertinoPicker.builder(
+            itemExtent: 44,
+            childCount: 12,
+            onSelectedItemChanged: (index) => setState(() => _selected = index),
+            itemBuilder: (context, index) => Center(
+              child: Text('Month ' + (index + 1).toString()),
+            ),
+            selectionOverlay: const CupertinoPickerDefaultSelectionOverlay(
+              capStartEdge: false,
+              capEndEdge: false,
             ),
           ),
         ),
-      ),
-    );
-  }
+        Text('Selected month: ' + (_selected + 1).toString()),
+      ],
+    ))),
+  );
 }
-
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: CupertinoPicker.builder)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 CupertinoPicker.builder ]
-
-📌 CupertinoPicker.builder-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - ডাইনামিক data set দিয়ে wheel picker তৈরি করে, যেখানে item count অনেক বেশি বা runtime-এ তৈরি করা হয়।
-
-2. প্যারামিটার ম্যাপিং:
-   - itemBuilder, childCount, onSelectedItemChanged, itemExtent, selectionOverlay, backgroundColor ইত্যাদি দিয়ে dynamic list selection UI তৈরি করা হয়।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: CupertinoPicker builder)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   CupertinoApp ➔ CupertinoPageScaffold ➔ ... ➔ [ 🎯 CupertinoPicker builder ]
-
-📌 CupertinoPicker builder-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - CupertinoPicker builder কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Default`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Options`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `itemExtent`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onSelectedItemChanged`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `childCount`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `itemBuilder`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - CupertinoPicker builder-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+CupertinoPicker.builder ব্যবহার করে 12টি month item lazily তৈরি করা হয়েছে।
+Scroll করলে নির্বাচিত index ও month number update হয়।
 
 ================================================================================
-🇧🇩 3. CUPERTINOPICKER BUILDER – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-
-CupertinoPicker builder:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. Default: এই ফাইলে ব্যবহৃত named argument
-  // 4. Options: এই ফাইলে ব্যবহৃত named argument
-  // 5. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 6. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 7. height: এই ফাইলে ব্যবহৃত named argument
-  // 8. width: এই ফাইলে ব্যবহৃত named argument
-  // 9. itemExtent: এই ফাইলে ব্যবহৃত named argument
-  // 10. onSelectedItemChanged: এই ফাইলে ব্যবহৃত named argument
-  // 11. childCount: এই ফাইলে ব্যবহৃত named argument
-  // 12. itemBuilder: এই ফাইলে ব্যবহৃত named argument
-  // 13. style: এই ফাইলে ব্যবহৃত named argument
-  // 14. color: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+1. itemBuilder index অনুযায়ী item widget তৈরি করে।
+2. childCount মোট item সংখ্যা নির্ধারণ করে।
+3. itemExtent প্রতিটি item-এর height নির্ধারণ করে।
+4. onSelectedItemChanged নির্বাচিত index জানায়।
+5. selectionOverlay নির্বাচিত row-এর overlay customize করে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – THEMEDATA
+🇧🇩 3. LEARNING TOPIC – CUPERTINOPICKER.BUILDER
 ================================================================================
-
-ThemeData:
-  // এই ফাইলে শনাক্ত companion/configuration type: ThemeData
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+CupertinoPicker.builder হলো CupertinoPicker-এর builder constructor। এটি
+একটি List<Widget> আগেই তৈরি না করে প্রয়োজন অনুযায়ী itemBuilder callback দিয়ে
+item তৈরি করে। বড় বা dynamic dataset-এর ক্ষেত্রে এটি memory ও build work
+সাশ্রয় করতে পারে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE
 ================================================================================
+- itemExtent: double; item height, required।
+- onSelectedItemChanged: ValueChanged<int>; selected index callback।
+- itemBuilder: IndexedWidgetBuilder; index থেকে widget তৈরি করে।
+- childCount: int?; item সংখ্যা; null হলে builder সীমাহীন item দিতে পারে।
+- backgroundColor: Color?; picker background।
+- selectionOverlay: Widget?; selected row overlay।
+- scrollController: FixedExtentScrollController?; scroll position control।
+- looping: bool; item sequence circularভাবে repeat করে কি না।
+- useMagnifier: bool; magnifier effect।
+- magnification: double; magnifier scale।
 
-📌 A. Basic use
-   - `CupertinoPicker builder`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+- CupertinoPicker: fixed children list-এর constructor।
+- IndexedWidgetBuilder: BuildContext ও index নিয়ে Widget ফেরত দেয়।
+- FixedExtentScrollController: selected item position control।
+- CupertinoPickerDefaultSelectionOverlay: default selection overlay।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, Default, Options, backgroundColor` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+- childCount null রেখে সীমাহীন index handling পরীক্ষা করুন।
+- index range check করে data list থেকে item দেখান।
+- scrollController দিয়ে initialItem সেট করুন।
+- selectionOverlay বাদ দিয়ে default behavior দেখুন।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+- CupertinoPicker
+- CupertinoPicker.builder
+- IndexedWidgetBuilder
+- FixedExtentScrollController
+- CupertinoPickerDefaultSelectionOverlay
+- ListWheelChildBuilderDelegate
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
-
-📌 G. Important Related Widgets / APIs:
-   - CupertinoPicker builder, ThemeData, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
-
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে CupertinoPicker builder-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
-
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+1. 100টি numbered item তৈরি করুন।
+2. itemBuilder-এ data list থেকে নাম দেখান।
+3. initialItem 5 দিয়ে শুরু করুন।
+4. selected index থেকে corresponding data দেখান।
 ================================================================================
 */
