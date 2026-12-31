@@ -1,274 +1,428 @@
-// File: 15.M3_Dynamic_Color.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const Material3ColorPracticeApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class Material3ColorPracticeApp extends StatelessWidget {
+  const Material3ColorPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('15.M3 Dynamic Color Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
+  Widget build(BuildContext context) {
+    final lightScheme = ColorScheme.fromSeed(
+      seedColor: Colors.teal,
+      brightness: Brightness.light,
+      dynamicSchemeVariant: DynamicSchemeVariant.tonalSpot,
+    );
+
+    final darkScheme = ColorScheme.fromSeed(
+      seedColor: Colors.teal,
+      brightness: Brightness.dark,
+      dynamicSchemeVariant: DynamicSchemeVariant.tonalSpot,
+    );
+
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        useMaterial3: true,
+        colorScheme: lightScheme,
       ),
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // Section 3: Seed-based fallback (no external package required)
-            Builder(
-              builder: (context) {
-                final dynamicScheme = ColorScheme.fromSeed(
-                  seedColor: Colors.indigo,
-                );
-                return Container(
-                  color: dynamicScheme.primaryContainer,
-                  padding: const EdgeInsets.all(24),
-                  child: const Text(
-                    'Dynamic color via DynamicColorBuilder',
-                    style: TextStyle(color: Colors.white),
+      darkTheme: ThemeData(
+        useMaterial3: true,
+        colorScheme: darkScheme,
+      ),
+      themeMode: ThemeMode.light,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Material 3 Color Practice')),
+        body: Builder(
+          builder: (context) {
+            final scheme = Theme.of(context).colorScheme;
+
+            return Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(24),
+                    color: scheme.primaryContainer,
+                    child: Text(
+                      'Primary container',
+                      style: TextStyle(color: scheme.onPrimaryContainer),
+                    ),
                   ),
-                );
-              },
-            ),
-            const SizedBox(height: 16),
-            // Section 4: ColorScheme.fromSeed (seed-based Material 3 palette)
-            Theme(
-              data: ThemeData(
-                useMaterial3: true,
-                colorScheme: ColorScheme.fromSeed(
-                  seedColor: Colors.teal,
-                  brightness: Brightness.light,
-                ),
-              ),
-              child: Container(
-                color: Theme.of(context).colorScheme.secondaryContainer,
-                padding: const EdgeInsets.all(24),
-                child: Text(
-                  'Static seed color via ColorScheme.fromSeed',
-                  style: TextStyle(
-                    color: Theme.of(context).colorScheme.onSecondaryContainer,
+                  const SizedBox(height: 16),
+                  FilledButton(
+                    onPressed: () {},
+                    child: const Text('Material 3 action'),
                   ),
-                ),
+                  const SizedBox(height: 24),
+                  _ColorRolePreview(
+                    label: 'Dark scheme preview',
+                    color: darkScheme.surfaceContainerHighest,
+                    foreground: darkScheme.onSurface,
+                  ),
+                ],
               ),
-            ),
-          ],
+            );
+          },
         ),
       ),
-    ),
-  );
+    );
+  }
+}
+
+class _ColorRolePreview extends StatelessWidget {
+  const _ColorRolePreview({
+    required this.label,
+    required this.color,
+    required this.foreground,
+  });
+
+  final String label;
+  final Color color;
+  final Color foreground;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(20),
+      color: color,
+      child: Text(label, style: TextStyle(color: foreground)),
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 Section 2: লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: M3 Dynamic Color)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ Column ➔ [ 🎯 DynamicColorBuilder / ColorScheme.fromSeed ]
-
-📌 M3 Dynamic Color-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - Material 3 Dynamic Color দিয়ে ইউজার ডিভাইসের ওয়লপেপার থেকে রঙ নেওয়া।
-   -ColorScheme.fromSeed দিয়ে বীজ রঙ (seed color) থেকে সেমান্টিক প্যালেট তৈরি করা।
-2. প্যারামিটার ম্যাপিং:
-   - DynamicColorBuilder: lightDynamic ও darkDynamic ColorScheme রিটার্ন করে।
-   - ColorScheme.fromSeed: seedColor, brightness প্যারামিটার দিয়ে ColorScheme তৈরি করে।
-================================================================================
-*/
-
-/*
-================================================================================
-Section 3: DynamicColorBuilder – ALL PROPERTIES WITH DEFAULT VALUES
-================================================================================
-- builder: Widget Function(BuildContext, ColorScheme? lightDynamic, ColorScheme? darkDynamic) (required)
-- dynamicColorLight: ColorScheme? = null
-- dynamicColorDark: ColorScheme? = null
-- useMaterial3: bool = false
-================================================================================
-*/
-
-/*
-================================================================================
-Section 4: ColorScheme.fromSeed – ALL MAIN PROPERTIES WITH DEFAULT VALUES
-================================================================================
-- seedColor: Color (required)
-- brightness: Brightness = Brightness.light
-- primary: Color? = null
-- onPrimary: Color? = null
-- secondary: Color? = null
-- onSecondary: Color? = null
-- tertiary: Color? = null
-- onTertiary: Color? = null
-- error: Color? = null
-- onError: Color? = null
-- background: Color? = null
-- onBackground: Color? = null
-- surface: Color? = null
-- onSurface: Color? = null
-- surfaceVariant: Color? = null
-- onSurfaceVariant: Color? = null
-- inverseSurface: Color? = null
-- onInverseSurface: Color? = null
-- inversePrimary: Color? = null
-- surfaceTint: Color? = null
-- outline: Color? = null
-- outlineVariant: Color? = null
-- shadow: Color? = null
-- scrim: Color? = null
-- surfaceContainerHighest: Color? = null
-- surfaceContainerHigh: Color? = null
-- surfaceContainer: Color? = null
-- surfaceContainerLow: Color? = null
-- surfaceContainerLowest: Color? = null
-================================================================================
-*/
-
-/*
-================================================================================
-Section 5: EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-🔗 Related: ThemeData, ColorScheme, DynamicColorBuilder, Platform
-📝 Practice Tasks:
-1. ColorScheme.fromSeed-এ tertiary রঙ যোগ করুন।
-2. DynamicColorBuilder-এ darkDynamic হ্যান্ডেল করুন।
-💡 Snippet:
-```dart
-ColorScheme.fromSeed(seedColor: Colors.indigo, brightness: Brightness.light)
-```
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: M3 Dynamic Color)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 M3 Dynamic Color ]
-
-📌 M3 Dynamic Color-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - M3 Dynamic Color কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `dart`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `mainAxisSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `builder`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `seedColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - M3 Dynamic Color-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. ColorScheme.fromSeed() seedColor থেকে coordinated Material 3 color roles generate করে।
+2. brightness light/dark palette নির্ধারণ করে।
+3. dynamicSchemeVariant palette generation style নির্বাচন করে।
+4. ThemeData.colorScheme-এ generated scheme assign করা হয়।
+5. MaterialApp.theme ও darkTheme আলাদা brightness scheme provide করে।
+6. Theme.of(context).colorScheme দিয়ে current theme-এর semantic colors access করা হয়।
+7. primaryContainer/onPrimaryContainer pair foreground/background contrast দেয়।
 
 ================================================================================
-🇧🇩 3. M3 DYNAMIC COLOR – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – MATERIAL 3 DYNAMIC COLOR
 ================================================================================
 
-M3 Dynamic Color:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. dart: এই ফাইলে ব্যবহৃত named argument
-  // 3. package: এই ফাইলে ব্যবহৃত named argument
-  // 4. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 6. mainAxisSize: এই ফাইলে ব্যবহৃত named argument
-  // 7. builder: এই ফাইলে ব্যবহৃত named argument
-  // 8. seedColor: এই ফাইলে ব্যবহৃত named argument
-  // 9. color: এই ফাইলে ব্যবহৃত named argument
-  // 10. padding: এই ফাইলে ব্যবহৃত named argument
-  // 11. style: এই ফাইলে ব্যবহৃত named argument
-  // 12. height: এই ফাইলে ব্যবহৃত named argument
-  // 13. data: এই ফাইলে ব্যবহৃত named argument
-  // 14. useMaterial3: এই ফাইলে ব্যবহৃত named argument
+📌 Material 3 color generation:
+   - ColorScheme.fromSeed() একটি fixed seed color থেকে tonal palette generate করে।
+   - Generated roles primary/secondary/tertiary/surface/error colors coordinate করে।
+   - Light ও dark brightness-এর জন্য আলাদা scheme তৈরি করা যায়।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Important distinction:
+   1. ColorScheme.fromSeed() fixed seed color থেকে palette তৈরি করে।
+   2. এটি নিজে device wallpaper/system accent color read করে না।
+   3. Android wallpaper-based system dynamic color পেতে external dynamic_color package-এর
+      DynamicColorBuilder ব্যবহার করা যায়।
+   4. DynamicColorBuilder lightDynamic/darkDynamic ColorScheme দিতে পারে; unavailable হলে
+      ColorScheme.fromSeed() fallback হিসেবে ব্যবহার করা যায়।
+   5. ColorScheme.fromImageProvider() image থেকে dominant color extract করে scheme generate করে।
+
+📌 DynamicSchemeVariant:
+   - tonalSpot
+   - fidelity
+   - content
+   - expressive
+   - fruitSalad
+   - monochrome
+   - neutral
+   - vibrant
+   - rainbow
+
+📌 Important:
+   1. seedColor palette generation-এর starting point।
+   2. brightness light/dark palette choose করে।
+   3. contrastLevel contrast adjustment control করে।
+   4. dynamicSchemeVariant palette style পরিবর্তন করে।
+   5. fromSeed() optional role overrides support করে।
+   6. Semantic roles যেমন primary/onPrimary ব্যবহার করো; raw Colors.* hardcode কমাও।
+   7. Dynamic system color availability platform/device/package support-এর উপর নির্ভর করে।
+
+📌 শেখার লক্ষ্য:
+   - Seed-based palette generation বোঝা।
+   - Wallpaper dynamic color ও seed color-এর পার্থক্য বোঝা।
+   - DynamicSchemeVariant ও contrastLevel ব্যবহার করা।
+   - Light/dark ColorScheme তৈরি করা।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – TEXTSTYLE
+🇧🇩 4. MAIN API REFERENCE – COLORSCHEME.FROMSEED
 ================================================================================
 
-TextStyle:
-  // এই ফাইলে শনাক্ত companion/configuration type: TextStyle
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+ColorScheme.fromSeed({
+  required Color seedColor,
+  Brightness brightness = Brightness.light,
+  Color? primary,
+  Color? onPrimary,
+  Color? primaryContainer,
+  Color? onPrimaryContainer,
+  Color? secondary,
+  Color? onSecondary,
+  Color? secondaryContainer,
+  Color? onSecondaryContainer,
+  Color? tertiary,
+  Color? onTertiary,
+  Color? tertiaryContainer,
+  Color? onTertiaryContainer,
+  Color? error,
+  Color? onError,
+  Color? errorContainer,
+  Color? onErrorContainer,
+  Color? surface,
+  Color? onSurface,
+  Color? onSurfaceVariant,
+  Color? outline,
+  Color? outlineVariant,
+  Color? shadow,
+  Color? scrim,
+  Color? inverseSurface,
+  Color? onInverseSurface,
+  Color? inversePrimary,
+  DynamicSchemeVariant dynamicSchemeVariant = DynamicSchemeVariant.tonalSpot,
+  double contrastLevel = 0.0,
+  ...
+})
+
+📌 Note:
+   - Additional Material 3 role overrides-ও supported।
+   - এখানে commonly used parameters দেখানো হয়েছে; এটি full constructor signature নয়।
+
+1. seedColor → Color
+   - Required।
+   - Palette generation-এর base color।
+
+2. brightness → Brightness
+   - Default Brightness.light।
+   - Light/dark tonal palette select করে।
+
+3. dynamicSchemeVariant → DynamicSchemeVariant
+   - Default DynamicSchemeVariant.tonalSpot।
+   - Generated palette-এর style নির্বাচন করে।
+
+4. contrastLevel → double
+   - Default 0.0।
+   - Generated color roles-এর contrast adjust করে।
+
+5. primary/secondary/tertiary
+   - Main semantic accent roles।
+
+6. onPrimary/onSecondary/onTertiary
+   - সংশ্লিষ্ট background role-এর foreground colors।
+
+7. primaryContainer/secondaryContainer/tertiaryContainer
+   - Container surface roles।
+
+8. error/errorContainer
+   - Error state colors।
+
+9. surface/onSurface/surfaceVariant roles
+   - Surface ও content colors।
+
+10. outline/outlineVariant
+    - Border/divider colors।
+
+11. inverseSurface/onInverseSurface/inversePrimary
+    - Inverse surface/content roles।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 DYNAMICSCHEMEVARIANT – ENUM VALUES
 ================================================================================
 
-📌 A. Basic use
-   - `M3 Dynamic Color`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. tonalSpot
+   - Default balanced Material tonal palette।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, dart, package, backgroundColor, foregroundColor` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+2. fidelity
+   - Seed color-এর fidelity বেশি রাখে।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+3. content
+   - Source/content color-এর উপর বেশি নির্ভর করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+4. expressive
+   - More expressive palette variation।
 
-📌 G. Important Related Widgets / APIs:
-   - M3 Dynamic Color, TextStyle, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+5. fruitSalad
+   - Strongly contrasting accent palette।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে M3 Dynamic Color-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+6. monochrome
+   - Monochromatic palette।
+
+7. neutral
+   - Low-chroma neutral palette।
+
+8. vibrant
+   - Higher-chroma palette।
+
+9. rainbow
+   - Broad rainbow-like palette।
+
+================================================================================
+🇧🇩 4.2 COLORSCHEME.FROMIMAGEPROVIDER
+================================================================================
+
+ColorScheme.fromImageProvider({
+  required ImageProvider provider,
+  Brightness brightness = Brightness.light,
+  DynamicSchemeVariant dynamicSchemeVariant = DynamicSchemeVariant.tonalSpot,
+  double contrastLevel = 0.0,
+  ...
+}) → Future<ColorScheme>
+
+1. provider → ImageProvider
+   - Required; source image provider।
+
+2. brightness → Brightness
+   - Generated light/dark scheme।
+
+3. dynamicSchemeVariant → DynamicSchemeVariant
+   - Palette generation style।
+
+4. contrastLevel → double
+   - Contrast adjustment।
+
+📌 Image provider থেকে prominent color extract করে coordinated scheme তৈরি করে।
+📌 এটি asynchronous; Future<ColorScheme> ফেরত দেয়।
+
+================================================================================
+🇧🇩 4.3 OPTIONAL SYSTEM DYNAMIC COLOR – EXTERNAL PACKAGE
+================================================================================
+
+📌 DynamicColorBuilder Flutter Material core-এর class নয়।
+   - এটি dynamic_color package থেকে আসে।
+   - Package dependency add করতে হবে:
+     dynamic_color
+
+📌 Typical usage:
+
+DynamicColorBuilder(
+  builder: (lightDynamic, darkDynamic) {
+    final lightScheme = lightDynamic ??
+        ColorScheme.fromSeed(seedColor: Colors.teal);
+
+    final darkScheme = darkDynamic ??
+        ColorScheme.fromSeed(
+          seedColor: Colors.teal,
+          brightness: Brightness.dark,
+        );
+
+    return MaterialApp(
+      theme: ThemeData(colorScheme: lightScheme, useMaterial3: true),
+      darkTheme: ThemeData(colorScheme: darkScheme, useMaterial3: true),
+    );
+  },
+);
+
+📌 lightDynamic/darkDynamic null হলে fallback scheme ব্যবহার করো।
+📌 Platform support ও system dynamic color availability package documentation অনুযায়ী যাচাই করো।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. ColorScheme
+   - Material 3 semantic color roles।
+
+2. ThemeData
+   - App-wide color scheme রাখে।
+
+3. Theme
+   - Theme.of(context).colorScheme access দেয়।
+
+4. DynamicSchemeVariant
+   - Seed-based palette style enum।
+
+5. Brightness
+   - Light/dark palette mode।
+
+6. Color
+   - Seed ও individual role color।
+
+7. ColorScheme.fromImageProvider
+   - Image-based palette generation।
+
+8. ThemeMode
+   - MaterialApp light/dark/system selection।
+
+9. DynamicColorBuilder
+   - dynamic_color package-এর system dynamic color builder।
+
+10. ThemeExtension
+    - Custom application color roles যোগ করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Light scheme
+
+final lightScheme = ColorScheme.fromSeed(
+  seedColor: Colors.teal,
+  brightness: Brightness.light,
+);
+
+📌 B. Dark scheme
+
+final darkScheme = ColorScheme.fromSeed(
+  seedColor: Colors.teal,
+  brightness: Brightness.dark,
+);
+
+📌 C. Choose variant
+
+final vibrantScheme = ColorScheme.fromSeed(
+  seedColor: Colors.teal,
+  dynamicSchemeVariant: DynamicSchemeVariant.vibrant,
+);
+
+📌 D. Increase contrast
+
+final highContrast = ColorScheme.fromSeed(
+  seedColor: Colors.teal,
+  contrastLevel: 1.0,
+);
+
+📌 E. Image-based scheme
+
+final scheme = await ColorScheme.fromImageProvider(
+  provider: const AssetImage('assets/images/sample.jpg'),
+);
+
+📌 F. Compare variants
+   - tonalSpot, expressive, fidelity ও monochrome compare করো।
+
+📌 G. Dynamic fallback
+   - Device dynamic scheme unavailable হলে fromSeed() fallback দাও।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- ColorScheme
+- ThemeData
+- Theme
+- DynamicSchemeVariant
+- Brightness
+- Color
+- ThemeMode
+- ColorScheme.fromImageProvider
+- DynamicColorBuilder (external package)
+- ThemeExtension
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and inspect generated color roles.
+2. Create light and dark schemes from one seed.
+3. Change DynamicSchemeVariant.
+4. Change contrastLevel.
+5. Override primary/secondary/tertiary roles.
+6. Compare tonalSpot, expressive and monochrome.
+7. Generate a scheme from an image.
+8. Explain the difference between seed-based and wallpaper-based dynamic color.
+9. Explore dynamic_color package and DynamicColorBuilder.
+10. Add fallback behavior when system dynamic colors are unavailable.
 
 ================================================================================
 */
