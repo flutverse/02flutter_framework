@@ -145,6 +145,7 @@ ListView.custom({
 
 10. itemExtentBuilder → ItemExtentBuilder?
     - Default null।
+    - Signature: double? Function(int index, SliverLayoutDimensions dimensions)
     - index ও SliverLayoutDimensions অনুযায়ী child-এর main-axis extent নির্ধারণ করে।
 
 11. childrenDelegate → SliverChildDelegate
@@ -336,7 +337,8 @@ ListView.custom(
     childCount: items.length,
     findChildIndexCallback: (key) {
       final valueKey = key as ValueKey<String>;
-      return items.indexWhere((item) => item.id == valueKey.value);
+      final index = items.indexWhere((item) => item.id == valueKey.value);
+      return index == -1 ? null : index;
     },
   ),
 );
