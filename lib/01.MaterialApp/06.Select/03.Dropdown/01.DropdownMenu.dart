@@ -45,7 +45,7 @@ DropdownMenu দিয়ে Dart, Flutter ও Kotlin থেকে একটি lan
 🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 1. DropdownMenu<T> generic type selection value-এর type নির্ধারণ করে।
-2. initialSelection প্রথম selected value নির্ধারণ করে।
+2. initialSelection শুধু initial selected value নির্ধারণ করে; এটি reactive value property নয়।
 3. dropdownMenuEntries প্রতিটি option-এর value ও label দেয়।
 4. onSelected নতুন selected value দেয়।
 5. setState() selected value update করে।
@@ -54,8 +54,9 @@ DropdownMenu দিয়ে Dart, Flutter ও Kotlin থেকে একটি lan
 🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – DROPDOWNMENU
 ================================================================================
 DropdownMenu হলো Material 3 text-field-like dropdown selection widget।
-ব্যবহারকারী menu open করে একটি entry নির্বাচন করে। এটি controlled input-এর মতো
-parent state update callback দেয়; initialSelection initial value নির্ধারণ করে।
+ব্যবহারকারী menu open করে একটি entry নির্বাচন করে। onSelected callback parent-কে
+নতুন value জানায়; initialSelection শুধু initial value, external state বদলালেই
+menu-এর internal selection স্বয়ংক্রিয়ভাবে controlled value হিসেবে sync হয় না।
 
 ================================================================================
 🇧🇩 4. MAIN API REFERENCE
