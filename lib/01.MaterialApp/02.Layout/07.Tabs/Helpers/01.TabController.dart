@@ -1,57 +1,100 @@
-// File: 01.TabController.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const TabControllerPracticeApp());
+
+class TabControllerPracticeApp extends StatelessWidget {
+  const TabControllerPracticeApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return const MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text('01.TabController Practice'),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
+      home: TabControllerPracticePage(),
+    );
+  }
+}
+
+class TabControllerPracticePage extends StatefulWidget {
+  const TabControllerPracticePage({super.key});
+
+  @override
+  State<TabControllerPracticePage> createState() =>
+      _TabControllerPracticePageState();
+}
+
+class _TabControllerPracticePageState extends State<TabControllerPracticePage>
+    with SingleTickerProviderStateMixin {
+  late final TabController _tabController;
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(
+      length: 3,
+      initialIndex: 0,
+      vsync: this,
+    );
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('TabController Practice'),
+        bottom: TabBar(
+          controller: _tabController,
+          tabs: const [
+            Tab(text: 'One', icon: Icon(Icons.looks_one)),
+            Tab(text: 'Two', icon: Icon(Icons.looks_two)),
+            Tab(text: 'Three', icon: Icon(Icons.looks_3)),
+          ],
         ),
-        body: DefaultTabController(
-          // 🏷️ length: number of tabs
-          // 🔹 Default: required
-          // 📋 All Options: int
-          length: 2,
-
-          // 🏷️ initialIndex: initial tab index
-          // 🔹 Default: 0
-          // 📋 All Options: int
-          initialIndex: 0,
-
-          // 🏷️ child: tab content
-          // 🔹 Default: required
-          // 📋 All Options: Widget
-          child: Column(
-            children: const [
-              // 🏷️ tabs: list of tabs
-              // 🔹 Default: required
-              // 📋 All Options: List<Widget>
-              TabBar(
-                tabs: [
-                  Tab(text: "One"),
-                  Tab(text: "Two"),
-                ],
-              ),
-              Expanded(
-                child: TabBarView(
-                  children: [
-                    Center(child: Text("One")),
-                    Center(child: Text("Two")),
-                  ],
-                ),
-              ),
-            ],
+      ),
+      body: Column(
+        children: [
+          Expanded(
+            child: TabBarView(
+              controller: _tabController,
+              children: const [
+                Center(child: Text('First tab content')),
+                Center(child: Text('Second tab content')),
+                Center(child: Text('Third tab content')),
+              ],
+            ),
           ),
-        ),
+          Padding(
+            padding: const EdgeInsets.all(12),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                ElevatedButton(
+                  onPressed: () => _tabController.animateTo(0),
+                  child: const Text('Tab 1'),
+                ),
+                ElevatedButton(
+                  onPressed: () => _tabController.animateTo(1),
+                  child: const Text('Tab 2'),
+                ),
+                ElevatedButton(
+                  onPressed: () => _tabController.animateTo(2),
+                  child: const Text('Tab 3'),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -59,182 +102,238 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: DefaultTabController)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ [ 🎯 DefaultTabController ]
 
-📌 DefaultTabController-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - tab navigation ও tab content-এর controller-driven layout তৈরি করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - length, initialIndex, child
+1. TabControllerPracticePage একটি StatefulWidget।
+2. SingleTickerProviderStateMixin animation-এর জন্য TickerProvider সরবরাহ করে।
+3. initState() method-এ TabController তৈরি করা হয়েছে।
+4. length: 3 হওয়ায় TabBar-এর tabs এবং TabBarView-এর children—দুটিতেই তিনটি item আছে।
+5. TabBar ও TabBarView-তে একই controller দেওয়া হয়েছে।
+6. animateTo(index) programmatically selected tab পরিবর্তন করে।
+7. dispose() method-এ TabController dispose করা হয়েছে।
 
 ================================================================================
-Section 3: DefaultTabController – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 3. CLASS OVERVIEW – TABCONTROLLER
 ================================================================================
-DefaultTabController({
-  Key? key,
-  required int length,
-  int initialIndex = 0,
-  required Widget child,
-})
 
-Section 4: TabController – ALL MAIN PROPERTIES WITH DEFAULT VALUES
+📌 TabController কী?
+   - TabBar ও TabBarView-এর selected tab এবং animation state coordinate করে।
+   - এটি Widget নয়; ChangeNotifier-based controller class।
+   - TabBar ও TabBarView-তে একই controller দিতে হয়।
+
+📌 কখন ব্যবহার করবে?
+   1. StatefulWidget-এর মধ্যে controller নিজে তৈরি ও পরিচালনা করতে চাইলে।
+   2. Button বা অন্য interaction থেকে tab programmatically change করতে চাইলে।
+   3. Tab index, animation, offset বা previousIndex পড়তে হলে।
+
+📌 গুরুত্বপূর্ণ নিয়ম:
+   1. length TabBar.tabs ও TabBarView.children-এর সংখ্যার সঙ্গে match করতে হবে।
+   2. vsync required; সাধারণত SingleTickerProviderStateMixin ব্যবহার করা হয়।
+   3. initialIndex অবশ্যই valid range-এ হতে হবে।
+   4. TabController তৈরি করলে dispose() করতে হবে।
+   5. DefaultTabController ব্যবহার করলে আলাদা TabController তৈরি করার প্রয়োজন হয় না।
+
+📌 শেখার লক্ষ্য:
+   - TabController lifecycle পরিচালনা করা।
+   - TabBar ও TabBarView synchronize করা।
+   - animateTo() দিয়ে tab পরিবর্তন করা।
+   - Controller-এর index ও animation properties বোঝা।
+
 ================================================================================
+🇧🇩 4. MAIN API REFERENCE – TABCONTROLLER
+================================================================================
+
 TabController({
-  required int length,
-  TickerProvider vsync,
   int initialIndex = 0,
-  Duration animationDuration = Duration(milliseconds: 300),
+  Duration? animationDuration,
+  required int length,
+  required TickerProvider vsync,
 })
-TabController.length, .index, .indexIsChanging, .previousIndex, .offset, .animateTo
 
-Section 5: EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-Snippets:
-  DefaultTabController(
-    length: 3,
-    child: Column(children: [TabBar(tabs: [...]), Expanded(child: TabBarView(children: [...]))]),
-  )
+📌 Constructor Parameters:
 
-Related widgets: Tab, TabBar, TabBarView, TabController
+1. initialIndex
+   - Type: int
+   - Default: 0
+   - প্রথম selected tab-এর zero-based index।
+   - length zero হলে initialIndex অবশ্যই 0 হতে হবে।
 
-Practice tasks:
-  1. 3 tab-এর DefaultTabController তৈরি করুন।
-  2. initialIndex 1 করুন।
-================================================================================
-*/
+2. animationDuration
+   - Type: Duration?
+   - Default: null; internally kTabScrollDuration ব্যবহার করে।
+   - TabController ও TabBarView animation duration নিয়ন্ত্রণ করে।
 
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: TabController)
-================================================================================
+3. length
+   - Type: int
+   - Required।
+   - মোট tab সংখ্যা।
+   - Negative হতে পারবে না।
+   - TabBar.tabs ও TabBarView.children-এর count-এর সঙ্গে match করতে হবে।
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 TabController ]
-
-📌 TabController-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - TabController কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `length`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Default`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Options`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `initialIndex`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `tabs`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `text`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `milliseconds`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - এটি state, controller বা layout configuration-এর সঙ্গে সম্পর্কিত হতে পারে।
-   - Controller ব্যবহার করলে lifecycle শেষে `dispose()` করতে হবে; callback-এ state পরিবর্তন হলে parent rebuild হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - TabController-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+4. vsync
+   - Type: TickerProvider
+   - Required।
+   - AnimationController-এর ticker provider।
 
 ================================================================================
-🇧🇩 3. TABCONTROLLER – API / CONFIGURATION REFERENCE
+🇧🇩 4.1 TABCONTROLLER – PROPERTIES
 ================================================================================
 
-TabController:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. length: এই ফাইলে ব্যবহৃত named argument
-  // 6. Default: এই ফাইলে ব্যবহৃত named argument
-  // 7. Options: এই ফাইলে ব্যবহৃত named argument
-  // 8. initialIndex: এই ফাইলে ব্যবহৃত named argument
-  // 9. tabs: এই ফাইলে ব্যবহৃত named argument
-  // 10. text: এই ফাইলে ব্যবহৃত named argument
-  // 11. Widget: এই ফাইলে ব্যবহৃত named argument
-  // 12. milliseconds: এই ফাইলে ব্যবহৃত named argument
-  // 13. Snippets: এই ফাইলে ব্যবহৃত named argument
-  // 14. widgets: এই ফাইলে ব্যবহৃত named argument
+1. animation → Animation<double>?
+   - TabBar indicator ও TabBarView scroll position-এর animation value।
+   - Value সাধারণত 0.0 থেকে length - 1.0 range-এ থাকে।
+   - Controller dispose হলে null হতে পারে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+2. animationDuration → Duration
+   - Tab transition animation duration।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – TABCONTROLLER
-================================================================================
+3. index → int
+   - Currently selected tab index।
+   - Getter/setter; value valid tab range-এর মধ্যে হতে হবে।
 
-TabController:
-  // এই ফাইলে শনাক্ত companion/configuration type: TabController
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+4. indexIsChanging → bool
+   - animateTo() call-এর কারণে tab transition চললে true।
+
+5. length → int
+   - Total tab count; read-only।
+
+6. offset → double
+   - animation value ও index-এর difference।
+   - Getter/setter; drag/scroll-এর সময় tab transition offset বোঝায়।
+
+7. previousIndex → int
+   - আগের selected tab index; read-only।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.2 TABCONTROLLER – METHODS
 ================================================================================
 
-📌 A. Basic use
-   - `TabController`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. animateTo(
+     int value, {
+       Duration? duration,
+       Curve curve = Curves.ease,
+     }
+   ) → void
+   - নির্দিষ্ট tab index-এ animation চালায়।
+   - index ও previousIndex update করে।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, length` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+2. addListener(VoidCallback listener) → void
+   - Controller state পরিবর্তনে listener register করে।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+3. removeListener(VoidCallback listener) → void
+   - আগে register করা listener remove করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+4. dispose() → void
+   - AnimationController ও ChangeNotifier resources release করে।
+   - Controller আর ব্যবহার করা যাবে না।
 
-📌 G. Important Related Widgets / APIs:
-   - TabController, TabController, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+📌 Inherited ChangeNotifier API:
+   - hasListeners
+   - notifyListeners()
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে TabController-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. TabBar
+   - Tab navigation controls দেখায়।
+
+2. TabBarView
+   - Selected tab অনুযায়ী page content দেখায়।
+
+3. DefaultTabController
+   - Descendant TabBar/TabBarView-কে inherited TabController সরবরাহ করে।
+
+4. TickerProvider
+   - AnimationController-এর ticker সরবরাহ করে।
+
+5. SingleTickerProviderStateMixin
+   - একটি AnimationController/TabController-এর জন্য ticker সরবরাহ করে।
+
+6. TickerProviderStateMixin
+   - একাধিক ticker প্রয়োজন হলে ব্যবহার করা যায়।
+
+7. ChangeNotifier
+   - Listener notification mechanism সরবরাহ করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Change selected tab
+
+_tabController.animateTo(2);
+
+📌 B. Read current tab index
+
+final selectedIndex = _tabController.index;
+
+📌 C. Read previous tab index
+
+final previousIndex = _tabController.previousIndex;
+
+📌 D. Listen to controller changes
+
+_tabController.addListener(() {
+  debugPrint('Selected tab: ${_tabController.index}');
+});
+
+📌 E. Read animation value
+
+final animationValue = _tabController.animation?.value;
+
+📌 F. Custom animation duration
+
+_tabController.animateTo(
+  1,
+  duration: const Duration(milliseconds: 500),
+  curve: Curves.easeInOut,
+);
+
+📌 G. Set index directly
+
+_tabController.index = 0;
+
+// Direct index assignment changes selection without playing animateTo animation.
+
+📌 H. Dispose controller
+
+@override
+void dispose() {
+  _tabController.dispose();
+  super.dispose();
+}
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- TabController
+- TabBar
+- TabBarView
+- DefaultTabController
+- TickerProvider
+- SingleTickerProviderStateMixin
+- TickerProviderStateMixin
+- AnimationController
+- Animation
+- ChangeNotifier
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a TabController with three tabs.
+2. Connect one controller to TabBar and TabBarView.
+3. Change initialIndex to 1.
+4. Use animateTo() to navigate to the third tab.
+5. Display index and previousIndex.
+6. Add a listener and print the current index.
+7. Read animation.value and offset.
+8. Change animationDuration.
+9. Compare direct index assignment with animateTo().
+10. Dispose TabController in the State lifecycle.
 
 ================================================================================
 */
