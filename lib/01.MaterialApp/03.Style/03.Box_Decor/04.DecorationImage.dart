@@ -92,7 +92,8 @@ class DecorationImagePracticeApp extends StatelessWidget {
 
 📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
    1. image required।
-   2. fit null হলে image paint-এর default fitting behavior ব্যবহার হয়।
+   2. fit null হলে centerSlice null থাকলে BoxFit.scaleDown, centerSlice non-null
+      থাকলে BoxFit.fill ব্যবহার হয়।
    3. alignment default Alignment.center।
    4. repeat default ImageRepeat.noRepeat।
    5. matchTextDirection default false।
@@ -116,8 +117,7 @@ class DecorationImagePracticeApp extends StatelessWidget {
 ================================================================================
 
 const DecorationImage({
-  required ImageProvider<Object> image,
-  ImageProvider<Object>? placeholder,
+  required ImageProvider image,
   ImageErrorListener? onError,
   ColorFilter? colorFilter,
   BoxFit? fit,
@@ -134,55 +134,52 @@ const DecorationImage({
 
 📌 Constructor Parameters:
 
-1. image → ImageProvider<Object>
+1. image → ImageProvider
    - Required।
    - Main image source provider; AssetImage/NetworkImage/FileImage/MemoryImage ব্যবহার হয়।
 
-2. placeholder → ImageProvider<Object>?
-   - Main image loading অবস্থায় optional placeholder image paint করে।
+2. onError → ImageErrorListener?
+   - Main image load/decode failure হলে error callback।
 
-3. onError → ImageErrorListener?
-   - Main image বা placeholder load/decode failure হলে error callback।
-
-4. colorFilter → ColorFilter?
+3. colorFilter → ColorFilter?
    - Image paint করার আগে color filter apply করে।
 
-5. fit → BoxFit?
+4. fit → BoxFit?
    - Image box-এর মধ্যে কীভাবে fit/crop হবে।
 
-6. alignment → AlignmentGeometry
+5. alignment → AlignmentGeometry
    - Default Alignment.center।
    - Image-এর alignment/position নির্ধারণ করে।
 
-7. centerSlice → Rect?
+6. centerSlice → Rect?
    - Nine-patch scaling-এর center region নির্ধারণ করে।
    - Resizable frame/button image-এ ব্যবহার হয়।
 
-8. repeat → ImageRepeat
+7. repeat → ImageRepeat
    - Default ImageRepeat.noRepeat।
    - Box-এর uncovered area-তে image repeat করবে কি না।
 
-9. matchTextDirection → bool
+8. matchTextDirection → bool
    - Default false।
    - TextDirection অনুযায়ী image horizontally flip করবে কি না।
 
-10. scale → double
+9. scale → double
     - Default 1.0।
     - Image pixel density scale factor।
 
-11. opacity → double
+10. opacity → double
     - Default 1.0।
     - Image pixel opacity multiplier।
 
-12. filterQuality → FilterQuality
+11. filterQuality → FilterQuality
     - Default FilterQuality.medium।
     - Image scaling-এর sampling quality/performance trade-off।
 
-13. invertColors → bool
+12. invertColors → bool
     - Default false।
     - Image colors invert করবে কি না।
 
-14. isAntiAlias → bool
+13. isAntiAlias → bool
     - Default false।
     - Image painting-এ anti-aliasing প্রয়োগ করবে কি না।
 
@@ -190,14 +187,11 @@ const DecorationImage({
 🇧🇩 4.1 DECORATIONIMAGE – PROPERTIES
 ================================================================================
 
-1. image → ImageProvider<Object>
+1. image → ImageProvider
    - Main image source।
 
-2. placeholder → ImageProvider<Object>?
-   - Main image loading অবস্থায় placeholder image।
-
-3. onError → ImageErrorListener?
-   - Main image/placeholder load failure callback।
+2. onError → ImageErrorListener?
+   - Main image load failure callback।
 
 3. colorFilter → ColorFilter?
    - Color transformation।
@@ -341,13 +335,10 @@ DecorationImage(
   filterQuality: FilterQuality.high,
 );
 
-📌 G. Placeholder while loading
-
-DecorationImage(
-  image: const NetworkImage('https://example.com/photo.jpg'),
-  placeholder: const AssetImage('assets/images/placeholder.jpg'),
-  fit: BoxFit.cover,
-);
+📌 G. Placeholder alternative
+   - DecorationImage-এর নিজস্ব placeholder parameter নেই।
+   - Loading placeholder দরকার হলে Stack/ColoredBox বা Image widget-এর loading
+     workflow ব্যবহার করো।
 
 📌 H. Error handling
 
