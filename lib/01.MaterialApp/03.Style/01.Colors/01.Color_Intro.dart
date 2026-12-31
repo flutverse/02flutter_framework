@@ -17,6 +17,7 @@ class ColorIntroApp extends StatelessWidget {
     final Color lightColor = Colors.teal.shade100;
 
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(
@@ -112,8 +113,6 @@ Colors
    - Example:
        Colors.red
        Colors.green
-       Colors.teal
-       Colors.teal
        Colors.teal
        Colors.transparent
        Colors.black
