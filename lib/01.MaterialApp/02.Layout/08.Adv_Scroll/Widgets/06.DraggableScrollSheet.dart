@@ -1,61 +1,96 @@
-// File: 06.DraggableScrollSheet.dart
 import 'package:flutter/material.dart';
 
-// ============================================================================
-// Section 1: COMPLETE RUNNABLE EXAMPLE
-// ============================================================================
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const DraggableScrollableSheetPracticeApp());
+
+class DraggableScrollableSheetPracticeApp extends StatelessWidget {
+  const DraggableScrollableSheetPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    theme: ThemeData(useMaterial3: true, colorSchemeSeed: Colors.deepPurple),
-    home: const DraggableScrollSheetDemo(),
-  );
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: DraggableScrollableSheetPage(),
+    );
+  }
 }
 
-class DraggableScrollSheetDemo extends StatelessWidget {
-  const DraggableScrollSheetDemo({super.key});
+class DraggableScrollableSheetPage extends StatefulWidget {
+  const DraggableScrollableSheetPage({super.key});
+
+  @override
+  State<DraggableScrollableSheetPage> createState() =>
+      _DraggableScrollableSheetPageState();
+}
+
+class _DraggableScrollableSheetPageState
+    extends State<DraggableScrollableSheetPage> {
+  final DraggableScrollableController _sheetController =
+      DraggableScrollableController();
+
+  @override
+  void dispose() {
+    _sheetController.dispose();
+    super.dispose();
+  }
+
+  void _expandSheet() {
+    if (!_sheetController.isAttached) return;
+
+    _sheetController.animateTo(
+      0.9,
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeInOut,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('06.DraggableScrollSheet Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
+      appBar: AppBar(title: const Text('DraggableScrollableSheet Practice')),
       body: Stack(
         children: [
-          // Background content
           Container(
             color: Colors.deepPurple.shade50,
-            child: const Center(
-              child: Text('Background content', style: TextStyle(fontSize: 18)),
+            alignment: Alignment.topCenter,
+            padding: const EdgeInsets.all(16),
+            child: const Text('Drag the sheet up or down'),
+          ),
+          Positioned(
+            top: 56,
+            left: 16,
+            child: ElevatedButton(
+              onPressed: _expandSheet,
+              child: const Text('Expand sheet'),
             ),
           ),
-          // Draggable sheet
           DraggableScrollableSheet(
+            controller: _sheetController,
             initialChildSize: 0.3,
             minChildSize: 0.15,
             maxChildSize: 0.9,
             snap: true,
-            snapSizes: const [0.3, 0.6, 0.9],
-            expand: true,
+            snapSizes: const [0.3, 0.6],
+            snapAnimationDuration: const Duration(milliseconds: 250),
+            shouldCloseOnMinExtent: false,
             builder: (context, scrollController) {
-              return Container(
-                decoration: const BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+              return Material(
+                elevation: 8,
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(20),
                 ),
+                clipBehavior: Clip.antiAlias,
                 child: ListView.builder(
                   controller: scrollController,
                   itemCount: 30,
                   itemBuilder: (context, index) => ListTile(
                     leading: const Icon(Icons.drag_handle),
-                    title: Text('Sheet Item ${index + 1}'),
+                    title: Text('Sheet item ${index + 1}'),
                   ),
                 ),
               );
@@ -69,56 +104,75 @@ class DraggableScrollSheetDemo extends StatelessWidget {
 
 /*
 ================================================================================
-লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: DraggableScrollableSheet)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ Stack ➔ [ Background + 🎯 DraggableScrollableSheet ] ➔ builder ➔ ListView
+1. DraggableScrollableSheetPage একটি StatefulWidget।
+2. DraggableScrollableController sheet-এর current size ও animation control করে।
+3. initialChildSize: 0.3 parent height-এর 30% দিয়ে শুরু করে।
+4. minChildSize ও maxChildSize sheet-এর minimum/maximum height fraction নির্ধারণ করে।
+5. snap: true user drag release করলে snap point-এ settle করে।
+6. snapSizes: [0.3, 0.6] অতিরিক্ত snap points নির্ধারণ করে; min/max নিজে থেকেই অন্তর্ভুক্ত।
+7. builder callback একটি ScrollController দেয়; সেটি ListView-তে ব্যবহার করা হয়েছে।
+8. Expand button controller.animateTo() দিয়ে sheet বড় করে।
+9. dispose() method-এ DraggableScrollableController dispose করা হয়েছে।
 
-📌 DraggableScrollableSheet-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - একটি scrollable sheet যা ব্যবহারকারী drag করে ছোট/বড় করতে পারে (bottom sheet style)।
-   - initialChildSize, minChildSize, maxChildSize (0.0–1.0, fraction of parent) দিয়ে size control।
-   - builder callback-এ ScrollController provide করে যা inner scrollable-এ ব্যবহার করতে হবে।
-   - Snap points support করে — drag করলে nearest snap size-এ settle হয়।
-
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - initialChildSize: 0.3 → শুরুতে parent-এর 30% height নেবে।
-   - minChildSize: 0.15 → সর্বনিম্ন 15% (এর কম করা যাবে না)।
-   - maxChildSize: 0.9 → সর্বোচ্চ 90%।
-   - snap: true → drag শেষে nearest snapSizes-এ settle।
-   - snapSizes: [0.3, 0.6, 0.9] → snap points।
-   - expand: true → child পুরো available width নেবে।
-   - shouldCloseOnMinExtent: true → min extent-এ পৌঁছালে close (default false)।
-   - builder: (context, scrollController) → widget build করে; scrollController inner ListView-এ দিতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - Drag-to-resize with smooth animation।
-   - Snap to predefined sizes।
-   - Scrollable content inside sheet।
-   - Programmatic control via DraggableScrollableController (newer) / ScrollController।
-
-4. Child Relationship:
-   - builder callback-এ return করা widget-এ ScrollController অবশ্যই use করতে হবে (inner scrollable-এ)।
-   - Parent must be Stack or similar (sheet floats over content)।
-
-5. State Management:
-   - DraggableScrollableSheet নিজে stateful।
-   - DraggableScrollableController (Flutter 3.x) দিয়ে programmatic size control (animateTo, jumpTo)।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - inner scrollable-এ scrollController না দিলে drag conflict হবে।
-   - minChildSize < initialChildSize < maxChildSize হতে হবে।
-   - snapSizes অবশ্যই min..max range-এর মধ্যে হতে হবে।
-   - shouldCloseOnMinExtent true হলে sheet dismiss হতে পারে।
 ================================================================================
-*/
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – DRAGGABLESCROLLABLESHEET
+================================================================================
 
-/*
+📌 DraggableScrollableSheet-এর কাজ:
+   - একটি scrollable sheet তৈরি করে, যা vertical drag-এ প্রথমে resize হয়।
+   - min/max size-এ পৌঁছানোর পর একই gesture inner scrollable-এর content scroll করে।
+   - Bottom sheet, map detail panel, filter panel ও expandable content-এর জন্য উপযোগী।
+
+📌 Widget type:
+   - DraggableScrollableSheet একটি StatefulWidget।
+   - builder callback-এ ScrollController সরবরাহ করে; সেই controller inner scrollable-এ
+     ব্যবহার করতে হবে।
+
+📌 Size values:
+   - initialChildSize, minChildSize ও maxChildSize parent height-এর fraction।
+   - Range 0.0 থেকে 1.0।
+   - minChildSize <= initialChildSize <= maxChildSize হতে হবে।
+
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. initialChildSize default 0.5।
+   2. minChildSize default 0.25।
+   3. maxChildSize default 1.0।
+   4. expand default true; sheet parent-এর available space fill করে।
+   5. snap default false।
+   6. snapSizes default null।
+   7. snapAnimationDuration default null; null হলে velocity অনুযায়ী snap duration হয়।
+   8. controller default null।
+   9. shouldCloseOnMinExtent default true।
+   10. builder required।
+   11. Inner scrollable-এ builder-এর ScrollController ব্যবহার না করলে sheet resize
+       gesture কাজ করবে না।
+   12. snap শুধুমাত্র user drag release-এর ক্ষেত্রে প্রযোজ্য; controller.animateTo()
+       ও jumpTo() snap points উপেক্ষা করে।
+
+📌 Snap behavior:
+   - snap true হলে minChildSize ও maxChildSize implicit snap points।
+   - snapSizes দিয়ে মাঝখানের অতিরিক্ত snap points নির্ধারণ করা যায়।
+   - snapSizes increasing order-এ এবং min/max range-এর মধ্যে থাকতে হবে।
+   - Programmatic animateTo/jumpTo snapSizes অনুসরণ করে না।
+
+📌 shouldCloseOnMinExtent:
+   - Minimum size-এ drag/fling করলে parent sheet close করা উচিত কি না—এমন notification
+     পাঠায়।
+   - এটি নিজে sheet dismiss করে না; parent widget notification handle করে।
+
+📌 শেখার লক্ষ্য:
+   - Sheet resize ও inner scrolling-এর coordination বোঝা।
+   - Snap points configure করা।
+   - DraggableScrollableController দিয়ে programmatic control করা।
+   - Nested sheet ও parent notification behavior বোঝা।
+
 ================================================================================
-DRAGGABLESCROLLABLESHEET – ALL CONSTRUCTOR PARAMETERS WITH DEFAULT VALUES
+🇧🇩 4. MAIN API REFERENCE – DRAGGABLESCROLLABLESHEET
 ================================================================================
+
 DraggableScrollableSheet({
   Key? key,
   double initialChildSize = 0.5,
@@ -127,216 +181,313 @@ DraggableScrollableSheet({
   bool expand = true,
   bool snap = false,
   List<double>? snapSizes,
-  bool shouldCloseOnMinExtent = false,
+  Duration? snapAnimationDuration,
   DraggableScrollableController? controller,
-  required Widget Function(BuildContext context, ScrollController scrollController) builder,
+  bool shouldCloseOnMinExtent = true,
+  required ScrollableWidgetBuilder builder,
 })
-================================================================================
-*/
 
-/*
-================================================================================
-DRAGGABLESCROLLABLECONTROLLER – ALL MAIN PROPERTIES / METHODS WITH DEFAULT VALUES
-================================================================================
-DraggableScrollableController (extends ChangeNotifier)
+📌 Constructor Parameters:
 
-Main properties / methods:
-  - size: double (current size, 0.0–1.0)
-  - isAttached: bool
-  - addListener(VoidCallback)
-  - removeListener(VoidCallback)
-  - animateTo(double size, {required Duration duration, required Curve curve})
-  - jumpTo(double size)
-  - reset()  // reset to initial size
-  - dispose()
+1. key → Key?
+   - Widget identity নির্ধারণ করে।
 
-ScrollController (inner, provided by builder):
-  - offset, position, hasClients
-  - jumpTo / animateTo / dispose
+2. initialChildSize → double
+   - Default 0.5।
+   - Parent height-এর fraction হিসেবে initial sheet size।
 
-Related enums / types:
-  - DraggableScrollableNotification (extent, minExtent, maxExtent, initialExtent)
-  - DraggableScrollableActuator (of(context)) for programmatic control
-================================================================================
-EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
+3. minChildSize → double
+   - Default 0.25।
+   - Parent height-এর fraction হিসেবে minimum size।
 
-A. Basic sheet with snap:
-   DraggableScrollableSheet(
-     initialChildSize: 0.4,
-     minChildSize: 0.2,
-     maxChildSize: 0.8,
-     snap: true,
-     snapSizes: const [0.2, 0.5, 0.8],
-     builder: (context, sc) => ListView(controller: sc, children: [...]),
-   )
+4. maxChildSize → double
+   - Default 1.0।
+   - Parent height-এর fraction হিসেবে maximum size।
 
-B. Programmatic control via controller:
-   final ctrl = DraggableScrollableController();
-   DraggableScrollableSheet(
-     controller: ctrl,
-     initialChildSize: 0.3,
-     minChildSize: 0.1,
-     maxChildSize: 0.9,
-     builder: (context, sc) => ListView(controller: sc, children: [...]),
-   );
-   // later:
-   ctrl.animateTo(0.9, duration: Duration(milliseconds: 300), curve: Curves.ease);
+5. expand → bool
+   - Default true।
+   - Parent-এর available space fill করবে কি না।
 
-C. Listen to size changes:
-   ctrl.addListener(() => print('size = ${ctrl.size}'));
+6. snap → bool
+   - Default false।
+   - User drag release করলে snap point-এ settle করবে কি না।
 
-D. shouldCloseOnMinExtent:
-   DraggableScrollableSheet(
-     minChildSize: 0.05,
-     shouldCloseOnMinExtent: true,
-     builder: (context, sc) => ...,
-   )
+7. snapSizes → List<double>?
+   - Default null।
+   - Additional snap point-এর sorted fraction list।
+   - minChildSize ও maxChildSize implicit snap point।
 
-📌 Related Widgets:
-   - BottomSheet, showModalBottomSheet
-   - SlidingUpPanel (third-party)
-   - ListView, CustomScrollView
-   - Stack, Positioned
+8. snapAnimationDuration → Duration?
+   - Default null।
+   - Snap animation-এর duration নির্ধারণ করে।
 
-📌 Practice Tasks:
-   1. initial/min/max child size পরিবর্তন করে আচরণ দেখুন।
-   2. snap: true ও snapSizes দিয়ে snap points তৈরি করুন।
-   3. DraggableScrollableController দিয়ে programmatic animateTo করুন।
-   4. shouldCloseOnMinExtent true দিয়ে sheet dismiss করুন।
-   5. inner ListView-এ scrollController ব্যবহার না করলে কী হয় দেখুন।
+9. controller → DraggableScrollableController?
+   - Default null।
+   - Sheet size read ও programmatically change করে।
+
+10. shouldCloseOnMinExtent → bool
+    - Default true।
+    - Minimum extent-এ পৌঁছালে parent close notification-এ এই value পাঠায়।
+
+11. builder → ScrollableWidgetBuilder
+    - Required।
+    - BuildContext ও inner ScrollController নিয়ে child scrollable তৈরি করে।
 
 ================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: DraggableScrollSheet)
+🇧🇩 4.1 SCROLLABLEWIDGETBUILDER – CALLBACK
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 DraggableScrollSheet ]
+typedef ScrollableWidgetBuilder =
+    Widget Function(
+      BuildContext context,
+      ScrollController scrollController,
+    );
 
-📌 DraggableScrollSheet-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+📌 Parameters:
 
-1. উদ্দেশ্য (Purpose):
-   - DraggableScrollSheet কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
+1. context
+   - Current builder BuildContext।
 
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `useMaterial3`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `fontSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `initialChildSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `minChildSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `maxChildSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `snap`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - DraggableScrollSheet-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+2. scrollController
+   - Sheet-এর resize ও inner scroll coordinate করার controller।
+   - ListView, GridView, SingleChildScrollView বা CustomScrollView-এ দিতে হবে।
 
 ================================================================================
-🇧🇩 3. DRAGGABLESCROLLSHEET – API / CONFIGURATION REFERENCE
+🇧🇩 4.2 DRAGGABLESCROLLABLECONTROLLER – PROPERTIES AND METHODS
 ================================================================================
 
-DraggableScrollSheet:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. useMaterial3: এই ফাইলে ব্যবহৃত named argument
-  // 4. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 6. color: এই ফাইলে ব্যবহৃত named argument
-  // 7. style: এই ফাইলে ব্যবহৃত named argument
-  // 8. fontSize: এই ফাইলে ব্যবহৃত named argument
-  // 9. initialChildSize: এই ফাইলে ব্যবহৃত named argument
-  // 10. minChildSize: এই ফাইলে ব্যবহৃত named argument
-  // 11. maxChildSize: এই ফাইলে ব্যবহৃত named argument
-  // 12. snap: এই ফাইলে ব্যবহৃত named argument
-  // 13. snapSizes: এই ফাইলে ব্যবহৃত named argument
-  // 14. expand: এই ফাইলে ব্যবহৃত named argument
+DraggableScrollableController()
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Properties:
+
+1. isAttached → bool
+   - Controller কোনো DraggableScrollableSheet-এর সঙ্গে attached কি না।
+
+2. size → double
+   - Current sheet size; parent height-এর fraction।
+   - Attached না থাকলে read করা যাবে না।
+
+3. pixels → double
+   - Current sheet height in logical pixels।
+   - Attached না থাকলে read করা যাবে না।
+
+📌 Methods:
+
+1. animateTo(
+     double size, {
+       required Duration duration,
+       required Curve curve,
+     }
+   ) → Future<void>
+   - নির্দিষ্ট fractional size-এ animate করে।
+   - snap ও snapSizes programmatic animation-এ প্রয়োগ হয় না।
+
+2. jumpTo(double size) → void
+   - Animation ছাড়া নির্দিষ্ট size-এ যায়।
+   - snap ও snapSizes উপেক্ষা করে।
+
+3. reset() → void
+   - Sheet-কে initialChildSize-এ ফিরিয়ে নেয়।
+
+4. addListener(VoidCallback listener) → void
+   - Sheet size change observe করে।
+
+5. removeListener(VoidCallback listener) → void
+   - Listener remove করে।
+
+6. dispose() → void
+   - Controller resource release করে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – THEMEDATA
+🇧🇩 4.3 DRAGGABLESCROLLABLENOTIFICATION – PROPERTIES
 ================================================================================
 
-ThemeData:
-  // এই ফাইলে শনাক্ত companion/configuration type: ThemeData
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+1. extent → double
+   - Current sheet extent fraction।
+
+2. minExtent → double
+   - Minimum sheet extent fraction।
+
+3. maxExtent → double
+   - Maximum sheet extent fraction।
+
+4. initialExtent → double
+   - Initial sheet extent fraction।
+
+5. shouldCloseOnMinExtent → bool
+   - Parent close behavior-এর signal।
+
+6. context → BuildContext
+   - Notification পাঠানো sheet-এর context।
+
+📌 NotificationListener<DraggableScrollableNotification> দিয়ে sheet size change
+   observe করা যায়।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 5. RELATED API REFERENCE
 ================================================================================
 
-📌 A. Basic use
-   - `DraggableScrollSheet`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. DraggableScrollableController
+   - Sheet size programmatically control করে।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, useMaterial3, backgroundColor, foregroundColor` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+2. DraggableScrollableNotification
+   - Sheet extent change notification পাঠায়।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+3. DraggableScrollableActuator
+   - Descendant sheet reset করার notification পাঠাতে পারে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+4. ScrollController
+   - Builder-provided inner scrollable controller।
 
-📌 G. Important Related Widgets / APIs:
-   - DraggableScrollSheet, ThemeData, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+5. BottomSheet
+   - Material bottom sheet surface তৈরি করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে DraggableScrollSheet-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+6. showModalBottomSheet
+   - Modal bottom sheet দেখায়; isScrollControlled true হলে draggable sheet ব্যবহার করা যায়।
+
+7. NotificationListener
+   - DraggableScrollableNotification listen করে।
+
+8. ListView / GridView / CustomScrollView
+   - Builder callback-এর scrollable child।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Basic sheet
+
+DraggableScrollableSheet(
+  initialChildSize: 0.4,
+  minChildSize: 0.2,
+  maxChildSize: 0.9,
+  builder: (context, controller) {
+    return ListView(
+      controller: controller,
+      children: const [
+        ListTile(title: Text('One')),
+        ListTile(title: Text('Two')),
+      ],
+    );
+  },
+);
+
+📌 B. Snap points
+
+DraggableScrollableSheet(
+  initialChildSize: 0.3,
+  minChildSize: 0.2,
+  maxChildSize: 0.9,
+  snap: true,
+  snapSizes: const [0.5, 0.7],
+  builder: (context, controller) {
+    return ListView(
+      controller: controller,
+      children: const [
+        ListTile(title: Text('One')),
+        ListTile(title: Text('Two')),
+      ],
+    );
+  },
+);
+
+📌 C. Programmatic expansion
+
+if (_sheetController.isAttached) {
+  _sheetController.animateTo(
+    0.9,
+    duration: const Duration(milliseconds: 300),
+    curve: Curves.easeInOut,
+  );
+}
+
+📌 D. Reset to initial size
+
+if (_sheetController.isAttached) {
+  _sheetController.reset();
+}
+
+📌 E. Listen to size changes
+
+_sheetController.addListener(() {
+  if (_sheetController.isAttached) {
+    debugPrint('Sheet size: ${_sheetController.size}');
+  }
+});
+
+📌 F. Observe extent notifications
+
+NotificationListener<DraggableScrollableNotification>(
+  onNotification: (notification) {
+    debugPrint('Extent: ${notification.extent}');
+    return false;
+  },
+  child: DraggableScrollableSheet(
+    builder: (context, controller) {
+      return ListView(
+        controller: controller,
+        children: const [
+          ListTile(title: Text('One')),
+        ],
+      );
+    },
+  ),
+);
+
+📌 G. Modal bottom sheet integration
+
+showModalBottomSheet<void>(
+  context: context,
+  isScrollControlled: true,
+  builder: (context) {
+    return DraggableScrollableSheet(
+      expand: false,
+      builder: (context, controller) {
+        return ListView(
+          controller: controller,
+          children: const [
+            ListTile(title: Text('One')),
+            ListTile(title: Text('Two')),
+          ],
+        );
+      },
+    );
+  },
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- DraggableScrollableSheet
+- DraggableScrollableController
+- DraggableScrollableNotification
+- DraggableScrollableActuator
+- ScrollableWidgetBuilder
+- ScrollController
+- NotificationListener
+- BottomSheet
+- showModalBottomSheet
+- ListView
+- GridView
+- CustomScrollView
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a sheet with initialChildSize 0.3.
+2. Change minChildSize and maxChildSize.
+3. Use the builder-provided ScrollController in ListView.
+4. Remove the provided controller and observe the drag/scroll behavior.
+5. Enable snap and add multiple snapSizes.
+6. Change snapAnimationDuration.
+7. Use DraggableScrollableController.animateTo().
+8. Use jumpTo() and reset().
+9. Listen to DraggableScrollableNotification.
+10. Use shouldCloseOnMinExtent in a parent sheet.
+11. Integrate DraggableScrollableSheet with showModalBottomSheet.
+12. Test mouse drag behavior on desktop and web.
 
 ================================================================================
 */
