@@ -23,9 +23,9 @@ class CircleBorderPracticeApp extends StatelessWidget {
             children: [
               DecoratedBox(
                 decoration: ShapeDecoration(
-                  color: Colors.deepPurple.shade100,
+                  color: Colors.teal.shade100,
                   shape: const CircleBorder(
-                    side: BorderSide(color: Colors.deepPurple, width: 3),
+                    side: BorderSide(color: Colors.teal, width: 3),
                   ),
                 ),
                 child: const SizedBox(
@@ -53,7 +53,7 @@ class CircleBorderPracticeApp extends StatelessWidget {
               FilledButton(
                 style: FilledButton.styleFrom(
                   shape: const CircleBorder(
-                    side: BorderSide(color: Colors.deepPurple, width: 2),
+                    side: BorderSide(color: Colors.teal, width: 2),
                   ),
                   padding: const EdgeInsets.all(28),
                 ),
