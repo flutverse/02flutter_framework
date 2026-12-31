@@ -281,11 +281,9 @@ DateTimeRange<T extends DateTime>({
 3. duration → Duration
    - end.difference(start)।
 
-4. isValid → bool
-   - Start end-এর আগে বা সমান কি না।
-
-5. contains(DateTime date) → bool
-   - Date range-এর মধ্যে date আছে কি না।
+📌 DateTimeRange-এর নিজস্ব isValid বা contains() method নেই।
+   - Start/end validity constructor assertion দিয়ে নিশ্চিত হয়।
+   - Date inclusion check করতে date >= start && date <= end compare করো।
 
 📌 DateTimeRange<DateTime> একটি immutable value object।
 
@@ -412,9 +410,10 @@ showDateRangePicker(
 
 final days = range.duration.inDays + 1;
 
-📌 F. Check containment
+📌 F. Check whether a date is inside the range
 
-final isInside = range.contains(DateTime.now());
+final date = DateUtils.dateOnly(DateTime.now());
+final isInside = !date.isBefore(range.start) && !date.isAfter(range.end);
 
 📌 G. State restoration
    - showDateRangePicker() নিজে restoration enable করে না।
@@ -431,7 +430,6 @@ final isInside = range.contains(DateTime.now());
 - DatePickerEntryMode
 - CalendarDelegate<DateTime>
 - GregorianCalendarDelegate
-- DatePickerRangePicker
 - InputDateRangePickerFormField
 - DateRangePickerThemeData
 - MaterialLocalizations
