@@ -44,8 +44,9 @@ class _DarkLightSwitchAppState extends State<DarkLightSwitchApp> {
       ),
       home: Scaffold(
         appBar: AppBar(title: const Text('Dark / Light Switch')),
-        body: Center(
-          child: Column(
+        body: Builder(
+          builder: (context) => Center(
+            child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               const Text('Select theme mode'),
@@ -182,7 +183,7 @@ enum ThemeMode {
    - Theme transition animation configuration; available SDK অনুযায়ী।
 
 ================================================================================
-🇧🇩 4.2 THEDATA – BRIGHTNESS AND COLORSCHEME
+🇧🇩 4.2 THEMEDATA – BRIGHTNESS AND COLORSCHEME
 ================================================================================
 
 1. brightness → Brightness
