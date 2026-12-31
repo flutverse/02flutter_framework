@@ -10,6 +10,7 @@ class TextOverflowPracticeApp extends StatelessWidget {
     const longText = 'This is a very long text that cannot fit in this width';
 
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('TextOverflow Practice')),
