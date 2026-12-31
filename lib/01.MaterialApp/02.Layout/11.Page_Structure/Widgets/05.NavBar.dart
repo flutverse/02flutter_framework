@@ -14,6 +14,7 @@ class NavigationBarPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       theme: ThemeData(useMaterial3: true, colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal)),
       home: const NavigationBarPracticePage(),
@@ -344,7 +345,7 @@ NavigationBar(
 📌 C. Custom indicator
 
 NavigationBar(
-  indicatorColor: Colors.deepPurple.shade100,
+  indicatorColor: Colors.teal.shade100,
   indicatorShape: RoundedRectangleBorder(
     borderRadius: BorderRadius.circular(12),
   ),
