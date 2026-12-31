@@ -41,7 +41,7 @@ class RadiusPracticeApp extends StatelessWidget {
                 width: 260,
                 height: 100,
                 decoration: const BoxDecoration(
-                  color: Colors.deepPurple,
+                  color: Colors.teal,
                   borderRadius: BorderRadius.only(
                     topLeft: Radius.elliptical(36, 12),
                     bottomRight: Radius.elliptical(36, 12),
