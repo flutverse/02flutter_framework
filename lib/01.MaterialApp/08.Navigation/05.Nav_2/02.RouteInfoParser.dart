@@ -127,7 +127,7 @@ class ItemRouterDelegate extends RouterDelegate<ItemRoutePath>
       key: navigatorKey,
       pages: pages,
       onDidRemovePage: (page) {
-        if (page.key == const ValueKey('item-42') ||
+        if (page.key == ValueKey<String>('item-${_configuration.itemId}') ||
             page.key == const ValueKey('not-found')) {
           _goHome();
         }
