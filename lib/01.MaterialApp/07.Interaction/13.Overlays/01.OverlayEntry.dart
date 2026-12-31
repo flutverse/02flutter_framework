@@ -1,176 +1,161 @@
-// File: 01.OverlayEntry.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const OverlayEntryLessonApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class OverlayEntryLessonApp extends StatelessWidget {
+  const OverlayEntryLessonApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('01.OverlayEntry Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Builder(
-          builder: (context) => TextButton(
-            onPressed: () {
-              final overlay = Overlay.of(context);
-              final entry = OverlayEntry(
-                builder: (context) => const Positioned(
-                  top: 120,
-                  left: 80,
-                  child: Material(child: Text('Overlay entry')),
+  Widget build(BuildContext context) => const MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: OverlayEntryLessonPage(),
+      );
+}
+
+class OverlayEntryLessonPage extends StatefulWidget {
+  const OverlayEntryLessonPage({super.key});
+
+  @override
+  State<OverlayEntryLessonPage> createState() => _OverlayEntryLessonPageState();
+}
+
+class _OverlayEntryLessonPageState extends State<OverlayEntryLessonPage> {
+  OverlayEntry? _entry;
+
+  void _toggleOverlay() {
+    if (_entry != null) {
+      _entry!.remove();
+      _entry!.dispose();
+      _entry = null;
+      setState(() {});
+      return;
+    }
+
+    _entry = OverlayEntry(
+      builder: (context) => Positioned(
+        top: 120,
+        left: 24,
+        right: 24,
+        child: Material(
+          elevation: 8,
+          borderRadius: BorderRadius.circular(12),
+          color: Colors.teal.shade100,
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Row(
+              children: [
+                const Expanded(child: Text('This content is in an OverlayEntry.')),
+                IconButton(
+                  onPressed: _toggleOverlay,
+                  icon: const Icon(Icons.close),
+                  tooltip: 'Close overlay',
                 ),
-              );
-              overlay.insert(entry);
-            },
-            child: const Text('Show overlay'),
+              ],
+            ),
           ),
         ),
       ),
-    ),
-  );
+    );
+
+    Overlay.of(context).insert(_entry!);
+    setState(() {});
+  }
+
+  @override
+  void dispose() {
+    _entry?.remove();
+    _entry?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: const Text('OverlayEntry')),
+        body: Center(
+          child: ElevatedButton(
+            onPressed: _toggleOverlay,
+            child: Text(_entry == null ? 'Show overlay' : 'Remove overlay'),
+          ),
+        ),
+      );
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Overlay)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Overlay ]
-
-📌 Overlay-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - overlay stack-এ floating entry যোগ করা।
-2. প্যারামিটার ম্যাপিং:
-   - event, callback, focus, gesture, action এবং accessibility parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: OverlayEntry)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 OverlayEntry ]
-
-📌 OverlayEntry-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - OverlayEntry কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `builder`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onPressed`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `top`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `left`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - OverlayEntry-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+Button চাপলে OverlayEntry insert হয়। আবার button বা overlay close icon চাপলে
+entry remove ও dispose হয়।
 
 ================================================================================
-🇧🇩 3. OVERLAYENTRY – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-
-OverlayEntry:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. builder: এই ফাইলে ব্যবহৃত named argument
-  // 6. onPressed: এই ফাইলে ব্যবহৃত named argument
-  // 7. top: এই ফাইলে ব্যবহৃত named argument
-  // 8. left: এই ফাইলে ব্যবহৃত named argument
-  // 9. Widget: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+1. Overlay.of(context) nearest OverlayState দেয়।
+2. OverlayEntry builder overlay content তৈরি করে।
+3. OverlayState.insert(entry) entry overlay-তে যোগ করে।
+4. entry.remove() overlay থেকে entry সরায়।
+5. entry.dispose() entry resources release করে।
+6. State.dispose() active entry cleanup করে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 3. LEARNING TOPIC – OVERLAYENTRY
 ================================================================================
-
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+OverlayEntry হলো Overlay-এর ভিতরে একটি independently managed visual entry।
+Tooltip, popup, floating panel বা custom anchored UI-তে এটি ব্যবহার করা যায়।
+Entry remove করার পরে dispose করাও জরুরি।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE
 ================================================================================
+OverlayEntry({
+  required WidgetBuilder builder,
+  bool opaque = false,
+  bool maintainState = false,
+  Listenable? capturedThemes,
+})
 
-📌 A. Basic use
-   - `OverlayEntry`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+- builder: overlay widget builder।
+- opaque: entry পুরো screen ঢেকে রাখে কি না।
+- maintainState: covered entry-এর state maintain করবে কি না।
+- markNeedsBuild() → void: entry rebuild request।
+- remove() → void: overlay থেকে remove।
+- dispose() → void: resource release।
+- mounted → bool: entry mounted কি না।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, builder` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+- Overlay: entries-এর stack।
+- OverlayState: insert/insertAll/rearrange/removeAll।
+- OverlayPortal: declarative overlay alternative।
+- CompositedTransformTarget/Follower: anchored overlay positioning।
+- Positioned: Stack/Overlay positioning।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 6. EXTRA LEARNING
+================================================================================
+- opaque ও maintainState behavior compare করো।
+- OverlayPortal-এর সঙ্গে তুলনা করো।
+- CompositedTransformFollower দিয়ে target-এর সঙ্গে menu anchor করো।
+- Route change হলে overlay cleanup নিশ্চিত করো।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES
+================================================================================
+- OverlayEntry
+- Overlay
+- OverlayState
+- OverlayPortal
+- CompositedTransformTarget
+- CompositedTransformFollower
+- Positioned
 
-📌 G. Important Related Widgets / APIs:
-   - OverlayEntry, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
-
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে OverlayEntry-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
-
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+1. OverlayEntry insert করো।
+2. Close button দিয়ে remove করো।
+3. State dispose-এ cleanup করো।
+4. Target widget-এর পাশে anchored popup তৈরি করো।
 ================================================================================
 */
