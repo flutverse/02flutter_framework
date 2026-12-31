@@ -138,8 +138,8 @@ const MaterialColor(
     - Swatch-এর valid shade keys।
 
 12. value → int
-    - Inherited Color 32-bit value; deprecated।
-    - toARGB32() ব্যবহার করো।
+    - Inherited Color-এর 32-bit ARGB representation।
+    - Explicit conversion-এর জন্য toARGB32() ব্যবহার করা যায়।
 
 13. operator [](int key) → Color?
     - নির্দিষ্ট shade key-এর Color ফেরত দেয়।
@@ -157,7 +157,7 @@ const MaterialColor(
    - withRed()
    - withGreen()
    - withBlue()
-   - withOpacity() — deprecated
+   - withOpacity()
    - toARGB32()
    - computeLuminance()
 
