@@ -75,7 +75,7 @@ class _ScrollDirectionPageState extends State<ScrollDirectionPage> {
                   Container(
                     width: 90,
                     margin: const EdgeInsets.all(8),
-                    color: Colors.deepPurple,
+                    color: Colors.teal,
                     alignment: Alignment.center,
                     child: Text(
                       'H$index',
@@ -242,7 +242,7 @@ SizedBox(
     scrollDirection: Axis.horizontal,
     children: const [
       SizedBox(width: 120, child: ColoredBox(color: Colors.teal)),
-      SizedBox(width: 120, child: ColoredBox(color: Colors.orange)),
+      SizedBox(width: 120, child: ColoredBox(color: Colors.teal)),
     ],
   ),
 );
