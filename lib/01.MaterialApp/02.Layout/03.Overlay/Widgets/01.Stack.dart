@@ -23,9 +23,9 @@ class StackPracticeApp extends StatelessWidget {
             fit: StackFit.loose,
             clipBehavior: Clip.hardEdge,
             children: [
-              Container(width: 250, height: 250, color: Colors.blue),
-              Container(width: 170, height: 170, color: Colors.orange),
-              Container(width: 90, height: 90, color: Colors.green),
+              Container(width: 250, height: 250, color: Colors.teal),
+              Container(width: 170, height: 170, color: Colors.teal),
+              Container(width: 90, height: 90, color: Colors.teal),
               const Icon(Icons.star, color: Colors.white, size: 36),
             ],
           ),
@@ -196,8 +196,8 @@ Stack({
 Stack(
   alignment: Alignment.center,
   children: [
-    Container(width: 200, height: 200, color: Colors.blue),
-    Container(width: 100, height: 100, color: Colors.red),
+    Container(width: 200, height: 200, color: Colors.teal),
+    Container(width: 100, height: 100, color: Colors.teal),
   ],
 );
 
@@ -206,8 +206,8 @@ Stack(
 Stack(
   fit: StackFit.expand,
   children: [
-    Container(color: Colors.green),
-    Container(color: Colors.orange),
+    Container(color: Colors.teal),
+    Container(color: Colors.teal),
   ],
 );
 
@@ -225,7 +225,7 @@ Stack(
 
 Stack(
   children: [
-    Container(width: 250, height: 200, color: Colors.blue),
+    Container(width: 250, height: 200, color: Colors.teal),
     const Positioned(
       top: 12,
       right: 12,
@@ -241,7 +241,7 @@ Directionality(
   child: Stack(
     alignment: AlignmentDirectional.topStart,
     children: [
-      Container(width: 200, height: 150, color: Colors.blue),
+      Container(width: 200, height: 150, color: Colors.teal),
       const Icon(Icons.star),
     ],
   ),
@@ -252,7 +252,7 @@ Directionality(
 Stack(
   clipBehavior: Clip.none,
   children: [
-    Container(width: 200, height: 150, color: Colors.blue),
+    Container(width: 200, height: 150, color: Colors.teal),
     const Positioned(
       top: -20,
       right: -20,
