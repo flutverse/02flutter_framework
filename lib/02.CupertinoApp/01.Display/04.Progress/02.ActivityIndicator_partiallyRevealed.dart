@@ -9,172 +9,102 @@ class RootApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('Partially Revealed Indicator Practice'),
-        backgroundColor: Colors.indigo,
-        foregroundColor: Colors.white,
-      ),
-      body: const Center(
-        child: CupertinoActivityIndicator.partiallyRevealed(
-          // 🏷️ color: আংশিক tick-এর রং
-          // 🔹 Default: native iOS-এর dynamic color
-          // 📋 All Options: [Color বা null]
-          color: CupertinoColors.systemOrange,
-          // 🏷️ radius: indicator-এর অর্ধ-ব্যাস
-          // 🔹 Default: 10.0
-          // 📋 All Options: [positive double]
-          radius: 20,
-          // 🏷️ progress: দৃশ্যমান tick-এর অনুপাত
-          // 🔹 Default: 1.0
-          // 📋 All Options: [0.0 থেকে 1.0 double]
-          progress: 0.45,
+        debugShowCheckedModeBanner: false,
+        home: Scaffold(
+          appBar: AppBar(
+            title: const Text('Partially Revealed Indicator'),
+            backgroundColor: Colors.teal,
+            foregroundColor: Colors.white,
+          ),
+          body: const Center(
+            child: CupertinoActivityIndicator.partiallyRevealed(
+              color: CupertinoColors.systemOrange,
+              radius: 20,
+              progress: 0.45,
+            ),
+          ),
         ),
-      ),
-    ),
-  );
+      );
 }
 
 /*
 ================================================================================
-🇧🇩 আর্কিটেকচারাল সামারি (Learning Widget: partiallyRevealed)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-📌 উইজেট ট্রি:
-   MaterialApp ➔ Scaffold ➔ AppBar ➔ Center ➔ CupertinoActivityIndicator
-
-📌 মূল উদ্দেশ্য:
-   CupertinoActivityIndicator.partiallyRevealed constructor দিয়ে refresh drag
-   বা staged progress-এর মতো স্থির, আংশিক দৃশ্যমান tick দেখানো।
-
-📌 প্যারামিটার ম্যাপিং:
-   progress 0.0 থেকে 1.0 পর্যন্ত দৃশ্যমান অংশ নির্ধারণ করে; color ও radius
-   indicator-এর visual appearance নিয়ন্ত্রণ করে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: ActivityIndicator partiallyRevealed)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   CupertinoApp ➔ CupertinoPageScaffold ➔ ... ➔ [ 🎯 ActivityIndicator partiallyRevealed ]
-
-📌 ActivityIndicator partiallyRevealed-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - ActivityIndicator partiallyRevealed কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Default`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Options`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `radius`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `progress`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - ActivityIndicator partiallyRevealed-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+CupertinoActivityIndicator.partiallyRevealed constructor indicator-এর নির্দিষ্ট
+অংশ দেখায়। এটি নিজে ঘূর্ণায়মান loading animation নয়; progress অনুযায়ী tick
+বা অংশ দৃশ্যমান হয়।
 
 ================================================================================
-🇧🇩 3. ACTIVITYINDICATOR PARTIALLYREVEALED – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-
-ActivityIndicator partiallyRevealed:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. color: এই ফাইলে ব্যবহৃত named argument
-  // 6. Default: এই ফাইলে ব্যবহৃত named argument
-  // 7. Options: এই ফাইলে ব্যবহৃত named argument
-  // 8. radius: এই ফাইলে ব্যবহৃত named argument
-  // 9. progress: এই ফাইলে ব্যবহৃত named argument
-  // 10. Widget: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+1. cupertino.dart থেকে CupertinoActivityIndicator নেওয়া হয়েছে।
+2. partiallyRevealed named constructor ব্যবহার করা হয়েছে।
+3. color indicator-এর রং নির্ধারণ করে।
+4. radius indicator-এর অর্ধ-ব্যাস নির্ধারণ করে।
+5. progress 0.0 থেকে 1.0 পর্যন্ত দৃশ্যমান অংশের অনুপাত নির্ধারণ করে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 3. LEARNING TOPIC – PARTIALLY REVEALED INDICATOR
 ================================================================================
-
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+এই constructor আংশিকভাবে প্রকাশিত Cupertino activity indicator তৈরি করে।
+Refresh gesture বা কোনো ধাপভিত্তিক অগ্রগতির visual hint হিসেবে এটি কাজে লাগতে পারে।
+progress = 0.0 হলে কোনো অংশ প্রকাশিত হয় না এবং progress = 1.0 হলে সম্পূর্ণ
+indicator প্রকাশিত হয়। মাঝের মান আংশিক অংশ দেখায়।
+এটি সাধারণ progress bar-এর বিকল্প নয় এবং নিজে কোনো কাজের অগ্রগতি গণনা করে না।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE
 ================================================================================
+CupertinoActivityIndicator.partiallyRevealed-এর গুরুত্বপূর্ণ parameters:
 
-📌 A. Basic use
-   - `ActivityIndicator partiallyRevealed`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+- key: Widget identity-এর জন্য ঐচ্ছিক Key।
+- radius: double; indicator-এর অর্ধ-ব্যাস। Default: 10.0।
+- color: Color?; indicator-এর রং।
+- progress: double; 0.0 থেকে 1.0-এর মধ্যে প্রকাশের অনুপাত। Default: 1.0।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, color` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+উদাহরণ:
+CupertinoActivityIndicator.partiallyRevealed(
+  radius: 16,
+  color: CupertinoColors.activeBlue,
+  progress: 0.6,
+)
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+progress-এর মান 0.0–1.0 সীমার মধ্যে রাখুন।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+- CupertinoColors: Cupertino interface-এর predefined color।
+- Center: indicator-কে মাঝখানে রাখে।
+- SizedBox: layout size নির্ধারণে সাহায্য করে।
+- RefreshIndicator: Material refresh interaction-এর widget; আলাদা API।
+- CupertinoSliverRefreshControl: Cupertino scrolling refresh interaction-এর API।
 
-📌 G. Important Related Widgets / APIs:
-   - ActivityIndicator partiallyRevealed, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+- progress 0.0, 0.25, 0.5, 0.75 ও 1.0 দিয়ে তুলনা করুন।
+- radius এবং color আলাদাভাবে পরিবর্তন করুন।
+- drag বা refresh gesture-এর progress-এর সঙ্গে মানটি যুক্ত করার ধারণা অনুশীলন করুন।
+- মনে রাখুন: progress value parent state থেকে সরবরাহ করতে হবে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে ActivityIndicator partiallyRevealed-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+- CupertinoActivityIndicator
+- CupertinoColors
+- Center
+- SizedBox
+- CupertinoSliverRefreshControl
+- RefreshIndicator
 
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+1. পাঁচটি ভিন্ন progress value দিয়ে indicator-এর চেহারা তুলনা করুন।
+2. progress-কে StatefulWidget-এর Slider-এর সঙ্গে যুক্ত করুন।
+3. progress 0.0 এবং 1.0 অবস্থার UI পর্যবেক্ষণ করুন।
+4. একটি refresh-style demo-তে আংশিক indicator ব্যবহার করুন।
 ================================================================================
 */
