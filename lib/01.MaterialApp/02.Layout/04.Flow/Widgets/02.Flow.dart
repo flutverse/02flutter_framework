@@ -25,9 +25,9 @@ class FlowPracticeApp extends StatelessWidget {
               delegate: SimpleFlowDelegate(),
               clipBehavior: Clip.hardEdge,
               children: const [
-                Icon(Icons.circle, size: 40, color: Colors.deepPurple),
-                Icon(Icons.square, size: 40, color: Colors.orange),
-                Icon(Icons.star, size: 40, color: Colors.green),
+                Icon(Icons.circle, size: 40, color: Colors.teal),
+                Icon(Icons.square, size: 40, color: Colors.teal),
+                Icon(Icons.star, size: 40, color: Colors.teal),
               ],
             ),
           ),
@@ -55,7 +55,7 @@ class SimpleFlowDelegate extends FlowDelegate {
   }
 
   @override
-  bool shouldRepaint(covariant SimpleFlowDelegate oldDelegate) => false;
+  bool shouldRelayout(covariant SimpleFlowDelegate oldDelegate) => false;
 }
 
 /*
