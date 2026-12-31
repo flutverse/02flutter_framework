@@ -4,7 +4,8 @@ void main() => runApp(const MaterialSwitchApp());
 class MaterialSwitchApp extends StatelessWidget {
   const MaterialSwitchApp({super.key});
   @override
-  Widget build(BuildContext context) => const MaterialApp(
+  Widget build(BuildContext context) => MaterialApp(
+    theme: ThemeData(colorSchemeSeed: Colors.teal),
     debugShowCheckedModeBanner: false, home: MaterialSwitchPage());
 }
 class MaterialSwitchPage extends StatefulWidget {
