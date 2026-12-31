@@ -340,9 +340,13 @@ PageView({
   bool pageSnapping = true,
   ValueChanged<int>? onPageChanged,
   List<Widget> children = const <Widget>[],
+  DragStartBehavior dragStartBehavior = DragStartBehavior.start,
   bool allowImplicitScrolling = false,
+  ScrollCacheExtent? scrollCacheExtent,
   String? restorationId,
   Clip clipBehavior = Clip.hardEdge,
+  HitTestBehavior hitTestBehavior = HitTestBehavior.opaque,
+  ScrollBehavior? scrollBehavior,
   bool padEnds = true,
 })
 
@@ -360,7 +364,23 @@ PageView({
 4. onPageChanged
    - Visible page index পরিবর্তিত হলে callback দেয়।
 
-5. padEnds
+5. dragStartBehavior
+   - Drag gesture কখন শুরু হবে তা নির্ধারণ করে; default DragStartBehavior.start।
+
+6. allowImplicitScrolling
+   - Accessibility-এর implicit scroll action পরের page-এ যেতে পারবে কি না।
+
+7. scrollCacheExtent
+   - Viewport-এর আগে/পরে কতটা page cache/layout হবে তা নির্ধারণ করে।
+   - allowImplicitScrolling false হলে default viewport cache extent 0; true হলে 1।
+
+8. hitTestBehavior
+   - Scrollable-এর gesture hit-test behavior; default HitTestBehavior.opaque।
+
+9. scrollBehavior
+   - এই PageView-এর ScrollBehavior override করে।
+
+10. padEnds
    - viewportFraction 1.0-এর কম হলে প্রথম/শেষ page-এর পাশে padding রাখবে কি না।
 
 📌 Related classes:
