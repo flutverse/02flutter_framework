@@ -1,12 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 
-/*
-================================================================================
-🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
-================================================================================
-*/
-
 void main() => runApp(const CupertinoTextFieldPracticeApp());
 
 class CupertinoTextFieldPracticeApp extends StatelessWidget {
@@ -31,21 +25,11 @@ class CupertinoTextFieldPracticePage extends StatefulWidget {
 
 class _CupertinoTextFieldPracticePageState
     extends State<CupertinoTextFieldPracticePage> {
-  late final TextEditingController _controller;
-  late final FocusNode _focusNode;
-  String _value = '';
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = TextEditingController();
-    _focusNode = FocusNode();
-  }
+  late final TextEditingController _controller = TextEditingController();
 
   @override
   void dispose() {
     _controller.dispose();
-    _focusNode.dispose();
     super.dispose();
   }
 
@@ -59,32 +43,29 @@ class _CupertinoTextFieldPracticePageState
         child: Padding(
           padding: const EdgeInsets.all(20),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               CupertinoTextField(
                 controller: _controller,
-                focusNode: _focusNode,
-                placeholder: 'আপনার নাম লিখুন',
-                padding: const EdgeInsets.all(14),
-                keyboardType: TextInputType.name,
-                textInputAction: TextInputAction.done,
-                clearButtonMode: OverlayVisibilityMode.editing,
+                placeholder: 'iOS style input',
+                padding: const EdgeInsets.all(16),
                 prefix: const Padding(
-                  padding: EdgeInsets.only(left: 10),
+                  padding: EdgeInsets.only(left: 8),
                   child: Icon(CupertinoIcons.person),
                 ),
-                onChanged: (value) {
-                  setState(() => _value = value);
-                },
+                clearButtonMode: OverlayVisibilityMode.editing,
+                keyboardType: TextInputType.name,
+                textInputAction: TextInputAction.done,
+                textCapitalization: TextCapitalization.words,
+                maxLength: 40,
                 onSubmitted: (value) {
-                  debugPrint('Submitted: $value');
+                  FocusScope.of(context).unfocus();
                 },
-                inputFormatters: [
-                  LengthLimitingTextInputFormatter(40),
-                ],
               ),
               const SizedBox(height: 16),
-              Text('Current value: $_value'),
+              CupertinoButton.filled(
+                onPressed: _controller.clear,
+                child: const Text('Clear'),
+              ),
             ],
           ),
         ),
@@ -98,58 +79,55 @@ class _CupertinoTextFieldPracticePageState
 🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-1. CupertinoTextField হলো iOS-style StatefulWidget text input।
-2. TextEditingController text value ও selection manage করে।
-3. FocusNode keyboard focus manage করে।
-4. placeholder খালি field-এ hint text দেখায়।
-5. padding field-এর internal spacing নির্ধারণ করে।
-6. clearButtonMode: editing হলে text edit করার সময় clear button দেখায়।
-7. prefix leading icon/widget দেখায়।
-8. onChanged ও onSubmitted input callbacks।
-9. controller ও focusNode dispose করা হয়েছে।
+1. CupertinoApp iOS-style application theme ও navigation environment দেয়।
+2. CupertinoPageScaffold page structure ও navigation bar provide করে।
+3. CupertinoTextField native iOS-style text input দেখায়।
+4. TextEditingController input text read/write করে।
+5. placeholder খালি field-এ hint text দেখায়।
+6. prefix leading icon দেখায়।
+7. clearButtonMode editing অবস্থায় clear button দেখায়।
+8. keyboardType/textInputAction virtual keyboard configure করে।
+9. Controller State.dispose()-এ dispose করা হয়েছে।
 
 ================================================================================
 🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – CUPERTINOTEXTFIELD
 ================================================================================
 
 📌 CupertinoTextField কী?
-   - iOS/macOS-inspired Cupertino design-এর editable text input widget।
+   - Cupertino design language-এর editable text input widget।
    - এটি StatefulWidget।
-   - TextEditingController, FocusNode, keyboard configuration ও input callbacks support করে।
+   - EditableText-এর উপর Cupertino decoration, clear button ও iOS-style behavior যোগ করে।
 
-📌 CupertinoTextField বনাম TextField:
-   - CupertinoTextField: Cupertino appearance ও BoxDecoration-based decoration।
-   - TextField: Material appearance ও InputDecoration-based decoration।
-   - দুটোই low-level EditableText-এর উপর higher-level wrapper।
-
-📌 Important:
-   1. controller/focusNode optional; externally create করলে dispose করো।
-   2. decoration type BoxDecoration?, InputDecoration নয়।
-   3. placeholder খালি field-এর hint text।
-   4. prefix/suffix widget field-এর leading/trailing content।
-   5. prefixMode/suffixMode visibility behavior নির্ধারণ করে।
-   6. clearButtonMode clear icon কখন দেখাবে তা নির্ধারণ করে।
-   7. maxLines default 1।
-   8. obscureText password-like input তৈরি করে।
-   9. onChanged user text change callback।
-   10. Form validation দরকার হলে CupertinoTextFormFieldRow consider করো।
+📌 Important behavior:
+   1. controller optional; text value manage করতে TextEditingController ব্যবহার করো।
+   2. focusNode keyboard focus manage করে।
+   3. placeholder empty field-এ hint দেখায়।
+   4. prefix/suffix leading/trailing widget দেখায়।
+   5. prefixMode/suffixMode overlay visibility control করে।
+   6. clearButtonMode clear button কখন দেখাবে তা নির্ধারণ করে।
+   7. maxLines/minLines/expands multiline behavior control করে।
+   8. obscureText password-like text mask করে।
+   9. CupertinoTextField নিজে Form validator দেয় না; CupertinoTextFormFieldRow বা FormField ব্যবহার করো।
+   10. Controller/FocusNode externally create করলে dispose করো।
 
 📌 শেখার লক্ষ্য:
-   - Cupertino input appearance configure করা।
-   - Clear button/prefix/suffix behavior বোঝা।
-   - Controller ও FocusNode lifecycle manage করা।
-   - CupertinoTextField ও Material TextField তুলনা করা।
+   - CupertinoTextField ও Material TextField-এর পার্থক্য বোঝা।
+   - Clear button/prefix/suffix configure করা।
+   - Keyboard ও multiline behavior control করা।
+   - Controller lifecycle manage করা।
 
 ================================================================================
 🇧🇩 4. MAIN API REFERENCE – CUPERTINOTEXTFIELD
 ================================================================================
 
-📌 Constructor-এর গুরুত্বপূর্ণ parameters:
+📌 Common constructor:
 
 CupertinoTextField({
   Key? key,
+  Object groupId = EditableText,
   TextEditingController? controller,
   FocusNode? focusNode,
+  UndoHistoryController? undoController,
   BoxDecoration? decoration,
   EdgeInsetsGeometry padding = const EdgeInsets.all(6.0),
   String? placeholder,
@@ -159,25 +137,22 @@ CupertinoTextField({
   Widget? suffix,
   OverlayVisibilityMode suffixMode = OverlayVisibilityMode.always,
   OverlayVisibilityMode clearButtonMode = OverlayVisibilityMode.never,
-  TextInputType keyboardType = TextInputType.text,
-  TextInputAction? textInputAction,
-  TextCapitalization textCapitalization = TextCapitalization.none,
-  TextStyle? style,
-  StrutStyle? strutStyle,
+  String? clearButtonSemanticLabel,
   TextAlign textAlign = TextAlign.start,
   TextAlignVertical? textAlignVertical,
   TextDirection? textDirection,
   bool readOnly = false,
   bool? showCursor,
   bool autofocus = false,
-  String obscuringCharacter = '•',
   bool obscureText = false,
+  String obscuringCharacter = '•',
   bool autocorrect = true,
   bool enableSuggestions = true,
   int? maxLines = 1,
   int? minLines,
   bool expands = false,
   int? maxLength,
+  MaxLengthEnforcement? maxLengthEnforcement,
   ValueChanged<String>? onChanged,
   VoidCallback? onEditingComplete,
   ValueChanged<String>? onSubmitted,
@@ -190,239 +165,207 @@ CupertinoTextField({
   Brightness? keyboardAppearance,
   EdgeInsets scrollPadding = const EdgeInsets.all(20.0),
   DragStartBehavior dragStartBehavior = DragStartBehavior.start,
-  bool enableInteractiveSelection = true,
+  bool? enableInteractiveSelection,
   TextSelectionControls? selectionControls,
   GestureTapCallback? onTap,
   ScrollController? scrollController,
   ScrollPhysics? scrollPhysics,
   Iterable<String>? autofillHints,
   String? restorationId,
+  ...
 })
 
 📌 Note:
-   - CupertinoTextField-এর আরও advanced input/selection/platform parameters থাকতে পারে।
-   - এখানে common API ও Cupertino-specific decoration controls তুলে ধরা হয়েছে।
+   - CupertinoTextField আরও advanced platform/input parameters support করে।
+   - এখানে common parameters দেখানো হয়েছে; এটি full constructor signature নয়।
 
 1. controller → TextEditingController?
    - Text/selection state control করে।
 
 2. focusNode → FocusNode?
-   - Keyboard focus manage করে।
+   - Keyboard focus control করে।
 
 3. decoration → BoxDecoration?
    - Field background/border decoration।
 
 4. padding → EdgeInsetsGeometry
    - Default EdgeInsets.all(6.0)।
-   - Inner content padding।
+   - Text content-এর inner padding।
 
 5. placeholder → String?
-   - Empty field-এর hint text।
+   - Empty input-এর hint text।
 
 6. placeholderStyle → TextStyle?
-   - Placeholder typography।
+   - Placeholder appearance।
 
-7. prefix → Widget?
-   - Leading widget।
+7. prefix/suffix → Widget?
+   - Leading/trailing content।
 
-8. prefixMode → OverlayVisibilityMode
-   - Prefix visibility behavior।
+8. prefixMode/suffixMode → OverlayVisibilityMode
+   - Prefix/suffix কখন show হবে।
 
-9. suffix → Widget?
-   - Trailing widget।
+9. clearButtonMode → OverlayVisibilityMode
+   - Clear button visibility behavior।
 
-10. suffixMode → OverlayVisibilityMode
-    - Suffix visibility behavior।
+10. readOnly/enabled → bool
+    - Edit করা যাবে কি না / field enabled কি না।
 
-11. clearButtonMode → OverlayVisibilityMode
-    - Clear button visibility behavior।
+11. obscureText/obscuringCharacter
+    - Password masking।
 
-12. keyboardType → TextInputType
-    - Default TextInputType.text।
+12. maxLines/minLines/expands
+    - Field height/line behavior।
 
-13. textInputAction → TextInputAction?
-    - Keyboard action button।
+13. maxLength/maxLengthEnforcement
+    - Character limit ও enforcement।
 
-14. textCapitalization → TextCapitalization
-    - Default none।
+14. keyboardType/textInputAction/textCapitalization
+    - Keyboard configuration।
 
-15. style → TextStyle?
-    - Input text style।
+15. onChanged/onEditingComplete/onSubmitted
+    - Input callbacks।
 
-16. textAlign → TextAlign
-    - Default start।
+16. inputFormatters
+    - Incoming text format/filter।
 
-17. readOnly → bool
-    - Default false।
+17. cursorWidth/cursorHeight/cursorRadius/cursorColor
+    - Cursor appearance।
 
-18. showCursor → bool?
-    - Cursor visibility override।
+18. scrollPadding/scrollController/scrollPhysics
+    - Internal scrolling behavior।
 
-19. autofocus → bool
-    - Default false।
+19. autofillHints
+    - Platform autofill service hints।
 
-20. obscureText → bool
-    - Default false।
-
-21. obscuringCharacter → String
-    - Default '•'।
-
-22. autocorrect/enableSuggestions → bool
-    - Keyboard correction/suggestion hints।
-
-23. maxLines/minLines/expands
-    - Single/multiline layout।
-
-24. maxLength → int?
-    - Maximum input length।
-
-25. onChanged/onEditingComplete/onSubmitted
-    - Input lifecycle callbacks।
-
-26. inputFormatters → List<TextInputFormatter>?
-    - Incoming edits filter/transform করে।
-
-27. enabled → bool
-    - Default true।
-
-28. cursorWidth/cursorHeight/cursorRadius/cursorColor
-    - Caret appearance।
-
-29. keyboardAppearance → Brightness?
-    - Keyboard appearance hint।
-
-30. scrollPadding → EdgeInsets
-    - Default EdgeInsets.all(20.0)।
-
-31. enableInteractiveSelection → bool
-    - Default true।
-
-32. scrollController/scrollPhysics
-    - Multiline input scrolling।
-
-33. autofillHints → Iterable<String>?
-    - Platform autofill hints।
-
-34. restorationId → String?
-    - Restoration identifier।
+20. selectionControls/enableInteractiveSelection
+    - Text selection behavior।
 
 ================================================================================
-🇧🇩 4.1 OVERLAYVISIBILITYMODE – ENUM VALUES
+🇧🇩 4.1 OVERLAYVISIBILITYMODE – ENUM
 ================================================================================
 
 1. OverlayVisibilityMode.never
-   - কখনো visible নয়।
+   - কখনো show করবে না।
 
 2. OverlayVisibilityMode.editing
-   - Field editing/focused state-এ visible।
+   - Editing অবস্থায় show করবে।
 
 3. OverlayVisibilityMode.notEditing
-   - Editing না হলে visible।
+   - Editing না হলে show করবে।
 
 4. OverlayVisibilityMode.always
-   - সবসময় visible।
+   - সবসময় show করবে।
 
-📌 clearButtonMode, prefixMode ও suffixMode এই enum ব্যবহার করে।
+📌 clearButtonMode default OverlayVisibilityMode.never।
+📌 prefixMode/suffixMode default OverlayVisibilityMode.always।
 
 ================================================================================
-🇧🇩 4.2 CUPERTINOTEXTFIELD – IMPORTANT RELATED METHODS
+🇧🇩 4.2 CUPERTINOTEXTFIELD – IMPORTANT CALLBACKS
 ================================================================================
 
-1. controller.clear() → void
-   - Input text clear করে।
+1. onChanged(String value)
+   - Text পরিবর্তন হলে call হয়।
 
-2. focusNode.requestFocus() → void
-   - Keyboard focus request করে।
+2. onEditingComplete()
+   - Editing complete হলে call হয়।
 
-3. focusNode.unfocus() → void
-   - Focus remove করে।
+3. onSubmitted(String value)
+   - Keyboard submit action হলে call হয়।
 
-4. controller.addListener()/removeListener()
-   - Programmatic text/selection changes observe করে।
+4. onTap()
+   - Field tap হলে call হয়।
 
-📌 TextEditingController ও FocusNode-এর lifecycle caller manage করে।
+5. inputFormatters
+   - User edit commit হওয়ার আগে text transform/filter করে।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
 ================================================================================
 
 1. CupertinoTextFormFieldRow
-   - Form integration-সহ Cupertino text field row।
+   - Cupertino row style-এর FormField text input।
 
-2. TextField
-   - Material text input।
+2. CupertinoApp
+   - Cupertino application root।
 
-3. TextFormField
-   - Material form input।
+3. CupertinoPageScaffold
+   - Cupertino page layout।
 
-4. EditableText
-   - Low-level editable text widget।
+4. CupertinoTextSelectionToolbar
+   - iOS text selection toolbar।
 
 5. TextEditingController
    - Text/selection controller।
 
 6. FocusNode
-   - Keyboard focus management।
+   - Keyboard focus।
 
-7. OverlayVisibilityMode
-   - Prefix/suffix/clear button visibility enum।
+7. EditableText
+   - Low-level text editor।
 
-8. CupertinoPageScaffold
-   - Cupertino page scaffold।
+8. TextInputFormatter
+   - Input formatting।
 
-9. CupertinoTextField
-   - Cupertino input widget।
+9. OverlayVisibilityMode
+   - Prefix/suffix/clear-button visibility enum।
 
-10. TextInputFormatter
-    - Input formatting/filtering।
+10. CupertinoThemeData
+    - Cupertino visual theme।
 
 ================================================================================
 🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
 
-📌 A. Clear button
+📌 A. Basic field
+
+CupertinoTextField(
+  placeholder: 'Enter text',
+);
+
+📌 B. Clear button
 
 CupertinoTextField(
   placeholder: 'Search',
   clearButtonMode: OverlayVisibilityMode.editing,
 );
 
-📌 B. Password field
+📌 C. Password
 
 CupertinoTextField(
   placeholder: 'Password',
   obscureText: true,
-  keyboardType: TextInputType.visiblePassword,
-);
-
-📌 C. Prefix and suffix
-
-CupertinoTextField(
-  placeholder: 'Search',
-  prefix: const Icon(CupertinoIcons.search),
-  suffix: const Icon(CupertinoIcons.mic),
 );
 
 📌 D. Multiline
 
 CupertinoTextField(
-  placeholder: 'Description',
+  placeholder: 'Write a note',
   minLines: 3,
-  maxLines: 5,
+  maxLines: 6,
+  keyboardType: TextInputType.multiline,
 );
 
-📌 E. Custom decoration
+📌 E. Prefix and suffix
 
 CupertinoTextField(
-  decoration: BoxDecoration(
-    color: CupertinoColors.systemGrey6,
-    borderRadius: BorderRadius.circular(12),
-  ),
-  placeholder: 'Enter text',
+  prefix: const Icon(CupertinoIcons.search),
+  suffix: const Icon(CupertinoIcons.mic),
+  placeholder: 'Search',
 );
 
-📌 F. Form integration
-   - CupertinoTextFormFieldRow ব্যবহার করে validator/onSaved integration পরীক্ষা করো।
+📌 F. Input formatting
+
+CupertinoTextField(
+  keyboardType: TextInputType.number,
+  inputFormatters: [
+    FilteringTextInputFormatter.digitsOnly,
+  ],
+);
+
+📌 G. Material vs Cupertino
+   - Material TextField uses InputDecoration/InputDecorationTheme.
+   - CupertinoTextField uses Cupertino decoration/clear button conventions.
+   - Choose according to app design language.
 
 ================================================================================
 🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
@@ -430,30 +373,31 @@ CupertinoTextField(
 
 - CupertinoTextField
 - CupertinoTextFormFieldRow
-- OverlayVisibilityMode
+- CupertinoApp
+- CupertinoPageScaffold
+- CupertinoThemeData
 - TextEditingController
 - FocusNode
+- EditableText
 - TextInputFormatter
+- OverlayVisibilityMode
 - TextInputType
 - TextInputAction
-- CupertinoPageScaffold
-- CupertinoApp
-- EditableText
 
 ================================================================================
 🇧🇩 8. PRACTICE TASKS
 ================================================================================
 
-1. Run the example and enter text.
+1. Run the example and type text.
 2. Test all clearButtonMode values.
 3. Add prefix and suffix widgets.
-4. Change prefixMode and suffixMode.
-5. Create a password field.
-6. Create a multiline description field.
-7. Add inputFormatters and maxLength.
-8. Use TextEditingController to update text.
-9. Compare CupertinoTextField with TextField.
-10. Build a Cupertino search field with clear button and focus handling.
+4. Use obscureText for password.
+5. Create a multiline input.
+6. Add digits-only input formatter.
+7. Use TextEditingController to read/clear input.
+8. Add FocusNode and request/unfocus.
+9. Compare CupertinoTextField with Material TextField.
+10. Create a CupertinoTextFormFieldRow with validation.
 
 ================================================================================
 */
