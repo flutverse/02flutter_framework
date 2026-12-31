@@ -118,13 +118,13 @@ Path getOuterPath(Rect host, Rect? guest)
 📌 Constructor:
 
 const CircularNotchedRectangle({
-  double inverted = 0.0,
+  bool inverted = false,
 })
 
-1. inverted → double
-   - Default 0.0।
-   - Notch-এর orientation invert করার amount।
-   - 0.0 normal notch; 1.0 inverted notch।
+1. inverted → bool
+   - Default false।
+   - false: host rectangle-এর top edge-এ notch তৈরি হয়।
+   - true: host rectangle-এর bottom edge-এ notch তৈরি হয়।
 
 📌 Method:
    - getOuterPath(Rect host, Rect? guest) → Path
@@ -201,7 +201,7 @@ BottomAppBar(
 📌 C. Inverted notch
 
 const CircularNotchedRectangle(
-  inverted: 1.0,
+  inverted: true,
 );
 
 📌 D. Automatic notch
