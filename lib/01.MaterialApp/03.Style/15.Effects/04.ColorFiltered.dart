@@ -1,3 +1,5 @@
+import 'dart:ui' show BlendMode, ColorFilter;
+
 import 'package:flutter/material.dart';
 
 /*
@@ -13,23 +15,58 @@ class ColorFilteredPracticeApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return const MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(title: const Text('ColorFiltered Practice')),
-        body: Center(
-          child: ColorFiltered(
-            colorFilter: const ColorFilter.mode(
-              Colors.teal,
-              BlendMode.srcATop,
+      home: ColorFilteredPage(),
+    );
+  }
+}
+
+class ColorFilteredPage extends StatefulWidget {
+  const ColorFilteredPage({super.key});
+
+  @override
+  State<ColorFilteredPage> createState() => _ColorFilteredPageState();
+}
+
+class _ColorFilteredPageState extends State<ColorFilteredPage> {
+  bool _grayscale = true;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('ColorFiltered Practice')),
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ColorFiltered(
+              colorFilter: _grayscale
+                  ? const ColorFilter.mode(Colors.grey, BlendMode.saturation)
+                  : const ColorFilter.mode(Colors.white, BlendMode.dst),
+              child: Container(
+                width: 240,
+                height: 140,
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [Colors.deepPurple, Colors.orange, Colors.teal],
+                  ),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                alignment: Alignment.center,
+                child: const Text(
+                  'ColorFiltered',
+                  style: TextStyle(color: Colors.white, fontSize: 24),
+                ),
+              ),
             ),
-            child: Image.network(
-              'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
-              width: 240,
-              height: 180,
-              fit: BoxFit.cover,
+            const SizedBox(height: 20),
+            SwitchListTile(
+              title: const Text('Grayscale'),
+              value: _grayscale,
+              onChanged: (value) => setState(() => _grayscale = value),
             ),
-          ),
+          ],
         ),
       ),
     );
@@ -42,40 +79,38 @@ class ColorFilteredPracticeApp extends StatelessWidget {
 ================================================================================
 
 1. ColorFiltered একটি SingleChildRenderObjectWidget।
-2. colorFilter required; এখানে ColorFilter.mode() ব্যবহার করা হয়েছে।
-3. BlendMode.srcATop source tint ও destination image pixel combine করে।
-4. Image.network child হিসেবে display হয়।
-5. ColorFiltered পুরো child subtree-এর rendered colors transform করে।
-6. Child-এর layout size অপরিবর্তিত থাকে।
+2. colorFilter property-তে ColorFilter.mode() দেওয়া হয়েছে।
+3. BlendMode.saturation এবং grey source color grayscale effect তৈরি করে।
+4. SwitchListTile state পরিবর্তন করে filter enable/disable করে।
+5. BlendMode.dst destination unchanged রাখে; তাই filter source effect দেখা যায় না।
+6. ColorFiltered child output-এর color filter করে; backdrop filter করে না।
 
 ================================================================================
 🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – COLORFILTERED
 ================================================================================
 
 📌 ColorFiltered কী?
-   - Child widget subtree-এর rendered colors-এ ColorFilter apply করে।
+   - Child subtree-এর rendered output-এ ColorFilter apply করে।
    - এটি SingleChildRenderObjectWidget।
    - Underlying RenderObject হলো RenderColorFiltered।
 
 📌 Important behavior:
    1. colorFilter required।
    2. child optional।
-   3. ColorFiltered child-এর layout size পরিবর্তন করে না।
-   4. ColorFilter.mode(), matrix(), saturation(), gamma filters ব্যবহার করা যায়।
-   5. BlendMode source/destination colors কীভাবে combine হবে তা নির্ধারণ করে।
-   6. এটি ImageFilter-এর মতো blur/geometry filter নয়।
-   7. ColorFiltered child subtree-এর paint output filter করে।
-   8. শুধু একটি background Color-এর alpha/tint বদলাতে Container color/Color.withValues() যথেষ্ট হতে পারে।
-
-📌 ColorFiltered বনাম ShaderMask:
-   - ColorFiltered: ColorFilter দিয়ে color transformation।
-   - ShaderMask: Shader ও BlendMode দিয়ে child output mask/blend।
+   3. ColorFilter.mode() একটি Color ও BlendMode combine করে।
+   4. ColorFilter.matrix() 4×5 color transformation matrix ব্যবহার করে।
+   5. ColorFilter.saturation() saturation adjust করে।
+   6. ColorFilter.linearToSrgbGamma()/srgbToLinearGamma() gamma conversion করে।
+   7. ColorFiltered child output filter করে; previously painted backdrop নয়।
+   8. Filter পুরো child subtree-তে apply হয়।
+   9. শুধু Color alpha change করতে Color.withValues(alpha: ...) বেশি efficient।
+   10. ColorFiltered নিজে animation চালায় না; state বা AnimatedBuilder দিয়ে update করো।
 
 📌 শেখার লক্ষ্য:
-   - ColorFilter apply করা।
+   - ColorFilter factory constructors বোঝা।
    - BlendMode-এর প্রভাব বোঝা।
+   - Color matrix তৈরি করা।
    - ColorFiltered ও ImageFiltered-এর পার্থক্য বোঝা।
-   - Image/text/icon-এর color effects তৈরি করা।
 
 ================================================================================
 🇧🇩 4. MAIN API REFERENCE – COLORFILTERED
@@ -94,108 +129,123 @@ ColorFiltered({
 
 2. colorFilter → ColorFilter
    - Required।
-   - Child-এর rendered color output transform করে।
+   - Child output-এর color transformation/filter।
 
 3. child → Widget?
    - Filter apply হওয়া child subtree।
 
-================================================================================
-🇧🇩 4.1 COLORFILTERED – IMPORTANT PROPERTIES
-================================================================================
-
-1. colorFilter → ColorFilter
-   - Current color transformation।
-
-2. child → Widget?
-   - Child subtree।
+📌 ColorFiltered-এর নিজস্ব public methods নেই।
 
 ================================================================================
-🇧🇩 4.2 COLORFILTER – COMMON FACTORIES
+🇧🇩 4.1 COLORFILTER – FACTORY CONSTRUCTORS
 ================================================================================
 
 1. ColorFilter.mode(Color color, BlendMode blendMode)
-   - Source color ও blend operation দিয়ে filter।
+   - Color ও BlendMode দিয়ে color filter তৈরি করে।
 
 2. ColorFilter.matrix(List<double> matrix)
-   - 4x5 color transformation matrix।
+   - 4×5 matrix দিয়ে RGBA color transformation করে।
+   - Matrix-এ 20টি value থাকতে হবে।
 
 3. ColorFilter.saturation(double saturation)
-   - Color saturation পরিবর্তন করে।
+   - Saturation-based color filter তৈরি করে।
+   - 0.0 grayscale; 1.0 original saturation।
 
 4. ColorFilter.linearToSrgbGamma()
-   - Linear-to-sRGB gamma conversion।
+   - Linear color space থেকে sRGB gamma conversion।
 
 5. ColorFilter.srgbToLinearGamma()
-   - sRGB-to-linear gamma conversion।
+   - sRGB gamma থেকে linear color conversion।
 
-📌 বিস্তারিত factory signatures: 13.Shaders/03.ColorFilter.dart।
+6. ColorFilter.compose({
+     required ColorFilter outer,
+     required ColorFilter inner,
+   })
+   - প্রথমে inner, পরে outer filter apply করে।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
 ================================================================================
 
 1. ColorFilter
-   - Color transformation configuration।
+   - ColorFiltered-এর required filter object।
 
-2. RenderColorFiltered
-   - ColorFiltered-এর RenderObject implementation।
+2. BlendMode
+   - Source/destination color blending operation।
 
-3. BlendMode
-   - Source/destination pixel compositing operation।
+3. Color
+   - Filter mode-এর source color।
 
 4. ImageFiltered
    - Child output-এ ImageFilter apply করে।
 
 5. BackdropFilter
-   - Backdrop content filter করে।
+   - Previously painted backdrop filter করে।
 
-6. ShaderMask
-   - Child output-এ Shader blend করে।
+6. ImageFilter
+   - Blur, dilate, erode, matrix ও shader image filters।
 
-7. Opacity
-   - Child subtree visual opacity পরিবর্তন করে।
+7. RenderColorFiltered
+   - ColorFiltered-এর RenderObject implementation।
 
-8. Paint.colorFilter
-   - Canvas drawing-এর সময় color filter apply করে।
+8. Color.withValues()
+   - Color-এর alpha/RGBA channel পরিবর্তন করে।
+
+9. Paint
+   - Lower-level drawing color/filter configuration।
+
+10. CustomPaint
+    - Custom canvas drawing।
 
 ================================================================================
 🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
 
-📌 A. Grayscale image
-
-ColorFiltered(
-  colorFilter: const ColorFilter.matrix([
-    0.2126, 0.7152, 0.0722, 0, 0,
-    0.2126, 0.7152, 0.0722, 0, 0,
-    0.2126, 0.7152, 0.0722, 0, 0,
-    0, 0, 0, 1, 0,
-  ]),
-  child: Image.asset('assets/images/photo.jpg'),
-);
-
-📌 B. Saturation
-
-ColorFiltered(
-  colorFilter: const ColorFilter.saturation(0),
-  child: const FlutterLogo(size: 120),
-);
-
-📌 C. Tint with mode
+📌 A. Grayscale
 
 ColorFiltered(
   colorFilter: const ColorFilter.mode(
-    Colors.teal,
-    BlendMode.srcATop,
+    Colors.grey,
+    BlendMode.saturation,
   ),
-  child: const Icon(Icons.favorite, size: 100),
+  child: const FlutterLogo(size: 140),
 );
 
-📌 D. Compare BlendMode
-   - srcIn, srcATop, color, modulate ও screen compare করো।
+📌 B. Color matrix
 
-📌 E. Combine filters
-   - ColorFiltered ও ImageFiltered nested করে color effect + blur তৈরি করো।
+const grayscaleMatrix = <double>[
+  0.2126, 0.7152, 0.0722, 0, 0,
+  0.2126, 0.7152, 0.0722, 0, 0,
+  0.2126, 0.7152, 0.0722, 0, 0,
+  0,      0,      0,      1, 0,
+];
+
+ColorFiltered(
+  colorFilter: const ColorFilter.matrix(grayscaleMatrix),
+  child: const FlutterLogo(size: 140),
+);
+
+📌 C. Gamma conversion
+
+ColorFiltered(
+  colorFilter: ColorFilter.linearToSrgbGamma(),
+  child: const FlutterLogo(size: 140),
+);
+
+📌 D. Compose filters
+
+ColorFiltered(
+  colorFilter: ColorFilter.compose(
+    outer: const ColorFilter.mode(Colors.teal, BlendMode.color),
+    inner: ColorFilter.saturation(0.4),
+  ),
+  child: const FlutterLogo(size: 140),
+);
+
+📌 E. Performance
+   - Filter only the subtree that needs it।
+   - Avoid repeatedly creating expensive matrix/list objects in build.
+   - For simple opacity/color changes, use Color/Color.withValues where possible।
 
 ================================================================================
 🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
@@ -205,28 +255,27 @@ ColorFiltered(
 - RenderColorFiltered
 - ColorFilter
 - BlendMode
+- Color
 - ImageFiltered
+- ImageFilter
 - BackdropFilter
-- ShaderMask
-- Opacity
 - Paint
-- FlutterLogo
-- Image
+- CustomPaint
 
 ================================================================================
 🇧🇩 8. PRACTICE TASKS
 ================================================================================
 
-1. Run the example and compare original/filtered image.
-2. Apply a grayscale matrix.
-3. Change saturation to 0, 1 and 2.
-4. Apply ColorFilter.mode() with different BlendMode values.
-5. Tint an Icon and an Image.
-6. Compare ColorFiltered with ShaderMask.
-7. Compare ColorFiltered with ImageFiltered.
-8. Apply color filtering to a subtree with multiple children.
-9. Use Paint.colorFilter in CustomPainter.
-10. Build a photo filter preview with selectable color effects.
+1. Run the example and toggle grayscale.
+2. Compare BlendMode.saturation and BlendMode.color.
+3. Create a 20-value grayscale color matrix.
+4. Adjust saturation to 0.0, 0.5 and 1.0.
+5. Try linearToSrgbGamma and srgbToLinearGamma.
+6. Compose two ColorFilter instances.
+7. Compare ColorFiltered and ImageFiltered.
+8. Apply filter to an Image widget.
+9. Apply filter to a complex subtree and profile it.
+10. Explain why ColorFiltered does not filter the backdrop.
 
 ================================================================================
 */
