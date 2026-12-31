@@ -162,8 +162,11 @@ const ShapeBorder()
        TextDirection? textDirection,
      }
    ) → void
-   - Shape-এর interior paint করে।
-   - preferPaintInterior true হলে custom interior paint support থাকে।
+   - Concrete base implementation; default implementation debug mode-এ assertion করে।
+   - preferPaintInterior true হলে subclass-কে এটি override করে interior paint করতে হয়।
+
+5. hitTest(Rect rect, Offset position, {TextDirection? textDirection}) → bool
+   - নির্দিষ্ট Rect-এর outer path-এর মধ্যে position আছে কি না পরীক্ষা করে।
 
 📌 textDirection:
    - BorderRadiusDirectional-এর মতো logical direction-dependent geometry resolve করতে লাগে।
@@ -173,18 +176,18 @@ const ShapeBorder()
 🇧🇩 4.2 SHAPEBORDER – METHODS
 ================================================================================
 
-1. add(ShapeBorder other, {bool reversed = false}) → ShapeBorder?
+1. add(ShapeBorder other, {bool reversed = false}) → ShapeBorder? (protected)
    - দুইটি border amalgamate করে নতুন ShapeBorder তৈরি করার চেষ্টা করে।
    - Support না করলে null ফেরত দিতে পারে।
 
 2. scale(double t) → ShapeBorder
    - Border-এর dimensions/visual values scale করে।
 
-3. lerpFrom(ShapeBorder? a, double t) → ShapeBorder?
-   - অন্য ShapeBorder থেকে current shape-এ interpolate করে।
+3. lerpFrom(ShapeBorder? a, double t) → ShapeBorder? (protected)
+   - অন্য ShapeBorder থেকে current shape-এ interpolate করার override hook।
 
-4. lerpTo(ShapeBorder? b, double t) → ShapeBorder?
-   - Current shape থেকে অন্য ShapeBorder-এ interpolate করে।
+4. lerpTo(ShapeBorder? b, double t) → ShapeBorder? (protected)
+   - Current shape থেকে অন্য ShapeBorder-এ interpolate করার override hook।
 
 5. ShapeBorder.lerp(ShapeBorder? a, ShapeBorder? b, double t) → ShapeBorder?
    - দুইটি ShapeBorder-এর মধ্যে interpolation করে।
