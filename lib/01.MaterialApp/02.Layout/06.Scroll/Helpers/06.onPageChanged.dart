@@ -13,7 +13,8 @@ class OnPageChangedPracticeApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: OnPageChangedPage(),
     );
@@ -31,9 +32,9 @@ class _OnPageChangedPageState extends State<OnPageChangedPage> {
   int _currentPage = 0;
 
   static const List<Color> _colors = [
+    Colors.teal.shade200,
     Colors.teal,
-    Colors.teal,
-    Colors.teal,
+    Colors.teal.shade800,
   ];
 
   @override
