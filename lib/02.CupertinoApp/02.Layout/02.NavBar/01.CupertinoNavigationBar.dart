@@ -10,6 +10,7 @@ class CupertinoNavigationBarApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return const CupertinoApp(
       debugShowCheckedModeBanner: false,
+      theme: CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
       home: NavigationBarPage(),
     );
   }
