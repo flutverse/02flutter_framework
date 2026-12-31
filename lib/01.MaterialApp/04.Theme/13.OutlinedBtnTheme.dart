@@ -112,12 +112,12 @@ const OutlinedButtonThemeData({
    - Default null।
    - Descendant OutlinedButton-এর default visual style।
 
-📌 Methods:
+📌 OutlinedButtonThemeData-এর সরাসরি copyWith() method নেই।
+   - নতুন style দিয়ে নতুন OutlinedButtonThemeData তৈরি করো।
 
-1. copyWith({ButtonStyle? style}) → OutlinedButtonThemeData
-   - New style দিয়ে copy তৈরি করে।
+📌 Static method:
 
-2. OutlinedButtonThemeData.lerp(
+OutlinedButtonThemeData.lerp(
      OutlinedButtonThemeData? a,
      OutlinedButtonThemeData? b,
      double t,
@@ -163,8 +163,8 @@ OutlinedButton({
   ButtonStyle? style,
   FocusNode? focusNode,
   bool autofocus = false,
-  Clip clipBehavior = Clip.none,
-  WidgetStatesController? statesController,
+  Clip? clipBehavior,
+  MaterialStatesController? statesController,
 })
 
 📌 OutlinedButton.icon({
@@ -210,6 +210,10 @@ OutlinedButton.styleFrom({
   Color? disabledBackgroundColor,
   Color? shadowColor,
   Color? surfaceTintColor,
+  Color? iconColor,
+  double? iconSize,
+  IconAlignment? iconAlignment,
+  Color? disabledIconColor,
   Color? overlayColor,
   double? elevation,
   TextStyle? textStyle,
@@ -227,6 +231,8 @@ OutlinedButton.styleFrom({
   bool? enableFeedback,
   AlignmentGeometry? alignment,
   InteractiveInkFeatureFactory? splashFactory,
+  ButtonLayerBuilder? backgroundBuilder,
+  ButtonLayerBuilder? foregroundBuilder,
 })
 
 📌 styleFrom() একটি helper; ButtonStyle object ফেরত দেয়।
@@ -255,6 +261,11 @@ OutlinedButton.styleFrom({
 18. enableFeedback → bool?
 19. alignment → AlignmentGeometry?
 20. splashFactory → InteractiveInkFeatureFactory?
+21. iconColor → WidgetStateProperty<Color?>?
+22. iconSize → WidgetStateProperty<double?>?
+23. iconAlignment → IconAlignment?
+24. backgroundBuilder → ButtonLayerBuilder?
+25. foregroundBuilder → ButtonLayerBuilder?
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
@@ -278,8 +289,8 @@ OutlinedButton.styleFrom({
 6. WidgetStateProperty
    - Widget states অনুযায়ী style value resolve করে।
 
-7. WidgetStatesController
-   - Button state externally manage/observe করে।
+7. MaterialStatesController
+   - Button state externally manage/observe করে; এটি WidgetStatesController-এর Material alias।
 
 8. BorderSide
    - Button outline color/width।
