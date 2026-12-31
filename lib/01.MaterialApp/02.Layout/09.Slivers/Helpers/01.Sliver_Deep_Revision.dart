@@ -1,281 +1,356 @@
-// File: 01.Sliver_Deep_Revision.dart
 import 'package:flutter/material.dart';
 
-// ============================================================================
-// Section 1: COMPLETE RUNNABLE EXAMPLE
-// ============================================================================
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const SliverRevisionApp());
+
+class SliverRevisionApp extends StatelessWidget {
+  const SliverRevisionApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-        debugShowCheckedModeBanner: false,
-        home: Scaffold(
-          body: CustomScrollView(
-            slivers: [
-              SliverAppBar(
-                expandedHeight: 180,
-                pinned: true,
-                floating: true,
-                flexibleSpace: FlexibleSpaceBar(
-                  title: const Text('Deep Revision'),
-                  background: Container(
-                    color: Colors.deepPurple,
-                    alignment: Alignment.center,
-                    child: const Icon(Icons.layers, size: 80, color: Colors.white),
-                  ),
-                ),
-              ),
-              const SliverToBoxAdapter(
-                child: Padding(
-                  padding: EdgeInsets.all(16),
-                  child: Text('SliverToBoxAdapter — normal box as sliver'),
-                ),
-              ),
-              SliverPadding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                sliver: SliverList(
-                  delegate: SliverChildBuilderDelegate(
-                    (context, index) => ListTile(title: Text('SliverList item $index')),
-                    childCount: 5,
-                  ),
-                ),
-              ),
-              SliverGrid(
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 3,
-                  mainAxisSpacing: 8,
-                  crossAxisSpacing: 8,
-                ),
-                delegate: SliverChildBuilderDelegate(
-                  (context, index) => Container(
-                    color: Colors.deepPurple.shade100,
-                    alignment: Alignment.center,
-                    child: Text('G$index'),
-                  ),
-                  childCount: 6,
-                ),
-              ),
-              SliverFillRemaining(
-                child: Container(
-                  padding: const EdgeInsets.all(16),
-                  color: Colors.amber.shade100,
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        body: CustomScrollView(
+          slivers: [
+            SliverAppBar(
+              expandedHeight: 180,
+              pinned: true,
+              floating: true,
+              flexibleSpace: FlexibleSpaceBar(
+                title: const Text('Sliver Revision'),
+                background: Container(
+                  color: Colors.deepPurple,
                   alignment: Alignment.center,
-                  child: const Text('SliverFillRemaining — fills remaining space'),
+                  child: const Icon(
+                    Icons.layers,
+                    size: 80,
+                    color: Colors.white,
+                  ),
                 ),
               ),
-            ],
-          ),
+            ),
+            const SliverToBoxAdapter(
+              child: Padding(
+                padding: EdgeInsets.all(16),
+                child: Text('SliverToBoxAdapter — normal box widget as sliver'),
+              ),
+            ),
+            SliverPadding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              sliver: SliverList(
+                delegate: SliverChildBuilderDelegate(
+                  (context, index) => ListTile(
+                    title: Text('SliverList item $index'),
+                  ),
+                  childCount: 5,
+                ),
+              ),
+            ),
+            SliverGrid(
+              gridDelegate:
+                  const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 3,
+                mainAxisSpacing: 8,
+                crossAxisSpacing: 8,
+              ),
+              delegate: SliverChildBuilderDelegate(
+                (context, index) => Container(
+                  color: Colors.deepPurple.shade100,
+                  alignment: Alignment.center,
+                  child: Text('Grid $index'),
+                ),
+                childCount: 6,
+              ),
+            ),
+            SliverFillRemaining(
+              hasScrollBody: false,
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                color: Colors.amber.shade100,
+                alignment: Alignment.center,
+                child: const Text('SliverFillRemaining — fills remaining space'),
+              ),
+            ),
+          ],
         ),
-      );
+      ),
+    );
+  }
 }
 
 /*
 ================================================================================
-Section 2: LEARNING (Bengali + English)
-================================================================================
-উইজেট: Sliver সিস্টেম (সামগ্রিক revision)
-
-1. উদ্দেশ্য (Purpose):
-   - CustomScrollView-এ একাধিক sliver একসাথে scroll করা।
-   - Header, list, grid, padding, fill — সব এক স্ক্রলে।
-
-2. প্রধান প্যারামিটার:
-   - CustomScrollView: slivers, scrollDirection, physics, shrinkWrap, controller।
-
-3. Companion classes:
-   - SliverAppBar (with FlexibleSpaceBar), SliverToBoxAdapter, SliverList,
-     SliverFixedExtentList, SliverPrototypeExtentList, SliverGrid (with
-     SliverGridDelegateWithFixedCrossAxisCount / MaxCrossAxisExtent),
-     SliverPadding, SliverFillRemaining, SliverFillViewport,
-     SliverPersistentHeader (+ SliverPersistentHeaderDelegate abstract),
-     SliverChildBuilderDelegate, SliverChildListDelegate।
-
-4. State management: StatelessWidget; ScrollController দিয়ে scroll state।
-================================================================================
-*/
-
-/*
-================================================================================
-Section 3: PARAMETER DICTIONARY (Type / Default / Values)
-================================================================================
-CustomScrollView:
-slivers          : List<Widget>     | []                  | any slivers
-scrollDirection  : Axis             | Axis.vertical       | Axis.vertical, Axis.horizontal
-reverse          : bool             | false               | true, false
-controller       : ScrollController?| null                | any ScrollController
-physics          : ScrollPhysics?   | null                | BouncingScrollPhysics, Clamping...
-shrinkWrap       : bool             | false               | true, false
-cacheExtent      : double?          | null                | any double
-semanticChildCount: int?            | null                | any int
-
-Sliver variants (সংক্ষেপে):
-SliverList                    : delegate: SliverChildDelegate (required)
-SliverFixedExtentList         : itemExtent: double, delegate: SliverChildDelegate
-SliverPrototypeExtentList     : prototypeItem: Widget, delegate: SliverChildDelegate
-SliverGrid                    : gridDelegate: SliverGridDelegate, delegate: SliverChildDelegate
-SliverPadding                 : padding: EdgeInsetsGeometry, sliver: Widget?
-SliverToBoxAdapter            : child: Widget?
-SliverFillRemaining           : child: Widget?, hasScrollBody: bool(true), fillOverscroll: bool(false)
-SliverFillViewport            : delegate: SliverChildDelegate, viewportFraction: double(1.0)
-SliverPersistentHeader        : delegate: SliverPersistentHeaderDelegate, pinned: bool, floating: bool
-SliverAppBar                  : title, flexibleSpace, expandedHeight, pinned, floating, snap, colors...
-================================================================================
-*/
-
-/*
-================================================================================
-Section 4: COMPANION CLASSES
-================================================================================
-CustomScrollView, SliverAppBar, FlexibleSpaceBar, SliverList, SliverGrid,
-SliverGridDelegateWithFixedCrossAxisCount, SliverGridDelegateWithMaxCrossAxisExtent,
-SliverChildBuilderDelegate, SliverChildListDelegate, SliverFixedExtentList,
-SliverPrototypeExtentList, SliverPadding, SliverToBoxAdapter, SliverFillRemaining,
-SliverFillViewport, SliverPersistentHeader, SliverPersistentHeaderDelegate
-================================================================================
-*/
-
-/*
-================================================================================
-Section 5: EXTRA LEARNING
-================================================================================
-- একটি CustomScrollView-তে সব sliver একসাথে মিশিয়ে ব্যবহার করুন — এটি sliver-এর আসল শক্তি।
-- SliverChildBuilderDelegate lazy loading দেয়, বড় list-এ জরুরি।
-- Fixed/prototype extent দিয়ে performance বাড়ান।
-- SliverFillRemaining দিয়ে footer/empty space পূরণ করুন।
-- SliverPersistentHeaderDelegate subclass করে custom sticky header বানান।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Sliver Deep Revision)
+🇧🇩 2. SLIVER SYSTEM – OVERVIEW
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Sliver Deep Revision ]
+📌 Sliver কী?
+   - Sliver হলো scrollable viewport-এর সঙ্গে কাজ করা একটি scrolling layout component।
+   - CustomScrollView-এর slivers list-এ একাধিক sliver একসঙ্গে ব্যবহার করা যায়।
+   - Header, list, grid, padding ও remaining viewport space একই scroll experience-এ
+     সাজানো যায়।
 
-📌 Sliver Deep Revision-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+📌 Sliver বনাম Box Widget:
+   - Container, Text, Row, Column সাধারণ box widgets।
+   - SliverAppBar, SliverList, SliverGrid sliver widgets।
+   - Box widget সরাসরি CustomScrollView.slivers-এ দেওয়া যায় না।
+   - Box widget-কে SliverToBoxAdapter দিয়ে wrap করতে হয়।
 
-1. উদ্দেশ্য (Purpose):
-   - Sliver Deep Revision কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
+📌 Main sliver groups:
 
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `slivers`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `expandedHeight`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `pinned`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `floating`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `flexibleSpace`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `background`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `alignment`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `size`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
+1. Header:
+   - SliverAppBar
+   - SliverPersistentHeader
 
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
+2. List:
+   - SliverList
+   - SliverFixedExtentList
+   - SliverPrototypeExtentList
 
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
+3. Grid:
+   - SliverGrid
 
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
+4. Adapter / spacing:
+   - SliverToBoxAdapter
+   - SliverPadding
 
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
+5. Fill:
+   - SliverFillRemaining
+   - SliverFillViewport
 
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Sliver Deep Revision-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+📌 শেখার লক্ষ্য:
+   - Sliver protocol ও viewport-এর সম্পর্ক বোঝা।
+   - Box widget-কে sliver sequence-এ যুক্ত করা।
+   - একই CustomScrollView-এ বিভিন্ন sliver combine করা।
+   - Large scrollable content efficientভাবে তৈরি করা।
 
 ================================================================================
-🇧🇩 3. SLIVER DEEP REVISION – API / CONFIGURATION REFERENCE
+🇧🇩 3. CUSTOMSCROLLVIEW – IMPORTANT CONFIGURATION
 ================================================================================
 
-Sliver Deep Revision:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. slivers: এই ফাইলে ব্যবহৃত named argument
-  // 4. expandedHeight: এই ফাইলে ব্যবহৃত named argument
-  // 5. pinned: এই ফাইলে ব্যবহৃত named argument
-  // 6. floating: এই ফাইলে ব্যবহৃত named argument
-  // 7. flexibleSpace: এই ফাইলে ব্যবহৃত named argument
-  // 8. background: এই ফাইলে ব্যবহৃত named argument
-  // 9. color: এই ফাইলে ব্যবহৃত named argument
-  // 10. alignment: এই ফাইলে ব্যবহৃত named argument
-  // 11. size: এই ফাইলে ব্যবহৃত named argument
-  // 12. padding: এই ফাইলে ব্যবহৃত named argument
-  // 13. horizontal: এই ফাইলে ব্যবহৃত named argument
-  // 14. sliver: এই ফাইলে ব্যবহৃত named argument
+CustomScrollView({
+  Key? key,
+  Axis scrollDirection = Axis.vertical,
+  bool reverse = false,
+  ScrollController? controller,
+  bool? primary,
+  ScrollPhysics? physics,
+  ScrollBehavior? scrollBehavior,
+  bool shrinkWrap = false,
+  Key? center,
+  double anchor = 0.0,
+  double? cacheExtent, // Deprecated after Flutter 3.41.0-0.0.pre
+  ScrollCacheExtent? scrollCacheExtent,
+  SliverPaintOrder paintOrder = SliverPaintOrder.firstIsTop,
+  List<Widget> slivers = const <Widget>[],
+  int? semanticChildCount,
+  DragStartBehavior dragStartBehavior = DragStartBehavior.start,
+  ScrollViewKeyboardDismissBehavior? keyboardDismissBehavior,
+  String? restorationId,
+  Clip clipBehavior = Clip.hardEdge,
+  HitTestBehavior hitTestBehavior = HitTestBehavior.opaque,
+})
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Key properties:
+   - slivers: RenderSliver তৈরি করে এমন widgets-এর list।
+   - scrollDirection: vertical বা horizontal scroll।
+   - controller: scroll position control করে।
+   - shrinkWrap: content অনুযায়ী viewport size নির্ধারণ করে।
+   - center: growth direction-এর center sliver key।
+   - anchor: zero scroll offset viewport-এর relative position।
+   - paintOrder: sliver-এর paint stacking order।
+   - scrollCacheExtent: viewport-এর আগে/পরে content cache area।
+   - cacheExtent deprecated; নতুন code-এ scrollCacheExtent ব্যবহার করো।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – SLIVERCHILDBUILDERDELEGATE
+🇧🇩 4. SLIVER WIDGETS – QUICK API REFERENCE
 ================================================================================
 
-SliverChildBuilderDelegate:
-  // এই ফাইলে শনাক্ত companion/configuration type: SliverChildBuilderDelegate
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 A. SliverList
+
+SliverList({
+  Key? key,
+  required SliverChildDelegate delegate,
+})
+
+   - Variable extent child-সহ lazy linear list তৈরি করে।
+
+📌 B. SliverFixedExtentList
+
+SliverFixedExtentList({
+  Key? key,
+  required double itemExtent,
+  required SliverChildDelegate delegate,
+})
+
+   - প্রতিটি child-এর main-axis extent একই fixed value করে।
+
+📌 C. SliverPrototypeExtentList
+
+SliverPrototypeExtentList({
+  Key? key,
+  required Widget prototypeItem,
+  required SliverChildDelegate delegate,
+})
+
+   - Prototype widget-এর main-axis extent সব child-এর জন্য ব্যবহার করে।
+
+📌 D. SliverGrid
+
+SliverGrid({
+  Key? key,
+  required SliverGridDelegate gridDelegate,
+  required SliverChildDelegate delegate,
+})
+
+   - Grid layout তৈরি করে; geometry ও child creation আলাদা delegate দিয়ে নিয়ন্ত্রণ হয়।
+
+📌 E. SliverPadding
+
+SliverPadding({
+  Key? key,
+  required EdgeInsetsGeometry padding,
+  Widget? sliver,
+})
+
+   - একটি sliver-এর চারপাশে padding যোগ করে।
+
+📌 F. SliverToBoxAdapter
+
+SliverToBoxAdapter({
+  Key? key,
+  Widget? child,
+})
+
+   - একটি box widget-কে sliver sequence-এ যুক্ত করে।
+
+📌 G. SliverFillRemaining
+
+SliverFillRemaining({
+  Key? key,
+  Widget? child,
+  bool hasScrollBody = true,
+  bool fillOverscroll = false,
+})
+
+   - Viewport-এর remaining space fill করে।
+   - hasScrollBody true হলে child scrollable content হতে পারে।
+   - hasScrollBody false হলে non-scrollable child remaining space fill করে।
+
+📌 H. SliverFillViewport
+
+SliverFillViewport({
+  Key? key,
+  required SliverChildDelegate delegate,
+  double viewportFraction = 1.0,
+  bool padEnds = true,
+})
+
+   - প্রতিটি child viewport-এর নির্দিষ্ট fraction fill করে।
+
+📌 I. SliverPersistentHeader
+
+SliverPersistentHeader({
+  Key? key,
+  required SliverPersistentHeaderDelegate delegate,
+  bool pinned = false,
+  bool floating = false,
+})
+
+   - Scroll অনুযায়ী shrink/expand হওয়া persistent header তৈরি করে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 5. SLIVER DELEGATES AND RELATED CLASSES
 ================================================================================
 
-📌 A. Basic use
-   - `Sliver Deep Revision`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. SliverChildBuilderDelegate
+   - Builder callback দিয়ে child on demand তৈরি করে।
+   - Large/dynamic list ও grid-এর জন্য উপযোগী।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, slivers, expandedHeight, pinned` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+2. SliverChildListDelegate
+   - Existing Widget list থেকে child সরবরাহ করে।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+3. SliverGridDelegateWithFixedCrossAxisCount
+   - Fixed cross-axis count দিয়ে grid layout করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+4. SliverGridDelegateWithMaxCrossAxisExtent
+   - Maximum cross-axis extent দিয়ে responsive grid layout করে।
 
-📌 G. Important Related Widgets / APIs:
-   - Sliver Deep Revision, SliverChildBuilderDelegate, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+5. SliverPersistentHeaderDelegate
+   - Custom persistent header-এর minExtent, maxExtent ও build behavior নির্ধারণ করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Sliver Deep Revision-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+6. SliverAppBar / FlexibleSpaceBar
+   - Collapsing, pinned ও floating header তৈরি করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / PERFORMANCE PATTERNS
+================================================================================
+
+📌 A. Lazy child creation
+   - Large list/grid-এর জন্য SliverChildBuilderDelegate ব্যবহার করো।
+
+📌 B. Fixed/prototype extent
+   - সব child-এর extent জানা থাকলে SliverFixedExtentList ব্যবহার করো।
+   - Prototype widget দিয়ে extent নির্ধারণ করতে SliverPrototypeExtentList ব্যবহার করো।
+
+📌 C. Mixed sliver content
+   - SliverAppBar + SliverToBoxAdapter + SliverList + SliverGrid এক viewport-এ
+     combine করা যায়।
+
+📌 D. Remaining space
+   - Footer বা empty state viewport-এর remaining space fill করতে
+     SliverFillRemaining(hasScrollBody: false) ব্যবহার করো।
+
+📌 E. Persistent header
+   - Custom sticky/collapsible section header-এর জন্য
+     SliverPersistentHeaderDelegate subclass করো।
+
+📌 F. Avoid unnecessary nesting
+   - CustomScrollView-এর মধ্যে আলাদা vertical ListView/GridView nest না করে
+     SliverList/SliverGrid ব্যবহার করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- CustomScrollView
+- ScrollView
+- SliverAppBar
+- FlexibleSpaceBar
+- SliverList
+- SliverFixedExtentList
+- SliverPrototypeExtentList
+- SliverGrid
+- SliverGridDelegate
+- SliverPadding
+- SliverToBoxAdapter
+- SliverFillRemaining
+- SliverFillViewport
+- SliverPersistentHeader
+- SliverPersistentHeaderDelegate
+- SliverChildBuilderDelegate
+- SliverChildListDelegate
+- ScrollCacheExtent
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the complete example and observe all slivers in one scroll view.
+2. Add a SliverAppBar with pinned and floating behavior.
+3. Add normal Text/Container content using SliverToBoxAdapter.
+4. Add SliverList and SliverGrid below the header.
+5. Wrap a list in SliverPadding.
+6. Compare SliverList and SliverFixedExtentList.
+7. Compare SliverFixedExtentList and SliverPrototypeExtentList.
+8. Use SliverFillRemaining for an empty-state page.
+9. Create a custom SliverPersistentHeaderDelegate.
+10. Build a profile page using a collapsing header, grid and activity list.
 
 ================================================================================
 */
