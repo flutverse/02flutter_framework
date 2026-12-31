@@ -5,7 +5,9 @@ class TabControllerApp extends StatelessWidget {
   const TabControllerApp({super.key});
   @override
   Widget build(BuildContext context) => const CupertinoApp(
-    debugShowCheckedModeBanner: false, home: TabControllerPage());
+    debugShowCheckedModeBanner: false,
+    theme: const CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
+    home: TabControllerPage());
 }
 class TabControllerPage extends StatefulWidget {
   const TabControllerPage({super.key});
