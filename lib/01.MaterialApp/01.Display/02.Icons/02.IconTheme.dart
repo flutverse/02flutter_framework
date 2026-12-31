@@ -24,7 +24,7 @@ class IconThemePracticeApp extends StatelessWidget {
           child: IconTheme(
             data: const IconThemeData(
               size: 50,
-              color: Colors.blue,
+              color: Colors.teal,
               opacity: 0.9,
               shadows: [
                 Shadow(
@@ -256,7 +256,7 @@ IconTheme(
 IconTheme(
   data: const IconThemeData(
     size: 40,
-    color: Colors.blue,
+    color: Colors.teal,
   ),
   child: const Icon(
     Icons.favorite,
@@ -283,7 +283,7 @@ Builder(
 IconTheme(
   data: const IconThemeData(
     size: 40,
-    color: Colors.blue,
+    color: Colors.teal,
     opacity: 0.5,
   ),
   child: const Icon(Icons.star),
