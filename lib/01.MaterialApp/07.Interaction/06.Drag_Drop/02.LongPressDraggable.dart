@@ -41,30 +41,29 @@ class LongPressDraggableLessonPage extends StatelessWidget {
 ================================================================================
 🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-LongPressDraggable ব্যবহার করে item-টি কিছুক্ষণ press করে ধরে রাখার পর drag
-করা যায়। Feedback drag pointer-এর সঙ্গে চলে।
+এই উদাহরণে LongPressDraggable widget-এর মৌলিক ব্যবহার দেখানো হয়েছে।
 
 ================================================================================
 🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-1. data drag payload।
-2. delay long-press activation delay।
-3. feedback drag চলাকালে দেখানো widget।
-4. childWhenDragging original location-এ দেখানো widget।
-5. child normal অবস্থার widget।
+- LongPressDraggable<T> long-press gesture সম্পন্ন হওয়ার পর drag শুরু করে। এটি Draggable<T>-এর মতোই typed payload, feedback এবং drag lifecycle দেয়; পার্থক্য হলো drag শুরু করার trigger।
+- Example-এর state ও callback পর্যবেক্ষণ করে interaction-এর ফলাফল বুঝুন।
 
 ================================================================================
-🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – LONGPRESSDRAGGABLE
+🇧🇩 3. LEARNING TOPIC – LONGPRESSDRAGGABLE
 ================================================================================
-LongPressDraggable<T> হলো Draggable<T>-এর long-press activation variant।
-Touch interface-এ accidental drag কমাতে এবং context-sensitive drag operation-এ
-এটি ব্যবহার করা হয়। Mouse drag সাধারণত long press ছাড়াই শুরু হতে পারে না—device
-behavior ও recognizer configuration অনুযায়ী পরীক্ষা করো।
+LongPressDraggable<T> long-press gesture সম্পন্ন হওয়ার পর drag শুরু করে। এটি Draggable<T>-এর মতোই typed payload, feedback এবং drag lifecycle দেয়; পার্থক্য হলো drag শুরু করার trigger।
+
+গুরুত্বপূর্ণ:
+- Generic type T source ও target-এর payload type সামঞ্জস্য রাখে।
+- Dismissible ব্যবহারে প্রতিটি item-এর stable unique Key দিতে হবে।
+- DropdownButton-এর selected value items-এর value-এর সঙ্গে মিলতে হবে।
 
 ================================================================================
 🇧🇩 4. MAIN API REFERENCE
 ================================================================================
 LongPressDraggable<T>({
+  Key? key,
   required T data,
   required Widget child,
   required Widget feedback,
@@ -73,47 +72,60 @@ LongPressDraggable<T>({
   Offset feedbackOffset = Offset.zero,
   DragAnchorStrategy dragAnchorStrategy = childDragAnchorStrategy,
   int? maxSimultaneousDrags,
+  bool ignoringFeedbackSemantics = true,
+  bool ignoringFeedbackPointer = true,
+  bool rootOverlay = false,
+  HitTestBehavior hitTestBehavior = HitTestBehavior.deferToChild,
+  DragStartBehavior dragStartBehavior = DragStartBehavior.start,
   Duration delay = kLongPressTimeout,
   VoidCallback? onDragStarted,
   DragUpdateCallback? onDragUpdate,
   DraggableCanceledCallback? onDraggableCanceled,
   VoidCallback? onDragCompleted,
-  VoidCallback? onDragEnd,
+  DragEndCallback? onDragEnd,
 })
+
+প্রধান parameter:
+- data: DragTarget<T>-এ পাঠানো payload।
+- child/feedback/childWhenDragging: স্বাভাবিক, drag চলাকালীন pointer-এর সঙ্গে এবং source স্থানে দেখানো widget।
+- delay: long press-এর পর drag recognizer সক্রিয় হওয়ার সময়।
+- axis: drag direction সীমাবদ্ধ করে।
+- maxSimultaneousDrags: একসঙ্গে অনুমোদিত drag-এর সংখ্যা।
+- onDragStarted/onDragUpdate/onDragCompleted/onDraggableCanceled/onDragEnd: drag lifecycle callback।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
 ================================================================================
-- Draggable<T>: immediate drag recognizer।
-- DragTarget<T>: compatible payload receive করে।
-- DragTargetDetails<T>: accepted data details।
-- DragAnchorStrategy: feedback anchor position।
+- Draggable<T>: সাধারণ drag gesture দিয়ে শুরু হয়।
+- DragTarget<T>: compatible payload গ্রহণ করে।
 - LongPressGestureRecognizer: long-press gesture recognition।
+- DragTargetDetails<T>: accepted payload ও drop offset।
 
 ================================================================================
-🇧🇩 6. EXTRA LEARNING
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
-- delay পরিবর্তন করে activation compare করো।
-- axis: Axis.horizontal দিয়ে horizontal drag limit করো।
-- onDragStarted/onDragEnd callback log করো।
-- DragTarget<String> দিয়ে payload receive করো।
+1. প্রধান callback-এ পাওয়া value/details print করে দেখুন।
+2. edge case: null value, rejected payload বা cancelled gesture পরীক্ষা করুন।
+3. state update ও widget rebuild পর্যবেক্ষণ করুন।
+4. keyboard ও accessibility interaction-ও পরীক্ষা করুন।
 
 ================================================================================
-🇧🇩 7. IMPORTANT RELATED CLASSES
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
 ================================================================================
-- LongPressDraggable<T>
-- Draggable<T>
-- DragTarget<T>
-- DragTargetDetails<T>
-- DragAnchorStrategy
-- LongPressGestureRecognizer
+- LongPressDraggable
+- Draggable<T>: সাধারণ drag gesture দিয়ে শুরু হয়।
+- DragTarget<T>: compatible payload গ্রহণ করে।
+- LongPressGestureRecognizer: long-press gesture recognition।
+- DragTargetDetails<T>: accepted payload ও drop offset।
+- State / callback API
+- Key / generic data type
 
 ================================================================================
 🇧🇩 8. PRACTICE TASKS
 ================================================================================
-1. Long-press করে Chip drag করো।
-2. delay 500 milliseconds করো।
-3. DragTarget-এ data drop করো।
-4. onDragEnd callback-এ velocity ও offset দেখাও।
+1. Example-এ আরেকটি option/item যোগ করুন।
+2. Callback দিয়ে selected/accepted/dismissed state update করুন।
+3. invalid বা cancelled interaction পরীক্ষা করুন।
+4. বাস্তব UI-এর একটি ছোট use case তৈরি করুন।
 ================================================================================
 */
