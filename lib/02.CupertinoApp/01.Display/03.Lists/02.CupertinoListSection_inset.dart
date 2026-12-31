@@ -1,68 +1,55 @@
 // File: 02.CupertinoListSection_inset.dart
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const InsetListApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class InsetListApp extends StatelessWidget {
+  const InsetListApp({super.key});
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
+  Widget build(BuildContext context) => const CupertinoApp(
     debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('Inset Grouped Section Practice'),
-        backgroundColor: Colors.indigo,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: SizedBox(
-          width: 360,
-          child: CupertinoListSection.insetGrouped(
-            // 🏷️ header: inset section-এর label
-            // 🔹 Default: null
-            // 📋 All Options: [Widget বা null]
+    home: InsetListPage(),
+  );
+}
+
+class InsetListPage extends StatelessWidget {
+  const InsetListPage({super.key});
+
+  @override
+  Widget build(BuildContext context) => CupertinoPageScaffold(
+    navigationBar: const CupertinoNavigationBar(
+      middle: Text('Preferences'),
+    ),
+    child: SafeArea(
+      child: ListView(
+        children: [
+          CupertinoListSection.insetGrouped(
             header: const Text('PREFERENCES'),
-            // 🏷️ footer: inset section-এর ব্যাখ্যা
-            // 🔹 Default: null
-            // 📋 All Options: [Widget বা null]
-            footer: const Text('Rounded grouped appearance'),
-            // 🏷️ hasLeading: divider-এর leading offset
-            // 🔹 Default: true
-            // 📋 All Options: [true বা false]
+            footer: const Text('Choose how the app behaves.'),
             hasLeading: false,
-            // 🏷️ backgroundColor: section-এর পেছনের রং
-            // 🔹 Default: CupertinoColors.systemGroupedBackground
-            // 📋 All Options: [Color]
             backgroundColor: CupertinoColors.systemGroupedBackground,
-            // 🏷️ children: inset-এর rows
-            // 🔹 Default: null; অন্তত একটি row প্রয়োজন
-            // 📋 All Options: [List<Widget> বা null]
-            children: [
+            children: const [
               CupertinoListTile(
-                // 🏷️ title: row-এর প্রধান লেখা
-                // 🔹 Default: required
-                // 📋 All Options: [Widget]
-                title: const Text('Notifications'),
-                // 🏷️ trailing: row-এর ডান widget
-                // 🔹 Default: null
-                // 📋 All Options: [Widget বা null]
-                trailing: const Icon(CupertinoIcons.chevron_right),
+                title: Text('Notifications'),
+                trailing: CupertinoListTileChevron(),
               ),
               CupertinoListTile(
-                // 🏷️ title: row-এর প্রধান লেখা
-                // 🔹 Default: required
-                // 📋 All Options: [Widget]
-                title: const Text('Appearance'),
-                // 🏷️ trailing: row-এর ডান widget
-                // 🔹 Default: null
-                // 📋 All Options: [Widget বা null]
-                trailing: const Icon(CupertinoIcons.chevron_right),
+                title: Text('Appearance'),
+                trailing: CupertinoListTileChevron(),
               ),
             ],
           ),
-        ),
+          CupertinoListSection.insetGrouped(
+            header: const Text('SUPPORT'),
+            children: const [
+              CupertinoListTile(
+                title: Text('Help and Support'),
+                trailing: CupertinoListTileChevron(),
+              ),
+            ],
+          ),
+        ],
       ),
     ),
   );
@@ -70,147 +57,160 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 আর্কিটেকচারাল সামারি (Learning Widget: CupertinoListSection.insetGrouped)
-================================================================================
-📌 উইজেট ট্রি:
-   MaterialApp ➔ Scaffold ➔ AppBar ➔ Center ➔ SizedBox ➔ insetGrouped section
-
-📌 মূল উদ্দেশ্য:
-   Notes বা Reminders-এর মতো rounded, padded এবং grouped iOS list section
-   তৈরি করা।
-
-📌 প্যারামিটার ম্যাপিং:
-   insetGrouped constructor নিজেই rounded decoration ও margin দেয়; header/footer
-   context দেয়, children rows নেয় এবং hasLeading divider alignment নিয়ন্ত্রণ করে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: CupertinoListSection inset)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   CupertinoApp ➔ CupertinoPageScaffold ➔ ... ➔ [ 🎯 CupertinoListSection inset ]
-
-📌 CupertinoListSection inset-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - CupertinoListSection inset কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `header`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Default`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Options`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `footer`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `hasLeading`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `trailing`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - CupertinoListSection inset-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+CupertinoListSection.insetGrouped constructor দিয়ে inset এবং rounded grouped
+list section তৈরি করা হয়েছে। একাধিক section ListView-এর মধ্যে রাখা হয়েছে,
+যাতে content বেশি হলে page scroll করা যায়।
 
 ================================================================================
-🇧🇩 3. CUPERTINOLISTSECTION INSET – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-CupertinoListSection inset:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. width: এই ফাইলে ব্যবহৃত named argument
-  // 6. header: এই ফাইলে ব্যবহৃত named argument
-  // 7. Default: এই ফাইলে ব্যবহৃত named argument
-  // 8. Options: এই ফাইলে ব্যবহৃত named argument
-  // 9. footer: এই ফাইলে ব্যবহৃত named argument
-  // 10. hasLeading: এই ফাইলে ব্যবহৃত named argument
-  // 11. trailing: এই ফাইলে ব্যবহৃত named argument
-  // 12. Widget: এই ফাইলে ব্যবহৃত named argument
+1. CupertinoApp:
+   - Cupertino application-এর root widget।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+2. CupertinoPageScaffold:
+   - navigation bar ও page content-এর iOS-style layout দেয়।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
-================================================================================
+3. ListView:
+   - section-গুলোকে vertical scrollable content হিসেবে সাজায়।
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+4. CupertinoListSection.insetGrouped:
+   - inset grouped presentation-এ list row সাজায়।
+   - header ও footer section-এর context দেয়।
+   - children-এ CupertinoListTile-এর মতো row widget নেয়।
+
+5. hasLeading:
+   - row-তে leading widget থাকার বিষয়টি divider alignment-এ প্রভাব ফেলে।
+   - leading না থাকলে false দিয়ে পরীক্ষা করা যায়।
+
+6. backgroundColor:
+   - section-এর surrounding grouped background নির্ধারণ করে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 3. LEARNING TOPIC – INSET GROUPED LIST SECTION
 ================================================================================
 
-📌 A. Basic use
-   - `CupertinoListSection inset`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 মূল কাজ:
+CupertinoListSection.insetGrouped iOS-এর inset grouped list appearance তৈরি
+করে। এটি standard CupertinoListSection-এর তুলনায় পাশে inset এবং rounded
+grouped presentation দেয়।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, width` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+📌 কোথায় ব্যবহার হয়:
+- Settings-এর category group।
+- Preferences ও account options।
+- ছোট ছোট সম্পর্কিত navigation row-এর group।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+📌 Layout:
+- একাধিক section থাকলে ListView-এর মতো scrollable parent ব্যবহার করুন।
+- section-এর children হলো row widget; page-level scrolling section-এর দায়িত্ব নয়।
+- screen width অনুযায়ী inset ও available width পরিবর্তিত হতে পারে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+📌 গুরুত্বপূর্ণ পার্থক্য:
+- CupertinoListSection(...): standard section style।
+- CupertinoListSection.insetGrouped(...): inset grouped style।
+দুটি constructor-এর visual presentation আলাদা; প্রয়োজন অনুযায়ী নির্বাচন করুন।
 
-📌 G. Important Related Widgets / APIs:
-   - CupertinoListSection inset, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+================================================================================
+🇧🇩 4. MAIN API REFERENCE – CUPERTINOLISTSECTION.INSETGROUPED
+================================================================================
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে CupertinoListSection inset-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+Constructor:
+CupertinoListSection.insetGrouped({
+  Key? key,
+  Widget? header,
+  Widget? footer,
+  required List<Widget> children,
+  Color? backgroundColor,
+  Color? separatorColor,
+  bool hasLeading = true,
+  double additionalDividerMargin = 0.0,
+  double dividerMargin = 20.0,
+})
+
+প্রধান parameters:
+- header: section-এর heading widget।
+- footer: section-এর নিচের supporting widget।
+- children: section-এর row widget list; required।
+- backgroundColor: section background।
+- separatorColor: row divider-এর color।
+- hasLeading: divider-এর leading alignment সংক্রান্ত setting।
+- additionalDividerMargin: divider-এর অতিরিক্ত margin।
+- dividerMargin: divider-এর horizontal margin।
+
+নোট:
+Flutter SDK version অনুযায়ী constructor signature ও default value যাচাই করুন।
+যে parameter আপনার SDK-তে উপলভ্য নয়, সেটি ব্যবহার করবেন না।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. CupertinoListSection
+   - standard grouped list section constructor।
+   - insetGrouped: inset grouped section constructor।
+
+2. CupertinoListTile
+   - leading: row-এর leading widget।
+   - title: প্রধান row content।
+   - subtitle: অতিরিক্ত description।
+   - additionalInfo: trailing-এর আগে অতিরিক্ত তথ্য।
+   - trailing: row-এর trailing widget।
+   - onTap: row tap callback।
+
+3. CupertinoListTileChevron
+   - navigation row-এর chevron indicator।
+
+4. ListView
+   - children: scrollable widget list।
+   - builder: lazily তৈরি list child-এর constructor।
+
+5. CupertinoPageScaffold
+   - navigationBar: page navigation bar।
+   - child: page content।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+A. একই children দিয়ে standard ও insetGrouped section পাশাপাশি/আলাদা page-এ
+   তুলনা করুন।
+
+B. header ও footer-এর text পরিবর্তন করে section hierarchy পর্যবেক্ষণ করুন।
+
+C. hasLeading true এবং false করে divider alignment তুলনা করুন।
+
+D. separatorColor ও dividerMargin পরিবর্তন করে divider presentation দেখুন।
+
+E. একাধিক insetGrouped section যোগ করে scroll behavior পরীক্ষা করুন।
+
+F. CupertinoListTile-এর onTap callback দিয়ে row navigation বা action যোগ করুন।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- CupertinoListSection: standard ও inset grouped section।
+- CupertinoListTile: Cupertino list row।
+- CupertinoListTileChevron: navigation chevron।
+- CupertinoPageScaffold: Cupertino page layout।
+- CupertinoNavigationBar: navigation bar।
+- ListView: scrollable list layout।
+- SafeArea: system intrusions থেকে content রক্ষা করে।
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Preferences ও Support নামে দুটি insetGrouped section তৈরি করুন।
+2. একটি section-এ header এবং footer যোগ করুন।
+3. hasLeading true/false করে divider alignment পরীক্ষা করুন।
+4. standard এবং insetGrouped presentation তুলনা করুন।
+5. separatorColor ও dividerMargin পরিবর্তন করুন।
+6. CupertinoListTile-এ onTap callback যোগ করুন।
+7. অনেকগুলো section দিয়ে scroll behavior পরীক্ষা করুন।
 
 ================================================================================
 */
