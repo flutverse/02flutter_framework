@@ -1,4 +1,6 @@
 import 'package:camera/camera.dart';
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 Future<void> main() async {
@@ -91,6 +93,7 @@ class _CameraPreviewPracticePageState extends State<CameraPreviewPracticePage>
   Future<void> _handleLifecycleChange(AppLifecycleState state) async {
     if (state == AppLifecycleState.inactive ||
         state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden ||
         state == AppLifecycleState.detached) {
       final oldController = _controller;
       _controller = null;
@@ -109,13 +112,13 @@ class _CameraPreviewPracticePageState extends State<CameraPreviewPracticePage>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    _handleLifecycleChange(state);
+    unawaited(_handleLifecycleChange(state));
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    _controller?.dispose();
+    unawaited(_controller?.dispose());
     super.dispose();
   }
 
