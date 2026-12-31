@@ -50,10 +50,29 @@ class IconThemePracticeApp extends StatelessWidget {
     );
   }
 }
+
+/*
+================================================================================
+🇧🇩 2. CODE BREAKDOWN
+================================================================================
+
+1. MaterialApp অ্যাপের root widget হিসেবে কাজ করছে।
+2. Scaffold একটি Material page structure তৈরি করছে।
+3. Center-এর child হিসেবে IconTheme ব্যবহার করা হয়েছে।
+4. IconTheme-এর required data parameter-এ IconThemeData দেওয়া হয়েছে।
+5. IconThemeData-এর size, color, opacity এবং shadows descendant Icon-গুলোর
+   default appearance নির্ধারণ করে।
+6. Row-এর প্রতিটি Icon আলাদাভাবে size বা color না দিলেও inherited theme পায়।
+7. IconTheme-এর child হিসেবে একটি Row দেওয়া হয়েছে; Row-এর মধ্যে একাধিক Icon
+   রাখা হয়েছে।
+
+================================================================================
+*/
+
 /*
 
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: IconTheme)
+🇧🇩 3. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: IconTheme)
 ================================================================================
 
 📌 উইজেটটির অবস্থান (Widget Hierarchy):
@@ -103,7 +122,7 @@ class IconThemePracticeApp extends StatelessWidget {
    - Icon Style Override করা।
 
 ================================================================================
-🇧🇩 3. ICONTHEME – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4. MAIN API REFERENCE – ICONTHEME
 ================================================================================
 
 IconTheme(
@@ -122,7 +141,7 @@ IconTheme(
 
 
 ================================================================================
-🇧🇩 4. ICONTHEMEDATA – ALL MAIN PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4.1 ICONTHEMEDATA – MAIN PROPERTIES
 ================================================================================
 
 IconThemeData(
@@ -176,7 +195,32 @@ IconThemeData(
 
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+/*
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Icon
+   - IconTheme থেকে effective default size, color, fill, weight, grade,
+     opticalSize, shadows এবং text-scaling configuration পেতে পারে।
+
+2. IconTheme.of(context)
+   - নিকটতম IconTheme-এর effective IconThemeData ফেরত দেয়।
+
+3. IconTheme.merge(...)
+   - নিকটবর্তী IconTheme-এর সঙ্গে নতুন IconThemeData merge করে।
+
+4. IconThemeData
+   - IconTheme-এর style configuration ধারণ করে।
+   - copyWith(), merge(), lerp() এবং == এর মতো API সরবরাহ করে।
+
+5. InheritedTheme
+   - IconTheme যে inherited theme mechanism ব্যবহার করে তার base class।
+
+================================================================================
+*/
+
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
 
 📌 A. Basic IconTheme
@@ -244,22 +288,40 @@ IconTheme(
   child: const Icon(Icons.star),
 );
 
-📌 G. Important Related Widgets:
-   - Icon
-   - IconButton
-   - ImageIcon
-   - IconTheme
-   - IconThemeData
-   - IconData
 
-📌 H. Practice Tasks:
-   1. Apply IconTheme to five Icons.
-   2. Change default Icon size and color.
-   3. Apply opacity and shadows.
-   4. Override inherited Icon color.
-   5. Retrieve IconThemeData using IconTheme.of(context).
-   6. Nest two IconThemes and verify inner overrides outer.
-   7. Use IconTheme inside AppBar leading.
 
 ================================================================================
+/*
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- IconTheme
+- IconThemeData
+- Icon
+- IconData
+- IconButton
+- ImageIcon
+- InheritedTheme
+- Shadow
+- BuildContext
+
+================================================================================
+*/
+
+/*
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Apply IconTheme to five Icons.
+2. Change default Icon size and color.
+3. Apply opacity and shadows.
+4. Override inherited Icon color.
+5. Retrieve IconThemeData using IconTheme.of(context).
+6. Nest two IconThemes and verify inner overrides outer.
+7. Use IconTheme inside AppBar leading.
+
+================================================================================
+*/
 */
