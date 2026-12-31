@@ -51,7 +51,7 @@ MouseRegion mouse hover, enter, exit এবং cursor state observe/control ক�
 ================================================================================
 🇧🇩 4. MAIN API REFERENCE
 ================================================================================
-MouseRegion({Key? key, MouseCursor cursor = MouseCursor.defer, bool opaque = true, bool? hitTestBehavior, ValueChanged<PointerEnterEvent>? onEnter, ValueChanged<PointerHoverEvent>? onHover, ValueChanged<PointerExitEvent>? onExit, bool? hitTestBehavior, Widget? child})
+MouseRegion({Key? key, MouseCursor cursor = MouseCursor.defer, bool opaque = true, ValueChanged<PointerEnterEvent>? onEnter, ValueChanged<PointerHoverEvent>? onHover, ValueChanged<PointerExitEvent>? onExit, HitTestBehavior? hitTestBehavior, Widget? child})
 
 প্রধান parameter:
 - cursor: pointer-এর উপর mouse থাকলে কোন cursor দেখাবে।
