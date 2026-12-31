@@ -14,6 +14,7 @@ class RadialGradientPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('RadialGradient Practice')),
@@ -24,9 +25,9 @@ class RadialGradientPracticeApp extends StatelessWidget {
             decoration: const BoxDecoration(
               gradient: RadialGradient(
                 colors: [
+                  Colors.teal.shade200,
                   Colors.teal,
-                  Colors.teal,
-                  Colors.black,
+                  Colors.teal.shade900,
                 ],
                 stops: [0.0, 0.55, 1.0],
                 center: Alignment.topLeft,
