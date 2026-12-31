@@ -16,6 +16,7 @@ class SelectableTextPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('SelectableText Practice')),
@@ -32,13 +33,13 @@ class SelectableTextPracticeApp extends StatelessWidget {
               maxLines: 3,
               style: const TextStyle(
                 fontSize: 22,
-                color: Colors.blue,
+                color: Colors.teal,
                 fontWeight: FontWeight.bold,
                 letterSpacing: 1.2,
               ),
-              cursorColor: Colors.red,
+              cursorColor: Colors.teal,
               selectionControls: materialTextSelectionControls,
-              selectionColor: Colors.yellow,
+              selectionColor: Colors.teal,
             ),
           ),
         ),
@@ -506,7 +507,7 @@ SelectableText.rich(
       TextSpan(
         text: 'Flutter',
         style: TextStyle(
-          color: Colors.blue,
+          color: Colors.teal,
           fontWeight: FontWeight.bold,
         ),
       ),
@@ -518,7 +519,7 @@ SelectableText.rich(
 
 SelectableText(
   'Select this text.',
-  selectionColor: Colors.yellow,
+  selectionColor: Colors.teal,
 );
 
 📌 C. Disable Text Selection
