@@ -8,6 +8,7 @@ class FormSectionApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => const CupertinoApp(
         debugShowCheckedModeBanner: false,
+        theme: const CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
         home: FormSectionPage(),
       );
 }
