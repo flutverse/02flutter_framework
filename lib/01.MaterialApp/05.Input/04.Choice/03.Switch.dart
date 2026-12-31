@@ -1,167 +1,434 @@
-// File: 03.Switch.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const SwitchPracticeApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class SwitchPracticeApp extends StatelessWidget {
+  const SwitchPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('03.Switch Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Switch(
-          value: true,
-          activeThumbColor: Colors.deepPurple,
-          activeTrackColor: Colors.deepPurple.shade200,
-          onChanged: (value) {},
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: SwitchPracticePage(),
+    );
+  }
+}
+
+class SwitchPracticePage extends StatefulWidget {
+  const SwitchPracticePage({super.key});
+
+  @override
+  State<SwitchPracticePage> createState() => _SwitchPracticePageState();
+}
+
+class _SwitchPracticePageState extends State<SwitchPracticePage> {
+  bool _notificationsEnabled = true;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Switch Practice')),
+      body: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Switch(
+              value: _notificationsEnabled,
+              onChanged: (value) {
+                setState(() => _notificationsEnabled = value);
+              },
+              thumbIcon: WidgetStateProperty.resolveWith<Icon?>((states) {
+                if (states.contains(WidgetState.selected)) {
+                  return const Icon(Icons.check);
+                }
+                return const Icon(Icons.close);
+              }),
+              activeThumbColor: Colors.teal,
+              activeTrackColor: Colors.teal.shade100,
+            ),
+            const SizedBox(height: 12),
+            Text(
+              _notificationsEnabled
+                  ? 'Notifications enabled'
+                  : 'Notifications disabled',
+            ),
+            const SizedBox(height: 24),
+            SwitchListTile(
+              title: const Text('Location service'),
+              value: _notificationsEnabled,
+              onChanged: (value) {
+                setState(() => _notificationsEnabled = value);
+              },
+            ),
+          ],
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Switch)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Switch ]
-
-📌 Switch-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - on/off preference input নেওয়া।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর গুরুত্বপূর্ণ input, state, validation, callback ও accessibility parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Switch)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Switch ]
-
-📌 Switch-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Switch কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `value`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `activeThumbColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `activeTrackColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onChanged`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Switch-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. Switch-এর value current on/off state নির্ধারণ করে।
+2. onChanged user toggle করলে নতুন bool value দেয়।
+3. Parent StatefulWidget setState() দিয়ে value update করে।
+4. thumbIcon WidgetStateProperty selected/unselected state অনুযায়ী icon দেয়।
+5. activeThumbColor selected thumb color।
+6. activeTrackColor selected track color।
+7. SwitchListTile একই switch behavior-এর সঙ্গে title/subtitle layout দেয়।
 
 ================================================================================
-🇧🇩 3. SWITCH – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – SWITCH
 ================================================================================
 
-Switch:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. value: এই ফাইলে ব্যবহৃত named argument
-  // 6. activeThumbColor: এই ফাইলে ব্যবহৃত named argument
-  // 7. activeTrackColor: এই ফাইলে ব্যবহৃত named argument
-  // 8. onChanged: এই ফাইলে ব্যবহৃত named argument
-  // 9. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 Switch কী?
+   - Material Design binary on/off selection control।
+   - এটি StatelessWidget; নিজে state store করে না।
+   - Parent widget value manage করে এবং onChanged-এর পরে rebuild করে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Important behavior:
+   1. value required।
+   2. onChanged required parameter; null হলে switch disabled।
+   3. onChanged নতুন bool value দেয়।
+   4. Parent setState()/state management দিয়ে value update করে।
+   5. Material ancestor প্রয়োজন।
+   6. thumbColor/trackColor/trackOutlineColor WidgetStateProperty দিয়ে state-aware style করা যায়।
+   7. thumbIcon Material 3-এ thumb-এর ভিতরে icon দেখায়।
+   8. activeColor deprecated after Flutter 3.31.0-2.0.pre; activeThumbColor ব্যবহার করো।
+   9. Switch.adaptive iOS/macOS-এ CupertinoSwitch render করতে পারে।
+   10. SwitchListTile label ও switch-কে এক interaction surface-এ group করে।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
-================================================================================
-
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - Controlled boolean input বোঝা।
+   - value/onChanged state flow বোঝা।
+   - WidgetStateProperty দিয়ে switch style করা।
+   - Switch ও SwitchListTile-এর পার্থক্য বোঝা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – SWITCH
 ================================================================================
 
-📌 A. Basic use
-   - `Switch`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Constructor:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, value` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+Switch({
+  Key? key,
+  required bool value,
+  required ValueChanged<bool>? onChanged,
+  @Deprecated('Use activeThumbColor instead.') Color? activeColor,
+  Color? activeThumbColor,
+  Color? activeTrackColor,
+  Color? inactiveThumbColor,
+  Color? inactiveTrackColor,
+  ImageProvider<Object>? activeThumbImage,
+  ImageErrorListener? onActiveThumbImageError,
+  ImageProvider<Object>? inactiveThumbImage,
+  ImageErrorListener? onInactiveThumbImageError,
+  WidgetStateProperty<Color?>? thumbColor,
+  WidgetStateProperty<Color?>? trackColor,
+  WidgetStateProperty<Color?>? trackOutlineColor,
+  WidgetStateProperty<double?>? trackOutlineWidth,
+  WidgetStateProperty<Icon?>? thumbIcon,
+  MaterialTapTargetSize? materialTapTargetSize,
+  DragStartBehavior dragStartBehavior = DragStartBehavior.start,
+  MouseCursor? mouseCursor,
+  Color? focusColor,
+  Color? hoverColor,
+  WidgetStateProperty<Color?>? overlayColor,
+  double? splashRadius,
+  FocusNode? focusNode,
+  ValueChanged<bool>? onFocusChange,
+  bool autofocus = false,
+  EdgeInsetsGeometry? padding,
+})
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. value → bool
+   - Required; true হলে on, false হলে off।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. onChanged → ValueChanged<bool>?
+   - Required parameter; null হলে disabled।
 
-📌 G. Important Related Widgets / APIs:
-   - Switch, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. activeColor → Color?
+   - Deprecated; activeThumbColor ব্যবহার করো।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Switch-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+4. activeThumbColor → Color?
+   - Selected thumb color।
+
+5. activeTrackColor → Color?
+   - Selected track color।
+
+6. inactiveThumbColor → Color?
+   - Unselected thumb color।
+
+7. inactiveTrackColor → Color?
+   - Unselected track color।
+
+8. activeThumbImage → ImageProvider<Object>?
+   - Selected thumb image।
+
+9. onActiveThumbImageError → ImageErrorListener?
+   - Active image load error callback।
+
+10. inactiveThumbImage → ImageProvider<Object>?
+    - Unselected thumb image।
+
+11. onInactiveThumbImageError → ImageErrorListener?
+    - Inactive image load error callback।
+
+12. thumbColor → WidgetStateProperty<Color?>?
+    - State-based thumb color।
+
+13. trackColor → WidgetStateProperty<Color?>?
+    - State-based track color।
+
+14. trackOutlineColor → WidgetStateProperty<Color?>?
+    - State-based track outline color।
+
+15. trackOutlineWidth → WidgetStateProperty<double?>?
+    - State-based track outline width।
+
+16. thumbIcon → WidgetStateProperty<Icon?>?
+    - State-based thumb icon।
+
+17. materialTapTargetSize → MaterialTapTargetSize?
+    - Minimum interaction target size।
+
+18. dragStartBehavior → DragStartBehavior
+    - Default DragStartBehavior.start।
+
+19. mouseCursor → MouseCursor?
+    - Pointer cursor।
+
+20. focusColor/hoverColor
+    - Focus/hover Material colors।
+
+21. overlayColor → WidgetStateProperty<Color?>?
+    - Focus/hover/pressed overlay color।
+
+22. splashRadius → double?
+    - Ink splash radius।
+
+23. focusNode → FocusNode?
+    - Keyboard focus node।
+
+24. onFocusChange → ValueChanged<bool>?
+    - Focus state callback।
+
+25. autofocus → bool
+    - Default false।
+
+26. padding → EdgeInsetsGeometry?
+    - Switch bounds-এর ভিতরের padding।
+
+================================================================================
+🇧🇩 4.1 SWITCH.ADAPTIVE – NAMED CONSTRUCTOR
+================================================================================
+
+Switch.adaptive({
+  Key? key,
+  required bool value,
+  required ValueChanged<bool>? onChanged,
+  @Deprecated('Use activeThumbColor or activeTrackColor instead.')
+  Color? activeColor,
+  Color? activeThumbColor,
+  Color? activeTrackColor,
+  Color? inactiveThumbColor,
+  Color? inactiveTrackColor,
+  ImageProvider<Object>? activeThumbImage,
+  ImageErrorListener? onActiveThumbImageError,
+  ImageProvider<Object>? inactiveThumbImage,
+  ImageErrorListener? onInactiveThumbImageError,
+  MaterialTapTargetSize? materialTapTargetSize,
+  WidgetStateProperty<Color?>? thumbColor,
+  WidgetStateProperty<Color?>? trackColor,
+  WidgetStateProperty<Color?>? trackOutlineColor,
+  WidgetStateProperty<double?>? trackOutlineWidth,
+  WidgetStateProperty<Icon?>? thumbIcon,
+  DragStartBehavior dragStartBehavior = DragStartBehavior.start,
+  MouseCursor? mouseCursor,
+  Color? focusColor,
+  Color? hoverColor,
+  WidgetStateProperty<Color?>? overlayColor,
+  double? splashRadius,
+  FocusNode? focusNode,
+  ValueChanged<bool>? onFocusChange,
+  bool autofocus = false,
+  EdgeInsetsGeometry? padding,
+  bool? applyCupertinoTheme,
+})
+
+📌 iOS/macOS target platform-এ CupertinoSwitch তৈরি করতে পারে।
+📌 applyCupertinoTheme ambient CupertinoThemeData apply করবে কি না নির্ধারণ করে।
+
+================================================================================
+🇧🇩 4.2 SWITCH – IMPORTANT PROPERTIES
+================================================================================
+
+1. value → bool
+2. onChanged → ValueChanged<bool>?
+3. activeThumbColor → Color?
+4. activeTrackColor → Color?
+5. inactiveThumbColor → Color?
+6. inactiveTrackColor → Color?
+7. thumbColor → WidgetStateProperty<Color?>?
+8. trackColor → WidgetStateProperty<Color?>?
+9. trackOutlineColor → WidgetStateProperty<Color?>?
+10. trackOutlineWidth → WidgetStateProperty<double?>?
+11. thumbIcon → WidgetStateProperty<Icon?>?
+12. enabled state → onChanged != null
+13. focusNode → FocusNode?
+14. autofocus → bool
+15. padding → EdgeInsetsGeometry?
+
+================================================================================
+🇧🇩 4.3 SWITCHTHEMEDATA – THEME CONFIGURATION
+================================================================================
+
+SwitchThemeData({
+  WidgetStateProperty<Color?>? thumbColor,
+  WidgetStateProperty<Color?>? trackColor,
+  WidgetStateProperty<Color?>? trackOutlineColor,
+  WidgetStateProperty<double?>? trackOutlineWidth,
+  MaterialTapTargetSize? materialTapTargetSize,
+  WidgetStateProperty<MouseCursor?>? mouseCursor,
+  WidgetStateProperty<Color?>? overlayColor,
+  double? splashRadius,
+  WidgetStateProperty<Icon?>? thumbIcon,
+  EdgeInsetsGeometry? padding,
+})
+
+📌 Methods:
+1. copyWith({...}) → SwitchThemeData
+2. SwitchThemeData.lerp(SwitchThemeData? a, SwitchThemeData? b, double t)
+3. debugFillProperties(...)
+4. toString()
+
+📌 ThemeData.switchTheme property-তে SwitchThemeData assign করা হয়।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. SwitchListTile
+   - Switch ও ListTile combined widget।
+
+2. Switch.adaptive
+   - Platform-adaptive constructor।
+
+3. SwitchTheme
+   - Local inherited switch theme provider।
+
+4. SwitchThemeData
+   - Switch style configuration।
+
+5. ThemeData
+   - App-wide switchTheme রাখে।
+
+6. WidgetState
+   - selected/disabled/focused/hovered states।
+
+7. WidgetStateProperty
+   - State অনুযায়ী color/icon resolve করে।
+
+8. FocusNode
+   - Keyboard focus control করে।
+
+9. CupertinoSwitch
+   - iOS-style switch widget।
+
+10. Material
+    - Switch-এর required ancestor।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Basic controlled switch
+
+Switch(
+  value: enabled,
+  onChanged: (value) => setState(() => enabled = value),
+);
+
+📌 B. Disabled switch
+
+Switch(
+  value: true,
+  onChanged: null,
+);
+
+📌 C. State-based thumb color
+
+Switch(
+  value: enabled,
+  onChanged: onChanged,
+  thumbColor: WidgetStateProperty.resolveWith((states) {
+    if (states.contains(WidgetState.disabled)) return Colors.grey;
+    if (states.contains(WidgetState.selected)) return Colors.teal;
+    return Colors.white;
+  }),
+);
+
+📌 D. Thumb icon
+
+Switch(
+  value: enabled,
+  onChanged: onChanged,
+  thumbIcon: WidgetStateProperty.resolveWith((states) {
+    return states.contains(WidgetState.selected)
+        ? const Icon(Icons.check)
+        : const Icon(Icons.close);
+  }),
+);
+
+📌 E. SwitchListTile
+
+SwitchListTile(
+  title: const Text('Notifications'),
+  value: enabled,
+  onChanged: (value) => setState(() => enabled = value),
+);
+
+📌 F. Adaptive switch
+
+Switch.adaptive(
+  value: enabled,
+  onChanged: (value) => setState(() => enabled = value),
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Switch
+- Switch.adaptive
+- SwitchListTile
+- SwitchTheme
+- SwitchThemeData
+- WidgetState
+- WidgetStateProperty
+- FocusNode
+- CupertinoSwitch
+- Material
+- ThemeData
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and toggle the switch.
+2. Set onChanged null and observe disabled state.
+3. Change activeThumbColor and activeTrackColor.
+4. Customize thumbColor using WidgetStateProperty.
+5. Add check/close icons with thumbIcon.
+6. Customize trackOutlineColor and trackOutlineWidth.
+7. Add a SwitchListTile.
+8. Compare Switch and Switch.adaptive.
+9. Configure ThemeData.switchTheme.
+10. Explain why Switch state must be managed by its parent.
 
 ================================================================================
 */
