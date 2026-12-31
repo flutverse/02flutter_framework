@@ -237,7 +237,7 @@ browser URL restore/report করার পথও দেয়। Web URL, app link
 ================================================================================
 RouteInformationParser<T>:
 - parseRouteInformation(RouteInformation) → Future<T>
-- restoreRouteInformation(T) → RouteInformation?
+- restoreRouteInformation(T) → RouteInformation??
 
 RouteInformation:
 - uri → Uri
