@@ -21,7 +21,7 @@ class ShaderMaskPracticeApp extends StatelessWidget {
           child: ShaderMask(
             shaderCallback: (bounds) {
               return const LinearGradient(
-                colors: [Colors.deepPurple, Colors.orange],
+                colors: [Colors.teal, Colors.teal],
               ).createShader(bounds);
             },
             blendMode: BlendMode.srcIn,
@@ -199,7 +199,7 @@ typedef ShaderCallback = Shader Function(Rect bounds)
 
 ShaderMask(
   shaderCallback: (bounds) => const LinearGradient(
-    colors: [Colors.red, Colors.blue],
+    colors: [Colors.teal, Colors.teal],
   ).createShader(bounds),
   blendMode: BlendMode.srcIn,
   child: const Text(
@@ -212,7 +212,7 @@ ShaderMask(
 
 ShaderMask(
   shaderCallback: (bounds) => const LinearGradient(
-    colors: [Colors.purple, Colors.pink],
+    colors: [Colors.teal, Colors.pink],
   ).createShader(bounds),
   blendMode: BlendMode.srcIn,
   child: const Icon(Icons.favorite, size: 80, color: Colors.white),
@@ -222,7 +222,7 @@ ShaderMask(
 
 ShaderMask(
   shaderCallback: (bounds) => const RadialGradient(
-    colors: [Colors.orange, Colors.deepPurple],
+    colors: [Colors.teal, Colors.teal],
   ).createShader(bounds),
   blendMode: BlendMode.srcIn,
   child: const Icon(Icons.star, size: 100, color: Colors.white),
