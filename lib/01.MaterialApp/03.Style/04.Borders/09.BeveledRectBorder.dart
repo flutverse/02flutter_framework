@@ -23,9 +23,9 @@ class BeveledRectangleBorderPracticeApp extends StatelessWidget {
             children: [
               DecoratedBox(
                 decoration: ShapeDecoration(
-                  color: Colors.deepPurple.shade100,
+                  color: Colors.teal.shade100,
                   shape: const BeveledRectangleBorder(
-                    side: BorderSide(color: Colors.deepPurple, width: 3),
+                    side: BorderSide(color: Colors.teal, width: 3),
                     borderRadius: BorderRadius.all(Radius.circular(24)),
                   ),
                 ),
