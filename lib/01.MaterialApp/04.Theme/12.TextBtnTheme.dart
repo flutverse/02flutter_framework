@@ -312,7 +312,7 @@ ThemeData(
 
 TextButton(
   style: TextButton.styleFrom(
-    foregroundColor: Colors.deepPurple,
+    foregroundColor: Colors.teal,
     textStyle: const TextStyle(fontWeight: FontWeight.bold),
   ),
   onPressed: () {},
