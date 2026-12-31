@@ -30,7 +30,7 @@ class _SelectDatePageState extends State<SelectDatePage> {
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('Date Selection')),
     body: Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
-      Text(_date == null ? 'No date selected' : 'Selected: ${_date!.toLocal()}'.split(' ').first),
+      Text(_date == null ? 'No date selected' : 'Selected: ' + _date!.year.toString() + '-' + _date!.month.toString().padLeft(2, '0') + '-' + _date!.day.toString().padLeft(2, '0')),
       const SizedBox(height: 16),
       FilledButton.icon(
         onPressed: _chooseDate,
