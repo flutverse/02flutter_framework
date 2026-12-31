@@ -8,7 +8,8 @@ class FilePickerPracticeApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: FilePickerPracticePage(),
     );
@@ -111,7 +112,7 @@ class _FilePickerPracticePageState extends State<FilePickerPracticePage> {
                           title: Text(file.name),
                           subtitle: Text(
                             '${file.extension ?? 'Unknown type'} • '
-                            '${file.lengthSync() ?? 'Size unavailable'} bytes',
+                            '${file.size} bytes',
                           ),
                           trailing: IconButton(
                             tooltip: 'Read file',
