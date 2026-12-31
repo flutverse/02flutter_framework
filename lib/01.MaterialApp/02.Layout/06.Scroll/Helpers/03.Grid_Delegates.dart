@@ -40,7 +40,7 @@ class GridDelegatesPracticeApp extends StatelessWidget {
                 children: List.generate(
                   9,
                   (index) => Container(
-                    color: Colors.deepPurple.shade100,
+                    color: Colors.teal.shade100,
                     alignment: Alignment.center,
                     child: Text('Item $index'),
                   ),
