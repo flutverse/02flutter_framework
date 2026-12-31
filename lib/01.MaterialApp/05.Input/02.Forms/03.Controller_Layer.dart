@@ -113,7 +113,8 @@ class _TextEditingControllerPracticePageState
 📌 Important behavior:
    1. TextEditingController(text: ...) initial text set করে।
    2. TextEditingController.fromValue() complete TextEditingValue দিয়ে initialize করে।
-   3. text setter দিলে selection সাধারণত text-এর শেষে collapse হয় এবং composing clear হয়।
+   3. text setter দিলে selection TextSelection.collapsed(offset: -1) হয় এবং composing clear হয়।
+      Field focus পেলে invalid selection সাধারণত text-এর শেষে position নেয়।
    4. selection setter দিয়ে cursor/selected range set করা যায়।
    5. value setter text/selection/composing একসঙ্গে update করে।
    6. addListener() দিয়ে text/selection changes observe করা যায়।
@@ -212,6 +213,9 @@ TextEditingValue({
 
 3. composing → TextRange
    - IME composing range।
+
+4. isComposingRangeValid → bool
+   - Composing range text-এর ভিতরে normalized ও valid কি না।
 
 4. copyWith({...}) → TextEditingValue
    - Selected values replace করে copy তৈরি করে।
