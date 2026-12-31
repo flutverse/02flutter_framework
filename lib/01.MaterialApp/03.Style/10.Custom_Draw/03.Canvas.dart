@@ -251,6 +251,7 @@ Canvas(PictureRecorder recorder, [Rect? cullRect])
 
 10. transform(Float64List matrix4) → void
     - Matrix4 values দিয়ে transform apply করে।
+    - Float64List-এর জন্য dart:typed_data import করতে হয়।
 
 11. getTransform() → Float64List
     - Current Canvas transform matrix ফেরত দেয়।
