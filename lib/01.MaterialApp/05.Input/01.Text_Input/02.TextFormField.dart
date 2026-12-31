@@ -369,7 +369,7 @@ Form(
   key: formKey,
   child: Column(
     children: [
-      TextFormField(onSaved: (value) {}),
+      TextFormField(onSaved: (value) => debugPrint('Saved value: $value')),
       ElevatedButton(
         onPressed: () {
           if (formKey.currentState!.validate()) {
