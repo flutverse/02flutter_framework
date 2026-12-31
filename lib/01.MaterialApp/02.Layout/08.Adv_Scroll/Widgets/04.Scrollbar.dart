@@ -105,14 +105,17 @@ class _ScrollbarPracticePageState extends State<ScrollbarPracticePage> {
 
 📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
    1. child required।
-   2. thumbVisibility ও trackVisibility null হলে theme/platform default behavior।
-   3. interactive null হলে platform/theme default behavior।
-   4. thickness null হলে desktop/web-এ default 8 এবং mobile-এ default 4 logical pixels।
-   5. radius null হলে সাধারণত 8 logical pixel radius; Android-এ default thumb square হতে পারে।
-   6. notificationPredicate null হলে defaultScrollNotificationPredicate ব্যবহার হয়।
-   7. scrollbarOrientation null হলে scroll direction/Directionality অনুযায়ী placement হয়।
-   8. App-wide style-এর জন্য ScrollbarThemeData ব্যবহার করো।
-   9. thumbShape/trackShape-এর মতো low-level custom shape দরকার হলে RawScrollbar দেখো।
+   2. thumbVisibility null হলে theme value; সেটিও null হলে false।
+   3. trackVisibility null হলে theme value; সেটিও null হলে false।
+   4. interactive null হলে true; Android-এ default false।
+   5. thickness null হলে Android-এ 4, iOS-এ CupertinoScrollbar.defaultThickness এবং
+      অন্যান্য platform-এ 8 logical pixels।
+   6. radius null হলে Android-এ radius প্রয়োগ হয় না, iOS-এ CupertinoScrollbar.defaultRadius
+      এবং অন্যান্য platform-এ Radius.circular(8) ব্যবহার হয়।
+   7. notificationPredicate null হলে defaultScrollNotificationPredicate ব্যবহার হয়।
+   8. scrollbarOrientation null হলে scroll direction/Directionality অনুযায়ী placement হয়।
+   9. App-wide style-এর জন্য ScrollbarThemeData ব্যবহার করো।
+   10. thumbShape/trackShape-এর মতো low-level custom shape দরকার হলে RawScrollbar দেখো.
 
 📌 Platform behavior:
    - Mobile-এ scroll করার সময় thumb দেখা যায় এবং পরে fade হতে পারে।
@@ -157,19 +160,20 @@ Scrollbar({
 
 4. thumbVisibility → bool?
    - true হলে thumb সবসময় visible থাকে।
-   - null হলে theme/default behavior।
+   - false হলে scroll-এর সময় visible হয়ে পরে fade out করে।
+   - null হলে theme value; সেটিও null হলে false।
 
 5. trackVisibility → bool?
    - true হলে scrollbar track visible থাকে।
-   - null হলে theme/default behavior।
+   - null হলে theme value; সেটিও null হলে false।
 
 6. thickness → double?
    - Scrollbar-এর cross-axis thickness।
-   - null হলে desktop/web default 8 এবং mobile default 4 logical pixels।
+   - null হলে Android default 4, iOS CupertinoScrollbar.defaultThickness, অন্য platform-এ 8 logical pixels।
 
 7. radius → Radius?
    - Thumb-এর corner radius।
-   - null হলে platform/theme default।
+   - null হলে default true; Android-এ default false।
 
 8. notificationPredicate → ScrollNotificationPredicate?
    - কোন ScrollNotification scrollbar গ্রহণ করবে তা নির্ধারণ করে।
