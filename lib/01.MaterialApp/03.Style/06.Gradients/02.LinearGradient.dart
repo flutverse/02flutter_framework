@@ -14,6 +14,7 @@ class LinearGradientPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('LinearGradient Practice')),
@@ -24,9 +25,9 @@ class LinearGradientPracticeApp extends StatelessWidget {
             decoration: const BoxDecoration(
               gradient: LinearGradient(
                 colors: [
+                  Colors.teal.shade200,
                   Colors.teal,
-                  Colors.teal,
-                  Colors.teal,
+                  Colors.teal.shade900,
                 ],
                 stops: [0.0, 0.55, 1.0],
                 begin: Alignment.topLeft,
