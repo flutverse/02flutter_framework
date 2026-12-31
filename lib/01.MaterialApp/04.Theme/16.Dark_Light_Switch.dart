@@ -88,7 +88,7 @@ class _DarkLightSwitchAppState extends State<DarkLightSwitchApp> {
 2. theme property light ThemeData provide করে।
 3. darkTheme property dark ThemeData provide করে।
 4. themeMode কোন ThemeData apply হবে তা নির্ধারণ করে।
-5. SegmentedButton<ThemeMode> তিনটি enum value select করতে দেয়।
+5. SegmentedButton<ThemeMode> এই example-এ দুটি option—Light ও Dark—select করতে দেয়।
 6. onSelectionChanged setState() call করে MaterialApp rebuild করে।
 7. Theme.of(context).brightness current effective brightness দেখায়।
 
