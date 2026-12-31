@@ -164,19 +164,22 @@ const SingleChildRenderObjectWidget({
    - একমাত্র child widget।
    - null হলে child অনুপস্থিত।
 
-📌 Inherited abstract methods from RenderObjectWidget:
+📌 Inherited lifecycle methods from RenderObjectWidget:
 
-1. createRenderObject(BuildContext context) → RenderObject
-   - প্রথমবার RenderObject তৈরি করে।
+1. createElement() → SingleChildRenderObjectElement
+   - Single-child RenderObjectElement তৈরি করে; base class-এ implemented।
 
-2. updateRenderObject(
+2. createRenderObject(BuildContext context) → RenderObject (protected)
+   - প্রথমবার RenderObject তৈরি করে; subclass-কে implement করতে হয়।
+
+3. updateRenderObject(
      BuildContext context,
      covariant RenderObject renderObject,
-   ) → void
-   - Existing RenderObject update করে।
+   ) → void (protected)
+   - Existing RenderObject update করার hook; base implementation empty, subclass override করে।
 
-3. didUnmountRenderObject(covariant RenderObject renderObject) → void
-   - Unmount-এর পর optional cleanup hook।
+4. didUnmountRenderObject(covariant RenderObject renderObject) → void (protected)
+   - Unmount-এর পর optional cleanup hook; default implementation empty।
 
 ================================================================================
 🇧🇩 4.1 SINGLECHILDRENDEROBJECTWIDGET – RELATED SUBCLASSES
