@@ -1,182 +1,522 @@
-// File: 01.TextField.dart
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const TextFieldPracticeApp());
+
+class TextFieldPracticeApp extends StatelessWidget {
+  const TextFieldPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('01.TextField Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: TextField(
-          decoration: const InputDecoration(
-            labelText: 'Name',
-            hintText: 'আপনার নাম লিখুন',
-            border: OutlineInputBorder(),
-          ),
-          keyboardType: TextInputType.name,
-          textInputAction: TextInputAction.done,
-          maxLength: 40,
-          obscureText: false,
-          enabled: true,
-          onChanged: (value) {},
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: TextFieldPracticePage(),
+    );
+  }
+}
+
+class TextFieldPracticePage extends StatefulWidget {
+  const TextFieldPracticePage({super.key});
+
+  @override
+  State<TextFieldPracticePage> createState() => _TextFieldPracticePageState();
+}
+
+class _TextFieldPracticePageState extends State<TextFieldPracticePage> {
+  late final TextEditingController _controller;
+  String _currentValue = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('TextField Practice')),
+      body: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: _controller,
+              decoration: const InputDecoration(
+                labelText: 'Name',
+                hintText: 'আপনার নাম লিখুন',
+                prefixIcon: Icon(Icons.person),
+                border: OutlineInputBorder(),
+              ),
+              keyboardType: TextInputType.name,
+              textInputAction: TextInputAction.done,
+              textCapitalization: TextCapitalization.words,
+              maxLength: 40,
+              onChanged: (value) {
+                setState(() => _currentValue = value);
+              },
+              onSubmitted: (value) {
+                debugPrint('Submitted: $value');
+              },
+              inputFormatters: [
+                LengthLimitingTextInputFormatter(40),
+              ],
+            ),
+            const SizedBox(height: 16),
+            Text('Current value: $_currentValue'),
+          ],
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: TextField)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 TextField ]
-
-📌 TextField-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - সাধারণ single-line text input নেওয়া।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর গুরুত্বপূর্ণ input, state, validation, callback ও accessibility parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: TextField)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 TextField ]
-
-📌 TextField-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - TextField কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `decoration`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `labelText`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `hintText`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `border`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `keyboardType`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `textInputAction`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `maxLength`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `obscureText`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - TextField-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. TextField একটি StatefulWidget; এটি editable text input UI তৈরি করে।
+2. TextEditingController current text read/write ও selection control করে।
+3. initState() controller তৈরি করে এবং dispose() controller release করে।
+4. InputDecoration label, hint, prefix icon ও border configure করে।
+5. keyboardType ও textInputAction keyboard input/action configure করে।
+6. textCapitalization.words প্রতিটি শব্দের প্রথম অক্ষর capitalize করতে keyboard-কে hint দেয়।
+7. onChanged user edit-এর পরে নতুন text দেয়।
+8. inputFormatters user input format/length constrain করে।
+9. onSubmitted keyboard action submit হলে value দেয়।
 
 ================================================================================
-🇧🇩 3. TEXTFIELD – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – TEXTFIELD
 ================================================================================
 
-TextField:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. decoration: এই ফাইলে ব্যবহৃত named argument
-  // 6. labelText: এই ফাইলে ব্যবহৃত named argument
-  // 7. hintText: এই ফাইলে ব্যবহৃত named argument
-  // 8. border: এই ফাইলে ব্যবহৃত named argument
-  // 9. keyboardType: এই ফাইলে ব্যবহৃত named argument
-  // 10. textInputAction: এই ফাইলে ব্যবহৃত named argument
-  // 11. maxLength: এই ফাইলে ব্যবহৃত named argument
-  // 12. obscureText: এই ফাইলে ব্যবহৃত named argument
-  // 13. enabled: এই ফাইলে ব্যবহৃত named argument
-  // 14. onChanged: এই ফাইলে ব্যবহৃত named argument
+📌 TextField কী?
+   - Material Design text input widget।
+   - User keyboard দিয়ে text enter/edit করতে পারে।
+   - এটি StatefulWidget এবং নিচে EditableText ব্যবহার করে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Important components:
+   - TextEditingController: text ও selection state।
+   - FocusNode: keyboard focus।
+   - InputDecoration: label, hint, icon, border, error/helper presentation।
+   - TextInputType: keyboard layout hint।
+   - TextInputAction: keyboard action button।
+   - TextInputFormatter: input text transformation/validation।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – INPUTDECORATION
-================================================================================
+📌 Important behavior:
+   1. controller optional; null হলে TextField internal controller ব্যবহার করে।
+   2. External controller তৈরি করলে dispose করতে হবে।
+   3. onChanged user text change callback; programmatically controller.text set করলে এটি fire করে না।
+   4. Programmatic text change observe করতে controller.addListener() ব্যবহার করো।
+   5. maxLines default 1।
+   6. obscureText true হলে password-like obscured text।
+   7. readOnly true হলে text edit করা যায় না, তবে selection/copy হতে পারে।
+   8. enabled false হলে interaction বন্ধ ও disabled appearance।
+   9. TextField নিজে Form validation API দেয় না; TextFormField ব্যবহার করো।
+   10. InputDecorationThemeData field-এর default decoration style দেয়।
 
-InputDecoration:
-  // এই ফাইলে শনাক্ত companion/configuration type: InputDecoration
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - Controller ও callback দিয়ে input state manage করা।
+   - Keyboard ও input formatter configure করা।
+   - Single/multiline/password fields তৈরি করা।
+   - Focus, selection ও lifecycle বোঝা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – TEXTFIELD
 ================================================================================
 
-📌 A. Basic use
-   - `TextField`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Constructor-এর গুরুত্বপূর্ণ parameters:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, decoration` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+TextField({
+  Key? key,
+  TextEditingController? controller,
+  FocusNode? focusNode,
+  UndoHistoryController? undoController,
+  InputDecoration? decoration = const InputDecoration(),
+  TextInputType? keyboardType,
+  TextInputAction? textInputAction,
+  TextCapitalization textCapitalization = TextCapitalization.none,
+  TextStyle? style,
+  StrutStyle? strutStyle,
+  TextAlign textAlign = TextAlign.start,
+  TextAlignVertical? textAlignVertical,
+  TextDirection? textDirection,
+  bool autofocus = false,
+  bool readOnly = false,
+  bool obscureText = false,
+  String obscuringCharacter = '•',
+  bool autocorrect = true,
+  bool enableSuggestions = true,
+  int? maxLines = 1,
+  int? minLines,
+  bool expands = false,
+  int? maxLength,
+  ValueChanged<String>? onChanged,
+  VoidCallback? onEditingComplete,
+  ValueChanged<String>? onSubmitted,
+  List<TextInputFormatter>? inputFormatters,
+  bool? enabled,
+  double cursorWidth = 2.0,
+  double? cursorHeight,
+  Radius? cursorRadius,
+  Color? cursorColor,
+  Brightness? keyboardAppearance,
+  EdgeInsets scrollPadding = const EdgeInsets.all(20.0),
+  bool? enableInteractiveSelection,
+  GestureTapCallback? onTap,
+  MouseCursor? mouseCursor,
+  InputCounterWidgetBuilder? buildCounter,
+  ScrollController? scrollController,
+  ScrollPhysics? scrollPhysics,
+  Iterable<String>? autofillHints,
+  Clip clipBehavior = Clip.hardEdge,
+  bool scribbleEnabled = true,
+  bool enableIMEPersonalizedLearning = true,
+  SpellCheckConfiguration? spellCheckConfiguration,
+  TextMagnifierConfiguration? magnifierConfiguration,
+  TapRegionCallback? onTapOutside,
+})
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+📌 Note:
+   - TextField-এর constructor Flutter SDK version অনুযায়ী নতুন parameters পেতে পারে।
+   - এখানে core input/editing/keyboard/accessibility parameters তুলে ধরা হয়েছে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+1. controller → TextEditingController?
+   - Text value ও selection manage করে।
 
-📌 G. Important Related Widgets / APIs:
-   - TextField, InputDecoration, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+2. focusNode → FocusNode?
+   - Keyboard focus manage করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে TextField-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+3. undoController → UndoHistoryController?
+   - Undo/redo history manage করে।
+
+4. decoration → InputDecoration
+   - Label, hint, border, icon, helper/error presentation।
+
+5. keyboardType → TextInputType?
+   - Keyboard layout hint।
+
+6. textInputAction → TextInputAction?
+   - Keyboard action button।
+
+7. textCapitalization → TextCapitalization
+   - Auto capitalization behavior।
+
+8. style → TextStyle?
+   - Input text style।
+
+9. textAlign → TextAlign
+   - Text horizontal alignment।
+
+10. readOnly → bool
+    - Default false।
+    - Text edit বন্ধ করে।
+
+11. obscureText → bool
+    - Default false।
+    - Entered characters hide করে।
+
+12. obscuringCharacter → String
+    - Default '•'।
+    - Obscured text-এর display character।
+
+13. autocorrect → bool
+    - Default true।
+    - Keyboard autocorrection hint।
+
+14. enableSuggestions → bool
+    - Default true।
+    - Keyboard suggestions enable করে।
+
+15. maxLines/minLines/expands
+    - TextField-এর vertical layout behavior।
+
+16. maxLength → int?
+    - Maximum input length এবং counter behavior।
+
+17. onChanged → ValueChanged<String>?
+    - User text change callback।
+
+18. onEditingComplete → VoidCallback?
+    - Editing action complete callback।
+
+19. onSubmitted → ValueChanged<String>?
+    - Submit action-এর text value callback।
+
+20. inputFormatters → List<TextInputFormatter>?
+    - Incoming user edits transform/filter করে।
+
+21. enabled → bool?
+    - Interaction enable/disable।
+
+22. cursorWidth/cursorHeight/cursorRadius/cursorColor
+    - Caret appearance।
+
+23. keyboardAppearance → Brightness?
+    - iOS-style keyboard appearance hint।
+
+24. scrollPadding → EdgeInsets
+    - Keyboard/scrolling-এর সময় field-এর চারপাশে scroll inset।
+
+25. enableInteractiveSelection → bool?
+    - Text selection/copy/cut/paste interaction enable করবে কি না।
+
+26. onTap → GestureTapCallback?
+    - Field tap callback।
+
+27. mouseCursor → MouseCursor?
+    - Mouse pointer cursor।
+
+28. buildCounter → InputCounterWidgetBuilder?
+    - Custom maxLength counter widget builder।
+
+29. scrollController → ScrollController?
+    - Multiline input scroll control।
+
+30. scrollPhysics → ScrollPhysics?
+    - Multiline input scroll behavior।
+
+31. autofillHints → Iterable<String>?
+    - Platform autofill service hints।
+
+32. clipBehavior → Clip
+    - Default Clip.hardEdge।
+
+33. scribbleEnabled → bool
+    - Default true; supported platform stylus handwriting support।
+
+34. enableIMEPersonalizedLearning → bool
+    - Default true; IME personalized learning allow করবে কি না।
+
+35. spellCheckConfiguration → SpellCheckConfiguration?
+    - Spell-check behavior।
+
+36. magnifierConfiguration → TextMagnifierConfiguration?
+    - Text selection magnifier behavior।
+
+37. onTapOutside → TapRegionCallback?
+    - Field-এর বাইরে tap হলে callback।
+
+================================================================================
+🇧🇩 4.1 TEXTFIELD – IMPORTANT PROPERTIES / INPUT CONFIGURATION
+================================================================================
+
+📌 Single-line:
+   - maxLines: 1
+   - minLines: null
+   - expands: false
+
+📌 Multiline:
+   - maxLines: null অথবা নির্দিষ্ট line count।
+   - minLines minimum visible line count।
+   - expands true হলে parent constraints-এর available height fill করে; maxLines/minLines null হতে হয়।
+
+📌 Password:
+   - obscureText: true
+   - obscuringCharacter: '•'
+   - keyboardType: TextInputType.visiblePassword
+
+📌 Numeric:
+   - keyboardType: TextInputType.number
+   - inputFormatters দিয়ে digits/decimal format enforce করো।
+
+📌 Email:
+   - keyboardType: TextInputType.emailAddress
+   - autofillHints: [AutofillHints.email]
+
+================================================================================
+🇧🇩 4.2 TEXTEDITINGCONTROLLER – RELATED API
+================================================================================
+
+📌 Constructor:
+
+TextEditingController({
+  String? text,
+})
+
+1. text → String?
+   - Initial text।
+
+📌 Important properties:
+   - text → String
+   - selection → TextSelection
+   - value → TextEditingValue
+   - composing → TextRange
+
+📌 Important methods:
+   - clear() → void
+   - clearComposing() → void
+   - buildTextSpan(...) → TextSpan
+   - addListener()/removeListener()
+   - dispose() → void
+
+📌 Controller dispose করা জরুরি; State.dispose() এ call করো।
+
+================================================================================
+🇧🇩 4.3 TEXTINPUTFORMATTER – RELATED API
+================================================================================
+
+1. TextInputFormatter
+   - Incoming edit transform/filter করার abstract class।
+
+2. LengthLimitingTextInputFormatter(maxLength)
+   - Maximum length constrain করে।
+
+3. FilteringTextInputFormatter.digitsOnly
+   - শুধু digits allow করে।
+
+4. FilteringTextInputFormatter.allow(RegExp(...))
+   - Matching characters allow করে।
+
+5. FilteringTextInputFormatter.deny(RegExp(...))
+   - Matching characters deny করে।
+
+📌 Input formatter user edit-এ apply হয়; programmatic controller.text assignment-এ validation
+   automatically run হয় না।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. EditableText
+   - Low-level editable text input widget।
+
+2. TextEditingController
+   - Text/selection controller।
+
+3. FocusNode
+   - Focus management।
+
+4. InputDecoration
+   - Field decoration।
+
+5. InputDecorationThemeData
+   - App-wide decoration defaults।
+
+6. TextInputType
+   - Keyboard layout types।
+
+7. TextInputAction
+   - Keyboard action enum।
+
+8. TextInputFormatter
+   - Input transformation/filtering।
+
+9. TextSelection
+   - Text selection range।
+
+10. TextFormField
+    - Form validation integration।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Password field
+
+TextField(
+  obscureText: true,
+  keyboardType: TextInputType.visiblePassword,
+  decoration: const InputDecoration(
+    labelText: 'Password',
+    border: OutlineInputBorder(),
+  ),
+);
+
+📌 B. Multiline field
+
+TextField(
+  minLines: 3,
+  maxLines: 5,
+  decoration: const InputDecoration(
+    labelText: 'Description',
+    border: OutlineInputBorder(),
+  ),
+);
+
+📌 C. Digits only
+
+TextField(
+  keyboardType: TextInputType.number,
+  inputFormatters: [
+    FilteringTextInputFormatter.digitsOnly,
+  ],
+);
+
+📌 D. Read-only field
+
+TextField(
+  readOnly: true,
+  controller: TextEditingController(text: 'Read only value'),
+);
+
+📌 E. Programmatic text update
+
+_controller.text = 'Updated value';
+_controller.selection = TextSelection.collapsed(
+  offset: _controller.text.length,
+);
+
+📌 F. Listen to controller
+
+_controller.addListener(() {
+  debugPrint(_controller.text);
+});
+
+📌 G. Outside tap
+   - onTapOutside দিয়ে keyboard/focus dismissal behavior configure করো।
+
+📌 H. TextField vs TextFormField
+   - TextField: standalone input।
+   - TextFormField: FormField validation/save/reset integration।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- TextField
+- EditableText
+- TextEditingController
+- TextEditingValue
+- TextSelection
+- FocusNode
+- InputDecoration
+- InputDecorationThemeData
+- TextInputType
+- TextInputAction
+- TextInputFormatter
+- FilteringTextInputFormatter
+- LengthLimitingTextInputFormatter
+- TextFormField
+- UndoHistoryController
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and type text.
+2. Read text using TextEditingController.
+3. Update text programmatically and move the cursor.
+4. Create an email field with email keyboard.
+5. Create a password field with obscureText.
+6. Create a multiline description field.
+7. Use digitsOnly and LengthLimitingTextInputFormatter.
+8. Compare onChanged with controller.addListener().
+9. Test readOnly, enabled and onTapOutside.
+10. Build a responsive form using TextField and proper controller lifecycle.
 
 ================================================================================
 */
