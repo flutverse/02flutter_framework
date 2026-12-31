@@ -4,7 +4,8 @@ void main() => runApp(const SelectionContainerApp());
 class SelectionContainerApp extends StatelessWidget {
   const SelectionContainerApp({super.key});
   @override
-  Widget build(BuildContext context) => const MaterialApp(
+  Widget build(BuildContext context) => MaterialApp(
+    theme: ThemeData(colorSchemeSeed: Colors.teal),
     debugShowCheckedModeBanner: false, home: SelectionContainerPage());
 }
 class SelectionContainerPage extends StatelessWidget {
