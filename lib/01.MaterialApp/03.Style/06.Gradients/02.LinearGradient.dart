@@ -25,9 +25,9 @@ class LinearGradientPracticeApp extends StatelessWidget {
             decoration: const BoxDecoration(
               gradient: LinearGradient(
                 colors: [
-                  Colors.teal.shade200,
+                  Color(0xFF80CBC4),
                   Colors.teal,
-                  Colors.teal.shade900,
+                  Color(0xFF004D40),
                 ],
                 stops: [0.0, 0.55, 1.0],
                 begin: Alignment.topLeft,
@@ -180,10 +180,10 @@ const LinearGradient({
    - দুইটি LinearGradient-এর মধ্যে interpolation করে।
 
 6. lerpFrom(Gradient? a, double t) → Gradient?
-   - অন্য Gradient থেকে current LinearGradient-এ interpolate করে।
+   - Protected override hook; অন্য Gradient থেকে current LinearGradient-এ interpolate করতে ব্যবহৃত হয়।
 
 7. lerpTo(Gradient? b, double t) → Gradient?
-   - Current LinearGradient থেকে অন্য Gradient-এ interpolate করে।
+   - Protected override hook; current LinearGradient থেকে অন্য Gradient-এ interpolate করতে ব্যবহৃত হয়।
 
 ================================================================================
 🇧🇩 4.3 ALIGNMENT AND TILEMODE
