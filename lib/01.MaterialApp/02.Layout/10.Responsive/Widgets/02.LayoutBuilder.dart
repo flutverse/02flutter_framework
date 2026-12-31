@@ -14,6 +14,7 @@ class LayoutBuilderPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('LayoutBuilder Practice')),
@@ -35,7 +36,7 @@ class LayoutBuilderPracticeApp extends StatelessWidget {
               itemCount: 30,
               itemBuilder: (context, index) {
                 return Card(
-                  color: Colors.deepPurple.shade100,
+                  color: Colors.teal.shade100,
                   child: Center(
                     child: Text('Item $index'),
                   ),
