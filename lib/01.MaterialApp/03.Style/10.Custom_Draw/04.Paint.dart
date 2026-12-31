@@ -14,6 +14,7 @@ class PaintPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('Paint Practice')),
@@ -57,8 +58,8 @@ class _PaintPainter extends CustomPainter {
     );
 
     final gradientPaint = Paint()
-      ..shader = const LinearGradient(
-        colors: [Colors.teal, Colors.teal],
+      ..shader = LinearGradient(
+        colors: [Colors.teal.shade200, Colors.teal.shade900],
       ).createShader(
         Rect.fromLTWH(size.width * 0.5, 20, 100, 50),
       );
