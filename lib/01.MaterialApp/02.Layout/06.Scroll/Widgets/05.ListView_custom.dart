@@ -1,101 +1,34 @@
-// File: 05.ListView_custom.dart
-import 'package:flutter/material.dart';
 import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const ListViewCustomPracticeApp());
+
+class ListViewCustomPracticeApp extends StatelessWidget {
+  const ListViewCustomPracticeApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
-        appBar: AppBar(
-          title: const Text('05.ListView custom Practice'),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
-        ),
+        appBar: AppBar(title: const Text('ListView.custom Practice')),
         body: ListView.custom(
-          // 🏷️ scrollDirection: scroll-এর দিক
-          // 🔹 Default: Axis.vertical
-          // 📋 All Options: Axis.vertical, Axis.horizontal
-          scrollDirection: Axis.vertical,
-
-          // 🏷️ reverse: scroll উল্টায়
-          // 🔹 Default: false
-          // 📋 All Options: true, false
-          reverse: false,
-
-          // 🏷️ controller: scroll controller
-          // 🔹 Default: null
-          // 📋 All Options: ScrollController?
-          controller: null,
-
-          // 🏷️ primary: primary scroll view
-          // 🔹 Default: null
-          // 📋 All Options: true, false, null
-          primary: null,
-
-          // 🏷️ physics: scroll physics
-          // 🔹 Default: null
-          // 📋 All Options: ScrollPhysics?
-          physics: const AlwaysScrollableScrollPhysics(),
-
-          // 🏷️ shrinkWrap: content অনুযায়ী size
-          // 🔹 Default: false
-          // 📋 All Options: true, false
-          shrinkWrap: false,
-
-          // 🏷️ padding: content padding
-          // 🔹 Default: null
-          // 📋 All Options: EdgeInsetsGeometry?
           padding: const EdgeInsets.all(12),
-
-          // 🏷️ childrenDelegate: children delegate (required)
-          // 🔹 Default: required
-          // 📋 All Options: SliverChildDelegate
           childrenDelegate: SliverChildBuilderDelegate(
-            (context, index) => ListTile(title: Text("Custom $index")),
-            childCount: 8,
+            (context, index) {
+              return ListTile(
+                leading: CircleAvatar(child: Text('${index + 1}')),
+                title: Text('Custom item ${index + 1}'),
+              );
+            },
+            childCount: 30,
           ),
-
-          // 🏷️ itemExtent: fixed item extent
-          // 🔹 Default: null
-          // 📋 All Options: double?
-          itemExtent: null,
-
-          // 🏷️ prototypeItem: prototype item
-          // 🔹 Default: null
-          // 📋 All Options: Widget?
-          prototypeItem: null,
-
-          // 🏷️ addAutomaticKeepAlives (delegate handles)
-          // 🏷️ cacheExtent
-          // 🔹 Default: null
-          // 📋 All Options: double?
-          cacheExtent: null,
-
-          // 🏷️ dragStartBehavior
-          // 🔹 Default: DragStartBehavior.start
-          // 📋 All Options: DragStartBehavior.start, DragStartBehavior.down
-          dragStartBehavior: DragStartBehavior.start,
-
-          // 🏷️ keyboardDismissBehavior
-          // 🔹 Default: ScrollViewKeyboardDismissBehavior.manual
-          // 📋 All Options: manual, onDrag
-          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.manual,
-
-          // 🏷️ restorationId
-          // 🔹 Default: null
-          // 📋 All Options: String?
-          restorationId: null,
-
-          // 🏷️ clipBehavior
-          // 🔹 Default: Clip.hardEdge
-          // 📋 All Options: Clip.none, Clip.hardEdge, Clip.antiAlias, Clip.antiAliasWithSaveLayer
-          clipBehavior: Clip.hardEdge,
         ),
       ),
     );
@@ -104,23 +37,53 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: ListView.custom)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ [ 🎯 ListView.custom ]
 
-📌 ListView.custom-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - custom children delegate দিয়ে list তৈরি করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - scrollDirection, reverse, controller, primary, physics, shrinkWrap, padding,
-     childrenDelegate, itemExtent, prototypeItem, cacheExtent, dragStartBehavior,
-     keyboardDismissBehavior, restorationId, clipBehavior
+1. MaterialApp ও Scaffold app structure তৈরি করে।
+2. ListView.custom scrollable linear layout তৈরি করে।
+3. childrenDelegate required; এখানে SliverChildBuilderDelegate দেওয়া হয়েছে।
+4. Builder callback index অনুযায়ী ListTile তৈরি করে।
+5. childCount: 30 মোট child সংখ্যা নির্ধারণ করে।
+6. padding list content-এর চারপাশে spacing দেয়।
+7. SliverChildBuilderDelegate visible/cache area অনুযায়ী child তৈরি করে।
 
 ================================================================================
-Section 3: ListView.custom – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – LISTVIEW.CUSTOM
 ================================================================================
+
+📌 ListView.custom-এর কাজ:
+   - Custom SliverChildDelegate ব্যবহার করে scrollable linear list তৈরি করে।
+   - Child creation ও child lifecycle configuration-এর উপর বেশি control দেয়।
+   - ListView.builder-এর মতোই lazy creation করা যায়, তবে delegate নিজে সরবরাহ করতে হয়।
+
+📌 childrenDelegate-এর প্রধান implementations:
+   1. SliverChildBuilderDelegate
+      - Builder callback দিয়ে child on demand তৈরি করে।
+
+   2. SliverChildListDelegate
+      - Existing List<Widget> থেকে child সরবরাহ করে।
+
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. childrenDelegate required।
+   2. childrenDelegate-এর childCount null হতে পারে।
+   3. SliverChildBuilderDelegate-এ childCount জানা থাকলে নির্দিষ্ট করে দাও।
+   4. addAutomaticKeepAlives, addRepaintBoundaries ও addSemanticIndexes delegate-এ
+      configure করা হয়।
+   5. itemExtent, prototypeItem ও itemExtentBuilder একসঙ্গে দেওয়া যাবে না।
+   6. cacheExtent deprecated; scrollCacheExtent ব্যবহার করো।
+   7. ListView.custom-এর scroll position controller/Scrollable দ্বারা পরিচালিত হয়।
+
+📌 শেখার লক্ষ্য:
+   - ListView.custom-এর childrenDelegate বোঝা।
+   - SliverChildBuilderDelegate ও SliverChildListDelegate তুলনা করা।
+   - Child keep-alive, repaint boundary ও semantic index নিয়ন্ত্রণ করা।
+   - Custom child creation strategy তৈরি করা।
+
+================================================================================
+🇧🇩 4. MAIN API REFERENCE – LISTVIEW.CUSTOM
+================================================================================
+
 ListView.custom({
   Key? key,
   Axis scrollDirection = Axis.vertical,
@@ -130,18 +93,92 @@ ListView.custom({
   ScrollPhysics? physics,
   bool shrinkWrap = false,
   EdgeInsetsGeometry? padding,
-  required SliverChildDelegate childrenDelegate,
   double? itemExtent,
   Widget? prototypeItem,
-  double? cacheExtent,
+  ItemExtentBuilder? itemExtentBuilder,
+  required SliverChildDelegate childrenDelegate,
+  double? cacheExtent, // Deprecated after Flutter 3.41.0-0.0.pre
+  ScrollCacheExtent? scrollCacheExtent,
+  int? semanticChildCount,
   DragStartBehavior dragStartBehavior = DragStartBehavior.start,
-  ScrollViewKeyboardDismissBehavior keyboardDismissBehavior = ScrollViewKeyboardDismissBehavior.manual,
+  ScrollViewKeyboardDismissBehavior? keyboardDismissBehavior,
   String? restorationId,
   Clip clipBehavior = Clip.hardEdge,
+  HitTestBehavior hitTestBehavior = HitTestBehavior.opaque,
 })
 
-Section 4: SliverChildDelegate – ALL MAIN PROPERTIES WITH DEFAULT VALUES
+📌 Constructor Parameters:
+
+1. scrollDirection → Axis
+   - Default Axis.vertical।
+
+2. reverse → bool
+   - Default false।
+
+3. controller → ScrollController?
+   - Scroll position read, jump ও animate করে।
+
+4. primary → bool?
+   - Default null।
+   - PrimaryScrollController inherit করবে কি না নির্ধারণ করে।
+
+5. physics → ScrollPhysics?
+   - Default null।
+   - Scroll interaction behavior নির্ধারণ করে।
+
+6. shrinkWrap → bool
+   - Default false।
+   - Viewport-এর main-axis size content অনুযায়ী নির্ধারণ করে কি না।
+
+7. padding → EdgeInsetsGeometry?
+   - Default null।
+   - List content-এর চারপাশে padding।
+
+8. itemExtent → double?
+   - Default null।
+   - প্রতিটি child-এর fixed main-axis extent।
+
+9. prototypeItem → Widget?
+   - Default null।
+   - Prototype widget-এর main-axis extent সব child-এ প্রয়োগ করে।
+
+10. itemExtentBuilder → ItemExtentBuilder?
+    - Default null।
+    - Index অনুযায়ী child-এর main-axis extent নির্ধারণ করে।
+
+11. childrenDelegate → SliverChildDelegate
+    - Required।
+    - Child creation, keep-alive, repaint boundary ও semantic indexing নিয়ন্ত্রণ করে।
+
+12. cacheExtent → double?
+    - Deprecated after Flutter 3.41.0-0.0.pre।
+    - scrollCacheExtent ব্যবহার করো।
+
+13. scrollCacheExtent → ScrollCacheExtent?
+    - Viewport-এর আগে/পরে content cache area নির্ধারণ করে।
+
+14. semanticChildCount → int?
+    - Accessibility semantics-এ child count নির্ধারণ করে।
+
+15. dragStartBehavior → DragStartBehavior
+    - Default DragStartBehavior.start।
+
+16. keyboardDismissBehavior → ScrollViewKeyboardDismissBehavior?
+    - Scroll করার সময় keyboard dismiss behavior নির্ধারণ করে।
+
+17. restorationId → String?
+    - Scroll position restoration identifier।
+
+18. clipBehavior → Clip
+    - Default Clip.hardEdge।
+
+19. hitTestBehavior → HitTestBehavior
+    - Default HitTestBehavior.opaque।
+
 ================================================================================
+🇧🇩 4.1 SLIVERCHILDBUILDERDELEGATE
+================================================================================
+
 SliverChildBuilderDelegate(
   IndexedWidgetBuilder builder, {
   int? childCount,
@@ -150,155 +187,190 @@ SliverChildBuilderDelegate(
   bool addSemanticIndexes = true,
   SemanticIndexCallback? semanticIndexCallback,
   int semanticIndexOffset = 0,
-  bool? findChildIndexCallback,
+  ChildIndexGetter? findChildIndexCallback,
 })
 
-Section 5: EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-Snippets:
-  ListView.custom(
-    childrenDelegate: SliverChildListDelegate([
-      ListTile(title: Text("A")),
-      ListTile(title: Text("B")),
-    ]),
-  )
+📌 Parameters:
 
-Related widgets: ListView, ListView.builder, ListView.separated, CustomScrollView
+1. builder
+   - Type: IndexedWidgetBuilder
+   - Required।
+   - BuildContext ও index নিয়ে child Widget তৈরি করে।
 
-Practice tasks:
-  1. SliverChildListDelegate দিয়ে custom list তৈরি করুন।
-  2. SliverChildBuilderDelegate দিয়ে lazy list তৈরি করুন।
-================================================================================
-*/
+2. childCount
+   - Type: int?
+   - Default null।
+   - Total child count নির্ধারণ করে।
 
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: ListView custom)
-================================================================================
+3. addAutomaticKeepAlives
+   - Type: bool
+   - Default true।
+   - AutomaticKeepAlive wrapper যোগ করে।
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 ListView custom ]
+4. addRepaintBoundaries
+   - Type: bool
+   - Default true।
+   - RepaintBoundary wrapper যোগ করে।
 
-📌 ListView custom-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+5. addSemanticIndexes
+   - Type: bool
+   - Default true।
+   - IndexedSemantics wrapper যোগ করে।
 
-1. উদ্দেশ্য (Purpose):
-   - ListView custom কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
+6. semanticIndexCallback
+   - Type: SemanticIndexCallback?
+   - Default null।
+   - Child-এর semantic index নির্ধারণ করে।
 
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `scrollDirection`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Default`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Options`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `reverse`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `controller`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `primary`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `physics`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `shrinkWrap`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
+7. semanticIndexOffset
+   - Type: int
+   - Default 0।
+   - Semantic index-এর starting offset নির্ধারণ করে।
 
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - ListView custom-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+8. findChildIndexCallback
+   - Type: ChildIndexGetter?
+   - Default null।
+   - Key থেকে reordered child-এর নতুন index খুঁজে দেয়।
 
 ================================================================================
-🇧🇩 3. LISTVIEW CUSTOM – API / CONFIGURATION REFERENCE
+🇧🇩 4.2 SLIVERCHILDLISTDELEGATE
 ================================================================================
 
-ListView custom:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. scrollDirection: এই ফাইলে ব্যবহৃত named argument
-  // 6. Default: এই ফাইলে ব্যবহৃত named argument
-  // 7. Options: এই ফাইলে ব্যবহৃত named argument
-  // 8. reverse: এই ফাইলে ব্যবহৃত named argument
-  // 9. controller: এই ফাইলে ব্যবহৃত named argument
-  // 10. primary: এই ফাইলে ব্যবহৃত named argument
-  // 11. physics: এই ফাইলে ব্যবহৃত named argument
-  // 12. shrinkWrap: এই ফাইলে ব্যবহৃত named argument
-  // 13. padding: এই ফাইলে ব্যবহৃত named argument
-  // 14. childrenDelegate: এই ফাইলে ব্যবহৃত named argument
+SliverChildListDelegate(
+  List<Widget> children, {
+  bool addAutomaticKeepAlives = true,
+  bool addRepaintBoundaries = true,
+  bool addSemanticIndexes = true,
+  SemanticIndexCallback? semanticIndexCallback,
+  int semanticIndexOffset = 0,
+})
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 কাজ:
+   - আগে থেকে তৈরি Widget list থেকে child সরবরাহ করে।
+   - Static বা ছোট list-এর জন্য উপযোগী।
+   - Large/dynamic list-এর জন্য SliverChildBuilderDelegate বেশি উপযোগী।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – SCROLLCONTROLLER
+🇧🇩 5. RELATED API REFERENCE
 ================================================================================
 
-ScrollController:
-  // এই ফাইলে শনাক্ত companion/configuration type: ScrollController
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+1. SliverChildDelegate
+   - ListView.custom-এর required abstract child delegate type।
+
+2. SliverChildBuilderDelegate
+   - Builder callback দিয়ে child on demand তৈরি করে।
+
+3. SliverChildListDelegate
+   - Existing children list থেকে child সরবরাহ করে।
+
+4. AutomaticKeepAliveClientMixin
+   - Child নিজের state keep-alive রাখতে signal দিতে পারে।
+
+5. RepaintBoundary
+   - Child painting আলাদা layer boundary-তে সীমাবদ্ধ করে।
+
+6. IndexedSemantics
+   - Accessibility semantic child index সরবরাহ করে।
+
+7. ItemExtentBuilder
+   - Child index অনুযায়ী main-axis extent নির্ধারণ করে।
+
+8. ScrollCacheExtent
+   - Viewport-এর আগে/পরে content cache area নির্ধারণ করে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
 
-📌 A. Basic use
-   - `ListView custom`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 A. SliverChildListDelegate
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, scrollDirection` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+ListView.custom(
+  childrenDelegate: SliverChildListDelegate(
+    const [
+      ListTile(title: Text('One')),
+      ListTile(title: Text('Two')),
+      ListTile(title: Text('Three')),
+    ],
+  ),
+);
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+📌 B. SliverChildBuilderDelegate
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+ListView.custom(
+  childrenDelegate: SliverChildBuilderDelegate(
+    (context, index) => ListTile(title: Text('Item $index')),
+    childCount: 100,
+  ),
+);
 
-📌 G. Important Related Widgets / APIs:
-   - ListView custom, ScrollController, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+📌 C. Disable automatic keep-alive
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে ListView custom-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+ListView.custom(
+  childrenDelegate: SliverChildBuilderDelegate(
+    (context, index) => ListTile(title: Text('Item $index')),
+    childCount: 100,
+    addAutomaticKeepAlives: false,
+  ),
+);
+
+📌 D. Custom semantic index
+
+ListView.custom(
+  childrenDelegate: SliverChildBuilderDelegate(
+    (context, index) => ListTile(title: Text('Item $index')),
+    childCount: 100,
+    semanticIndexCallback: (widget, localIndex) => localIndex,
+    semanticIndexOffset: 10,
+  ),
+);
+
+📌 E. Custom child index after reorder
+
+ListView.custom(
+  childrenDelegate: SliverChildBuilderDelegate(
+    (context, index) => ListTile(
+      key: ValueKey(items[index].id),
+      title: Text(items[index].title),
+    ),
+    childCount: items.length,
+    findChildIndexCallback: (key) {
+      final valueKey = key as ValueKey<String>;
+      return items.indexWhere((item) => item.id == valueKey.value);
+    },
+  ),
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- ListView.custom
+- SliverChildDelegate
+- SliverChildBuilderDelegate
+- SliverChildListDelegate
+- AutomaticKeepAliveClientMixin
+- AutomaticKeepAlive
+- KeepAlive
+- RepaintBoundary
+- IndexedSemantics
+- ItemExtentBuilder
+- ScrollCacheExtent
+- ScrollController
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a ListView.custom with SliverChildListDelegate.
+2. Rebuild it with SliverChildBuilderDelegate.
+3. Compare list delegate and builder delegate.
+4. Change childCount and observe scroll extent.
+5. Disable addAutomaticKeepAlives and test child state.
+6. Disable addRepaintBoundaries and observe painting behavior.
+7. Customize semanticIndexCallback and semanticIndexOffset.
+8. Use findChildIndexCallback after reordering keyed children.
+9. Add itemExtent or prototypeItem.
+10. Replace deprecated cacheExtent with scrollCacheExtent.
 
 ================================================================================
 */
