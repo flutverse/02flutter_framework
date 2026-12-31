@@ -1,18 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:audioplayers/audioplayers.dart';
 
-// flutter pub add audioplayers
-// Add this asset path to pubspec.yaml:
+// Dependency: flutter pub add audioplayers
+//
+// Add this asset to pubspec.yaml:
 // flutter:
 //   assets:
 //     - assets/audio/sample.mp3
 //
-// AssetSource uses the default assets/ prefix, so the source below is
-// AssetSource('audio/sample.mp3').
+// AudioCache applies the default "assets/" prefix.
+// Therefore use AssetSource('audio/sample.mp3') below.
 
 void main() {
   runApp(const MaterialApp(home: AudioPage()));
 }
+
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
 class AudioPage extends StatefulWidget {
   const AudioPage({super.key});
@@ -35,10 +42,16 @@ class _AudioPageState extends State<AudioPage> {
     });
 
     try {
-      if (player.state == PlayerState.playing) {
-        await player.pause();
-      } else {
-        await player.play(AssetSource('audio/sample.mp3'));
+      switch (player.state) {
+        case PlayerState.playing:
+          await player.pause();
+        case PlayerState.paused:
+          await player.resume();
+        case PlayerState.stopped:
+        case PlayerState.completed:
+          await player.play(AssetSource('audio/sample.mp3'));
+        case PlayerState.disposed:
+          return;
       }
     } catch (error) {
       if (!mounted) return;
@@ -57,164 +70,270 @@ class _AudioPageState extends State<AudioPage> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('AudioPlayer')),
-        body: Center(
-          child: StreamBuilder<PlayerState>(
-            stream: player.onPlayerStateChanged,
-            initialData: player.state,
-            builder: (context, snapshot) {
-              final state = snapshot.data ?? PlayerState.stopped;
-              final isPlaying = state == PlayerState.playing;
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('AudioPlayer')),
+      body: Center(
+        child: StreamBuilder<PlayerState>(
+          stream: player.onPlayerStateChanged,
+          initialData: player.state,
+          builder: (context, snapshot) {
+            final state = snapshot.data ?? PlayerState.stopped;
+            final isPlaying = state == PlayerState.playing;
 
-              return Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  IconButton(
-                    iconSize: 70,
-                    color: Colors.blue,
-                    icon: Icon(
-                      isPlaying
-                          ? Icons.pause_circle
-                          : Icons.play_circle,
-                    ),
-                    onPressed: _isBusy ? null : toggleAudio,
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  iconSize: 70,
+                  color: Colors.blue,
+                  icon: Icon(
+                    isPlaying ? Icons.pause_circle : Icons.play_circle,
                   ),
-                  if (_isBusy) const CircularProgressIndicator(),
-                  if (_errorMessage != null)
-                    Text(
-                      _errorMessage!,
-                      style: const TextStyle(color: Colors.red),
-                      textAlign: TextAlign.center,
-                    ),
-                  Text('State: ${state.name}'),
-                ],
-              );
-            },
-          ),
+                  onPressed: _isBusy ? null : toggleAudio,
+                ),
+                if (_isBusy) const CircularProgressIndicator(),
+                if (_errorMessage != null)
+                  Text(
+                    _errorMessage!,
+                    style: const TextStyle(color: Colors.red),
+                    textAlign: TextAlign.center,
+                  ),
+                Text('State: ${state.name}'),
+              ],
+            );
+          },
         ),
-      );
+      ),
+    );
+  }
 }
+
 /*
-
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: AudioPlayer)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ Center ➔ StreamBuilder ➔ IconButton
-
-📌 AudioPlayer-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Audio File Play করা।
-   - Audio Pause, Resume এবং Stop করা।
-   - Audio Playback নিয়ন্ত্রণ করা।
-
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - AudioPlayer(): Player তৈরি করা।
-   - play(Source): সোর্স চালু করা (AssetSource, UrlSource, DeviceFileSource, BytesSource)।
-   - seek(Duration): পজিশন পরিবর্তন।
-   - setVolume(double 0.0-1.0): ভলিউম।
-   - setPlaybackRate(double): স্পিড।
-   - setReleaseMode(ReleaseMode): রিলিজ মোড।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - Audio Playback
-   - Pause / Resume
-   - Stop
-   - Seek
-   - Volume Control
-   - Playback State Stream
-
-4. Child Relationship:
-   - AudioPlayer কোনো Flutter Widget নয়।
-   - এটি audioplayers Package-এর একটি Class।
-   - UI তৈরি করতে IconButton, Slider এবং Text ব্যবহার করা হয়।
-
-5. State Management:
-   - AudioPlayer নিজে Flutter StatefulWidget নয়।
-   - StatefulWidget UI state পরিচালনা করে।
-   - onPlayerStateChanged Stream থেকে playback state পাওয়া যায়।
-   - StreamBuilder ব্যবহার করলে আলাদা StreamSubscription তৈরি বা dispose করতে হয় না।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - AudioPlayer() দিয়ে Player তৈরি হয়।
-   - AssetSource() দিয়ে Local Asset Audio Load হয়।
-   - UrlSource() দিয়ে Network Audio Load হয়।
-   - dispose() দিয়ে Player Resource Release করতে হয়।
-   - Playback শেষ হলে player state completed হয়; StreamBuilder সেই state অনুযায়ী UI আপডেট করে।
-   - play() ব্যর্থ হলে Future থেকে error throw হতে পারে; try/catch দিয়ে handle করুন।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - AudioPlayer তৈরি করা।
-   - Audio Play এবং Pause করা।
-   - Audio Source ব্যবহার করা।
-   - Playback State Stream দিয়ে UI আপডেট করা।
-   - Audio error handle করা।
-
-================================================================================
-🇧🇩 3. AUDIOPLAYER – CONSTRUCTOR AND COMMON PROPERTIES
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-// AudioPlayer (from package:audioplayers)
-// Note: AudioPlayer is not a Flutter widget; it is a controller class.
+1. AudioPage হলো StatefulWidget; এটি playback UI এবং local state পরিচালনা করে।
+2. AudioPlayer একটি package controller; এটি Flutter Widget নয়।
+3. player field-এ একটি AudioPlayer instance রাখা হয়েছে।
+4. toggleAudio() current PlayerState অনুযায়ী pause, resume অথবা নতুন করে play করে।
+5. _isBusy একই সময়ে একাধিক playback command পাঠানো আটকায়।
+6. onPlayerStateChanged একটি Stream<PlayerState>; StreamBuilder এটি listen করে।
+7. try/catch playback command-এর asynchronous error ধরে।
+8. dispose() page সরানোর সময় AudioPlayer-এর resource release করে।
 
-AudioPlayer(
-  // playerId
-  // Type: String?
-  // Default: null (a unique ID is generated automatically)
-  playerId: null,
-);
-
-// Common properties:
-player.state;                 // PlayerState
-player.source;                // Source?
-player.onPlayerStateChanged;  // Stream<PlayerState>
-player.onPositionChanged;     // Stream<Duration>
-player.onDurationChanged;     // Stream<Duration>
-player.onPlayerComplete;      // Stream<void>
-player.onLog;                 // Stream<String>
-player.onSeekComplete;        // Stream<void>
-
-// Note: There is no player.onError property in audioplayers 6.8.1.
-// Stream errors can be handled with listen(..., onError: ...), or
-// asynchronous method failures can be handled with try/catch.
-
-// Common methods:
-await player.play(AssetSource('audio/sample.mp3'));
-await player.play(UrlSource('https://example.com/audio.mp3'));
-await player.pause();
-await player.resume();
-await player.stop();
-await player.release();
-await player.seek(const Duration(seconds: 10));
-await player.setVolume(0.5);
-await player.setPlaybackRate(1.5);
-await player.setReleaseMode(ReleaseMode.loop);
-await player.dispose();
-
+📌 Asset setup:
+   - assets/audio/sample.mp3 ফাইলটি project-এ থাকতে হবে।
+   - pubspec.yaml-এ assets/audio/sample.mp3 declare করতে হবে।
+   - AssetSource('audio/sample.mp3')-এ assets/ prefix পুনরায় দিতে হয় না।
 
 ================================================================================
-🇧🇩 4. SOURCE & PLAYERSTATE – COMMON VALUES
+🇧🇩 3. LEARNING TOPIC / PACKAGE FOCUSED EXPLANATION
 ================================================================================
 
-// Source (sealed class)
-AssetSource('audio/sample.mp3');                  // from assets
-UrlSource('https://example.com/audio.mp3');        // from network URL
-DeviceFileSource('/path/to/file.mp3');             // from device file
-BytesSource(Uint8List bytes);                      // from bytes in memory
-// For BytesSource, import dart:typed_data when declaring Uint8List.
+📌 AudioPlayer-এর কাজ:
+   - একটি audio source play, pause, resume এবং stop করা।
+   - playback position, duration, volume এবং playback rate নিয়ন্ত্রণ করা।
+   - playback state ও progress stream-এর মাধ্যমে UI-তে পাঠানো।
 
-// PlayerState (enum)
-// Values: stopped, playing, paused, completed, disposed
+📌 AudioPlayer Widget নয়:
+   - audioplayers package-এর AudioPlayer একটি controller class।
+   - UI তৈরিতে IconButton, Slider, Text এবং StreamBuilder-এর মতো Widget লাগে।
+   - একই AudioPlayer instance এক সময়ে একটি audio source চালায়।
+   - একাধিক audio একসঙ্গে চালাতে একাধিক AudioPlayer instance তৈরি করা যায়।
 
-// ReleaseMode (enum)
-// Values: release (default), loop, stop
+📌 Source-এর ধরন:
+   - AssetSource: application asset থেকে audio।
+   - UrlSource: network URL থেকে audio।
+   - DeviceFileSource: device file path থেকে audio।
+   - BytesSource: memory-তে থাকা audio bytes থেকে audio।
 
+📌 Playback state:
+   - stopped: player বন্ধ।
+   - playing: audio চলছে।
+   - paused: audio pause করা হয়েছে।
+   - completed: audio playback শেষ।
+   - disposed: player resource dispose করা হয়েছে।
+
+📌 গুরুত্বপূর্ণ পার্থক্য:
+   - pause() বর্তমান playback position রেখে থামায়।
+   - resume() paused বা stopped অবস্থান থেকে চালু করে।
+   - stop() playback থামিয়ে position reset করতে পারে।
+   - release() platform resource ছেড়ে দেয়; player-কে আবার ব্যবহার করতে হলে
+     নতুন source বা playback setup প্রয়োজন হতে পারে।
+   - dispose() player ও তার stream controllers বন্ধ করে; এরপর player ব্যবহার করা যাবে না।
+
+📌 শেখার লক্ষ্য:
+   - AudioPlayer তৈরি ও dispose করা।
+   - Source অনুযায়ী audio play করা।
+   - pause, resume, stop এবং seek-এর পার্থক্য বোঝা।
+   - StreamBuilder দিয়ে playback state দেখানো।
+   - asynchronous error handle করা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – AUDIOPLAYER
+================================================================================
+
+AudioPlayer({String? playerId})
+
+📌 Constructor:
+   - playerId: String?; Default: null।
+   - null হলে package স্বয়ংক্রিয়ভাবে unique player ID তৈরি করে।
+
+📌 Common Properties:
+
+1. playerId
+   - Type: String
+   - Player-এর unique identifier।
+
+2. state
+   - Type: PlayerState
+   - বর্তমান playback state।
+
+3. source
+   - Type: Source?
+   - বর্তমানে নির্ধারিত audio source।
+
+4. volume
+   - Type: double
+   - বর্তমান volume value।
+
+5. playbackRate
+   - Type: double
+   - বর্তমান playback speed।
+
+6. releaseMode
+   - Type: ReleaseMode
+   - Playback শেষে player-এর release behavior।
+
+7. onPlayerStateChanged
+   - Type: Stream<PlayerState>
+   - Playback state পরিবর্তনের stream।
+
+8. onPositionChanged
+   - Type: Stream<Duration>
+   - Playback position পরিবর্তনের stream।
+
+9. onDurationChanged
+   - Type: Stream<Duration>
+   - Audio duration পাওয়ার বা পরিবর্তনের stream।
+
+10. onPlayerComplete
+    - Type: Stream<void>
+    - Playback সম্পূর্ণ হলে event দেয়।
+
+11. onSeekComplete
+    - Type: Stream<void>
+    - Seek operation সম্পূর্ণ হলে event দেয়।
+
+12. onLog
+    - Type: Stream<String>
+    - Player log event দেয়।
+
+📌 Common Methods:
+
+1. play(Source source, {...})
+   - নির্দিষ্ট source play করে।
+
+2. pause()
+   - চলমান audio pause করে।
+
+3. resume()
+   - paused বা stopped audio resume করে।
+
+4. stop()
+   - Playback বন্ধ করে।
+
+5. seek(Duration position)
+   - নির্দিষ্ট position-এ যায়।
+
+6. getCurrentPosition()
+   - Current playback position ফেরত দেয়।
+
+7. getDuration()
+   - Audio duration ফেরত দেয়।
+
+8. setVolume(double volume)
+   - Volume নির্ধারণ করে; সাধারণ range 0.0 থেকে 1.0।
+
+9. setPlaybackRate(double playbackRate)
+   - Playback speed নির্ধারণ করে।
+
+10. setReleaseMode(ReleaseMode releaseMode)
+    - Playback শেষে release behavior নির্ধারণ করে।
+
+11. release()
+    - Player-এর platform resource release করে।
+
+12. dispose()
+    - Player ও stream controllers বন্ধ করে।
+
+📌 Error handling:
+   - AudioPlayer-এর onError নামে property নেই।
+   - Async method-এর error try/catch দিয়ে handle করো।
+   - নিজে stream.listen() করলে প্রয়োজন অনুযায়ী onError callback দাও।
+
+================================================================================
+🇧🇩 4.1 SOURCE, PLAYERSTATE AND RELEASEMODE
+================================================================================
+
+// Source examples
+AssetSource('audio/sample.mp3');
+UrlSource('https://example.com/audio.mp3');
+DeviceFileSource('/path/to/audio.mp3');
+BytesSource(audioBytes); // audioBytes হলো Uint8List
+
+// PlayerState enum
+PlayerState.stopped
+PlayerState.playing
+PlayerState.paused
+PlayerState.completed
+PlayerState.disposed
+
+// ReleaseMode enum
+ReleaseMode.release
+ReleaseMode.loop
+ReleaseMode.stop
+
+// PlayerMode enum
+PlayerMode.mediaPlayer
+PlayerMode.lowLatency
+
+📌 BytesSource ব্যবহার করলে dart:typed_data থেকে Uint8List import করতে হবে।
+📌 PlayerMode.lowLatency সাধারণত short sound effect-এর জন্য উপযোগী; এতে
+   position ও duration update-এর মতো সব feature পাওয়া যায় না।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Source
+   - AudioPlayer.play() যে audio source গ্রহণ করে তার base type।
+
+2. AssetSource / UrlSource / DeviceFileSource / BytesSource
+   - আলাদা location বা format থেকে audio source তৈরি করে।
+
+3. AudioCache
+   - Application asset audio temporary location-এ cache করে play করতে সাহায্য করে।
+
+4. StreamBuilder
+   - AudioPlayer-এর stream subscribe করে UI rebuild করে।
+
+5. StreamSubscription
+   - listen() দিয়ে stream subscribe করলে subscription cancel করতে হয়।
+
+6. Duration
+   - Playback position, duration এবং seek-এর সময় নির্ধারণ করে।
+
+7. Slider
+   - Volume বা playback position control করার UI দিতে পারে।
+
+8. PlayerState / ReleaseMode / PlayerMode
+   - Playback state ও player behavior নির্ধারণের enum।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
 
 📌 A. Network Audio
@@ -242,38 +361,63 @@ await player.seek(
   const Duration(seconds: 30),
 );
 
-📌 F. Playback State
+📌 F. Playback State Stream
 
 player.onPlayerStateChanged.listen(
   (state) {
-    print(state);
+    debugPrint('Player state: ${state.name}');
   },
   onError: (Object error, StackTrace stackTrace) {
-    print('Playback stream error: $error');
+    debugPrint('Playback stream error: $error');
   },
 );
 
-// If you keep the StreamSubscription returned by listen(), cancel it
-// in dispose() or when the listener is no longer needed.
+// Keep and cancel the StreamSubscription when its listener is no longer needed.
 
-📌 G. Important Related Widgets:
-   - AudioPlayer (not a widget, controller class)
-   - IconButton
-   - Slider
-   - LinearProgressIndicator
-   - StreamBuilder
-   - Row
-   - Column
+📌 G. Playback Completion
 
-📌 H. Practice Tasks:
-   1. Play an Asset Audio File.
-   2. Play a Network Audio File.
-   3. Implement Play and Pause.
-   4. Implement Stop.
-   5. Create a Volume Slider.
-   6. Display Current Audio Position.
-   7. Create an Audio Progress Slider.
-   8. Detect Audio Completion.
+player.onPlayerComplete.listen((_) {
+  debugPrint('Audio completed');
+});
+
+📌 H. Loop Audio
+
+await player.setReleaseMode(ReleaseMode.loop);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- AudioPlayer
+- AudioCache
+- Source
+- AssetSource
+- UrlSource
+- DeviceFileSource
+- BytesSource
+- PlayerState
+- ReleaseMode
+- PlayerMode
+- StreamBuilder
+- StreamSubscription
+- IconButton
+- Slider
+- Duration
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Play an audio file from application assets.
+2. Play an audio file from a network URL.
+3. Implement Play, Pause and Resume separately.
+4. Implement Stop and replay from the beginning.
+5. Create a volume Slider.
+6. Display current playback position and total duration.
+7. Create a seekable audio progress Slider.
+8. Detect audio completion using onPlayerComplete.
+9. Enable looping with ReleaseMode.loop.
+10. Dispose the player and verify that it is not used afterwards.
 
 ================================================================================
 */
