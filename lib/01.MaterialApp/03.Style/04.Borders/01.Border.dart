@@ -160,7 +160,7 @@ const Border.symmetric({
 🇧🇩 4.2 BORDER – METHODS AND OPERATORS
 ================================================================================
 
-1. add(ShapeBorder other, {bool reversed = false}) → Border?
+1. add(ShapeBorder other, {bool reversed = false}) → BoxBorder?
    - অন্য ShapeBorder-এর সঙ্গে border combine করার চেষ্টা করে।
 
 2. scale(double t) → Border
