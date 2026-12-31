@@ -7,7 +7,8 @@ class ShortcutsLessonApp extends StatelessWidget {
   const ShortcutsLessonApp({super.key});
 
   @override
-  Widget build(BuildContext context) => const MaterialApp(
+  Widget build(BuildContext context) => MaterialApp(
+        theme: ThemeData(colorSchemeSeed: Colors.teal),
         debugShowCheckedModeBanner: false,
         home: ShortcutsLessonPage(),
       );
