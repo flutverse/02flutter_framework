@@ -1,166 +1,223 @@
-// File: 25.Baseline.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const BaselinePracticeApp());
+
+class BaselinePracticeApp extends StatelessWidget {
+  const BaselinePracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('25.Baseline Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Baseline(
-          baseline: 40,
-          baselineType: TextBaseline.alphabetic,
-          child: const Text("Baseline", style: TextStyle(fontSize: 28)),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Baseline Practice')),
+        body: Center(
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: const [
+              Baseline(
+                baseline: 56,
+                baselineType: TextBaseline.alphabetic,
+                child: Text(
+                  'Small',
+                  style: TextStyle(fontSize: 18),
+                ),
+              ),
+              SizedBox(width: 12),
+              Baseline(
+                baseline: 56,
+                baselineType: TextBaseline.alphabetic,
+                child: Text(
+                  'Large',
+                  style: TextStyle(fontSize: 40),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Baseline)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Baseline ]
-
-📌 Baseline-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - নির্দিষ্ট text baseline-এ child align করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর layout, sizing, direction, child এবং callback parameter-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Baseline)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Baseline ]
-
-📌 Baseline-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Baseline কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `baseline`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `baselineType`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `fontSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Baseline-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. MaterialApp অ্যাপের root widget।
+2. Scaffold একটি Material page structure তৈরি করে।
+3. Row দুইটি Baseline widget-কে পাশাপাশি রাখে।
+4. দুইটি Baseline widget-এ baseline: 56 দেওয়া হয়েছে।
+5. baselineType: TextBaseline.alphabetic alphabetic baseline ব্যবহার করে।
+6. দুই Text-এর font size আলাদা হলেও তাদের alphabetic baseline একই vertical
+   coordinate-এ align হয়।
 
 ================================================================================
-🇧🇩 3. BASELINE – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – BASELINE
 ================================================================================
 
-Baseline:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. baseline: এই ফাইলে ব্যবহৃত named argument
-  // 6. baselineType: এই ফাইলে ব্যবহৃত named argument
-  // 7. style: এই ফাইলে ব্যবহৃত named argument
-  // 8. fontSize: এই ফাইলে ব্যবহৃত named argument
-  // 9. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 Baseline-এর কাজ:
+   - Child-এর text baseline-কে নির্দিষ্ট vertical coordinate-এ position করে।
+   - আলাদা font size-এর Text পাশাপাশি রাখলে baseline align করতে কাজে লাগে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. Baseline একটি SingleChildRenderObjectWidget।
+   2. baseline ও baselineType required।
+   3. child optional।
+   4. baseline হলো Baseline widget-এর top edge থেকে child-এর baseline পর্যন্ত
+      logical pixel distance।
+   5. baselineType নির্ধারণ করে alphabetic নাকি ideographic baseline ব্যবহার হবে।
+   6. Child-এর RenderBox baseline information সরবরাহ করতে হবে; baseline না থাকলে
+      layout exception হতে পারে।
+   7. baseline value negative হতে পারে না।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – TEXTSTYLE
-================================================================================
+📌 Baseline ও Row baseline alignment:
+   - Baseline widget child-কে নির্দিষ্ট y-position-এ বসায়।
+   - Row-এর CrossAxisAlignment.baseline একাধিক child-এর baseline align করে;
+     এর জন্য Row-এর textBaseline property দিতে হয়।
 
-TextStyle:
-  // এই ফাইলে শনাক্ত companion/configuration type: TextStyle
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - Alphabetic ও ideographic baseline বোঝা।
+   - Different font sizes baseline-align করা।
+   - Baseline widget ও Row baseline alignment-এর পার্থক্য বোঝা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – BASELINE
 ================================================================================
 
-📌 A. Basic use
-   - `Baseline`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+Baseline({
+  Key? key,
+  required double baseline,
+  required TextBaseline baselineType,
+  Widget? child,
+})
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, baseline` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+📌 Constructor Parameters:
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. key
+   - Type: Key?
+   - Default: null
+   - Widget identity নির্ধারণে ব্যবহৃত হয়।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. baseline
+   - Type: double
+   - Required: Yes
+   - Baseline widget-এর top edge থেকে child baseline পর্যন্ত distance।
+   - Value non-negative হতে হবে।
 
-📌 G. Important Related Widgets / APIs:
-   - Baseline, TextStyle, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. baselineType
+   - Type: TextBaseline
+   - Required: Yes
+   - কোন ধরনের baseline ব্যবহার হবে তা নির্ধারণ করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Baseline-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+4. child
+   - Type: Widget?
+   - Default: null
+   - যে widget-কে নির্দিষ্ট baseline-এ position করা হবে।
+
+================================================================================
+🇧🇩 4.1 TEXTBASELINE – ENUM VALUES
+================================================================================
+
+1. TextBaseline.alphabetic
+   - Latin alphabet-এর glyph alignment-এর জন্য ব্যবহৃত baseline।
+
+2. TextBaseline.ideographic
+   - Ideographic text glyph alignment-এর জন্য ব্যবহৃত baseline।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Row
+   - CrossAxisAlignment.baseline ব্যবহার করে children-এর baseline align করতে পারে।
+
+2. CrossAxisAlignment.baseline
+   - Flex-এর cross axis-এ child baseline alignment নির্ধারণ করে।
+
+3. TextBaseline
+   - Alphabetic ও ideographic baseline type নির্ধারণ করে।
+
+4. TextStyle
+   - Font size, font family ও text metrics নির্ধারণে প্রভাব ফেলে।
+
+5. Text
+   - Text rendering এবং baseline information সরবরাহ করে।
+
+6. TextPainter
+   - Text layout ও baseline metrics calculate করতে ব্যবহৃত হয়।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Align two different font sizes
+
+Row(
+  children: const [
+    Baseline(
+      baseline: 48,
+      baselineType: TextBaseline.alphabetic,
+      child: Text('Small', style: TextStyle(fontSize: 16)),
+    ),
+    Baseline(
+      baseline: 48,
+      baselineType: TextBaseline.alphabetic,
+      child: Text('Large', style: TextStyle(fontSize: 36)),
+    ),
+  ],
+);
+
+📌 B. Use ideographic baseline
+
+Baseline(
+  baseline: 48,
+  baselineType: TextBaseline.ideographic,
+  child: const Text('Text'),
+);
+
+📌 C. Row baseline alignment
+
+Row(
+  crossAxisAlignment: CrossAxisAlignment.baseline,
+  textBaseline: TextBaseline.alphabetic,
+  children: const [
+    Text('Small', style: TextStyle(fontSize: 16)),
+    Text('Large', style: TextStyle(fontSize: 36)),
+  ],
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Baseline
+- TextBaseline
+- RenderBaseline
+- Row
+- CrossAxisAlignment
+- Text
+- TextStyle
+- TextPainter
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Align two Text widgets with different font sizes using Baseline.
+2. Change the baseline distance and observe vertical position.
+3. Compare alphabetic and ideographic baselines.
+4. Compare Baseline widgets with Row CrossAxisAlignment.baseline.
+5. Add an Icon next to Text and inspect baseline behavior.
+6. Try a child that does not provide baseline information.
+7. Change font family and font size and observe the baseline.
 
 ================================================================================
 */
