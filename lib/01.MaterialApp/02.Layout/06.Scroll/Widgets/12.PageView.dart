@@ -375,8 +375,9 @@ PageController({
 5. TabBarView
    - TabController-এর সঙ্গে page-based content switching করে।
 
-6. PageIndicator
-   - Current page position visual indicator হিসেবে দেখায়।
+6. AnimatedContainer / Row
+   - PageView-এর current index অনুযায়ী custom page indicator তৈরি করতে ব্যবহার করা যায়।
+   - Flutter-এর built-in PageIndicator widget নেই।
 
 7. ScrollNotification
    - PageView scroll event observe করতে ব্যবহৃত হয়।
