@@ -126,6 +126,7 @@ Flex({
   TextDirection? textDirection,
   VerticalDirection verticalDirection = VerticalDirection.down,
   TextBaseline? textBaseline,
+  Clip clipBehavior = Clip.none,
   List<Widget> children = const <Widget>[],
   double spacing = 0.0,
 })
@@ -173,12 +174,17 @@ Flex({
    - Default: null
    - CrossAxisAlignment.baseline-এর জন্য baseline type নির্ধারণ করে।
 
-9. children
+9. clipBehavior
+   - Type: Clip
+   - Default: Clip.none
+   - Flex-এর content bounds-এর বাইরে paint হলে clipping হবে কি না নিয়ন্ত্রণ করে।
+
+10. children
    - Type: List<Widget>
    - Default: const <Widget>[]
    - Flex-এর child widgets-এর list।
 
-10. spacing
+11. spacing
     - Type: double
     - Default: 0.0
     - Adjacent children-এর মাঝে fixed logical-pixel gap যোগ করে।
