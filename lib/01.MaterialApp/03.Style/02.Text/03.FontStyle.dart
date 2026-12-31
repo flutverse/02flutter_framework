@@ -86,11 +86,12 @@ TextStyle(fontStyle: FontStyle.italic)
    - Enum value-এর নাম।
    - normal অথবা italic।
 
-3. values → List<FontStyle>
-   - সব enum value-এর constant list।
-
-4. hashCode → int
+3. hashCode → int
    - Object hash code।
+
+📌 Static member:
+   - FontStyle.values → List<FontStyle>
+   - সব enum value-এর constant list; এটি instance property নয়।
 
 ================================================================================
 🇧🇩 4. FONTSTYLE – INHERITED ENUM METHODS AND OPERATORS
