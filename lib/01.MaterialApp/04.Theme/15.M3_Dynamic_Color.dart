@@ -41,7 +41,7 @@ class DynamicColorPracticeApp extends StatelessWidget {
           home: Builder(
             builder: (context) {
               final scheme = Theme.of(context).colorScheme;
-              final brandColor = Colors.orange.harmonizeWith(scheme.primary);
+              final brandColor = Colors.teal.harmonizeWith(scheme.primary);
 
               return Scaffold(
                 appBar: AppBar(title: const Text('M3 Dynamic Color')),
@@ -90,7 +90,7 @@ class DynamicColorPracticeApp extends StatelessWidget {
 3. lightDynamic null হলে ColorScheme.fromSeed() light fallback তৈরি করে।
 4. darkDynamic null হলে ColorScheme.fromSeed() dark fallback তৈরি করে।
 5. MaterialApp.theme ও darkTheme দুইটি scheme ব্যবহার করে।
-6. Colors.orange.harmonizeWith(scheme.primary) brand color-কে dynamic primary-এর সঙ্গে
+6. Colors.teal.harmonizeWith(scheme.primary) brand color-কে dynamic primary-এর সঙ্গে
    visually harmonize করে।
 7. Theme.of(context).colorScheme দিয়ে current light/dark scheme access করা হয়।
 
@@ -208,7 +208,7 @@ Common APIs:
 
 📌 Example:
 
-final brandColor = Colors.orange.harmonizeWith(colorScheme.primary);
+final brandColor = Colors.teal.harmonizeWith(colorScheme.primary);
 
 📌 Harmonization color generation-এর বিকল্প নয়; generated palette-এর সঙ্গে custom brand colors
    visually integrate করতে সাহায্য করে।
@@ -274,7 +274,7 @@ DynamicColorBuilder(
 
 📌 B. Harmonize a brand color
 
-final brandColor = Colors.orange.harmonizeWith(
+final brandColor = Colors.teal.harmonizeWith(
   Theme.of(context).colorScheme.primary,
 );
 
