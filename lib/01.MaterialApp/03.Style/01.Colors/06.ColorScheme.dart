@@ -218,14 +218,22 @@ ColorScheme({
 📌 B. ColorScheme.light({...})
 
    - Light brightness-এর default color scheme তৈরি করে।
+   - brightness default Brightness.light; primary/secondary/error/surface-এর baseline
+     Material 2 values ব্যবহার করে।
    - নির্দিষ্ট color role override করা যায়।
 
 📌 C. ColorScheme.dark({...})
 
    - Dark brightness-এর default color scheme তৈরি করে।
+   - brightness default Brightness.dark; dark baseline Material 2 values ব্যবহার করে।
    - নির্দিষ্ট color role override করা যায়।
 
-📌 D. ColorScheme.fromSeed({...})
+📌 D. ColorScheme.highContrastLight({...}) / ColorScheme.highContrastDark({...})
+
+   - High-contrast light/dark preset ColorScheme তৈরি করে।
+   - brightness যথাক্রমে Brightness.light ও Brightness.dark।
+
+📌 E. ColorScheme.fromSeed({...})
 
 ColorScheme.fromSeed({
   required Color seedColor,
@@ -236,14 +244,26 @@ ColorScheme.fromSeed({
   Color? onPrimary,
   Color? primaryContainer,
   Color? onPrimaryContainer,
+  Color? primaryFixed,
+  Color? primaryFixedDim,
+  Color? onPrimaryFixed,
+  Color? onPrimaryFixedVariant,
   Color? secondary,
   Color? onSecondary,
   Color? secondaryContainer,
   Color? onSecondaryContainer,
+  Color? secondaryFixed,
+  Color? secondaryFixedDim,
+  Color? onSecondaryFixed,
+  Color? onSecondaryFixedVariant,
   Color? tertiary,
   Color? onTertiary,
   Color? tertiaryContainer,
   Color? onTertiaryContainer,
+  Color? tertiaryFixed,
+  Color? tertiaryFixedDim,
+  Color? onTertiaryFixed,
+  Color? onTertiaryFixedVariant,
   Color? error,
   Color? onError,
   Color? errorContainer,
@@ -266,7 +286,9 @@ ColorScheme.fromSeed({
   Color? shadow,
   Color? scrim,
   Color? surfaceTint,
-  // Additional fixed-role and deprecated color overrides are also available.
+  @Deprecated('Use surface instead.') Color? background,
+  @Deprecated('Use onSurface instead.') Color? onBackground,
+  @Deprecated('Use surfaceContainerHighest instead.') Color? surfaceVariant,
 })
 
    - seedColor থেকে tonal palette generate করে।
@@ -276,10 +298,10 @@ ColorScheme.fromSeed({
    - Optional color parameter দিয়ে generated role override করা যায়।
    - seedColor generated scheme-এর কোনো role-এর সঙ্গে exact match নাও করতে পারে।
 
-📌 E. ColorScheme.fromSwatch({...})
+📌 F. ColorScheme.fromSwatch({...})
 
 ColorScheme.fromSwatch({
-  MaterialColor primarySwatch = Colors.teal,
+  MaterialColor primarySwatch = Colors.blue,
   Color? accentColor,
   Color? cardColor,
   Color? backgroundColor,
