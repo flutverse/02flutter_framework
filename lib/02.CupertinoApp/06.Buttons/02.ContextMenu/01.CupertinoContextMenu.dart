@@ -5,7 +5,9 @@ class ContextMenuApp extends StatelessWidget {
   const ContextMenuApp({super.key});
   @override
   Widget build(BuildContext context) => const CupertinoApp(
-    debugShowCheckedModeBanner: false, home: ContextMenuPage());
+    debugShowCheckedModeBanner: false,
+    theme: const CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
+    home: ContextMenuPage());
 }
 class ContextMenuPage extends StatelessWidget {
   const ContextMenuPage({super.key});
