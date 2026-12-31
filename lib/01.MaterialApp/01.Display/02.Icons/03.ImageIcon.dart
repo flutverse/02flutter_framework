@@ -14,6 +14,7 @@ class ImageIconPracticeApp extends StatelessWidget {
     final imageProvider = MemoryImage(base64Decode(pngBase64));
 
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('ImageIcon Practice')),
