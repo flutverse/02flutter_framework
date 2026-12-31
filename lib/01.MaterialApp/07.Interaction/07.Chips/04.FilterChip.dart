@@ -89,7 +89,7 @@ FilterChip হলো selectable chip যা সাধারণত filtering crit
 FilterChip({
   Widget? avatar,
   required Widget label,
-  required bool selected,
+  bool selected = false,
   required ValueChanged<bool>? onSelected,
   bool showCheckmark = true,
   Color? checkmarkColor,
