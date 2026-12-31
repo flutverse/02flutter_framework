@@ -19,10 +19,10 @@ class TableRowPracticeApp extends StatelessWidget {
         appBar: AppBar(title: const Text('TableRow Practice')),
         body: Center(
           child: Table(
-            border: TableBorder.all(color: Colors.deepPurple),
+            border: TableBorder.all(color: Colors.teal),
             children: const [
               TableRow(
-                decoration: BoxDecoration(color: Colors.deepPurple),
+                decoration: BoxDecoration(color: Colors.teal),
                 children: [
                   Padding(
                     padding: EdgeInsets.all(8),
