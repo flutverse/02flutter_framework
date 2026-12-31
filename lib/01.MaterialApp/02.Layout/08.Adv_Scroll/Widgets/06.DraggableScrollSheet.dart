@@ -56,7 +56,7 @@ class _DraggableScrollableSheetPageState
       body: Stack(
         children: [
           Container(
-            color: Colors.deepPurple.shade50,
+            color: Colors.teal.shade50,
             alignment: Alignment.topCenter,
             padding: const EdgeInsets.all(16),
             child: const Text('Drag the sheet up or down'),
