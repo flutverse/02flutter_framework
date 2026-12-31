@@ -166,7 +166,7 @@ Transform.translate({
 5. translate(double translateX, double translateY) → Offset
    - Offset-এর সঙ্গে translation যোগ করে নতুন Offset ফেরত দেয়।
 
-6. scale(double scaleX, [double? scaleY]) → Offset
+6. scale(double scaleX, double scaleY) → Offset
    - Offset coordinate scale করে।
 
 ================================================================================
