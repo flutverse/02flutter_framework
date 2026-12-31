@@ -138,8 +138,7 @@ class ArticleRouterDelegate extends RouterDelegate<ArticleRouteConfig>
       ],
       onDidRemovePage: (page) {
         if (page.key == const ValueKey('not-found') ||
-            page.key.toString().startsWith('[<' ) == false &&
-                page.key.toString().startsWith('ValueKey<String>("article-')) {
+            page.key == ValueKey<String>('article-${_configuration.slug}')) {
           _goHome();
         }
       },
