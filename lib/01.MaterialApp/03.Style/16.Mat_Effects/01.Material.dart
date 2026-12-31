@@ -23,11 +23,11 @@ class MaterialPracticeApp extends StatelessWidget {
             elevation: 6,
             color: Colors.white,
             shadowColor: Colors.black54,
-            surfaceTintColor: Colors.deepPurple,
+            surfaceTintColor: Colors.teal,
             borderRadius: BorderRadius.circular(16),
             clipBehavior: Clip.antiAlias,
             child: InkWell(
-              onTap: () {},
+              onTap: () => debugPrint('Material ink surface tapped'),
               child: const Padding(
                 padding: EdgeInsets.all(28),
                 child: Text('Material + InkWell'),
