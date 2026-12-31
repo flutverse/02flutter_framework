@@ -1,189 +1,232 @@
-// File: 04.ColorFiltered.dart
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const ColorFilteredPracticeApp());
+
+class ColorFilteredPracticeApp extends StatelessWidget {
+  const ColorFilteredPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('04.ColorFiltered Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: ColorFiltered(
-          // 🏷️ colorFilter: child-এ প্রয়োগ করার ColorFilter
-          // 🔹 Default: required
-          // 📋 All Options: ColorFilter.mode, ColorFilter.matrix, ColorFilter.srgbToLinearGamma, ColorFilter.linearToSrgbGamma
-          colorFilter: const ColorFilter.mode(Colors.deepPurple, BlendMode.color),
-
-          child: Container(
-            width: 240,
-            height: 140,
-            color: Colors.deepPurple.shade100,
-            child: const Center(
-              child: Text(
-                "Color filtered",
-                style: TextStyle(color: Colors.white, fontSize: 20),
-              ),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('ColorFiltered Practice')),
+        body: Center(
+          child: ColorFiltered(
+            colorFilter: const ColorFilter.mode(
+              Colors.teal,
+              BlendMode.srcATop,
+            ),
+            child: Image.network(
+              'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
+              width: 240,
+              height: 180,
+              fit: BoxFit.cover,
             ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: ColorFiltered)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 ColorFiltered ]
-
-📌 ColorFiltered-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - child widget-এ color filter প্রয়োগ করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - colorFilter: ColorFilter.mode(Colors.deepPurple, BlendMode.color)
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: ColorFiltered)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 ColorFiltered ]
-
-📌 ColorFiltered-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - ColorFiltered কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `dart`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `colorFilter`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Default`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Options`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - ColorFiltered-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. ColorFiltered একটি SingleChildRenderObjectWidget।
+2. colorFilter required; এখানে ColorFilter.mode() ব্যবহার করা হয়েছে।
+3. BlendMode.srcATop source tint ও destination image pixel combine করে।
+4. Image.network child হিসেবে display হয়।
+5. ColorFiltered পুরো child subtree-এর rendered colors transform করে।
+6. Child-এর layout size অপরিবর্তিত থাকে।
 
 ================================================================================
-🇧🇩 3. COLORFILTERED – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – COLORFILTERED
 ================================================================================
 
-ColorFiltered:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. dart: এই ফাইলে ব্যবহৃত named argument
-  // 3. package: এই ফাইলে ব্যবহৃত named argument
-  // 4. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 6. colorFilter: এই ফাইলে ব্যবহৃত named argument
-  // 7. Default: এই ফাইলে ব্যবহৃত named argument
-  // 8. Options: এই ফাইলে ব্যবহৃত named argument
-  // 9. width: এই ফাইলে ব্যবহৃত named argument
-  // 10. height: এই ফাইলে ব্যবহৃত named argument
-  // 11. color: এই ফাইলে ব্যবহৃত named argument
-  // 12. style: এই ফাইলে ব্যবহৃত named argument
-  // 13. fontSize: এই ফাইলে ব্যবহৃত named argument
-  // 14. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 ColorFiltered কী?
+   - Child widget subtree-এর rendered colors-এ ColorFilter apply করে।
+   - এটি SingleChildRenderObjectWidget।
+   - Underlying RenderObject হলো RenderColorFiltered।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Important behavior:
+   1. colorFilter required।
+   2. child optional।
+   3. ColorFiltered child-এর layout size পরিবর্তন করে না।
+   4. ColorFilter.mode(), matrix(), saturation(), gamma filters ব্যবহার করা যায়।
+   5. BlendMode source/destination colors কীভাবে combine হবে তা নির্ধারণ করে।
+   6. এটি ImageFilter-এর মতো blur/geometry filter নয়।
+   7. ColorFiltered child subtree-এর paint output filter করে।
+   8. শুধু একটি background Color-এর alpha/tint বদলাতে Container color/Color.withValues() যথেষ্ট হতে পারে।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – TEXTSTYLE
-================================================================================
+📌 ColorFiltered বনাম ShaderMask:
+   - ColorFiltered: ColorFilter দিয়ে color transformation।
+   - ShaderMask: Shader ও BlendMode দিয়ে child output mask/blend।
 
-TextStyle:
-  // এই ফাইলে শনাক্ত companion/configuration type: TextStyle
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - ColorFilter apply করা।
+   - BlendMode-এর প্রভাব বোঝা।
+   - ColorFiltered ও ImageFiltered-এর পার্থক্য বোঝা।
+   - Image/text/icon-এর color effects তৈরি করা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – COLORFILTERED
 ================================================================================
 
-📌 A. Basic use
-   - `ColorFiltered`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Constructor:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, dart, package, backgroundColor, foregroundColor` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+ColorFiltered({
+  Key? key,
+  required ColorFilter colorFilter,
+  Widget? child,
+})
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. key → Key?
+   - Widget identity নির্ধারণ করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. colorFilter → ColorFilter
+   - Required।
+   - Child-এর rendered color output transform করে।
 
-📌 G. Important Related Widgets / APIs:
-   - ColorFiltered, TextStyle, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. child → Widget?
+   - Filter apply হওয়া child subtree।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে ColorFiltered-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+================================================================================
+🇧🇩 4.1 COLORFILTERED – IMPORTANT PROPERTIES
+================================================================================
+
+1. colorFilter → ColorFilter
+   - Current color transformation।
+
+2. child → Widget?
+   - Child subtree।
+
+================================================================================
+🇧🇩 4.2 COLORFILTER – COMMON FACTORIES
+================================================================================
+
+1. ColorFilter.mode(Color color, BlendMode blendMode)
+   - Source color ও blend operation দিয়ে filter।
+
+2. ColorFilter.matrix(List<double> matrix)
+   - 4x5 color transformation matrix।
+
+3. ColorFilter.saturation(double saturation)
+   - Color saturation পরিবর্তন করে।
+
+4. ColorFilter.linearToSrgbGamma()
+   - Linear-to-sRGB gamma conversion।
+
+5. ColorFilter.srgbToLinearGamma()
+   - sRGB-to-linear gamma conversion।
+
+📌 বিস্তারিত factory signatures: 13.Shaders/03.ColorFilter.dart।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. ColorFilter
+   - Color transformation configuration।
+
+2. RenderColorFiltered
+   - ColorFiltered-এর RenderObject implementation।
+
+3. BlendMode
+   - Source/destination pixel compositing operation।
+
+4. ImageFiltered
+   - Child output-এ ImageFilter apply করে।
+
+5. BackdropFilter
+   - Backdrop content filter করে।
+
+6. ShaderMask
+   - Child output-এ Shader blend করে।
+
+7. Opacity
+   - Child subtree visual opacity পরিবর্তন করে।
+
+8. Paint.colorFilter
+   - Canvas drawing-এর সময় color filter apply করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Grayscale image
+
+ColorFiltered(
+  colorFilter: const ColorFilter.matrix([
+    0.2126, 0.7152, 0.0722, 0, 0,
+    0.2126, 0.7152, 0.0722, 0, 0,
+    0.2126, 0.7152, 0.0722, 0, 0,
+    0, 0, 0, 1, 0,
+  ]),
+  child: Image.asset('assets/images/photo.jpg'),
+);
+
+📌 B. Saturation
+
+ColorFiltered(
+  colorFilter: const ColorFilter.saturation(0),
+  child: const FlutterLogo(size: 120),
+);
+
+📌 C. Tint with mode
+
+ColorFiltered(
+  colorFilter: const ColorFilter.mode(
+    Colors.teal,
+    BlendMode.srcATop,
+  ),
+  child: const Icon(Icons.favorite, size: 100),
+);
+
+📌 D. Compare BlendMode
+   - srcIn, srcATop, color, modulate ও screen compare করো।
+
+📌 E. Combine filters
+   - ColorFiltered ও ImageFiltered nested করে color effect + blur তৈরি করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- ColorFiltered
+- RenderColorFiltered
+- ColorFilter
+- BlendMode
+- ImageFiltered
+- BackdropFilter
+- ShaderMask
+- Opacity
+- Paint
+- FlutterLogo
+- Image
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and compare original/filtered image.
+2. Apply a grayscale matrix.
+3. Change saturation to 0, 1 and 2.
+4. Apply ColorFilter.mode() with different BlendMode values.
+5. Tint an Icon and an Image.
+6. Compare ColorFiltered with ShaderMask.
+7. Compare ColorFiltered with ImageFiltered.
+8. Apply color filtering to a subtree with multiple children.
+9. Use Paint.colorFilter in CustomPainter.
+10. Build a photo filter preview with selectable color effects.
 
 ================================================================================
 */
