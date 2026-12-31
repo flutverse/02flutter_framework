@@ -109,6 +109,7 @@ class ArticleRouterDelegate extends RouterDelegate<ArticleRouteConfig>
   @override
   Future<void> setNewRoutePath(ArticleRouteConfig configuration) async {
     _configuration = configuration;
+    notifyListeners();
   }
 
   @override
