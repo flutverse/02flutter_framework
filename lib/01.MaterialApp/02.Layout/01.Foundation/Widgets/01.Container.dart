@@ -114,6 +114,7 @@ Container({
   AlignmentGeometry? alignment,
   EdgeInsetsGeometry? padding,
   Color? color,
+  bool isAntiAlias = true,
   Decoration? decoration,
   Decoration? foregroundDecoration,
   double? width,
@@ -149,52 +150,57 @@ Container({
    - Container-এর background color।
    - decoration-এর সঙ্গে একসঙ্গে ব্যবহার করা যাবে না।
 
-5. decoration
+5. isAntiAlias
+   - Type: bool
+   - Default: true
+   - Simple color background paint করার সময় edge anti-aliasing নিয়ন্ত্রণ করে।
+
+6. decoration
    - Type: Decoration?
    - Default: null
    - Background decoration নির্ধারণ করে; সাধারণত BoxDecoration।
 
-6. foregroundDecoration
+7. foregroundDecoration
    - Type: Decoration?
    - Default: null
    - Child-এর উপরে foreground decoration আঁকে।
 
-7. width
+8. width
    - Type: double?
    - Default: null
    - Container-এর desired width।
 
-8. height
+9. height
    - Type: double?
    - Default: null
    - Container-এর desired height।
 
-9. constraints
+10. constraints
    - Type: BoxConstraints?
    - Default: null
    - Child/container-এর additional minimum ও maximum constraints।
 
-10. margin
+11. margin
     - Type: EdgeInsetsGeometry?
     - Default: null
     - Container-এর decorated area-এর বাইরে spacing তৈরি করে।
 
-11. transform
+12. transform
     - Type: Matrix4?
     - Default: null
     - Paint করার সময় Container-এ transform প্রয়োগ করে।
 
-12. transformAlignment
+13. transformAlignment
     - Type: AlignmentGeometry?
     - Default: null
     - Transform-এর origin/alignment নির্ধারণ করে।
 
-13. clipBehavior
+14. clipBehavior
     - Type: Clip
     - Default: Clip.none
     - Decoration-এর shape অনুযায়ী child clipping behavior নির্ধারণ করে।
 
-14. child
+15. child
     - Type: Widget?
     - Default: null
     - Container-এর একমাত্র child।
