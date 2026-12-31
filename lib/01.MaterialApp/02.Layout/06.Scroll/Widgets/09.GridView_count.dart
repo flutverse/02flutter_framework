@@ -15,6 +15,7 @@ class GridViewCountPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('GridView.count Practice')),
@@ -301,7 +302,7 @@ SingleChildScrollView(
         crossAxisCount: 2,
         children: const [
           ColoredBox(color: Colors.teal),
-          ColoredBox(color: Colors.orange),
+          ColoredBox(color: Colors.teal),
         ],
       ),
     ],
