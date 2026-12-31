@@ -241,7 +241,7 @@ const InkResponse({
 📌 A. Circular response
 
 InkResponse(
-  onTap: () {},
+  onTap: () => debugPrint('InkResponse example 1 tapped'),
   highlightShape: BoxShape.circle,
   child: const Icon(Icons.favorite),
 );
@@ -249,7 +249,7 @@ InkResponse(
 📌 B. Rectangular contained response
 
 InkResponse(
-  onTap: () {},
+  onTap: () => debugPrint('InkResponse example 2 tapped'),
   containedInkWell: true,
   highlightShape: BoxShape.rectangle,
   borderRadius: BorderRadius.circular(12),
@@ -262,7 +262,7 @@ InkResponse(
 📌 C. Custom shape
 
 InkResponse(
-  onTap: () {},
+  onTap: () => debugPrint('InkResponse example 3 tapped'),
   customBorder: const CircleBorder(),
   child: const Icon(Icons.star, size: 64),
 );
@@ -309,7 +309,7 @@ InkResponse(
 
 Material(
   child: InkResponse(
-    onTap: () {},
+    onTap: () => debugPrint('InkResponse example 4 tapped'),
     radius: 36,
     child: const Padding(
       padding: EdgeInsets.all(16),
@@ -321,7 +321,7 @@ Material(
 📌 B. Contained rectangle
 
 InkResponse(
-  onTap: () {},
+  onTap: () => debugPrint('InkResponse example 5 tapped'),
   containedInkWell: true,
   highlightShape: BoxShape.rectangle,
   borderRadius: BorderRadius.circular(16),
