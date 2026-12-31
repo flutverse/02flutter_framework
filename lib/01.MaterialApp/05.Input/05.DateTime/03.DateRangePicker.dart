@@ -1,169 +1,456 @@
-// File: 03.DateRangePicker.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const DateRangePickerPracticeApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class DateRangePickerPracticeApp extends StatelessWidget {
+  const DateRangePickerPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('03.DateRangePicker Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: DateRangePickerPracticePage(),
+    );
+  }
+}
+
+class DateRangePickerPracticePage extends StatefulWidget {
+  const DateRangePickerPracticePage({super.key});
+
+  @override
+  State<DateRangePickerPracticePage> createState() =>
+      _DateRangePickerPracticePageState();
+}
+
+class _DateRangePickerPracticePageState
+    extends State<DateRangePickerPracticePage> {
+  DateTimeRange<DateTime>? _selectedRange;
+
+  Future<void> _pickRange() async {
+    final picked = await showDateRangePicker(
+      context: context,
+      initialDateRange: _selectedRange,
+      firstDate: DateTime(2020),
+      lastDate: DateTime(2035, 12, 31),
+      currentDate: DateUtils.dateOnly(DateTime.now()),
+      initialEntryMode: DatePickerEntryMode.calendar,
+      helpText: 'Select date range',
+      cancelText: 'Cancel',
+      confirmText: 'Save',
+      saveText: 'Save range',
+      fieldStartHintText: 'Start date',
+      fieldEndHintText: 'End date',
+    );
+
+    if (!mounted || picked == null) return;
+
+    setState(() => _selectedRange = picked);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('DateRangePicker Practice')),
       body: Center(
-        child: TextButton(
-          onPressed: () => showDateRangePicker(
-            context: context,
-            firstDate: DateTime(2020),
-            lastDate: DateTime(2030),
-          ),
-          child: const Text('Open Date Range Picker'),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              _selectedRange == null
+                  ? 'No range selected'
+                  : '${_selectedRange!.start.toString().split(' ').first}'
+                      '  →  '
+                      '${_selectedRange!.end.toString().split(' ').first}',
+            ),
+            const SizedBox(height: 12),
+            if (_selectedRange != null)
+              Text('Duration: ${_selectedRange!.duration.inDays + 1} days'),
+            const SizedBox(height: 16),
+            FilledButton.icon(
+              onPressed: _pickRange,
+              icon: const Icon(Icons.date_range),
+              label: const Text('Choose date range'),
+            ),
+          ],
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: TextButton)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 TextButton ]
-
-📌 TextButton-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - একটি date range নির্বাচন করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর গুরুত্বপূর্ণ input, state, validation, callback ও accessibility parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: DateRangePicker)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 DateRangePicker ]
-
-📌 DateRangePicker-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - DateRangePicker কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onPressed`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `context`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `firstDate`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `lastDate`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - DateRangePicker-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. DateTimeRange<DateTime> selected start/end dates ধারণ করে।
+2. showDateRangePicker() Material date range picker dialog open করে।
+3. initialDateRange আগের selected range restore করে।
+4. firstDate/lastDate allowed date boundary define করে।
+5. currentDate calendar-এ today highlight করে।
+6. initialEntryMode calendar/input entry mode নির্বাচন করে।
+7. showDateRangePicker Future<DateTimeRange<DateTime>?> return করে।
+8. Cancel/dismiss করলে result null হয়।
+9. DateTimeRange.duration start থেকে end পর্যন্ত duration দেয়।
+10. mounted check-এর পরে setState() selected range update করে।
 
 ================================================================================
-🇧🇩 3. DATERANGEPICKER – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – SHOWDATERANGEPICKER
 ================================================================================
 
-DateRangePicker:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. onPressed: এই ফাইলে ব্যবহৃত named argument
-  // 6. context: এই ফাইলে ব্যবহৃত named argument
-  // 7. firstDate: এই ফাইলে ব্যবহৃত named argument
-  // 8. lastDate: এই ফাইলে ব্যবহৃত named argument
-  // 9. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 showDateRangePicker কী?
+   - Flutter Material library-এর function; full-screen modal date range picker দেখায়।
+   - এটি Widget constructor নয়।
+   - User selected start/end date DateTimeRange<DateTime> হিসেবে return করে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Important behavior:
+   1. context, firstDate ও lastDate required।
+   2. initialDateRange optional।
+   3. initialDateRange.start অবশ্যই end-এর আগে বা সমান হতে হবে।
+   4. Start ও end date দুটোই firstDate/lastDate range-এর মধ্যে থাকতে হবে।
+   5. DateTime-এর time অংশ ignore হয়; date portion বিবেচনা করা হয়।
+   6. selectableDayPredicate start/end এবং selected range context পায়।
+   7. initialDateRange-এর start/end দুটোই predicate অনুযায়ী selectable হতে হবে।
+   8. Cancel/back/dismiss করলে null return হয়।
+   9. builder দিয়ে dialog-এর ভিতরে Theme/InheritedWidget wrap করা যায়।
+   10. State restoration-এর জন্য DateRangePickerDialog-কে restorable Navigator route দিয়ে open করো।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
-================================================================================
-
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - showDateRangePicker call ও result handle করা।
+   - DateTimeRange model ব্যবহার করা।
+   - Date boundaries ও range predicate configure করা।
+   - CalendarDelegate ও localization customize করা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – SHOWDATERANGEPICKER
 ================================================================================
 
-📌 A. Basic use
-   - `DateRangePicker`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Function:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, onPressed` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+Future<DateTimeRange<DateTime>?> showDateRangePicker({
+  required BuildContext context,
+  DateTimeRange<DateTime>? initialDateRange,
+  required DateTime firstDate,
+  required DateTime lastDate,
+  DateTime? currentDate,
+  DatePickerEntryMode initialEntryMode = DatePickerEntryMode.calendar,
+  String? helpText,
+  String? cancelText,
+  String? confirmText,
+  String? saveText,
+  String? errorFormatText,
+  String? errorInvalidText,
+  String? errorInvalidRangeText,
+  String? fieldStartHintText,
+  String? fieldEndHintText,
+  String? fieldStartLabelText,
+  String? fieldEndLabelText,
+  Locale? locale,
+  bool barrierDismissible = true,
+  Color? barrierColor,
+  String? barrierLabel,
+  bool useRootNavigator = true,
+  RouteSettings? routeSettings,
+  TextDirection? textDirection,
+  TransitionBuilder? builder,
+  Offset? anchorPoint,
+  TextInputType keyboardType = TextInputType.datetime,
+  Icon? switchToInputEntryModeIcon,
+  Icon? switchToCalendarEntryModeIcon,
+  SelectableDayForRangePredicate? selectableDayPredicate,
+  CalendarDelegate<DateTime> calendarDelegate =
+      const GregorianCalendarDelegate(),
+})
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. context → BuildContext
+   - Required; dialog route context।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. initialDateRange → DateTimeRange<DateTime>?
+   - Initial selected start/end range।
 
-📌 G. Important Related Widgets / APIs:
-   - DateRangePicker, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. firstDate → DateTime
+   - Required; earliest allowed date।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে DateRangePicker-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+4. lastDate → DateTime
+   - Required; latest allowed date।
+
+5. currentDate → DateTime?
+   - Calendar-এ today highlight; null হলে current date।
+
+6. initialEntryMode → DatePickerEntryMode
+   - Default calendar; calendar/input mode।
+
+7. helpText → String?
+   - Dialog header/help text।
+
+8. cancelText/confirmText/saveText
+   - Dialog action labels।
+
+9. errorFormatText → String?
+   - Invalid date format error।
+
+10. errorInvalidText → String?
+    - Unselectable date error।
+
+11. errorInvalidRangeText → String?
+    - Invalid start/end range error।
+
+12. fieldStartHintText/fieldEndHintText
+    - Start/end input field hint text।
+
+13. fieldStartLabelText/fieldEndLabelText
+    - Start/end input field labels।
+
+14. locale → Locale?
+    - Date picker localization।
+
+15. barrierDismissible → bool
+    - Default true; barrier tap dismiss behavior।
+
+16. barrierColor/barrierLabel
+    - Modal barrier appearance/accessibility।
+
+17. useRootNavigator → bool
+    - Default true; root Navigator use করবে কি না।
+
+18. routeSettings → RouteSettings?
+    - Dialog route settings।
+
+19. textDirection → TextDirection?
+    - LTR/RTL text direction।
+
+20. builder → TransitionBuilder?
+    - Dialog-এর চারপাশে Theme/InheritedWidget wrap করে।
+
+21. anchorPoint → Offset?
+    - DisplayFeature split screen-এ dialog কোন sub-screen-এ open হবে।
+
+22. keyboardType → TextInputType
+    - Default TextInputType.datetime।
+
+23. switchToInputEntryModeIcon/switchToCalendarEntryModeIcon
+    - Calendar/input mode switch icons।
+
+24. selectableDayPredicate → SelectableDayForRangePredicate?
+    - Range selection-এর জন্য selectable days define করে।
+
+25. calendarDelegate → CalendarDelegate<DateTime>
+    - Calendar date interpretation/formatting/navigation control করে।
+
+📌 Return:
+   - Future<DateTimeRange<DateTime>?>।
+   - Save করলে range; cancel/dismiss করলে null।
+
+================================================================================
+🇧🇩 4.1 SELECTABLEDAYFORRANGEPREDICATE – CALLBACK
+================================================================================
+
+typedef SelectableDayForRangePredicate = bool Function(
+  DateTime day,
+  DateTime start,
+  DateTime end,
+);
+
+1. day → DateTime
+   - Current candidate day।
+
+2. start → DateTime
+   - Current range start date।
+
+3. end → DateTime
+   - Current range end date।
+
+📌 true হলে day selectable; false হলে disabled।
+📌 initialDateRange start/end-ও predicate অনুযায়ী selectable হতে হবে।
+
+================================================================================
+🇧🇩 4.2 DATETIME RANGE – IMPORTANT CLASS
+================================================================================
+
+DateTimeRange<T extends DateTime>({
+  required T start,
+  required T end,
+})
+
+1. start → T
+   - Range start date/time।
+
+2. end → T
+   - Range end date/time।
+
+3. duration → Duration
+   - end.difference(start)।
+
+4. isValid → bool
+   - Start end-এর আগে বা সমান কি না।
+
+5. contains(DateTime date) → bool
+   - Date range-এর মধ্যে date আছে কি না।
+
+📌 DateTimeRange<DateTime> একটি immutable value object।
+
+================================================================================
+🇧🇩 4.3 DATEPICKERENTRYMODE – ENUM
+================================================================================
+
+1. DatePickerEntryMode.calendar
+   - Calendar grid; input mode-এ switch করা যায়।
+
+2. DatePickerEntryMode.input
+   - Text input; calendar mode-এ switch করা যায়।
+
+3. DatePickerEntryMode.calendarOnly
+   - শুধু calendar mode।
+
+4. DatePickerEntryMode.inputOnly
+   - শুধু input mode।
+
+================================================================================
+🇧🇩 4.4 CALENDARDELEGATE<T> – RELATED API
+================================================================================
+
+1. CalendarDelegate<DateTime>
+   - Date picker calendar system behavior define করে।
+
+2. GregorianCalendarDelegate()
+   - Default Gregorian calendar।
+
+3. dateOnly(DateTime date) → DateTime
+   - Time component বাদ দিয়ে date normalize করে।
+
+4. datesOnly(DateTimeRange<DateTime> range) → DateTimeRange<DateTime>
+   - Range start/end date normalize করে।
+
+5. now() → DateTime
+   - Calendar system অনুযায়ী current date দেয়।
+
+📌 Custom CalendarDelegate দিয়ে Nepali, Hijri, Buddhist calendar support করা যায়।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. DateRangePickerDialog
+   - Material date range picker dialog widget।
+
+2. DateTimeRange<T>
+   - Start/end date range model।
+
+3. showDatePicker()
+   - Single date picker function।
+
+4. CalendarDatePicker
+   - Single date calendar grid।
+
+5. InputDateRangePickerFormField
+   - Start/end text input fields with validation।
+
+6. DatePickerEntryMode
+   - Calendar/input entry mode enum।
+
+7. CalendarDelegate<DateTime>
+   - Calendar system behavior।
+
+8. GregorianCalendarDelegate
+   - Default Gregorian calendar delegate।
+
+9. DateRangePickerThemeData
+   - Date range picker appearance configuration।
+
+10. MaterialLocalizations
+    - Localized date labels/formatting।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Initial date range
+
+showDateRangePicker(
+  context: context,
+  firstDate: DateTime(2020),
+  lastDate: DateTime(2030),
+  initialDateRange: DateTimeRange(
+    start: DateTime(2025, 1, 1),
+    end: DateTime(2025, 1, 7),
+  ),
+);
+
+📌 B. Input mode
+
+showDateRangePicker(
+  context: context,
+  firstDate: DateTime(2020),
+  lastDate: DateTime(2030),
+  initialEntryMode: DatePickerEntryMode.input,
+);
+
+📌 C. Weekdays only
+
+showDateRangePicker(
+  context: context,
+  firstDate: DateTime(2020),
+  lastDate: DateTime(2030),
+  selectableDayPredicate: (day, start, end) {
+    return day.weekday >= DateTime.monday &&
+        day.weekday <= DateTime.friday;
+  },
+);
+
+📌 D. Custom labels
+
+showDateRangePicker(
+  context: context,
+  firstDate: DateTime(2020),
+  lastDate: DateTime(2030),
+  fieldStartHintText: 'Start',
+  fieldEndHintText: 'End',
+  saveText: 'Apply',
+);
+
+📌 E. Calculate inclusive days
+
+final days = range.duration.inDays + 1;
+
+📌 F. Check containment
+
+final isInside = range.contains(DateTime.now());
+
+📌 G. State restoration
+   - showDateRangePicker() নিজে restoration enable করে না।
+   - DateRangePickerDialog-কে Navigator.restorablePush/restorablePushNamed দিয়ে open করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND APIs
+================================================================================
+
+- showDateRangePicker
+- DateRangePickerDialog
+- DateTimeRange<DateTime>
+- SelectableDayForRangePredicate
+- DatePickerEntryMode
+- CalendarDelegate<DateTime>
+- GregorianCalendarDelegate
+- DatePickerRangePicker
+- InputDateRangePickerFormField
+- DateRangePickerThemeData
+- MaterialLocalizations
+- showDatePicker
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and select a start/end date.
+2. Handle null when user cancels.
+3. Set an initialDateRange.
+4. Change firstDate and lastDate.
+5. Start in DatePickerEntryMode.input.
+6. Disable weekends using selectableDayPredicate.
+7. Customize start/end hint and label text.
+8. Change locale and textDirection.
+9. Calculate inclusive days and test contains().
+10. Explain DateTimeRange versus two independent DateTime values.
 
 ================================================================================
 */
