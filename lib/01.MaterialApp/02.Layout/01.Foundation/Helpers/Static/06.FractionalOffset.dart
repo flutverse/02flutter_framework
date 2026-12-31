@@ -57,8 +57,9 @@ class FractionalOffsetPracticeApp extends StatelessWidget {
    - এটি top-left origin ব্যবহার করে; Alignment center origin ব্যবহার করে।
 
 📌 গুরুত্বপূর্ণ:
-   - নতুন code-এ সাধারণত Alignment ব্যবহার করা সহজ ও recommended।
-   - FractionalOffset legacy API compatibility-এর জন্য এখনও বিদ্যমান।
+   - FractionalOffset হলো Alignment-এর subclass; এটি এখনও supported।
+   - নতুন code-এ center-origin coordinate model সহজ হলে Alignment ব্যবহার করা যায়;
+     top-left-origin fraction দরকার হলে FractionalOffset ব্যবহার করা যায়।
 
 ================================================================================
 🇧🇩 3. CONSTRUCTORS AND FACTORY CONSTRUCTORS
