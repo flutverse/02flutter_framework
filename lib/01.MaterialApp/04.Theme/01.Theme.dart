@@ -1,209 +1,290 @@
-// File: 01.Theme.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const ThemePracticeApp());
+
+class ThemePracticeApp extends StatelessWidget {
+  const ThemePracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('01.Theme Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
+  Widget build(BuildContext context) {
+    final localTheme = ThemeData(
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: Colors.teal,
+        brightness: Brightness.light,
       ),
-      body: Center(
-        child: Theme(
-          data: ThemeData(
-            colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-            useMaterial3: true,
-          ),
-          child: const Padding(
-            padding: EdgeInsets.all(24),
-            child: Text('Themed content'),
+      useMaterial3: true,
+    );
+
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Theme Practice')),
+        body: Theme(
+          data: localTheme,
+          child: Builder(
+            builder: (context) {
+              final theme = Theme.of(context);
+
+              return Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      'Local Theme',
+                      style: theme.textTheme.headlineSmall,
+                    ),
+                    const SizedBox(height: 16),
+                    FilledButton(
+                      onPressed: () {},
+                      child: const Text('Themed Button'),
+                    ),
+                  ],
+                ),
+              );
+            },
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 Section 2: লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Theme)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Theme ]
-
-📌 Theme-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - subtree-তে আলাদা ThemeData প্রয়োগ করা।
-2. প্যারামিটার ম্যাপিং:
-   - data: ThemeData (required)
-   - child: Widget (required)
-================================================================================
-*/
-
-/*
-================================================================================
-Section 3: Theme – ALL PROPERTIES WITH DEFAULT VALUES
-================================================================================
-- data: ThemeData (required)
-- child: Widget (required)
-================================================================================
-*/
-
-/*
-================================================================================
-Section 4: ThemeData – ALL MAIN PROPERTIES WITH DEFAULT VALUES
-================================================================================
-- useMaterial3: bool = true
-- colorScheme: ColorScheme? = null
-- brightness: Brightness = Brightness.light
-- textTheme: TextTheme = TextTheme()
-- iconTheme: IconThemeData = IconThemeData()
-- appBarTheme: AppBarTheme = const AppBarTheme()
-================================================================================
-*/
-
-/*
-================================================================================
-Section 5: EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-🔗 Related: ThemeData, ColorScheme, TextTheme, IconThemeData
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Theme)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Theme ]
-
-📌 Theme-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Theme কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `data`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `colorScheme`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `seedColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `useMaterial3`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `brightness`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `textTheme`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Theme-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. ThemeData একটি local visual configuration তৈরি করে।
+2. Theme widget ওই ThemeData descendant subtree-তে provide করে।
+3. Builder নতুন BuildContext দেয়, যা local Theme-এর descendant।
+4. Theme.of(context) nearest Theme ancestor-এর ThemeData ফেরত দেয়।
+5. theme.textTheme ও FilledButton theme configuration ব্যবহার করে।
+6. Local Theme শুধু Theme widget-এর child subtree-তে প্রযোজ্য।
 
 ================================================================================
-🇧🇩 3. THEME – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – THEME
 ================================================================================
 
-Theme:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. data: এই ফাইলে ব্যবহৃত named argument
-  // 6. colorScheme: এই ফাইলে ব্যবহৃত named argument
-  // 7. seedColor: এই ফাইলে ব্যবহৃত named argument
-  // 8. useMaterial3: এই ফাইলে ব্যবহৃত named argument
-  // 9. padding: এই ফাইলে ব্যবহৃত named argument
-  // 10. Widget: এই ফাইলে ব্যবহৃত named argument
-  // 11. brightness: এই ফাইলে ব্যবহৃত named argument
-  // 12. textTheme: এই ফাইলে ব্যবহৃত named argument
-  // 13. iconTheme: এই ফাইলে ব্যবহৃত named argument
-  // 14. appBarTheme: এই ফাইলে ব্যবহৃত named argument
+📌 Theme কী?
+   - Material widget subtree-এর visual configuration সরবরাহকারী InheritedTheme।
+   - ThemeData-এর মাধ্যমে colors, typography, icons, component themes ও অন্যান্য visual defaults
+     descendant widgets-এ পৌঁছে দেয়।
+   - MaterialApp নিজেও app-wide ThemeData provide করে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Theme-এর কাজ:
+   1. Centralized visual styling।
+   2. Descendant widgets-এ theme data inherit করা।
+   3. Local subtree-তে theme override করা।
+   4. Parent ThemeData merge/extend করা।
+   5. Theme.of(context) দিয়ে current theme access করা।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – THEMEDATA
-================================================================================
+📌 Important:
+   1. Theme হলো InheritedTheme; এটি সাধারণ StatefulWidget/StatelessWidget নয়।
+   2. ThemeData হলো configuration object; Theme হলো inherited provider।
+   3. Theme.of(context) nearest Theme ancestor খুঁজে।
+   4. Theme.merge() parent ThemeData-এর সঙ্গে supplied data merge করে।
+   5. ThemeData.copyWith() দিয়ে existing theme-এর কিছু property পরিবর্তন করা যায়।
+   6. Theme পরিবর্তন হলে dependent descendant widgets rebuild হতে পারে।
 
-ThemeData:
-  // এই ফাইলে শনাক্ত companion/configuration type: ThemeData
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - Theme ও ThemeData-এর পার্থক্য বোঝা।
+   - Local Theme তৈরি করা।
+   - Theme.of()/maybeOf() ব্যবহার করা।
+   - Theme.merge() ও copyWith() বোঝা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – THEME
 ================================================================================
 
-📌 A. Basic use
-   - `Theme`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Constructor:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, data` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+Theme({
+  Key? key,
+  required ThemeData data,
+  bool? isMaterialAppTheme,
+  required Widget child,
+})
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. key → Key?
+   - Widget identity নির্ধারণ করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. data → ThemeData
+   - Required।
+   - Descendant subtree-এর theme configuration।
 
-📌 G. Important Related Widgets / APIs:
-   - Theme, ThemeData, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. isMaterialAppTheme → bool?
+   - Default null।
+   - MaterialApp-provided theme কিনা framework-কে জানায়।
+   - সাধারণ local Theme তৈরি করলে manually set করার প্রয়োজন নেই।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Theme-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+4. child → Widget
+   - Required।
+   - যে subtree ThemeData inherit করবে।
+
+📌 Static methods:
+
+5. Theme.of(BuildContext context) → ThemeData
+   - Nearest Theme ancestor-এর ThemeData ফেরত দেয়।
+   - Ancestor না থাকলে fallback theme ব্যবহার করে।
+
+6. Theme.maybeOf(BuildContext context) → ThemeData?
+   - Nearest Theme ancestor থাকলে ThemeData ফেরত দেয়; না থাকলে null।
+
+7. Theme.merge({
+     Key? key,
+     ThemeData? data,
+     required Widget child,
+   }) → Widget
+   - Parent ThemeData-এর সঙ্গে supplied data merge করে local Theme তৈরি করে।
+
+================================================================================
+🇧🇩 4.1 THEME – IMPORTANT PROPERTIES
+================================================================================
+
+1. data → ThemeData
+   - Current inherited theme configuration।
+
+2. isMaterialAppTheme → bool?
+   - Theme MaterialApp-এর app-level theme কি না।
+
+3. child → Widget
+   - Descendant subtree।
+
+================================================================================
+🇧🇩 4.2 THEME – RELATED LOOKUP METHODS
+================================================================================
+
+1. Theme.of(context)
+   - ThemeData access করে।
+   - Theme change হলে calling context dependency register করে।
+
+2. Theme.maybeOf(context)
+   - Optional Theme ancestor lookup।
+
+3. Theme.merge(data: ..., child: ...)
+   - Parent theme-এর সঙ্গে selected values merge করে।
+
+4. ThemeData.copyWith(...)
+   - Existing ThemeData-এর selected properties override করে নতুন ThemeData তৈরি করে।
+
+📌 Theme.of(context) call করার context অবশ্যই যে local Theme পড়তে চাও তার descendant হতে হবে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. ThemeData
+   - Colors, typography ও component theme configuration।
+
+2. MaterialApp
+   - App-wide theme/lightTheme/darkTheme সরবরাহ করে।
+
+3. ColorScheme
+   - Material color roles define করে।
+
+4. TextTheme
+   - Typography styles define করে।
+
+5. IconThemeData
+   - Icon default style define করে।
+
+6. ThemeExtension
+   - Custom app-specific theme properties যোগ করে।
+
+7. InheritedTheme
+   - Theme-এর base inherited widget abstraction।
+
+8. BuildContext
+   - Nearest inherited Theme lookup করে।
+
+9. ThemeMode
+   - MaterialApp-এর light/dark/system theme selection।
+
+10. ThemeData.copyWith()
+    - Existing theme configuration update করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Read current theme
+
+final theme = Theme.of(context);
+final colorScheme = theme.colorScheme;
+
+📌 B. Local theme
+
+Theme(
+  data: ThemeData(
+    colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
+  ),
+  child: const MyPage(),
+);
+
+📌 C. Merge with parent
+
+Theme.merge(
+  data: ThemeData(
+    textTheme: const TextTheme(
+      titleLarge: TextStyle(fontWeight: FontWeight.bold),
+    ),
+  ),
+  child: const MyPage(),
+);
+
+📌 D. Copy existing theme
+
+final localTheme = Theme.of(context).copyWith(
+  colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
+);
+
+📌 E. Optional lookup
+
+final theme = Theme.maybeOf(context);
+
+if (theme != null) {
+  debugPrint('Theme available');
+}
+
+📌 F. Local scope
+   - Theme widget-এর child subtree-তে শুধু local theme apply হয়।
+   - Sibling widgets parent ThemeData ব্যবহার করে।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Theme
+- ThemeData
+- InheritedTheme
+- MaterialApp
+- ThemeMode
+- ColorScheme
+- TextTheme
+- IconThemeData
+- ThemeExtension
+- BuildContext
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and inspect the local theme.
+2. Change ColorScheme seedColor.
+3. Change local TextTheme.
+4. Read theme using Theme.of(context).
+5. Check optional theme using Theme.maybeOf(context).
+6. Create a nested Theme widget.
+7. Compare Theme() with Theme.merge().
+8. Use ThemeData.copyWith() to change one property.
+9. Compare local Theme and MaterialApp.theme.
+10. Build a small page with its own local theme.
 
 ================================================================================
 */
