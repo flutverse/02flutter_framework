@@ -25,7 +25,7 @@ class BackdropFilterPracticeApp extends StatelessWidget {
             const DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [Colors.deepPurple, Colors.orange, Colors.teal],
+                  colors: [Colors.teal, Colors.teal, Colors.teal],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
