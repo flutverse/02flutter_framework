@@ -9,172 +9,103 @@ class RootApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('CupertinoActivityIndicator Practice'),
-        backgroundColor: Colors.indigo,
-        foregroundColor: Colors.white,
-      ),
-      body: const Center(
-        child: CupertinoActivityIndicator(
-          // 🏷️ color: spinner tick-এর রং
-          // 🔹 Default: native iOS-এর dynamic color
-          // 📋 All Options: [Color বা null]
-          color: CupertinoColors.activeBlue,
-          // 🏷️ animating: spinner ঘোরা চালু রাখে
-          // 🔹 Default: true
-          // 📋 All Options: [true বা false]
-          animating: true,
-          // 🏷️ radius: spinner-এর অর্ধ-ব্যাস
-          // 🔹 Default: 10.0
-          // 📋 All Options: [positive double]
-          radius: 18,
+        debugShowCheckedModeBanner: false,
+        home: Scaffold(
+          appBar: AppBar(
+            title: const Text('CupertinoActivityIndicator'),
+            backgroundColor: Colors.teal,
+            foregroundColor: Colors.white,
+          ),
+          body: const Center(
+            child: CupertinoActivityIndicator(
+              color: CupertinoColors.activeGreen,
+              animating: true,
+              radius: 18,
+            ),
+          ),
         ),
-      ),
-    ),
-  );
+      );
 }
 
 /*
 ================================================================================
-🇧🇩 আর্কিটেকচারাল সামারি (Learning Widget: CupertinoActivityIndicator)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-📌 উইজেট ট্রি:
-   MaterialApp ➔ Scaffold ➔ AppBar ➔ Center ➔ CupertinoActivityIndicator
-
-📌 মূল উদ্দেশ্য:
-   asynchronous কাজ চলার সময় native iOS-ধাঁচের ঘূর্ণায়মান progress indicator
-   দেখানো।
-
-📌 প্যারামিটার ম্যাপিং:
-   color tick-এর রং, animating animation state এবং radius indicator-এর মাপ
-   নিয়ন্ত্রণ করে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: CupertinoActivityIndicator)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   CupertinoApp ➔ CupertinoPageScaffold ➔ ... ➔ [ 🎯 CupertinoActivityIndicator ]
-
-📌 CupertinoActivityIndicator-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - CupertinoActivityIndicator কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Default`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Options`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `animating`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `radius`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - CupertinoActivityIndicator-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+এই উদাহরণে iOS-ধাঁচের ঘূর্ণায়মান loading indicator দেখানো হয়েছে।
+- color: indicator-এর রং।
+- animating: animation চালু বা বন্ধ করে।
+- radius: indicator-এর অর্ধ-ব্যাস (logical pixels)।
 
 ================================================================================
-🇧🇩 3. CUPERTINOACTIVITYINDICATOR – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-
-CupertinoActivityIndicator:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. color: এই ফাইলে ব্যবহৃত named argument
-  // 6. Default: এই ফাইলে ব্যবহৃত named argument
-  // 7. Options: এই ফাইলে ব্যবহৃত named argument
-  // 8. animating: এই ফাইলে ব্যবহৃত named argument
-  // 9. radius: এই ফাইলে ব্যবহৃত named argument
-  // 10. Widget: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+1. CupertinoActivityIndicator ব্যবহার করতে cupertino.dart import করা হয়েছে।
+2. MaterialApp ও Scaffold শুধু demo screen-এর কাঠামো দিয়েছে।
+3. Center indicator-টিকে screen-এর মাঝখানে রেখেছে।
+4. animating: true থাকলে indicator ঘুরতে থাকে; false হলে animation থামে।
+5. radius বাড়ালে indicator বড় হয়।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 3. LEARNING TOPIC – CUPERTINOACTIVITYINDICATOR
 ================================================================================
-
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+CupertinoActivityIndicator হলো Cupertino design-এর circular loading indicator।
+কোনো asynchronous কাজ চলার সময় অপেক্ষার অবস্থা বোঝাতে এটি ব্যবহার করা হয়।
+এটি child গ্রহণ করে না; নিজেই একটি ছোট visual widget।
+এটি নিজে network request বা loading state পরিচালনা করে না। কাজের state অনুযায়ী
+parent widget থেকে animating পরিবর্তন করতে হয়।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE
 ================================================================================
+CupertinoActivityIndicator constructor-এর গুরুত্বপূর্ণ named parameters:
 
-📌 A. Basic use
-   - `CupertinoActivityIndicator`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+- key: Widget identity নির্ধারণে ব্যবহৃত Key।
+- color: Color?; indicator-এর রং। null হলে Cupertino theme/platform-এর default রং।
+- animating: bool; animation চলবে কি না। Default: true।
+- radius: double; indicator-এর অর্ধ-ব্যাস। Default: 10.0।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, color` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+উদাহরণ:
+CupertinoActivityIndicator(
+  animating: isLoading,
+  radius: 12,
+  color: CupertinoColors.activeBlue,
+)
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+- CupertinoColors: Cupertino interface-এর predefined color।
+- CupertinoTheme: Cupertino theme ও theme data।
+- Center: child-কে মাঝখানে রাখে।
+- SizedBox: নির্দিষ্ট layout size দিতে পারে।
+- Padding: চারপাশে ফাঁকা জায়গা যোগ করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+- animating true ও false করে পার্থক্য দেখুন।
+- radius 6, 10, 18 দিয়ে indicator-এর মাপ তুলনা করুন।
+- color পরিবর্তন করে light ও dark background-এ contrast দেখুন।
+- বাস্তব screen-এ loading state শেষ হলে indicator লুকিয়ে content দেখান।
+- অপ্রয়োজনীয়ভাবে অনেক indicator একসঙ্গে animate করবেন না।
 
-📌 G. Important Related Widgets / APIs:
-   - CupertinoActivityIndicator, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+- CupertinoActivityIndicator
+- CupertinoColors
+- CupertinoTheme
+- Center
+- SizedBox
+- Padding
+- CircularProgressIndicator (Material design-এর সমতুল্য ধারণা)
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে CupertinoActivityIndicator-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
-
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+1. indicator-এর radius 8, 14 ও 20 করে ফলাফল তুলনা করুন।
+2. animating false করে animation থামান।
+3. একটি StatefulWidget-এ button দিয়ে loading চালু/বন্ধ করুন।
+4. loading চলাকালে content-এর পরিবর্তে indicator দেখানোর UI তৈরি করুন।
 ================================================================================
 */
