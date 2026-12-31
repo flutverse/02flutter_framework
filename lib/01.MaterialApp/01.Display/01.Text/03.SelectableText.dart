@@ -49,7 +49,39 @@ class SelectableTextPracticeApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: SelectableText)
+🇧🇩 2. CODE BREAKDOWN
+================================================================================
+
+📌 Complete Runnable Example-এর গুরুত্বপূর্ণ অংশ:
+
+1. main()
+   - runApp() দিয়ে SelectableTextPracticeApp চালু করে।
+
+2. SelectableTextPracticeApp
+   - StatelessWidget হিসেবে MaterialApp তৈরি করে।
+   - Scaffold-এর AppBar ও Body নির্ধারণ করে।
+
+3. Center ও Padding
+   - SelectableText-কে মাঝখানে রাখে এবং চারপাশে spacing দেয়।
+
+4. SelectableText.rich()
+   - InlineSpan গ্রহণ করে Rich Text প্রদর্শন করে।
+   - TextSpan-এর মাধ্যমে Text Content নির্ধারণ করা হয়েছে।
+
+5. Text-এর Style ও Alignment
+   - TextStyle দিয়ে font size, color, weight ও letter spacing নিয়ন্ত্রণ করে।
+   - textAlign দিয়ে Text-এর alignment নির্ধারণ করে।
+
+6. Selection Properties
+   - cursorColor দিয়ে selection cursor-এর রঙ নির্ধারণ করে।
+   - selectionColor দিয়ে নির্বাচিত অংশের background color নির্ধারণ করে।
+   - selectionControls দিয়ে platform selection controls নির্ধারণ করে।
+
+📌 মনে রাখবে:
+SelectableText একটি StatefulWidget। এটি নিজেই selection state পরিচালনা করে।
+================================================================================
+*/
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION
 ================================================================================
 
 📌 উইজেটটির অবস্থান (Widget Hierarchy):
@@ -121,7 +153,8 @@ class SelectableTextPracticeApp extends StatelessWidget {
 */
 /*
 ================================================================================
-🇧🇩 3. SELECTABLETEXT – ALL PROPERTIES WITH DEFAULT VALUES
+
+🇧🇩 4. MAIN API REFERENCE – SELECTABLETEXT
 ================================================================================
 
 SelectableText(
@@ -162,10 +195,10 @@ SelectableText(
   // Values: ltr, rtl
   textDirection: null,
 
-  // 8. textScaleFactor (Deprecated)
+  // 8. textScaleFactor (Deprecated; use textScaler)
   // Type: double?
   // Default: null
-  // Prefer textScaler.
+  // Deprecated. Use textScaler instead.
   textScaleFactor: null,
 
   // 9. textScaler
@@ -183,10 +216,10 @@ SelectableText(
   // Default: false
   autofocus: false,
 
-  // 12. toolbarOptions (Deprecated)
+  // 12. toolbarOptions (Deprecated; use contextMenuBuilder)
   // Type: ToolbarOptions?
   // Default: null
-  // Prefer contextMenuBuilder.
+  // Deprecated. Use contextMenuBuilder instead.
   toolbarOptions: null,
 
   // 13. minLines
@@ -298,7 +331,8 @@ SelectableText(
 */
 /*
 ================================================================================
-🇧🇩 4. TEXTSTYLE – ALL MAIN PROPERTIES WITH DEFAULT VALUES
+
+🇧🇩 4.1 TEXTSTYLE – MAIN PROPERTIES
 ================================================================================
 
 TextStyle(
@@ -427,7 +461,40 @@ TextStyle(
 */
 /*
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+
+/*
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. SelectionArea
+   - এর child subtree-এর একাধিক Text selectable করে।
+   - প্রতিটি Text-কে আলাদাভাবে SelectableText দিয়ে wrap করার প্রয়োজন কমায়।
+
+2. SelectionContainer
+   - Selection interaction ও selection boundary নিয়ন্ত্রণ করে।
+   - SelectionArea-এর সঙ্গে কাজ করে।
+
+3. TextSpan ও InlineSpan
+   - SelectableText.rich()-এ styled inline text তৈরি করে।
+
+4. TextSelectionControls
+   - Platform অনুযায়ী selection handles ও toolbar controls নির্ধারণ করে।
+
+5. TextSelection
+   - Selected text-এর start ও end position ধারণ করে।
+
+6. SelectionChangedCallback
+   - Selection পরিবর্তিত হলে callback হিসেবে ব্যবহৃত হয়।
+
+7. TextScaler
+   - Text scaling নিয়ন্ত্রণ করে; deprecated textScaleFactor-এর পরিবর্তে ব্যবহার করতে হবে।
+
+8. EditableTextContextMenuBuilder
+   - contextMenuBuilder দিয়ে selection context menu কাস্টমাইজ করতে ব্যবহৃত হয়।
+================================================================================
+*/
+🇧🇩 6. EXTRA LEARNING
 ================================================================================
 
 📌 A. SelectableText.rich()
@@ -486,27 +553,45 @@ SelectableText(
   },
 );
 
-📌 G. Important Related Widgets:
-   - Text
-   - RichText
-   - TextSpan
-   - InlineSpan
-   - WidgetSpan
-   - SelectableText.rich()
-   - SelectionArea
-   - SelectionContainer
 
-📌 H. Practice Tasks:
-   1. Display a normal SelectableText.
-   2. Apply different TextAlign values.
-   3. Create a long paragraph and select a specific portion.
-   4. Change the selection background color.
-   5. Use SelectableText.rich() with multiple colors.
-   6. Disable interactive selection.
-   7. Create selectable Bangla and English mixed text.
-   8. Use SelectableText inside a Card.
-   9. Create a selectable report containing patient information.
-   10. Create a selectable product description with different styles.
+================================================================================
+*/
+/*
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
 
+- SelectableText
+- SelectableText.rich()
+- SelectionArea
+- SelectionContainer
+- SelectionListener
+- Text
+- RichText
+- TextSpan
+- InlineSpan
+- TextStyle
+- TextSelection
+- TextSelectionControls
+- TextScaler
+- DefaultTextStyle
+- EditableText
+================================================================================
+*/
+/*
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Display a normal SelectableText.
+2. Apply different TextAlign values.
+3. Create a long paragraph and select a specific portion.
+4. Change the selection background color.
+5. Use SelectableText.rich() with multiple colors.
+6. Disable interactive selection.
+7. Create selectable Bangla and English mixed text.
+8. Use SelectableText inside a Card.
+9. Use SelectionArea to make multiple Text widgets selectable.
+10. Create a selectable product description with different styles.
 ================================================================================
 */
