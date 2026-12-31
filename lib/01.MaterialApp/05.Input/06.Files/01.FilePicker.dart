@@ -34,14 +34,14 @@ class _FilePickerPracticePageState extends State<FilePickerPracticePage> {
     });
 
     try {
-      final files = await FilePicker.pickFiles(
+      final result = await FilePicker.platform.pickFiles(
         type: FileType.custom,
         allowedExtensions: ['pdf', 'jpg', 'jpeg', 'png'],
       );
 
       if (!mounted) return;
 
-      setState(() => _selectedFiles = files);
+      setState(() => _selectedFiles = result?.files ?? <PlatformFile>[]);
     } catch (error) {
       if (!mounted) return;
 
