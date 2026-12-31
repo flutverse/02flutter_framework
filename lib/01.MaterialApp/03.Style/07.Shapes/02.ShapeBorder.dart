@@ -14,7 +14,7 @@ class ShapeBorderPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ShapeBorder roundedShape = RoundedRectangleBorder(
-      side: const BorderSide(color: Colors.deepPurple, width: 3),
+      side: const BorderSide(color: Colors.teal, width: 3),
       borderRadius: BorderRadius.circular(24),
     );
 
@@ -32,7 +32,7 @@ class ShapeBorderPracticeApp extends StatelessWidget {
             children: [
               DecoratedBox(
                 decoration: ShapeDecoration(
-                  color: Colors.deepPurple.shade50,
+                  color: Colors.teal.shade50,
                   shape: roundedShape,
                 ),
                 child: const SizedBox(
