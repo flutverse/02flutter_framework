@@ -6,9 +6,7 @@ import 'package:flutter/material.dart';
 ================================================================================
 */
 
-void main() {
-  runApp(const ClipPathPracticeApp());
-}
+void main() => runApp(const ClipPathPracticeApp());
 
 class ClipPathPracticeApp extends StatelessWidget {
   const ClipPathPracticeApp({super.key});
@@ -18,12 +16,17 @@ class ClipPathPracticeApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
-        appBar: AppBar(title: const Text('ClipPath Widget Practice')),
+        appBar: AppBar(title: const Text('ClipPath Practice')),
         body: Center(
           child: ClipPath(
-            clipper: _TriangleClipper(),
+            clipper: const _TriangleClipper(),
             clipBehavior: Clip.antiAlias,
-            child: Container(width: 200, height: 200, color: Colors.deepPurple),
+            child: Image.network(
+              'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
+              width: 240,
+              height: 200,
+              fit: BoxFit.cover,
+            ),
           ),
         ),
       ),
@@ -32,128 +35,229 @@ class ClipPathPracticeApp extends StatelessWidget {
 }
 
 class _TriangleClipper extends CustomClipper<Path> {
+  const _TriangleClipper();
+
   @override
   Path getClip(Size size) {
-    final path = Path();
-    path.moveTo(size.width / 2, 0);
-    path.lineTo(size.width, size.height);
-    path.lineTo(0, size.height);
-    path.close();
-    return path;
+    return Path()
+      ..moveTo(size.width / 2, 0)
+      ..lineTo(size.width, size.height)
+      ..lineTo(0, size.height)
+      ..close();
   }
 
   @override
-  bool shouldReclip(covariant CustomClipper<Path> oldClipper) => false;
+  bool shouldReclip(covariant _TriangleClipper oldClipper) => false;
 }
 
 /*
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: ClipPath)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 ClipPath ]
+1. ClipPath একটি SingleChildRenderObjectWidget।
+2. clipper parameter-এ CustomClipper<Path> দেওয়া হয়েছে।
+3. getClip(Size size) child-এর dimensions অনুযায়ী triangle Path তৈরি করে।
+4. clipBehavior: Clip.antiAlias triangle edge smooth করে।
+5. Image.network child হিসেবে render হয় এবং BoxFit.cover দিয়ে bounds পূর্ণ করে।
+6. shouldReclip() false কারণ clipper-এর configuration পরিবর্তন হয় না।
+7. ClipPath-এর clipper null হলে rectangular clipping behavior পাওয়া যায়।
 
-📌 ClipPath-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+================================================================================
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – CLIPPATH
+================================================================================
 
-1. উদ্দেশ্য (Purpose):
-   - Child widget-কে arbitrary Path region-এ clip করা।
-   - CustomClipper<Path> দিয়ে custom shape define।
-   - Complex clipping (star, triangle, wave) সম্ভব।
+📌 ClipPath কী?
+   - Child widget-কে arbitrary Path-এর মধ্যে clip করে।
+   - এটি SingleChildRenderObjectWidget।
+   - Circle, triangle, wave, custom polygon বা complex shape clipping-এর জন্য ব্যবহার হয়।
 
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - child: Widget - যে widget clip হবে।
-   - clipper: CustomClipper<Path>? - path-based clipper (required for custom)।
-   - clipBehavior: Clip - clipping quality (none, hardEdge, antiAlias, antiAliasWithSaveLayer)।
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. clipper default null।
+   2. clipBehavior default Clip.antiAlias।
+   3. child optional।
+   4. clipper type CustomClipper<Path>।
+   5. clipper null হলে child bounds-এর rectangular clip ব্যবহার হয়।
+   6. ClipPath child-এর layout size পরিবর্তন করে না; শুধু paint clip করে।
+   7. CustomClipper.getClip(Size) child size অনুযায়ী Path তৈরি করে।
+   8. shouldReclip() clip geometry বদলেছে কি না জানায়।
+   9. Complex Path clipping বেশি expensive হতে পারে।
+   10. Clip.antiAliasWithSaveLayer extra offscreen layer তৈরি করতে পারে।
 
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - Path-based Clipping
-   - Custom Clipper Support
-   - Clip Behavior Control
-   - Complex Shapes
+📌 ClipPath বনাম ClipRect/ClipRRect/ClipOval:
+   - ClipRect: rectangular region।
+   - ClipRRect: rounded rectangle region।
+   - ClipOval: oval/circle region।
+   - ClipPath: arbitrary Path geometry।
 
-4. Child Relationship:
-   - ClipPath একটি SingleChildRenderObjectWidget।
-   - child property থাকে।
-
-5. State Management:
-   - ClipPath একটি StatelessWidget।
-   - Parent rebuild হলে clip পরিবর্তিত হতে পারে।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - clipper null হলে clip হয় না।
-   - Clip.antiAlias smooth edges দেয়।
-   - CustomClipper<Path> extends করে getClip override করতে হয়।
-   - shouldReclip decide করে reclip হবে কিনা।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Path-based clipping বোঝা।
+📌 শেখার লক্ষ্য:
    - CustomClipper<Path> implement করা।
-   - Complex shapes create করা।
-   - Clip behavior নির্বাচন।
-================================================================================
-*/
+   - Path দিয়ে custom clip geometry তৈরি করা।
+   - Clip behavior নির্বাচন করা।
+   - Complex clipping-এর performance impact বোঝা।
 
-/*
 ================================================================================
-🇧🇩 3. CLIPPATH – API / CONFIGURATION NOTES
+🇧🇩 4. MAIN API REFERENCE – CLIPPATH
 ================================================================================
 
-ClipPath:
-  // এই topic-এর মূল API ও configuration Section 1-এর ব্যবহারের সঙ্গে মিলিয়ে দেখুন।
-  // Clip-related widgets-এর ক্ষেত্রে:
-  // clipper: CustomClipper<T>?
-  // clipBehavior: Clip (Clip.none, Clip.hardEdge, Clip.antiAlias,
-  //              Clip.antiAliasWithSaveLayer)
-  // child: Widget (যেখানে constructor-এ child গ্রহণ করা হয়)
-  // প্রতিটি property-এর null/default behavior সংশ্লিষ্ট constructor অনুযায়ী যাচাই করুন。
-*/
+📌 Constructor:
 
-/*
+ClipPath({
+  Key? key,
+  CustomClipper<Path>? clipper,
+  Clip clipBehavior = Clip.antiAlias,
+  Widget? child,
+})
+
+1. key → Key?
+   - Widget identity নির্ধারণ করে।
+
+2. clipper → CustomClipper<Path>?
+   - Default null।
+   - Custom Path clipping geometry তৈরি করে।
+   - null হলে rectangular clipping behavior।
+
+3. clipBehavior → Clip
+   - Default Clip.antiAlias।
+   - Clip edge behavior নির্ধারণ করে।
+
+4. child → Widget?
+   - Clip হওয়া child subtree।
+
 ================================================================================
-🇧🇩 4. CLIPPING CONFIGURATION – MAIN VALUES
-================================================================================
-
-// Clip:
-  // Clip.none
-  // Clip.hardEdge
-  // Clip.antiAlias
-  // Clip.antiAliasWithSaveLayer
-
-// CustomClipper<T> (যেখানে প্রযোজ্য):
-  // getClip(Size size): clipping geometry তৈরি করে
-  // shouldReclip(covariant oldClipper): পুরোনো clipper-এর সঙ্গে তুলনা করে
-*/
-
-/*
-================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 CLIPPATH – IMPORTANT PROPERTIES
 ================================================================================
 
-📌 A. Basic ClipPath
-   - Section 1-এর example রান করে clipping boundary পর্যবেক্ষণ করুন।
+1. clipper → CustomClipper<Path>?
+   - Custom clip Path তৈরি করে।
 
-📌 B. Clip behavior comparison
-   - Clip.none, Clip.hardEdge এবং Clip.antiAlias তুলনা করুন।
-   - জটিল painting থাকলে Clip.antiAliasWithSaveLayer-এর প্রভাব দেখুন।
+2. clipBehavior → Clip
+   - Clip.none, hardEdge, antiAlias বা antiAliasWithSaveLayer।
 
-📌 C. Custom geometry
-   - CustomClipper<Path> দিয়ে circle, rounded shape অথবা custom path তৈরি করুন।
-   - Widget-এর size বদলালে clip geometry ঠিক থাকে কি না যাচাই করুন।
+3. child → Widget?
+   - Child subtree।
 
-📌 D. Performance
-   - অপ্রয়োজনীয় clipping এড়িয়ে চলুন।
-   - বড় subtree-তে saveLayer-এর সম্ভাব্য performance cost বিবেচনা করুন।
+================================================================================
+🇧🇩 4.2 CUSTOMCLIPPER<PATH> – RELATED API
+================================================================================
 
-📌 G. Important Related APIs:
-   - Clip, CustomClipper, ClipPath, ClipRect, ClipRRect, ClipOval, Path, Canvas
+📌 CustomClipper<Path> abstract class:
 
-📌 H. Practice Tasks:
-   1. চার ধরনের Clip behavior পরীক্ষা করুন।
-   2. Child-এর আকার parent-এর বাইরে নিয়ে clipping পর্যবেক্ষণ করুন।
-   3. CustomClipper দিয়ে বৃত্তাকার clip তৈরি করুন।
-   4. Responsive size-এ clipping geometry ঠিক রাখুন।
-   5. ClipRect ও ClipRRect-এর পার্থক্য লিখুন।
-   6. Anti-aliasing-এর visual difference তুলনা করুন।
-   7. Card/avatar design-এ clipping ব্যবহার করুন।
+1. getClip(Size size) → Path
+   - Child size অনুযায়ী clipping Path তৈরি করে।
+
+2. shouldReclip(covariant CustomClipper<Path> oldClipper) → bool
+   - নতুন clipper-এর configuration পুরোনো clipper থেকে আলাদা কি না জানায়।
+
+3. getApproximateClipRect(Size size) → Rect
+   - Semantics/accessibility-এর জন্য approximate clip bounds সরবরাহ করে।
+
+📌 CustomClipper<Path> নিজে Widget নয়; ClipPath.clipper parameter-এ ব্যবহার হয়।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Path
+   - Arbitrary 2D geometry তৈরি করে।
+
+2. CustomClipper<T>
+   - Custom clipping geometry তৈরি করার base class।
+
+3. ClipRect
+   - Rectangular clipping।
+
+4. ClipRRect
+   - Rounded rectangle clipping।
+
+5. ClipOval
+   - Oval/circle clipping।
+
+6. Clip
+   - Clipping behavior enum।
+
+7. RenderClipPath
+   - ClipPath-এর RenderObject implementation।
+
+8. CustomPaint
+   - Canvas drawing করে।
+
+9. PathFillType
+   - Path interior fill rule।
+
+10. Canvas.clipPath()
+    - Canvas-level clipping operation।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Triangle clipper
+
+class TriangleClipper extends CustomClipper<Path> {
+  @override
+  Path getClip(Size size) {
+    return Path()
+      ..moveTo(size.width / 2, 0)
+      ..lineTo(size.width, size.height)
+      ..lineTo(0, size.height)
+      ..close();
+  }
+
+  @override
+  bool shouldReclip(covariant TriangleClipper oldClipper) => false;
+}
+
+📌 B. Circle path clip
+
+ClipPath(
+  clipper: CirclePathClipper(),
+  child: const SizedBox(width: 160, height: 160),
+);
+
+📌 C. Wave clip
+   - quadraticBezierTo()/cubicTo() দিয়ে wave-shaped path তৈরি করো।
+
+📌 D. Animated clipper
+   - Clip geometry animation value-এর উপর নির্ভর করলে shouldReclip() true ফেরত দাও।
+   - High-frequency animation-এ AnimatedBuilder/CustomPainter alternatives compare করো।
+
+📌 E. Clip performance
+   - Simple circle/rounded rectangle-এর জন্য specialized ClipOval/ClipRRect ব্যবহার করো।
+   - Arbitrary path প্রয়োজন হলেই ClipPath বেছে নাও।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- ClipPath
+- RenderClipPath
+- CustomClipper<Path>
+- Path
+- PathFillType
+- Clip
+- ClipRect
+- ClipRRect
+- ClipOval
+- CustomPaint
+- CustomPainter
+- Canvas
+- Size
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the triangle image clipping example.
+2. Create a circle path and clip a square image.
+3. Create a wave-shaped clip using cubicTo().
+4. Create a polygon clip with multiple points.
+5. Change clipBehavior and compare edges.
+6. Implement shouldReclip() for a configurable clipper.
+7. Animate the clip path using an animation value.
+8. Compare ClipPath with ClipOval and ClipRRect.
+9. Profile a complex clip path.
+10. Build a custom banner/card with a wave or diagonal clip.
+
+================================================================================
 */
