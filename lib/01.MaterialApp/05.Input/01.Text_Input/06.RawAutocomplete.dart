@@ -122,11 +122,11 @@ class RawAutocompletePracticePage extends StatelessWidget {
 
 📌 Important behavior:
    1. optionsBuilder required।
-   2. optionsViewBuilder required।
-   3. fieldViewBuilder optional; null হলে external field/key/focus/controller setup করতে হয়।
+   2. optionsViewBuilder optional; না দিলে default options view ব্যবহৃত হয়।
+   3. fieldViewBuilder optional; না দিলে default TextField builder ব্যবহৃত হয়।
    4. optionsBuilder current TextEditingValue পায়।
    5. displayStringForOption selected option-এর field text নির্ধারণ করে।
-   6. textEditingController ও focusNode একসঙ্গে দিতে হয়।
+   6. textEditingController ও focusNode independently optional; না দিলে internal instance ব্যবহৃত হয়।
    7. initialValue ও textEditingController একসঙ্গে non-null দেওয়া যাবে না।
    8. Field submit callback onFieldSubmitted() দিয়ে trigger করতে হয়।
    9. optionsViewBuilder নিজে overlay layout/constraints manage করে।
@@ -146,7 +146,7 @@ class RawAutocompletePracticePage extends StatelessWidget {
 
 RawAutocomplete<T extends Object>({
   Key? key,
-  required AutocompleteOptionsViewBuilder<T> optionsViewBuilder,
+  AutocompleteOptionsViewBuilder<T>? optionsViewBuilder,
   required AutocompleteOptionsBuilder<T> optionsBuilder,
   OptionsViewOpenDirection optionsViewOpenDirection =
       OptionsViewOpenDirection.down,
