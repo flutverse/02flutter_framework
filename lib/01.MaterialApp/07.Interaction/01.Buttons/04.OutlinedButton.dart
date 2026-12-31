@@ -11,11 +11,11 @@ class RootApp extends StatelessWidget {
     home: Scaffold(
       appBar: AppBar(
         title: const Text('04.OutlinedButton Practice'),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: Colors.teal,
         foregroundColor: Colors.white,
       ),
       body: Center(
-        child: OutlinedButton(onPressed: () {}, child: const Text('Outlined')),
+        child: OutlinedButton(onPressed: () => debugPrint('Button pressed'), child: const Text('Outlined')),
       ),
     ),
   );
