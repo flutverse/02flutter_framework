@@ -23,7 +23,7 @@ class SliverFundamentalsApp extends StatelessWidget {
               pinned: true,
               expandedHeight: 160,
               flexibleSpace: FlexibleSpaceBar(
-                background: ColoredBox(color: Colors.deepPurple),
+                background: ColoredBox(color: Colors.teal),
               ),
             ),
             SliverList(
