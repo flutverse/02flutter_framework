@@ -11,10 +11,10 @@ class RootApp extends StatelessWidget {
     home: Scaffold(
       appBar: AppBar(
         title: const Text('09.CloseButton Practice'),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: Colors.teal,
         foregroundColor: Colors.white,
       ),
-      body: Center(child: CloseButton(onPressed: () {})),
+      body: Center(child: CloseButton(onPressed: () => debugPrint('Button pressed'))),
     ),
   );
 }
