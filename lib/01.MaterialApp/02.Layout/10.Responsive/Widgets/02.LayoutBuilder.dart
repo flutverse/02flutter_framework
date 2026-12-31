@@ -1,277 +1,386 @@
-// File: 02.LayoutBuilder.dart
 import 'package:flutter/material.dart';
 
-// ============================================================================
-// Section 1: COMPLETE RUNNABLE EXAMPLE
-// ============================================================================
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const LayoutBuilderPracticeApp());
+
+class LayoutBuilderPracticeApp extends StatelessWidget {
+  const LayoutBuilderPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-        debugShowCheckedModeBanner: false,
-        home: Scaffold(
-          appBar: AppBar(
-            title: const Text('02.LayoutBuilder Practice'),
-            backgroundColor: Colors.deepPurple,
-            foregroundColor: Colors.white,
-          ),
-          body: Center(
-            child: LayoutBuilder(
-              builder: (context, constraints) =>
-                  Text("maxWidth: ${constraints.maxWidth.toStringAsFixed(0)}"),
-            ),
-          ),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('LayoutBuilder Practice')),
+        body: LayoutBuilder(
+          builder: (context, constraints) {
+            final columns = constraints.maxWidth >= 900
+                ? 4
+                : constraints.maxWidth >= 600
+                    ? 3
+                    : 2;
+
+            return GridView.builder(
+              padding: const EdgeInsets.all(12),
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: columns,
+                mainAxisSpacing: 8,
+                crossAxisSpacing: 8,
+              ),
+              itemCount: 30,
+              itemBuilder: (context, index) {
+                return Card(
+                  color: Colors.deepPurple.shade100,
+                  child: Center(
+                    child: Text('Item $index'),
+                  ),
+                );
+              },
+            );
+          },
         ),
-      );
+      ),
+    );
+  }
 }
 
 /*
 ================================================================================
-Section 2: লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: LayoutBuilder)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 LayoutBuilder ]
-
-📌 LayoutBuilder-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Parent constraints অনুযায়ী responsive child তৈরি করা।
-   - BoxConstraints companion class ব্যবহার করে sizing info পাওয়া যায়।
-
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - builder: (context, constraints) → Widget
-   - constraints: BoxConstraints (minWidth, maxWidth, minHeight, maxHeight)
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - Parent-এর constraints পরিবর্তন হলে rebuild হয়।
-   - MediaQuery থেকে আলাদা — parent layout constraints পড়ে।
-
-4. Child Relationship:
-   - LayoutBuilder একটি single-child widget (builder pattern)।
-
-5. State Management:
-   - নিজে state রাখে না।
-
-6. গুরুত্বপূর্ণ বিষয় (Important):
-   - ⚠️ builder-এর ভেতরে constraints ব্যবহার করে responsive breakpoint করুন।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - LayoutBuilder builder pattern বুঝতে পারা।
-   - BoxConstraints companion জানা।
-================================================================================
-*/
-
-/*
-================================================================================
-Section 3: LayoutBuilder – ALL PROPERTIES WITH DEFAULT VALUES
-================================================================================
-
-LayoutBuilder constructor:
-
-  LayoutBuilder({
-    Key? key,
-    required LayoutWidgetBuilder builder,
-  })
-
-📋 Properties:
-  key     → Key? (default: null)
-  builder → LayoutWidgetBuilder (required) // (context, constraints) => Widget
-
-📋 ব্যবহার (Usage):
-  LayoutBuilder(
-    builder: (context, constraints) =>
-      Text("maxWidth: ${constraints.maxWidth}"),
-  )
-
-Default: builder required।
-================================================================================
-*/
-
-/*
-================================================================================
-Section 4: BoxConstraints (companion) – ALL MAIN PROPERTIES WITH DEFAULT VALUES
-================================================================================
-
-class BoxConstraints {
-  final double minWidth;
-  final double maxWidth;
-  final double minHeight;
-  final double maxHeight;
-}
-
-📋 Properties / Methods:
-  constraints.minWidth / maxWidth / minHeight / maxHeight
-  constraints.biggest     // Size(maxWidth, maxHeight)
-  constraints.smallest    // Size(minWidth, minHeight)
-  constraints.hasBoundedWidth / hasBoundedHeight
-  constraints.isTight     // minWidth==maxWidth && minHeight==maxHeight
-  constraints.constrain(Size) // clamp size
-  constraints.copyWith(...)
-
-📋 ব্যবহার (Usage):
-  if (constraints.maxWidth > 600) { /* tablet */ } else { /* phone */ }
-
-⚠️ unbounded constraints (maxWidth = double.infinity) handle করুন।
-================================================================================
-*/
-
-/*
-================================================================================
-Section 5: EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-
-A. Responsive breakpoint:
-   LayoutBuilder(
-     builder: (context, c) {
-       if (c.maxWidth > 800) return DesktopLayout();
-       if (c.maxWidth > 600) return TabletLayout();
-       return MobileLayout();
-     },
-   )
-
-B. ⚠️ constraints.biggest ব্যবহার করে available size জানুন।
-
-📌 Related:
-   - LayoutBuilder, BoxConstraints, MediaQuery
-
-📌 Practice Tasks:
-   1. Breakpoint অনুযায়ী layout বদলান।
-   2. constraints প্রিন্ট করুন।
-   3. Nested LayoutBuilder ব্যবহার করুন।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: LayoutBuilder)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 LayoutBuilder ]
-
-📌 LayoutBuilder-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - LayoutBuilder কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `builder`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `maxWidth`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `constraints`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Relationship`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Management`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `constructor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Properties`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - LayoutBuilder-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. LayoutBuilder parent থেকে BoxConstraints গ্রহণ করে।
+2. constraints.maxWidth দিয়ে available local width পাওয়া যায়।
+3. Width 900 বা বেশি হলে চারটি column, 600 বা বেশি হলে তিনটি, অন্যথায় দুইটি column।
+4. GridView.builder selected column count ব্যবহার করে grid তৈরি করে।
+5. Parent constraints বদলালে LayoutBuilder আবার builder callback চালায়।
+6. এখানে MediaQuery screen width নয়, LayoutBuilder-এর local width ব্যবহার করা হয়েছে।
 
 ================================================================================
-🇧🇩 3. LAYOUTBUILDER – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – LAYOUTBUILDER
 ================================================================================
 
-LayoutBuilder:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. builder: এই ফাইলে ব্যবহৃত named argument
-  // 6. maxWidth: এই ফাইলে ব্যবহৃত named argument
-  // 7. Widget: এই ফাইলে ব্যবহৃত named argument
-  // 8. constraints: এই ফাইলে ব্যবহৃত named argument
-  // 9. Relationship: এই ফাইলে ব্যবহৃত named argument
-  // 10. Management: এই ফাইলে ব্যবহৃত named argument
-  // 11. constructor: এই ফাইলে ব্যবহৃত named argument
-  // 12. Properties: এই ফাইলে ব্যবহৃত named argument
-  // 13. default: এই ফাইলে ব্যবহৃত named argument
-  // 14. Default: এই ফাইলে ব্যবহৃত named argument
+📌 LayoutBuilder-এর কাজ:
+   - Parent widget থেকে পাওয়া BoxConstraints অনুযায়ী child widget build করে।
+   - Local available width/height-এর ভিত্তিতে responsive layout তৈরি করতে সাহায্য করে।
+   - একই widget different parent sizes-এ ভিন্ন layout দিতে পারে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Widget type:
+   - LayoutBuilder একটি layout-aware builder widget।
+   - এটি LayoutWidgetBuilder callback গ্রহণ করে।
+   - Callback-এর দ্বিতীয় argument হলো BoxConstraints।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – BOXCONSTRAINTS
-================================================================================
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. builder required।
+   2. constraints parent-এর দেওয়া; screen-এর full size নয়।
+   3. maxWidth/maxHeight unbounded হলে double.infinity হতে পারে।
+   4. Parent constraints পরিবর্তিত হলে builder আবার run হয়।
+   5. একই constraints থাকলে প্রতিটি frame-এ builder run হবে—এমন নয়।
+   6. MediaQuery.sizeOf(context) view size দেয়; LayoutBuilder local constraints দেয়।
+   7. Local width অনুযায়ী responsive grid/row/column নির্বাচন করতে উপযোগী।
+   8. Unbounded constraints handle করতে হবে।
 
-BoxConstraints:
-  // এই ফাইলে শনাক্ত companion/configuration type: BoxConstraints
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 LayoutBuilder বনাম MediaQuery:
+   - MediaQuery: Flutter view/window-এর size ও system metrics।
+   - LayoutBuilder: বর্তমান parent যে space দিতে পারে সেই constraints।
+   - Reusable component-এর local responsive behavior-এর জন্য LayoutBuilder বেশি উপযোগী।
+
+📌 শেখার লক্ষ্য:
+   - BoxConstraints বুঝতে পারা।
+   - Local width অনুযায়ী layout পরিবর্তন করা।
+   - Bounded/unbounded constraints handle করা।
+   - MediaQuery ও LayoutBuilder-এর পার্থক্য বোঝা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – LAYOUTBUILDER
 ================================================================================
 
-📌 A. Basic use
-   - `LayoutBuilder`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+LayoutBuilder({
+  Key? key,
+  required LayoutWidgetBuilder builder,
+})
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, builder` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+📌 Constructor Parameters:
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. key → Key?
+   - Default null।
+   - Widget identity নির্ধারণ করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. builder → LayoutWidgetBuilder
+   - Required।
+   - Parent constraints অনুযায়ী child Widget তৈরি করে।
 
-📌 G. Important Related Widgets / APIs:
-   - LayoutBuilder, BoxConstraints, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+📌 LayoutWidgetBuilder typedef:
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে LayoutBuilder-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+Widget Function(
+  BuildContext context,
+  BoxConstraints constraints,
+)
+
+1. context
+   - Current BuildContext।
+
+2. constraints
+   - Parent-এর দেওয়া BoxConstraints।
+   - minWidth, maxWidth, minHeight ও maxHeight সরবরাহ করে।
+
+================================================================================
+🇧🇩 4.1 BOXCONSTRAINTS – CONSTRUCTOR
+================================================================================
+
+const BoxConstraints({
+  double minWidth = 0.0,
+  double maxWidth = double.infinity,
+  double minHeight = 0.0,
+  double maxHeight = double.infinity,
+})
+
+📌 Constructor Parameters:
+
+1. minWidth → double
+   - Default 0.0।
+   - Minimum permitted width।
+
+2. maxWidth → double
+   - Default double.infinity।
+   - Maximum permitted width।
+
+3. minHeight → double
+   - Default 0.0।
+   - Minimum permitted height।
+
+4. maxHeight → double
+   - Default double.infinity।
+   - Maximum permitted height।
+
+================================================================================
+🇧🇩 4.2 BOXCONSTRAINTS – IMPORTANT PROPERTIES
+================================================================================
+
+1. minWidth → double
+   - Minimum width।
+
+2. maxWidth → double
+   - Maximum width।
+
+3. minHeight → double
+   - Minimum height।
+
+4. maxHeight → double
+   - Maximum height।
+
+5. biggest → Size
+   - Maximum permitted size।
+
+6. smallest → Size
+   - Minimum permitted size।
+
+7. hasBoundedWidth → bool
+   - maxWidth finite কি না।
+
+8. hasBoundedHeight → bool
+   - maxHeight finite কি না।
+
+9. hasInfiniteWidth → bool
+   - maxWidth infinite কি না।
+
+10. hasInfiniteHeight → bool
+    - maxHeight infinite কি না।
+
+11. hasTightWidth → bool
+    - minWidth == maxWidth কি না।
+
+12. hasTightHeight → bool
+    - minHeight == maxHeight কি না।
+
+13. isTight → bool
+    - Width ও height—দুটিই tight কি না।
+
+14. isNormalized → bool
+    - min values max values-এর চেয়ে বড় নয় কি না।
+
+15. flipped → BoxConstraints
+    - Width ও height constraints swap করে।
+
+================================================================================
+🇧🇩 4.3 BOXCONSTRAINTS – IMPORTANT METHODS AND FACTORY CONSTRUCTORS
+================================================================================
+
+📌 Methods:
+
+1. constrain(Size size) → Size
+   - Size-কে constraints-এর মধ্যে clamp করে।
+
+2. constrainWidth([double width = double.infinity]) → double
+   - Width constrain করে।
+
+3. constrainHeight([double height = double.infinity]) → double
+   - Height constrain করে।
+
+4. constrainDimensions(double width, double height) → Size
+   - Width ও height constrain করে।
+
+5. loosen() → BoxConstraints
+   - Minimum width/height zero করে।
+
+6. tighten({double? width, double? height}) → BoxConstraints
+   - নির্দিষ্ট dimension tight করে।
+
+7. deflate(EdgeInsets edges) → BoxConstraints
+   - Padding/edge amount বাদ দিয়ে constraints কমায়।
+
+8. enforce(BoxConstraints constraints) → BoxConstraints
+   - অন্য constraints-এর মধ্যে current constraints enforce করে।
+
+9. copyWith({double? minWidth, double? maxWidth, double? minHeight, double? maxHeight})
+   - Selected constraints পরিবর্তন করে copy তৈরি করে।
+
+10. normalize() → BoxConstraints
+    - Invalid min/max relationship normalize করে।
+
+📌 Factory constructors:
+
+1. BoxConstraints.tight(Size size)
+   - Exact width ও height নির্ধারণ করে।
+
+2. BoxConstraints.tightFor({double? width, double? height})
+   - নির্দিষ্ট dimensions tight করে; অন্য dimension unconstrained থাকে।
+
+3. BoxConstraints.tightForFinite({double width = double.infinity, double height = double.infinity})
+   - Finite dimension থাকলে tight করে।
+
+4. BoxConstraints.loose(Size size)
+   - Zero minimum এবং নির্দিষ্ট maximum size দেয়।
+
+5. BoxConstraints.expand({double? width, double? height})
+   - Available space expand করার constraints তৈরি করে।
+
+6. BoxConstraints()
+   - Default unbounded maximum constraints তৈরি করে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. MediaQuery
+   - View/window size ও system metrics দেয়।
+
+2. BoxConstraints
+   - Parent-child layout constraints represent করে।
+
+3. ConstrainedBox
+   - Child-এর constraints limit করে।
+
+4. SizedBox
+   - Fixed width/height constraints দেয়।
+
+5. FractionallySizedBox
+   - Parent constraints-এর fraction অনুযায়ী size নেয়।
+
+6. LayoutBuilder
+   - Parent constraints অনুযায়ী responsive child build করে।
+
+7. SliverLayoutBuilder
+   - Sliver constraints অনুযায়ী sliver child build করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Three responsive breakpoints
+
+LayoutBuilder(
+  builder: (context, constraints) {
+    if (constraints.maxWidth >= 1000) {
+      return const DesktopLayout();
+    } else if (constraints.maxWidth >= 600) {
+      return const TabletLayout();
+    } else {
+      return const MobileLayout();
+    }
+  },
+);
+
+📌 B. Check bounded width
+
+LayoutBuilder(
+  builder: (context, constraints) {
+    if (!constraints.hasBoundedWidth) {
+      return const Text('Width is unbounded');
+    }
+
+    return Text('Available width: ${constraints.maxWidth}');
+  },
+);
+
+📌 C. Use constraints.biggest
+
+LayoutBuilder(
+  builder: (context, constraints) {
+    final availableSize = constraints.biggest;
+    return SizedBox(
+      width: availableSize.width,
+      height: availableSize.height,
+      child: const ColoredBox(color: Colors.teal),
+    );
+  },
+);
+
+📌 D. Compare with MediaQuery
+   - একই widget Scaffold body ও narrow Card-এর মধ্যে রাখো।
+   - MediaQuery.sizeOf(context) এবং constraints.maxWidth compare করো।
+   - Local parent constraints যে screen width থেকে আলাদা হতে পারে তা observe করো।
+
+📌 E. Responsive row/column
+
+LayoutBuilder(
+  builder: (context, constraints) {
+    final isWide = constraints.maxWidth >= 700;
+
+    return Flex(
+      direction: isWide ? Axis.horizontal : Axis.vertical,
+      children: const [
+        Expanded(child: Placeholder()),
+        Expanded(child: Placeholder()),
+      ],
+    );
+  },
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- LayoutBuilder
+- LayoutWidgetBuilder
+- BoxConstraints
+- MediaQuery
+- ConstrainedBox
+- SizedBox
+- FractionallySizedBox
+- Flex
+- Expanded
+- SliverLayoutBuilder
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Print constraints.maxWidth and maxHeight.
+2. Create mobile, tablet and desktop breakpoints.
+3. Change the parent width and observe the builder output.
+4. Compare MediaQuery.sizeOf(context) with constraints.maxWidth.
+5. Handle maxWidth == double.infinity.
+6. Use constraints.biggest to size a child.
+7. Create a responsive GridView with 2, 3 and 4 columns.
+8. Create a responsive Row/Column layout.
+9. Test LayoutBuilder inside a Card and inside Scaffold body.
+10. Compare LayoutBuilder with SliverLayoutBuilder.
 
 ================================================================================
 */
