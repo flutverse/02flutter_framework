@@ -14,7 +14,7 @@ class OutlinedBorderPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final OutlinedBorder baseBorder = RoundedRectangleBorder(
-      side: const BorderSide(color: Colors.deepPurple, width: 2),
+      side: const BorderSide(color: Colors.teal, width: 2),
       borderRadius: BorderRadius.circular(20),
     );
 
@@ -32,7 +32,7 @@ class OutlinedBorderPracticeApp extends StatelessWidget {
             children: [
               DecoratedBox(
                 decoration: ShapeDecoration(
-                  color: Colors.deepPurple.shade50,
+                  color: Colors.teal.shade50,
                   shape: baseBorder,
                 ),
                 child: const SizedBox(
