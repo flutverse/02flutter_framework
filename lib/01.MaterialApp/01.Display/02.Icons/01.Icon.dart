@@ -23,7 +23,7 @@ class IconPracticeApp extends StatelessWidget {
           child: Icon(
             Icons.home,
             size: 80,
-            color: Colors.blue,
+            color: Colors.teal,
             semanticLabel: 'Home Icon',
             textDirection: TextDirection.ltr,
             shadows: [
