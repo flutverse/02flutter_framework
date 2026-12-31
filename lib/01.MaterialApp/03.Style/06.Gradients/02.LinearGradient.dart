@@ -24,9 +24,9 @@ class LinearGradientPracticeApp extends StatelessWidget {
             decoration: const BoxDecoration(
               gradient: LinearGradient(
                 colors: [
-                  Colors.deepPurple,
-                  Colors.purple,
-                  Colors.orange,
+                  Colors.teal,
+                  Colors.teal,
+                  Colors.teal,
                 ],
                 stops: [0.0, 0.55, 1.0],
                 begin: Alignment.topLeft,
@@ -243,7 +243,7 @@ const LinearGradient({
 📌 A. Vertical gradient
 
 const LinearGradient(
-  colors: [Colors.red, Colors.yellow, Colors.green],
+  colors: [Colors.teal, Colors.yellow, Colors.teal],
   begin: Alignment.topCenter,
   end: Alignment.bottomCenter,
 );
@@ -251,7 +251,7 @@ const LinearGradient(
 📌 B. Horizontal gradient
 
 const LinearGradient(
-  colors: [Colors.teal, Colors.deepPurple],
+  colors: [Colors.teal, Colors.teal],
   begin: Alignment.centerLeft,
   end: Alignment.centerRight,
 );
@@ -259,14 +259,14 @@ const LinearGradient(
 📌 C. Custom stops
 
 const LinearGradient(
-  colors: [Colors.red, Colors.yellow, Colors.green],
+  colors: [Colors.teal, Colors.yellow, Colors.teal],
   stops: [0.0, 0.25, 1.0],
 );
 
 📌 D. Repeated gradient
 
 const LinearGradient(
-  colors: [Colors.teal, Colors.deepPurple],
+  colors: [Colors.teal, Colors.teal],
   begin: Alignment.centerLeft,
   end: Alignment.centerRight,
   tileMode: TileMode.repeated,
@@ -275,21 +275,21 @@ const LinearGradient(
 📌 E. Mirror gradient
 
 const LinearGradient(
-  colors: [Colors.teal, Colors.deepPurple],
+  colors: [Colors.teal, Colors.teal],
   tileMode: TileMode.mirror,
 );
 
 📌 F. Rotated gradient
 
 const LinearGradient(
-  colors: [Colors.teal, Colors.deepPurple],
+  colors: [Colors.teal, Colors.teal],
   transform: GradientRotation(0.785398),
 );
 
 📌 G. Directional alignment
 
 const LinearGradient(
-  colors: [Colors.teal, Colors.deepPurple],
+  colors: [Colors.teal, Colors.teal],
   begin: AlignmentDirectional.centerStart,
   end: AlignmentDirectional.centerEnd,
 );
