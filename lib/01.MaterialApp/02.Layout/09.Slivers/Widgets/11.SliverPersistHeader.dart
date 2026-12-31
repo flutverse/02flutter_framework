@@ -25,7 +25,7 @@ class SliverPersistentHeaderPracticeApp extends StatelessWidget {
             SliverPersistentHeader(
               delegate: _SectionHeaderDelegate(
                 title: 'Persistent section header',
-                color: Colors.deepPurple,
+                color: Colors.teal,
               ),
               pinned: true,
             ),
@@ -66,7 +66,7 @@ class _SectionHeaderDelegate extends SliverPersistentHeaderDelegate {
     double shrinkOffset,
     bool overlapsContent,
   ) {
-    final progress = (shrinkOffset / (maxExtent - minExtent)).clamp(0.0, 1.0);
+    final progress = (shrinkOffset / (maxExtent - minExtent)).clamp(0.0, 1.0).toDouble();
 
     return Material(
       color: Color.lerp(color, Colors.black, progress),
@@ -339,7 +339,7 @@ SliverPersistentHeader(
   floating: true,
   delegate: _SectionHeaderDelegate(
     title: 'Floating header',
-    color: Colors.deepPurple,
+    color: Colors.teal,
   ),
 );
 
