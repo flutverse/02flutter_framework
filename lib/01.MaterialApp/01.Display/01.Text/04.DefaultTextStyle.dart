@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 ================================================================================
 🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-
 */
+
 void main() {
   runApp(const DefaultTextStylePracticeApp());
 }
@@ -29,11 +29,11 @@ class DefaultTextStylePracticeApp extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text('First Text'), // Inherits default style
-                const Text('Second Text'), // Inherits default style
+                const Text('First Text'),
+                const Text('Second Text'),
                 const Text(
                   'Custom Text',
-                  style: TextStyle(color: Colors.red), // Overrides color
+                  style: TextStyle(color: Colors.red),
                 ),
               ],
             ),
@@ -46,241 +46,204 @@ class DefaultTextStylePracticeApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: DefaultTextStyle)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
+1. MaterialApp অ্যাপের root application widget হিসেবে কাজ করছে।
+2. Scaffold অ্যাপের সাধারণ Material page structure তৈরি করছে।
+3. DefaultTextStyle-এর style property-তে একটি default TextStyle দেওয়া হয়েছে।
+4. DefaultTextStyle-এর child হিসেবে Column দেওয়া হয়েছে।
+5. Column-এর প্রথম ও দ্বিতীয় Text নিজস্ব style না দেওয়ায় inherited style গ্রহণ
+   করছে।
+6. তৃতীয় Text নিজস্ব color নির্ধারণ করেছে। Text-এর নিজস্ব style inherited
+   DefaultTextStyle-এর সংশ্লিষ্ট style value-কে override করে।
+
+================================================================================
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION
+================================================================================
+
+📌 Widget Hierarchy:
    MaterialApp ➔ Scaffold ➔ Center ➔ DefaultTextStyle ➔ Column ➔ Text
 
-📌 DefaultTextStyle-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+📌 DefaultTextStyle-এর উদ্দেশ্য:
+   - Descendant Text widgets-এর জন্য default text style সরবরাহ করা।
+   - একাধিক Text widget-এ একই style বারবার লেখার প্রয়োজন কমানো।
+   - Descendant Text-এর নিজস্ব style থাকলে সেই style default style-এর সঙ্গে
+     merge হয়; নির্দিষ্ট property-তে child-এর দেওয়া value অগ্রাধিকার পায়।
+   - Text widget ছাড়াও কিছু widget তাদের text rendering-এর জন্য inherited
+     DefaultTextStyle ব্যবহার করতে পারে।
 
-1. উদ্দেশ্য (Purpose):
-   - Child Text Widgets-এর জন্য Default TextStyle নির্ধারণ করা।
-   - একাধিক Text Widget-এ একই Style প্রয়োগ করা।
-   - প্রতিটি Text Widget-এ আলাদাভাবে Style লেখার প্রয়োজন কমানো।
-   - Child Text-এর নিজস্ব Style থাকলে সেটি Default Style Override করতে পারে।
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. DefaultTextStyle একটি InheritedTheme; এটি descendant widget-এ style
+      সরবরাহ করে।
+   2. এটি একটি single-child widget; child হিসেবে একটি Widget নেয়।
+   3. style এবং child required parameter।
+   4. DefaultTextStyle.merge() নিকটবর্তী DefaultTextStyle-এর সঙ্গে নতুন style
+      merge করার সুবিধা দেয়।
+   5. DefaultTextStyle.of(context) নিকটতম DefaultTextStyle পড়তে ব্যবহার হয়।
+   6. DefaultTextStyle.fallback() হলো fallback instance; এটি সাধারণত নিজে
+      widget tree-তে বসানোর জন্য নয়।
 
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - style (required): ডিফল্ট টেক্সট স্টাইল।
-   - child (required): ডেসেনডেন্ট ウィজেট।
-   - textAlign: বংশধর Text গুলির alignment।
-   - softWrap: টেক্সট র্যাপিং আচরণ।
-   - overflow: ওভারফ্লো হ্যান্ডলিং।
-   - maxLines: সর্বোচ্চ লাইন সংখ্যা।
+📌 Text Style Inheritance:
+   - Text widget-এর style null হলে DefaultTextStyle-এর style ব্যবহার করে।
+   - Text widget-এর style দেওয়া থাকলে তা inherited style-এর সঙ্গে merge হয়।
+   - TextStyle-এর inherit property false হলে inherited style merge করা হয় না।
 
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - Default Text Styling
-   - Style Inheritance
-   - Text Style Merging
-   - Custom Text Style Override
-   - Descendant Text Styling
-
-4. Child Relationship:
-   - DefaultTextStyle একটি Single-child Widget।
-   - এর child Property-তে একটি Widget গ্রহণ করে।
-   - সেই Child-এর Descendant Text Widgets Default Style পেতে পারে।
-
-5. Widget Type and Updates:
-   - DefaultTextStyle হলো InheritedTheme (InheritedWidget-এর একটি ধরন)।
-   - এটি descendant Text Widgets-এ default style সরবরাহ করে।
-   - Style পরিবর্তিত হলে depend করা descendant Widgets-কে rebuild-এর জন্য notify করে।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - style Property Required।
-   - child Property Required।
-   - Text Widget-এর নিজস্ব Style Default Style Override করতে পারে।
-   - DefaultTextStyle.merge() দিয়ে বিদ্যমান Default Style-এর সঙ্গে নতুন Style Merge করা যায়।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Default TextStyle প্রয়োগ করা।
-   - Text Style Inheritance বোঝা।
-   - Custom Style Override করা।
+📌 শেখার লক্ষ্য:
+   - DefaultTextStyle দিয়ে একাধিক Text widget style করা।
+   - inherited style এবং custom style override বোঝা।
    - DefaultTextStyle.merge() ব্যবহার করা।
+   - DefaultTextStyle.of(context) দিয়ে বর্তমান default style পাওয়া।
 
 ================================================================================
-🇧🇩 3. DEFAULTTEXTSTYLE – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4. MAIN API REFERENCE – DEFAULTTEXTSTYLE
 ================================================================================
 
-DefaultTextStyle(
-  // 1. style
-  // Type: TextStyle
-  // Required: Yes
-  // Default: No default value
-  style: const TextStyle(),
+DefaultTextStyle({
+  Key? key,
+  required TextStyle style,
+  TextAlign? textAlign,
+  bool softWrap = true,
+  TextOverflow overflow = TextOverflow.clip,
+  int? maxLines,
+  TextWidthBasis textWidthBasis = TextWidthBasis.parent,
+  TextHeightBehavior? textHeightBehavior,
+  required Widget child,
+})
 
-  // 2. textAlign
-  // Type: TextAlign?
-  // Default: null
-  // Text Widget সাধারণত null হলে TextAlign.start ব্যবহার করে।
-  // Values: start, end, left, right, center, justify
-  textAlign: null,
+📌 Constructor Parameters:
 
-  // 3. softWrap
-  // Type: bool?
-  // Default: true
-  // Values: true, false
-  softWrap: true,
+1. key
+   - Type: Key?
+   - Widget-এর identity নির্ধারণে ব্যবহৃত হয়।
 
-  // 4. overflow
-  // Type: TextOverflow?
-  // Default: TextOverflow.clip
-  // Values: clip, fade, ellipsis, visible
-  overflow: TextOverflow.clip,
+2. style
+   - Type: TextStyle
+   - Required: Yes
+   - Descendant text-এর default TextStyle।
 
-  // 5. maxLines
-  // Type: int?
-  // Default: null (unlimited)
-  maxLines: null,
+3. textAlign
+   - Type: TextAlign?
+   - Default: null
+   - Descendant text-এর default alignment।
 
-  // 6. textWidthBasis
-  // Type: TextWidthBasis
-  // Default: TextWidthBasis.parent
-  // Values: parent, longestLine
-  textWidthBasis: TextWidthBasis.parent,
+4. softWrap
+   - Type: bool
+   - Default: true
+   - Text প্রয়োজন অনুযায়ী পরবর্তী লাইনে wrap হবে কি না।
 
-  // 7. textHeightBehavior
-  // Type: TextHeightBehavior?
-  // Default: null
-  textHeightBehavior: null,
+5. overflow
+   - Type: TextOverflow
+   - Default: TextOverflow.clip
+   - Text overflow হলে কীভাবে দেখানো হবে।
 
-  // 8. child
-  // Type: Widget
-  // Required: Yes
-  child: const Text('Hello Flutter'),
-);
+6. maxLines
+   - Type: int?
+   - Default: null
+   - Text-এর সর্বোচ্চ line সংখ্যা; null হলে এই property থেকে সীমা নির্ধারিত হয় না।
 
+7. textWidthBasis
+   - Type: TextWidthBasis
+   - Default: TextWidthBasis.parent
+   - Text-এর width কীভাবে নির্ধারিত হবে।
+
+8. textHeightBehavior
+   - Type: TextHeightBehavior?
+   - Default: null
+   - প্রথম ও শেষ লাইনের font leading কীভাবে প্রয়োগ হবে তা নিয়ন্ত্রণ করে।
+
+9. child
+   - Type: Widget
+   - Required: Yes
+   - যে descendant widget subtree-তে default style সরবরাহ করা হবে।
+
+📌 Constructor / Static Members:
+
+- DefaultTextStyle(...): নতুন default text style scope তৈরি করে।
+- DefaultTextStyle.merge(...): নিকটবর্তী DefaultTextStyle-এর সঙ্গে style merge করে।
+- DefaultTextStyle.of(context): context-এর নিকটতম DefaultTextStyle ফেরত দেয়।
+- DefaultTextStyle.maybeOf(context): পাওয়া গেলে নিকটতম DefaultTextStyle দেয়;
+  না থাকলে null ফেরত দেয়।
+- DefaultTextStyle.fallback(): fallback DefaultTextStyle instance দেয়।
 
 ================================================================================
-🇧🇩 4. TEXTSTYLE – ALL MAIN PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4.1 TEXTSTYLE – RELEVANT PROPERTIES
 ================================================================================
 
 TextStyle(
-  // 1. color
-  // Type: Color?
-  // Default: null
-  color: null,
+  // Inheritance
+  inherit: true, // bool; inherited text style merge হবে কি না।
 
-  // 2. backgroundColor
-  // Type: Color?
-  // Default: null
-  backgroundColor: null,
+  // Text appearance
+  color: null, // Color?
+  backgroundColor: null, // Color?
+  fontSize: null, // double?
+  fontWeight: null, // FontWeight?
+  fontStyle: null, // FontStyle?
+  letterSpacing: null, // double?
+  wordSpacing: null, // double?
+  textBaseline: null, // TextBaseline?
+  height: null, // double?
+  leadingDistribution: null, // TextLeadingDistribution?
 
-  // 3. fontSize
-  // Type: double?
-  // Default: null
-  fontSize: null,
+  // Decoration
+  decoration: null, // TextDecoration?
+  decorationColor: null, // Color?
+  decorationStyle: null, // TextDecorationStyle?
+  decorationThickness: null, // double?
 
-  // 4. fontWeight
-  // Type: FontWeight?
-  // Default: null
-  // Values: w100..w900, normal, bold
-  fontWeight: null,
+  // Font
+  fontFamily: null, // String?
+  fontFamilyFallback: null, // List<String>?
+  fontFeatures: null, // List<FontFeature>?
+  fontVariations: null, // List<FontVariation>?
 
-  // 5. fontStyle
-  // Type: FontStyle?
-  // Default: null
-  // Values: normal, italic
-  fontStyle: null,
+  // Paint and effects
+  foreground: null, // Paint?
+  background: null, // Paint?
+  shadows: null, // List<Shadow>?
+  overflow: null, // TextOverflow?
 
-  // 6. letterSpacing
-  // Type: double?
-  // Default: null
-  letterSpacing: null,
+  // Other
+  locale: null, // Locale?
+  package: null, // String?
+  debugLabel: null, // String?
+)
 
-  // 7. wordSpacing
-  // Type: double?
-  // Default: null
-  wordSpacing: null,
-
-  // 8. textBaseline
-  // Type: TextBaseline?
-  // Default: null
-  // Values: alphabetic, ideographic
-  textBaseline: null,
-
-  // 9. height
-  // Type: double?
-  // Default: null
-  height: null,
-
-  // 10. decoration
-  // Type: TextDecoration?
-  // Default: null
-  // Values: none, underline, overline, lineThrough, combine([...])
-  decoration: null,
-
-  // 11. decorationColor
-  // Type: Color?
-  // Default: null
-  decorationColor: null,
-
-  // 12. decorationStyle
-  // Type: TextDecorationStyle?
-  // Default: null
-  // Values: solid, double, dotted, dashed, wavy
-  decorationStyle: null,
-
-  // 13. decorationThickness
-  // Type: double?
-  // Default: null
-  decorationThickness: null,
-
-  // 14. fontFamily
-  // Type: String?
-  // Default: null
-  fontFamily: null,
-
-  // 15. fontFamilyFallback
-  // Type: List<String>?
-  // Default: null
-  fontFamilyFallback: null,
-
-  // 16. fontFeatures
-  // Type: List<FontFeature>?
-  // Default: null
-  fontFeatures: null,
-
-  // 17. fontVariations
-  // Type: List<FontVariation>?
-  // Default: null
-  fontVariations: null,
-
-  // 18. shadows
-  // Type: List<Shadow>?
-  // Default: null
-  shadows: null,
-
-  // 19. foreground
-  // Type: Paint?
-  // Default: null
-  foreground: null,
-
-  // 20. background
-  // Type: Paint?
-  // Default: null
-  background: null,
-
-  // 21. leadingDistribution
-  // Type: TextLeadingDistribution?
-  // Default: null
-  // Values: proportional, even
-  leadingDistribution: null,
-
-  // 22. package
-  // Type: String?
-  // Default: null
-  package: null,
-
-  // 23. overflow
-  // Type: TextOverflow?
-  // Default: null
-  // Values: clip, fade, ellipsis, visible
-  overflow: null,
-);
-
+📌 মনে রাখবে:
+- TextStyle-এর অধিকাংশ visual property nullable; null হলে merge-এর সময়
+  inherited style-এর value বজায় থাকতে পারে।
+- foreground এবং color একসঙ্গে নির্দিষ্ট করা উচিত নয়।
+- background এবং backgroundColor-ও একই সঙ্গে নির্দিষ্ট করা উচিত নয়।
+- TextStyle-এর property-গুলোর সম্পূর্ণ ব্যাখ্যা TextStyle-এর নিজস্ব lesson-এ
+  বিস্তারিতভাবে শেখা উচিত।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Text
+   - সাধারণ text প্রদর্শন করে এবং DefaultTextStyle থেকে default style নেয়।
+
+2. RichText
+   - TextSpan-এর মাধ্যমে rich text তৈরি করে।
+   - RichText সাধারণ Text-এর মতো স্বয়ংক্রিয়ভাবে DefaultTextStyle গ্রহণ করে না;
+     প্রয়োজন হলে style স্পষ্টভাবে দিতে হয়।
+
+3. TextSpan
+   - RichText-এর text এবং nested span-এর style নির্ধারণ করে।
+
+4. DefaultTextStyle.of(context)
+   - নিকটতম DefaultTextStyle instance access করে।
+
+5. DefaultTextStyle.maybeOf(context)
+   - DefaultTextStyle ancestor না থাকলে null ফেরত দিতে পারে।
+
+6. DefaultTextStyle.merge(...)
+   - বিদ্যমান default style-এর সঙ্গে অতিরিক্ত style merge করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
 
 📌 A. Basic Style Inheritance
@@ -307,44 +270,75 @@ DefaultTextStyle.merge(
   child: const Text('Merged Style'),
 );
 
-📌 D. Get DefaultTextStyle
+📌 D. Read the Current Default Style
 
 Builder(
   builder: (context) {
-    final defaultStyle = DefaultTextStyle.of(context).style;
-    return Text('Inherited Style', style: defaultStyle);
+    final defaultStyle = DefaultTextStyle.of(context);
+    return Text('Current Default Style', style: defaultStyle.style);
   },
 );
 
-📌 E. Read the Current Default Style
-
-DefaultTextStyle.of(context) returns the nearest inherited DefaultTextStyle.
-If no ancestor exists, it returns fallback values internally. The fallback
-constructor has no child argument and must not be inserted into the widget tree.
+📌 E. Check Whether a DefaultTextStyle Exists
 
 Builder(
   builder: (context) {
-    final fallbackStyle = DefaultTextStyle.of(context).style;
-    return Text('Fallback Text', style: fallbackStyle);
+    final defaultStyle = DefaultTextStyle.maybeOf(context);
+
+    return Text(
+      defaultStyle == null
+          ? 'No DefaultTextStyle ancestor'
+          : 'DefaultTextStyle found',
+    );
   },
 );
 
-📌 G. Important Related Widgets:
-   - Text
-   - RichText
-   - Text.rich()
-   - SelectableText
-   - TextField
-   - TextFormField
+📌 F. Nested DefaultTextStyle
 
-📌 H. Practice Tasks:
-   1. Apply one DefaultTextStyle to multiple Text Widgets.
-   2. Change fontSize and fontWeight.
-   3. Override inherited Text color.
-   4. Practice DefaultTextStyle.merge().
-   5. Retrieve Style using DefaultTextStyle.of(context).
-   6. Practice DefaultTextStyle.fallback().
-   7. Nested DefaultTextStyle inside another DefaultTextStyle.
+DefaultTextStyle(
+  style: const TextStyle(color: Colors.blue),
+  child: DefaultTextStyle(
+    style: const TextStyle(fontSize: 24),
+    child: const Text('Nested Default Style'),
+  ),
+);
+
+📌 Nested style note:
+   DefaultTextStyle.merge() ব্যবহার করলে parent style-এর সঙ্গে নতুন style
+   merge হয়। সাধারণ DefaultTextStyle ব্যবহার করলে child scope-এর style
+   আলাদাভাবে নির্ধারিত হয়; merge প্রয়োজন হলে merge constructor ব্যবহার করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Text
+- RichText
+- TextSpan
+- TextStyle
+- InheritedTheme
+- BuildContext
+- TextAlign
+- TextOverflow
+- TextWidthBasis
+- TextHeightBehavior
+- Builder
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. একটি DefaultTextStyle দিয়ে একাধিক Text widget-এর fontSize এবং color
+   নির্ধারণ করো।
+2. একটি child Text-এর color নিজস্ব style দিয়ে override করো।
+3. DefaultTextStyle.merge() ব্যবহার করে parent style-এর সঙ্গে fontWeight
+   যোগ করো।
+4. DefaultTextStyle.of(context) দিয়ে বর্তমান style পড়ো।
+5. DefaultTextStyle.maybeOf(context) ব্যবহার করে ancestor আছে কি না পরীক্ষা
+   করো।
+6. Nested DefaultTextStyle তৈরি করে style inheritance এবং merge-এর পার্থক্য
+   পর্যবেক্ষণ করো।
+7. softWrap, maxLines এবং overflow-এর আচরণ পরীক্ষা করো।
 
 ================================================================================
 */
