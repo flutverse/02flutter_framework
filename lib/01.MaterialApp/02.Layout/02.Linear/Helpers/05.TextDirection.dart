@@ -1,174 +1,232 @@
-// File: 05.TextDirection.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const TextDirectionPracticeApp());
+
+class TextDirectionPracticeApp extends StatelessWidget {
+  const TextDirectionPracticeApp({super.key});
+
+  Widget _buildRow() {
+    return Row(
+      children: [
+        Container(width: 60, height: 60, color: Colors.deepPurple),
+        const SizedBox(width: 10),
+        Container(width: 60, height: 60, color: Colors.orange),
+        const SizedBox(width: 10),
+        Container(width: 60, height: 60, color: Colors.green),
+      ],
+    );
+  }
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title:  Text('05.TextDirection Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            // 🏷️ TextDirection.ltr — left to right
-            // 🔹 textDirection: TextDirection.ltr
-            Row(
-              textDirection: TextDirection.ltr,
-              children: [
-                Container(width: 60, height: 60, color: Colors.deepPurple),
-                 SizedBox(width: 10),
-                Container(width: 60, height: 60, color: Colors.orange),
-                 SizedBox(width: 10),
-                Container(width: 60, height: 60, color: Colors.green),
-              ],
-            ),
-             SizedBox(height: 20),
-            // 🏷️ TextDirection.rtl — right to left
-            Row(
-              textDirection: TextDirection.rtl,
-              children: [
-                Container(width: 60, height: 60, color: Colors.deepPurple),
-                 SizedBox(width: 10),
-                Container(width: 60, height: 60, color: Colors.orange),
-                 SizedBox(width: 10),
-                Container(width: 60, height: 60, color: Colors.green),
-              ],
-            ),
-          ],
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('TextDirection Practice')),
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text('Left-to-right'),
+              Directionality(
+                textDirection: TextDirection.ltr,
+                child: _buildRow(),
+              ),
+              const SizedBox(height: 24),
+              const Text('Right-to-left'),
+              Directionality(
+                textDirection: TextDirection.rtl,
+                child: _buildRow(),
+              ),
+              const SizedBox(height: 24),
+              const Text('Explicit direction overrides inherited direction'),
+              Directionality(
+                textDirection: TextDirection.rtl,
+                child: Row(
+                  textDirection: TextDirection.ltr,
+                  children: const [
+                    Text('First'),
+                    SizedBox(width: 8),
+                    Text('Second'),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: TextDirection)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ Column ➔ [ 🎯 Row (TextDirection) ]
-
-📌 TextDirection-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - TextDirection একটি enum যা নির্ধারণ করে text/layout-এর
-     text এবং direction-aware layout-এর দিক (LTR বা RTL) নির্ধারণে ব্যবহৃত হয়।
-
-2. প্যারামিটার ম্যাপিং:
-   - TextDirection.ltr → বাম থেকে ডান।
-   - TextDirection.rtl → ডান থেকে বাম।
-   - explicit direction না দিলে widget সাধারণত ambient Directionality থেকে direction পায়।
-
-3. মানগুলো:
-   - TextDirection.ltr : Left-to-Right
-   - TextDirection.rtl : Right-to-Left
-
-================================================================================
-*/
-
-/*
-================================================================================
-TextDirection – ALL VALUES WITH DEFAULTS
-================================================================================
-enum TextDirection {
-  ltr,
-  rtl,
-}
-
-Usage in Row/Flex/Text:
-  textDirection: TextDirection.ltr
-  textDirection: TextDirection.rtl
-
-Note: Widgets such as Text and Row can inherit direction from Directionality.
-
-Note: Default resolves from ambient Directionality; explicit value overrides.
-================================================================================
-*/
-
-/*
-================================================================================
-EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-1. Snippet – inherit from context:
-   Directionality.of(context) // returns TextDirection
-
-2. Related widgets:
-   - Directionality, Row, Column, Flex, Text, RichText
-
-3. Practice tasks:
-   - Arabic/Hebrew text render করে RTL দেখুন
-   - textDirection change করে Row children order reverse হয় কিনা দেখুন
-   - Directionality.of(context) দিয়ে inherited direction দেখুন।
-   - Locale অনুযায়ী MaterialApp/WidgetsApp কীভাবে Directionality দেয় তা পরীক্ষা করুন।
-================================================================================
-*/
-/*
-🇧🇩 3. TEXTDIRECTION – API / CONFIGURATION REFERENCE
+🇧🇩 2. ENUM OVERVIEW – TEXTDIRECTION
 ================================================================================
 
-TextDirection:
-  // TextDirection enum values: ltr and rtl.
-  // Row.textDirection and Text.textDirection can be set explicitly.
-  // Otherwise, direction-aware widgets inherit Directionality.
+📌 TextDirection কী?
+   - TextDirection হলো text ও direction-aware layout-এর writing direction
+     নির্ধারণের enum।
+   - এটি Widget নয়; Text, Row, Directionality এবং অন্যান্য API-তে value হিসেবে
+     ব্যবহৃত হয়।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Enum values:
+   1. TextDirection.ltr
+      - Left-to-right; বাম থেকে ডানে।
+
+   2. TextDirection.rtl
+      - Right-to-left; ডান থেকে বামে।
+
+📌 Direction source:
+   - Directionality widget subtree-তে inherited TextDirection দেয়।
+   - Text ও Row-এর মতো widget explicit textDirection দিলে inherited value
+     override হয়।
+   - MaterialApp locale অনুযায়ী সাধারণত Directionality সরবরাহ করে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 3. ENUM PROPERTIES AND METHODS
 ================================================================================
 
-প্রাসঙ্গিক configuration:
-  // Directionality(textDirection: ...) একটি subtree-তে inherited direction দেয়।
-  // Directionality.of(context) বর্তমান inherited TextDirection ফেরত দেয়।
-  // Row-এর textDirection argument child ordering ও horizontal start/end-কে প্রভাবিত করে।
+Dart enum-এর inherited API:
+
+1. name → String
+   - Enum value-এর নাম; 'ltr' অথবা 'rtl'।
+
+2. index → int
+   - Declaration order অনুযায়ী zero-based index।
+
+3. values → List<TextDirection>
+   - সব enum value-এর immutable list।
+
+4. values.byName(String name)
+   - Name দিয়ে enum value খুঁজে দেয়; না পেলে ArgumentError throw করে।
+
+5. toString() → String
+   - Enum value-এর string representation দেয়।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. DIRECTIONAL LAYOUT BEHAVIOR
 ================================================================================
 
-📌 A. Basic use
-   - `TextDirection`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. Row
+   - TextDirection horizontal main-axis child order এবং start/end behavior প্রভাবিত করে।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `textDirection` পরিবর্তন করে Row-এর child order দেখুন।
-   - Directionality widget দিয়ে inherited LTR ও RTL context তৈরি করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+2. Column
+   - TextDirection cross-axis-এর horizontal start/end behavior প্রভাবিত করে।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+3. Text / RichText
+   - TextDirection text layout ও bidirectional text behavior প্রভাবিত করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+4. Directional geometry
+   - EdgeInsetsDirectional-এর start/end physical left/right-এ resolve হয়।
+   - AlignmentDirectional-এর start/end physical x coordinate-এ resolve হয়।
+   - BorderRadiusDirectional-এর start/end corner resolve হয়।
 
-📌 G. Important Related Widgets / APIs:
-   - Directionality, Row, Text, RichText, Directionality.of(context)
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে TextDirection-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+1. Directionality
+   - Subtree-তে inherited TextDirection সরবরাহ করে।
+
+2. Directionality.of(context)
+   - বর্তমান BuildContext-এর inherited TextDirection ফেরত দেয়।
+
+3. Directionality.maybeOf(context)
+   - Directionality না থাকলে null ফেরত দিতে পারে।
+
+4. Row.textDirection
+   - Row-এর horizontal ordering-এর direction নির্ধারণ করে।
+
+5. Text.textDirection
+   - Text layout-এর direction নির্ধারণ করে।
+
+6. EdgeInsetsDirectional
+   - start/end padding বা margin resolve করে।
+
+7. AlignmentDirectional
+   - start/end alignment resolve করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Read inherited direction
+
+final direction = Directionality.of(context);
+
+📌 B. Read optional direction
+
+final direction = Directionality.maybeOf(context);
+
+📌 C. Explicit LTR
+
+Directionality(
+  textDirection: TextDirection.ltr,
+  child: const Text('Left to right'),
+);
+
+📌 D. Explicit RTL
+
+Directionality(
+  textDirection: TextDirection.rtl,
+  child: const Text('Right to left'),
+);
+
+📌 E. Override inherited direction
+
+Directionality(
+  textDirection: TextDirection.rtl,
+  child: Row(
+    textDirection: TextDirection.ltr,
+    children: const [
+      Text('First'),
+      Text('Second'),
+    ],
+  ),
+);
+
+📌 F. Directional padding
+
+Padding(
+  padding: const EdgeInsetsDirectional.only(start: 20, end: 8),
+  child: const Text('Directional content'),
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- TextDirection
+- Directionality
+- Text
+- RichText
+- Row
+- Column
+- Flex
+- EdgeInsetsDirectional
+- AlignmentDirectional
+- BorderRadiusDirectional
+- Localizations
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Display the same Row in LTR and RTL Directionality.
+2. Compare inherited direction with Row.textDirection.
+3. Use TextDirection in a Text widget.
+4. Compare EdgeInsets with EdgeInsetsDirectional.
+5. Compare Alignment with AlignmentDirectional.
+6. Read the current direction using Directionality.of(context).
+7. Test Directionality.maybeOf(context) without a Directionality ancestor.
+8. Change locale and observe how app-level directionality is selected.
 
 ================================================================================
 */
