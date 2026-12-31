@@ -134,7 +134,7 @@ const InkResponse({
   bool canRequestFocus = true,
   ValueChanged<bool>? onFocusChange,
   bool autofocus = false,
-  WidgetStatesController? statesController,
+  MaterialStatesController? statesController,
   Duration? hoverDuration,
 })
 
