@@ -1,166 +1,183 @@
-// File: 07.PopupMenuButton.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const PopupMenuLessonApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class PopupMenuLessonApp extends StatelessWidget {
+  const PopupMenuLessonApp({super.key});
+
   @override
   Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    theme: ThemeData(colorSchemeSeed: Colors.teal),
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('07.PopupMenuButton Practice'),
-        backgroundColor: Colors.teal,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: PopupMenuButton<String>(
-          itemBuilder: (context) => const [
-            PopupMenuItem(value: 'edit', child: Text('Edit')),
-            PopupMenuItem(value: 'delete', child: Text('Delete')),
-          ],
-          onSelected: (value) => debugPrint('Popup menu selected: $value'),
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(colorSchemeSeed: Colors.teal),
+        home: const PopupMenuHomePage(),
+      );
+}
+
+class PopupMenuHomePage extends StatefulWidget {
+  const PopupMenuHomePage({super.key});
+
+  @override
+  State<PopupMenuHomePage> createState() => _PopupMenuHomePageState();
+}
+
+class _PopupMenuHomePageState extends State<PopupMenuHomePage> {
+  String _selection = 'No action selected';
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: const Text('PopupMenuButton')),
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(_selection),
+              const SizedBox(height: 16),
+              PopupMenuButton<String>(
+                tooltip: 'Open actions',
+                icon: const Icon(Icons.more_vert),
+                onSelected: (value) => setState(() => _selection = value),
+                onCanceled: () => setState(() => _selection = 'Menu cancelled'),
+                itemBuilder: (context) => const [
+                  PopupMenuItem(
+                    value: 'Edit selected',
+                    child: ListTile(
+                      leading: Icon(Icons.edit),
+                      title: Text('Edit'),
+                    ),
+                  ),
+                  PopupMenuItem(
+                    value: 'Delete selected',
+                    child: ListTile(
+                      leading: Icon(Icons.delete_outline),
+                      title: Text('Delete'),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
-      ),
-    ),
-  );
+      );
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: PopupMenuButton)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 PopupMenuButton ]
-
-📌 PopupMenuButton-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - anchored popup menu action দেখানো।
-2. প্যারামিটার ম্যাপিং:
-   - route, navigator, dialog, overlay, settings এবং callback parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: PopupMenuButton)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 PopupMenuButton ]
-
-📌 PopupMenuButton-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - PopupMenuButton কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `itemBuilder`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `value`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onSelected`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - PopupMenuButton-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+PopupMenuButton<String> anchored popup menu দেখায়। Item select করলে onSelected
+callback value পায়; menu dismiss করলে onCanceled চলে।
 
 ================================================================================
-🇧🇩 3. POPUPMENUBUTTON – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-
-PopupMenuButton:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. itemBuilder: এই ফাইলে ব্যবহৃত named argument
-  // 6. value: এই ফাইলে ব্যবহৃত named argument
-  // 7. onSelected: এই ফাইলে ব্যবহৃত named argument
-  // 8. Widget: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+1. itemBuilder menu entries তৈরি করে।
+2. PopupMenuItem<T>.value selected result নির্ধারণ করে।
+3. onSelected selected value receive করে।
+4. onCanceled user item select না করে menu dismiss করলে চলে।
+5. icon button-এর visual trigger নির্ধারণ করে।
+6. PopupMenuButton নিজেই popup route open/close manage করে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – POPUPMENUBUTTON
 ================================================================================
+PopupMenuButton একটি anchored menu trigger। এটি press করলে PopupMenuEntry list
+দেখায় এবং selected item-এর value onSelected callback-এ পাঠায়। Overflow actions,
+context-like short action list ও toolbar menu-তে ব্যবহার হয়।
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+একটি মাত্র child অথবা icon দেওয়া যায়; দুটো একসঙ্গে দেওয়া যাবে না। Material 3 app-এ
+নতুন menu design-এর জন্য MenuAnchor preferred alternative।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE
 ================================================================================
+PopupMenuButton<T>({
+  Key? key,
+  required PopupMenuItemBuilder<T> itemBuilder,
+  T? initialValue,
+  VoidCallback? onOpened,
+  PopupMenuItemSelected<T>? onSelected,
+  PopupMenuCanceled? onCanceled,
+  String? tooltip,
+  double? elevation,
+  Color? shadowColor,
+  Color? surfaceTintColor,
+  EdgeInsetsGeometry padding = const EdgeInsets.all(8.0),
+  EdgeInsetsGeometry? menuPadding,
+  Widget? child,
+  BorderRadius? borderRadius,
+  double? splashRadius,
+  Widget? icon,
+  double? iconSize,
+  Offset offset = Offset.zero,
+  bool enabled = true,
+  ShapeBorder? shape,
+  Color? color,
+  Color? iconColor,
+  bool? enableFeedback,
+  BoxConstraints? constraints,
+  PopupMenuPosition? position,
+  Clip clipBehavior = Clip.none,
+  bool useRootNavigator = false,
+  AnimationStyle? popUpAnimationStyle,
+  RouteSettings? routeSettings,
+  ButtonStyle? style,
+  bool? requestFocus,
+})
 
-📌 A. Basic use
-   - `PopupMenuButton`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+Important parameters:
+- itemBuilder: PopupMenuItemBuilder<T>; menu entry list তৈরি করে।
+- initialValue: T?; open হলে matching item highlight করে।
+- onOpened: menu open হলে callback।
+- onSelected: selected T value callback।
+- onCanceled: selection ছাড়া dismiss হলে callback।
+- child অথবা icon: trigger widget; দুটো একসঙ্গে দেওয়া যাবে না।
+- offset/position: menu anchor placement।
+- constraints/menuPadding: menu size ও padding।
+- useRootNavigator: root/nearest Navigator নির্বাচন।
+- popUpAnimationStyle: popup open/close animation configure করে।
+- requestFocus: menu open হলে focus request করবে কি না।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, itemBuilder` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+PopupMenuButtonState<T>.showButtonMenu() → void
+- GlobalKey-এর currentState দিয়ে programmatically menu open করে।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+- PopupMenuItem<T>: selectable menu entry।
+- PopupMenuEntry<T>: menu entry base class।
+- PopupMenuDivider: menu separator।
+- CheckedPopupMenuItem<T>: checkmark সহ menu entry।
+- showMenu<T>(): নির্দিষ্ট RelativeRect/positionBuilder-এ menu দেখায়।
+- MenuAnchor: Material 3 anchored menu API।
+- MenuItemButton: MenuAnchor-এর menu action item।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+- initialValue দিয়ে selected item highlight করো।
+- onOpened/onCanceled callback log করো।
+- offset ও PopupMenuPosition পরিবর্তন করো।
+- showMenu() দিয়ে manually positioned menu তৈরি করো।
+- Material 3 MenuAnchor-এর সঙ্গে API compare করো।
 
-📌 G. Important Related Widgets / APIs:
-   - PopupMenuButton, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+- PopupMenuButton<T>
+- PopupMenuButtonState<T>
+- PopupMenuItem<T>
+- PopupMenuEntry<T>
+- PopupMenuDivider
+- CheckedPopupMenuItem<T>
+- PopupMenuThemeData
+- MenuAnchor
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে PopupMenuButton-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
-
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+1. Edit/Delete/Share menu তৈরি করো।
+2. onSelected-এ selected action দেখাও।
+3. onCanceled callback পরীক্ষা করো।
+4. PopupMenuButton ও MenuAnchor compare করো।
 ================================================================================
 */
