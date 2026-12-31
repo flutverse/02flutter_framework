@@ -1,161 +1,145 @@
-// File: 06.Shortcuts.dart
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const ShortcutsLessonApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class ShortcutsLessonApp extends StatelessWidget {
+  const ShortcutsLessonApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('06.Shortcuts Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
+  Widget build(BuildContext context) => const MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: ShortcutsLessonPage(),
+      );
+}
+
+class ShortcutsLessonPage extends StatefulWidget {
+  const ShortcutsLessonPage({super.key});
+
+  @override
+  State<ShortcutsLessonPage> createState() => _ShortcutsLessonPageState();
+}
+
+class _ShortcutsLessonPageState extends State<ShortcutsLessonPage> {
+  int _count = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Shortcuts')),
       body: Center(
         child: Shortcuts(
           shortcuts: const <ShortcutActivator, Intent>{
-            SingleActivator(LogicalKeyboardKey.enter): ActivateIntent(),
+            SingleActivator(LogicalKeyboardKey.enter): IncrementIntent(),
           },
-          child: const Text('Press Enter'),
+          child: Actions(
+            actions: <Type, Action<Intent>>{
+              IncrementIntent: CallbackAction<IncrementIntent>(
+                onInvoke: (intent) {
+                  setState(() => _count++);
+                  return null;
+                },
+              ),
+            },
+            child: Focus(
+              autofocus: true,
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text('Press Enter to increment: $_count'),
+              ),
+            ),
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
+}
+
+class IncrementIntent extends Intent {
+  const IncrementIntent();
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Shortcuts)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Shortcuts ]
-
-📌 Shortcuts-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - keyboard shortcut-কে Intent-এর সঙ্গে map করা।
-2. প্যারামিটার ম্যাপিং:
-   - event, callback, focus, gesture, action এবং accessibility parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Shortcuts)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Shortcuts ]
-
-📌 Shortcuts-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Shortcuts কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `shortcuts`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Shortcuts-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+Enter key press করলে Shortcuts সেটিকে IncrementIntent-এ map করে এবং Actions
+সেই intent execute করে counter বাড়ায়।
 
 ================================================================================
-🇧🇩 3. SHORTCUTS – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-
-Shortcuts:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. shortcuts: এই ফাইলে ব্যবহৃত named argument
-  // 6. Widget: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+1. ShortcutActivator key combination describe করে।
+2. SingleActivator(LogicalKeyboardKey.enter) Enter key bind করে।
+3. Shortcuts key event-কে Intent-এ map করে।
+4. Actions matching Action খুঁজে execute করে।
+5. CallbackAction callback-এর মধ্যে counter update করে।
+6. Focus keyboard event গ্রহণের জন্য focus context তৈরি করে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – SHORTCUTS
 ================================================================================
-
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+Shortcuts হলো keyboard key combination-কে semantic Intent-এ map করার widget।
+এটি নিজে কাজটি execute করে না; Actions widget সংশ্লিষ্ট Intent-এর Action execute
+করে। Keyboard shortcut declarative ও platform-adaptive রাখতে এই pattern ব্যবহার হয়।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE
 ================================================================================
+Shortcuts({
+  Key? key,
+  required Map<ShortcutActivator, Intent> shortcuts,
+  required Widget child,
+  bool debugLabel = false,
+  bool includeSemantics = true,
+})
 
-📌 A. Basic use
-   - `Shortcuts`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+- shortcuts: activator থেকে Intent mapping।
+- child: shortcut scope subtree।
+- debugLabel/includeSemantics: diagnostics ও semantics configuration।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, shortcuts` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+Related activators:
+- SingleActivator(LogicalKeyboardKey key, {bool shift, bool control, bool alt, bool meta})
+- LogicalKeySet(...): legacy key-set activator।
+- CharacterActivator(String character): character shortcut।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+- Intent: semantic command description।
+- Action<T extends Intent>: command implementation।
+- Actions: Intent-এর Action lookup/dispatch।
+- CallbackAction<T>: callback দিয়ে Action তৈরি।
+- Focus: keyboard focus context।
+- LogicalKeyboardKey: key identifier।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+================================================================================
+🇧🇩 6. EXTRA LEARNING
+================================================================================
+- SingleActivator(LogicalKeyboardKey.keyA, control: true) দিয়ে Ctrl+A map করো।
+- Escape key-এর জন্য আলাদা Intent তৈরি করো।
+- একই Intent একাধিক key combination-এ map করো।
+- Focus ও nested Shortcuts-এর scope পরীক্ষা করো।
 
-📌 G. Important Related Widgets / APIs:
-   - Shortcuts, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES
+================================================================================
+- Shortcuts
+- ShortcutActivator
+- SingleActivator
+- Intent
+- Action
+- Actions
+- CallbackAction
+- Focus
+- LogicalKeyboardKey
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Shortcuts-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
-
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+1. Enter key দিয়ে counter বাড়াও।
+2. Ctrl+R দিয়ে counter reset করো।
+3. Escape key-এর জন্য custom Intent তৈরি করো।
+4. Shortcut scope nested করে পরীক্ষা করো।
 ================================================================================
 */
