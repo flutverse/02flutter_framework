@@ -16,6 +16,7 @@ class RichTextPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('RichText & TextSpan Practice')),
@@ -37,7 +38,7 @@ class RichTextPracticeApp extends StatelessWidget {
                   TextSpan(
                     text: 'Flutter',
                     style: TextStyle(
-                      color: Colors.blue,
+                      color: Colors.teal,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -45,7 +46,7 @@ class RichTextPracticeApp extends StatelessWidget {
                   TextSpan(
                     text: ' Learning!',
                     style: TextStyle(
-                      color: Colors.green,
+                      color: Colors.teal,
                       fontStyle: FontStyle.italic,
                     ),
                   ),
@@ -55,7 +56,7 @@ class RichTextPracticeApp extends StatelessWidget {
                   TextSpan(
                     text: 'RichText',
                     style: TextStyle(
-                      color: Colors.red,
+                      color: Colors.teal,
                       decoration: TextDecoration.underline,
                     ),
                   ),
@@ -65,7 +66,7 @@ class RichTextPracticeApp extends StatelessWidget {
                   TextSpan(
                     text: 'TextSpan',
                     style: TextStyle(
-                      color: Colors.purple,
+                      color: Colors.teal,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -553,12 +554,12 @@ TextStyle(
 RichText(
   text: TextSpan(
     text: 'Parent ',
-    style: const TextStyle(fontSize: 24, color: Colors.blue),
+    style: const TextStyle(fontSize: 24, color: Colors.teal),
     children: [
       TextSpan(text: 'Child 1 ', style: const TextStyle()),
       TextSpan(
         text: 'Child 2',
-        style: const TextStyle(color: Colors.red, fontWeight: FontWeight.bold),
+        style: const TextStyle(color: Colors.teal, fontWeight: FontWeight.bold),
       ),
     ],
   ),
@@ -575,7 +576,7 @@ RichText(
         children: [
           TextSpan(
             text: 'Advanced',
-            style: TextStyle(color: Colors.green),
+            style: TextStyle(color: Colors.teal),
           ),
         ],
       ),
@@ -621,7 +622,7 @@ class _ClickableRichTextState extends State<ClickableRichText> {
           TextSpan(
             text: 'Google',
             style: const TextStyle(
-              color: Colors.blue,
+              color: Colors.teal,
               decoration: TextDecoration.underline,
             ),
             recognizer: _recognizer,
@@ -640,7 +641,7 @@ RichText(
       const TextSpan(text: 'Flutter '),
       WidgetSpan(
         alignment: PlaceholderAlignment.middle,
-        child: Icon(Icons.favorite, color: Colors.red, size: 22),
+        child: Icon(Icons.favorite, color: Colors.teal, size: 22),
       ),
       const TextSpan(text: ' Learning'),
     ],
@@ -655,7 +656,7 @@ const Text.rich(
     children: [
       TextSpan(
         text: 'Flutter',
-        style: TextStyle(color: Colors.blue, fontWeight: FontWeight.bold),
+        style: TextStyle(color: Colors.teal, fontWeight: FontWeight.bold),
       ),
     ],
   ),
