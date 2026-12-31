@@ -24,9 +24,9 @@ class GradientPracticeApp extends StatelessWidget {
             decoration: const BoxDecoration(
               gradient: LinearGradient(
                 colors: [
-                  Colors.deepPurple,
-                  Colors.purple,
-                  Colors.orange,
+                  Colors.teal,
+                  Colors.teal,
+                  Colors.teal,
                 ],
                 stops: [0.0, 0.55, 1.0],
                 begin: Alignment.topLeft,
@@ -229,21 +229,21 @@ abstract class GradientTransform {
 📌 A. Color stops
 
 const LinearGradient(
-  colors: [Colors.red, Colors.yellow, Colors.green],
+  colors: [Colors.teal, Colors.yellow, Colors.teal],
   stops: [0.0, 0.4, 1.0],
 );
 
 📌 B. Gradient rotation
 
 const LinearGradient(
-  colors: [Colors.teal, Colors.deepPurple],
+  colors: [Colors.teal, Colors.teal],
   transform: GradientRotation(0.785398),
 );
 
 📌 C. Radial gradient
 
 const RadialGradient(
-  colors: [Colors.orange, Colors.deepPurple],
+  colors: [Colors.teal, Colors.teal],
   center: Alignment.center,
   radius: 0.8,
 );
@@ -251,7 +251,7 @@ const RadialGradient(
 📌 D. Sweep gradient
 
 const SweepGradient(
-  colors: [Colors.red, Colors.yellow, Colors.green, Colors.red],
+  colors: [Colors.teal, Colors.yellow, Colors.teal, Colors.teal],
   startAngle: 0,
   endAngle: 6.283185,
 );
@@ -259,20 +259,20 @@ const SweepGradient(
 📌 E. Change opacity
 
 final faded = const LinearGradient(
-  colors: [Colors.teal, Colors.deepPurple],
+  colors: [Colors.teal, Colors.teal],
 ).withOpacity(0.4);
 
 📌 F. Replace all colors
 
 final uniform = const LinearGradient(
-  colors: [Colors.teal, Colors.deepPurple],
-).fromColor(Colors.orange);
+  colors: [Colors.teal, Colors.teal],
+).fromColor(Colors.teal);
 
 📌 G. Interpolate gradients
 
 final middle = Gradient.lerp(
-  const LinearGradient(colors: [Colors.teal, Colors.green]),
-  const RadialGradient(colors: [Colors.orange, Colors.deepPurple]),
+  const LinearGradient(colors: [Colors.teal, Colors.teal]),
+  const RadialGradient(colors: [Colors.teal, Colors.teal]),
   0.5,
 );
 
