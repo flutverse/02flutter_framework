@@ -343,7 +343,8 @@ GridView.custom(
     childCount: items.length,
     findChildIndexCallback: (key) {
       final valueKey = key as ValueKey<String>;
-      return items.indexWhere((item) => item.id == valueKey.value);
+      final index = items.indexWhere((item) => item.id == valueKey.value);
+      return index == -1 ? null : index;
     },
   ),
 );
