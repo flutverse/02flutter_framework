@@ -106,8 +106,9 @@ class RenderObjectPracticeApp extends StatelessWidget {
 4. attached → bool
    - RenderObject বর্তমানে PipelineOwner-এর সঙ্গে attached কি না।
 
-5. debugDisposed → bool
-   - Debug mode-এ RenderObject dispose হয়েছে কি না।
+5. debugDisposed → bool?
+   - Debug mode-এ RenderObject dispose হয়েছে কি না জানায়।
+   - Assert-disabled/release build-এ null return করে।
 
 6. debugNeedsLayout → bool
    - Debug mode-এ layout প্রয়োজন কি না।
