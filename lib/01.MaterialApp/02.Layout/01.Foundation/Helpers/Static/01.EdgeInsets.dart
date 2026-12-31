@@ -14,6 +14,7 @@ class EdgeInsetsPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('EdgeInsets Practice')),
@@ -21,7 +22,7 @@ class EdgeInsetsPracticeApp extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(24, 12, 24, 12),
             child: Container(
-              color: Colors.deepPurple.shade100,
+              color: Colors.teal.shade100,
               child: const Text('EdgeInsets'),
             ),
           ),
