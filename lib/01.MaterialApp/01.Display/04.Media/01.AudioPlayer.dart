@@ -89,7 +89,7 @@ class _AudioPageState extends State<AudioPage> {
               children: [
                 IconButton(
                   iconSize: 70,
-                  color: Colors.blue,
+                  color: Colors.teal,
                   icon: Icon(
                     isPlaying ? Icons.pause_circle : Icons.play_circle,
                   ),
