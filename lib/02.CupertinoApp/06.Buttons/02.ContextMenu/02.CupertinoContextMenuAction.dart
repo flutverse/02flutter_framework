@@ -68,7 +68,7 @@ preview এখানে API শেখানোর জন্য দেখান�
 - isDefaultAction: bool; default action appearance।
 - isDestructiveAction: bool; destructive appearance।
 - trailingIcon: IconData?; trailing icon।
-- display: CupertinoContextMenuActionDisplayMode; display behavior।
+- trailingIcon: IconData?; action-এর trailing icon।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
