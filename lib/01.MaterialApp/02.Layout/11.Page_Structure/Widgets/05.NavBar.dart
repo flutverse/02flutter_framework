@@ -94,7 +94,7 @@ class _NavigationBarPracticePageState extends State<NavigationBarPracticePage> {
    - সাধারণত 3–5টি top-level destination-এর জন্য উপযোগী।
 
 📌 Widget type:
-   - NavigationBar একটি StatelessWidget।
+   - NavigationBar একটি StatefulWidget; selectedIndex parent থেকে controlled হয় এবং selection transition internally animate করে।
    - selectedIndex parent state থেকে controlled হয়।
    - এটি নিজে selectedIndex update করে না; onDestinationSelected callback দেয়।
 
