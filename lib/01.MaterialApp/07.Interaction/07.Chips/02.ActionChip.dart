@@ -72,7 +72,7 @@ ActionChip({
   required Widget label,
   TextStyle? labelStyle,
   EdgeInsetsGeometry? labelPadding,
-  required VoidCallback? onPressed,
+  VoidCallback? onPressed,
   double? pressElevation,
   String? tooltip,
   BorderSide? side,
