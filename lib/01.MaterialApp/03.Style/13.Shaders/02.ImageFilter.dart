@@ -1,4 +1,5 @@
-import 'dart:ui' as ui;
+import 'dart:typed_data';
+import 'dart:ui' show FragmentShader, ImageFilter, TileMode;
 
 import 'package:flutter/material.dart';
 
@@ -19,19 +20,51 @@ class ImageFilterPracticeApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('ImageFilter Practice')),
-        body: Center(
-          child: ImageFiltered(
-            imageFilter: ui.ImageFilter.blur(
-              sigmaX: 4,
-              sigmaY: 4,
+        body: Stack(
+          fit: StackFit.expand,
+          children: [
+            const DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Colors.deepPurple,
+                    Colors.orange,
+                    Colors.teal,
+                  ],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+              ),
             ),
-            child: Image.network(
-              'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
-              width: 260,
-              height: 180,
-              fit: BoxFit.cover,
+            const Center(
+              child: Icon(
+                Icons.flutter_dash,
+                size: 220,
+                color: Colors.white54,
+              ),
             ),
-          ),
+            Center(
+              child: ClipRect(
+                child: BackdropFilter(
+                  filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
+                  child: Container(
+                    width: 260,
+                    height: 150,
+                    color: Colors.white24,
+                    alignment: Alignment.center,
+                    child: const Text(
+                      'Blurred backdrop',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -43,268 +76,313 @@ class ImageFilterPracticeApp extends StatelessWidget {
 🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-1. ImageFilter হলো dart:ui-এর raster image filter class।
+1. ImageFilter হলো dart:ui-এর raster image filter abstraction।
 2. ImageFilter.blur() Gaussian blur filter তৈরি করে।
-3. sigmaX horizontal blur এবং sigmaY vertical blur নির্ধারণ করে।
-4. ImageFiltered widget filter-টি child-এর rendered output-এ apply করে।
-5. ImageFilter নিজে Widget নয়; ImageFiltered/BackdropFilter-এর মতো widget এটি ব্যবহার করে।
-6. ImageFiltered child-এর নিজস্ব output filter করে; BackdropFilter পেছনের already-painted content filter করে।
+3. BackdropFilter existing painted content filter করে, তারপর child paint করে।
+4. ClipRect filter-এর affected area child-এর rectangular bounds-এ সীমাবদ্ধ করে।
+5. Container-এর translucent color filtered backdrop-এর উপর paint হয়।
+6. এখানে filter background content-এ apply হয়; child Text-এ সরাসরি নয়।
+7. BackdropFilter-এর বদলে শুধু child blur করতে হলে ImageFiltered বেশি উপযুক্ত।
 
 ================================================================================
 🇧🇩 3. LEARNING TOPIC – IMAGEFILTER
 ================================================================================
 
 📌 ImageFilter কী?
-   - Raster image/rendered content-এর উপর filter operation describe করে।
-   - এটি dart:ui-এর abstract class।
-   - Blur, dilation, erosion, matrix transform, shader ও filter composition support করে।
+   - dart:ui-এর immutable filter object, যা raster image/content-এ effect apply করে।
+   - Widget নয়; BackdropFilter, ImageFiltered বা lower-level scene API-তে ব্যবহার হয়।
 
-📌 কোথায় ব্যবহার হয়?
-   - ImageFiltered: Child-এর rendered output filter করে।
-   - BackdropFilter: Child-এর পিছনের already-painted content filter করে।
-   - SceneBuilder: Low-level layer filter API।
+📌 Main factory constructors:
+   1. ImageFilter.blur()
+   2. ImageFilter.dilate()
+   3. ImageFilter.erode()
+   4. ImageFilter.matrix()
+   5. ImageFilter.compose()
+   6. ImageFilter.shader()
 
-📌 Available filter types:
-   1. blur: Gaussian blur।
-   2. dilate: Pixel channel values local maximum-এর দিকে expand করে।
-   3. erode: Pixel channel values local minimum-এর দিকে shrink করে।
-   4. matrix: ImageFilter-এর matrix transformation।
-   5. compose: একাধিক filter compose করে।
-   6. shader: FragmentShader দিয়ে custom image filter।
+📌 BackdropFilter বনাম ImageFiltered:
+   - BackdropFilter: widget-এর আগে paint হওয়া background content filter করে।
+   - ImageFiltered: নিজের child-এর output filter করে।
+   - শুধু একটি child blur করতে হলে ImageFiltered সাধারণত সহজ ও বেশি efficient।
+   - BackdropFilter-এর area parent/ancestor clip দ্বারা সীমাবদ্ধ হয়; clip না থাকলে পুরো screen
+     area affect হতে পারে।
 
 📌 Important:
-   - ImageFilter abstract; direct constructor নেই।
-   - Factory constructors দিয়ে concrete filter তৈরি হয়।
-   - Blur sigma logical pixel unit-এ।
-   - ImageFilter.matrix-এর matrix হলো Float64List 4x4 transform data।
-   - ImageFilter.shader support backend/platform অনুযায়ী নির্ভর করতে পারে।
-   - Filter area ও offscreen rendering performance cost বাড়াতে পারে।
+   1. Blur-এর sigmaX/sigmaY blur strength নির্ধারণ করে।
+   2. ImageFilter.blur-এর tileMode ও bounds optional।
+   3. ImageFilter.matrix-এর matrix4 হলো 16-element Float64List।
+   4. ImageFilter.compose inner filter-এর পরে outer filter apply করে।
+   5. ImageFilter.shader FragmentShader থেকে filter তৈরি করে।
+   6. BackdropFilter-এ filter অথবা filterConfig—ঠিক একটি দিতে হয়।
+   7. BackdropFilter blur expensive হতে পারে; filter area clip করো।
 
 📌 শেখার লক্ষ্য:
-   - ImageFilter factory methods বোঝা।
-   - ImageFiltered ও BackdropFilter-এর পার্থক্য বোঝা।
-   - Blur/dilate/erode/matrix filters ব্যবহার করা।
-   - Multiple filter compose করা।
+   - Blur/dilate/erode filter তৈরি করা।
+   - Matrix transform ও filter composition বোঝা।
+   - BackdropFilter এবং ImageFiltered-এর পার্থক্য বোঝা।
+   - Filter bounds ও clipping-এর performance impact বোঝা।
 
 ================================================================================
 🇧🇩 4. MAIN API REFERENCE – IMAGEFILTER
 ================================================================================
 
-📌 A. ImageFilter.blur()
+📌 ImageFilter abstract class:
+   - dart:ui library-তে সংজ্ঞায়িত।
+   - Factory constructors দিয়ে concrete filter তৈরি হয়।
 
-ImageFilter.blur({
-  double sigmaX = 0.0,
-  double sigmaY = 0.0,
-  TileMode? tileMode,
-  Rect? bounds,
-})
+1. ImageFilter.blur({
+     double sigmaX = 0.0,
+     double sigmaY = 0.0,
+     TileMode? tileMode,
+     Rect? bounds,
+   })
+   - Gaussian blur তৈরি করে।
+   - sigmaX/sigmaY blur strength।
+   - tileMode default null; edge sampling behavior নির্ধারণ করে।
+   - bounds default null; optional bounded blur region।
 
-1. sigmaX → double
-   - Default 0.0।
-   - Horizontal Gaussian blur sigma।
+2. ImageFilter.dilate({
+     double radiusX = 0.0,
+     double radiusY = 0.0,
+   })
+   - Pixel channel-এর maximum value অনুযায়ী region expand করে।
 
-2. sigmaY → double
-   - Default 0.0।
-   - Vertical Gaussian blur sigma।
+3. ImageFilter.erode({
+     double radiusX = 0.0,
+     double radiusY = 0.0,
+   })
+   - Pixel channel-এর minimum value অনুযায়ী region shrink করে।
 
-3. tileMode → TileMode?
-   - Blur edge-এর বাইরে sampling behavior।
+4. ImageFilter.matrix(
+     Float64List matrix4, {
+       FilterQuality filterQuality = FilterQuality.medium,
+     }
+   )
+   - 4×4 transformation matrix দিয়ে image filter তৈরি করে।
+   - matrix4-এ ঠিক 16টি value থাকতে হবে।
 
-4. bounds → Rect?
-   - Optional filter bounds।
+5. ImageFilter.compose({
+     required ImageFilter outer,
+     required ImageFilter inner,
+   })
+   - প্রথমে inner, পরে outer filter apply করে।
 
-📌 B. ImageFilter.dilate()
+6. ImageFilter.shader(
+     FragmentShader shader, {
+       FilterQuality filterQuality = FilterQuality.none,
+     }
+   )
+   - FragmentShader থেকে image filter তৈরি করে।
 
-ImageFilter.dilate({
-  double radiusX = 0.0,
-  double radiusY = 0.0,
-})
+📌 Example matrix:
 
-   - Pixel channel values-এর local maximum অনুযায়ী dilation effect।
+final identityMatrix = Float64List.fromList([
+  1, 0, 0, 0,
+  0, 1, 0, 0,
+  0, 0, 1, 0,
+  0, 0, 0, 1,
+]);
 
-📌 C. ImageFilter.erode()
-
-ImageFilter.erode({
-  double radiusX = 0.0,
-  double radiusY = 0.0,
-})
-
-   - Pixel channel values-এর local minimum অনুযায়ী erosion effect।
-
-📌 D. ImageFilter.matrix()
-
-ImageFilter.matrix(
-  Float64List matrix4, {
-  FilterQuality filterQuality = FilterQuality.medium,
-})
-
-   - Image content-এ 4x4 matrix transformation apply করে।
-   - FilterQuality resampling quality নির্ধারণ করে।
-
-📌 E. ImageFilter.compose()
-
-ImageFilter.compose({
-  required ImageFilter outer,
-  required ImageFilter inner,
-})
-
-   - Inner filter-এর output-এর উপর outer filter apply করে।
-
-📌 F. ImageFilter.shader()
-
-ImageFilter.shader(FragmentShader shader)
-
-   - FragmentShader দিয়ে custom image filter তৈরি করে।
-   - Current rendering backend-এ shader image filter support থাকতে হবে।
+final matrixFilter = ImageFilter.matrix(identityMatrix);
 
 ================================================================================
-🇧🇩 4.1 IMAGEFILTER – PROPERTIES
+🇧🇩 4.1 BACKDROPFILTER – CONSTRUCTOR
 ================================================================================
-
-1. debugShortDescription → String
-   - Composite filter-এর debug description।
-
-2. ImageFilter.isShaderFilterSupported → bool
-   - Current backend shader image filter support করে কি না।
-
-📌 ImageFilter-এর factory configuration-এর জন্য সাধারণ public getters নেই; filter object
-   immutable।
-
-================================================================================
-🇧🇩 4.2 IMAGEFILTER – RELATED WIDGETS
-================================================================================
-
-📌 A. ImageFiltered
-
-ImageFiltered({
-  Key? key,
-  required ImageFilter imageFilter,
-  bool enabled = true,
-  Widget? child,
-})
-
-   - Child-এর rendered output filter করে।
-
-📌 B. BackdropFilter
 
 BackdropFilter({
   Key? key,
-  required ImageFilter filter,
-  BlendMode blendMode = BlendMode.srcOver,
+  ImageFilter? filter,
+  ImageFilterConfig? filterConfig,
   Widget? child,
+  BlendMode blendMode = BlendMode.srcOver,
+  bool enabled = true,
   BackdropKey? backdropGroupKey,
 })
 
-   - Child-এর পেছনে already-painted content filter করে।
-   - Detailed API পরের BackdropFilter lesson-এ।
+📌 Exactly one of filter or filterConfig দিতে হবে; দুটো একসঙ্গে বা দুটোই null হলে
+   assertion error হয়।
+
+1. filter → ImageFilter?
+   - Existing painted backdrop-এ apply হওয়া filter।
+
+2. filterConfig → ImageFilterConfig?
+   - Filter configuration object; filter-এর বিকল্প।
+   - filter-এর সঙ্গে একসঙ্গে দেওয়া যাবে না।
+
+3. child → Widget?
+   - Filtered backdrop-এর উপর paint হওয়া child।
+
+4. blendMode → BlendMode
+   - Default BlendMode.srcOver।
+   - Filtered backdrop ও child/background surface blend করে।
+
+5. enabled → bool
+   - Default true।
+   - false হলে backdrop filter operation apply হয় না।
+
+6. backdropGroupKey → BackdropKey?
+   - Shared backdrop capture/grouping-এর key।
+   - Default null।
+
+📌 BackdropFilter.grouped({
+  Key? key,
+  ImageFilter? filter,
+  ImageFilterConfig? filterConfig,
+  Widget? child,
+  BlendMode blendMode = BlendMode.srcOver,
+  bool enabled = true,
+})
+   - Nearest BackdropGroup-এর সঙ্গে filter share করে।
+   - একাধিক sibling backdrop filter-এর একই backdrop capture reuse করতে পারে।
+
+================================================================================
+🇧🇩 4.2 RELATED WIDGETS AND CONFIGURATION
+================================================================================
+
+1. ImageFiltered
+   - imageFilter → ImageFilter (required)
+   - enabled → bool (default true)
+   - child → Widget?
+   - নিজের child output filter করে।
+
+2. BackdropGroup
+   - child → Widget (required)
+   - backdropKey → BackdropKey?
+   - Grouped BackdropFilter widgets-এর backdrop capture share করতে সাহায্য করে।
+
+3. ClipRect
+   - BackdropFilter-এর affected region সীমাবদ্ধ করতে ব্যবহার হয়।
+
+4. ImageFilterConfig
+   - BackdropFilter-এর filter configuration object।
+   - Supported configuration ও bounded filter option-এর জন্য current API reference দেখো।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
 ================================================================================
 
-1. ImageFiltered
-   - Child content-এ ImageFilter apply করে।
+1. ImageFilter
+   - Raster image filter abstraction।
 
-2. BackdropFilter
-   - Backdrop content filter করে।
+2. ImageFilterConfig
+   - BackdropFilter filter configuration।
 
-3. ColorFilter
-   - Color transformation; ImageFilter-এর থেকে আলাদা।
+3. BackdropFilter
+   - Existing painted backdrop filter করে।
 
-4. FragmentShader
-   - Custom shader code execute করে।
+4. BackdropFilter.grouped
+   - Nearest BackdropGroup-এর সঙ্গে grouping করে।
 
-5. TileMode
-   - Blur edge sampling mode।
+5. BackdropGroup
+   - একাধিক grouped backdrop filter-এর জন্য shared backdrop establish করে।
 
-6. FilterQuality
-   - Matrix filter resampling quality।
+6. BackdropKey
+   - Backdrop capture identify করে।
 
-7. SceneBuilder
-   - Low-level image/backdrop filter layer তৈরি করে।
+7. ImageFiltered
+   - Child output filter করে।
 
-8. ShaderMask
-   - Child pixels-এ Shader blend করে; ImageFilter নয়।
+8. FragmentShader
+   - Programmable fragment shader।
+
+9. TileMode
+   - Shader/filter edge sampling behavior।
+
+10. FilterQuality
+    - Matrix/shader filter sampling quality।
+
+11. ClipRect
+    - Filter region clip করে।
 
 ================================================================================
 🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
 
-📌 A. Blur child
+📌 A. Blur a child directly
 
 ImageFiltered(
-  imageFilter: ui.ImageFilter.blur(
-    sigmaX: 8,
-    sigmaY: 8,
+  imageFilter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
+  child: const FlutterLogo(size: 160),
+);
+
+📌 B. Dilate and erode
+
+final dilateFilter = ImageFilter.dilate(radiusX: 2, radiusY: 2);
+final erodeFilter = ImageFilter.erode(radiusX: 2, radiusY: 2);
+
+📌 C. Compose filters
+
+final composed = ImageFilter.compose(
+  outer: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
+  inner: ImageFilter.dilate(radiusX: 2, radiusY: 2),
+);
+
+📌 D. Disable filter
+
+BackdropFilter(
+  filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+  enabled: false,
+  child: const SizedBox.expand(),
+);
+
+📌 E. Group multiple filters
+
+BackdropGroup(
+  child: Column(
+    children: [
+      ClipRect(
+        child: BackdropFilter.grouped(
+          filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+          child: const SizedBox(height: 100),
+        ),
+      ),
+      ClipRect(
+        child: BackdropFilter.grouped(
+          filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+          child: const SizedBox(height: 100),
+        ),
+      ),
+    ],
   ),
-  child: Image.asset('assets/images/photo.jpg'),
 );
 
-📌 B. Dilate
-
-ImageFiltered(
-  imageFilter: ui.ImageFilter.dilate(
-    radiusX: 4,
-    radiusY: 4,
-  ),
-  child: const Text('Dilation'),
-);
-
-📌 C. Erode
-
-ImageFiltered(
-  imageFilter: ui.ImageFilter.erode(
-    radiusX: 4,
-    radiusY: 4,
-  ),
-  child: const Text('Erosion'),
-);
-
-📌 D. Compose filters
-
-final filter = ui.ImageFilter.compose(
-  outer: ui.ImageFilter.blur(sigmaX: 4, sigmaY: 4),
-  inner: ui.ImageFilter.dilate(radiusX: 2, radiusY: 2),
-);
-
-📌 E. Matrix filter
-   - Float64List.fromList() দিয়ে 4x4 matrix data তৈরি করো।
-   - ImageFilter.matrix() ব্যবহার করে transform/filter পরীক্ষা করো।
-
-📌 F. Shader filter
-   - FragmentShader তৈরি করে ImageFilter.shader() ব্যবহার করো।
-   - Backend support check করতে ImageFilter.isShaderFilterSupported দেখো।
+📌 F. Performance:
+   - BackdropFilter-কে ClipRect দিয়ে সীমাবদ্ধ করো।
+   - শুধু child filter করতে ImageFiltered ব্যবহার করো।
+   - Overlapping filters একই BackdropKey share করলে visual result ভুল হতে পারে।
+   - Multiple grouped filters-এর filter configuration equivalent রাখো।
 
 ================================================================================
 🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
 ================================================================================
 
 - ImageFilter
-- ImageFiltered
+- ImageFilterConfig
 - BackdropFilter
-- ColorFilter
+- BackdropGroup
+- BackdropKey
+- ImageFiltered
 - FragmentShader
-- Shader
 - TileMode
 - FilterQuality
+- ClipRect
+- BlendMode
 - SceneBuilder
-- Image
-- ui.Image
 
 ================================================================================
 🇧🇩 8. PRACTICE TASKS
 ================================================================================
 
-1. Apply horizontal and vertical blur.
-2. Compare sigmaX and sigmaY.
-3. Use different TileMode values for blur.
-4. Apply dilate and erode to an image.
-5. Compose two ImageFilters.
-6. Apply ImageFilter.matrix().
-7. Compare ImageFiltered and BackdropFilter.
-8. Check shader filter support.
-9. Profile blur on a large child.
-10. Build a blurred image card with a readable foreground label.
+1. Run the backdrop blur example.
+2. Change sigmaX and sigmaY independently.
+3. Add ImageFiltered and compare it with BackdropFilter.
+4. Try dilate and erode filters.
+5. Compose two filters.
+6. Build an identity matrix with Float64List.
+7. Use ImageFilter.matrix().
+8. Use BackdropFilter.enabled false/true.
+9. Group multiple filters with BackdropGroup.
+10. Compare performance with and without ClipRect.
 
 ================================================================================
 */
