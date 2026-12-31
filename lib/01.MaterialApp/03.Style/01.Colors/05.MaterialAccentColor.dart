@@ -128,7 +128,7 @@ const MaterialAccentColor(
    - alpha, red, green, blue
    - opacity
    - colorSpace
-   - value (deprecated; toARGB32() ব্যবহার করো)
+   - value (32-bit ARGB representation; explicit conversion-এর জন্য toARGB32())
 
 📌 Inherited Color methods:
    - withValues()
@@ -138,7 +138,7 @@ const MaterialAccentColor(
    - withRed()
    - withGreen()
    - withBlue()
-   - withOpacity() — deprecated
+   - withOpacity()
 
 ================================================================================
 🇧🇩 4. MATERIALACCENTCOLOR – RELATED API
