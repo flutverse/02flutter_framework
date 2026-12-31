@@ -51,6 +51,7 @@ dependencies:
   flex_color_picker: ^3.8.0
   signature: ^6.4.0
   mobile_scanner: ^7.5.1
+  qr_flutter: ^4.1.0
 
 dev_dependencies:
   flutter_test:
