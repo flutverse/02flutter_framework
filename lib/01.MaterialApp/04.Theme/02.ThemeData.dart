@@ -123,9 +123,9 @@ ThemeData({
   VisualDensity? visualDensity,
   TargetPlatform? platform,
   Color? scaffoldBackgroundColor,
-  AppBarTheme? appBarTheme,
+  AppBarThemeData? appBarTheme,
   CardThemeData? cardTheme,
-  InputDecorationTheme? inputDecorationTheme,
+  InputDecorationThemeData? inputDecorationTheme,
   ElevatedButtonThemeData? elevatedButtonTheme,
   TextButtonThemeData? textButtonTheme,
   OutlinedButtonThemeData? outlinedButtonTheme,
@@ -267,14 +267,14 @@ ThemeData({
 6. ThemeExtension<T>
    - Custom application theme data যোগ করে।
 
-7. AppBarTheme
-   - AppBar component theme।
+7. AppBarThemeData
+   - AppBar component theme configuration।
 
 8. CardThemeData
    - Card component theme।
 
-9. InputDecorationTheme
-   - Input decoration theme।
+9. InputDecorationThemeData
+   - Input decoration component theme configuration।
 
 10. ThemeMode
     - MaterialApp light/dark/system selection।
