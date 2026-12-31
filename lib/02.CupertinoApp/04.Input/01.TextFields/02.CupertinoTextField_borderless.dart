@@ -1,131 +1,82 @@
 // File: 02.CupertinoTextField_borderless.dart
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const BorderlessFieldApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class BorderlessFieldApp extends StatelessWidget {
+  const BorderlessFieldApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final controller = TextEditingController(text: '');
-
-    return MaterialApp(
+    return const CupertinoApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(
-          // 🏷️ title: অ্যাপ বারের শিরোনাম
-          // 🔹 Default: null
-          // 📋 All Options: [Widget?, null]
-          title: const Text('Borderless TextField'),
-          // 🏷️ backgroundColor: বারের বেস রঙ
-          // 🔹 Default: ThemeData.primaryColor
-          // 📋 All Options: [Color?, null]
-          backgroundColor: CupertinoColors.systemIndigo,
-          // 🏷️ foregroundColor: টেক্সট ও আইকনের রঙ
-          // 🔹 Default: null
-          // 📋 All Options: [Color?, null]
-          foregroundColor: Colors.white,
-        ),
-        body: Center(
+      home: BorderlessFieldPage(),
+    );
+  }
+}
+
+class BorderlessFieldPage extends StatefulWidget {
+  const BorderlessFieldPage({super.key});
+
+  @override
+  State<BorderlessFieldPage> createState() => _BorderlessFieldPageState();
+}
+
+class _BorderlessFieldPageState extends State<BorderlessFieldPage> {
+  late final TextEditingController _controller;
+  String _query = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return CupertinoPageScaffold(
+      navigationBar: const CupertinoNavigationBar(
+        middle: Text('Borderless Text Field'),
+      ),
+      child: SafeArea(
+        child: Center(
           child: Container(
             width: 330,
-            padding: const EdgeInsets.all(16),
+            margin: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: CupertinoColors.systemGroupedBackground,
-              borderRadius: BorderRadius.circular(18),
+              color: CupertinoColors.secondarySystemGroupedBackground,
+              borderRadius: BorderRadius.circular(14),
             ),
-            child: CupertinoTextField.borderless(
-              // 🏷️ controller: টেক্সটের কন্ট্রোলার
-              // 🔹 Default: null
-              // 📋 All Options: [TextEditingController?, null]
-              controller: controller,
-              // 🏷️ placeholder: খালি ফিল্ডে ডেমো টেক্সট
-              // 🔹 Default: null
-              // 📋 All Options: [String?, null]
-              placeholder: 'Search notes...',
-              // 🏷️ placeholderStyle: হিন্টের ভিজ্যুয়াল স্টাইল
-              // 🔹 Default: default placeholder style
-              // 📋 All Options: [TextStyle?, null]
-              placeholderStyle: const TextStyle(
-                color: CupertinoColors.placeholderText,
-                fontSize: 16,
-              ),
-              // 🏷️ padding: অভ্যন্তরীণ স্পেসিং
-              // 🔹 Default: EdgeInsets.zero
-              // 📋 All Options: [EdgeInsetsGeometry]
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-              // 🏷️ prefix: বাম পাশে কাস্টম আইকন
-              // 🔹 Default: null
-              // 📋 All Options: [Widget?, null]
-              prefix: const Icon(
-                CupertinoIcons.search,
-                color: CupertinoColors.systemIndigo,
-              ),
-              // 🏷️ suffix: ডান পাশে ক্লিয়ার/একশন আইকন
-              // 🔹 Default: null
-              // 📋 All Options: [Widget?, null]
-              suffix: const Icon(
-                CupertinoIcons.xmark_circle_fill,
-                color: CupertinoColors.systemGrey,
-              ),
-              // 🏷️ suffixMode: suffix কখন দেখাবে
-              // 🔹 Default: OverlayVisibilityMode.always
-              // 📋 All Options: [OverlayVisibilityMode.always, OverlayVisibilityMode.editing, OverlayVisibilityMode.notEditing, OverlayVisibilityMode.never]
-              suffixMode: OverlayVisibilityMode.editing,
-              // 🏷️ keyboardType: কী-বোর্ড প্রকার
-              // 🔹 Default: TextInputType.text
-              // 📋 All Options: [TextInputType]
-              keyboardType: TextInputType.text,
-              // 🏷️ textInputAction: virtual keyboard action
-              // 🔹 Default: null
-              // 📋 All Options: [TextInputAction?, null]
-              textInputAction: TextInputAction.search,
-              // 🏷️ style: ইনপুট টেক্সটের স্টাইল
-              // 🔹 Default: default Cupertino text style
-              // 📋 All Options: [TextStyle?, null]
-              style: const TextStyle(
-                color: CupertinoColors.label,
-                fontSize: 18,
-                fontWeight: FontWeight.w500,
-              ),
-              // 🏷️ autocorrect: অটোকরেক্ট সক্রিয়
-              // 🔹 Default: true
-              // 📋 All Options: [bool]
-              autocorrect: false,
-              // 🏷️ enableSuggestions: সাজেশন সক্রিয়
-              // 🔹 Default: true
-              // 📋 All Options: [bool]
-              enableSuggestions: true,
-              // 🏷️ cursorColor: কার্সারের রঙ
-              // 🔹 Default: CupertinoTheme primaryColor
-              // 📋 All Options: [Color?, null]
-              cursorColor: CupertinoColors.systemIndigo,
-              // 🏷️ maxLength: সর্বোচ্চ অক্ষর
-              // 🔹 Default: null
-              // 📋 All Options: [int?, null]
-              maxLength: 30,
-              // 🏷️ onChanged: মান পরিবর্তন হলে কলব্যাক
-              // 🔹 Default: null
-              // 📋 All Options: [ValueChanged<String>?, null]
-              onChanged: (value) {},
-              // 🏷️ onSubmitted: সাবমিট হলে কলব্যাক
-              // 🔹 Default: null
-              // 📋 All Options: [ValueChanged<String>?, null]
-              onSubmitted: (value) {},
-              // 🏷️ onTap: ফিল্ডে টাচ হলে কলব্যাক
-              // 🔹 Default: null
-              // 📋 All Options: [GestureTapCallback?, null]
-              onTap: () {},
-              // 🏷️ enabled: ইনপুট সক্রিয় আছে কি না
-              // 🔹 Default: true
-              // 📋 All Options: [bool]
-              enabled: true,
-              // 🏷️ readOnly: শুধুমাত্র পাঠযোগ্য
-              // 🔹 Default: false
-              // 📋 All Options: [bool]
-              readOnly: false,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                CupertinoTextField.borderless(
+                  controller: _controller,
+                  placeholder: 'Search notes...',
+                  prefix: const Padding(
+                    padding: EdgeInsets.only(right: 8),
+                    child: Icon(CupertinoIcons.search),
+                  ),
+                  suffix: CupertinoButton(
+                    padding: EdgeInsets.zero,
+                    onPressed: _controller.clear,
+                    child: const Icon(CupertinoIcons.clear_circled_solid),
+                  ),
+                  suffixMode: OverlayVisibilityMode.editing,
+                  textInputAction: TextInputAction.search,
+                  onChanged: (value) => setState(() => _query = value),
+                  onSubmitted: (value) => setState(() => _query = value),
+                ),
+                const SizedBox(height: 12),
+                Text('Search query: $_query'),
+              ],
             ),
           ),
         ),
@@ -136,148 +87,82 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: CupertinoTextField.borderless)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 CupertinoTextField.borderless ]
-
-📌 CupertinoTextField.borderless-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - কোনো কনটেইনার বর্ডার না রেখে iOS স্টাইলের নির্বিঘ্ন ইনপুট ফিল্ড তৈরি করে, বিশেষত সার্চ, ফিল্টার ও মিনি-ফর্ম UI-তে ব্যবহার করা হয়।
-
-2. প্যারামিটার ম্যাপিং:
-   - placeholder, prefix, suffix, suffixMode, keyboardType, onSubmitted ইত্যাদি দিয়ে সার্চ ও ফর্ম UXকে কম-অবজেক্ট, আরও ন্যারেটিভ iOS স্টাইলের করে তোলা যায়।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: CupertinoTextField borderless)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   CupertinoApp ➔ CupertinoPageScaffold ➔ ... ➔ [ 🎯 CupertinoTextField borderless ]
-
-📌 CupertinoTextField borderless-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - CupertinoTextField borderless কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `text`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Default`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Options`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `decoration`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `borderRadius`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - CupertinoTextField borderless-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+CupertinoTextField.borderless দিয়ে border ছাড়া text field তৈরি করা হয়েছে।
+Field-টি একটি decorated container-এর মধ্যে রাখা হয়েছে। Search icon prefix এবং
+clear action suffix হিসেবে কাজ করে।
 
 ================================================================================
-🇧🇩 3. CUPERTINOTEXTFIELD BORDERLESS – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-
-CupertinoTextField borderless:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. text: এই ফাইলে ব্যবহৃত named argument
-  // 4. Default: এই ফাইলে ব্যবহৃত named argument
-  // 5. Options: এই ফাইলে ব্যবহৃত named argument
-  // 6. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 7. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 8. width: এই ফাইলে ব্যবহৃত named argument
-  // 9. padding: এই ফাইলে ব্যবহৃত named argument
-  // 10. decoration: এই ফাইলে ব্যবহৃত named argument
-  // 11. color: এই ফাইলে ব্যবহৃত named argument
-  // 12. borderRadius: এই ফাইলে ব্যবহৃত named argument
-  // 13. controller: এই ফাইলে ব্যবহৃত named argument
-  // 14. placeholder: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+1. CupertinoTextField.borderless constructor borderless field তৈরি করে।
+2. Container-এর decoration বাইরের background ও rounded corner দেয়।
+3. prefix-এর মধ্যে search icon দেখানো হয়েছে।
+4. suffix button controller.clear() দিয়ে text মুছে দেয়।
+5. suffixMode editing অবস্থায় suffix দেখায়।
+6. controller StatefulWidget-এ তৈরি এবং dispose-এ release করা হয়।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – TEXTEDITINGCONTROLLER
+🇧🇩 3. LEARNING TOPIC – CUPERTINOTEXTFIELD.BORDERLESS
 ================================================================================
-
-TextEditingController:
-  // এই ফাইলে শনাক্ত companion/configuration type: TextEditingController
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+CupertinoTextField.borderless হলো CupertinoTextField-এর named constructor।
+এটি default border decoration ছাড়া field তৈরি করে। Field-এর চারপাশে custom
+background, border বা padding প্রয়োজন হলে parent Container/DecoratedBox দিয়ে
+সেটি নির্ধারণ করা যায়।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE
 ================================================================================
+- controller: TextEditingController?; text state নিয়ন্ত্রণ করে।
+- placeholder: String?; empty field-এর hint।
+- placeholderStyle: TextStyle?; placeholder style।
+- prefix: Widget?; input-এর আগে widget।
+- prefixMode: OverlayVisibilityMode; prefix visibility।
+- suffix: Widget?; input-এর পরে widget।
+- suffixMode: OverlayVisibilityMode; suffix visibility।
+- padding: EdgeInsetsGeometry; internal padding।
+- keyboardType: TextInputType; keyboard type।
+- textInputAction: TextInputAction?; keyboard action।
+- onChanged: ValueChanged<String>?; text change callback।
+- onSubmitted: ValueChanged<String>?; submit callback।
+- decoration: BoxDecoration?; field-এর decoration।
 
-📌 A. Basic use
-   - `CupertinoTextField borderless`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+- CupertinoTextField: standard Cupertino text input।
+- TextEditingController.clear(): field-এর text মুছে দেয়।
+- OverlayVisibilityMode: overlay widget-এর visibility নিয়ন্ত্রণ করে।
+- CupertinoButton: Cupertino-style action button।
+- Container: borderless field-এর outer decoration তৈরি করতে পারে।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, text, Default, Options` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+- parent Container-এর background ও border পরিবর্তন করুন।
+- prefixMode ও suffixMode-এর বিভিন্ন value পরীক্ষা করুন।
+- suffix button-এর বদলে custom clear icon ব্যবহার করুন।
+- borderless field-কে standard CupertinoTextField-এর সঙ্গে তুলনা করুন।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+- CupertinoTextField
+- TextEditingController
+- CupertinoButton
+- OverlayVisibilityMode
+- Container
+- BoxDecoration
+- CupertinoPageScaffold
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
-
-📌 G. Important Related Widgets / APIs:
-   - CupertinoTextField borderless, TextEditingController, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
-
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে CupertinoTextField borderless-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
-
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+1. field-এ email keyboard যুক্ত করুন।
+2. prefix icon পরিবর্তন করুন।
+3. suffix button দিয়ে text clear করুন।
+4. outer container-এর border যোগ করে design তুলনা করুন।
+5. controller lifecycle নিজে implement করুন।
 ================================================================================
 */
