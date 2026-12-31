@@ -8,6 +8,7 @@ class RootApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MaterialApp(
     debugShowCheckedModeBanner: false,
+    theme: ThemeData(colorSchemeSeed: Colors.teal),
     home: Scaffold(
       appBar: AppBar(
         title: const Text('01.CircularIndicator Practice'),
@@ -26,7 +27,7 @@ class RootApp extends StatelessWidget {
           backgroundColor: Colors.teal.shade100,
           // 🏷️ color: progress color
           // 🔹 Default: null
-          // 📋 All Options: [Animation<Color> বা null]
+          // 📋 All Options: [Color বা null]
           color: Colors.teal,
           // 🏷️ strokeWidth: ring thickness
           // 🔹 Default: 4.0
