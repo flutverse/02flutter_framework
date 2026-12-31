@@ -1,4 +1,3 @@
-// File: 01.CupertinoFormSection.dart
 import 'package:flutter/cupertino.dart';
 
 void main() => runApp(const FormSectionApp());
@@ -7,16 +6,21 @@ class FormSectionApp extends StatelessWidget {
   const FormSectionApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return const CupertinoApp(
-      debugShowCheckedModeBanner: false,
-      home: FormSectionPage(),
-    );
-  }
+  Widget build(BuildContext context) => const CupertinoApp(
+        debugShowCheckedModeBanner: false,
+        home: FormSectionPage(),
+      );
 }
 
-class FormSectionPage extends StatelessWidget {
+class FormSectionPage extends StatefulWidget {
   const FormSectionPage({super.key});
+
+  @override
+  State<FormSectionPage> createState() => _FormSectionPageState();
+}
+
+class _FormSectionPageState extends State<FormSectionPage> {
+  bool _notificationsEnabled = true;
 
   @override
   Widget build(BuildContext context) {
@@ -53,8 +57,10 @@ class FormSectionPage extends StatelessWidget {
                 CupertinoFormRow(
                   prefix: const Text('Notifications'),
                   child: CupertinoSwitch(
-                    value: true,
-                    onChanged: (_) {},
+                    value: _notificationsEnabled,
+                    onChanged: (value) {
+                      setState(() => _notificationsEnabled = value);
+                    },
                   ),
                 ),
               ],
