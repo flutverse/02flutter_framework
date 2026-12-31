@@ -108,7 +108,7 @@ GestureDetector({
   bool excludeFromSemantics = false,
   DragStartBehavior dragStartBehavior = DragStartBehavior.start,
   bool trackpadScrollCausesScale = false,
-  bool trackpadScrollToScale = false,
+  double trackpadScrollToScaleFactor = kDefaultTrackpadScrollToScaleFactor,
   Set<PointerDeviceKind>? supportedDevices,
 })
 
@@ -121,6 +121,8 @@ GestureDetector({
 - `behavior`: `HitTestBehavior` দিয়ে hit-test পদ্ধতি নির্ধারণ করে।
 - `excludeFromSemantics`: gesture detector-এর semantic contribution বাদ দেয় কি না।
 - `dragStartBehavior`: drag শুরু হওয়ার reference behavior।
+- `trackpadScrollCausesScale`: trackpad scroll-কে scale gesture হিসেবে গণ্য করবে কি না।
+- `trackpadScrollToScaleFactor`: trackpad scroll থেকে scale পরিবর্তনের factor।
 - `supportedDevices`: কোন pointer device kind gesture-এ অংশ নেবে তা সীমিত করে।
 
 Callback ও type:
