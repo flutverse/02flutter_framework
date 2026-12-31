@@ -41,7 +41,7 @@ class NestedScrollViewPracticePage extends StatelessWidget {
                 forceElevated: innerBoxIsScrolled,
                 flexibleSpace: const FlexibleSpaceBar(
                   title: Text('Nested scrolling'),
-                  background: ColoredBox(color: Colors.deepPurple),
+                  background: ColoredBox(color: Colors.teal),
                 ),
                 bottom: const TabBar(
                   tabs: [
