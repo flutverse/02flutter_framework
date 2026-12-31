@@ -1,183 +1,275 @@
-// File: 01.Transform.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const TransformPracticeApp());
+
+class TransformPracticeApp extends StatelessWidget {
+  const TransformPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('01.Transform Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Transform.rotate(
-          angle: 0.15,
-          alignment: Alignment.center,
-          origin: Offset.zero,
-          transformHitTests: true,
-          child: Container(
-            width: 180,
-            height: 100,
-            color: Colors.deepPurple,
-            child: const Center(
-              child: Text("Transform", style: TextStyle(color: Colors.white)),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Transform Practice')),
+        body: Center(
+          child: Transform.rotate(
+            angle: 0.25,
+            alignment: Alignment.center,
+            transformHitTests: true,
+            child: Container(
+              width: 180,
+              height: 100,
+              color: Colors.deepPurple,
+              alignment: Alignment.center,
+              child: const Text(
+                'Transform',
+                style: TextStyle(color: Colors.white, fontSize: 20),
+              ),
             ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Transform)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Transform ]
-
-📌 Transform-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - matrix বা scale/translate/flip transform প্রয়োগ করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - উদাহরণে বিষয়টির গুরুত্বপূর্ণ constructor বা rendering option-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-   - visual style, painting, layout এবং accessibility-এর সম্পর্ক ব্যাখ্যা করা হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Transform)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Transform ]
-
-📌 Transform-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Transform কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `angle`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `alignment`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `origin`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `transformHitTests`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Transform-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. Transform একটি SingleChildRenderObjectWidget।
+2. Transform.rotate() angle radians-এ নেয়।
+3. alignment: Alignment.center child-এর center-কে rotation pivot করে।
+4. transformHitTests true থাকায় transformed position অনুযায়ী hit testing হয়।
+5. Transform child-এর layout size পরিবর্তন করে না; শুধু painting coordinate transform করে।
+6. Transform-এর general constructor-এ Matrix4 transform দিতে হয়।
 
 ================================================================================
-🇧🇩 3. TRANSFORM – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – TRANSFORM
 ================================================================================
 
-Transform:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. angle: এই ফাইলে ব্যবহৃত named argument
-  // 6. alignment: এই ফাইলে ব্যবহৃত named argument
-  // 7. origin: এই ফাইলে ব্যবহৃত named argument
-  // 8. transformHitTests: এই ফাইলে ব্যবহৃত named argument
-  // 9. width: এই ফাইলে ব্যবহৃত named argument
-  // 10. height: এই ফাইলে ব্যবহৃত named argument
-  // 11. color: এই ফাইলে ব্যবহৃত named argument
-  // 12. style: এই ফাইলে ব্যবহৃত named argument
-  // 13. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 Transform কী?
+   - Child widget-কে paint করার সময় matrix transformation apply করে।
+   - এটি SingleChildRenderObjectWidget।
+   - Translation, rotation, scale, flip ও 3D perspective transform করা যায়।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Important behavior:
+   1. Transform layout-এর সময় child-এর original size রাখে।
+   2. Transform শুধুমাত্র paint coordinate বদলায়।
+   3. origin/alignment transform pivot নির্ধারণ করে।
+   4. transformHitTests default true।
+   5. transformHitTests false হলে hit testing transformed coordinate অনুসরণ করে না।
+   6. filterQuality default null; non-null হলে transformed child intermediate image-এ rasterize
+      করে filtering apply হয়।
+   7. origin ও alignment দুটোই null হলে transform child-এর top-left origin থেকে apply হয়।
+   8. Transform child-এর layout position পরিবর্তন করতে চাইলে translation নয়, অন্য layout widget
+      প্রয়োজন হতে পারে।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – TEXTSTYLE
-================================================================================
-
-TextStyle:
-  // এই ফাইলে শনাক্ত companion/configuration type: TextStyle
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - Matrix4 transformation বোঝা।
+   - Origin ও alignment pivot বোঝা।
+   - Paint transform ও layout-এর পার্থক্য বোঝা।
+   - Hit testing ও filterQuality behavior বোঝা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – TRANSFORM
 ================================================================================
 
-📌 A. Basic use
-   - `Transform`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 General constructor:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, angle` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+Transform({
+  Key? key,
+  required Matrix4 transform,
+  Offset? origin,
+  AlignmentGeometry? alignment,
+  bool transformHitTests = true,
+  FilterQuality? filterQuality,
+  Widget? child,
+})
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. key → Key?
+   - Widget identity নির্ধারণ করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. transform → Matrix4
+   - Required।
+   - Child-এর paint transformation matrix।
 
-📌 G. Important Related Widgets / APIs:
-   - Transform, TextStyle, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. origin → Offset?
+   - Default null।
+   - Transform-এর local origin/pivot offset।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Transform-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+4. alignment → AlignmentGeometry?
+   - Default null।
+   - Child bounds-এর relative pivot alignment।
+   - origin ও alignment দুটোই null হলে child-এর top-left origin ব্যবহৃত হয়।
+
+5. transformHitTests → bool
+   - Default true।
+   - Hit testing transformed coordinate অনুসরণ করবে কি না।
+
+6. filterQuality → FilterQuality?
+   - Default null।
+   - Non-null হলে transformed child intermediate image-এ rasterize করে filtering apply হয়।
+
+7. child → Widget?
+   - Transform apply হওয়া child subtree।
+
+================================================================================
+🇧🇩 4.1 TRANSFORM – IMPORTANT PROPERTIES
+================================================================================
+
+1. transform → Matrix4
+   - Paint transformation matrix।
+
+2. origin → Offset?
+   - Local pivot offset।
+
+3. alignment → AlignmentGeometry?
+   - Child bounds-এর relative pivot।
+
+4. transformHitTests → bool
+   - Hit-test coordinate transform behavior।
+
+5. filterQuality → FilterQuality?
+   - Rasterized transformed child filtering quality।
+
+6. child → Widget?
+   - Child subtree।
+
+================================================================================
+🇧🇩 4.2 TRANSFORM – NAMED CONSTRUCTORS
+================================================================================
+
+1. Transform.rotate()
+   - Angle দিয়ে rotation matrix তৈরি করে।
+
+2. Transform.scale()
+   - Scale factor দিয়ে scale matrix তৈরি করে।
+
+3. Transform.translate()
+   - Offset দিয়ে translation matrix তৈরি করে।
+
+4. Transform.flip()
+   - X/Y axis-এ reflection/flip তৈরি করে।
+
+📌 প্রতিটি named constructor-এর detailed parameters নিজস্ব lesson file-এ আলোচনা করা হয়েছে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Matrix4
+   - 4×4 transformation matrix।
+
+2. Transform.rotate
+   - Rotation transform।
+
+3. Transform.scale
+   - Scale transform।
+
+4. Transform.translate
+   - Translation transform।
+
+5. Transform.flip
+   - Axis reflection।
+
+6. AlignmentGeometry
+   - Transform pivot alignment।
+
+7. Offset
+   - Translation/origin vector।
+
+8. FilterQuality
+   - Rasterized transform sampling quality।
+
+9. RenderTransform
+   - Transform-এর RenderObject implementation।
+
+10. RotatedBox
+    - Layout-time quarter-turn rotation; Transform-এর paint-only rotation থেকে আলাদা।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Rotate
+
+Transform.rotate(
+  angle: 0.5,
+  child: const FlutterLogo(size: 100),
+);
+
+📌 B. Scale
+
+Transform.scale(
+  scale: 1.2,
+  child: const FlutterLogo(size: 100),
+);
+
+📌 C. Translate
+
+Transform.translate(
+  offset: const Offset(20, 10),
+  child: const FlutterLogo(size: 100),
+);
+
+📌 D. Flip
+
+Transform.flip(
+  flipX: true,
+  child: const FlutterLogo(size: 100),
+);
+
+📌 E. Matrix transform
+   - Matrix4.identity() থেকে শুরু করে rotate/scale/translate operations apply করো।
+   - Matrix operation order বদলে output compare করো।
+
+📌 F. Hit testing
+   - transformHitTests true/false করে transformed child tap behavior compare করো।
+
+📌 G. Layout distinction
+   - Transform.translate এবং Padding/Align-এর layout effect compare করো।
+   - Transform paint position বদলায়; layout constraints/size নয়।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Transform
+- RenderTransform
+- Matrix4
+- Offset
+- Alignment
+- AlignmentGeometry
+- FilterQuality
+- Transform.rotate
+- Transform.scale
+- Transform.translate
+- Transform.flip
+- RotatedBox
+- FlutterLogo
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the rotation example.
+2. Change angle and pivot alignment.
+3. Add origin and compare with alignment.
+4. Toggle transformHitTests.
+5. Change filterQuality.
+6. Compare Transform and RotatedBox.
+7. Create a Matrix4 with multiple operations.
+8. Compare transform operation order.
+9. Compare Transform.translate with Padding.
+10. Build a card with combined rotation and scale.
 
 ================================================================================
 */
