@@ -27,8 +27,8 @@ class ImageFilterPracticeApp extends StatelessWidget {
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    Colors.deepPurple,
-                    Colors.orange,
+                    Colors.teal,
+                    Colors.teal,
                     Colors.teal,
                   ],
                   begin: Alignment.topLeft,
