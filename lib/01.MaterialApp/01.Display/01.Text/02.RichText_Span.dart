@@ -309,7 +309,7 @@ RichText(
 */
 /*
 ================================================================================
-🇧🇩 4b. TEXTSPAN – ALL MAIN PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4.1 TEXTSPAN – ALL MAIN PROPERTIES WITH DEFAULT VALUES
 ================================================================================
 
 TextSpan(
@@ -378,7 +378,7 @@ TextSpan(
 */
 /*
 ================================================================================
-🇧🇩 4c. TEXTSTYLE – ALL MAIN PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4.2 TEXTSTYLE – ALL MAIN PROPERTIES WITH DEFAULT VALUES
 ================================================================================
 
 TextStyle(
@@ -505,6 +505,44 @@ TextStyle(
   overflow: null,
 );
 */
+
+/*
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. InlineSpan
+   - TextSpan ও WidgetSpan-এর Base Class।
+   - Text-এর Inline Content ও Span Structure নির্ধারণ করে।
+
+2. WidgetSpan
+   - RichText-এর মধ্যে Widget যুক্ত করতে ব্যবহৃত হয়।
+   - alignment, baseline ও child গুরুত্বপূর্ণ বৈশিষ্ট্য।
+
+3. Text.rich()
+   - Text Widget-এর মাধ্যমে InlineSpan প্রদর্শন করে।
+   - সাধারণ RichText ব্যবহারের বিকল্প হতে পারে।
+
+4. SelectableText.rich()
+   - Rich Text-কে Selectable করে প্রদর্শন করে।
+
+5. TextAlign
+   - Text Alignment নির্ধারণ করে।
+
+6. TextOverflow
+   - Text সীমা অতিক্রম করলে কীভাবে প্রদর্শিত হবে তা নির্ধারণ করে।
+
+7. TextScaler
+   - Text Scaling নিয়ন্ত্রণ করে।
+
+8. TextStyle
+   - Text-এর Font, Color, Decoration ও অন্যান্য Style নির্ধারণ করে।
+
+9. GestureRecognizer / TapGestureRecognizer
+   - TextSpan-এর নির্দিষ্ট অংশে Gesture Interaction যোগ করে।
+   - তৈরি করা Recognizer-এর dispose() অবশ্যই owner Widget-এ call করতে হবে।
+================================================================================
+*/
 /*
 ================================================================================
 🇧🇩 6. EXTRA LEARNING (ADDITIONAL PRACTICE)
@@ -625,43 +663,6 @@ const Text.rich(
 
 
 
-================================================================================
-*/
-/*
-================================================================================
-🇧🇩 5. RELATED API REFERENCE
-================================================================================
-
-1. InlineSpan
-   - TextSpan ও WidgetSpan-এর Base Class।
-   - Text-এর Inline Content ও Span Structure নির্ধারণ করে।
-
-2. WidgetSpan
-   - RichText-এর মধ্যে Widget যুক্ত করতে ব্যবহৃত হয়।
-   - alignment, baseline ও child গুরুত্বপূর্ণ বৈশিষ্ট্য।
-
-3. Text.rich()
-   - Text Widget-এর মাধ্যমে InlineSpan প্রদর্শন করে।
-   - সাধারণ RichText ব্যবহারের বিকল্প হতে পারে।
-
-4. SelectableText.rich()
-   - Rich Text-কে Selectable করে প্রদর্শন করে।
-
-5. TextAlign
-   - Text Alignment নির্ধারণ করে।
-
-6. TextOverflow
-   - Text সীমা অতিক্রম করলে কীভাবে প্রদর্শিত হবে তা নির্ধারণ করে।
-
-7. TextScaler
-   - Text Scaling নিয়ন্ত্রণ করে।
-
-8. TextStyle
-   - Text-এর Font, Color, Decoration ও অন্যান্য Style নির্ধারণ করে।
-
-9. GestureRecognizer / TapGestureRecognizer
-   - TextSpan-এর নির্দিষ্ট অংশে Gesture Interaction যোগ করে।
-   - তৈরি করা Recognizer-এর dispose() অবশ্যই owner Widget-এ call করতে হবে।
 ================================================================================
 */
 /*
