@@ -1,226 +1,305 @@
-// File: 01.Border.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const BorderPracticeApp());
+
+class BorderPracticeApp extends StatelessWidget {
+  const BorderPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('01.Border Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Container(
-          width: 240,
-          height: 140,
-          decoration: BoxDecoration(
-            color: Colors.deepPurple.shade50,
-            border: Border.all(color: Colors.deepPurple, width: 3),
-            borderRadius: BorderRadius.circular(24),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Border Practice')),
+        body: Center(
+          child: Container(
+            width: 240,
+            height: 140,
+            decoration: BoxDecoration(
+              color: Colors.deepPurple.shade50,
+              border: const Border(
+                top: BorderSide(color: Colors.deepPurple, width: 3),
+                right: BorderSide(color: Colors.teal, width: 5),
+                bottom: BorderSide(color: Colors.orange, width: 3),
+                left: BorderSide(color: Colors.green, width: 5),
+              ),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: const Center(child: Text('Border')),
           ),
-          child: const Center(child: Text("Border")),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 Section 2: লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget Focused Explanation)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Container ]
-
-📌 Border-এর মূল কাজ ও ভূমিকা (Purpose of Border):
-1. উদ্দেশ্য (Purpose):
-   - বক্সের চারপাশে বর্ডার তৈরি করা (outline)।
-   - Border.all, Border.only, Border.bottom, Border.top, Border.left, Border.right ইত্যাদি বিভিন্ন প্যাটার্নে বর্ডার সেট করা।
-
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - color: বর্ডারর রঙ (Color).
-   - width: বর্ডারর প্রস্থ (width, default 1.0).
-   - style: বর্ডারর স্টাইল (solid, dashed, dotted, double, inset, outset, ridge, groove, doubleDashed)।
-   - width: বর্ডারর প্রস্থ (width, default 1.0).
-   - width: বর্ডারর প্রস্থ (width, default 1.0).
-================================================================================
-*/
-
-/*
-================================================================================
-Section 3: Border – ALL PROPERTIES WITH DEFAULT VALUES
-================================================================================
-- color: Color? = null  (values: any Color or null)
-- width: double? = null  (values: any double or null)
-- style: BorderStyle? = null  (values: BorderStyle.solid, .dashed, .dotted, .double, .inset, .outset, .ridge, .groove, .doubleDashed)
-- width: double? = null  (values: any double or null)
-- width: double? = null  (values: any double or null)
-================================================================================
-*/
-
-/*
-================================================================================
-Section 4: BorderSide – ALL MAIN PROPERTIES WITH DEFAULT VALUES
-================================================================================
-- color: Color? = null  (values: any Color or null)
-- width: double? = null  (values: any double or null)
-- style: BorderStyle? = null  (values: BorderStyle.solid, .dashed, .dotted, .double, .inset, .outset, .ridge, .groove, .doubleDashed)
-================================================================================
-*/
-
-/*
-================================================================================
-Section 5: EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-🔗 Related Widgets: Border, BorderSide, Container, BoxDecoration, BorderRadius
-📝 Practice Tasks:
-1. Border.only( top: 2.0, color: Colors.red) ব্যবহার করুন。
-2. Border.style = BorderStyle.dashed এবং width = 2.0 সেট করুন।
-3. Border.all( width: 4.0, color: Colors.blue) ব্যবহার করে পুরো বক্সের বর্ডার সেট করুন।
-💡 Snippet:
-```dart
-Container(
-  decoration: BoxDecoration(
-    border: Border.all(color: Colors.blue, width: 2.0, style: BorderStyle.dashed),
-  ),
-)
-```
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Border)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Border ]
-
-📌 Border-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Border কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `decoration`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `border`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `borderRadius`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `values`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Border-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. BoxDecoration.border একটি BoxBorder গ্রহণ করে।
+2. Border চারটি side—top, right, bottom ও left—আলাদাভাবে configure করে।
+3. প্রতিটি side-এর জন্য BorderSide object দেওয়া হয়েছে।
+4. প্রতিটি BorderSide-এর color ও width আলাদা হতে পারে।
+5. BorderRadius rounded rectangle-এর corner configure করে।
+6. Border uniform না হলে প্রতিটি side-এর style/width/color অনুযায়ী painting হয়।
 
 ================================================================================
-🇧🇩 3. BORDER – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – BORDER
 ================================================================================
 
-Border:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. width: এই ফাইলে ব্যবহৃত named argument
-  // 6. height: এই ফাইলে ব্যবহৃত named argument
-  // 7. decoration: এই ফাইলে ব্যবহৃত named argument
-  // 8. color: এই ফাইলে ব্যবহৃত named argument
-  // 9. border: এই ফাইলে ব্যবহৃত named argument
-  // 10. borderRadius: এই ফাইলে ব্যবহৃত named argument
-  // 11. style: এই ফাইলে ব্যবহৃত named argument
-  // 12. values: এই ফাইলে ব্যবহৃত named argument
-  // 13. Widgets: এই ফাইলে ব্যবহৃত named argument
-  // 14. Tasks: এই ফাইলে ব্যবহৃত named argument
+📌 Border কী?
+   - Box-এর চারপাশের চারটি edge-এর border configuration।
+   - Border হলো BoxBorder-এর concrete implementation এবং ShapeBorder-এর subclass।
+   - BorderSide দিয়ে প্রতিটি edge-এর color, width, style ও stroke alignment নির্ধারণ হয়।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 চারটি side:
+   - top
+   - right
+   - bottom
+   - left
+
+📌 Border তৈরি করার পদ্ধতি:
+   1. Border(...) – প্রতিটি side আলাদাভাবে নির্ধারণ।
+   2. Border.all(...) – চার পাশে একই border।
+   3. Border.fromBorderSide(...) – একটি BorderSide চার পাশে প্রয়োগ।
+   4. Border.symmetric(...) – vertical ও horizontal side pair নির্ধারণ।
+
+📌 গুরুত্বপূর্ণ নিয়ম:
+   1. BorderSide.none side paint করে না।
+   2. BorderStyle enum-এ শুধু solid ও none আছে।
+   3. Dashed/dotted/double BorderStyle values Flutter-এর BorderSide-এ নেই।
+   4. width: 0.0 hairline border; এটি সাধারণভাবে invisible border নয়।
+   5. strokeAlign border-এর ভিতরে/কেন্দ্রে/বাইরে paint position নিয়ন্ত্রণ করে।
+   6. isUniform true হলে border painting সাধারণত বেশি efficient।
+   7. Rounded border বা circle-এর ক্ষেত্রে uniform color/style-এর সীমাবদ্ধতা আছে।
+
+📌 শেখার লক্ষ্য:
+   - চার side আলাদাভাবে configure করা।
+   - Uniform ও non-uniform border তুলনা করা।
+   - BorderSide ও Border-এর সম্পর্ক বোঝা।
+   - Border এবং BorderDirectional-এর পার্থক্য বোঝা।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – BOXDECORATION
+🇧🇩 4. MAIN API REFERENCE – BORDER
 ================================================================================
 
-BoxDecoration:
-  // এই ফাইলে শনাক্ত companion/configuration type: BoxDecoration
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 A. Border constructor
+
+const Border({
+  BorderSide top = BorderSide.none,
+  BorderSide right = BorderSide.none,
+  BorderSide bottom = BorderSide.none,
+  BorderSide left = BorderSide.none,
+})
+
+   - প্রতিটি side আলাদাভাবে configure করে।
+   - সব side-এর default BorderSide.none।
+
+📌 B. Border.all()
+
+Border.all({
+  Color color = const Color(0xFF000000),
+  double width = 1.0,
+  BorderStyle style = BorderStyle.solid,
+  double strokeAlign = BorderSide.strokeAlignInside,
+})
+
+   - চার পাশে একই color, width, style ও strokeAlign প্রয়োগ করে।
+
+📌 C. Border.fromBorderSide()
+
+const Border.fromBorderSide(BorderSide side)
+
+   - একটি BorderSide চার পাশে প্রয়োগ করে।
+
+📌 D. Border.symmetric()
+
+const Border.symmetric({
+  BorderSide vertical = BorderSide.none,
+  BorderSide horizontal = BorderSide.none,
+})
+
+   - vertical → left ও right side।
+   - horizontal → top ও bottom side।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 BORDER – PROPERTIES
 ================================================================================
 
-📌 A. Basic use
-   - `Border`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. top → BorderSide
+   - Top edge configuration।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, width` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+2. right → BorderSide
+   - Right edge configuration।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+3. bottom → BorderSide
+   - Bottom edge configuration।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+4. left → BorderSide
+   - Left edge configuration।
 
-📌 G. Important Related Widgets / APIs:
-   - Border, BoxDecoration, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+5. dimensions → EdgeInsetsGeometry
+   - চার side-এর border width-এর inset representation।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Border-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+6. isUniform → bool
+   - চার side identical কি না।
+
+7. preferPaintInterior → bool
+   - ShapeBorder-এর interior paint implementation preference।
+
+================================================================================
+🇧🇩 4.2 BORDER – METHODS AND OPERATORS
+================================================================================
+
+1. add(ShapeBorder other, {bool reversed = false}) → Border?
+   - অন্য ShapeBorder-এর সঙ্গে border combine করার চেষ্টা করে।
+
+2. scale(double t) → Border
+   - BorderSide-গুলোর width scale করে।
+
+3. Border.lerp(Border? a, Border? b, double t) → Border?
+   - দুইটি Border-এর মধ্যে interpolation করে।
+
+4. Border.merge(Border a, Border b) → Border
+   - দুইটি Border combine করে।
+
+5. paint(
+     Canvas canvas,
+     Rect rect, {
+       TextDirection? textDirection,
+       BoxShape shape = BoxShape.rectangle,
+       BorderRadius? borderRadius,
+     }
+   ) → void
+   - নির্দিষ্ট Rect-এর চারপাশে border paint করে।
+
+6. getInnerPath(Rect rect, {TextDirection? textDirection}) → Path
+   - Border-এর inner edge path।
+
+7. getOuterPath(Rect rect, {TextDirection? textDirection}) → Path
+   - Border-এর outer edge path।
+
+8. hitTest(Rect rect, Offset position, {TextDirection? textDirection}) → bool
+   - Border boundary-তে point hit করেছে কি না।
+
+9. operator +(ShapeBorder other) → ShapeBorder
+   - দুইটি shape border combine করে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. BorderSide
+   - Individual border side-এর color/width/style/strokeAlign configure করে।
+
+2. BoxBorder
+   - Border ও BorderDirectional-এর abstract base class।
+
+3. BorderDirectional
+   - TextDirection-aware start/end border configure করে।
+
+4. BorderStyle
+   - solid ও none style enum values।
+
+5. BoxDecoration
+   - border property-তে Border গ্রহণ করে।
+
+6. BorderRadius
+   - Rounded rectangle corner configure করে।
+
+7. ShapeBorder
+   - Shape outline-এর abstract base class।
+
+8. TableBorder
+   - Table-এর outer ও inner border configure করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Uniform border
+
+const Border.all(
+  color: Colors.teal,
+  width: 2,
+);
+
+📌 B. Only selected sides
+
+const Border(
+  top: BorderSide(color: Colors.red, width: 2),
+  bottom: BorderSide(color: Colors.blue, width: 2),
+);
+
+📌 C. Symmetric border
+
+const Border.symmetric(
+  vertical: BorderSide(color: Colors.teal, width: 2),
+  horizontal: BorderSide(color: Colors.orange, width: 1),
+);
+
+📌 D. No border on one side
+
+const Border(
+  top: BorderSide(color: Colors.teal, width: 2),
+  right: BorderSide.none,
+  bottom: BorderSide(color: Colors.teal, width: 2),
+  left: BorderSide(color: Colors.teal, width: 2),
+);
+
+📌 E. Outside stroke alignment
+
+const Border.all(
+  color: Colors.deepPurple,
+  width: 3,
+  strokeAlign: BorderSide.strokeAlignOutside,
+);
+
+📌 F. Read border dimensions
+
+final EdgeInsetsGeometry insets = const Border.all(
+  width: 3,
+).dimensions;
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Border
+- BorderSide
+- BorderStyle
+- BoxBorder
+- BorderDirectional
+- ShapeBorder
+- BorderRadius
+- BoxDecoration
+- Container
+- TableBorder
+- EdgeInsetsGeometry
+- Canvas
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a uniform border using Border.all().
+2. Give each of the four sides a different color and width.
+3. Create a border using Border.fromBorderSide().
+4. Compare Border.symmetric() with Border(...).
+5. Set one side to BorderSide.none.
+6. Compare BorderSide.strokeAlignInside, center and outside.
+7. Read dimensions and isUniform.
+8. Use Border.lerp() to animate border width/color.
+9. Compare Border and BorderDirectional in RTL layout.
+10. Use Border inside BoxDecoration.
 
 ================================================================================
 */
