@@ -20,8 +20,22 @@ class BottomSheetLessonPage extends StatefulWidget {
   State<BottomSheetLessonPage> createState() => _BottomSheetLessonPageState();
 }
 
-class _BottomSheetLessonPageState extends State<BottomSheetLessonPage> {
+class _BottomSheetLessonPageState extends State<BottomSheetLessonPage>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _sheetController =
+      BottomSheet.createAnimationController(this);
   bool _visible = true;
+
+  @override
+  void dispose() {
+    _sheetController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _closeSheet() async {
+    await _sheetController.reverse();
+    if (mounted) setState(() => _visible = false);
+  }
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -46,7 +60,7 @@ class _BottomSheetLessonPageState extends State<BottomSheetLessonPage> {
                       children: [
                         const Text('Persistent BottomSheet'),
                         TextButton(
-                          onPressed: () => setState(() => _visible = false),
+                          onPressed: _closeSheet,
                           child: const Text('Close'),
                         ),
                       ],
@@ -85,23 +99,35 @@ modal sheet-এর জন্য showModalBottomSheet ব্যবহার ক�
 🇧🇩 4. MAIN API REFERENCE
 ================================================================================
 BottomSheet({
-  required VoidCallback onClosing,
-  required WidgetBuilder builder,
+  AnimationController? animationController,
+  bool enableDrag = true,
+  bool? showDragHandle,
+  Color? dragHandleColor,
+  Size? dragHandleSize,
+  BottomSheetDragStartHandler? onDragStart,
+  BottomSheetDragEndHandler? onDragEnd,
   Color? backgroundColor,
+  Color? shadowColor,
   double? elevation,
   ShapeBorder? shape,
   Clip? clipBehavior,
   BoxConstraints? constraints,
-  bool enableDrag = true,
-  bool showDragHandle = false,
-  ...
+  required VoidCallback onClosing,
+  required WidgetBuilder builder,
 })
 
 - onClosing: sheet close হতে শুরু করলে callback।
 - builder: sheet content।
 - enableDrag: drag dismiss allow।
-- showDragHandle: drag handle দেখায়।
-- backgroundColor/elevation/shape: sheet appearance।
+- showDragHandle: drag handle দেখায়; null হলে BottomSheetThemeData/default value।
+- animationController: sheet animation controller; enableDrag true অথবা showDragHandle true হলে non-null দিতে হয়।
+- onDragStart/onDragEnd: drag gesture lifecycle callbacks।
+- dragHandleColor/dragHandleSize: drag handle styling।
+- backgroundColor/shadowColor/elevation/shape: sheet appearance।
+
+📌 BottomSheet.createAnimationController(vsync, {AnimationStyle? sheetAnimationStyle})
+   → AnimationController
+   - BottomSheet-এর জন্য উপযুক্ত controller তৈরি করে; owner-কে dispose করতে হয়।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
