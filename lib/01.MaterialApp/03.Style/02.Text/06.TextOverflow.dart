@@ -138,11 +138,12 @@ class _OverflowExample extends StatelessWidget {
 2. name → String
    - Enum value-এর নাম।
 
-3. values → List<TextOverflow>
-   - সব enum value-এর constant list।
-
-4. hashCode → int
+3. hashCode → int
    - Object hash code।
+
+📌 Static member:
+   - TextOverflow.values → List<TextOverflow>
+   - সব enum value-এর constant list; এটি instance property নয়।
 
 ================================================================================
 🇧🇩 4. TEXTOVERFLOW – INHERITED ENUM METHODS AND OPERATORS
