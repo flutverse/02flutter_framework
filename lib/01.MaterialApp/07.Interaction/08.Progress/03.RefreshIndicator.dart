@@ -19,7 +19,9 @@ class RootApp extends StatelessWidget {
           // 🏷️ onRefresh: async refresh callback
           // 🔹 Default: required
           // 📋 All Options: [Future<void> Function()]
-          onRefresh: () async {\n            await Future<void>.delayed(const Duration(seconds: 1));\n          },
+          onRefresh: () async {
+            await Future<void>.delayed(const Duration(seconds: 1));
+          },
           // 🏷️ displacement: spinner offset
           // 🔹 Default: 40.0
           // 📋 All Options: [double]
