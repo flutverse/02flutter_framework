@@ -1,6 +1,5 @@
 // File: 02.Leading_Trailing_Actions.dart
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 
 void main() => runApp(const RootApp());
 
@@ -8,217 +7,139 @@ class RootApp extends StatelessWidget {
   const RootApp({super.key});
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('Leading & Trailing Actions'),
-        backgroundColor: Colors.orange,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: SizedBox(
-          width: 360,
-          height: 620,
-          child: CupertinoPageScaffold(
-            navigationBar: CupertinoNavigationBar(
-              // 🏷️ leading: বামদিকে back-button বা action
-              // 🔹 Default: null
-              // 📋 All Options: [Widget?, null]
-              leading: CupertinoButton(
+  Widget build(BuildContext context) => const CupertinoApp(
+        debugShowCheckedModeBanner: false,
+        home: ActionsPage(),
+      );
+}
+
+class ActionsPage extends StatelessWidget {
+  const ActionsPage({super.key});
+
+  @override
+  Widget build(BuildContext context) => CupertinoPageScaffold(
+        navigationBar: CupertinoNavigationBar(
+          leading: CupertinoButton(
+            padding: EdgeInsets.zero,
+            onPressed: () => Navigator.of(context).maybePop(),
+            child: const Icon(CupertinoIcons.chevron_back),
+          ),
+          middle: const Text('Profile'),
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              CupertinoButton(
                 padding: EdgeInsets.zero,
-                onPressed: () {},
-                child: const Icon(CupertinoIcons.chevron_back),
-              ),
-              // 🏷️ middle: কেন্দ্রের শিরোনাম
-              // 🔹 Default: null
-              // 📋 All Options: [Widget?, null]
-              middle: const Text('Profile'),
-              // 🏷️ trailing: ডানদিকে action group
-              // 🔹 Default: null
-              // 📋 All Options: [Widget?, null]
-              trailing: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  CupertinoButton(
-                    padding: EdgeInsets.zero,
-                    onPressed: () {},
-                    child: const Icon(CupertinoIcons.search),
+                onPressed: () => showCupertinoDialog<void>(
+                  context: context,
+                  builder: (context) => CupertinoAlertDialog(
+                    title: const Text('Search'),
+                    content: const Text('Search action selected.'),
+                    actions: [
+                      CupertinoDialogAction(
+                        onPressed: () => Navigator.pop(context),
+                        child: const Text('OK'),
+                      ),
+                    ],
                   ),
-                  const SizedBox(width: 8),
-                  CupertinoButton(
-                    padding: EdgeInsets.zero,
-                    onPressed: () {},
-                    child: const Icon(CupertinoIcons.ellipsis_circle),
-                  ),
-                ],
-              ),
-              // 🏷️ backgroundColor: ছোট action bar এর backdrop color
-              // 🔹 Default: Color(0x00FFFFFF)
-              // 📋 All Options: [Color?, null]
-              backgroundColor: CupertinoColors.systemBackground.withValues(
-                alpha: 0.9,
-              ),
-            ),
-            child: const SafeArea(
-              child: Center(
-                child: Text(
-                  'Actions on both ends',
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w500),
                 ),
+                child: const Icon(CupertinoIcons.search),
               ),
-            ),
+              CupertinoButton(
+                padding: EdgeInsets.zero,
+                onPressed: () => showCupertinoDialog<void>(
+                  context: context,
+                  builder: (context) => CupertinoAlertDialog(
+                    title: const Text('More options'),
+                    actions: [
+                      CupertinoDialogAction(
+                        onPressed: () => Navigator.pop(context),
+                        child: const Text('Close'),
+                      ),
+                    ],
+                  ),
+                ),
+                child: const Icon(CupertinoIcons.ellipsis_circle),
+              ),
+            ],
           ),
         ),
-      ),
-    ),
-  );
+        child: const SafeArea(
+          child: Center(child: Text('Actions on both ends')),
+        ),
+      );
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: CupertinoNavigationBar)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ AppBar ➔ Center ➔ SizedBox ➔ CupertinoPageScaffold ➔ CupertinoNavigationBar
-
-📌 CupertinoNavigationBar-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - বাম ও ডান পাশে ডাইনামিক action widgets দিয়ে iOS-স্টাইল navigation controls তৈরি করে।
-
-2. প্যারামিটার ম্যাপিং:
-   - leading, middle, trailing তিনটি অংশের সমন্বয়ে navigation context তৈরী হয়; backgroundColor পুরো বারটির ভিজ্যুয়াল বেসিক স্টাইল নির্ধারণ করে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Leading Trailing Actions)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   CupertinoApp ➔ CupertinoPageScaffold ➔ ... ➔ [ 🎯 Leading Trailing Actions ]
-
-📌 Leading Trailing Actions-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Leading Trailing Actions কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `navigationBar`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `leading`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Default`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Options`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onPressed`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Leading Trailing Actions-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+এই উদাহরণে CupertinoNavigationBar-এর leading ও trailing অংশে action button
+দেখানো হয়েছে। Search ও more button চাপলে Cupertino dialog খোলে।
 
 ================================================================================
-🇧🇩 3. LEADING TRAILING ACTIONS – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-
-Leading Trailing Actions:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. width: এই ফাইলে ব্যবহৃত named argument
-  // 6. height: এই ফাইলে ব্যবহৃত named argument
-  // 7. navigationBar: এই ফাইলে ব্যবহৃত named argument
-  // 8. leading: এই ফাইলে ব্যবহৃত named argument
-  // 9. Default: এই ফাইলে ব্যবহৃত named argument
-  // 10. Options: এই ফাইলে ব্যবহৃত named argument
-  // 11. padding: এই ফাইলে ব্যবহৃত named argument
-  // 12. onPressed: এই ফাইলে ব্যবহৃত named argument
-  // 13. middle: এই ফাইলে ব্যবহৃত named argument
-  // 14. trailing: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+1. ActionsPage একটি CupertinoPageScaffold তৈরি করে।
+2. leading বাম পাশে back action দেখায়।
+3. middle navigation bar-এর title দেখায়।
+4. trailing-এর Row-তে দুটি action button রাখা হয়েছে।
+5. CupertinoButton-এর onPressed callback-এ dialog দেখানো হয়েছে।
+6. Navigator.maybePop বর্তমান route pop করা সম্ভব হলে pop করে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – TEXTSTYLE
+🇧🇩 3. LEARNING TOPIC – LEADING AND TRAILING ACTIONS
 ================================================================================
-
-TextStyle:
-  // এই ফাইলে শনাক্ত companion/configuration type: TextStyle
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+CupertinoNavigationBar-এর leading সাধারণত back/menu action-এর জন্য এবং
+trailing এক বা একাধিক action-এর জন্য ব্যবহৃত হয়। দুই property-ই Widget? নেয়।
+একাধিক trailing action সাজাতে Row ব্যবহার করা যায়; mainAxisSize.min দিলে Row
+শুধু প্রয়োজনীয় জায়গা নেয়। Action button-এ অর্থপূর্ণ callback দিতে হবে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE
 ================================================================================
+- leading: Widget?; navigation bar-এর বাম পাশের widget।
+- middle: Widget?; কেন্দ্রীয় title widget।
+- trailing: Widget?; ডান পাশের widget।
+- CupertinoButton.onPressed: VoidCallback?; button press callback।
+- CupertinoButton.padding: button-এর ভিতরের padding।
+- Navigator.maybePop: বর্তমান route pop করা সম্ভব হলে pop করে।
+- showCupertinoDialog: Cupertino-style dialog দেখায়।
 
-📌 A. Basic use
-   - `Leading Trailing Actions`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+- Row: child widgets horizontalভাবে সাজায়।
+- MainAxisSize.min: Row-কে content-এর প্রয়োজনীয় width নিতে বলে।
+- CupertinoAlertDialog: Cupertino-style alert dialog।
+- CupertinoDialogAction: dialog-এর action button।
+- Navigator: route navigation পরিচালনা করে।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, width` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+- trailing-এ দুইটির বেশি action যোগ করে spacing পরীক্ষা করুন।
+- leading-এ menu button বসিয়ে drawer বা custom menu খুলুন।
+- button-এর semantic label ও tooltip প্রয়োজন অনুযায়ী যোগ করুন।
+- narrow screen-এ action-এর সংখ্যা সীমিত রাখুন।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+- CupertinoNavigationBar
+- CupertinoButton
+- CupertinoPageScaffold
+- CupertinoAlertDialog
+- CupertinoDialogAction
+- Row
+- Navigator
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
-
-📌 G. Important Related Widgets / APIs:
-   - Leading Trailing Actions, TextStyle, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
-
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Leading Trailing Actions-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
-
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+1. Search action-এর dialog-এর বদলে search page খুলুন।
+2. trailing-এ একটি নতুন action যোগ করুন।
+3. leading button দিয়ে আগের route-এ ফিরে যান।
+4. ছোট screen-এ action group-এর layout পরীক্ষা করুন।
 ================================================================================
 */
