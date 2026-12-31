@@ -11,12 +11,12 @@ class RootApp extends StatelessWidget {
     home: Scaffold(
       appBar: AppBar(
         title: const Text('06.BottomSheet Practice'),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: Colors.teal,
         foregroundColor: Colors.white,
       ),
       body: Center(
         child: BottomSheet(
-          onClosing: () {},
+          onClosing: () => debugPrint('BottomSheet is closing'),
           builder: (context) => const SizedBox(
             height: 120,
             child: Center(child: Text('Bottom sheet')),
