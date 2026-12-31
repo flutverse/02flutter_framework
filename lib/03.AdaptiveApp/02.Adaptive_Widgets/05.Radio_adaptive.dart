@@ -211,8 +211,6 @@ Radio নিজে application-এর selected value সংরক্ষণ ক�
      Radio<T>.adaptive({
        Key? key,
        required T value,
-       required T? groupValue,
-       required ValueChanged<T?>? onChanged,
        MouseCursor? mouseCursor,
        bool toggleable = false,
        Color? activeColor,
@@ -230,13 +228,6 @@ Radio নিজে application-এর selected value সংরক্ষণ ক�
 
    value
      - Radio option-এর নিজস্ব value।
-
-   groupValue
-     - Radio group-এর selected value।
-
-   onChanged
-     - Selection পরিবর্তনের callback।
-     - null হলে Radio disabled থাকে।
 
    activeColor
      - Selected Radio-এর active color।
@@ -267,9 +258,9 @@ Radio নিজে application-এর selected value সংরক্ষণ ক�
 
 3. RadioGroup<T>
 
-   - Radio group-এর selection state ও interaction পরিচালনা করার Widget।
-   - বর্তমান Flutter API-তে Radio group তৈরির জন্য এটি প্রাসঙ্গিক।
-   - Legacy groupValue/onChanged pattern-এর পরিবর্তে RadioGroup ব্যবহার করা যায়।
+   - Radio group-এর selected value ও change callback manage করে।
+   - RadioGroup-এর child Radio controls-এ groupValue/onChanged আলাদা করে দিতে হয় না।
+   - RadioGroup.onChanged null হলে group-এর Radio controls disabled থাকে।
 
 ================================================================================
 05. RELATED API REFERENCE
@@ -314,45 +305,48 @@ Radio নিজে application-এর selected value সংরক্ষণ ক�
 
 A. Basic Radio
 
-   Radio<int>.adaptive(
-     value: 1,
+   RadioGroup<int>(
      groupValue: selectedValue,
-     onChanged: (value) {},
+     onChanged: (value) => setState(() => selectedValue = value ?? selectedValue),
+     child: const Radio<int>.adaptive(value: 1),
    )
 
 B. Custom Active Color
 
-   Radio<int>.adaptive(
-     value: 1,
+   RadioGroup<int>(
      groupValue: selectedValue,
-     onChanged: (value) {},
-     activeColor: Colors.teal,
+     onChanged: (value) => setState(() => selectedValue = value ?? selectedValue),
+     child: const Radio<int>.adaptive(
+       value: 1,
+       activeColor: Colors.teal,
+     ),
    )
 
 C. Disabled Radio
 
-   Radio<int>.adaptive(
-     value: 1,
+   RadioGroup<int>(
      groupValue: selectedValue,
      onChanged: null,
+     child: const Radio<int>.adaptive(value: 1),
    )
 
 D. Toggleable Radio
 
-   Radio<int>.adaptive(
-     value: 1,
+   RadioGroup<int>(
      groupValue: selectedValue,
-     toggleable: true,
-     onChanged: (value) {},
+     onChanged: (value) => setState(() => selectedValue = value ?? selectedValue),
+     child: const Radio<int>.adaptive(value: 1, toggleable: true),
    )
 
 E. RadioListTile
 
-   RadioListTile<int>.adaptive(
-     title: const Text('Option 1'),
-     value: 1,
+   RadioGroup<int>(
      groupValue: selectedValue,
-     onChanged: (value) {},
+     onChanged: (value) => setState(() => selectedValue = value ?? selectedValue),
+     child: const RadioListTile<int>.adaptive(
+       title: Text('Option 1'),
+       value: 1,
+     ),
    )
 
 F. Important Notes
