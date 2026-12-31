@@ -74,7 +74,7 @@ ActionChip({
   EdgeInsetsGeometry? labelPadding,
   required VoidCallback? onPressed,
   double? pressElevation,
-  Color? tooltip,
+  String? tooltip,
   ShapeBorder? shape,
   Clip clipBehavior = Clip.none,
   FocusNode? focusNode,
