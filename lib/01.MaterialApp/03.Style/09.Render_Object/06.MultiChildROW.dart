@@ -23,7 +23,7 @@ class MultiChildRenderObjectWidgetPracticeApp extends StatelessWidget {
           child: OverlayRenderWidget(
             children: [
               ColoredBox(
-                color: Colors.deepPurple,
+                color: Colors.teal,
                 child: SizedBox(width: 130, height: 90),
               ),
               ColoredBox(
@@ -31,7 +31,7 @@ class MultiChildRenderObjectWidgetPracticeApp extends StatelessWidget {
                 child: SizedBox(width: 110, height: 70),
               ),
               ColoredBox(
-                color: Colors.orange,
+                color: Colors.teal,
                 child: SizedBox(width: 90, height: 50),
               ),
             ],
