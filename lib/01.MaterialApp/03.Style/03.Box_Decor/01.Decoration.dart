@@ -20,7 +20,7 @@ class DecorationPracticeApp extends StatelessWidget {
         body: Center(
           child: DecoratedBox(
             decoration: BoxDecoration(
-              color: Colors.deepPurple.shade100,
+              color: Colors.teal.shade100,
               borderRadius: BorderRadius.circular(20),
               boxShadow: const [
                 BoxShadow(
