@@ -9,6 +9,7 @@ class RootApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => const CupertinoApp(
         debugShowCheckedModeBanner: false,
+        theme: const CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
         home: RefreshPage(),
       );
 }
@@ -51,6 +52,7 @@ class _RefreshPageState extends State<RefreshPage> {
                   Center(
                 child: CupertinoActivityIndicator.partiallyRevealed(
                   radius: 12,
+                  color: CupertinoColors.systemTeal,
                   progress: (pulledExtent / refreshTriggerPullDistance)
                       .clamp(0.0, 1.0)
                       .toDouble(),
