@@ -6,9 +6,7 @@ import 'package:flutter/material.dart';
 ================================================================================
 */
 
-void main() {
-  runApp(const ClipRRectPracticeApp());
-}
+void main() => runApp(const ClipRRectPracticeApp());
 
 class ClipRRectPracticeApp extends StatelessWidget {
   const ClipRRectPracticeApp({super.key});
@@ -18,12 +16,17 @@ class ClipRRectPracticeApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
-        appBar: AppBar(title: const Text('ClipRRect Widget Practice')),
-            body: Center(
-               child: ClipRRect(
-            borderRadius: BorderRadius.circular(24),
+        appBar: AppBar(title: const Text('ClipRRect Practice')),
+        body: Center(
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(28),
             clipBehavior: Clip.antiAlias,
-            child: Container(width: 220, height: 120, color: Colors.deepPurple),
+            child: Image.network(
+              'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
+              width: 240,
+              height: 160,
+              fit: BoxFit.cover,
+            ),
           ),
         ),
       ),
@@ -33,112 +36,231 @@ class ClipRRectPracticeApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: ClipRRect)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 ClipRRect ]
+1. ClipRRect একটি SingleChildRenderObjectWidget।
+2. borderRadius চারটি corner-এর rounded radius নির্ধারণ করে।
+3. clipBehavior: Clip.antiAlias rounded edge smooth করে।
+4. Image.network child হিসেবে render হয়।
+5. width/height ClipRRect-এর child bounds নির্ধারণ করে।
+6. fit: BoxFit.cover image-কে bounds পূর্ণ করার মতো scale/crop করে।
+7. clipper non-null হলে borderRadius উপেক্ষিত হয়।
 
-📌 ClipRRect-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Child widget-কে rounded rectangle region-এ clip করা।
-   - borderRadius দিয়ে rounded corners control।
-   - Overflowing content কাটা ফেলা।
-
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - child: Widget - যে widget clip হবে।
-   - borderRadius: BorderRadius - corner radius।
-   - clipBehavior: Clip - clipping quality (none, hardEdge, antiAlias, antiAliasWithSaveLayer)।
-   - clipper: CustomClipper<RRect>? - custom rounded rect clipper।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - Rounded Rect Clipping
-   - Border Radius Control
-   - Clip Behavior Control
-   - Custom Clipper Support
-
-4. Child Relationship:
-   - ClipRRect একটি SingleChildRenderObjectWidget।
-   - child property থাকে।
-
-5. State Management:
-   - ClipRRect একটি StatelessWidget।
-   - Parent rebuild হলে clip পরিবর্তিত হতে পারে।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Clip.antiAlias smooth edges দেয়।
-   - borderRadius default BorderRadius.zero।
-   - CustomClipper<RRect> দিয়ে custom rounded rect define করা যায়।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Rounded rect clipping বোঝা।
-   - BorderRadius ব্যবহার।
-   - Clip behavior নির্বাচন।
-   - Custom clipper ব্যবহার।
 ================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 3. CLIPRRECT – API / CONFIGURATION NOTES
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – CLIPRRECT
 ================================================================================
 
-ClipRRect:
-  // এই topic-এর মূল API ও configuration Section 1-এর ব্যবহারের সঙ্গে মিলিয়ে দেখুন।
-  // Clip-related widgets-এর ক্ষেত্রে:
-  // clipper: CustomClipper<T>?
-  // clipBehavior: Clip (Clip.none, Clip.hardEdge, Clip.antiAlias,
-  //              Clip.antiAliasWithSaveLayer)
-  // child: Widget (যেখানে constructor-এ child গ্রহণ করা হয়)
-  // প্রতিটি property-এর null/default behavior সংশ্লিষ্ট constructor অনুযায়ী যাচাই করুন。
-*/
+📌 ClipRRect কী?
+   - Child widget-কে rounded rectangle region-এ clip করে।
+   - এটি SingleChildRenderObjectWidget।
+   - Default clip shape child/layout bounds অনুযায়ী rounded rectangle।
 
-/*
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. borderRadius default BorderRadius.zero।
+   2. clipper default null।
+   3. clipBehavior default Clip.antiAlias।
+   4. child optional।
+   5. clipper non-null হলে borderRadius ignored হয়।
+   6. ClipRRect child-এর layout size পরিবর্তন করে না; শুধু paint clip করে।
+   7. ClipRRect ও child-এর bounds mismatch হলে corner clipping অপ্রত্যাশিত দেখাতে পারে।
+   8. Clip.antiAliasWithSaveLayer extra offscreen layer তৈরি করতে পারে; সাধারণত expensive।
+
+📌 BorderRadiusGeometry:
+   - BorderRadius physical left/right corner configure করে।
+   - BorderRadiusDirectional logical start/end corner configure করে।
+
+📌 শেখার লক্ষ্য:
+   - Rounded rectangle clipping বোঝা।
+   - BorderRadius ও BorderRadiusDirectional ব্যবহার করা।
+   - CustomClipper<RRect> implement করা।
+   - Image/card/avatar clipping করা।
+
 ================================================================================
-🇧🇩 4. CLIPPING CONFIGURATION – MAIN VALUES
-================================================================================
-
-// Clip:
-  // Clip.none
-  // Clip.hardEdge
-  // Clip.antiAlias
-  // Clip.antiAliasWithSaveLayer
-
-// CustomClipper<T> (যেখানে প্রযোজ্য):
-  // getClip(Size size): clipping geometry তৈরি করে
-  // shouldReclip(covariant oldClipper): পুরোনো clipper-এর সঙ্গে তুলনা করে
-*/
-
-/*
-================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – CLIPRRECT
 ================================================================================
 
-📌 A. Basic ClipRRect
-   - Section 1-এর example রান করে clipping boundary পর্যবেক্ষণ করুন।
+📌 Constructor:
 
-📌 B. Clip behavior comparison
-   - Clip.none, Clip.hardEdge এবং Clip.antiAlias তুলনা করুন।
-   - জটিল painting থাকলে Clip.antiAliasWithSaveLayer-এর প্রভাব দেখুন।
+ClipRRect({
+  Key? key,
+  BorderRadiusGeometry borderRadius = BorderRadius.zero,
+  CustomClipper<RRect>? clipper,
+  Clip clipBehavior = Clip.antiAlias,
+  Widget? child,
+})
 
-📌 C. Custom geometry
-   - CustomClipper<Path> দিয়ে circle, rounded shape অথবা custom path তৈরি করুন।
-   - Widget-এর size বদলালে clip geometry ঠিক থাকে কি না যাচাই করুন।
+1. key → Key?
+   - Widget identity নির্ধারণ করে।
 
-📌 D. Performance
-   - অপ্রয়োজনীয় clipping এড়িয়ে চলুন।
-   - বড় subtree-তে saveLayer-এর সম্ভাব্য performance cost বিবেচনা করুন।
+2. borderRadius → BorderRadiusGeometry
+   - Default BorderRadius.zero।
+   - Rounded corner geometry নির্ধারণ করে।
+   - BorderRadius অথবা BorderRadiusDirectional ব্যবহার করা যায়।
 
-📌 G. Important Related APIs:
-   - Clip, CustomClipper, ClipPath, ClipRect, ClipRRect, ClipOval, Path, Canvas
+3. clipper → CustomClipper<RRect>?
+   - Default null।
+   - Custom rounded rectangle clip geometry তৈরি করে।
+   - non-null হলে borderRadius উপেক্ষিত হয়।
 
-📌 H. Practice Tasks:
-   1. চার ধরনের Clip behavior পরীক্ষা করুন।
-   2. Child-এর আকার parent-এর বাইরে নিয়ে clipping পর্যবেক্ষণ করুন।
-   3. CustomClipper দিয়ে বৃত্তাকার clip তৈরি করুন।
-   4. Responsive size-এ clipping geometry ঠিক রাখুন।
-   5. ClipRect ও ClipRRect-এর পার্থক্য লিখুন।
-   6. Anti-aliasing-এর visual difference তুলনা করুন।
-   7. Card/avatar design-এ clipping ব্যবহার করুন।
+4. clipBehavior → Clip
+   - Default Clip.antiAlias।
+   - Clip edge rendering behavior নির্ধারণ করে।
+   - Clip.none দিলে clipping হয় না।
+
+5. child → Widget?
+   - Clip হওয়া child subtree।
+
+================================================================================
+🇧🇩 4.1 CLIPRRECT – IMPORTANT PROPERTIES
+================================================================================
+
+1. borderRadius → BorderRadiusGeometry
+   - Rounded corners-এর radius।
+
+2. clipper → CustomClipper<RRect>?
+   - Custom RRect clipping geometry।
+
+3. clipBehavior → Clip
+   - Clipping behavior।
+
+4. child → Widget?
+   - Child widget subtree।
+
+================================================================================
+🇧🇩 4.2 CUSTOMCLIPPER<RRECT> – RELATED API
+================================================================================
+
+📌 CustomClipper<RRect> abstract class:
+
+1. getClip(Size size) → RRect
+   - Child size অনুযায়ী rounded rectangle clip geometry তৈরি করে।
+
+2. shouldReclip(covariant CustomClipper<RRect> oldClipper) → bool
+   - নতুন clipper-এর configuration পুরোনো clipper থেকে আলাদা কি না জানায়।
+
+3. getApproximateClipRect(Size size) → Rect
+   - Accessibility/semantics-এর জন্য approximate clip bounds সরবরাহ করে।
+   - প্রয়োজন হলে override করা যায়।
+
+📌 clipper দেওয়া হলে ClipRRect.borderRadius ব্যবহার হয় না।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. ClipRect
+   - Rectangular clipping।
+
+2. ClipOval
+   - Oval/circle clipping।
+
+3. ClipPath
+   - Arbitrary Path clipping।
+
+4. ClipRSuperellipse
+   - Smooth rounded superellipse clipping।
+
+5. CustomClipper<RRect>
+   - Custom rounded rectangle geometry তৈরি করে।
+
+6. BorderRadius
+   - Physical corner radius।
+
+7. BorderRadiusDirectional
+   - Direction-aware corner radius।
+
+8. RRect
+   - Rounded rectangle geometry।
+
+9. RenderClipRRect
+   - ClipRRect-এর RenderObject implementation।
+
+10. Clip
+    - Clipping behavior enum।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Different corner radius
+
+ClipRRect(
+  borderRadius: const BorderRadius.only(
+    topLeft: Radius.circular(24),
+    bottomRight: Radius.circular(24),
+  ),
+  child: const ColoredBox(
+    color: Colors.teal,
+    child: SizedBox(width: 200, height: 120),
+  ),
+);
+
+📌 B. Directional radius
+
+ClipRRect(
+  borderRadius: const BorderRadiusDirectional.only(
+    topStart: Radius.circular(24),
+    bottomEnd: Radius.circular(24),
+  ),
+  child: const SizedBox(width: 200, height: 120),
+);
+
+📌 C. Custom RRect clipper
+
+class InsetRRectClipper extends CustomClipper<RRect> {
+  @override
+  RRect getClip(Size size) {
+    return RRect.fromRectAndRadius(
+      Rect.fromLTWH(16, 16, size.width - 32, size.height - 32),
+      const Radius.circular(20),
+    );
+  }
+
+  @override
+  bool shouldReclip(covariant InsetRRectClipper oldClipper) => false;
+}
+
+📌 D. Clip behavior
+   - Clip.hardEdge, Clip.antiAlias ও Clip.antiAliasWithSaveLayer compare করো।
+
+📌 E. Image clipping
+   - Image.network/Image.asset-এর সঙ্গে ClipRRect ব্যবহার করো।
+   - ClipRRect ও Image-এর bounds match রাখো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- ClipRRect
+- RenderClipRRect
+- BorderRadius
+- BorderRadiusDirectional
+- BorderRadiusGeometry
+- RRect
+- CustomClipper<RRect>
+- Clip
+- ClipRect
+- ClipOval
+- ClipPath
+- ClipRSuperellipse
+- Image
+- BoxFit
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the image clipping example.
+2. Change borderRadius to 8, 20 and 40.
+3. Use different radius values for each corner.
+4. Use BorderRadiusDirectional in RTL layout.
+5. Compare Clip.hardEdge and Clip.antiAlias.
+6. Create a CustomClipper<RRect>.
+7. Compare custom clipper with borderRadius.
+8. Test child and ClipRRect with mismatched sizes.
+9. Clip a profile image and a card.
+10. Compare ClipRRect and ClipRSuperellipse.
+
+================================================================================
 */
