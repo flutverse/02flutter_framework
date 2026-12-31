@@ -1,11 +1,5 @@
 import 'package:flutter/material.dart';
 
-/*
-================================================================================
-🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
-================================================================================
-*/
-
 void main() => runApp(const TransformScalePracticeApp());
 
 class TransformScalePracticeApp extends StatelessWidget {
@@ -28,7 +22,8 @@ class TransformScalePage extends StatefulWidget {
 }
 
 class _TransformScalePageState extends State<TransformScalePage> {
-  double _scale = 1.0;
+  double _scaleX = 1;
+  double _scaleY = 1;
 
   @override
   Widget build(BuildContext context) {
@@ -39,28 +34,34 @@ class _TransformScalePageState extends State<TransformScalePage> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Transform.scale(
-              scale: _scale,
+              scaleX: _scaleX,
+              scaleY: _scaleY,
               alignment: Alignment.center,
               child: Container(
-                width: 140,
+                width: 150,
                 height: 90,
                 color: Colors.deepPurple,
                 alignment: Alignment.center,
                 child: const Text(
                   'Scale',
-                  style: TextStyle(color: Colors.white, fontSize: 20),
+                  style: TextStyle(color: Colors.white, fontSize: 24),
                 ),
               ),
             ),
-            const SizedBox(height: 60),
-            Text('Scale: ${_scale.toStringAsFixed(2)}'),
+            const SizedBox(height: 40),
+            Text('scaleX: ${_scaleX.toStringAsFixed(2)}'),
             Slider(
-              value: _scale,
-              min: 0.5,
-              max: 1.8,
-              onChanged: (value) {
-                setState(() => _scale = value);
-              },
+              value: _scaleX,
+              min: 0.3,
+              max: 2,
+              onChanged: (value) => setState(() => _scaleX = value),
+            ),
+            Text('scaleY: ${_scaleY.toStringAsFixed(2)}'),
+            Slider(
+              value: _scaleY,
+              min: 0.3,
+              max: 2,
+              onChanged: (value) => setState(() => _scaleY = value),
             ),
           ],
         ),
@@ -74,48 +75,43 @@ class _TransformScalePageState extends State<TransformScalePage> {
 🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-1. Transform.scale() scale matrix automatically তৈরি করে।
-2. scale parameter X ও Y axis-এ uniform scale apply করে।
-3. alignment: Alignment.center child-এর center pivot করে।
-4. Slider scale value update করে।
-5. Transform scale paint-time geometry বদলায়; layout size অপরিবর্তিত থাকে।
-6. Scale factor 1.0 হলে original size; 1.0-এর বেশি বড়, 1.0-এর কম ছোট দেখায়।
+1. Transform.scale convenience constructor scale matrix তৈরি করে।
+2. scaleX horizontal direction-এর scale factor।
+3. scaleY vertical direction-এর scale factor।
+4. alignment center scale pivot নির্ধারণ করে।
+5. Slider দুটো X/Y scale independently update করে।
+6. Transform visual size বদলায়; original layout footprint অপরিবর্তিত থাকে।
 
 ================================================================================
 🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – TRANSFORM.SCALE
 ================================================================================
 
 📌 Transform.scale কী?
-   - Child widget-কে X/Y axis-এ scale করে।
-   - এটি Transform-এর named constructor।
-   - Underlying RenderObject হলো RenderTransform।
+   - Transform-এর named constructor, যা child-কে X/Y axis-এ scale করে।
+   - Uniform scale বা non-uniform scale করা যায়।
+   - এটি আলাদা Widget class নয়; Transform widget-এর constructor।
 
-📌 Scale behavior:
-   - scale = 1.0: original size।
-   - scale > 1.0: enlarge।
-   - 0.0 < scale < 1.0: shrink।
-   - Negative scale: axis reflection-এর মতো result দিতে পারে।
-   - scaleX ও scaleY আলাদা দিলে non-uniform scaling হয়।
-
-📌 Important:
-   1. scale, scaleX ও scaleY-এর মধ্যে compatible configuration দিতে হবে।
-   2. scale দিলে uniform scale; scaleX/scaleY দিয়ে independent axis control।
-   3. alignment/origin pivot নির্ধারণ করে।
-   4. transformHitTests default true।
-   5. filterQuality default null।
-   6. Transform.scale layout size পরিবর্তন করে না; transformed paint bounds visual overflow করতে পারে।
+📌 Important behavior:
+   1. scale দিলে X/Y দুটো axis-এ একই factor apply হয়।
+   2. scaleX ও scaleY আলাদা factor দেয়।
+   3. scale null হলে scaleX/scaleY-এর default factor 1.0।
+   4. scale দেওয়া থাকলে সেটিই scaleX/scaleY-এর উপর precedence পায়।
+   5. Alignment default center।
+   6. origin optional local offset।
+   7. transformHitTests default true।
+   8. Scale layout size বদলায় না; paint output scale হয়।
+   9. 1.0 মানে original size; 0.0 মানে zero scale; negative factor flip-ও করতে পারে।
+   10. Layout space reserve করতে SizedBox/constraints ব্যবহার করো।
 
 📌 শেখার লক্ষ্য:
-   - Uniform ও non-uniform scaling বোঝা।
-   - Scale pivot alignment বোঝা।
-   - Scale ও layout sizing-এর পার্থক্য বোঝা।
-   - Transform hit testing ও filterQuality বোঝা।
+   - Uniform/non-uniform scale বোঝা।
+   - scale, scaleX, scaleY-এর precedence বোঝা।
+   - alignment/origin pivot control করা।
+   - Paint size ও layout size আলাদা বোঝা।
 
 ================================================================================
 🇧🇩 4. MAIN API REFERENCE – TRANSFORM.SCALE
 ================================================================================
-
-📌 Constructor:
 
 Transform.scale({
   Key? key,
@@ -123,131 +119,81 @@ Transform.scale({
   double? scaleX,
   double? scaleY,
   Offset? origin,
-  AlignmentGeometry? alignment,
+  AlignmentGeometry alignment = Alignment.center,
   bool transformHitTests = true,
   FilterQuality? filterQuality,
   Widget? child,
 })
 
-1. key → Key?
-   - Widget identity নির্ধারণ করে।
-
-2. scale → double?
+1. scale → double?
+   - Default null।
    - Uniform X/Y scale factor।
-   - null হলে scaleX/scaleY values ব্যবহার হয়; সব null হলে identity scale।
 
-3. scaleX → double?
+2. scaleX → double?
+   - Default null; effective default 1.0।
    - Horizontal scale factor।
 
-4. scaleY → double?
+3. scaleY → double?
+   - Default null; effective default 1.0।
    - Vertical scale factor।
 
-5. origin → Offset?
+4. origin → Offset?
    - Default null।
-   - Local pivot offset।
+   - Local coordinate pivot offset।
 
-6. alignment → AlignmentGeometry?
-   - Default null।
-   - Child bounds-এর relative pivot alignment।
+5. alignment → AlignmentGeometry
+   - Default Alignment.center।
+   - Child bounds-এর relative scale pivot।
 
-7. transformHitTests → bool
+6. transformHitTests → bool
    - Default true।
-   - Hit test transformed coordinate অনুসরণ করবে কি না।
+   - Hit testing transformed coordinate follow করবে কি না।
 
-8. filterQuality → FilterQuality?
+7. filterQuality → FilterQuality?
    - Default null।
-   - Non-null হলে transformed child rasterize/filter করা হয়।
+   - Transformed child image sampling quality।
 
-9. child → Widget?
+8. child → Widget?
    - Scale হওয়া child subtree।
 
-================================================================================
-🇧🇩 4.1 TRANSFORM.SCALE – IMPORTANT CONFIGURATIONS
-================================================================================
-
-1. Uniform scale
-
-Transform.scale(
-  scale: 1.2,
-  child: const FlutterLogo(size: 100),
-);
-
-2. Horizontal scale
-
-Transform.scale(
-  scaleX: 1.5,
-  scaleY: 1.0,
-  child: const FlutterLogo(size: 100),
-);
-
-3. Vertical scale
-
-Transform.scale(
-  scaleX: 1.0,
-  scaleY: 1.5,
-  child: const FlutterLogo(size: 100),
-);
-
-4. Pivot alignment
-
-Transform.scale(
-  scale: 1.3,
-  alignment: Alignment.topLeft,
-  child: const FlutterLogo(size: 100),
-);
-
-================================================================================
-🇧🇩 4.2 SCALE – IMPORTANT RELATED CONCEPTS
-================================================================================
-
-1. Matrix4.diagonal3Values()
-   - Scale matrix তৈরি করে।
-
-2. Transform
-   - General Matrix4 transform widget।
-
-3. AnimatedScale
-   - Scale value পরিবর্তনে implicit animation চালায়।
-
-4. ScaleTransition
-   - Animation<double> দিয়ে scale control করে।
-
-5. FittedBox
-   - Available layout constraints অনুযায়ী child fit/scale করে; Transform.scale-এর মতো নয়।
+📌 Precedence:
+   - scale non-null হলে scaleX/scaleY-এর বদলে uniform factor হিসেবে ব্যবহৃত হয়।
+   - scale null হলে scaleX ও scaleY independent factor হয়।
+   - কোনোটিই না দিলে factor 1.0।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
 ================================================================================
 
 1. Transform
-   - General matrix transformation।
+   - General Matrix4 transform widget।
 
-2. Transform.rotate
-   - Rotation।
+2. Matrix4
+   - Scale matrix representation।
 
-3. Transform.translate
-   - Translation।
+3. AlignmentGeometry
+   - Scale pivot alignment।
 
-4. Transform.flip
-   - Axis flip।
+4. Offset
+   - Pivot origin offset।
 
-5. Matrix4
-   - 4×4 transform matrix।
+5. RotatedBox
+   - Layout-time quarter-turn rotation।
 
-6. AlignmentGeometry
-   - Pivot alignment।
+6. FractionallySizedBox
+   - Parent constraints অনুযায়ী layout size change করে।
 
-7. AnimatedScale
-   - Implicit scale animation।
+7. SizedBox
+   - Explicit layout dimensions।
 
-8. ScaleTransition
-   - Explicit scale animation।
+8. RenderTransform
+   - Transform render implementation।
 
-9. FittedBox
-   - Constraint-based fitting/scaling।
+9. FilterQuality
+   - Transformed image sampling quality।
 
-10. RenderTransform
-    - Transform-এর RenderObject implementation।
+10. GestureDetector
+    - Transformed hit testing পরীক্ষা করতে পারে।
 
 ================================================================================
 🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
@@ -256,67 +202,66 @@ Transform.scale(
 📌 A. Uniform scale
 
 Transform.scale(
-  scale: 1.5,
-  child: const Icon(Icons.star, size: 50),
+  scale: 1.4,
+  child: const FlutterLogo(size: 100),
 );
 
 📌 B. Non-uniform scale
 
 Transform.scale(
-  scaleX: 1.8,
-  scaleY: 0.8,
+  scaleX: 1.5,
+  scaleY: 0.7,
   child: const FlutterLogo(size: 100),
 );
 
-📌 C. Animated scale
+📌 C. Scale around top-left
 
-AnimatedScale(
-  scale: isExpanded ? 1.3 : 1.0,
-  duration: const Duration(milliseconds: 300),
+Transform.scale(
+  scale: 1.4,
+  alignment: Alignment.topLeft,
   child: const FlutterLogo(size: 100),
 );
 
-📌 D. ScaleTransition
+📌 D. Negative scale
 
-ScaleTransition(
-  scale: animation,
+Transform.scale(
+  scaleX: -1,
   child: const FlutterLogo(size: 100),
 );
 
-📌 E. Compare with SizedBox
-   - SizedBox width/height layout constraints পরিবর্তন করে।
-   - Transform.scale paint output scale করে, layout size অপরিবর্তিত রাখে।
+📌 E. Compare layout footprint
+   - Transform.scale ও SizedBox-এর child size compare করো।
+   - Visual scale হলেও parent-এর layout footprint বদলায় না।
 
 ================================================================================
 🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
 ================================================================================
 
-- Transform.scale
 - Transform
-- RenderTransform
 - Matrix4
+- RenderTransform
+- Alignment
 - AlignmentGeometry
 - Offset
-- AnimatedScale
-- ScaleTransition
-- FittedBox
 - SizedBox
-- FlutterLogo
+- FractionallySizedBox
+- RotatedBox
+- FilterQuality
 
 ================================================================================
 🇧🇩 8. PRACTICE TASKS
 ================================================================================
 
-1. Run the example and change scale with Slider.
-2. Compare scale 0.5, 1.0 and 1.8.
-3. Use scaleX and scaleY independently.
-4. Change alignment to topLeft and bottomRight.
-5. Add origin and compare pivot behavior.
-6. Toggle transformHitTests.
-7. Compare Transform.scale and AnimatedScale.
-8. Compare Transform.scale and FittedBox.
-9. Observe visual overflow after scaling up.
-10. Build a zoomable card using Transform.scale.
+1. Run the example and change scaleX.
+2. Change scaleY independently.
+3. Use scale: 1.5 and compare with scaleX/scaleY.
+4. Set scaleX to -1 and observe horizontal flip.
+5. Set scaleY to -1 and observe vertical flip.
+6. Change alignment to topLeft and bottomRight.
+7. Add origin and compare pivot behavior.
+8. Compare transformHitTests true/false.
+9. Compare Transform.scale with SizedBox dimensions.
+10. Explain why scale does not change layout constraints.
 
 ================================================================================
 */
