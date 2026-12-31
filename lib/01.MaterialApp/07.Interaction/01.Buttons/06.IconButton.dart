@@ -87,16 +87,20 @@ IconButton দিয়ে favorite state toggle এবং একটি filled sett
 🇧🇩 4. MAIN API REFERENCE
 ================================================================================
 IconButton({Key? key, required Widget icon, VoidCallback? onPressed,
+  ValueChanged<bool>? onHover, VoidCallback? onLongPress,
   double? iconSize, VisualDensity? visualDensity,
   EdgeInsetsGeometry? padding, AlignmentGeometry alignment = Alignment.center,
   double? splashRadius, Color? color, Color? focusColor, Color? hoverColor,
   Color? highlightColor, Color? splashColor, Color? disabledColor,
   MouseCursor? mouseCursor, FocusNode? focusNode, bool autofocus = false,
   String? tooltip, bool enableFeedback = true, BoxConstraints? constraints,
-  ButtonStyle? style, bool? isSelected, Widget? selectedIcon})
+  ButtonStyle? style, bool? isSelected, Widget? selectedIcon,
+  WidgetStatesController? statesController})
 
 - icon: Widget; required icon content।
 - onPressed: VoidCallback?; tap callback।
+- onHover: ValueChanged<bool>?; pointer hover state callback।
+- onLongPress: VoidCallback?; long-press callback।
 - iconSize: double?; icon dimensions।
 - padding: EdgeInsetsGeometry?; touch target padding।
 - alignment: AlignmentGeometry; icon alignment।
@@ -108,6 +112,7 @@ IconButton({Key? key, required Widget icon, VoidCallback? onPressed,
 - visualDensity: VisualDensity?; compact/expanded layout density।
 - isSelected: bool?; toggle selection state।
 - selectedIcon: Widget?; selected state icon।
+- statesController: WidgetStatesController?; widget states observe/control করার controller।
 - tooltip: String?; action description।
 - focusNode/autofocus: keyboard focus।
 - style: ButtonStyle?; Material 3 visual style।
