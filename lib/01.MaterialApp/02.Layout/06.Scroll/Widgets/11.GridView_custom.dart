@@ -169,22 +169,22 @@ GridView.custom({
 ================================================================================
 
 SliverChildBuilderDelegate(
-  IndexedWidgetBuilder builder, {
+  NullableIndexedWidgetBuilder builder, {
+  ChildIndexGetter? findChildIndexCallback,
   int? childCount,
   bool addAutomaticKeepAlives = true,
   bool addRepaintBoundaries = true,
   bool addSemanticIndexes = true,
-  SemanticIndexCallback? semanticIndexCallback,
+  SemanticIndexCallback semanticIndexCallback,
   int semanticIndexOffset = 0,
-  ChildIndexGetter? findChildIndexCallback,
 })
 
 📌 Parameters:
 
 1. builder
-   - Type: IndexedWidgetBuilder
+   - Type: NullableIndexedWidgetBuilder
    - Required।
-   - BuildContext ও index নিয়ে grid child তৈরি করে।
+   - BuildContext ও index নিয়ে grid child তৈরি করে; out-of-range হলে null ফেরত দিতে পারে।
 
 2. childCount
    - Type: int?
@@ -207,9 +207,9 @@ SliverChildBuilderDelegate(
    - IndexedSemantics wrapper যোগ করে।
 
 6. semanticIndexCallback
-   - Type: SemanticIndexCallback?
-   - Default null।
-   - Child-এর semantic index নির্ধারণ করে।
+   - Type: SemanticIndexCallback
+   - Default: framework-এর built-in semantic index callback।
+   - Child-এর semantic index নির্ধারণ করে; null return করলে child index পায় না।
 
 7. semanticIndexOffset
    - Type: int
@@ -230,7 +230,7 @@ SliverChildListDelegate(
   bool addAutomaticKeepAlives = true,
   bool addRepaintBoundaries = true,
   bool addSemanticIndexes = true,
-  SemanticIndexCallback? semanticIndexCallback,
+  SemanticIndexCallback semanticIndexCallback,
   int semanticIndexOffset = 0,
 })
 
