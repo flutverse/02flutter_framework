@@ -188,10 +188,10 @@ const BoxConstraints({
    - maxHeight finite কি না।
 
 9. hasInfiniteWidth → bool
-   - maxWidth infinite কি না।
+   - minWidth double.infinity কি না; অর্থাৎ width axis-এ minimum constraint infinite।
 
 10. hasInfiniteHeight → bool
-    - maxHeight infinite কি না।
+    - minHeight double.infinity কি না; অর্থাৎ height axis-এ minimum constraint infinite।
 
 11. hasTightWidth → bool
     - minWidth == maxWidth কি না।
