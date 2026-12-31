@@ -51,8 +51,6 @@ class _SearchAnchorPracticePageState extends State<SearchAnchorPracticePage> {
               searchController: _searchController,
               isFullScreen: false,
               viewHintText: 'Search lessons',
-              viewOnOpen: () {},
-              viewOnClose: () {},
               builder: (context, controller) {
                 return SearchBar(
                   controller: controller,
