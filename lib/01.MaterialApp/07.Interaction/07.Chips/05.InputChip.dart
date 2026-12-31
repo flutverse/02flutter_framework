@@ -34,7 +34,6 @@ class _InputChipLessonPageState extends State<InputChipLessonPage> {
                   label: const Text('flutter.dev'),
                   selected: _selected,
                   onSelected: (value) => setState(() => _selected = value),
-                  onPressed: () => setState(() => _selected = !_selected),
                   onDeleted: () => setState(() => _visible = false),
                   deleteIcon: const Icon(Icons.close),
                 )
