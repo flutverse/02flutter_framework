@@ -125,7 +125,7 @@ const BeveledRectangleBorder({
    - Beveled corner radius।
 
 3. dimensions → EdgeInsetsGeometry
-   - BorderSide-এর width অনুযায়ী inset।
+   - BorderSide.strokeInset অনুযায়ী inset।
 
 4. preferPaintInterior → bool
    - ShapeBorder interior painting support করে কি না।
