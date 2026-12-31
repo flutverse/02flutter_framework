@@ -101,7 +101,7 @@ GridView.builder({
   bool shrinkWrap = false,
   EdgeInsetsGeometry? padding,
   required SliverGridDelegate gridDelegate,
-  required IndexedWidgetBuilder itemBuilder,
+  required NullableIndexedWidgetBuilder itemBuilder,
   ChildIndexGetter? findChildIndexCallback,
   int? itemCount,
   bool addAutomaticKeepAlives = true,
@@ -109,7 +109,6 @@ GridView.builder({
   bool addSemanticIndexes = true,
   double? cacheExtent, // Deprecated after Flutter 3.41.0-0.0.pre
   ScrollCacheExtent? scrollCacheExtent,
-  SemanticIndexCallback? semanticIndexCallback,
   int? semanticChildCount,
   DragStartBehavior dragStartBehavior = DragStartBehavior.start,
   ScrollViewKeyboardDismissBehavior? keyboardDismissBehavior,
@@ -149,9 +148,9 @@ GridView.builder({
    - Required।
    - Grid tile geometry নির্ধারণ করে।
 
-9. itemBuilder → IndexedWidgetBuilder
+9. itemBuilder → NullableIndexedWidgetBuilder
    - Required।
-   - BuildContext ও index নিয়ে grid child তৈরি করে।
+   - BuildContext ও index নিয়ে grid child তৈরি করে; প্রয়োজনে null ফেরত দিতে পারে।
 
 10. findChildIndexCallback → ChildIndexGetter?
     - Default null।
@@ -180,34 +179,31 @@ GridView.builder({
 16. scrollCacheExtent → ScrollCacheExtent?
     - Viewport-এর আগে/পরে content cache area নির্ধারণ করে।
 
-17. semanticIndexCallback → SemanticIndexCallback?
-    - Child-এর semantic index নির্ধারণ করে।
-
-18. semanticChildCount → int?
+17. semanticChildCount → int?
     - Accessibility semantics-এ child count নির্ধারণ করে।
 
-19. dragStartBehavior → DragStartBehavior
+18. dragStartBehavior → DragStartBehavior
     - Default DragStartBehavior.start।
 
-20. keyboardDismissBehavior → ScrollViewKeyboardDismissBehavior?
+19. keyboardDismissBehavior → ScrollViewKeyboardDismissBehavior?
     - Scroll করার সময় keyboard dismiss behavior নির্ধারণ করে।
 
-21. restorationId → String?
+20. restorationId → String?
     - Scroll position restoration identifier।
 
-22. clipBehavior → Clip
+21. clipBehavior → Clip
     - Default Clip.hardEdge।
 
-23. hitTestBehavior → HitTestBehavior
+22. hitTestBehavior → HitTestBehavior
     - Default HitTestBehavior.opaque।
 
 ================================================================================
 🇧🇩 4.1 ITEMBUILDER – CALLBACK
 ================================================================================
 
-IndexedWidgetBuilder:
+NullableIndexedWidgetBuilder:
 
-Widget Function(BuildContext context, int index)
+Widget? Function(BuildContext context, int index)
 
 📌 Parameters:
    1. context
@@ -217,7 +213,8 @@ Widget Function(BuildContext context, int index)
       - Current grid child-এর zero-based index।
 
 📌 Return:
-   - প্রতিটি index-এর জন্য Widget ফেরত দিতে হবে।
+   - Widget?।
+   - Out-of-range index হলে null ফেরত দেওয়া যায়।
 
 ================================================================================
 🇧🇩 4.2 FINDCHILDINDEXCALLBACK – STATE MAPPING
@@ -326,17 +323,17 @@ GridView.builder(
   },
 );
 
-📌 E. Custom semantic indexes
+📌 E. Custom semantic indexes with GridView.custom
 
-GridView.builder(
+GridView.custom(
   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
     crossAxisCount: 2,
   ),
-  itemCount: 20,
-  semanticIndexCallback: (widget, localIndex) => localIndex,
-  itemBuilder: (context, index) {
-    return Card(child: Center(child: Text('Item $index')));
-  },
+  childrenDelegate: SliverChildBuilderDelegate(
+    (context, index) => Card(child: Center(child: Text('Item $index'))),
+    childCount: 20,
+    semanticIndexCallback: (widget, localIndex) => localIndex,
+  ),
 );
 
 ================================================================================
@@ -350,7 +347,7 @@ GridView.builder(
 - GridView.custom
 - IndexedWidgetBuilder
 - ChildIndexGetter
-- SemanticIndexCallback
+- SemanticIndexCallback (through SliverChildBuilderDelegate)
 - SliverChildBuilderDelegate
 - SliverGridDelegate
 - ScrollController
