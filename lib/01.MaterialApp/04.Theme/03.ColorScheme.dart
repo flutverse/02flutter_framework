@@ -158,6 +158,15 @@ class ColorSchemePracticeApp extends StatelessWidget {
 5. ColorScheme.fromSwatch({...})
    - MaterialColor swatch থেকে scheme তৈরি করে; legacy style-এর জন্য।
 
+6. ColorScheme.fromImageProvider({
+     required ImageProvider provider,
+     Brightness brightness = Brightness.light,
+     DynamicSchemeVariant dynamicSchemeVariant = DynamicSchemeVariant.tonalSpot,
+     double contrastLevel = 0.0,
+     ...
+   }) → Future<ColorScheme>
+   - Image থেকে dominant color extract করে dynamic scheme তৈরি করে।
+
 📌 Note:
    - Constructor-এ আরও অনেক role override parameters আছে; এখানে common parameters দেখানো হয়েছে।
 
@@ -239,13 +248,10 @@ class ColorSchemePracticeApp extends StatelessWidget {
 2. ColorScheme.lerp(ColorScheme? a, ColorScheme? b, double t) → ColorScheme?
    - দুই ColorScheme-এর মধ্যে interpolation করে।
 
-3. ColorScheme.harmonized(ColorScheme source) → ColorScheme
-   - Source color-এর সঙ্গে scheme harmonize করে।
+3. debugFillProperties(DiagnosticPropertiesBuilder properties) → void
+   - Diagnostic properties যোগ করে।
 
-4. ColorScheme.estimateBrightnessForColor(Color color) → Brightness
-   - Color luminance থেকে brightness estimate করে।
-
-5. toString() → String
+4. toString() → String
    - Scheme description ফেরত দেয়।
 
 ================================================================================
