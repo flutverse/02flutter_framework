@@ -10,7 +10,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(home: const DatePickerExample());
+    return MaterialApp(theme: ThemeData(colorSchemeSeed: Colors.teal), home: const DatePickerExample());
   }
 }
 
