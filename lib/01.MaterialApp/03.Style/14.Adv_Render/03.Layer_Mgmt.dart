@@ -108,23 +108,29 @@ class LayerManagementPracticeApp extends StatelessWidget {
 
 📌 Important properties:
 
-1. owner → LayerHandle/LayerOwner-related internal state
-   - Layer-এর pipeline ownership framework manage করে।
+1. owner → Object?
+   - Layer কোন owner-এর অধীনে attached আছে; unattached হলে null। সাধারণত root RenderView owner হয়।
 
-2. engineLayer → EngineLayer?
-   - Engine-side layer handle।
+2. attached → bool
+   - Layer tree কোনো owner-এর সঙ্গে attached কি না।
 
-3. needsAddToScene → bool
-   - Layer scene-এ আবার add করতে হবে কি না।
+3. parent → ContainerLayer?
+   - Parent container layer; root layer হলে null।
 
-4. alwaysNeedsAddToScene → bool
-   - Layer প্রতিবার scene-এ add করতে হবে কি না।
+4. depth → int
+   - Layer tree-তে এই layer-এর depth।
 
-5. debugSubtreeNeedsAddToScene → bool
-   - Debug mode-এ subtree scene update প্রয়োজন কি না।
+5. engineLayer → EngineLayer? (protected)
+   - Engine-side retained layer handle; framework internal use-এর জন্য।
 
-6. debugDisposed → bool
-   - Debug mode-এ layer dispose হয়েছে কি না।
+6. alwaysNeedsAddToScene → bool (protected)
+   - Subclass true override করলে retained rendering disable হয়।
+
+7. debugSubtreeNeedsAddToScene → bool?
+   - Debug-only; এই layer বা descendant-এর scene update প্রয়োজন কি না জানায়।
+
+8. debugDisposed → bool
+   - Debug/assert-enabled mode-এ dispose status জানায়; asserts disabled হলে ব্যবহার করলে StateError হয়।
 
 📌 এগুলোর অনেকগুলো rendering infrastructure/debug property; app-level state হিসেবে ব্যবহার করো না।
 
