@@ -22,7 +22,7 @@ class CircleAvatarPracticeApp extends StatelessWidget {
         body: const Center(
           child: CircleAvatar(
             radius: 56,
-            backgroundColor: Colors.deepPurple,
+            backgroundColor: Colors.teal,
             foregroundColor: Colors.white,
             child: Text(
               'F',
