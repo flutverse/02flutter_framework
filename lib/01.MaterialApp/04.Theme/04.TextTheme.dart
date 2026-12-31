@@ -1,11 +1,5 @@
 import 'package:flutter/material.dart';
 
-/*
-================================================================================
-🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
-================================================================================
-*/
-
 void main() => runApp(const TextThemePracticeApp());
 
 class TextThemePracticeApp extends StatelessWidget {
@@ -18,44 +12,31 @@ class TextThemePracticeApp extends StatelessWidget {
       theme: ThemeData(
         useMaterial3: true,
         textTheme: const TextTheme(
-          headlineMedium: TextStyle(
-            fontSize: 28,
-            fontWeight: FontWeight.bold,
-            color: Colors.deepPurple,
-          ),
-          titleLarge: TextStyle(
-            fontSize: 22,
-            fontWeight: FontWeight.w600,
-          ),
+          displaySmall: TextStyle(fontWeight: FontWeight.bold),
+          headlineMedium: TextStyle(fontWeight: FontWeight.w600),
+          titleLarge: TextStyle(color: Colors.teal),
           bodyLarge: TextStyle(fontSize: 18),
-          labelLarge: TextStyle(fontWeight: FontWeight.bold),
+          labelLarge: TextStyle(letterSpacing: 0.5),
         ),
       ),
-      home: Builder(
-        builder: (context) {
-          final textTheme = Theme.of(context).textTheme;
+      home: Scaffold(
+        appBar: AppBar(title: const Text('TextTheme Practice')),
+        body: Builder(
+          builder: (context) {
+            final textTheme = Theme.of(context).textTheme;
 
-          return Scaffold(
-            appBar: AppBar(title: const Text('TextTheme Practice')),
-            body: Center(
-              child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text('Headline', style: textTheme.headlineMedium),
-                    const SizedBox(height: 12),
-                    Text('Title', style: textTheme.titleLarge),
-                    const SizedBox(height: 12),
-                    Text('Body text', style: textTheme.bodyLarge),
-                    const SizedBox(height: 12),
-                    Text('LABEL', style: textTheme.labelLarge),
-                  ],
-                ),
-              ),
-            ),
-          );
-        },
+            return ListView(
+              padding: const EdgeInsets.all(20),
+              children: [
+                Text('Display Small', style: textTheme.displaySmall),
+                Text('Headline Medium', style: textTheme.headlineMedium),
+                Text('Title Large', style: textTheme.titleLarge),
+                Text('Body Large', style: textTheme.bodyLarge),
+                Text('Label Large', style: textTheme.labelLarge),
+              ],
+            );
+          },
+        ),
       ),
     );
   }
@@ -66,44 +47,66 @@ class TextThemePracticeApp extends StatelessWidget {
 🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-1. TextTheme হলো typography styles-এর immutable collection।
-2. ThemeData.textTheme-এ app-wide text styles configure করা হয়েছে।
-3. Theme.of(context).textTheme nearest theme-এর TextTheme access করে।
-4. headlineMedium, titleLarge, bodyLarge ও labelLarge আলাদা typography role।
-5. Text(style: ...) সংশ্লিষ্ট TextStyle apply করে।
-6. TextTheme নিজে Widget নয়; ThemeData/Theme-এর configuration।
+1. ThemeData.textTheme-এ TextTheme object assign করা হয়েছে।
+2. TextTheme-এর প্রতিটি named parameter একটি TextStyle? গ্রহণ করে।
+3. displaySmall/headlineMedium/titleLarge/bodyLarge/labelLarge হলো typography roles।
+4. Theme.of(context).textTheme দিয়ে nearest theme-এর typography access করা হয়।
+5. Text widget-এর style parameter-এ selected TextStyle দেওয়া হয়।
+6. ThemeData-এর default typography বাকি unspecified roles-এর fallback দেয়।
 
 ================================================================================
 🇧🇩 3. LEARNING TOPIC – TEXTTHEME
 ================================================================================
 
 📌 TextTheme কী?
-   - Material typography system-এর named TextStyle collection।
-   - Display, headline, title, body ও label roles-এ text style group করে।
-   - ThemeData.textTheme-এর মাধ্যমে Material widgets-এ ব্যবহৃত হয়।
+   - Material typography roles-এর collection।
+   - প্রতিটি role একটি TextStyle? ধারণ করে।
+   - ThemeData.textTheme-এর মাধ্যমে app/subtree-তে shared typography provide করে।
 
-📌 Typography categories:
-   1. Display: বড় expressive text।
-   2. Headline: page/section heading।
-   3. Title: card/dialog/list title।
-   4. Body: paragraph/content।
-   5. Label: button/tab/chip ছোট label।
+📌 Material 3 typography groups:
+
+1. Display:
+   - displayLarge
+   - displayMedium
+   - displaySmall
+
+2. Headline:
+   - headlineLarge
+   - headlineMedium
+   - headlineSmall
+
+3. Title:
+   - titleLarge
+   - titleMedium
+   - titleSmall
+
+4. Body:
+   - bodyLarge
+   - bodyMedium
+   - bodySmall
+
+5. Label:
+   - labelLarge
+   - labelMedium
+   - labelSmall
 
 📌 Important:
-   1. TextTheme Widget নয়; immutable configuration class।
-   2. Constructor-এর প্রতিটি style optional এবং default null।
-   3. ThemeData.textTheme default Material typography supply করে।
-   4. TextTheme.copyWith() selected style update করে।
-   5. TextTheme.apply() common font/color/size changes apply করে।
-   6. TextTheme.merge() অন্য TextTheme-এর non-null styles merge করে।
-   7. TextStyle-এর fontSize logical pixels-এ।
-   8. Material 3 typography-তে 15টি named styles রয়েছে।
+   1. TextTheme Widget নয়; এটি immutable configuration object।
+   2. TextTheme constructor-এর সব styles optional এবং default null।
+   3. ThemeData/Ty pography থেকে default styles পাওয়া যায়।
+   4. TextTheme role names semantic; font size hardcode করে role name infer করো না।
+   5. Custom TextStyle দিয়ে selected role override করা যায়।
+   6. TextTheme.copyWith() নতুন object তৈরি করে।
+   7. TextTheme.merge() non-null fields merge করে।
+   8. TextTheme.apply() একাধিক style-এ common font/color adjustments করে।
+   9. TextTheme.lerp() animated theme transition-এর জন্য interpolation করে।
+   10. Legacy headline1/bodyText1/subtitle1 style names ব্যবহার না করে Material 3 names ব্যবহার করো।
 
 📌 শেখার লক্ষ্য:
-   - পাঁচটি typography category বোঝা।
-   - 15টি named TextStyle access করা।
-   - ThemeData.textTheme configure করা।
-   - copyWith/apply/merge ব্যবহার করা।
+   - পাঁচ typography groups বোঝা।
+   - TextTheme constructor ও properties ব্যবহার করা।
+   - copyWith/merge/apply/lerp বোঝা।
+   - ThemeData-এর সঙ্গে TextTheme integrate করা।
 
 ================================================================================
 🇧🇩 4. MAIN API REFERENCE – TEXTTHEME
@@ -111,7 +114,7 @@ class TextThemePracticeApp extends StatelessWidget {
 
 📌 Constructor:
 
-const TextTheme({
+TextTheme({
   TextStyle? displayLarge,
   TextStyle? displayMedium,
   TextStyle? displaySmall,
@@ -129,25 +132,13 @@ const TextTheme({
   TextStyle? labelSmall,
 })
 
-📌 সব parameter optional; default null।
-
-1. displayLarge/displayMedium/displaySmall
-   - Display typography styles।
-
-2. headlineLarge/headlineMedium/headlineSmall
-   - Heading typography styles।
-
-3. titleLarge/titleMedium/titleSmall
-   - Title typography styles।
-
-4. bodyLarge/bodyMedium/bodySmall
-   - Body content typography styles।
-
-5. labelLarge/labelMedium/labelSmall
-   - Compact label typography styles।
+📌 Constructor behavior:
+   - সব parameters optional।
+   - Default প্রতিটি role null।
+   - ThemeData-এর typography default style দিতে পারে।
 
 ================================================================================
-🇧🇩 4.1 TEXTTHEME – ALL 15 PROPERTIES
+🇧🇩 4.1 TEXTTHEME – ALL STYLE PROPERTIES
 ================================================================================
 
 📌 Display:
@@ -175,39 +166,17 @@ const TextTheme({
 14. labelMedium → TextStyle?
 15. labelSmall → TextStyle?
 
-📌 Material 3 default font sizes (logical pixels):
-   - display: 57 / 45 / 36
-   - headline: 32 / 28 / 24
-   - title: 22 / 16 / 14
-   - body: 16 / 14 / 12
-   - label: 14 / 12 / 11
-
-📌 এগুলো default Material 3 typography sizes; ThemeData/SDK/theme overrides এগুলো পরিবর্তন করতে পারে।
-
 ================================================================================
 🇧🇩 4.2 TEXTTHEME – IMPORTANT METHODS
 ================================================================================
 
-1. copyWith({
-     TextStyle? displayLarge,
-     TextStyle? displayMedium,
-     TextStyle? displaySmall,
-     TextStyle? headlineLarge,
-     TextStyle? headlineMedium,
-     TextStyle? headlineSmall,
-     TextStyle? titleLarge,
-     TextStyle? titleMedium,
-     TextStyle? titleSmall,
-     TextStyle? bodyLarge,
-     TextStyle? bodyMedium,
-     TextStyle? bodySmall,
-     TextStyle? labelLarge,
-     TextStyle? labelMedium,
-     TextStyle? labelSmall,
-   }) → TextTheme
-   - Selected styles override করে নতুন TextTheme তৈরি করে।
+1. copyWith({...}) → TextTheme
+   - Selected TextStyle roles replace করে নতুন TextTheme তৈরি করে।
 
-2. apply({
+2. merge(TextTheme? other) → TextTheme
+   - অন্য TextTheme-এর non-null styles merge করে।
+
+3. apply({
      String? fontFamily,
      List<String>? fontFamilyFallback,
      String? package,
@@ -215,90 +184,88 @@ const TextTheme({
      double fontSizeDelta = 0.0,
      Color? displayColor,
      Color? bodyColor,
-     TextDecoration? decoration,
-     Color? decorationColor,
-     TextDecorationStyle? decorationStyle,
+     ...
    }) → TextTheme
-   - Multiple text styles-এ common formatting apply করে।
-
-3. merge(TextTheme? other) → TextTheme
-   - Other TextTheme-এর non-null styles merge করে।
+   - Multiple TextStyle roles-এ common style changes apply করে।
 
 4. TextTheme.lerp(TextTheme? a, TextTheme? b, double t) → TextTheme?
-   - দুইটি TextTheme-এর মধ্যে interpolation করে।
+   - দুই TextTheme-এর মধ্যে interpolation করে।
+
+5. debugFillProperties(DiagnosticPropertiesBuilder properties) → void
+   - Diagnostic information যোগ করে।
+
+6. toString() → String
+   - TextTheme description ফেরত দেয়।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
 ================================================================================
 
-1. ThemeData
-   - textTheme ও primaryTextTheme ধারণ করে।
+1. TextStyle
+   - প্রতিটি TextTheme role-এর style object।
 
-2. Theme
-   - Theme.of(context) দিয়ে TextTheme access করা যায়।
+2. ThemeData
+   - App-wide textTheme রাখে।
 
-3. TextStyle
-   - Individual text formatting configuration।
+3. Theme
+   - Theme.of(context).textTheme access দেয়।
 
-4. DefaultTextStyle
-   - Descendant Text widgets-এর inherited default style।
+4. Typography
+   - Material typography defaults provide করে।
 
-5. Typography
-   - Platform/Material typography defaults তৈরি করে।
+5. Text
+   - TextTheme role render করে।
 
-6. Material 3 Typography
-   - Display/headline/title/body/label roles define করে।
+6. DefaultTextStyle
+   - Descendant Text-এর inherited default style।
 
-7. MediaQuery
-   - TextScaler ও accessibility text scaling information দেয়।
+7. MediaQuery.textScalerOf
+   - User text scaling factor access করে।
 
-8. Text
-   - TextTheme-এর TextStyle apply করে।
-
-9. RichText
-   - InlineSpan tree দিয়ে rich text render করে।
-
-10. TextScaler
-    - Accessibility text scaling behavior।
+8. ThemeExtension
+   - Custom typography token যোগ করতে পারে।
 
 ================================================================================
 🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
 
-📌 A. Read a text style
+📌 A. Read a role
 
-final textTheme = Theme.of(context).textTheme;
-final headingStyle = textTheme.headlineMedium;
+final TextStyle? style = Theme.of(context).textTheme.titleLarge;
 
-📌 B. Copy one style
+📌 B. Override one role
 
-final updated = Theme.of(context).textTheme.copyWith(
-  headlineMedium: const TextStyle(
-    fontSize: 30,
+final customTextTheme = Theme.of(context).textTheme.copyWith(
+  titleLarge: const TextStyle(
+    fontSize: 22,
     fontWeight: FontWeight.bold,
   ),
 );
 
 📌 C. Apply common font family
 
-final updated = Theme.of(context).textTheme.apply(
+final customTextTheme = Theme.of(context).textTheme.apply(
   fontFamily: 'Roboto',
 );
 
-📌 D. Merge two TextThemes
+📌 D. Merge themes
 
 final merged = baseTextTheme.merge(
   const TextTheme(
-    titleLarge: TextStyle(fontWeight: FontWeight.bold),
+    bodyLarge: TextStyle(fontSize: 18),
   ),
 );
 
-📌 E. DefaultTextStyle
-   - TextTheme app-wide semantic styles দেয়।
-   - DefaultTextStyle nearest subtree-এর generic default text style দেয়।
+📌 E. Typography groups
+   - Display: large promotional/hero text।
+   - Headline: section heading।
+   - Title: card/dialog/list title।
+   - Body: paragraph content।
+   - Label: buttons, chips and compact UI labels।
 
-📌 F. Text scaling
-   - MediaQuery.textScaler ও TextScaler ব্যবহার করে accessibility scaling পরীক্ষা করো।
+📌 F. Accessibility
+   - TextTheme styles-এ fixed line height/size ব্যবহার করার আগে text scaling পরীক্ষা করো।
+   - Readability ও contrast নিশ্চিত করো।
 
 ================================================================================
 🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
@@ -309,27 +276,26 @@ final merged = baseTextTheme.merge(
 - ThemeData
 - Theme
 - Typography
-- DefaultTextStyle
 - Text
-- RichText
-- TextScaler
+- DefaultTextStyle
 - MediaQuery
-- BuildContext
+- TextScaler
+- ThemeExtension
 
 ================================================================================
 🇧🇩 8. PRACTICE TASKS
 ================================================================================
 
 1. Run the example and inspect each typography role.
-2. Configure all 15 TextTheme properties.
-3. Change headline/title/body/label styles independently.
-4. Use TextTheme.copyWith().
-5. Use TextTheme.apply() to change fontFamily.
-6. Merge two TextTheme objects.
-7. Compare TextTheme with DefaultTextStyle.
-8. Test accessibility text scaling.
-9. Build a page with consistent headings/body/labels.
-10. Create a reusable typography theme for an application.
+2. Add styles for all 15 roles.
+3. Change one role using copyWith().
+4. Merge two TextTheme objects.
+5. Apply a common font family.
+6. Compare display, headline and title roles.
+7. Use TextTheme inside a local Theme widget.
+8. Compare ThemeData default styles with custom styles.
+9. Test long text with text scaling enabled.
+10. Explain why TextTheme is a configuration object, not a Widget.
 
 ================================================================================
 */
