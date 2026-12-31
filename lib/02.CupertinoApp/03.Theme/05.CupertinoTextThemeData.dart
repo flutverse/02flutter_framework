@@ -13,6 +13,7 @@ class TextThemeApp extends StatelessWidget {
       theme: CupertinoThemeData(
         primaryColor: CupertinoColors.systemTeal,
         textTheme: CupertinoTextThemeData(
+          primaryColor: CupertinoColors.systemTeal,
           textStyle: TextStyle(fontSize: 17),
           navTitleTextStyle: TextStyle(
             fontSize: 21,
@@ -108,14 +109,19 @@ Theme data-তে এটি configure করলে descendant Cupertino widget-�
 ================================================================================
 🇧🇩 4. MAIN API REFERENCE
 ================================================================================
+- primaryColor: Color; derived interactive text styles-এর primary color; default systemBlue।
 - textStyle: সাধারণ text-এর style।
 - actionTextStyle: action label-এর style।
+- actionSmallTextStyle: ছোট interactive text-এর style।
 - tabLabelTextStyle: tab label-এর style।
 - navTitleTextStyle: navigation bar title-এর style।
 - navLargeTitleTextStyle: large navigation title-এর style।
+- navActionTextStyle: navigation bar-এর interactive action text-এর style।
 - pickerTextStyle: picker-এর text style।
 - dateTimePickerTextStyle: date/time picker-এর text style।
 - textStyle ও অন্যান্য style parameter TextStyle? type-এর।
+- copyWith({...}) → CupertinoTextThemeData: নির্দিষ্ট style override করে copy তৈরি করে।
+- resolveFrom(BuildContext context) → CupertinoTextThemeData: dynamic colors resolve করে।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
