@@ -114,7 +114,7 @@ class _DarkLightSwitchAppState extends State<DarkLightSwitchApp> {
    - highContrastTheme/highContrastDarkTheme: supported high-contrast variants।
 
 📌 Important:
-   1. themeMode default ThemeMode.system।
+   1. MaterialApp-এর framework default ThemeMode.system; এই lesson-এর initial selection ThemeMode.light।
    2. darkTheme null হলে theme ব্যবহার হয়; আলাদা dark palette তৈরি হয় না।
    3. theme null হলে MaterialApp framework fallback light theme ব্যবহার করে।
    4. ThemeData.colorScheme.brightness ও ThemeData.brightness consistent রাখো।
