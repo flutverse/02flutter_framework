@@ -11,16 +11,10 @@ class AppearanceApp extends StatelessWidget {
     return CupertinoApp(
       debugShowCheckedModeBanner: false,
       theme: const CupertinoThemeData(
-        brightness: Brightness.light,
+        // brightness null হলে platform/system brightness follow করে.
         primaryColor: CupertinoColors.systemTeal,
         scaffoldBackgroundColor: CupertinoColors.systemGroupedBackground,
       ),
-      darkTheme: const CupertinoThemeData(
-        brightness: Brightness.dark,
-        primaryColor: CupertinoColors.systemTeal,
-        scaffoldBackgroundColor: CupertinoColors.systemGroupedBackground,
-      ),
-      themeMode: ThemeMode.system,
       home: const AppearancePage(),
     );
   }
@@ -69,39 +63,37 @@ class AppearancePage extends StatelessWidget {
 ================================================================================
 🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-CupertinoApp-এর theme, darkTheme ও themeMode ব্যবহার করে system appearance
-অনুযায়ী light/dark theme নির্বাচন করা হয়েছে। Device appearance পরিবর্তন করে
-ফলাফল পরীক্ষা করুন।
+CupertinoApp-এর একটিমাত্র theme ব্যবহার করা হয়েছে। CupertinoThemeData.brightness
+unspecified (null) থাকায় effective brightness platform/system appearance থেকে
+নির্ধারিত হয়। Device appearance পরিবর্তন করে ফলাফল পরীক্ষা করুন।
 
 ================================================================================
 🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-1. theme light appearance-এর CupertinoThemeData।
-2. darkTheme dark appearance-এর CupertinoThemeData।
-3. themeMode: ThemeMode.system platform setting অনুসরণ করে।
+1. CupertinoApp.theme একটি CupertinoThemeData সরবরাহ করে।
+2. CupertinoThemeData.brightness null রাখা হয়েছে, তাই platform brightness follow হয়।
+3. CupertinoColors.systemGroupedBackground dynamic color হিসেবে appearance অনুযায়ী resolve হয়।
 4. CupertinoTheme.brightnessOf(context) কার্যকর Cupertino brightness দেয়।
 5. brightness অনুযায়ী moon বা sun icon দেখানো হয়।
 
 ================================================================================
 🇧🇩 3. LEARNING TOPIC – AUTOMATIC DARK MODE
 ================================================================================
-Automatic dark mode মানে app নিজে সময় নির্ধারণ করে না; platform-এর current
-brightness অনুসারে উপযুক্ত theme নির্বাচন করে। CupertinoApp-এ theme ও darkTheme
-দেওয়া এবং themeMode system রাখা হলে device appearance পরিবর্তনের সঙ্গে app theme
-পরিবর্তিত হয়। নির্দিষ্ট theme জোর করে ব্যবহার করতে ThemeMode.light বা dark দিন।
+CupertinoApp-এ MaterialApp-এর মতো darkTheme বা themeMode property নেই।
+CupertinoThemeData.brightness null রাখলে CupertinoTheme platform/system brightness
+অনুসরণ করে। CupertinoDynamicColor-ও context অনুযায়ী light/dark value resolve করে।
+নির্দিষ্ট appearance জোর করে দিতে CupertinoThemeData.copyWith(brightness: ...)
+ব্যবহার করে CupertinoTheme subtree wrap করা যায়।
 
 ================================================================================
 🇧🇩 4. MAIN API REFERENCE
 ================================================================================
 CupertinoApp:
-- theme: CupertinoThemeData?; light/default theme।
-- darkTheme: CupertinoThemeData?; dark theme।
-- themeMode: ThemeMode; কোন theme সক্রিয় হবে তা নির্ধারণ করে।
+- theme: CupertinoThemeData?; top-level Cupertino theme।
 
-ThemeMode:
-- system: platform brightness অনুসরণ করে।
-- light: সবসময় light theme।
-- dark: সবসময় dark theme।
+CupertinoThemeData:
+- brightness: Brightness?; null হলে platform/system brightness অনুসরণ করে।
+- copyWith({Brightness? brightness, ...}) → CupertinoThemeData; override theme copy।
 
 Brightness:
 - light
@@ -134,7 +126,6 @@ Brightness:
 - CupertinoTheme
 - CupertinoDynamicColor
 - MediaQuery
-- ThemeMode
 - Brightness
 - WidgetsBindingObserver
 
