@@ -94,7 +94,8 @@ const FontWeight custom = FontWeight(650);
 📌 Instance Properties:
 
 1. index → int
-   - Encoded integer value of the font weight।
+   - Deprecated; এটি 0–8 range-এর encoded index, actual weight value নয়।
+   - নতুন code-এ value ব্যবহার করো।
 
 2. value → int
    - Font weight-এর thickness value।
