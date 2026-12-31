@@ -4,7 +4,8 @@ void main() => runApp(const RangeSliderApp());
 class RangeSliderApp extends StatelessWidget {
   const RangeSliderApp({super.key});
   @override
-  Widget build(BuildContext context) => const MaterialApp(
+  Widget build(BuildContext context) => MaterialApp(
+    theme: ThemeData(colorSchemeSeed: Colors.teal),
     debugShowCheckedModeBanner: false, home: RangeSliderPage());
 }
 class RangeSliderPage extends StatefulWidget {
