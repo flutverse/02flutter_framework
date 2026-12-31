@@ -1,175 +1,254 @@
-// File: 01.BoxShape.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const BoxShapePracticeApp());
+
+class BoxShapePracticeApp extends StatelessWidget {
+  const BoxShapePracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('01.BoxShape Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Material(
-          color: Colors.deepPurple.shade100,
-          shape: const StadiumBorder(),
-          clipBehavior: Clip.antiAlias,
-          child: const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 32, vertical: 20),
-            child: Text("Shape"),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('BoxShape Practice')),
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 220,
+                height: 100,
+                decoration: BoxDecoration(
+                  color: Colors.deepPurple.shade100,
+                  border: Border.all(color: Colors.deepPurple, width: 2),
+                  shape: BoxShape.rectangle,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                alignment: Alignment.center,
+                child: const Text('Rectangle'),
+              ),
+              const SizedBox(height: 24),
+              Container(
+                width: 140,
+                height: 140,
+                decoration: BoxDecoration(
+                  color: Colors.teal.shade100,
+                  border: Border.all(color: Colors.teal, width: 2),
+                  shape: BoxShape.circle,
+                ),
+                alignment: Alignment.center,
+                child: const Text('Circle'),
+              ),
+              const SizedBox(height: 24),
+              Container(
+                width: 220,
+                height: 100,
+                decoration: const BoxDecoration(
+                  color: Colors.orange,
+                  shape: BoxShape.circle,
+                ),
+                alignment: Alignment.center,
+                child: const Text('Circle in wide box'),
+              ),
+            ],
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Material)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Material ]
-
-📌 Material-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - ShapeBorder ও material shape দিয়ে custom surface তৈরি করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - উদাহরণে বিষয়টির গুরুত্বপূর্ণ constructor বা rendering option-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-   - visual style, painting, layout এবং accessibility-এর সম্পর্ক ব্যাখ্যা করা হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: BoxShape)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 BoxShape ]
-
-📌 BoxShape-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - BoxShape কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `shape`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `clipBehavior`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `horizontal`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `vertical`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - BoxShape-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. BoxShape একটি enum; এটি BoxDecoration-এর shape property-তে ব্যবহৃত হয়।
+2. BoxShape.rectangle rectangular box তৈরি করে।
+3. BoxShape.circle available Rect-এর মধ্যে centered circle তৈরি করে।
+4. Rectangle shape-এ borderRadius কাজ করে।
+5. Circle shape-এ borderRadius উপেক্ষা করা হয়।
+6. Wide rectangular box-এ BoxShape.circle দিলে shortest side অনুযায়ী circle তৈরি হয়।
+7. BoxShape child clipping control করে না; clipping আলাদাভাবে configure করতে হয়।
 
 ================================================================================
-🇧🇩 3. BOXSHAPE – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – BOXSHAPE
 ================================================================================
 
-BoxShape:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. color: এই ফাইলে ব্যবহৃত named argument
-  // 6. shape: এই ফাইলে ব্যবহৃত named argument
-  // 7. clipBehavior: এই ফাইলে ব্যবহৃত named argument
-  // 8. padding: এই ফাইলে ব্যবহৃত named argument
-  // 9. horizontal: এই ফাইলে ব্যবহৃত named argument
-  // 10. vertical: এই ফাইলে ব্যবহৃত named argument
-  // 11. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 BoxShape কী?
+   - BoxDecoration-এর box geometry নির্বাচন করার enum।
+   - এটি Widget বা class নয়; enum values rectangle ও circle।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Enum values:
+   1. BoxShape.rectangle
+      - Rectangular box।
+      - borderRadius প্রয়োগ করা যায়।
+      - Default value।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – STADIUMBORDER
-================================================================================
+   2. BoxShape.circle
+      - Available Rect-এর মধ্যে circle।
+      - Circle-এর diameter shortest side-এর সমান।
+      - borderRadius উপেক্ষিত হয়।
 
-StadiumBorder:
-  // এই ফাইলে শনাক্ত companion/configuration type: StadiumBorder
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 Important distinction:
+   - BoxShape.circle: BoxDecoration-এর painted box shape।
+   - CircleBorder: ShapeBorder class; Material/ShapeDecoration/Button shape-এ ব্যবহার হয়।
+   - ClipOval: Child widget-কে oval/circle shape-এ clip করে।
+   - CircleAvatar: Circular avatar widget।
+
+📌 শেখার লক্ষ্য:
+   - BoxShape-এর enum values বোঝা।
+   - Rectangle ও circle box তৈরি করা।
+   - BoxShape ও ShapeBorder-এর পার্থক্য বোঝা।
+   - Child clipping-এর জন্য সঠিক widget বেছে নেওয়া।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – BOXSHAPE
 ================================================================================
 
-📌 A. Basic use
-   - `BoxShape`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Enum:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, color` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+enum BoxShape {
+  rectangle,
+  circle,
+}
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. BoxShape.rectangle
+   - Rectangular box।
+   - BoxDecoration-এর default shape।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. BoxShape.circle
+   - Available Rect-এর মধ্যে centered circle।
+   - Circle-এর diameter shortest side-এর সমান।
 
-📌 G. Important Related Widgets / APIs:
-   - BoxShape, StadiumBorder, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+📌 BoxShape-এর নিজস্ব constructor, properties বা methods নেই; এটি enum।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে BoxShape-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+================================================================================
+🇧🇩 4.1 BOXDECORATION.SHAPE – RELATED PROPERTY
+================================================================================
+
+BoxDecoration({
+  BoxShape shape = BoxShape.rectangle,
+  BorderRadiusGeometry? borderRadius,
+  // অন্যান্য decoration properties
+})
+
+1. shape → BoxShape
+   - Rectangle অথবা circle নির্বাচন করে।
+
+2. borderRadius → BorderRadiusGeometry?
+   - Rectangle shape-এর corner radius।
+   - Circle shape-এ উপেক্ষিত হয়।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. BoxDecoration
+   - shape property-তে BoxShape ব্যবহার করে।
+
+2. BorderRadius
+   - Rectangle corner radius configure করে।
+
+3. CircleBorder
+   - ShapeBorder-based circular outline।
+
+4. ShapeBorder
+   - Shape outline-এর abstract base class।
+
+5. ClipOval
+   - Child widget-কে oval/circle shape-এ clip করে।
+
+6. CircleAvatar
+   - Profile/avatar-এর circular container।
+
+7. DecoratedBox
+   - Decoration render করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Rectangle
+
+const BoxDecoration(
+  color: Colors.teal,
+  shape: BoxShape.rectangle,
+);
+
+📌 B. Rounded rectangle
+
+BoxDecoration(
+  color: Colors.teal,
+  shape: BoxShape.rectangle,
+  borderRadius: BorderRadius.circular(20),
+);
+
+📌 C. Circle
+
+const BoxDecoration(
+  color: Colors.deepPurple,
+  shape: BoxShape.circle,
+);
+
+📌 D. Circle image clipping
+
+ClipOval(
+  child: Image.network(
+    'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
+    width: 120,
+    height: 120,
+    fit: BoxFit.cover,
+  ),
+);
+
+📌 E. Compare with CircleBorder
+
+Material(
+  shape: const CircleBorder(),
+  clipBehavior: Clip.antiAlias,
+  child: const SizedBox(
+    width: 120,
+    height: 120,
+    child: Center(child: Text('CircleBorder')),
+  ),
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- BoxShape
+- BoxDecoration
+- BorderRadius
+- CircleBorder
+- ShapeBorder
+- ClipOval
+- CircleAvatar
+- DecoratedBox
+- Container
+- Material
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a rectangle using BoxShape.rectangle.
+2. Create a circle using BoxShape.circle.
+3. Change the box width and height and observe circle size.
+4. Apply BorderRadius to a rectangle.
+5. Apply BorderRadius to a circle and observe that it is ignored.
+6. Compare BoxShape.circle and CircleBorder.
+7. Clip a network image using ClipOval.
+8. Create a circular profile avatar using CircleAvatar.
+9. Compare DecoratedBox and Container.
+10. Build a responsive avatar row with circular images.
 
 ================================================================================
 */
