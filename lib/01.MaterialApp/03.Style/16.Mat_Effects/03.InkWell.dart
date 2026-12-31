@@ -6,9 +6,7 @@ import 'package:flutter/material.dart';
 ================================================================================
 */
 
-void main() {
-  runApp(const InkWellPracticeApp());
-}
+void main() => runApp(const InkWellPracticeApp());
 
 class InkWellPracticeApp extends StatelessWidget {
   const InkWellPracticeApp({super.key});
@@ -21,35 +19,31 @@ class InkWellPracticeApp extends StatelessWidget {
         appBar: AppBar(title: const Text('InkWell Widget Practice')),
         body: Center(
           child: Material(
-            child: InkWell(
-              onTap: () {},
-              onDoubleTap: () {},
-              onLongPress: () {},
-              onTapDown: (_) {},
-              onTapUp: (_) {},
-              onTapCancel: () {},
-              onHighlightChanged: (_) {},
-              onHover: (_) {},
-              onFocusChange: (_) {},
-              mouseCursor: SystemMouseCursors.click,
-              focusColor: Colors.blue.withValues(alpha: 0.12),
-              hoverColor: Colors.blue.withValues(alpha: 0.04),
-              highlightColor: Colors.blue.withValues(alpha: 0.12),
-              splashColor: Colors.blue.withValues(alpha: 0.18),
-              splashFactory: InkRipple.splashFactory,
-              radius: 40,
-              borderRadius: BorderRadius.circular(16),
-              customBorder: null,
-              enableFeedback: true,
-              excludeFromSemantics: false,
-              focusNode: null,
-              canRequestFocus: true,
-              autofocus: false,
-              overlayColor: WidgetStateProperty.resolveWith((states) => null),
-              statesController: null,
-              child: const Padding(
-                padding: EdgeInsets.all(28),
-                child: Text("Tap ripple"),
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16),
+            clipBehavior: Clip.antiAlias,
+            child: Ink(
+              decoration: BoxDecoration(
+                color: Colors.teal.shade100,
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: InkWell(
+                onTap: () => debugPrint('Tapped'),
+                onLongPress: () => debugPrint('Long pressed'),
+                onHover: (hovering) => debugPrint('Hover: $hovering'),
+                mouseCursor: SystemMouseCursors.click,
+                overlayColor: WidgetStateProperty.resolveWith((states) {
+                  if (states.contains(WidgetState.pressed)) {
+                    return Colors.teal.withValues(alpha: 0.18);
+                  }
+                  return null;
+                }),
+                borderRadius: BorderRadius.circular(16),
+                child: const SizedBox(
+                  width: 240,
+                  height: 120,
+                  child: Center(child: Text('Tap for ripple')),
+                ),
               ),
             ),
           ),
@@ -61,398 +55,314 @@ class InkWellPracticeApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: InkWell)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ Center ➔ Material ➔ [ 🎯 InkWell ]
-
-📌 InkWell-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Material surface-এর উপর tap ripple interaction দেখানো।
-   - InkWell extends InkResponse।
-
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - onTap/onDoubleTap/onLongPress: gesture callbacks।
-   - onTapDown/onTapUp/onTapCancel: pointer callbacks।
-   - onHighlightChanged/onHover/onFocusChange: state callbacks।
-   - mouseCursor: MouseCursor।
-   - focusColor/hoverColor/highlightColor/splashColor: colors।
-   - splashFactory: InteractiveInkFeatureFactory।
-   - radius: double - splash radius।
-   - borderRadius/customBorder: border।
-   - enableFeedback: bool।
-   - excludeFromSemantics: bool।
-   - focusNode/canRequestFocus/autofocus: focus।
-   - overlayColor: WidgetStateProperty<Color?>।
-   - statesController: WidgetStatesController।
-   - child: Widget।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - Tap Ripple
-   - Gesture Handling
-   - Ink Response (companion)
-
-4. Child Relationship:
-   - InkWell একটি StatefulWidget এবং InkResponse-এর subclass।
-   - child প্রদান করা যায়।
-
-5. State Management:
-   - InkWell একটি StatefulWidget।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Material parent প্রয়োজন।
-   - InkWell extends InkResponse; companion InkResponse params documented below।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - InkWell ripple বোঝা।
-   - InkResponse companion params বোঝা।
+1. InkWell একটি StatelessWidget এবং InkResponse-এর subclass।
+2. Material ancestor ink splash/highlight paint করার surface দেয়।
+3. Ink decoration Material surface-এ paint করে, তাই ripple decoration-এর উপরে visible থাকে।
+4. onTap ও onLongPress gesture callbacks।
+5. overlayColor pressed/focused/hovered states-এর color নির্ধারণ করে।
+6. borderRadius rectangular highlight/splash bounds round করে।
+7. Material.clipBehavior splash-কে Material surface-এর shape-এর মধ্যে clip করে।
 
 ================================================================================
-🇧🇩 3. INKWELL – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – INKWELL
 ================================================================================
 
-InkWell(
-  // 1. child
-  // Type: Widget?
-  // Default: null
-  child: null,
+📌 InkWell কী?
+   - Material surface-এর rectangular area-তে touch interaction ও ink ripple তৈরি করে।
+   - এটি InkResponse-এর specialized subclass।
+   - এটি StatelessWidget; gesture/ink response behavior Element/recognizer infrastructure-এ
+     manage হয়।
 
-  // 2. onTap
-  // Type: GestureTapCallback?
-  // Default: null
-  onTap: null,
+📌 Important behavior:
+   1. Material ancestor required।
+   2. InkWell-এর default highlight shape rectangle এবং containedInkWell true।
+   3. borderRadius rectangular splash/highlight-এর corner round করে।
+   4. customBorder দিলে custom shape অনুযায়ী splash/highlight clip হয়।
+   5. Material clip না করলে InkWell-এর splash parent surface-এর বাইরে দেখা যেতে পারে।
+   6. Opaque Container/Image InkWell ও Material-এর মাঝখানে থাকলে ripple ঢেকে যেতে পারে;
+      Ink ব্যবহার করো।
+   7. Material-এর size splash চলাকালে animate করলে splash clipping ঠিকভাবে track নাও করতে পারে।
+   8. Keyboard focus, hover ও semantics support করে।
 
-  // 3. onDoubleTap
-  // Type: GestureTapCallback?
-  // Default: null
-  onDoubleTap: null,
+📌 InkWell বনাম InkResponse:
+   - InkWell: rectangular contained ripple/highlight।
+   - InkResponse: flexible shape; default highlightShape circle এবং containedInkWell false।
 
-  // 4. onLongPress
-  // Type: GestureLongPressCallback?
-  // Default: null
-  onLongPress: null,
-
-  // 5. onTapDown
-  // Type: GestureTapDownCallback?
-  // Default: null
-  onTapDown: null,
-
-  // 6. onTapUp
-  // Type: GestureTapUpCallback?
-  // Default: null
-  onTapUp: null,
-
-  // 7. onTapCancel
-  // Type: GestureTapCancelCallback?
-  // Default: null
-  onTapCancel: null,
-
-  // 8. onHighlightChanged
-  // Type: ValueChanged<bool>?
-  // Default: null
-  onHighlightChanged: null,
-
-  // 9. onHover
-  // Type: ValueChanged<bool>?
-  // Default: null
-  onHover: null,
-
-  // 10. onFocusChange
-  // Type: ValueChanged<bool>?
-  // Default: null
-  onFocusChange: null,
-
-  // 11. mouseCursor
-  // Type: MouseCursor?
-  // Default: null
-  mouseCursor: null,
-
-  // 12. focusColor
-  // Type: Color?
-  // Default: null
-  focusColor: null,
-
-  // 13. hoverColor
-  // Type: Color?
-  // Default: null
-  hoverColor: null,
-
-  // 14. highlightColor
-  // Type: Color?
-  // Default: null
-  highlightColor: null,
-
-  // 15. splashColor
-  // Type: Color?
-  // Default: null
-  splashColor: null,
-
-  // 16. splashFactory
-  // Type: InteractiveInkFeatureFactory?
-  // Default: null
-  splashFactory: null,
-
-  // 17. radius
-  // Type: double?
-  // Default: null
-  radius: null,
-
-  // 18. borderRadius
-  // Type: BorderRadius?
-  // Default: null
-  borderRadius: null,
-
-  // 19. customBorder
-  // Type: ShapeBorder?
-  // Default: null
-  customBorder: null,
-
-  // 20. enableFeedback
-  // Type: bool
-  // Default: true
-  enableFeedback: true,
-
-  // 21. excludeFromSemantics
-  // Type: bool
-  // Default: false
-  excludeFromSemantics: false,
-
-  // 22. focusNode
-  // Type: FocusNode?
-  // Default: null
-  focusNode: null,
-
-  // 23. canRequestFocus
-  // Type: bool
-  // Default: true
-  canRequestFocus: true,
-
-  // 24. autofocus
-  // Type: bool
-  // Default: false
-  autofocus: false,
-
-  // 25. overlayColor
-  // Type: WidgetStateProperty<Color?>?
-  // Default: null
-  overlayColor: null,
-
-  // 26. statesController
-  // Type: WidgetStatesController?
-  // Default: null
-  statesController: null,
-);
+📌 শেখার লক্ষ্য:
+   - Tap/long-press callbacks ব্যবহার করা।
+   - Ripple/highlight style configure করা।
+   - Material/Ink relationship বোঝা।
+   - Focus/hover/semantics support বোঝা।
 
 ================================================================================
-🇧🇩 4. INKRESPONSE (COMPANION) – ALL MAIN PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4. MAIN API REFERENCE – INKWELL
 ================================================================================
 
-InkResponse(
-  // 1. child
-  // Type: Widget?
-  // Default: null
-  child: null,
+📌 Constructor:
 
-  // 2. onTap
-  // Type: GestureTapCallback?
-  // Default: null
-  onTap: null,
+const InkWell({
+  Key? key,
+  Widget? child,
+  GestureTapCallback? onTap,
+  GestureTapCallback? onDoubleTap,
+  GestureLongPressCallback? onLongPress,
+  GestureLongPressUpCallback? onLongPressUp,
+  GestureTapDownCallback? onTapDown,
+  GestureTapUpCallback? onTapUp,
+  GestureTapCallback? onTapCancel,
+  GestureTapCallback? onSecondaryTap,
+  GestureTapUpCallback? onSecondaryTapUp,
+  GestureTapDownCallback? onSecondaryTapDown,
+  GestureTapCallback? onSecondaryTapCancel,
+  ValueChanged<bool>? onHighlightChanged,
+  ValueChanged<bool>? onHover,
+  MouseCursor? mouseCursor,
+  Color? focusColor,
+  Color? hoverColor,
+  Color? highlightColor,
+  WidgetStateProperty<Color?>? overlayColor,
+  Color? splashColor,
+  InteractiveInkFeatureFactory? splashFactory,
+  double? radius,
+  BorderRadius? borderRadius,
+  ShapeBorder? customBorder,
+  bool enableFeedback = true,
+  bool excludeFromSemantics = false,
+  FocusNode? focusNode,
+  bool canRequestFocus = true,
+  ValueChanged<bool>? onFocusChange,
+  bool autofocus = false,
+  WidgetStatesController? statesController,
+  Duration? hoverDuration,
+})
 
-  // 3. onDoubleTap
-  // Type: GestureTapCallback?
-  // Default: null
-  onDoubleTap: null,
+📌 Main parameters:
 
-  // 4. onLongPress
-  // Type: GestureLongPressCallback?
-  // Default: null
-  onLongPress: null,
+1. child → Widget?
+   - InkWell-এর child subtree।
 
-  // 5. onTapDown
-  // Type: GestureTapDownCallback?
-  // Default: null
-  onTapDown: null,
+2. onTap → GestureTapCallback?
+   - Tap complete হলে callback।
 
-  // 6. onTapUp
-  // Type: GestureTapUpCallback?
-  // Default: null
-  onTapUp: null,
+3. onDoubleTap → GestureTapCallback?
+   - Double tap callback।
 
-  // 7. onTapCancel
-  // Type: GestureTapCancelCallback?
-  // Default: null
-  onTapCancel: null,
+4. onLongPress → GestureLongPressCallback?
+   - Long press callback।
 
-  // 8. onHighlightChanged
-  // Type: ValueChanged<bool>?
-  // Default: null
-  onHighlightChanged: null,
+5. onLongPressUp → GestureLongPressUpCallback?
+   - Long press-এর পরে pointer উঠলে callback।
 
-  // 9. containedInkWell
-  // Type: bool
-  // Default: false
-  containedInkWell: false,
+6. onTapDown/onTapUp/onTapCancel
+   - Tap gesture-এর down/up/cancel lifecycle callbacks।
 
-  // 10. highlightShape
-  // Type: BoxShape
-  // Default: BoxShape.circle
-  highlightShape: BoxShape.circle,
+7. onSecondaryTap/onSecondaryTapDown/onSecondaryTapUp/onSecondaryTapCancel
+   - Mouse secondary-button tap callbacks।
 
-  // 11. radius
-  // Type: double?
-  // Default: null
-  radius: null,
+8. onHighlightChanged → ValueChanged<bool>?
+   - Highlight state শুরু/শেষ হলে callback।
 
-  // 12. borderRadius
-  // Type: BorderRadius?
-  // Default: null
-  borderRadius: null,
+9. onHover → ValueChanged<bool>?
+   - Pointer hover enter/exit callback।
 
-  // 13. customBorder
-  // Type: ShapeBorder?
-  // Default: null
-  customBorder: null,
+10. onFocusChange → ValueChanged<bool>?
+    - Focus state পরিবর্তনে callback।
 
-  // 14. highlightColor
-  // Type: Color?
-  // Default: null
-  highlightColor: null,
+11. mouseCursor → MouseCursor?
+    - Hover-এর সময় mouse cursor।
 
-  // 15. splashColor
-  // Type: Color?
-  // Default: null
-  splashColor: null,
+12. focusColor → Color?
+    - Focus state color।
 
-  // 16. splashFactory
-  // Type: InteractiveInkFeatureFactory?
-  // Default: null
-  splashFactory: null,
+13. hoverColor → Color?
+    - Hover state color।
 
-  // 17. enableFeedback
-  // Type: bool
-  // Default: true
-  enableFeedback: true,
+14. highlightColor → Color?
+    - Pressed/highlight color।
 
-  // 18. excludeFromSemantics
-  // Type: bool
-  // Default: false
-  excludeFromSemantics: false,
+15. overlayColor → WidgetStateProperty<Color?>?
+    - Focus/hover/pressed overlay color।
 
-  // 19. focusNode
-  // Type: FocusNode?
-  // Default: null
-  focusNode: null,
+16. splashColor → Color?
+    - Ripple splash color।
 
-  // 20. canRequestFocus
-  // Type: bool
-  // Default: true
-  canRequestFocus: true,
+17. splashFactory → InteractiveInkFeatureFactory?
+    - Splash animation implementation।
 
-  // 21. autofocus
-  // Type: bool
-  // Default: false
-  autofocus: false,
-);
+18. radius → double?
+    - Splash radius।
+
+19. borderRadius → BorderRadius?
+    - Rectangular splash/highlight corner radius।
+
+20. customBorder → ShapeBorder?
+    - Custom splash/highlight clipping shape।
+
+21. enableFeedback → bool
+    - Default true।
+    - Acoustic/haptic feedback enable করে।
+
+22. excludeFromSemantics → bool
+    - Default false।
+    - Gesture semantics বাদ দেবে কি না।
+
+23. focusNode → FocusNode?
+    - Explicit focus node।
+
+24. canRequestFocus → bool
+    - Default true।
+    - Focus request allow করবে কি না।
+
+25. autofocus → bool
+    - Default false।
+    - Initial focus request করবে কি না।
+
+26. statesController → WidgetStatesController?
+    - Interactive widget states externally observe/control করার controller।
+
+27. hoverDuration → Duration?
+    - Hover animation duration।
+
+================================================================================
+🇧🇩 4.1 INKWELL – INHERITED INKRESPONSE PROPERTIES
+================================================================================
+
+1. containedInkWell → bool
+   - InkWell-এ true।
+   - Splash rectangular bounds-এর মধ্যে contained থাকে।
+
+2. highlightShape → BoxShape
+   - InkWell-এ BoxShape.rectangle।
+   - Highlight shape নির্ধারণ করে।
+
+3. getRectCallback(RenderBox referenceBox) → RectCallback?
+   - Highlight/splash clipping rectangle determine করতে সাহায্য করে।
+
+📌 এগুলো InkResponse থেকে inherited behavior; InkWell constructor-এ আলাদা parameter নয়।
+
+================================================================================
+🇧🇩 4.2 INKWELL – STATE AND ACCESSIBILITY
+================================================================================
+
+1. WidgetState.pressed
+   - Pressed state।
+
+2. WidgetState.hovered
+   - Hover state।
+
+3. WidgetState.focused
+   - Focus state।
+
+4. WidgetState.disabled
+   - Disabled state; gesture callbacks ও state configuration অনুযায়ী।
+
+5. WidgetStatesController
+   - State changes observe করতে পারে।
+   - External controller তৈরি করলে owner-এর lifecycle-এ dispose করতে হবে।
+
+6. Semantics
+   - InkWell defaultভাবে gesture semantics সরবরাহ করে।
+   - excludeFromSemantics true করলে gesture semantics exclude হয়।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
 ================================================================================
 
 1. InkResponse
-   - InkWell-এর superclass; general ink gesture response।
+   - Flexible Material ink response base widget।
 
-2. Ink
-   - Material surface-এ decoration paint করে যাতে splash উপরে দেখা যায়।
+2. Material
+   - Ink reaction-এর painting surface।
 
-3. Material
-   - Ink feature-এর drawing surface ও MaterialInkController দেয়।
+3. Ink
+   - Material-এর উপর decoration/image paint করে যাতে splash visible থাকে।
 
-4. InteractiveInkFeature
-   - Splash/highlight visual reaction implementation।
+4. GestureDetector
+   - Ink splash ছাড়া gesture recognition।
 
-5. InteractiveInkFeatureFactory
-   - Ink feature create করে।
+5. WidgetStatesController
+   - Interactive WidgetState set manage করে।
 
-6. WidgetStatesController
-   - Widget interaction states externally control করে।
+6. WidgetStateProperty
+   - State অনুযায়ী property value resolve করে।
 
-7. FocusNode
+7. InteractiveInkFeatureFactory
+   - Ink splash/highlight implementation factory।
+
+8. FocusNode
    - Keyboard focus manage করে।
 
-8. MouseCursor
-   - Pointer hover cursor নির্ধারণ করে।
-
-9. BorderRadius
-   - InkWell splash clip/corner geometry।
+9. MouseCursor
+   - Mouse pointer appearance।
 
 10. ShapeBorder
-    - Custom splash boundary shape।
+    - Custom splash clipping shape।
 
 ================================================================================
 🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
 
-📌 A. Basic InkWell
+📌 A. Basic ripple
 
 Material(
   child: InkWell(
     onTap: () {},
     child: const Padding(
       padding: EdgeInsets.all(20),
-      child: Text('Tap'),
+      child: Text('Tap me'),
     ),
   ),
 );
 
 📌 B. Rounded ripple
 
-Material(
+InkWell(
+  onTap: () {},
   borderRadius: BorderRadius.circular(16),
-  clipBehavior: Clip.antiAlias,
-  child: InkWell(
-    onTap: () {},
-    borderRadius: BorderRadius.circular(16),
-    child: const Padding(
-      padding: EdgeInsets.all(20),
-      child: Text('Rounded tap'),
-    ),
+  child: const SizedBox(
+    width: 200,
+    height: 100,
+    child: Center(child: Text('Rounded ripple')),
   ),
 );
 
-📌 C. Custom splash factory
+📌 C. Custom shape
 
 InkWell(
   onTap: () {},
-  splashFactory: InkSparkle.splashFactory,
-  child: const Text('Sparkle splash'),
+  customBorder: const CircleBorder(),
+  child: const SizedBox(
+    width: 120,
+    height: 120,
+    child: Icon(Icons.favorite),
+  ),
 );
 
-📌 D. Keyboard focus
+📌 D. State-based overlay
 
-InkWell(
-  focusNode: myFocusNode,
-  autofocus: true,
-  onTap: () {},
-  child: const Text('Focusable action'),
+overlayColor: WidgetStateProperty.resolveWith((states) {
+  if (states.contains(WidgetState.pressed)) return Colors.teal;
+  if (states.contains(WidgetState.hovered)) return Colors.teal.shade100;
+  return null;
+});
+
+📌 E. Use Ink when decorated
+
+Material(
+  child: Ink(
+    decoration: BoxDecoration(color: Colors.teal.shade100),
+    child: InkWell(
+      onTap: () {},
+      child: const Padding(
+        padding: EdgeInsets.all(20),
+        child: Text('Ripple over decoration'),
+      ),
+    ),
+  ),
 );
-
-📌 E. External state controller
-
-final statesController = WidgetStatesController();
-
-InkWell(
-  statesController: statesController,
-  onTap: () {},
-  child: const Text('Controlled states'),
-);
-
-📌 F. Important behavior
-   - Material ancestor ছাড়া splash paint হয় না।
-   - Opaque child decoration splash ঢেকে দিতে পারে; Ink ব্যবহার করো।
-   - InkWell-এর shape Material clip-এর সঙ্গে মিলিয়ে রাখো।
-   - onTap callback null হলে tap action disabled হয়।
 
 ================================================================================
 🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
@@ -462,29 +372,29 @@ InkWell(
 - InkResponse
 - Material
 - Ink
-- MaterialInkController
-- InteractiveInkFeature
-- InteractiveInkFeatureFactory
+- WidgetState
 - WidgetStatesController
+- WidgetStateProperty
 - FocusNode
 - MouseCursor
-- BorderRadius
+- InteractiveInkFeatureFactory
 - ShapeBorder
+- GestureDetector
 
 ================================================================================
 🇧🇩 8. PRACTICE TASKS
 ================================================================================
 
-1. Run the example and tap the InkWell.
-2. Add a Material ancestor and compare without it.
-3. Change splashColor and highlightColor.
-4. Change splashFactory.
-5. Use borderRadius and customBorder.
-6. Add onDoubleTap and onLongPress.
-7. Add keyboard focus and autofocus.
-8. Compare InkWell and InkResponse.
-9. Use Ink for a decorated background so splash remains visible.
-10. Explain why InkWell itself does not paint an ordinary background decoration.
+1. Run the example and test tap/long-press.
+2. Change splashColor and highlightColor.
+3. Configure overlayColor for pressed/hovered/focused states.
+4. Change radius and borderRadius.
+5. Use customBorder with CircleBorder.
+6. Compare InkWell and InkResponse.
+7. Compare InkWell and GestureDetector.
+8. Test keyboard focus and mouse hover.
+9. Add a WidgetStatesController and observe states.
+10. Build a card with rounded ripple and accessible focus behavior.
 
 ================================================================================
 */
