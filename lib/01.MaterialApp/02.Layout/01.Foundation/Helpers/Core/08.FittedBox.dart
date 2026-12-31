@@ -1,166 +1,279 @@
-// File: 09.FittedBox.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const FittedBoxPracticeApp());
+
+class FittedBoxPracticeApp extends StatelessWidget {
+  const FittedBoxPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('09.FittedBox Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: FittedBox(
-          fit: BoxFit.contain,
-          alignment: Alignment.center,
-          child: const Text("Scalable content", style: TextStyle(fontSize: 40)),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('FittedBox Practice')),
+        body: Center(
+          child: SizedBox(
+            width: 180,
+            height: 100,
+            child: ColoredBox(
+              color: Colors.deepPurple.shade100,
+              child: const FittedBox(
+                fit: BoxFit.contain,
+                alignment: Alignment.center,
+                child: Text(
+                  'Scalable content',
+                  style: TextStyle(fontSize: 40),
+                ),
+              ),
+            ),
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: FittedBox)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 FittedBox ]
-
-📌 FittedBox-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - child-কে box-এর মধ্যে scale ও fit করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর layout, sizing, direction, child এবং callback parameter-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: FittedBox)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 FittedBox ]
-
-📌 FittedBox-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - FittedBox কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `fit`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `alignment`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `fontSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - FittedBox-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. MaterialApp অ্যাপের root widget।
+2. Scaffold একটি Material page structure তৈরি করে।
+3. Center SizedBox-কে page-এর কেন্দ্রে রাখে।
+4. SizedBox width ও height দিয়ে FittedBox-এর জন্য bounded area তৈরি করে।
+5. ColoredBox ওই area-তে background color আঁকে।
+6. FittedBox-এর child হলো বড় font size-এর Text।
+7. BoxFit.contain Text-কে নির্ধারিত area-এর মধ্যে aspect ratio বজায় রেখে scale করে।
+8. alignment: Alignment.center scaled child-কে মাঝখানে রাখে।
 
 ================================================================================
-🇧🇩 3. FITTEDBOX – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – FITTEDBOX
 ================================================================================
 
-FittedBox:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. fit: এই ফাইলে ব্যবহৃত named argument
-  // 6. alignment: এই ফাইলে ব্যবহৃত named argument
-  // 7. style: এই ফাইলে ব্যবহৃত named argument
-  // 8. fontSize: এই ফাইলে ব্যবহৃত named argument
-  // 9. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 FittedBox-এর কাজ:
+   - Child-কে নিজের layout bounds-এর মধ্যে scale ও position করে।
+   - Fit behavior নির্ধারণ করতে BoxFit enum ব্যবহার করে।
+   - এটি child-এর intrinsic layout size নিজে বদলায় না; paint/layout-এর সময়
+     child-কে fit অনুযায়ী transform করে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. FittedBox একটি SingleChildRenderObjectWidget।
+   2. fit-এর default BoxFit.contain।
+   3. alignment-এর default Alignment.center।
+   4. clipBehavior-এর default Clip.none।
+   5. child optional।
+   6. Scaling দৃশ্যমান করতে parent-এর কাছ থেকে bounded constraints দরকার।
+   7. BoxFit.fill aspect ratio বদলে দিতে পারে; contain/cover সাধারণত aspect ratio
+      বজায় রাখে।
+
+📌 BoxFit-এর ব্যবহার:
+   - contain: পুরো child দেখা যায়; প্রয়োজন হলে ফাঁকা জায়গা থাকে।
+   - cover: bounds পুরো পূরণ করে; child-এর কিছু অংশ crop হতে পারে।
+   - fill: bounds পূরণ করে; aspect ratio বদলে যেতে পারে।
+   - fitWidth / fitHeight: width বা height অনুযায়ী fit করে।
+   - none: child-এর natural size ব্যবহার করে।
+   - scaleDown: child বড় হলে ছোট করে, কিন্তু বড় করে না।
+
+📌 শেখার লক্ষ্য:
+   - FittedBox-এর fit ও alignment বোঝা।
+   - BoxFit-এর বিভিন্ন value তুলনা করা।
+   - bounded constraints-এর গুরুত্ব বোঝা।
+   - clipBehavior-এর প্রভাব পর্যবেক্ষণ করা।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – TEXTSTYLE
+🇧🇩 4. MAIN API REFERENCE – FITTEDBOX
 ================================================================================
 
-TextStyle:
-  // এই ফাইলে শনাক্ত companion/configuration type: TextStyle
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+FittedBox({
+  Key? key,
+  BoxFit fit = BoxFit.contain,
+  AlignmentGeometry alignment = Alignment.center,
+  Clip clipBehavior = Clip.none,
+  Widget? child,
+})
+
+📌 Constructor Parameters:
+
+1. key
+   - Type: Key?
+   - Default: null
+   - Widget identity নির্ধারণে ব্যবহৃত হয়।
+
+2. fit
+   - Type: BoxFit
+   - Default: BoxFit.contain
+   - Child কীভাবে available bounds-এর মধ্যে fit হবে তা নির্ধারণ করে।
+
+3. alignment
+   - Type: AlignmentGeometry
+   - Default: Alignment.center
+   - Fitted child-কে bounds-এর মধ্যে position করে।
+
+4. clipBehavior
+   - Type: Clip
+   - Default: Clip.none
+   - Child paint করার সময় overflow হলে clipping behavior নির্ধারণ করে।
+
+5. child
+   - Type: Widget?
+   - Default: null
+   - যে widget scale ও fit করা হবে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 BOXFIT – ENUM VALUES
 ================================================================================
 
-📌 A. Basic use
-   - `FittedBox`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. BoxFit.contain
+   - পুরো child visible রাখে; unused space থাকতে পারে।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, fit` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+2. BoxFit.cover
+   - Available bounds পুরো পূরণ করে; কিছু অংশ crop হতে পারে।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+3. BoxFit.fill
+   - Width ও height আলাদাভাবে scale করে; aspect ratio বিকৃত হতে পারে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+4. BoxFit.fitWidth
+   - Width অনুযায়ী fit করে।
 
-📌 G. Important Related Widgets / APIs:
-   - FittedBox, TextStyle, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+5. BoxFit.fitHeight
+   - Height অনুযায়ী fit করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে FittedBox-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+6. BoxFit.none
+   - Child-এর natural size-এ আঁকে।
+
+7. BoxFit.scaleDown
+   - প্রয়োজন হলে child ছোট করে; বড় করে না।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. BoxFit
+   - FittedBox-এর fit behavior নির্ধারণের enum।
+
+2. Alignment / AlignmentDirectional
+   - Child-এর position নির্ধারণ করে।
+
+3. AlignmentGeometry
+   - Alignment ও AlignmentDirectional-এর common base type।
+
+4. FittedSizes
+   - applyBoxFit() থেকে fitted source ও destination size ধারণ করে।
+
+5. applyBoxFit()
+   - Source ও destination size এবং BoxFit অনুযায়ী fitting calculation করে।
+
+6. Clip
+   - Child-এর overflow paint clipping behavior নির্ধারণ করে।
+
+7. SizedBox / ConstrainedBox
+   - FittedBox-এর জন্য bounded dimensions তৈরি করতে সাহায্য করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. BoxFit.contain
+
+SizedBox(
+  width: 180,
+  height: 100,
+  child: FittedBox(
+    fit: BoxFit.contain,
+    child: const Text('Long content', style: TextStyle(fontSize: 40)),
+  ),
+);
+
+📌 B. BoxFit.cover
+
+SizedBox(
+  width: 180,
+  height: 100,
+  child: FittedBox(
+    fit: BoxFit.cover,
+    child: const Text('Long content', style: TextStyle(fontSize: 40)),
+  ),
+);
+
+📌 C. BoxFit.fill
+
+SizedBox(
+  width: 180,
+  height: 100,
+  child: FittedBox(
+    fit: BoxFit.fill,
+    child: const Icon(Icons.star, size: 100),
+  ),
+);
+
+📌 D. BoxFit.scaleDown
+
+SizedBox(
+  width: 180,
+  height: 100,
+  child: FittedBox(
+    fit: BoxFit.scaleDown,
+    child: const Text('Small or large content'),
+  ),
+);
+
+📌 E. Custom alignment
+
+SizedBox(
+  width: 180,
+  height: 100,
+  child: FittedBox(
+    alignment: Alignment.bottomRight,
+    child: const Text('Bottom right'),
+  ),
+);
+
+📌 F. Clip overflow
+
+SizedBox(
+  width: 120,
+  height: 60,
+  child: FittedBox(
+    fit: BoxFit.none,
+    clipBehavior: Clip.hardEdge,
+    child: const Text('Long content', style: TextStyle(fontSize: 40)),
+  ),
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- FittedBox
+- BoxFit
+- FittedSizes
+- Alignment
+- AlignmentDirectional
+- AlignmentGeometry
+- Clip
+- SizedBox
+- ConstrainedBox
+- Text
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Place a large Text inside a fixed-size FittedBox.
+2. Compare BoxFit.contain and BoxFit.cover.
+3. Test BoxFit.fill and observe aspect ratio distortion.
+4. Compare BoxFit.none with BoxFit.scaleDown.
+5. Change alignment and observe child position.
+6. Test Clip.none and Clip.hardEdge.
+7. Remove the SizedBox constraints and compare the result.
+8. Use FittedBox with an Icon and an Image.
 
 ================================================================================
 */
