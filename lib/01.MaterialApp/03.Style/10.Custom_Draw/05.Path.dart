@@ -1,175 +1,410 @@
-// File: 05.Path.dart
 import 'package:flutter/material.dart';
-
-void main() => runApp(const RootApp());
-
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
-  @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('05.Path Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: CustomPaint(
-          size: const Size(240, 160),
-          painter: _StylePainter(),
-        ),
-      ),
-    ),
-  );
-}
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: CustomPaint)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 CustomPaint ]
-
-📌 CustomPaint-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - Canvas painting, Paint, Path ও CustomPainter-এর ভিত্তি দেখানো।
-
-2. প্যারামিটার ম্যাপিং:
-   - উদাহরণে বিষয়টির গুরুত্বপূর্ণ constructor বা rendering option-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-   - visual style, painting, layout এবং accessibility-এর সম্পর্ক ব্যাখ্যা করা হয়েছে।
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 */
 
-class _StylePainter extends CustomPainter {
+void main() => runApp(const PathPracticeApp());
+
+class PathPracticeApp extends StatelessWidget {
+  const PathPracticeApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Path Practice')),
+        body: Center(
+          child: CustomPaint(
+            size: const Size(280, 200),
+            painter: _PathPainter(),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PathPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()
+    final triangle = Path()
+      ..moveTo(size.width * 0.1, size.height * 0.85)
+      ..lineTo(size.width * 0.5, size.height * 0.1)
+      ..lineTo(size.width * 0.9, size.height * 0.85)
+      ..close();
+
+    final trianglePaint = Paint()
       ..color = Colors.deepPurple
       ..style = PaintingStyle.fill;
-    canvas.drawCircle(size.center(Offset.zero), size.shortestSide * 0.3, paint);
+
+    canvas.drawPath(triangle, trianglePaint);
+
+    final curve = Path()
+      ..moveTo(20, size.height * 0.55)
+      ..cubicTo(
+        size.width * 0.25,
+        0,
+        size.width * 0.75,
+        size.height,
+        size.width - 20,
+        size.height * 0.55,
+      );
+
+    final curvePaint = Paint()
+      ..color = Colors.teal
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 5;
+
+    canvas.drawPath(curve, curvePaint);
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant _PathPainter oldDelegate) => false;
 }
 
 /*
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Path)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Path ]
-
-📌 Path-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Path কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `size`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `painter`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Path-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. Path() একটি empty path তৈরি করে।
+2. moveTo() current point সরায়, কিন্তু line আঁকে না।
+3. lineTo() current point থেকে নতুন point পর্যন্ত straight segment যোগ করে।
+4. close() current subpath-এর start point-এর সঙ্গে শেষ point যুক্ত করে।
+5. cubicTo() cubic Bézier curve তৈরি করে।
+6. Paint.style fill হলে path-এর interior fill হয়; stroke হলে outline আঁকা হয়।
+7. Canvas.drawPath() path-কে screen-এ paint করে।
 
 ================================================================================
-🇧🇩 3. PATH – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – PATH
 ================================================================================
 
-Path:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. size: এই ফাইলে ব্যবহৃত named argument
-  // 6. painter: এই ফাইলে ব্যবহৃত named argument
-  // 7. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 Path কী?
+   - Custom 2D geometry-এর sequence of contours/segments।
+   - Line, curve, arc, rectangle, circle ও combined shapes describe করে।
+   - Canvas.drawPath(), ClipPath, ShapeBorder ও geometry APIs-এ ব্যবহার হয়।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Path structure:
+   - Contour: একটি continuous subpath।
+   - moveTo(): নতুন contour শুরু/position নির্ধারণ।
+   - lineTo()/curve methods: segment যোগ করে।
+   - close(): contour বন্ধ করে।
+   - একটি Path-এ একাধিক contour থাকতে পারে।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – PAINTINGSTYLE
-================================================================================
+📌 Fill behavior:
+   - PathFillType.nonZero: winding direction দিয়ে inside/outside নির্ধারণ করে।
+   - PathFillType.evenOdd: ray crossing count-এর parity দিয়ে inside/outside নির্ধারণ করে।
 
-PaintingStyle:
-  // এই ফাইলে শনাক্ত companion/configuration type: PaintingStyle
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - Path তৈরি ও segment যোগ করা।
+   - Bézier curve ও arc তৈরি করা।
+   - Multiple contours ও fill rules বোঝা।
+   - Path combine/transform/measure করা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – PATH
 ================================================================================
 
-📌 A. Basic use
-   - `Path`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Constructors:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, size` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+1. Path()
+   - Empty Path তৈরি করে।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+2. Path.from(Path source)
+   - Existing Path-এর copy তৈরি করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+📌 Properties:
 
-📌 G. Important Related Widgets / APIs:
-   - Path, PaintingStyle, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+1. fillType → PathFillType
+   - Path interior fill rule।
+   - Default PathFillType.nonZero।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Path-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+2. isEmpty → bool
+   - Path-এ drawing geometry আছে কি না।
+
+📌 Geometry:
+
+3. getBounds() → Rect
+   - Path-এর bounding rectangle।
+
+4. contains(Offset point) → bool
+   - Point path-এর filled area-এর মধ্যে আছে কি না পরীক্ষা করে।
+
+================================================================================
+🇧🇩 4.1 PATH – BASIC SEGMENT METHODS
+================================================================================
+
+1. moveTo(double x, double y) → void
+   - Current point সরায়; line আঁকে না।
+
+2. relativeMoveTo(double dx, double dy) → void
+   - Current point-এর relative position-এ move করে।
+
+3. lineTo(double x, double y) → void
+   - Straight line segment যোগ করে।
+
+4. relativeLineTo(double dx, double dy) → void
+   - Current point-এর relative position-এ line যোগ করে।
+
+5. close() → void
+   - Current contour-এর শেষ point-কে start point-এর সঙ্গে যুক্ত করে।
+
+6. reset() → void
+   - Path-এর সব geometry remove করে।
+
+================================================================================
+🇧🇩 4.2 PATH – CURVE METHODS
+================================================================================
+
+1. quadraticBezierTo(
+     double x1,
+     double y1,
+     double x2,
+     double y2,
+   ) → void
+   - একটি control point-সহ quadratic Bézier curve যোগ করে।
+
+2. relativeQuadraticBezierTo(
+     double x1,
+     double y1,
+     double x2,
+     double y2,
+   ) → void
+   - Relative coordinate-এ quadratic Bézier curve।
+
+3. cubicTo(
+     double x1,
+     double y1,
+     double x2,
+     double y2,
+     double x3,
+     double y3,
+   ) → void
+   - দুই control point-সহ cubic Bézier curve।
+
+4. relativeCubicTo(
+     double x1,
+     double y1,
+     double x2,
+     double y2,
+     double x3,
+     double y3,
+   ) → void
+   - Relative coordinate-এ cubic Bézier curve।
+
+5. conicTo(
+     double x1,
+     double y1,
+     double x2,
+     double y2,
+     double w,
+   ) → void
+   - Rational quadratic conic curve যোগ করে।
+
+6. relativeConicTo(...) → void
+   - Relative coordinate-এ conic curve যোগ করে।
+
+================================================================================
+🇧🇩 4.3 PATH – ARC AND SHAPE METHODS
+================================================================================
+
+1. arcTo(
+     Rect rect,
+     double startAngle,
+     double sweepAngle,
+     bool forceMoveTo,
+   ) → void
+   - Ellipse/oval-এর অংশ current contour-এ যোগ করে।
+
+2. addArc(Rect oval, double startAngle, double sweepAngle) → void
+   - নতুন contour হিসেবে arc যোগ করে।
+
+3. arcToPoint(
+     Offset arcEnd, {
+       Radius radius = Radius.zero,
+       double rotation = 0.0,
+       bool largeArc = false,
+       bool clockwise = true,
+     }
+   ) → void
+   - Current point থেকে endpoint পর্যন্ত elliptical arc যোগ করে।
+
+4. relativeArcToPoint(...) → void
+   - Relative endpoint ব্যবহার করে elliptical arc যোগ করে।
+
+5. addRect(Rect rect) → void
+   - Rectangle contour যোগ করে।
+
+6. addRRect(RRect rrect) → void
+   - Rounded rectangle contour যোগ করে।
+
+7. addOval(Rect oval) → void
+   - Oval/circle contour যোগ করে।
+
+8. addPolygon(List<Offset> points, bool close) → void
+   - Polygon contour যোগ করে।
+
+================================================================================
+🇧🇩 4.4 PATH – COMBINE, TRANSFORM AND METRICS
+================================================================================
+
+1. addPath(
+     Path path,
+     Offset offset, {
+       Float64List? matrix4,
+     }
+   ) → void
+   - অন্য Path current Path-এ append করে।
+
+2. extendWithPath(
+     Path path,
+     Offset offset, {
+       Float64List? matrix4,
+     }
+   ) → void
+   - Existing contour extend করে অন্য Path যোগ করে।
+
+3. shift(Offset offset) → Path
+   - Offset দিয়ে translated Path copy ফেরত দেয়।
+
+4. transform(Float64List matrix4) → Path
+   - Matrix transformation প্রয়োগ করে নতুন Path ফেরত দেয়।
+
+5. Path.combine(
+     PathOperation operation,
+     Path path1,
+     Path path2,
+   ) → Path
+   - দুইটি Path-এর boolean operation result তৈরি করে।
+
+6. computeMetrics({bool forceClosed = false}) → PathMetrics
+   - Path-এর contour length/tangent/segment metrics দেয়।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. PathMetric
+   - Path contour-এর length ও tangent information।
+
+2. PathMetrics
+   - PathMetric iterable collection।
+
+3. PathOperation
+   - union, intersect, difference, reverseDifference, xor।
+
+4. PathFillType
+   - nonZero ও evenOdd fill rule।
+
+5. Canvas
+   - Path draw/clip করে।
+
+6. Paint
+   - Path fill/stroke style configure করে।
+
+7. Offset
+   - Path point coordinate।
+
+8. Rect
+   - Path bounds ও arc geometry।
+
+9. RRect
+   - Rounded rectangle geometry।
+
+10. CustomClipper<Path>
+    - Widget clipping-এর জন্য Path তৈরি করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Rectangle path
+
+final path = Path()
+  ..addRect(const Rect.fromLTWH(10, 10, 100, 60));
+
+📌 B. Circle path
+
+final path = Path()
+  ..addOval(
+    Rect.fromCircle(
+      center: const Offset(80, 80),
+      radius: 40,
+    ),
+  );
+
+📌 C. Quadratic curve
+
+final path = Path()
+  ..moveTo(20, 100)
+  ..quadraticBezierTo(100, 0, 180, 100);
+
+📌 D. Cubic curve
+
+final path = Path()
+  ..moveTo(20, 100)
+  ..cubicTo(40, 0, 160, 0, 180, 100);
+
+📌 E. Even-odd fill
+
+final path = Path()
+  ..fillType = PathFillType.evenOdd
+  ..addOval(const Rect.fromLTWH(0, 0, 160, 160))
+  ..addOval(const Rect.fromLTWH(40, 40, 80, 80));
+
+📌 F. Combine paths
+
+final combined = Path.combine(
+  PathOperation.difference,
+  Path()..addOval(const Rect.fromLTWH(0, 0, 100, 100)),
+  Path()..addRect(const Rect.fromLTWH(40, 0, 60, 100)),
+);
+
+📌 G. Check point containment
+
+final inside = path.contains(const Offset(50, 50));
+
+📌 H. Measure path
+   - computeMetrics() দিয়ে contour length ও tangent inspect করো।
+   - PathMetric lesson-এ extractPath() ব্যবহার করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Path
+- PathMetric
+- PathMetrics
+- PathOperation
+- PathFillType
+- Canvas
+- Paint
+- Offset
+- Rect
+- RRect
+- CustomPainter
+- CustomPaint
+- CustomClipper
+- ClipPath
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Draw a triangle using moveTo(), lineTo() and close().
+2. Draw a rectangle, circle and oval.
+3. Create quadratic and cubic Bézier curves.
+4. Create an arc using arcTo() and arcToPoint().
+5. Add multiple contours to one Path.
+6. Compare nonZero and evenOdd fill types.
+7. Test Path.contains() with different points.
+8. Combine two paths using union and difference.
+9. Translate/transform a Path.
+10. Measure a Path using computeMetrics().
 
 ================================================================================
 */
