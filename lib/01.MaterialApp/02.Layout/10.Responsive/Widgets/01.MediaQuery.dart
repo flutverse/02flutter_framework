@@ -190,15 +190,29 @@ MediaQuery({
 20. MediaQuery.alwaysUse24HourFormatOf(BuildContext context) → bool
     - 24-hour time format preference ফেরত দেয়।
 
-📌 আরও property-specific method:
-   - onOffSwitchLabelsOf()
-   - reduceMotionOf()
-   - navigationModeOf()
-   - gestureSettingsOf()
-   - displayFeaturesOf()
-   - displayCornerRadiiOf()
-   - supportsAnnounceOf()
-   - supportsShowingSystemContextMenu()
+📌 Additional property-specific methods:
+
+   - MediaQuery.orientationOf(context) / maybeOrientationOf(context)
+   - MediaQuery.devicePixelRatioOf(context) / maybeDevicePixelRatioOf(context)
+   - MediaQuery.accessibleNavigationOf(context) / maybeAccessibleNavigationOf(context)
+   - MediaQuery.alwaysUse24HourFormatOf(context) / maybeAlwaysUse24HourFormatOf(context)
+   - MediaQuery.boldTextOf(context) / maybeBoldTextOf(context)
+   - MediaQuery.disableAnimationsOf(context) / maybeDisableAnimationsOf(context)
+   - MediaQuery.highContrastOf(context) / maybeHighContrastOf(context)
+   - MediaQuery.invertColorsOf(context) / maybeInvertColorsOf(context)
+   - MediaQuery.onOffSwitchLabelsOf(context) / maybeOnOffSwitchLabelsOf(context)
+   - MediaQuery.reduceMotionOf(context) / maybeReduceMotionOf(context)
+   - MediaQuery.supportsAnnounceOf(context) / maybeSupportsAnnounceOf(context)
+   - MediaQuery.supportsShowingSystemContextMenu(context) /
+     maybeSupportsShowingSystemContextMenu(context)
+   - MediaQuery.navigationModeOf(context) / maybeNavigationModeOf(context)
+   - MediaQuery.gestureSettingsOf(context) / maybeGestureSettingsOf(context)
+   - MediaQuery.displayFeaturesOf(context) / maybeDisplayFeaturesOf(context)
+   - MediaQuery.displayCornerRadiiOf(context) / maybeDisplayCornerRadiiOf(context)
+   - MediaQuery.systemGestureInsetsOf(context) / maybeSystemGestureInsetsOf(context)
+   - MediaQuery.maybeTextScalerOf(context)
+   - maybeLineHeightScaleFactorOverrideOf(), maybeLetterSpacingOverrideOf(),
+     maybeWordSpacingOverrideOf(), maybeParagraphSpacingOverrideOf()
 
 📌 Deprecated:
    - MediaQuery.textScaleFactorOf(context) → MediaQuery.textScalerOf(context) ব্যবহার করো।
@@ -213,7 +227,7 @@ MediaQueryData({
   double devicePixelRatio = 1.0,
   @Deprecated('Use textScaler instead.')
   double textScaleFactor = 1.0,
-  TextScaler? textScaler, // null uses the constructor's default scaling behavior
+  TextScaler textScaler, // Default: framework's unspecified text scaler
   Brightness platformBrightness = Brightness.light,
   EdgeInsets padding = EdgeInsets.zero,
   EdgeInsets viewInsets = EdgeInsets.zero,
@@ -251,6 +265,9 @@ MediaQueryData({
 
 1. size → Size
    - View-এর logical width ও height।
+
+1.1 orientation → Orientation
+   - size অনুযায়ী portrait বা landscape orientation ফেরত দেয়।
 
 2. devicePixelRatio → double
    - প্রতি logical pixel-এর বিপরীতে physical pixel সংখ্যা।
@@ -364,13 +381,21 @@ MediaQueryData({
 📌 Deprecated constructor:
    - MediaQuery.fromWindow() → MediaQuery.fromView() ব্যবহার করো।
 
-📌 MediaQueryData methods:
-   - copyWith(...) → Selected property পরিবর্তন করে নতুন MediaQueryData তৈরি করে।
+📌 MediaQueryData constructors and methods:
+
+   - MediaQueryData.fromView(FlutterView view, {MediaQueryData? platformData})
+     → FlutterView থেকে MediaQueryData তৈরি করে।
+   - MediaQueryData.fromWindow(FlutterView window)
+     → Deprecated; fromView ব্যবহার করো।
+   - copyWith(...) → নির্দিষ্ট field পরিবর্তন করে নতুন MediaQueryData তৈরি করে।
+   - applyTextStyleOverrides({...}) → line height/letter/word/paragraph spacing override update করে।
+   - applyDisplayCornerRadii(BorderRadius? displayCornerRadii)
+     → display corner radii update করে।
    - removePadding(...) → নির্দিষ্ট padding sides zero করে।
    - removeViewPadding(...) → নির্দিষ্ট viewPadding sides zero করে।
    - removeViewInsets(...) → নির্দিষ্ট viewInsets sides zero করে।
-   - fromView(FlutterView view, {MediaQueryData? platformData}) → FlutterView থেকে data তৈরি করে।
-   - fromWindow(...) deprecated; fromView ব্যবহার করো।
+   - removeDisplayFeatures(Rect subScreen)
+     → নির্দিষ্ট sub-screen-এর বাইরে থাকা display features remove করে।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
