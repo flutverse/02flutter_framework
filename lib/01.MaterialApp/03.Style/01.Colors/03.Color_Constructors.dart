@@ -177,7 +177,7 @@ const Color color = Color.fromRGBO(66, 165, 245, 1.0);
 
 📌 Deprecated API:
    - withOpacity(double) deprecated → withValues(alpha: ...) ব্যবহার করো।
-   - value deprecated → toARGB32() ব্যবহার করো।
+   - value 32-bit ARGB value দেয়; serialization-এর জন্য toARGB32() ব্যবহার করো।
 
 📌 Channel update methods:
    - withAlpha(), withRed(), withGreen() ও withBlue() এখনো available।
