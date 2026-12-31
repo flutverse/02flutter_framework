@@ -11,12 +11,12 @@ class RootApp extends StatelessWidget {
     home: Scaffold(
       appBar: AppBar(
         title: const Text('07.FAB Practice'),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: Colors.teal,
         foregroundColor: Colors.white,
       ),
       body: Center(
         child: FloatingActionButton(
-          onPressed: () {},
+          onPressed: () => debugPrint('Button pressed'),
           tooltip: 'Add',
           child: const Icon(Icons.add),
         ),
