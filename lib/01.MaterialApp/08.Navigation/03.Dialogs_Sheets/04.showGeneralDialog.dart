@@ -109,7 +109,7 @@ layout-এর বদলে custom page content, barrier ও transition control �
 ================================================================================
 🇧🇩 4. MAIN API REFERENCE
 ================================================================================
-showGeneralDialog<T>({
+showGeneralDialog<T extends Object?>({
   required BuildContext context,
   required RoutePageBuilder pageBuilder,
   bool barrierDismissible = false,
@@ -117,9 +117,13 @@ showGeneralDialog<T>({
   Color barrierColor = const Color(0x80000000),
   Duration transitionDuration = const Duration(milliseconds: 200),
   RouteTransitionsBuilder? transitionBuilder,
+  RouteBarrierBuilder? barrierBuilder,
   bool useRootNavigator = true,
+  bool fullscreenDialog = false,
   RouteSettings? routeSettings,
-  ...
+  Offset? anchorPoint,
+  bool? requestFocus,
+})
 }) → Future<T?>
 
 - pageBuilder: dialog page widget।
@@ -127,8 +131,12 @@ showGeneralDialog<T>({
 - barrierLabel: accessibility label।
 - barrierColor: modal barrier color।
 - transitionBuilder: custom route transition।
+- barrierBuilder: custom modal barrier builder।
 - useRootNavigator: root Navigator ব্যবহার করবে কি না।
+- fullscreenDialog: route fullscreen-dialog flag।
 - routeSettings: route metadata।
+- anchorPoint: display feature/sub-screen selection।
+- requestFocus: dialog route focus request করবে কি না।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
