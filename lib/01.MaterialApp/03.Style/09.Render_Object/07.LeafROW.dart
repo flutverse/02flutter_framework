@@ -22,7 +22,7 @@ class LeafRenderObjectWidgetPracticeApp extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               CircleRenderWidget(
-                color: Colors.deepPurple,
+                color: Colors.teal,
                 diameter: 120,
               ),
               SizedBox(height: 24),
