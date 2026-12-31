@@ -221,10 +221,10 @@ Canvas(PictureRecorder recorder, [Rect? cullRect])
 🇧🇩 4.3 CANVAS – TRANSFORM METHODS
 ================================================================================
 
-1. save() → int
-   - Current Canvas state save করে এবং save count ফেরত দেয়।
+1. save() → void
+   - Current Canvas transform ও clip state save করে।
 
-2. saveLayer(Rect? bounds, Paint paint) → int
+2. saveLayer(Rect? bounds, Paint paint) → void
    - নতুন compositing layer-এ drawing শুরু করে।
    - Restore করলে layer আগের Canvas-এ composite হয়।
 
@@ -271,7 +271,6 @@ Canvas(PictureRecorder recorder, [Rect? cullRect])
 
 2. clipRRect(
      RRect rrect, {
-       ClipOp clipOp = ClipOp.intersect,
        bool doAntiAlias = true,
      }
    ) → void
@@ -279,14 +278,11 @@ Canvas(PictureRecorder recorder, [Rect? cullRect])
 
 3. clipPath(
      Path path, {
-       ClipOp clipOp = ClipOp.intersect,
        bool doAntiAlias = true,
      }
    ) → void
    - Path-এর মধ্যে drawing clip করে।
 
-4. quickReject(Rect rect) → bool
-   - Rect current clip-এর বাইরে সম্পূর্ণভাবে পড়ে কি না পরীক্ষা করে।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
