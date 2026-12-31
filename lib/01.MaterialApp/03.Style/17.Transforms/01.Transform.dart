@@ -182,12 +182,12 @@ Transform({
      Key? key,
      bool flipX = false,
      bool flipY = false,
-     AlignmentGeometry? origin,
+     Offset? origin,
      bool transformHitTests = true,
      FilterQuality? filterQuality,
      Widget? child,
    })
-   - X/Y axis অনুযায়ী mirror/flip করে।
+   - X/Y axis অনুযায়ী mirror/flip করে; origin হলো Offset?।
 
 ================================================================================
 🇧🇩 4.2 TRANSFORM – IMPORTANT PROPERTIES
