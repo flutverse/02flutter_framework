@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
@@ -224,6 +226,7 @@ import 'package:file_picker/file_picker.dart';
 
 2. allowedExtensions → List<String>?
    - FileType.custom হলে extension allow-list।
+   - saveFile() context-এ deprecated; saveExtensions platform options-এ ব্যবহার করো।
 
 3. dialogTitle → String?
    - Platform picker dialog title যেখানে supported।
