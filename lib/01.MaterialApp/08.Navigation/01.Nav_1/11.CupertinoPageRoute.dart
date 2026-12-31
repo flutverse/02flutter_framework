@@ -7,6 +7,7 @@ class CupertinoPageRouteLessonApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => const CupertinoApp(
+        theme: CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
         home: CupertinoRouteHomePage(),
       );
 }
