@@ -14,6 +14,7 @@ class IntrinsicHeightPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('IntrinsicHeight Practice')),
@@ -24,7 +25,7 @@ class IntrinsicHeightPracticeApp extends StatelessWidget {
               children: [
                 Expanded(
                   child: Container(
-                    color: Colors.deepPurple.shade100,
+                    color: Colors.teal.shade100,
                     padding: const EdgeInsets.all(12),
                     child: const Text(
                       'This is a longer text that determines the row height.',
@@ -34,7 +35,7 @@ class IntrinsicHeightPracticeApp extends StatelessWidget {
                 const VerticalDivider(
                   width: 24,
                   thickness: 2,
-                  color: Colors.deepPurple,
+                  color: Colors.teal,
                 ),
                 Expanded(
                   child: Container(
@@ -168,7 +169,7 @@ IntrinsicHeight(
     children: [
       Expanded(child: Container(color: Colors.teal)),
       const VerticalDivider(),
-      Expanded(child: Container(color: Colors.deepPurple)),
+      Expanded(child: Container(color: Colors.teal)),
     ],
   ),
 );
