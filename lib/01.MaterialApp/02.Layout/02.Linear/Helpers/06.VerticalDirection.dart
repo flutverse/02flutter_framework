@@ -30,17 +30,17 @@ class VerticalDirectionPracticeApp extends StatelessWidget {
                   Column(
                     verticalDirection: VerticalDirection.down,
                     children: [
-                      Container(width: 48, height: 48, color: Colors.deepPurple),
-                      Container(width: 48, height: 48, color: Colors.orange),
-                      Container(width: 48, height: 48, color: Colors.green),
+                      Container(width: 48, height: 48, color: Colors.teal),
+                      Container(width: 48, height: 48, color: Colors.teal),
+                      Container(width: 48, height: 48, color: Colors.teal),
                     ],
                   ),
                   Column(
                     verticalDirection: VerticalDirection.up,
                     children: [
-                      Container(width: 48, height: 48, color: Colors.deepPurple),
-                      Container(width: 48, height: 48, color: Colors.orange),
-                      Container(width: 48, height: 48, color: Colors.green),
+                      Container(width: 48, height: 48, color: Colors.teal),
+                      Container(width: 48, height: 48, color: Colors.teal),
+                      Container(width: 48, height: 48, color: Colors.teal),
                     ],
                   ),
                 ],
@@ -55,16 +55,16 @@ class VerticalDirectionPracticeApp extends StatelessWidget {
                     verticalDirection: VerticalDirection.down,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Container(width: 40, height: 40, color: Colors.deepPurple),
-                      Container(width: 40, height: 72, color: Colors.orange),
+                      Container(width: 40, height: 40, color: Colors.teal),
+                      Container(width: 40, height: 72, color: Colors.teal),
                     ],
                   ),
                   Row(
                     verticalDirection: VerticalDirection.up,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Container(width: 40, height: 40, color: Colors.deepPurple),
-                      Container(width: 40, height: 72, color: Colors.orange),
+                      Container(width: 40, height: 40, color: Colors.teal),
+                      Container(width: 40, height: 72, color: Colors.teal),
                     ],
                   ),
                 ],
