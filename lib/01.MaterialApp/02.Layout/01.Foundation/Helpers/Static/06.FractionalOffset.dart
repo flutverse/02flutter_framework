@@ -96,10 +96,13 @@ class FractionalOffsetPracticeApp extends StatelessWidget {
 2. dy → double
    - Vertical fraction from the top edge।
 
-3. x → double
+3. hashCode → int
+   - FractionalOffset value-এর hash code দেয়।
+
+4. x → double
    - Inherited Alignment coordinate; center-origin representation।
 
-4. y → double
+5. y → double
    - Inherited Alignment coordinate; center-origin representation।
 
 ================================================================================
@@ -124,12 +127,16 @@ class FractionalOffsetPracticeApp extends StatelessWidget {
 6. add(AlignmentGeometry other) → AlignmentGeometry
    - অন্য AlignmentGeometry-এর সঙ্গে যোগ করে।
 
+7. toString() → String
+   - FractionalOffset-এর string representation দেয়।
+
 ================================================================================
 🇧🇩 6. OPERATORS AND STATIC METHOD
 ================================================================================
 
 📌 Operators:
-   - a + b / a - b: AlignmentGeometry coordinate যোগ বা বিয়োগ করে।
+   - a + b: Alignment operator ব্যবহার করে; ফলাফল Alignment।
+   - a - b: Alignment operator ব্যবহার করে; ফলাফল Alignment।
    - -a: coordinate-এর sign উল্টে দেয়।
    - a * factor / a / factor: coordinate scale বা divide করে।
    - a ~/ factor: Integer division করে।
