@@ -1,183 +1,320 @@
-// File: 04.Flexible.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const FlexiblePracticeApp());
+
+class FlexiblePracticeApp extends StatelessWidget {
+  const FlexiblePracticeApp({super.key});
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        // 🏷️ title: the primary text shown in the app bar.
-        // 🔹 Type: Widget   📋 Default: null   Values: any Widget (commonly Text)
-        title: const Text('04.Flexible Practice'),
-        // 🏷️ backgroundColor: the background color of the app bar.
-        // 🔹 Type: Color?   📋 Default: null   Values: any Color (e.g., Colors.deepPurple)
-        backgroundColor: Colors.teal,
-        // 🏷️ foregroundColor: the color of icons and text in the app bar.
-        // 🔹 Type: Color?   📋 Default: null   Values: any Color (e.g., Colors.white)
-        
-      ),
-      body: Center(
-        child: Row(
-          children: <Widget>[
-            // 🏷️ flex: how much of the available space this Flexible should take relative to siblings.
-            // 🔹 Type: int   📋 Default: 1   Values: any positive int
-            // 🏷️ fit: whether the child should be tightly or loosely fit into the available space.
-            // 🔹 Type: FlexFit   📋 Default: FlexFit.loose   Values: FlexFit.tight, FlexFit.loose
-            // 🏷️ child: the widget to place inside this Flexible.
-            // 🔹 Type: Widget   📋 Default: required   Values: any Widget
-            Flexible(
-              flex: 1,
-              fit: FlexFit.loose,
-              child: Container(height: 80, color: Colors.blue),
-            ),
-            Container(width: 80, height: 80, color: Colors.orange),
-          ],
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Flexible Widget Practice')),
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text('FlexFit.loose'),
+              Row(
+                children: [
+                  Flexible(
+                    flex: 1,
+                    fit: FlexFit.loose,
+                    child: SizedBox(
+                      width: 100,
+                      height: 80,
+                      child: Container(color: Colors.deepPurple),
+                    ),
+                  ),
+                  Container(width: 80, height: 80, color: Colors.orange),
+                ],
+              ),
+              const SizedBox(height: 24),
+              const Text('FlexFit.tight'),
+              Row(
+                children: [
+                  Flexible(
+                    flex: 1,
+                    fit: FlexFit.tight,
+                    child: SizedBox(
+                      width: 100,
+                      height: 80,
+                      child: Container(color: Colors.green),
+                    ),
+                  ),
+                  Container(width: 80, height: 80, color: Colors.orange),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 2. লার্নিংউইজেট ফোকাসড ব্যাখ্যা (Learning Widget Focused Explanation: Flexible)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ Center ➔ Row ➔ [ 🎯 Flexible ]
+1. MaterialApp ও Scaffold app structure তৈরি করে।
+2. Center Column-কে body-এর মধ্যে রাখে।
+3. প্রথম Row-তে Flexible(fit: FlexFit.loose) ব্যবহার করা হয়েছে।
+4. Loose fit-এ child allocated maximum width-এর চেয়ে ছোট হতে পারে; এখানে
+   SizedBox নিজের width 100 রাখে।
+5. দ্বিতীয় Row-তে Flexible(fit: FlexFit.tight) ব্যবহার করা হয়েছে।
+6. Tight fit-এ child-কে allocated main-axis space পুরোটা নিতে হয়।
+7. দুই Row-তেই fixed orange Container-এর width 80; তাই Flexible-এর available
+   remaining space তুলনা করা যায়।
 
-📌 Flexible-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Flex parent-এর main axis-এ child-এর জন্য flex space বরাদ্দ করে।
-   - FlexFit.loose হলে child বরাদ্দ জায়গার চেয়ে ছোট হতে পারে;
-     FlexFit.tight হলে child-কে পুরো বরাদ্দ জায়গা নিতে হয়।
-
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - flex: এই Flexible কতটুকু জায়গা নেবে (sibling Flexible/Expanded-এর সাপেক্ষে)।
-   - fit: child-টি tight নাকি loose fit পাবে (FlexFit.tight / FlexFit.loose)।
-   - child: Flexible-এর ভেতরে রাখা যাবে(widget)।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - Flex-factor-based space allocation
-   - Tight or loose fit option
-   - Works as a child of Row, Column, or Flex
-   - Expanded হলো Flexible-এর tight-fit ব্যবহার
-
-4. Child Relationship:
-   - Flexible একটি ParentDataWidget<FlexParentData>।
-   - Flexible শুধুমাত্র Row, Column, বা Flex-এর child হিসেবে ব্যবহার করা যায়।
-   - Flexible-এর সাথে অবশ্যই একটি child থাকতে হবে।
-   - Expanded হলো Flexible এর সাব ক্লাস।
-
-5. State Management:
-   - Flexible নিজে stateful widget নয়; এটি parent Flex-এর child-এ flex ও fit parent data সরবরাহ করে।
-   - Child-এর নিজস্ব state থাকতে পারে বা নাও থাকতে পারে।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Flexible শুধু Row, Column, বা Flex-এর ভেতরে ব্যবহার করা যায়।
-   - flex-এর মান শূন্য বা তার বেশি হতে পারে।
-   - fit-এর default হলো FlexFit.loose; Expanded ব্যবহার করে FlexFit.tight পাওয়া যায়।
-   - Flexible-এর child-টি বাধ্যতামূলক (required)।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Flexible Constructor বুঝতে পারা।
-   - flex এবং fit প্যারামিটার ব্যবহার জানা।
-   - Row/Column-এ Flexible ব্যবহার করে space বণ্টন করা।
-   - Expanded এবং Flexible এর পার্থক্য বুঝতে পারা।
-   - বাস্তব Application-এ Flexible ব্যবহার করা।
-*/
-
-/*
 ================================================================================
-🇧🇩 3. FLEXIBLE – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – FLEXIBLE
+================================================================================
+
+📌 Flexible-এর কাজ:
+   - Row, Column বা Flex-এর remaining main-axis space child-এর জন্য allocate করে।
+   - fit অনুযায়ী child allocated space পুরো নেবে, নাকি তার চেয়ে ছোট হতে পারবে
+     তা নির্ধারণ করে।
+   - Flexible হলো ParentDataWidget<FlexParentData>।
+   - Expanded হলো Flexible-এর subclass এবং FlexFit.tight ব্যবহার করে।
+
+📌 Flex space distribution:
+   1. Flex প্রথমে non-flex children layout করে।
+   2. Fixed spacing ও non-flex children-এর space বাদ দেয়।
+   3. Remaining finite main-axis space flex factor অনুযায়ী ভাগ করে।
+   4. Flexible-এর fit অনুযায়ী child tight বা loose constraints পায়।
+
+📌 FlexFit:
+   - FlexFit.loose: Child allocated space-এর মধ্যে নিজের প্রয়োজনীয় size নিতে পারে।
+   - FlexFit.tight: Child allocated space পুরোপুরি পূরণ করে।
+
+📌 Important rules:
+   1. Flexible অবশ্যই Row, Column বা Flex-এর child হতে হবে।
+   2. Flexible-কে সাধারণত Flex-এর direct child হিসেবে রাখো; মাঝখানে অন্য
+      RenderObjectWidget দিলে ParentData error হতে পারে।
+   3. flex অবশ্যই positive integer হতে হবে।
+   4. fit-এর default FlexFit.loose।
+   5. Unbounded main-axis-এ non-zero flex ব্যবহার করলে layout rules মানতে হবে;
+      mainAxisSize.max বা tight fit unbounded layout-এ assertion তৈরি করতে পারে।
+   6. Flexible child-কে নিজে hide বা scroll করে না।
+
+📌 শেখার লক্ষ্য:
+   - Flex space distribution বোঝা।
+   - flex ও fit ব্যবহার করা।
+   - FlexFit.loose এবং FlexFit.tight তুলনা করা।
+   - Expanded ও Flexible-এর পার্থক্য বোঝা।
+
+================================================================================
+🇧🇩 4. MAIN API REFERENCE – FLEXIBLE
 ================================================================================
 
 Flexible({
-  // 1. key
-  // Type: Key?
-  // Default: null
-  // Values: any Key object or null
   Key? key,
-
-  // 2. flex
-  // Type: int
-  // Default: 1
-  // Values: any non-negative int (>= 0)
   int flex = 1,
-
-  // 3. fit
-  // Type: FlexFit
-  // Default: FlexFit.loose
-  // Values: FlexFit.tight, FlexFit.loose
   FlexFit fit = FlexFit.loose,
-
-  // 4. child (REQUIRED)
-  // Type: Widget
-  // Default: required (no default)
-  // Values: any Widget
   required Widget child,
 })
-*/
 
-/*
+📌 Constructor Parameters:
+
+1. key
+   - Type: Key?
+   - Default: null
+   - Widget identity নির্ধারণ করে।
+
+2. flex
+   - Type: int
+   - Default: 1
+   - Remaining main-axis space-এর কত অংশ child পাবে তা নির্ধারণ করে।
+   - Positive integer হতে হবে।
+
+3. fit
+   - Type: FlexFit
+   - Default: FlexFit.loose
+   - Child allocated space পুরো নেবে নাকি নিজের প্রয়োজনীয় size নিতে পারবে তা নির্ধারণ করে।
+
+4. child
+   - Type: Widget
+   - Required: Yes
+   - Flex-এর মধ্যে layout হওয়া widget।
+
 ================================================================================
-🇧🇩 4. FLEXFIT – ALL MAIN PROPERTIES WITH DEFAULT VALUES (Companion Class of Flexible)
+🇧🇩 4.1 FLEXFIT – ENUM VALUES
 ================================================================================
 
-Flexible-এর Companion Class হলো FlexFit। FlexFit হলো একটি Enum যা Flexible এবং Expanded-এ fit প্যারামিটারের জন্য ব্যবহার করা হয়।
+1. FlexFit.loose
+   - Child allocated main-axis space-এর সর্বোচ্চ সীমা পায়।
+   - Child চাইলে ছোট size নিতে পারে।
+   - Flexible-এর default fit।
 
-FlexFit Enum Values:
-   // Type: FlexFit
-   // Values:
-   - FlexFit.tight: child-কে বরাদ্দ main-axis space পুরোটা নিতে বাধ্য করে।
-   - FlexFit.loose: child-কে বরাদ্দ space-এর সর্বোচ্চ সীমা দেয়; child চাইলে ছোট হতে পারে।
+2. FlexFit.tight
+   - Child-কে allocated main-axis space পুরোটা নিতে বাধ্য করে।
+   - Expanded এই fit ব্যবহার করে।
 
-নোট: FlexFit এর কোনো constructor নেই, এটি একটি Enum। তাই এখানে Default Value column প্রযোজ্য নয়।
-Flexible-এ fit-এর default হলো FlexFit.loose।
-*/
-
-/*
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 5. RELATED API REFERENCE
 ================================================================================
 
-🔸 Related Widgets:
-   - Expanded: Flexible-এর subclass; FlexFit.tight ব্যবহার করে।
-   - Row: horizontal layout যেখানে Flexible ব্যবহার করা যায়।
-   - Column: vertical layout যেখানে Flexible ব্যবহার করা যায়।
-   - Flex: direction অনুযায়ী Row বা Column তৈরি করে।
-   - Spacer: flexible empty space দিয়ে child-এর মাঝে gap তৈরি করে।
+1. Expanded
+   - Flexible-এর subclass; FlexFit.tight ব্যবহার করে।
 
-🔸 Practice Snippet 1 – Row with Flexible (loose fit):
+2. FlexParentData
+   - Flex child-এর flex factor ও fit parent data ধারণ করে।
+
+3. Flex
+   - Row ও Column-এর base layout widget।
+
+4. MainAxisSize
+   - Flex main axis-এ min নাকি max size নেবে তা নির্ধারণ করে।
+
+5. MainAxisAlignment
+   - Main axis-এ children-এর position ও spacing নির্ধারণ করে।
+
+6. CrossAxisAlignment
+   - Cross axis-এ children-এর alignment নির্ধারণ করে।
+
+7. Spacer
+   - Flexible empty space তৈরি করে; internally tight Flexible ব্যবহার করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Flexible with different flex values
+
 Row(
-  children: <Widget>[
-    Flexible(flex: 1, fit: FlexFit.loose, child: Container(height: 80, color: Colors.blue)),
+  children: [
+    Flexible(
+      flex: 1,
+      child: Container(height: 80, color: Colors.red),
+    ),
+    Flexible(
+      flex: 2,
+      child: Container(height: 80, color: Colors.green),
+    ),
+  ],
+);
+
+📌 B. Flexible with loose fit and natural child size
+
+Row(
+  children: [
+    Flexible(
+      fit: FlexFit.loose,
+      child: const SizedBox(
+        width: 100,
+        height: 80,
+        child: ColoredBox(color: Colors.teal),
+      ),
+    ),
     Container(width: 80, height: 80, color: Colors.orange),
   ],
-)
+);
 
-🔸 Practice Snippet 2 – Row with Flexible (tight fit):
+📌 C. Flexible with tight fit
+
 Row(
-  children: <Widget>[
-    Flexible(flex: 1, fit: FlexFit.tight, child: Container(height: 80, color: Colors.green)),
-    Container(width: 80, height: 80, color: Colors.red),
+  children: [
+    Flexible(
+      fit: FlexFit.tight,
+      child: const SizedBox(
+        width: 100,
+        height: 80,
+        child: ColoredBox(color: Colors.teal),
+      ),
+    ),
+    Container(width: 80, height: 80, color: Colors.orange),
   ],
-)
+);
 
-🔸 Practice Tasks:
-   1. Row তৈরি করে Flexible(fit: FlexFit.loose) এবং Flexible(fit: FlexFit.tight) ব্যবহার করে পার্থক্য দেখাও।
-   2. Column তৈরি করে দুই Flexible ব্যবহার করে ratio 2:1 দেখাও।
-   3. Flexible ব্যবহার করে ছয়(Icons) বসানো এবং flex বিভিন্ন দিয়ে দেখাও।
-   4. Flexible এবং Expanded একসাথে একই Row-এ ব্যবহার করো।
-   5. Flexible ব্যবহার করে একটি Responsive gallery বanao।
+📌 D. Flexible inside Column
 
-🔸 Key Takeaway:
-   Flexible হলো Flex-এর child-এর জন্য flex ও fit parent data নির্ধারণ করে।
-   Expanded হলো Flexible-এর subclass, যার fit হলো FlexFit.tight।
+Column(
+  children: [
+    Flexible(
+      child: Container(
+        width: double.infinity,
+        color: Colors.teal,
+      ),
+    ),
+    Container(
+      height: 80,
+      width: double.infinity,
+      color: Colors.orange,
+    ),
+  ],
+);
+
+📌 E. Expanded and Flexible together
+
+Row(
+  children: [
+    Expanded(
+      child: Container(height: 80, color: Colors.teal),
+    ),
+    Flexible(
+      fit: FlexFit.loose,
+      child: const SizedBox(
+        width: 100,
+        height: 80,
+        child: ColoredBox(color: Colors.orange),
+      ),
+    ),
+  ],
+);
+
+📌 F. Flexible with Text
+
+Row(
+  children: [
+    Flexible(
+      child: const Text(
+        'This long text can wrap within its allocated width.',
+      ),
+    ),
+    const Icon(Icons.arrow_forward),
+  ],
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Flexible
+- Expanded
+- FlexFit
+- FlexParentData
+- Flex
+- Row
+- Column
+- Spacer
+- MainAxisSize
+- MainAxisAlignment
+- CrossAxisAlignment
+- SizedBox
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a Row with Flexible(fit: FlexFit.loose).
+2. Change fit to FlexFit.tight and compare child size.
+3. Use flex values 1:2 and compare allocations.
+4. Place Flexible inside a Column.
+5. Combine Flexible with a fixed-size child.
+6. Use Flexible with Text and observe text wrapping.
+7. Compare Flexible with Expanded.
+8. Use Flexible with Spacer in a Row.
+9. Test Flexible in bounded and unbounded main-axis layouts.
+10. Fix a ParentData error caused by placing Flexible under the wrong parent.
+
+================================================================================
 */
