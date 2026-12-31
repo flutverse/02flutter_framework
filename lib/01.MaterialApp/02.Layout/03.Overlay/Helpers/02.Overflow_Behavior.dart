@@ -21,11 +21,11 @@ class StackOverflowApp extends StatelessWidget {
           child: Stack(
             clipBehavior: Clip.hardEdge,
             children: [
-              Container(width: 200, height: 150, color: Colors.blue),
+              Container(width: 200, height: 150, color: Colors.teal),
               const Positioned(
                 top: -30,
                 right: -30,
-                child: Icon(Icons.star, size: 70, color: Colors.orange),
+                child: Icon(Icons.star, size: 70, color: Colors.teal),
               ),
             ],
           ),
@@ -144,7 +144,7 @@ Stack({
 Stack(
   clipBehavior: Clip.none,
   children: [
-    Container(width: 200, height: 150, color: Colors.blue),
+    Container(width: 200, height: 150, color: Colors.teal),
     const Positioned(
       top: -30,
       right: -30,
@@ -158,7 +158,7 @@ Stack(
 Stack(
   clipBehavior: Clip.hardEdge,
   children: [
-    Container(width: 200, height: 150, color: Colors.blue),
+    Container(width: 200, height: 150, color: Colors.teal),
     const Positioned(
       top: -30,
       right: -30,
@@ -173,7 +173,7 @@ ClipRRect(
   borderRadius: BorderRadius.circular(16),
   child: Stack(
     children: [
-      Container(width: 200, height: 150, color: Colors.blue),
+      Container(width: 200, height: 150, color: Colors.teal),
       const Positioned(
         top: -20,
         right: -20,
@@ -192,7 +192,7 @@ Stack(
     const Positioned(
       top: -4,
       right: -4,
-      child: CircleAvatar(radius: 6, backgroundColor: Colors.red),
+      child: CircleAvatar(radius: 6, backgroundColor: Colors.teal),
     ),
   ],
 );
