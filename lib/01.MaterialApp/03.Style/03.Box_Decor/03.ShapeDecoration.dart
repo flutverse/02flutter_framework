@@ -20,11 +20,11 @@ class ShapeDecorationPracticeApp extends StatelessWidget {
         body: Center(
           child: DecoratedBox(
             decoration: ShapeDecoration(
-              color: Colors.deepPurple.shade100,
+              color: Colors.teal.shade100,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(20),
                 side: const BorderSide(
-                  color: Colors.deepPurple,
+                  color: Colors.teal,
                   width: 2,
                 ),
               ),
@@ -257,7 +257,7 @@ ShapeDecoration(
 
 ShapeDecoration(
   gradient: const LinearGradient(
-    colors: [Colors.teal, Colors.green],
+    colors: [Colors.teal, Colors.teal],
   ),
   shape: RoundedRectangleBorder(
     borderRadius: BorderRadius.circular(20),
@@ -292,7 +292,7 @@ final decoration = ShapeDecoration.lerp(
     shape: const CircleBorder(),
   ),
   ShapeDecoration(
-    color: Colors.deepPurple,
+    color: Colors.teal,
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(20),
     ),
