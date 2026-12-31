@@ -6,7 +6,8 @@ class ScrollControllerLessonApp extends StatelessWidget {
   const ScrollControllerLessonApp({super.key});
 
   @override
-  Widget build(BuildContext context) => const MaterialApp(
+  Widget build(BuildContext context) => MaterialApp(
+        theme: ThemeData(colorSchemeSeed: Colors.teal),
         debugShowCheckedModeBanner: false,
         home: ScrollControllerLessonPage(),
       );
@@ -48,11 +49,14 @@ class _ScrollControllerLessonPageState extends State<ScrollControllerLessonPage>
                     child: const Text('Top'),
                   ),
                   ElevatedButton(
-                    onPressed: () => _controller.animateTo(
-                      _controller.position.maxScrollExtent,
-                      duration: const Duration(milliseconds: 300),
-                      curve: Curves.easeOut,
-                    ),
+                    onPressed: () {
+                      if (!_controller.hasClients) return;
+                      _controller.animateTo(
+                        _controller.position.maxScrollExtent,
+                        duration: const Duration(milliseconds: 300),
+                        curve: Curves.easeOut,
+                      );
+                    },
                     child: const Text('Bottom'),
                   ),
                 ],
@@ -74,12 +78,12 @@ class _ScrollControllerLessonPageState extends State<ScrollControllerLessonPage>
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: ListView)
+🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: ScrollController)
 ================================================================================
 📌 উইজেটটির অবস্থান:
    MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 ListView ]
 
-📌 ListView-এর মূল কাজ ও ভূমিকা:
+📌 ScrollController-এর মূল কাজ ও ভূমিকা:
 1. উদ্দেশ্য:
    - ScrollController দিয়ে scroll position নিয়ন্ত্রণ করা।
 2. প্যারামিটার ম্যাপিং:
