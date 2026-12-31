@@ -115,7 +115,8 @@ class _NavigationRailPracticePageState
    3. selectedIndex valid destination index হতে হবে।
    4. extended default false।
    5. extended true হলে labelType null বা NavigationRailLabelType.none হতে হবে।
-   6. groupAlignment default null; theme/default alignment ব্যবহার হয়।
+   6. groupAlignment null হলে NavigationRailThemeData.groupAlignment ব্যবহার হয়;
+      সেটিও null হলে default -1.0 (top alignment)।
    7. minWidth default 72।
    8. minExtendedWidth default 256।
    9. useIndicator null হলে theme value; সেটিও null হলে ThemeData.useMaterial3 অনুযায়ী।
@@ -255,6 +256,7 @@ NavigationRail({
 ================================================================================
 
 const NavigationRailDestination({
+  Key? key,
   required Widget icon,
   Widget? selectedIcon,
   Color? indicatorColor,
@@ -266,29 +268,32 @@ const NavigationRailDestination({
 
 📌 Constructor Parameters:
 
-1. icon → Widget
+1. key → Key?
+   - Widget identity নির্ধারণ করে।
+
+2. icon → Widget
    - Required।
    - Unselected state-এর icon।
 
-2. selectedIcon → Widget?
+3. selectedIcon → Widget?
    - Selected state-এর icon।
    - null হলে icon-ই ব্যবহার হয়।
 
-3. indicatorColor → Color?
+4. indicatorColor → Color?
    - এই destination-এর selected indicator color override করে।
 
-4. indicatorShape → ShapeBorder?
+5. indicatorShape → ShapeBorder?
    - এই destination-এর selected indicator shape override করে।
 
-5. label → Widget
+6. label → Widget
    - Required।
    - Destination label widget।
    - labelType none হলেও semantics-এর জন্য label প্রয়োজন।
 
-6. padding → EdgeInsetsGeometry?
+7. padding → EdgeInsetsGeometry?
    - Destination tile-এর padding।
 
-7. disabled → bool
+8. disabled → bool
    - Default false।
    - true হলে destination inaccessible/disabled হয়।
 
