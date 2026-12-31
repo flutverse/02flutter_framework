@@ -213,7 +213,7 @@ MediaQueryData({
   double devicePixelRatio = 1.0,
   @Deprecated('Use textScaler instead.')
   double textScaleFactor = 1.0,
-  TextScaler textScaler = _kUnspecifiedTextScaler,
+  TextScaler? textScaler, // null uses the constructor's default scaling behavior
   Brightness platformBrightness = Brightness.light,
   EdgeInsets padding = EdgeInsets.zero,
   EdgeInsets viewInsets = EdgeInsets.zero,
