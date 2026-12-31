@@ -4,7 +4,8 @@ void main() => runApp(const CheckboxApp());
 class CheckboxApp extends StatelessWidget {
   const CheckboxApp({super.key});
   @override
-  Widget build(BuildContext context) => const MaterialApp(
+  Widget build(BuildContext context) => MaterialApp(
+    theme: ThemeData(colorSchemeSeed: Colors.teal),
     debugShowCheckedModeBanner: false, home: CheckboxPage());
 }
 class CheckboxPage extends StatefulWidget {
