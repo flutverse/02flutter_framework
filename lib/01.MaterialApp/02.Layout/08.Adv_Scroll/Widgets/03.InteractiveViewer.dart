@@ -66,7 +66,7 @@ class _InteractiveViewerPracticePageState
                         width: 90,
                         height: 90,
                         child: ColoredBox(
-                          color: Colors.primaries[index % Colors.primaries.length],
+                          color: [Colors.teal.shade100, Colors.teal.shade300, Colors.teal.shade500, Colors.teal.shade700][index % 4],
                           child: Center(
                             child: Text(
                               '$index',
