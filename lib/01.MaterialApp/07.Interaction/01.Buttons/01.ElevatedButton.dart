@@ -65,7 +65,43 @@ design-এ FilledButton সাধারণত প্রধান filled action-�
 - focusNode: FocusNode?; focus control।
 - autofocus: bool; initial focus।
 - clipBehavior: Clip; child clipping।
+- statesController: WidgetStatesController?; button-এর WidgetState externally observe/control করার controller।
 - child: Widget; button content।
+
+ElevatedButton({
+  Key? key,
+  required VoidCallback? onPressed,
+  VoidCallback? onLongPress,
+  ValueChanged<bool>? onHover,
+  ValueChanged<bool>? onFocusChange,
+  ButtonStyle? style,
+  FocusNode? focusNode,
+  bool autofocus = false,
+  Clip clipBehavior = Clip.none,
+  WidgetStatesController? statesController,
+  required Widget child,
+})
+
+ElevatedButton.icon({
+  Key? key,
+  required VoidCallback? onPressed,
+  VoidCallback? onLongPress,
+  ValueChanged<bool>? onHover,
+  ValueChanged<bool>? onFocusChange,
+  ButtonStyle? style,
+  FocusNode? focusNode,
+  bool autofocus = false,
+  Clip clipBehavior = Clip.none,
+  WidgetStatesController? statesController,
+  Widget? icon,
+  required Widget label,
+  IconAlignment? iconAlignment,
+})
+
+- ElevatedButton.icon: icon ও label-সহ button তৈরি করে।
+- icon: Widget?; leading/trailing icon।
+- label: Widget; button-এর মূল content।
+- iconAlignment: IconAlignment?; icon ও label-এর relative position।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
