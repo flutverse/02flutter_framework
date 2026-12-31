@@ -101,9 +101,11 @@ Actions({
 - child: action scope subtree।
 
 Static APIs:
-- Actions.invoke<T extends Intent>(BuildContext context, T intent, {bool nullOk = false})
-- Actions.maybeInvoke<T extends Intent>(BuildContext context, T intent)
-- Actions.find<T extends Intent>(BuildContext context, T intent)
+- Actions.invoke<T extends Intent>(BuildContext context, T intent) → Object?
+- Actions.maybeInvoke<T extends Intent>(BuildContext context, T intent) → Object?
+- Actions.find<T extends Intent>(BuildContext context, {T? intent}) → Action<T>
+- Actions.maybeFind<T extends Intent>(BuildContext context, {T? intent}) → Action<T>?
+- Actions.handler<T extends Intent>(BuildContext context, T intent) → VoidCallback?
 
 CallbackAction<T extends Intent>({required Object? Function(T) onInvoke})
 
