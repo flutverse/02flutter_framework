@@ -11,7 +11,7 @@ class RootApp extends StatelessWidget {
     home: Scaffold(
       appBar: AppBar(
         title: const Text('07.PopupMenuButton Practice'),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: Colors.teal,
         foregroundColor: Colors.white,
       ),
       body: Center(
@@ -20,7 +20,7 @@ class RootApp extends StatelessWidget {
             PopupMenuItem(value: 'edit', child: Text('Edit')),
             PopupMenuItem(value: 'delete', child: Text('Delete')),
           ],
-          onSelected: (value) {},
+          onSelected: (value) => debugPrint('Popup menu selected: $value'),
         ),
       ),
     ),
