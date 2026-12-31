@@ -160,7 +160,7 @@ ListView.builder({
 
 9. itemExtentBuilder → ItemExtentBuilder?
    - Default null।
-   - Index অনুযায়ী child-এর main-axis extent নির্ধারণ করে।
+   - index ও SliverLayoutDimensions অনুযায়ী child-এর main-axis extent নির্ধারণ করে।
 
 10. prototypeItem → Widget?
     - Default null।
