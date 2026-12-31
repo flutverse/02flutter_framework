@@ -5,7 +5,8 @@ class DateOnlyApp extends StatelessWidget {
   const DateOnlyApp({super.key});
   @override
   Widget build(BuildContext context) => const CupertinoApp(
-    debugShowCheckedModeBanner: false, home: DateOnlyPage());
+    debugShowCheckedModeBanner: false,
+    theme: CupertinoThemeData(primaryColor: CupertinoColors.systemTeal), home: DateOnlyPage());
 }
 class DateOnlyPage extends StatefulWidget {
   const DateOnlyPage({super.key});
