@@ -1,161 +1,410 @@
-// File: 02.Drawer.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const DrawerPracticeApp());
+
+class DrawerPracticeApp extends StatelessWidget {
+  const DrawerPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('02.Drawer Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Drawer(
-          child: ListView(
-            children: const [
-              DrawerHeader(child: Text("Menu")),
-              ListTile(title: Text("Home")),
-            ],
-          ),
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: DrawerPracticePage(),
+    );
+  }
+}
+
+class DrawerPracticePage extends StatefulWidget {
+  const DrawerPracticePage({super.key});
+
+  @override
+  State<DrawerPracticePage> createState() => _DrawerPracticePageState();
+}
+
+class _DrawerPracticePageState extends State<DrawerPracticePage> {
+  String _selectedPage = 'Home';
+
+  void _selectPage(String page) {
+    setState(() => _selectedPage = page);
+    Navigator.pop(context);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Drawer Practice')),
+      drawer: Drawer(
+        width: 300,
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            const DrawerHeader(
+              decoration: BoxDecoration(color: Colors.deepPurple),
+              child: Align(
+                alignment: Alignment.bottomLeft,
+                child: Text(
+                  'Application Menu',
+                  style: TextStyle(color: Colors.white, fontSize: 20),
+                ),
+              ),
+            ),
+            ListTile(
+              leading: const Icon(Icons.home),
+              title: const Text('Home'),
+              selected: _selectedPage == 'Home',
+              onTap: () => _selectPage('Home'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.person),
+              title: const Text('Profile'),
+              selected: _selectedPage == 'Profile',
+              onTap: () => _selectPage('Profile'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.settings),
+              title: const Text('Settings'),
+              selected: _selectedPage == 'Settings',
+              onTap: () => _selectPage('Settings'),
+            ),
+          ],
         ),
       ),
-    ),
-  );
+      body: Center(
+        child: Text(
+          'Selected page: $_selectedPage',
+          style: const TextStyle(fontSize: 20),
+        ),
+      ),
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Drawer)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Drawer ]
-
-📌 Drawer-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - side navigation drawer তৈরি করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর layout, sizing, direction, child এবং callback parameter-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Drawer)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Drawer ]
-
-📌 Drawer-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Drawer কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Drawer-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. DrawerPracticePage একটি StatefulWidget; selected page name state-এ রাখে।
+2. Scaffold.drawer property-তে Drawer দেওয়া হয়েছে।
+3. AppBar drawer উপস্থিতি দেখে automatically menu IconButton যোগ করে।
+4. Drawer-এর child হিসেবে ListView দেওয়া হয়েছে।
+5. DrawerHeader menu-এর heading area তৈরি করে।
+6. ListTile navigation item হিসেবে কাজ করে।
+7. _selectPage() selected page update করে এবং Navigator.pop(context) drawer বন্ধ করে।
+8. Drawer width 300 logical pixels নির্ধারণ করা হয়েছে।
 
 ================================================================================
-🇧🇩 3. DRAWER – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – DRAWER
 ================================================================================
 
-Drawer:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 Drawer-এর কাজ:
+   - Scaffold-এর edge থেকে slide করে আসা Material navigation panel তৈরি করে।
+   - Application-এর primary navigation links ও account/menu items দেখাতে ব্যবহার হয়।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Widget type:
+   - Drawer একটি StatelessWidget।
+   - এটি সাধারণত Scaffold.drawer অথবা Scaffold.endDrawer property-তে ব্যবহার হয়।
+   - Drawer-এর child হিসেবে সাধারণত ListView দেওয়া হয়।
+
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. child optional।
+   2. width null হলে DrawerThemeData.width; সেটিও null হলে Material spec default 304।
+   3. elevation null হলে theme/framework default ব্যবহার হয়।
+   4. backgroundColor ও surfaceTintColor Material surface appearance নিয়ন্ত্রণ করে।
+   5. shape drawer-এর outer shape নির্ধারণ করে।
+   6. semanticLabel accessibility announcement-এর label দেয়।
+   7. clipBehavior null হলে shape থাকলে Clip.hardEdge, অন্যথায় Clip.none default হতে পারে।
+   8. Scaffold Drawer-এর open/close animation ও edge-swipe interaction পরিচালনা করে।
+   9. AppBar automatically drawer open button দেখাতে পারে।
+   10. Drawer item tap করলে সাধারণত Navigator.pop(context) দিয়ে Drawer বন্ধ করা হয়।
+
+📌 Drawer vs NavigationDrawer:
+   - Drawer: Material 2-style navigation panel।
+   - NavigationDrawer: Material 3 navigation drawer; Material 3 app-এর জন্য preferred।
+   - NavigationDrawer destinations-এর list সরাসরি গ্রহণ করে; Drawer-এর মতো single child নয়।
+
+📌 শেখার লক্ষ্য:
+   - Scaffold.drawer-এ Drawer ব্যবহার করা।
+   - DrawerHeader ও ListTile দিয়ে menu তৈরি করা।
+   - Drawer open/close lifecycle বোঝা।
+   - Drawer ও NavigationDrawer-এর পার্থক্য বোঝা।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 4. MAIN API REFERENCE – DRAWER
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+const Drawer({
+  Key? key,
+  Color? backgroundColor,
+  double? elevation,
+  Color? shadowColor,
+  Color? surfaceTintColor,
+  ShapeBorder? shape,
+  double? width,
+  Widget? child,
+  String? semanticLabel,
+  Clip? clipBehavior,
+})
+
+📌 Constructor Parameters:
+
+1. key → Key?
+   - Widget identity নির্ধারণ করে।
+
+2. backgroundColor → Color?
+   - Drawer-এর Material background color।
+
+3. elevation → double?
+   - Drawer-এর Material elevation।
+   - Non-negative value হতে হবে।
+
+4. shadowColor → Color?
+   - Drawer-এর নিচের shadow color।
+
+5. surfaceTintColor → Color?
+   - Material 3 surface tint overlay color।
+
+6. shape → ShapeBorder?
+   - Drawer-এর outer shape।
+
+7. width → double?
+   - Drawer width।
+   - null হলে DrawerThemeData.width; সেটিও null হলে default 304 logical pixels।
+
+8. child → Widget?
+   - Drawer-এর content widget।
+   - সাধারণত ListView।
+
+9. semanticLabel → String?
+   - Drawer open/close transition-এর accessibility label।
+   - null হলে MaterialLocalizations.drawerLabel ব্যবহার হয়।
+
+10. clipBehavior → Clip?
+    - Drawer shape অনুযায়ী child clipping behavior।
+    - shape থাকলে default Clip.hardEdge; shape না থাকলে Clip.none।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 DRAWERHEADER – CONSTRUCTOR
 ================================================================================
 
-📌 A. Basic use
-   - `Drawer`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+DrawerHeader({
+  Key? key,
+  Decoration? decoration,
+  EdgeInsetsGeometry margin = const EdgeInsets.only(bottom: 8.0),
+  EdgeInsetsGeometry padding =
+      const EdgeInsets.fromLTRB(16.0, 16.0, 16.0, 8.0),
+  Duration duration = kThemeAnimationDuration,
+  Curve curve = Curves.fastOutSlowIn,
+  required Widget child,
+})
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, Widget` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+📌 Important Parameters:
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. decoration → Decoration?
+   - Header background decoration।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. margin → EdgeInsetsGeometry
+   - Default bottom 8 logical pixels।
 
-📌 G. Important Related Widgets / APIs:
-   - Drawer, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. padding → EdgeInsetsGeometry
+   - Header content-এর inner padding।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Drawer-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+4. duration → Duration
+   - Decoration animation duration।
+
+5. curve → Curve
+   - Decoration animation curve।
+
+6. child → Widget
+   - Required header content।
+
+================================================================================
+🇧🇩 4.2 DRAWERTHEMEDATA – IMPORTANT CONFIGURATION
+================================================================================
+
+DrawerThemeData({
+  Color? backgroundColor,
+  Color? scrimColor,
+  double? elevation,
+  Color? shadowColor,
+  Color? surfaceTintColor,
+  ShapeBorder? shape,
+  ShapeBorder? endShape,
+  double? width,
+  Clip? clipBehavior,
+})
+
+📌 Important Properties:
+   - backgroundColor: Drawer surface color।
+   - scrimColor: Drawer open হলে background scrim color।
+   - elevation: Drawer elevation।
+   - shadowColor: Shadow color।
+   - surfaceTintColor: Surface tint।
+   - shape: Start-side Drawer shape।
+   - endShape: End-side Drawer shape।
+   - width: Default drawer width।
+   - clipBehavior: Drawer content clipping।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Scaffold.drawer
+   - Start-side Drawer নির্ধারণ করে।
+
+2. Scaffold.endDrawer
+   - End-side Drawer নির্ধারণ করে।
+
+3. ScaffoldState.openDrawer()
+   - Start-side Drawer open করে।
+
+4. ScaffoldState.openEndDrawer()
+   - End-side Drawer open করে।
+
+5. DrawerHeader
+   - Drawer-এর header section তৈরি করে।
+
+6. UserAccountsDrawerHeader
+   - User account name/email/avatar header তৈরি করে।
+
+7. DrawerTheme
+   - Descendant Drawer-এর common theme দেয়।
+
+8. DrawerThemeData
+   - Drawer theme configuration ধারণ করে।
+
+9. DrawerController
+   - Drawer interaction/animation control করে; সাধারণত Scaffold internally ব্যবহার করে।
+
+10. NavigationDrawer
+    - Material 3 navigation drawer।
+
+11. ListTile
+    - Drawer navigation row তৈরি করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Basic Drawer
+
+Scaffold(
+  appBar: AppBar(title: const Text('Home')),
+  drawer: Drawer(
+    child: ListView(
+      padding: EdgeInsets.zero,
+      children: const [
+        DrawerHeader(child: Text('Menu')),
+        ListTile(title: Text('Home')),
+        ListTile(title: Text('Settings')),
+      ],
+    ),
+  ),
+);
+
+📌 B. End Drawer
+
+Scaffold(
+  appBar: AppBar(title: const Text('Home')),
+  endDrawer: Drawer(
+    child: ListView(
+      children: const [
+        DrawerHeader(child: Text('More options')),
+        ListTile(title: Text('Help')),
+      ],
+    ),
+  ),
+);
+
+📌 C. Close drawer after selection
+
+ListTile(
+  title: const Text('Profile'),
+  onTap: () {
+    Navigator.pop(context);
+  },
+);
+
+📌 D. Open drawer programmatically
+
+Scaffold.of(context).openDrawer();
+
+📌 E. UserAccountsDrawerHeader
+
+UserAccountsDrawerHeader(
+  accountName: const Text('User name'),
+  accountEmail: const Text('user@example.com'),
+  currentAccountPicture: const CircleAvatar(
+    child: Icon(Icons.person),
+  ),
+);
+
+📌 F. App-wide Drawer theme
+
+ThemeData(
+  drawerTheme: const DrawerThemeData(
+    width: 300,
+    elevation: 12,
+  ),
+);
+
+📌 G. Material 3 alternative
+
+NavigationDrawer(
+  selectedIndex: selectedIndex,
+  onDestinationSelected: (index) {},
+  children: const [
+    NavigationDrawerDestination(
+      icon: Icon(Icons.home_outlined),
+      selectedIcon: Icon(Icons.home),
+      label: Text('Home'),
+    ),
+    NavigationDrawerDestination(
+      icon: Icon(Icons.settings_outlined),
+      selectedIcon: Icon(Icons.settings),
+      label: Text('Settings'),
+    ),
+  ],
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Drawer
+- DrawerHeader
+- UserAccountsDrawerHeader
+- DrawerTheme
+- DrawerThemeData
+- DrawerController
+- Scaffold
+- ScaffoldState
+- ListView
+- ListTile
+- NavigationDrawer
+- NavigationDrawerDestination
+- Navigator
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Add a Drawer to Scaffold.drawer.
+2. Add DrawerHeader with a background decoration.
+3. Add Home, Profile and Settings ListTiles.
+4. Close the Drawer after selecting a menu item.
+5. Add a UserAccountsDrawerHeader.
+6. Change width, elevation and shape.
+7. Create an endDrawer.
+8. Open the Drawer programmatically with ScaffoldState.
+9. Configure DrawerThemeData.
+10. Compare Drawer with Material 3 NavigationDrawer.
 
 ================================================================================
 */
