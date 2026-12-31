@@ -1,207 +1,385 @@
-// File: 03.ColorScheme.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const ColorSchemePracticeApp());
+
+class ColorSchemePracticeApp extends StatelessWidget {
+  const ColorSchemePracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('03.ColorScheme Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
+  Widget build(BuildContext context) {
+    final colorScheme = ColorScheme.fromSeed(
+      seedColor: Colors.teal,
+      brightness: Brightness.light,
+      dynamicSchemeVariant: DynamicSchemeVariant.tonalSpot,
+    );
+
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorScheme: colorScheme,
+        useMaterial3: true,
       ),
-      body: Center(
-        child: Theme(
-          data: ThemeData(
-            colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
-            useMaterial3: true,
-          ),
-          child: Builder(
-            builder: (context) => Container(
-              color: Theme.of(context).colorScheme.primaryContainer,
-              padding: const EdgeInsets.all(24),
-              child: Text(
-                'ColorScheme',
-                style: TextStyle(
-                  color: Theme.of(context).colorScheme.onPrimaryContainer,
+      home: Builder(
+        builder: (context) {
+          final scheme = Theme.of(context).colorScheme;
+
+          return Scaffold(
+            appBar: AppBar(title: const Text('ColorScheme Practice')),
+            body: Center(
+              child: Container(
+                padding: const EdgeInsets.all(24),
+                color: scheme.primaryContainer,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      'Primary container',
+                      style: TextStyle(color: scheme.onPrimaryContainer),
+                    ),
+                    const SizedBox(height: 16),
+                    FilledButton(
+                      onPressed: () {},
+                      child: const Text('Primary action'),
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      'Surface variant',
+                      style: TextStyle(color: scheme.onSurfaceVariant),
+                    ),
+                  ],
                 ),
               ),
             ),
-          ),
-        ),
+          );
+        },
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-Section 3: ColorScheme – ALL PROPERTIES WITH DEFAULT VALUES
-================================================================================
-- brightness: Brightness = Brightness.light
-- primary: Color = Colors.blue
-- onPrimary: Color = Colors.white
-- primaryContainer: Color
-- onPrimaryContainer: Color
-- secondary: Color = Colors.blue
-- onSecondary: Color = Colors.white
-- surface: Color = Colors.white
-- onSurface: Color = Colors.black
-- error: Color = Colors.red
-- onError: Color = Colors.white
-================================================================================
-*/
-
-/*
-================================================================================
-Section 4: ThemeData – ALL MAIN PROPERTIES WITH DEFAULT VALUES
-================================================================================
-- useMaterial3: bool = true
-- colorScheme: ColorScheme? = null
-- brightness: Brightness = Brightness.light
-================================================================================
-*/
-
-/*
-================================================================================
-Section 5: EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-🔗 Related: Theme, ThemeData, Color
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: ColorScheme)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 ColorScheme ]
-
-📌 ColorScheme-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - ColorScheme কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `data`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `colorScheme`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `seedColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `useMaterial3`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `builder`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - ColorScheme-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. ColorScheme.fromSeed() একটি coordinated Material color palette তৈরি করে।
+2. seedColor হলো palette generation-এর starting color।
+3. brightness light/dark palette variant নির্বাচন করে।
+4. dynamicSchemeVariant palette generation style নির্বাচন করে।
+5. ThemeData.colorScheme scheme-টি app theme-এ সরবরাহ করে।
+6. Theme.of(context).colorScheme দিয়ে descendant widget palette access করে।
+7. primaryContainer/onPrimaryContainer-এর মতো paired roles foreground/background contrast বজায়
+   রাখতে ব্যবহৃত হয়।
 
 ================================================================================
-🇧🇩 3. COLORSCHEME – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – COLORSCHEME
 ================================================================================
 
-ColorScheme:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. data: এই ফাইলে ব্যবহৃত named argument
-  // 6. colorScheme: এই ফাইলে ব্যবহৃত named argument
-  // 7. seedColor: এই ফাইলে ব্যবহৃত named argument
-  // 8. useMaterial3: এই ফাইলে ব্যবহৃত named argument
-  // 9. builder: এই ফাইলে ব্যবহৃত named argument
-  // 10. color: এই ফাইলে ব্যবহৃত named argument
-  // 11. padding: এই ফাইলে ব্যবহৃত named argument
-  // 12. style: এই ফাইলে ব্যবহৃত named argument
-  // 13. brightness: এই ফাইলে ব্যবহৃত named argument
-  // 14. primary: এই ফাইলে ব্যবহৃত named argument
+📌 ColorScheme কী?
+   - Material Design-এর semantic color roles-এর immutable collection।
+   - শুধু primary/secondary color নয়; surface, container, outline, inverse ও fixed roles-ও ধারণ করে।
+   - ThemeData.colorScheme-এর মাধ্যমে Material widgets-এ ব্যবহৃত হয়।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Color role naming:
+   - primary: Main brand/action color।
+   - onPrimary: Primary background-এর উপর foreground content।
+   - primaryContainer: Primary-related container background।
+   - onPrimaryContainer: ওই container-এর foreground।
+   - একই naming pattern secondary, tertiary, error ও surface roles-এ ব্যবহৃত হয়।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – THEMEDATA
-================================================================================
+📌 Important:
+   1. ColorScheme Widget নয়; configuration class।
+   2. ColorScheme.fromSeed() recommended seed-based palette generator।
+   3. Paired on* colors foreground contrast-এর জন্য।
+   4. Surface roles card/dialog/menu/scaffold-like surfaces-এর জন্য।
+   5. Material 3-এ surfaceContainer family বিভিন্ন elevation/surface levels represent করে।
+   6. Deprecated background/onBackground/surfaceVariant roles-এর বদলে current surface roles ব্যবহার করো।
+   7. Custom color দিলে corresponding on* foreground role-ও accessible contrast অনুযায়ী configure করো।
 
-ThemeData:
-  // এই ফাইলে শনাক্ত companion/configuration type: ThemeData
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - Semantic color roles বোঝা।
+   - Seed-based palette তৈরি করা।
+   - Light/dark schemes তৈরি করা।
+   - Surface/container/outline roles সঠিকভাবে ব্যবহার করা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – COLORSCHEME
 ================================================================================
 
-📌 A. Basic use
-   - `ColorScheme`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 A. ColorScheme.fromSeed()
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, data` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+ColorScheme.fromSeed({
+  required Color seedColor,
+  Brightness brightness = Brightness.light,
+  DynamicSchemeVariant dynamicSchemeVariant =
+      DynamicSchemeVariant.tonalSpot,
+  double contrastLevel = 0.0,
+  Color? primary,
+  Color? onPrimary,
+  Color? primaryContainer,
+  Color? onPrimaryContainer,
+  Color? secondary,
+  Color? onSecondary,
+  Color? secondaryContainer,
+  Color? onSecondaryContainer,
+  Color? tertiary,
+  Color? onTertiary,
+  Color? tertiaryContainer,
+  Color? onTertiaryContainer,
+  Color? error,
+  Color? onError,
+  Color? errorContainer,
+  Color? onErrorContainer,
+  Color? surface,
+  Color? onSurface,
+  Color? surfaceTint,
+})
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. seedColor → Color
+   - Required।
+   - Palette generation-এর starting color।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. brightness → Brightness
+   - Default Brightness.light।
+   - Light/dark scheme generation।
 
-📌 G. Important Related Widgets / APIs:
-   - ColorScheme, ThemeData, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. dynamicSchemeVariant → DynamicSchemeVariant
+   - Default tonalSpot।
+   - Palette generation style।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে ColorScheme-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+4. contrastLevel → double
+   - Default 0.0।
+   - Generated palette-এর contrast adjustment।
+
+5. Optional role overrides
+   - Generated primary/secondary/tertiary/error/surface roles customize করতে পারে।
+   - Related on* roles-ও contrast অনুযায়ী configure করো।
+
+📌 B. Other constructors/factories:
+
+1. ColorScheme.light(...)
+   - Light scheme তৈরি করে।
+
+2. ColorScheme.dark(...)
+   - Dark scheme তৈরি করে।
+
+3. ColorScheme.highContrastLight(...)
+   - High-contrast light scheme।
+
+4. ColorScheme.highContrastDark(...)
+   - High-contrast dark scheme।
+
+5. ColorScheme.fromSwatch(...)
+   - MaterialColor swatch থেকে scheme তৈরি করার legacy-style factory।
+
+================================================================================
+🇧🇩 4.1 COLORSCHEME – PRIMARY/SECONDARY/TERTIARY ROLES
+================================================================================
+
+📌 Primary:
+   - primary
+   - onPrimary
+   - primaryContainer
+   - onPrimaryContainer
+   - primaryFixed
+   - primaryFixedDim
+   - onPrimaryFixed
+   - onPrimaryFixedVariant
+
+📌 Secondary:
+   - secondary
+   - onSecondary
+   - secondaryContainer
+   - onSecondaryContainer
+   - secondaryFixed
+   - secondaryFixedDim
+   - onSecondaryFixed
+   - onSecondaryFixedVariant
+
+📌 Tertiary:
+   - tertiary
+   - onTertiary
+   - tertiaryContainer
+   - onTertiaryContainer
+   - tertiaryFixed
+   - tertiaryFixedDim
+   - onTertiaryFixed
+   - onTertiaryFixedVariant
+
+📌 Error:
+   - error
+   - onError
+   - errorContainer
+   - onErrorContainer
+
+================================================================================
+🇧🇩 4.2 COLORSCHEME – SURFACE AND OTHER ROLES
+================================================================================
+
+📌 Surface:
+   - surface
+   - onSurface
+   - surfaceDim
+   - surfaceBright
+   - surfaceContainerLowest
+   - surfaceContainerLow
+   - surfaceContainer
+   - surfaceContainerHigh
+   - surfaceContainerHighest
+   - onSurfaceVariant
+   - surfaceTint
+
+📌 Outline/inverse:
+   - outline
+   - outlineVariant
+   - inverseSurface
+   - onInverseSurface
+   - inversePrimary
+
+📌 Effects:
+   - shadow
+   - scrim
+
+📌 Legacy/deprecated roles:
+   - background
+   - onBackground
+   - surfaceVariant
+
+   - Current Material 3 code-এ surface/surfaceContainer/onSurfaceVariant roles ব্যবহার করো।
+   - Deprecated role-এর বদলে direct replacement context অনুযায়ী নির্বাচন করো।
+
+================================================================================
+🇧🇩 4.3 COLORSCHEME – IMPORTANT METHODS
+================================================================================
+
+1. copyWith({...}) → ColorScheme
+   - Selected color roles override করে নতুন scheme তৈরি করে।
+
+2. ColorScheme.lerp(
+     ColorScheme a,
+     ColorScheme b,
+     double t,
+   ) → ColorScheme
+   - দুইটি scheme-এর মধ্যে interpolation করে।
+
+3. ColorScheme.harmonized(ColorScheme dynamic)
+   - Dynamic color scheme-এর সঙ্গে color harmonize করে।
+
+📌 API availability/parameter set Flutter SDK version অনুযায়ী যাচাই করো।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. ThemeData
+   - ColorScheme ThemeData.colorScheme property-তে থাকে।
+
+2. Theme
+   - Descendant context-এ ColorScheme access দেয়।
+
+3. DynamicSchemeVariant
+   - Seed-based dynamic palette style নির্বাচন করে।
+
+4. Brightness
+   - Light/dark scheme।
+
+5. Color
+   - Individual color value।
+
+6. ColorScheme.fromSeed()
+   - Seed-based coordinated palette generator।
+
+7. ColorScheme.lerp()
+   - Theme animation/interpolation।
+
+8. ThemeExtension
+   - App-specific additional theme tokens।
+
+9. TextTheme
+   - Typography color/style configuration।
+
+10. Material 3 components
+    - ColorScheme roles ব্যবহার করে component colors resolve করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Read semantic colors
+
+final scheme = Theme.of(context).colorScheme;
+
+final primary = scheme.primary;
+final onPrimary = scheme.onPrimary;
+final surface = scheme.surface;
+final onSurface = scheme.onSurface;
+
+📌 B. Seed palette
+
+final scheme = ColorScheme.fromSeed(
+  seedColor: Colors.teal,
+  brightness: Brightness.dark,
+);
+
+📌 C. Change dynamic variant
+
+ColorScheme.fromSeed(
+  seedColor: Colors.teal,
+  dynamicSchemeVariant: DynamicSchemeVariant.vibrant,
+);
+
+📌 D. Override a role
+
+ColorScheme.fromSeed(
+  seedColor: Colors.teal,
+  primary: Colors.teal,
+  onPrimary: Colors.white,
+);
+
+📌 E. Surface containers
+   - surfaceContainerLowest থেকে surfaceContainerHighest পর্যন্ত roles compare করো।
+   - Different surface levels-এ cards/dialogs/sections configure করো।
+
+📌 F. Light/dark schemes
+   - একই seedColor দিয়ে light ও dark ColorScheme তৈরি করে compare করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- ColorScheme
+- DynamicSchemeVariant
+- ThemeData
+- Theme
+- Brightness
+- Color
+- ThemeExtension
+- TextTheme
+- MaterialApp
+- FilledButton
+- Scaffold
+- Material 3 components
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and inspect the generated scheme.
+2. Change seedColor.
+3. Compare light and dark brightness.
+4. Compare tonalSpot and vibrant variants.
+5. Change contrastLevel.
+6. Use primary/onPrimary and primaryContainer/onPrimaryContainer pairs.
+7. Compare surfaceContainer levels.
+8. Override one role and its on* role.
+9. Create a light/dark scheme pair from one seed.
+10. Build a small screen using semantic ColorScheme roles only.
 
 ================================================================================
 */
