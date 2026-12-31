@@ -1,167 +1,179 @@
-// File: 10.ButtonStyle_From.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const ButtonStylePracticeApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class ButtonStylePracticeApp extends StatelessWidget {
+  const ButtonStylePracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('10.ButtonStyle From Practice'),
-        backgroundColor: Colors.teal,
-        foregroundColor: Colors.white,
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
+      home: const ButtonStylePracticePage(),
+    );
+  }
+}
+
+class ButtonStylePracticePage extends StatelessWidget {
+  const ButtonStylePracticePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final explicitStyle = ButtonStyle(
+      backgroundColor: const WidgetStatePropertyAll(Colors.teal),
+      foregroundColor: const WidgetStatePropertyAll(Colors.white),
+      padding: const WidgetStatePropertyAll(
+        EdgeInsets.symmetric(horizontal: 24, vertical: 14),
       ),
+      shape: WidgetStatePropertyAll(
+        RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      ),
+    );
+
+    final helperStyle = FilledButton.styleFrom(
+      backgroundColor: Colors.teal.shade700,
+      foregroundColor: Colors.white,
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+    );
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('ButtonStyle Practice')),
       body: Center(
-        child: ElevatedButton(
-          onPressed: () => debugPrint('Button pressed'),
-          style: ButtonStyle(
-            backgroundColor: WidgetStatePropertyAll(Colors.teal),
-            foregroundColor: const WidgetStatePropertyAll(Colors.white),
-            padding: const WidgetStatePropertyAll(EdgeInsets.all(16)),
-          ),
-          child: const Text('ButtonStyle'),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            FilledButton(
+              style: explicitStyle,
+              onPressed: () {},
+              child: const Text('ButtonStyle constructor'),
+            ),
+            const SizedBox(height: 12),
+            FilledButton(
+              style: helperStyle,
+              onPressed: () {},
+              child: const Text('styleFrom helper'),
+            ),
+          ],
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: ButtonStyle)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 ButtonStyle ]
-
-📌 ButtonStyle-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - ButtonStyle object দিয়ে state-aware styling করা।
-2. প্যারামিটার ম্যাপিং:
-   - event, callback, focus, gesture, action এবং accessibility parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: ButtonStyle From)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 ButtonStyle From ]
-
-📌 ButtonStyle From-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - ButtonStyle From কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onPressed`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - ButtonStyle From-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+একটি FilledButton-এ ButtonStyle constructor এবং অন্যটিতে FilledButton.styleFrom()
+ব্যবহার করা হয়েছে। দুই পদ্ধতিতে একই ধরনের teal appearance configure করা যায়।
 
 ================================================================================
-🇧🇩 3. BUTTONSTYLE FROM – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-
-ButtonStyle From:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. onPressed: এই ফাইলে ব্যবহৃত named argument
-  // 6. style: এই ফাইলে ব্যবহৃত named argument
-  // 7. padding: এই ফাইলে ব্যবহৃত named argument
-  // 8. Widget: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+1. ButtonStyle একটি immutable button appearance configuration object।
+2. WidgetStatePropertyAll একই property value সব widget state-এ দেয়।
+3. backgroundColor ও foregroundColor surface/content color নির্ধারণ করে।
+4. padding button content-এর inset নির্ধারণ করে।
+5. shape button-এর outline geometry নির্ধারণ করে।
+6. FilledButton.styleFrom() common ButtonStyle তৈরির helper।
+7. ButtonStyle নিজে Widget নয়; button-এর style parameter-এ দেওয়া হয়।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – BUTTONSTYLE
+🇧🇩 3. LEARNING TOPIC – BUTTONSTYLE
 ================================================================================
-
-ButtonStyle:
-  // এই ফাইলে শনাক্ত companion/configuration type: ButtonStyle
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
-
-================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-
-📌 A. Basic use
-   - `ButtonStyle From`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
-
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, onPressed` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
-
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
-
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
-
-📌 G. Important Related Widgets / APIs:
-   - ButtonStyle From, ButtonStyle, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
-
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে ButtonStyle From-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+- ButtonStyle Material button-এর state-aware visual configuration।
+- ButtonStyle-এর property অনেক ক্ষেত্রে WidgetStateProperty<T> type-এর হয়।
+- Default, hovered, focused, pressed, selected ও disabled state অনুযায়ী value
+  resolve করা যায়।
+- WidgetStatePropertyAll একই value সব state-এ ব্যবহার করে।
+- ButtonStyle constructor low-level control দেয়; styleFrom() common styling
+  সহজ করে।
+- Local button style এবং inherited button theme একসঙ্গে কাজ করে; local values
+  theme defaults override করতে পারে।
 
 ================================================================================
+🇧🇩 4. MAIN API REFERENCE
+================================================================================
+ButtonStyle({
+  WidgetStateProperty<TextStyle?>? textStyle,
+  WidgetStateProperty<Color?>? backgroundColor,
+  WidgetStateProperty<Color?>? foregroundColor,
+  WidgetStateProperty<Color?>? overlayColor,
+  WidgetStateProperty<Color?>? shadowColor,
+  WidgetStateProperty<Color?>? surfaceTintColor,
+  WidgetStateProperty<double?>? elevation,
+  WidgetStateProperty<EdgeInsetsGeometry?>? padding,
+  WidgetStateProperty<Size?>? minimumSize,
+  WidgetStateProperty<Size?>? fixedSize,
+  WidgetStateProperty<Size?>? maximumSize,
+  WidgetStateProperty<BorderSide?>? side,
+  WidgetStateProperty<OutlinedBorder?>? shape,
+  WidgetStateProperty<MouseCursor?>? mouseCursor,
+  WidgetStateProperty<VisualDensity?>? visualDensity,
+  WidgetStateProperty<MaterialTapTargetSize?>? tapTargetSize,
+  WidgetStateProperty<Duration?>? animationDuration,
+  WidgetStateProperty<bool?>? enableFeedback,
+  WidgetStateProperty<AlignmentGeometry?>? alignment,
+  WidgetStateProperty<InteractiveInkFeatureFactory?>? splashFactory,
+})
+
+- backgroundColor/foregroundColor: button surface ও content colors।
+- overlayColor: hover/focus/pressed overlay।
+- elevation: Material elevation।
+- padding: content inset।
+- minimumSize/fixedSize/maximumSize: button dimensions।
+- side: outline border।
+- shape: button geometry।
+- mouseCursor: pointer cursor।
+- visualDensity: compact/comfortable density।
+- tapTargetSize: interactive target size।
+- animationDuration: state transition duration।
+- alignment: child alignment।
+- splashFactory: ink splash implementation।
+
+Important methods:
+- copyWith(...): selected style properties override করে।
+- merge(ButtonStyle? style): non-null properties merge করে।
+- ButtonStyle.lerp(a, b, t): দুই style-এর মধ্যে interpolation করে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+- WidgetStateProperty<T>: state-based property abstraction।
+- WidgetStatePropertyAll<T>: সব state-এ একই value দেয়।
+- WidgetStateProperty.resolveWith<T>(): state অনুযায়ী value calculate করে।
+- FilledButton.styleFrom(): FilledButton-এর style helper।
+- OutlinedButton.styleFrom(): OutlinedButton-এর style helper।
+- TextButton.styleFrom(): TextButton-এর style helper।
+- ButtonStyleButton: Material button base class।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+- WidgetStateProperty.resolveWith() দিয়ে disabled color দিন।
+- overlayColor দিয়ে hover/pressed state customize করুন।
+- minimumSize ও fixedSize-এর পার্থক্য পরীক্ষা করুন।
+- ButtonStyle.merge() ও copyWith() তুলনা করুন।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+- ButtonStyle
+- WidgetStateProperty
+- WidgetStatePropertyAll
+- WidgetState
+- ButtonStyleButton
+- FilledButton
+- OutlinedButton
+- TextButton
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+1. Hovered ও pressed state-এর overlayColor আলাদা করুন।
+2. Disabled button-এর backgroundColor customize করুন।
+3. ButtonStyle.copyWith() দিয়ে existing style update করুন।
+4. styleFrom() ও direct ButtonStyle constructor তুলনা করুন।
 */
