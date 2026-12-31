@@ -24,7 +24,7 @@ class SliverToBoxAdapterPracticeApp extends StatelessWidget {
                 padding: const EdgeInsets.all(16),
                 child: Container(
                   height: 120,
-                  color: Colors.deepPurple,
+                  color: Colors.teal,
                   alignment: Alignment.center,
                   child: const Text(
                     'Normal box widget inside a sliver',
