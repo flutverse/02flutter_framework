@@ -319,13 +319,19 @@ ImagePicker()
 🇧🇩 4.4 LOSTDATARESPONSE – IMPORTANT PROPERTIES
 ================================================================================
 
-1. files → List<XFile>?
-   - Recovered files, যেখানে available।
+1. file → XFile?
+   - Previous single pickImage/pickVideo/pickMedia operation-এর recovered file।
 
-2. exception → Object?
+2. files → List<XFile>?
+   - Previous pickMultiImage/pickMultipleMedia operation-এর recovered files।
+
+3. exception → PlatformException?
    - Recovery error।
 
-3. isEmpty → bool
+4. type → RetrieveType?
+   - Recovered item image/video/media কোন type তা জানায়।
+
+5. isEmpty → bool
    - Lost data response empty কি না।
 
 📌 Android app process/activity picker চলাকালে destroy হলে startup-এ retrieveLostData() check করো।
@@ -427,6 +433,7 @@ if (response.isEmpty) {
 - ImageSource
 - CameraDevice
 - LostDataResponse
+- RetrieveType
 - ImagePickerCameraDelegate
 - Image
 - Image.memory
