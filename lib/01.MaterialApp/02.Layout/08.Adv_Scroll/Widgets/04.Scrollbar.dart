@@ -94,15 +94,18 @@ class _ScrollbarPracticePageState extends State<ScrollbarPracticePage> {
    - ListView, GridView, CustomScrollView ও SingleChildScrollView-এর সঙ্গে ব্যবহার হয়।
 
 📌 Widget type:
-   - Scrollbar একটি StatefulWidget।
+   - Scrollbar একটি StatelessWidget; এর internal Material scrollbar implementation stateful হতে পারে।
    - এটি নিজে scrollable নয়; child-এর ScrollNotification/ScrollMetrics ব্যবহার করে।
    - Child সাধারণত Scrollable widget হতে হয়।
 
 📌 Controller:
    1. Scrollbar ও child scrollable-এ একই ScrollController দিতে পারো।
-   2. controller null হলে Scrollbar child-এর nearest Scrollable-এর সঙ্গে connect করে।
-   3. controller null হলে PrimaryScrollController থেকে drag interaction enable হতে পারে।
-   4. Nested scrollable-এর জন্য আলাদা controller ব্যবহার করো।
+   2. Scrollbar child-এর nearest Scrollable-এর ScrollNotification/metrics observe করে।
+   3. Thumb drag-এর controller null হলে PrimaryScrollController ব্যবহার করার চেষ্টা করে।
+   4. Mobile platform-এ vertical ScrollView controller না পেলে সাধারণত
+      PrimaryScrollController inherit করে; desktop-এ explicit controller বা primary: true
+      প্রয়োজন হতে পারে।
+   5. Nested scrollable-এর জন্য আলাদা controller ব্যবহার করো।
 
 📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
    1. child required।
@@ -157,11 +160,15 @@ Scrollbar({
 
 3. controller → ScrollController?
    - Scroll position/metrics observe ও control করার controller।
-   - null হলে nearest Scrollable-এর controller; vertical ScrollView-এর ক্ষেত্রে
-     PrimaryScrollController automatically ব্যবহার হতে পারে।
+   - null হলে thumb drag-এর জন্য PrimaryScrollController খোঁজে।
+   - Mobile platform-এ vertical ScrollView সাধারণত PrimaryScrollController-এ
+     automatically attach হয়; desktop-এ explicit controller বা primary: true লাগতে পারে।
+   - Thumb display-এর metrics nearest descendant Scrollable-এর notification থেকে আসে।
 
 4. thumbVisibility → bool?
    - true হলে thumb সবসময় visible থাকে।
+   - এর জন্য Scrollbar-এর controller বা descendant ScrollView-এর PrimaryScrollController
+     ব্যবহারযোগ্য হতে হবে।
    - false হলে scroll-এর সময় visible হয়ে পরে fade out করে।
    - null হলে theme value; সেটিও null হলে false।
 
