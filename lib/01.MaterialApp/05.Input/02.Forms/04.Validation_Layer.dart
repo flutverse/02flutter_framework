@@ -1,171 +1,386 @@
-// File: 04.Validation_Layer.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const ValidationPracticeApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class ValidationPracticeApp extends StatelessWidget {
+  const ValidationPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('04.Validation Layer Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: ValidationPracticePage(),
+    );
+  }
+}
+
+class ValidationPracticePage extends StatefulWidget {
+  const ValidationPracticePage({super.key});
+
+  @override
+  State<ValidationPracticePage> createState() => _ValidationPracticePageState();
+}
+
+class _ValidationPracticePageState extends State<ValidationPracticePage> {
+  final _formKey = GlobalKey<FormState>();
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
+  String? _validateEmail(String? value) {
+    final email = value?.trim() ?? '';
+
+    if (email.isEmpty) return 'Email is required';
+    if (!email.contains('@')) return 'Enter a valid email';
+
+    return null;
+  }
+
+  String? _validatePassword(String? value) {
+    if (value == null || value.length < 8) {
+      return 'Password must contain at least 8 characters';
+    }
+    return null;
+  }
+
+  String? _validateConfirmPassword(String? value) {
+    if (value != _passwordController.text) {
+      return 'Passwords do not match';
+    }
+    return null;
+  }
+
+  void _submit() {
+    final valid = _formKey.currentState?.validate() ?? false;
+
+    if (!valid) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('All fields are valid')),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Validation Practice')),
+      body: Padding(
+        padding: const EdgeInsets.all(20),
         child: Form(
-          child: TextFormField(
-            decoration: const InputDecoration(
-              labelText: 'Required field',
-              border: OutlineInputBorder(),
-            ),
-            validator: (value) =>
-                value == null || value.isEmpty ? 'এই field প্রয়োজন' : null,
+          key: _formKey,
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextFormField(
+                controller: _emailController,
+                keyboardType: TextInputType.emailAddress,
+                decoration: const InputDecoration(
+                  labelText: 'Email',
+                  border: OutlineInputBorder(),
+                ),
+                validator: _validateEmail,
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                controller: _passwordController,
+                obscureText: true,
+                decoration: const InputDecoration(
+                  labelText: 'Password',
+                  border: OutlineInputBorder(),
+                ),
+                validator: _validatePassword,
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                obscureText: true,
+                decoration: const InputDecoration(
+                  labelText: 'Confirm password',
+                  border: OutlineInputBorder(),
+                ),
+                validator: _validateConfirmPassword,
+              ),
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: _submit,
+                child: const Text('Validate'),
+              ),
+            ],
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Form)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Form ]
-
-📌 Form-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - user input validation rule প্রয়োগ করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর গুরুত্বপূর্ণ input, state, validation, callback ও accessibility parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Validation Layer)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Validation Layer ]
-
-📌 Validation Layer-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Validation Layer কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `decoration`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `labelText`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `border`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `validator`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Validation Layer-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. FormKey দিয়ে FormState access করা হয়।
+2. Email/password-এর জন্য আলাদা validator function তৈরি করা হয়েছে।
+3. Validator valid হলে null, invalid হলে error String return করে।
+4. Confirm password validator অন্য controller-এর value compare করে।
+5. AutovalidateMode.onUserInteraction input interaction-এর পরে validation চালায়।
+6. FormState.validate() সব descendant FormField validate করে।
+7. Invalid field-এর error message TextFormField decoration-এ দেখায়।
+8. Controller dispose করা হয়েছে।
 
 ================================================================================
-🇧🇩 3. VALIDATION LAYER – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – VALIDATION LAYER
 ================================================================================
 
-Validation Layer:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. decoration: এই ফাইলে ব্যবহৃত named argument
-  // 6. labelText: এই ফাইলে ব্যবহৃত named argument
-  // 7. border: এই ফাইলে ব্যবহৃত named argument
-  // 8. validator: এই ফাইলে ব্যবহৃত named argument
-  // 9. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 Validation কী?
+   - User input নির্দিষ্ট business/data rules পূরণ করছে কি না তা পরীক্ষা করা।
+   - Flutter FormField.validator callback দিয়ে synchronous validation করে।
+   - FormState.validate() একাধিক field একসঙ্গে validate করে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Validation flow:
+   1. User input দেয়।
+   2. AutovalidateMode অথবা FormState.validate() validator trigger করে।
+   3. Validator current value পায়।
+   4. Valid হলে null return করে।
+   5. Invalid হলে error message return করে।
+   6. FormFieldState errorText update করে।
+   7. InputDecoration errorText/error widget display করে।
+
+📌 Important:
+   1. FormFieldValidator<T> returns String?।
+   2. null মানে valid; non-null String মানে invalid।
+   3. Validator synchronous ও দ্রুত হওয়া উচিত।
+   4. Validator-এর ভিতরে network request করো না।
+   5. Cross-field validation অন্য controller/field state compare করতে পারে।
+   6. Server-side validation client validation-এর বিকল্প নয়।
+   7. Async server error forceErrorText বা separate state দিয়ে show করো।
+   8. AutovalidateMode validation timing control করে।
+   9. validateGranularly() invalid fields identify করতে পারে।
+   10. Error message concise ও accessible হওয়া উচিত।
+
+📌 শেখার লক্ষ্য:
+   - Required/email/length validation করা।
+   - Cross-field validation করা।
+   - AutovalidateMode ব্যবহার করা।
+   - FormState validation results handle করা।
+   - Async/server validation আলাদা manage করা।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – INPUTDECORATION
+🇧🇩 4. MAIN API REFERENCE – FORMFIELDVALIDATOR<T>
 ================================================================================
 
-InputDecoration:
-  // এই ফাইলে শনাক্ত companion/configuration type: InputDecoration
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+typedef FormFieldValidator<T> = String? Function(T? value);
+
+1. value → T?
+   - Current field value।
+
+2. return String?
+   - null: valid।
+   - String: validation error message।
+
+📌 Common validator patterns:
+
+1. Required:
+   - value == null || value.trim().isEmpty
+
+2. Minimum length:
+   - value == null || value.length < minimum
+
+3. Email:
+   - Basic format checks; production-grade validation rule carefully define করো।
+
+4. Numeric range:
+   - Parse number; min/max range verify করো।
+
+5. Cross-field:
+   - Current value অন্য field/controller value-এর সঙ্গে compare করো।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 FORMFIELD – VALIDATION PROPERTIES
 ================================================================================
 
-📌 A. Basic use
-   - `Validation Layer`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. validator → FormFieldValidator<T>?
+   - Validation callback।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, decoration` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+2. forceErrorText → String?
+   - External error force করে; validator-generated error display override করে।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+3. autovalidateMode → AutovalidateMode?
+   - Automatic validation timing।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+4. enabled → bool
+   - Disabled field validation behavior control করে।
 
-📌 G. Important Related Widgets / APIs:
-   - Validation Layer, InputDecoration, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+5. errorBuilder → FormFieldErrorBuilder?
+   - Custom error widget build করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Validation Layer-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+6. initialValue → T?
+   - Initial value।
+
+7. onSaved → FormFieldSetter<T>?
+   - Form save callback।
+
+================================================================================
+🇧🇩 4.2 AUTOVALIDATEMODE – ENUM
+================================================================================
+
+1. AutovalidateMode.disabled
+   - Automatic validation বন্ধ।
+
+2. AutovalidateMode.always
+   - Always validate।
+
+3. AutovalidateMode.onUserInteraction
+   - User interaction-এর পরে validate।
+
+4. AutovalidateMode.onUnfocus
+   - Field focus হারালে validate।
+
+5. AutovalidateMode.onUserInteractionIfError
+   - User interaction ও existing error থাকলে validate।
+
+================================================================================
+🇧🇩 4.3 FORMSTATE – VALIDATION METHODS
+================================================================================
+
+1. validate() → bool
+   - সব descendant FormField validate করে।
+   - কোনো error না থাকলে true।
+
+2. validateGranularly() → Set<FormFieldState<Object?>>
+   - Invalid field states return করে।
+
+3. clearError() → void
+   - Field values reset না করে error messages clear করে।
+
+4. save() → void
+   - Validated/current values onSaved callback-এ পাঠায়।
+
+5. reset() → void
+   - Field values initialValue-এ reset করে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Form
+   - Form fields group করে।
+
+2. FormState
+   - Form-level validation methods।
+
+3. FormField<T>
+   - Generic field with validation state।
+
+4. FormFieldState<T>
+   - Current value/error state।
+
+5. TextFormField
+   - Text input validation wrapper।
+
+6. FormFieldValidator<T>
+   - Validation callback typedef।
+
+7. FormFieldSetter<T>
+   - Save callback typedef।
+
+8. AutovalidateMode
+   - Validation timing enum।
+
+9. InputDecoration
+   - Error/helper text display।
+
+10. TextEditingController
+    - Cross-field input values read করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Required validator
+
+String? requiredValidator(String? value) {
+  if (value == null || value.trim().isEmpty) {
+    return 'This field is required';
+  }
+  return null;
+}
+
+📌 B. Minimum length
+
+String? minLengthValidator(String? value, int minimum) {
+  if (value == null || value.length < minimum) {
+    return 'Minimum $minimum characters required';
+  }
+  return null;
+}
+
+📌 C. Numeric range
+
+String? ageValidator(String? value) {
+  final age = int.tryParse(value ?? '');
+  if (age == null) return 'Enter a valid number';
+  if (age < 18 || age > 100) return 'Age must be between 18 and 100';
+  return null;
+}
+
+📌 D. Cross-field validation
+
+String? confirmPasswordValidator(String? value, String password) {
+  return value == password ? null : 'Passwords do not match';
+}
+
+📌 E. External/server error
+
+TextFormField(
+  forceErrorText: serverErrorMessage,
+);
+
+📌 F. Async validation
+   - Network call validator-এর ভিতরে নয়।
+   - Submit/field-change event-এ async request করো।
+   - Loading/error state parent-এ রাখো।
+   - Server error forceErrorText বা helper UI দিয়ে display করো।
+
+📌 G. Validation and security
+   - Client validation UX improve করে; security enforcement server/backend-এও করতে হবে।
+   - Email regex alone সব valid email নিশ্চিত করে না।
+   - Error messages sensitive account existence leak করবে কি না বিবেচনা করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- FormFieldValidator<T>
+- FormField<T>
+- FormFieldState<T>
+- Form
+- FormState
+- TextFormField
+- AutovalidateMode
+- InputDecoration
+- TextEditingController
+- FormFieldSetter<T>
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example with empty values.
+2. Add required validation for every field.
+3. Add email format validation.
+4. Add password minimum length validation.
+5. Add confirm-password cross-field validation.
+6. Change AutovalidateMode.
+7. Use validateGranularly() to find invalid fields.
+8. Display a simulated server error with forceErrorText.
+9. Implement async username availability outside validator.
+10. Explain why client validation cannot replace server validation.
 
 ================================================================================
 */
