@@ -261,7 +261,9 @@ Widget? Function(BuildContext context, int index)
    - Prototype widget-এর main-axis extent সব child-এর জন্য ব্যবহার হয়।
 
 3. itemExtentBuilder
-   - Index অনুযায়ী child extent নির্ধারণ করে।
+   - Type: ItemExtentBuilder?
+   - Signature: double? Function(int index, SliverLayoutDimensions dimensions)
+   - Index ও বর্তমান viewport dimensions অনুযায়ী child extent নির্ধারণ করে।
    - Different item-এর extent ভিন্ন হতে পারে।
    - List-এর বাইরে index চাইলে null ফেরত দিতে হবে।
 
@@ -353,7 +355,8 @@ ListView.builder(
   itemCount: items.length,
   findChildIndexCallback: (key) {
     final valueKey = key as ValueKey<String>;
-    return items.indexWhere((item) => item.id == valueKey.value);
+    final index = items.indexWhere((item) => item.id == valueKey.value);
+    return index == -1 ? null : index;
   },
   itemBuilder: (context, index) {
     final item = items[index];
