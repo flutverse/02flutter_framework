@@ -136,6 +136,7 @@ FloatingActionButton({
   bool autofocus = false,
   MaterialTapTargetSize? materialTapTargetSize,
   bool isExtended = false,
+  bool? enableFeedback,
 })
 
 📌 Constructor Parameters:
@@ -244,6 +245,7 @@ FloatingActionButton.small({
   FocusNode? focusNode,
   bool autofocus = false,
   MaterialTapTargetSize? materialTapTargetSize,
+  bool? enableFeedback,
 })
 
    - Smaller standard FAB।
@@ -302,6 +304,7 @@ FloatingActionButton.extended({
   bool autofocus = false,
   MaterialTapTargetSize? materialTapTargetSize,
   bool isExtended = true,
+  bool? enableFeedback,
 })
 
    - Icon ও text label-সহ extended FAB।
