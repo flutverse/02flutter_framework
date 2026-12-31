@@ -1,155 +1,142 @@
-// File: 04.OutlinedButton.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const OutlinedButtonPracticeApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class OutlinedButtonPracticeApp extends StatelessWidget {
+  const OutlinedButtonPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('04.OutlinedButton Practice'),
-        backgroundColor: Colors.teal,
-        foregroundColor: Colors.white,
-      ),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
+      home: const OutlinedButtonPracticePage(),
+    );
+  }
+}
+
+class OutlinedButtonPracticePage extends StatefulWidget {
+  const OutlinedButtonPracticePage({super.key});
+
+  @override
+  State<OutlinedButtonPracticePage> createState() =>
+      _OutlinedButtonPracticePageState();
+}
+
+class _OutlinedButtonPracticePageState extends State<OutlinedButtonPracticePage> {
+  String _message = 'Choose an outlined action';
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('OutlinedButton Practice')),
       body: Center(
-        child: OutlinedButton(onPressed: () => debugPrint('Button pressed'), child: const Text('Outlined')),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(_message),
+            const SizedBox(height: 16),
+            OutlinedButton(
+              onPressed: () => setState(() => _message = 'Edit selected'),
+              child: const Text('Edit'),
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              onPressed: () => setState(() => _message = 'Upload selected'),
+              icon: const Icon(Icons.upload_file),
+              label: const Text('Upload'),
+            ),
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: OutlinedButton)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 OutlinedButton ]
-
-📌 OutlinedButton-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - border সহ action button তৈরি করা।
-2. প্যারামিটার ম্যাপিং:
-   - event, callback, focus, gesture, action এবং accessibility parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: OutlinedButton)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 OutlinedButton ]
-
-📌 OutlinedButton-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - OutlinedButton কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onPressed`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - OutlinedButton-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+OutlinedButton ও OutlinedButton.icon দিয়ে border-সহ action দেখানো হয়েছে।
+Tap করলে parent state-এর message update হয়।
 
 ================================================================================
-🇧🇩 3. OUTLINEDBUTTON – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-
-OutlinedButton:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. onPressed: এই ফাইলে ব্যবহৃত named argument
-  // 6. Widget: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+1. MaterialApp teal ColorScheme provide করে।
+2. OutlinedButton সাধারণত transparent/low-emphasis surface ও border দেখায়।
+3. OutlinedButton.icon icon ও label একসঙ্গে দেখায়।
+4. onPressed tap callback।
+5. style দিয়ে border, foreground, padding ও shape customize করা যায়।
+6. onPressed null হলে button disabled হয়।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – OUTLINEDBUTTON
 ================================================================================
-
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+- OutlinedButton হলো Material Design outlined action button।
+- FilledButton-এর চেয়ে কম emphasis এবং TextButton-এর চেয়ে বেশি visual boundary দেয়।
+- Secondary action বা form-এর alternative action-এর জন্য ব্যবহার করা যায়।
+- এটি parent-controlled; callback নিজে business state store করে না।
+- ButtonStyle-এর side ও shape দিয়ে outline customize করা যায়।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE
 ================================================================================
+OutlinedButton({Key? key, required VoidCallback? onPressed,
+  VoidCallback? onLongPress, ValueChanged<bool>? onHover,
+  ValueChanged<bool>? onFocusChange, ButtonStyle? style,
+  FocusNode? focusNode, bool autofocus = false,
+  Clip clipBehavior = Clip.none, WidgetStatesController? statesController,
+  required Widget? child})
 
-📌 A. Basic use
-   - `OutlinedButton`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+- onPressed: VoidCallback?; tap callback।
+- onLongPress: VoidCallback?; long-press callback।
+- onHover/onFocusChange: hover/focus callbacks।
+- style: ButtonStyle?; visual configuration।
+- focusNode/autofocus: keyboard focus management।
+- clipBehavior: child clipping।
+- statesController: Widget state controller।
+- child: button content।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, onPressed` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
-
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
-
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
-
-📌 G. Important Related Widgets / APIs:
-   - OutlinedButton, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
-
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে OutlinedButton-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+OutlinedButton.icon({required Widget icon, required Widget label, ...})
+- icon: icon widget।
+- label: button content।
+- iconAlignment: icon ও label-এর relative position।
 
 ================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+- OutlinedButton.styleFrom(): common ButtonStyle তৈরি করে।
+- OutlinedButtonThemeData: app-wide outlined button theme।
+- ButtonStyle: state-aware style configuration।
+- BorderSide: outline color/width।
+- OutlinedBorder: button shape।
+- FilledButton/TextButton: alternative emphasis levels।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+- styleFrom(side: ...) দিয়ে border color ও width পরিবর্তন করুন।
+- shape দিয়ে StadiumBorder ও RoundedRectangleBorder তুলনা করুন।
+- Disabled state পরীক্ষা করুন।
+- OutlinedButton.icon দিয়ে icon alignment পরীক্ষা করুন।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+- OutlinedButton
+- OutlinedButtonThemeData
+- ButtonStyle
+- BorderSide
+- OutlinedBorder
+- WidgetStateProperty
+- FocusNode
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+1. একটি Cancel button তৈরি করুন।
+2. BorderSide দিয়ে 2px teal outline দিন।
+3. Icon-সহ outlined action তৈরি করুন।
+4. FilledButton ও OutlinedButton-এর emphasis তুলনা করুন।
 */
