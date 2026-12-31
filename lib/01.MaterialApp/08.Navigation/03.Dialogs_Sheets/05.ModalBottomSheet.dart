@@ -116,16 +116,28 @@ showModalBottomSheet<T>({
   bool useRootNavigator = false,
   bool isDismissible = true,
   bool enableDrag = true,
-  bool showDragHandle = false,
+  bool? showDragHandle,
+  double scrollControlDisabledMaxHeightRatio = _kDefaultScrollControlDisabledMaxHeightRatio,
   RouteSettings? routeSettings,
+  AnimationController? transitionAnimationController,
+  Offset? anchorPoint,
+  bool useSafeArea = false,
+  AnimationStyle? sheetAnimationStyle,
+  bool? requestFocus,
 }) → Future<T?>
 
 - builder: sheet content।
 - isScrollControlled: scroll/height control।
 - isDismissible: barrier tap dismiss allow।
 - enableDrag: swipe dismiss allow।
-- showDragHandle: drag handle দেখায়।
+- showDragHandle: drag handle দেখায়; null হলে theme/default behavior।
+- scrollControlDisabledMaxHeightRatio: isScrollControlled false হলে maximum height ratio।
 - useRootNavigator: root Navigator ব্যবহার।
+- useSafeArea: top/left/right safe area respect করবে কি না।
+- transitionAnimationController: custom animation controller; caller dispose করবে।
+- anchorPoint: display feature/sub-screen selection।
+- sheetAnimationStyle: sheet animation duration/curve configure করে।
+- requestFocus: sheet show হলে focus request করবে কি না।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
