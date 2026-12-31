@@ -11,6 +11,7 @@ class TextThemePracticeApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
+        colorSchemeSeed: Colors.teal,
         textTheme: const TextTheme(
           displaySmall: TextStyle(fontWeight: FontWeight.bold),
           headlineMedium: TextStyle(fontWeight: FontWeight.w600),
