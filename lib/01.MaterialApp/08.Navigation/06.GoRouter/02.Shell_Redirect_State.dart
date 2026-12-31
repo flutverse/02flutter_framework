@@ -1,179 +1,210 @@
-// File: 02.Shell_Redirect_State.dart
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
-void main() => runApp(const RootApp());
+final ValueNotifier<bool> _signedIn = ValueNotifier<bool>(false);
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
-  @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('02.Shell Redirect State Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
+final GoRouter _router = GoRouter(
+  initialLocation: '/home',
+  refreshListenable: _signedIn,
+  redirect: (context, state) {
+    final isLoggingIn = state.matchedLocation == '/login';
+    if (!_signedIn.value && !isLoggingIn) return '/login';
+    if (_signedIn.value && isLoggingIn) return '/home';
+    return null;
+  },
+  routes: [
+    GoRoute(
+      path: '/login',
+      builder: (context, state) => const LoginPage(),
+    ),
+    StatefulShellRoute.indexedStack(
+      builder: (context, state, navigationShell) => AppShell(
+        navigationShell: navigationShell,
       ),
-      body: Center(
-        child: DefaultTabController(
-          length: 2,
-          child: Column(
-            children: const [
-              TabBar(
-                tabs: [
-                  Tab(text: 'Home'),
-                  Tab(text: 'Settings'),
-                ],
-              ),
-              Expanded(
-                child: TabBarView(
-                  children: [
-                    Center(child: Text('Nested home')),
-                    Center(child: Text('Nested settings')),
-                  ],
-                ),
-              ),
-            ],
+      branches: [
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/home',
+              builder: (context, state) => const ShellHomePage(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/settings',
+              builder: (context, state) => const ShellSettingsPage(),
+            ),
+          ],
+        ),
+      ],
+    ),
+  ],
+);
+
+void main() => runApp(const ShellRedirectLessonApp());
+
+class ShellRedirectLessonApp extends StatelessWidget {
+  const ShellRedirectLessonApp({super.key});
+
+  @override
+  Widget build(BuildContext context) => MaterialApp.router(
+        debugShowCheckedModeBanner: false,
+        routerConfig: _router,
+      );
+}
+
+class LoginPage extends StatelessWidget {
+  const LoginPage({super.key});
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: const Text('Sign in')),
+        body: Center(
+          child: ElevatedButton(
+            onPressed: () {
+              _signedIn.value = true;
+              context.go('/home');
+            },
+            child: const Text('Sign in'),
           ),
         ),
-      ),
-    ),
-  );
+      );
+}
+
+class AppShell extends StatelessWidget {
+  const AppShell({super.key, required this.navigationShell});
+
+  final StatefulNavigationShell navigationShell;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        body: navigationShell,
+        bottomNavigationBar: NavigationBar(
+          selectedIndex: navigationShell.currentIndex,
+          onDestinationSelected: (index) => navigationShell.goBranch(index),
+          destinations: const [
+            NavigationDestination(
+              icon: Icon(Icons.home_outlined),
+              label: 'Home',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.settings_outlined),
+              label: 'Settings',
+            ),
+          ],
+        ),
+      );
+}
+
+class ShellHomePage extends StatelessWidget {
+  const ShellHomePage({super.key});
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: const Text('Shell Home')),
+        body: Center(
+          child: ElevatedButton(
+            onPressed: () {
+              _signedIn.value = false;
+              context.go('/login');
+            },
+            child: const Text('Sign out'),
+          ),
+        ),
+      );
+}
+
+class ShellSettingsPage extends StatelessWidget {
+  const ShellSettingsPage({super.key});
+
+  @override
+  Widget build(BuildContext context) => const Scaffold(
+        appBar: AppBar(title: Text('Shell Settings')),
+        body: Center(child: Text('This tab keeps its own navigation branch.')),
+      );
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Navigator)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Navigator ]
-
-📌 Navigator-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - nested navigation shell ও tab stack-এর ধারণা দেখানো।
-2. প্যারামিটার ম্যাপিং:
-   - route, navigator, dialog, overlay, settings এবং callback parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Shell Redirect State)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Shell Redirect State ]
-
-📌 Shell Redirect State-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Shell Redirect State কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `length`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `tabs`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `text`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - এটি state, controller বা layout configuration-এর সঙ্গে সম্পর্কিত হতে পারে।
-   - Controller ব্যবহার করলে lifecycle শেষে `dispose()` করতে হবে; callback-এ state পরিবর্তন হলে parent rebuild হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Shell Redirect State-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+StatefulShellRoute.indexedStack persistent tab shell তৈরি করে। ValueNotifier
+authentication state বদলালে redirect login ও home route control করে।
 
 ================================================================================
-🇧🇩 3. SHELL REDIRECT STATE – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-
-Shell Redirect State:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. length: এই ফাইলে ব্যবহৃত named argument
-  // 6. tabs: এই ফাইলে ব্যবহৃত named argument
-  // 7. text: এই ফাইলে ব্যবহৃত named argument
-  // 8. Widget: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+1. StatefulShellRoute.indexedStack tab branches-এর navigation state preserve করে।
+2. StatefulShellBranch প্রতিটি tab-এর independent route tree।
+3. StatefulNavigationShell currentIndex ও goBranch() দেয়।
+4. refreshListenable auth state change হলে router refresh করে।
+5. redirect signed-in state অনুযায়ী login/home route select করে।
+6. NavigationBar branch change করে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – SHELL_REDIRECT_STATE
+🇧🇩 3. LEARNING TOPIC – SHELL, REDIRECT & STATE
 ================================================================================
-
-Shell_Redirect_State:
-  // এই ফাইলে শনাক্ত companion/configuration type: Shell_Redirect_State
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+Shell route shared UI—যেমন bottom navigation—child routes-এর চারপাশে ধরে রাখে।
+StatefulShellRoute প্রতিটি branch-এর আলাদা Navigator/state রাখে। Redirect
+authentication বা permission state অনুযায়ী user-কে অন্য route-এ পাঠায়।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE
 ================================================================================
+StatefulShellRoute.indexedStack({
+  required List<StatefulShellBranch> branches,
+  required StatefulShellRouteBuilder builder,
+  ...
+})
 
-📌 A. Basic use
-   - `Shell Redirect State`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+StatefulShellBranch({required List<RouteBase> routes, ...})
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, length` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+GoRouter:
+- redirect: GoRouterRedirect?
+- refreshListenable: Listenable?
+- refreshListenable change হলে route redirect পুনরায় evaluate হয়।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+StatefulNavigationShell:
+- currentIndex → int
+- goBranch(int index, {bool initialLocation = false}) → void
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+- ShellRoute: single shell Navigator।
+- StatefulShellRoute: parallel branch Navigators।
+- StatefulShellBranch: branch route configuration।
+- GoRouterState: matched route state।
+- GoRouterRedirect: redirect callback type।
+- ValueNotifier: observable state holder।
 
-📌 G. Important Related Widgets / APIs:
-   - Shell Redirect State, Shell_Redirect_State, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+================================================================================
+🇧🇩 6. EXTRA LEARNING
+================================================================================
+- Login page-এ returnTo query parameter যোগ করো।
+- Role-based redirect implement করো।
+- StatefulShellRoute ও ShellRoute compare করো।
+- Tab-এর ভিতরে nested details route যোগ করো।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Shell Redirect State-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES
+================================================================================
+- GoRouter
+- StatefulShellRoute
+- StatefulShellBranch
+- StatefulNavigationShell
+- ShellRoute
+- GoRouterState
+- ValueNotifier
 
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+1. Login state false হলে protected route block করো।
+2. Sign in করলে home route open করো।
+3. দুইটি tab-এর navigation state preserve করো।
+4. Role-based redirect যোগ করো।
 ================================================================================
 */
