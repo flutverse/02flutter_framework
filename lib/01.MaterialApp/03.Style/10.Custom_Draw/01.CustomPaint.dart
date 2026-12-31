@@ -214,8 +214,8 @@ CustomPaint({
    - Pointer hit behavior customize করে।
    - null হলে default behavior painter-এর position অনুযায়ী নির্ধারিত হয়।
 
-4. semanticsBuilder(Size size) → SemanticsBuilderCallback?
-   - Optional semantics nodes তৈরি করে।
+4. semanticsBuilder → SemanticsBuilderCallback?
+   - Optional getter; custom drawing-এর জন্য semantics nodes তৈরির callback দেয়।
 
 5. shouldRebuildSemantics(covariant CustomPainter oldDelegate) → bool
    - Semantics configuration বদলেছে কি না জানায়।
