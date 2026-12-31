@@ -75,139 +75,125 @@ class _RouteOverlaysLessonPageState extends State<RouteOverlaysLessonPage> {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Overlay)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Overlay ]
-
-📌 Overlay-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - route overlay layer-এ floating content বসানো।
-2. প্যারামিটার ম্যাপিং:
-   - route, navigator, dialog, overlay, settings এবং callback parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Route Overlays)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Route Overlays ]
-
-📌 Route Overlays-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Route Overlays কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `builder`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onPressed`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `top`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `left`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Route Overlays-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+এই example OverlayEntry দিয়ে floating panel তৈরি করে। Button tap করলে entry
+OverlayState-এ insert হয়; close button tap করলে remove ও dispose হয়।
 
 ================================================================================
-🇧🇩 3. ROUTE OVERLAYS – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-
-Route Overlays:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. builder: এই ফাইলে ব্যবহৃত named argument
-  // 6. onPressed: এই ফাইলে ব্যবহৃত named argument
-  // 7. top: এই ফাইলে ব্যবহৃত named argument
-  // 8. left: এই ফাইলে ব্যবহৃত named argument
-  // 9. Widget: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+1. OverlayEntry.builder overlay-এর visual content তৈরি করে।
+2. Overlay.of(context) nearest OverlayState দেয়।
+3. OverlayState.insert(entry) entry overlay stack-এ যোগ করে।
+4. entry.remove() overlay থেকে entry সরায়।
+5. entry.dispose() entry আর ব্যবহার হবে না জানিয়ে resources release করে।
+6. State.dispose() app page destroy হলে remaining entry cleanup করে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 3. LEARNING TOPIC – ROUTES AND OVERLAYS
 ================================================================================
+Overlay হলো stack-based widget যা একটির উপর আরেকটি floating entry paint করে।
+Navigator route-গুলোও Navigator-এর Overlay-এ route entry হিসেবে উপস্থাপিত হয়।
+তবে manually inserted OverlayEntry নিজে Route নয়; এতে Navigator push/pop history
+বা route result automatically তৈরি হয় না।
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+OverlayEntry use case:
+- Tooltip বা anchored floating panel
+- Custom popup/dropdown
+- Temporary in-app notification
+- Floating controls
+
+Dialog, modal bottom sheet ও page navigation-এর জন্য সাধারণত Navigator route API
+ব্যবহার করো; শুধু floating UI-এর জন্য OverlayEntry উপযোগী।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE
 ================================================================================
+Overlay.of(
+  BuildContext context, {
+  bool rootOverlay = false,
+  Widget? debugRequiredFor,
+}) → OverlayState
+- Nearest OverlayState দেয়; rootOverlay true হলে root overlay খোঁজে।
+- Ancestor Overlay না থাকলে FlutterError throw করে।
 
-📌 A. Basic use
-   - `Route Overlays`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+Overlay.maybeOf(
+  BuildContext context, {
+  bool rootOverlay = false,
+}) → OverlayState?
+- Overlay না থাকলে null দেয়।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, builder` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+OverlayEntry({
+  required WidgetBuilder builder,
+  bool opaque = false,
+  bool maintainState = false,
+  bool canSizeOverlay = false,
+})
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+OverlayEntry properties:
+- builder → WidgetBuilder: entry content builder।
+- opaque → bool: entry সম্পূর্ণ opaque কি না; true হলে নিচের entry visibility optimization হয়।
+- maintainState → bool: নিচের entry ঢেকে গেলেও subtree mounted রাখে।
+- canSizeOverlay → bool: entry overlay-এর size নির্ধারণে অংশ নেবে কি না।
+- mounted → bool: entry বর্তমানে mounted কি না।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+OverlayEntry methods:
+1. remove() → void
+   - Overlay থেকে entry সরায়; একবারই call করতে হবে।
+2. dispose() → void
+   - Entry আর ব্যবহার হবে না জানায়; remove-এর পরে call করো।
+3. markNeedsBuild() → void
+   - Entry builder আবার run করার request দেয়।
 
-📌 G. Important Related Widgets / APIs:
-   - Route Overlays, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+OverlayState methods:
+1. insert(OverlayEntry entry, {OverlayEntry? below, OverlayEntry? above}) → void
+2. insertAll(Iterable<OverlayEntry> entries, {OverlayEntry? below, OverlayEntry? above}) → void
+3. rearrange(Iterable<OverlayEntry> newEntries, {OverlayEntry? below}) → void
+4. remove(OverlayEntry entry) → void
+5. setState(VoidCallback fn) → void
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Route Overlays-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+- Navigator: route stack পরিচালনা করে; route content Overlay-এ render হয়।
+- OverlayState: overlay entry insert/remove/rearrange করে।
+- OverlayPortal: একই inherited-widget environment-এ overlay child দেখাতে সাহায্য করে।
+- OverlayPortalController: OverlayPortal show/hide/toggle control করে।
+- OverlayEntry: manually managed floating overlay entry।
+- CompositedTransformTarget/CompositedTransformFollower: anchor ও overlay position sync করে।
+- ModalBarrier: modal interaction block করে।
 
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+- maintainState true/false করে নিচের entry lifecycle compare করো।
+- opaque true দিয়ে নিচের entry visibility behavior পরীক্ষা করো।
+- Overlay.of(context, rootOverlay: true) ব্যবহার করে root overlay-তে insert করো।
+- CompositedTransformFollower দিয়ে target widget-এর সঙ্গে popup align করো।
+- OverlayPortal ও OverlayEntry-এর inherited context behavior compare করো।
+- remove() ও dispose() lifecycle order ঠিক রাখো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+- Overlay
+- OverlayState
+- OverlayEntry
+- OverlayPortal
+- OverlayPortalController
+- Navigator
+- ModalBarrier
+- CompositedTransformTarget
+- CompositedTransformFollower
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+1. Button tap-এ OverlayEntry insert করো।
+2. Close button দিয়ে entry remove ও dispose করো।
+3. OverlayEntry-কে screen-এর top-right corner-এ position করো।
+4. maintainState true করে hidden entry state পরীক্ষা করো।
+5. একই UI DialogRoute ও OverlayEntry দিয়ে implement করে পার্থক্য লিখো।
 ================================================================================
 */
