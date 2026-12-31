@@ -1,11 +1,5 @@
 import 'package:flutter/material.dart';
 
-/*
-================================================================================
-🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
-================================================================================
-*/
-
 void main() => runApp(const OutlinedButtonThemePracticeApp());
 
 class OutlinedButtonThemePracticeApp extends StatelessWidget {
@@ -26,7 +20,7 @@ class OutlinedButtonThemePracticeApp extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
             ),
             padding: const EdgeInsets.symmetric(
-              horizontal: 24,
+              horizontal: 20,
               vertical: 12,
             ),
           ),
@@ -34,18 +28,22 @@ class OutlinedButtonThemePracticeApp extends StatelessWidget {
       ),
       home: Scaffold(
         appBar: AppBar(title: const Text('OutlinedButtonTheme Practice')),
-        body: Center(
+        body: const Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               OutlinedButton(
-                onPressed: () {},
-                child: const Text('Outlined action'),
+                onPressed: null,
+                child: Text('Disabled action'),
               ),
-              const SizedBox(height: 8),
               OutlinedButton(
-                onPressed: () {},
-                child: const Text('Second action'),
+                onPressed: _handleTap,
+                child: Text('Outlined action'),
+              ),
+              OutlinedButton.icon(
+                onPressed: _handleTap,
+                icon: Icon(Icons.edit),
+                label: Text('Edit'),
               ),
             ],
           ),
@@ -53,6 +51,8 @@ class OutlinedButtonThemePracticeApp extends StatelessWidget {
       ),
     );
   }
+
+  static void _handleTap() {}
 }
 
 /*
@@ -60,14 +60,13 @@ class OutlinedButtonThemePracticeApp extends StatelessWidget {
 🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-1. OutlinedButtonThemeData হলো OutlinedButton-এর shared ButtonStyle configuration।
-2. ThemeData.outlinedButtonTheme-এ app-wide style দেওয়া হয়েছে।
+1. ThemeData.outlinedButtonTheme-এ OutlinedButtonThemeData assign করা হয়েছে।
+2. OutlinedButtonThemeData.style হলো shared ButtonStyle।
 3. OutlinedButton.styleFrom() common ButtonStyle তৈরি করে।
-4. foregroundColor button label/icon color নির্ধারণ করে।
-5. side border color ও width নির্ধারণ করে।
-6. shape border geometry configure করে।
-7. padding button content-এর চারপাশের spacing নির্ধারণ করে।
-8. OutlinedButton-এর explicit style inherited theme style override করতে পারে।
+4. foregroundColor text/icon color নির্ধারণ করে।
+5. side BorderSide দিয়ে outline color ও width configure করা হয়।
+6. shape button-এর outline geometry নির্ধারণ করে।
+7. onPressed null হলে button disabled হয়।
 
 ================================================================================
 🇧🇩 3. LEARNING TOPIC – OUTLINEDBUTTONTHEMEDATA
@@ -80,23 +79,24 @@ class OutlinedButtonThemePracticeApp extends StatelessWidget {
 📌 Relationship:
    - OutlinedButtonThemeData: theme configuration object।
    - OutlinedButtonTheme: InheritedTheme widget।
-   - OutlinedButton: visible border-সহ Material action button।
-   - ButtonStyle: WidgetState অনুযায়ী visual properties resolve করে।
+   - OutlinedButton: outlined Material action button।
+   - ButtonStyle: widget states অনুযায়ী visual properties resolve করে।
 
 📌 Important:
    1. OutlinedButtonThemeData-এর প্রধান property style।
-   2. style null হলে OutlinedButton framework/ThemeData defaults ব্যবহার করে।
-   3. OutlinedButton.styleFrom() ButtonStyle helper।
-   4. side property border appearance configure করে।
-   5. shape property border/outline geometry configure করে।
-   6. ButtonStyle state-based colors, side ও shape resolve করতে পারে।
-   7. onPressed null হলে button disabled হয়।
+   2. style null হলে framework/ThemeData defaults ব্যবহৃত হয়।
+   3. OutlinedButton.styleFrom() সহজে ButtonStyle তৈরি করে।
+   4. side হলো state-based BorderSide property।
+   5. shape হলো state-based OutlinedBorder property।
+   6. overlayColor pressed/hovered/focused overlay configure করে।
+   7. Disabled/hovered/focused/pressed states-এর জন্য WidgetStateProperty ব্যবহার করা যায়।
+   8. Local OutlinedButton.style inherited theme override করতে পারে।
 
 📌 শেখার লক্ষ্য:
    - OutlinedButtonThemeData ও OutlinedButtonTheme-এর পার্থক্য বোঝা।
    - ThemeData.outlinedButtonTheme configure করা।
-   - side ও shape configure করা।
-   - State-based ButtonStyle বোঝা।
+   - side ও shape style করা।
+   - ButtonStyle state properties ব্যবহার করা।
 
 ================================================================================
 🇧🇩 4. MAIN API REFERENCE – OUTLINEDBUTTONTHEMEDATA
@@ -110,7 +110,7 @@ const OutlinedButtonThemeData({
 
 1. style → ButtonStyle?
    - Default null।
-   - Descendant OutlinedButton-এর default style।
+   - Descendant OutlinedButton-এর default visual style।
 
 📌 Methods:
 
@@ -122,7 +122,7 @@ const OutlinedButtonThemeData({
      OutlinedButtonThemeData? b,
      double t,
    ) → OutlinedButtonThemeData?
-   - দুইটি theme data-এর মধ্যে interpolation করে।
+   - দুই theme data-এর মধ্যে interpolation করে।
 
 ================================================================================
 🇧🇩 4.1 OUTLINEDBUTTONTHEME – INHERITED WIDGET API
@@ -138,11 +138,11 @@ const OutlinedButtonTheme({
 
 1. data → OutlinedButtonThemeData
    - Required।
-   - Descendant OutlinedButton-এর theme configuration।
+   - Descendant OutlinedButton-এর style configuration।
 
 2. child → Widget
    - Required।
-   - Theme inherit করা subtree।
+   - যে subtree theme inherit করবে।
 
 📌 Static method:
 
@@ -167,6 +167,14 @@ OutlinedButton({
   WidgetStatesController? statesController,
 })
 
+📌 OutlinedButton.icon({
+  Key? key,
+  required Widget icon,
+  required Widget label,
+  required VoidCallback? onPressed,
+  ...
+})
+
 1. child → Widget?
    - Button content।
 
@@ -182,17 +190,14 @@ OutlinedButton({
 5. style → ButtonStyle?
    - Local style; theme style override করে।
 
-6. focusNode → FocusNode?
-   - Keyboard focus node।
+6. focusNode/autofocus
+   - Keyboard focus configuration।
 
-7. autofocus → bool
-   - Default false।
-
-8. clipBehavior → Clip
+7. clipBehavior → Clip
    - Default Clip.none।
 
-9. statesController → WidgetStatesController?
-   - Interactive states observe/control করার controller।
+8. statesController → WidgetStatesController?
+   - Button state externally observe/control করার controller।
 
 ================================================================================
 🇧🇩 4.3 OUTLINEDBUTTON.STYLEFROM – COMMON PARAMETERS
@@ -203,7 +208,10 @@ OutlinedButton.styleFrom({
   Color? backgroundColor,
   Color? disabledForegroundColor,
   Color? disabledBackgroundColor,
+  Color? shadowColor,
+  Color? surfaceTintColor,
   Color? overlayColor,
+  double? elevation,
   TextStyle? textStyle,
   EdgeInsetsGeometry? padding,
   Size? minimumSize,
@@ -221,8 +229,7 @@ OutlinedButton.styleFrom({
   InteractiveInkFeatureFactory? splashFactory,
 })
 
-📌 side: BorderSide? outline-এর color/width/style configure করে।
-📌 shape: OutlinedBorder button geometry configure করে।
+📌 styleFrom() একটি helper; ButtonStyle object ফেরত দেয়।
 
 ================================================================================
 🇧🇩 4.4 BUTTONSTYLE – IMPORTANT PROPERTIES
@@ -231,30 +238,33 @@ OutlinedButton.styleFrom({
 1. foregroundColor → WidgetStateProperty<Color?>?
 2. backgroundColor → WidgetStateProperty<Color?>?
 3. overlayColor → WidgetStateProperty<Color?>?
-4. textStyle → WidgetStateProperty<TextStyle?>?
-5. padding → WidgetStateProperty<EdgeInsetsGeometry?>?
-6. minimumSize → WidgetStateProperty<Size?>?
-7. fixedSize → WidgetStateProperty<Size?>?
-8. maximumSize → WidgetStateProperty<Size?>?
-9. side → WidgetStateProperty<BorderSide?>?
-10. shape → WidgetStateProperty<OutlinedBorder?>?
-11. mouseCursor → WidgetStateProperty<MouseCursor?>?
-12. visualDensity → VisualDensity?
-13. tapTargetSize → MaterialTapTargetSize?
-14. animationDuration → Duration?
-15. enableFeedback → bool?
-16. alignment → AlignmentGeometry?
-17. splashFactory → InteractiveInkFeatureFactory?
+4. shadowColor → WidgetStateProperty<Color?>?
+5. surfaceTintColor → WidgetStateProperty<Color?>?
+6. elevation → WidgetStateProperty<double?>?
+7. textStyle → WidgetStateProperty<TextStyle?>?
+8. padding → WidgetStateProperty<EdgeInsetsGeometry?>?
+9. minimumSize → WidgetStateProperty<Size?>?
+10. fixedSize → WidgetStateProperty<Size?>?
+11. maximumSize → WidgetStateProperty<Size?>?
+12. side → WidgetStateProperty<BorderSide?>?
+13. shape → WidgetStateProperty<OutlinedBorder?>?
+14. mouseCursor → WidgetStateProperty<MouseCursor?>?
+15. visualDensity → VisualDensity?
+16. tapTargetSize → MaterialTapTargetSize?
+17. animationDuration → Duration?
+18. enableFeedback → bool?
+19. alignment → AlignmentGeometry?
+20. splashFactory → InteractiveInkFeatureFactory?
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
 ================================================================================
 
 1. OutlinedButton
-   - Border/outline-সহ Material action button।
+   - Border/outline emphasis action button।
 
 2. OutlinedButtonTheme
-   - Theme data descendant OutlinedButton-এ provide করে।
+   - Theme data descendant buttons-এ provide করে।
 
 3. OutlinedButtonThemeData
    - ButtonStyle theme configuration।
@@ -266,25 +276,25 @@ OutlinedButton.styleFrom({
    - Material button family base implementation।
 
 6. WidgetStateProperty
-   - Widget states অনুযায়ী style resolve করে।
+   - Widget states অনুযায়ী style value resolve করে।
 
 7. WidgetStatesController
-   - Button states observe/control করে।
+   - Button state externally manage/observe করে।
 
 8. BorderSide
-   - Outline color/width/style।
+   - Button outline color/width।
 
 9. OutlinedBorder
    - Button shape।
 
-10. FocusNode
-    - Keyboard focus management।
+10. MaterialTapTargetSize
+    - Minimum interaction target sizing behavior।
 
 ================================================================================
 🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
 
-📌 A. Global outline style
+📌 A. Global theme
 
 ThemeData(
   outlinedButtonTheme: OutlinedButtonThemeData(
@@ -295,7 +305,7 @@ ThemeData(
   ),
 );
 
-📌 B. Stadium shape
+📌 B. Pill-shaped button
 
 OutlinedButton(
   style: OutlinedButton.styleFrom(
@@ -305,7 +315,7 @@ OutlinedButton(
   child: const Text('Pill button'),
 );
 
-📌 C. State-based side
+📌 C. State-based outline
 
 ButtonStyle(
   side: WidgetStateProperty.resolveWith((states) {
@@ -323,15 +333,13 @@ ButtonStyle(
 
 OutlinedButtonTheme(
   data: OutlinedButtonThemeData(
-    style: OutlinedButton.styleFrom(
-      side: const BorderSide(color: Colors.teal),
-    ),
+    style: OutlinedButton.styleFrom(side: const BorderSide(color: Colors.teal)),
   ),
-  child: const MyOutlinedButtonGroup(),
+  child: const MyButtonGroup(),
 );
 
 📌 E. Disabled state
-   - onPressed: null দিয়ে disabled border/foreground style observe করো।
+   - onPressed: null দিয়ে disabled outline style observe করো।
 
 ================================================================================
 🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
@@ -347,22 +355,22 @@ OutlinedButtonTheme(
 - WidgetStatesController
 - BorderSide
 - OutlinedBorder
-- FocusNode
+- MaterialTapTargetSize
 
 ================================================================================
 🇧🇩 8. PRACTICE TASKS
 ================================================================================
 
-1. Run the example and inspect outlined buttons.
-2. Change border color and width.
-3. Change shape to StadiumBorder.
-4. Change padding and minimumSize.
-5. Configure hover/pressed/disabled side.
-6. Create a local OutlinedButtonTheme.
-7. Override style on one button.
-8. Test keyboard focus and hover.
-9. Compare OutlinedButton with TextButton and ElevatedButton.
-10. Build a reusable outlined action button theme.
+1. Run the example and inspect themed buttons.
+2. Change foregroundColor.
+3. Change BorderSide color and width.
+4. Change shape to StadiumBorder.
+5. Create disabled button styling.
+6. Use WidgetStateProperty for pressed/disabled outline.
+7. Create a local OutlinedButtonTheme.
+8. Override theme style on one button.
+9. Add icon using OutlinedButton.icon().
+10. Compare OutlinedButton with TextButton and ElevatedButton.
 
 ================================================================================
 */
