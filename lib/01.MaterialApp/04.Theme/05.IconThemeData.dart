@@ -259,7 +259,7 @@ IconTheme.merge(
 📌 C. Copy current icon theme
 
 final updated = IconTheme.of(context).copyWith(
-  color: Colors.deepPurple,
+  color: Colors.teal,
   size: 40,
 );
 
