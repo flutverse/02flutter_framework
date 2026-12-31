@@ -1,223 +1,313 @@
-// File: 04.BorderRadiusDir.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const BorderRadiusDirectionalPracticeApp());
+
+class BorderRadiusDirectionalPracticeApp extends StatelessWidget {
+  const BorderRadiusDirectionalPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('04.BorderRadiusDir Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Container(
-          width: 240,
-          height: 140,
-          decoration: BoxDecoration(
-            color: Colors.deepPurple.shade50,
-            border: Border.all(color: Colors.deepPurple, width: 3),
-            borderRadius: BorderRadius.circular(24),
+  Widget build(BuildContext context) {
+    const radius = BorderRadiusDirectional.only(
+      topStart: Radius.circular(32),
+      topEnd: Radius.circular(8),
+      bottomStart: Radius.circular(8),
+      bottomEnd: Radius.circular(32),
+    );
+
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('BorderRadiusDirectional Practice')),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: Container(
+                    width: 260,
+                    height: 100,
+                    decoration: BoxDecoration(
+                      color: Colors.teal.shade100,
+                      border: Border.all(color: Colors.teal, width: 2),
+                      borderRadius: radius,
+                    ),
+                    alignment: Alignment.center,
+                    child: const Text('Left-to-right'),
+                  ),
+                ),
+                const SizedBox(height: 24),
+                Directionality(
+                  textDirection: TextDirection.rtl,
+                  child: Container(
+                    width: 260,
+                    height: 100,
+                    decoration: BoxDecoration(
+                      color: Colors.deepPurple.shade100,
+                      border: Border.all(color: Colors.deepPurple, width: 2),
+                      borderRadius: radius,
+                    ),
+                    alignment: Alignment.center,
+                    child: const Text('Right-to-left'),
+                  ),
+                ),
+              ],
+            ),
           ),
-          child: const Center(child: Text("Border")),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 Section 2: লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget Focused Explanation)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Container ]
-
-📌 BorderRadiusDir-এর মূল কাজ ও ভূমিকা (Purpose of BorderRadiusDir):
-1. উদ্দেশ্য (Purpose):
-   - বক্সের কোণালে নির্দিষ্ট ডাড়ি নিয়ন্ত্রণ করা (Top-left, Top-right, Bottom-left, Bottom-right)।
-   - BorderRadius.vertical, BorderRadius.horizontal, BorderRadius.only-এ ব্যবহার করা হয়।
-
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - topLeft: বाएं (বাম উপরে) রেডিয়াস (double)।
-   - topRight: ডান (ডানে উপরে) রেডিয়াস (double)।
-   - bottomLeft: বाएं (বাম নিচে) রেডিয়াস (double)।
-   - bottomRight: ডান (ডানে নিচে) রেডিয়াস (double)।
-================================================================================
-*/
-
-/*
-================================================================================
-Section 3: BorderRadiusDir – ALL PROPERTIES WITH DEFAULT VALUES
-================================================================================
-- topLeft: double = 0.0  (values: any positive double)
-- topRight: double = 0.0  (values: any positive double)
-- bottomLeft: double = 0.0  (values: any positive double)
-- bottomRight: double = 0.0  (values: any positive double)
-- const.zero: BorderRadius = BorderRadius.zero  (values: all corners 0)
-- const.all: BorderRadius = BorderRadius.all(16.0)  (values: all corners same radius)
-================================================================================
-*/
-
-/*
-================================================================================
-Section 4: BorderSide – ALL MAIN PROPERTIES WITH DEFAULT VALUES
-================================================================================
-- color: Color? = null  (values: any Color or null)
-- width: double? = null  (values: any double or null)
-- style: BorderStyle? = null  (values: BorderStyle.solid, .dashed, .dotted, .double, .inset, .outset, .ridge, .groove, .doubleDashed)
-================================================================================
-*/
-
-/*
-================================================================================
-Section 5: EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-🔗 Related Widgets: BorderRadius, BorderRadiusDir, Border, Container, BoxDecoration, CircleBorder, StadiumBorder
-📝 Practice Tasks:
-1. BorderRadius.vertical(top: 10.0, bottom: 20.0) ব্যবহার করুন।
-2. BorderRadius.horizontal(left: 15.0, right: 25.0) ব্যবহার করুন।
-3. BorderRadius.only(topLeft: 15.0, topRight: 20.0) ব্যবহার করুন।
-💡 Snippet:
-```dart
-BorderRadius.vertical(top: 20.0, bottom: 15.0)
-BorderRadius.only(topLeft: 15.0, bottomRight: 20.0)
-```
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: BorderRadiusDir)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 BorderRadiusDir ]
-
-📌 BorderRadiusDir-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - BorderRadiusDir কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `decoration`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `border`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `borderRadius`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `topLeft`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `topRight`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - BorderRadiusDir-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. BorderRadiusDirectional start/end corner অনুযায়ী radius configure করে।
+2. topStart ও bottomStart reading direction-এর leading side নির্ধারণ করে।
+3. topEnd ও bottomEnd reading direction-এর trailing side নির্ধারণ করে।
+4. Directionality(TextDirection.ltr) হলে start বামে এবং end ডানে।
+5. Directionality(TextDirection.rtl) হলে start ডানে এবং end বামে।
+6. BoxDecoration.borderRadius BorderRadiusGeometry গ্রহণ করে, তাই directional
+   radius সরাসরি ব্যবহার করা যায়।
 
 ================================================================================
-🇧🇩 3. BORDERRADIUSDIR – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – BORDERRADIUSDIRECTIONAL
 ================================================================================
 
-BorderRadiusDir:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. width: এই ফাইলে ব্যবহৃত named argument
-  // 6. height: এই ফাইলে ব্যবহৃত named argument
-  // 7. decoration: এই ফাইলে ব্যবহৃত named argument
-  // 8. color: এই ফাইলে ব্যবহৃত named argument
-  // 9. border: এই ফাইলে ব্যবহৃত named argument
-  // 10. borderRadius: এই ফাইলে ব্যবহৃত named argument
-  // 11. topLeft: এই ফাইলে ব্যবহৃত named argument
-  // 12. topRight: এই ফাইলে ব্যবহৃত named argument
-  // 13. bottomLeft: এই ফাইলে ব্যবহৃত named argument
-  // 14. bottomRight: এই ফাইলে ব্যবহৃত named argument
+📌 BorderRadiusDirectional কী?
+   - Rectangle-এর চার corner-এর radius reading direction অনুযায়ী নির্ধারণ করে।
+   - এটি BorderRadiusGeometry-এর concrete implementation।
+   - Start/end naming-এর কারণে LTR ও RTL layout-এ corner automatically flip হয়।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 BorderRadius-এর সঙ্গে পার্থক্য:
+   - BorderRadius: topLeft/topRight/bottomLeft/bottomRight physical corners।
+   - BorderRadiusDirectional: topStart/topEnd/bottomStart/bottomEnd logical corners।
+   - Direction-aware UI-তে BorderRadiusDirectional ব্যবহার করো।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – BOXDECORATION
-================================================================================
+📌 গুরুত্বপূর্ণ নিয়ম:
+   1. Corner values-এর type Radius, double নয়।
+   2. Directional radius resolve করতে TextDirection প্রয়োজন।
+   3. MaterialApp/WidgetsApp সাধারণত Directionality ancestor সরবরাহ করে।
+   4. Explicitly resolve করলে TextDirection.ltr বা TextDirection.rtl দিতে হবে।
+   5. BoxDecoration child-কে automatically clip করে না।
 
-BoxDecoration:
-  // এই ফাইলে শনাক্ত companion/configuration type: BoxDecoration
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - Start/end corner বোঝা।
+   - LTR ও RTL-এ corner flipping observe করা।
+   - BorderRadiusGeometry.resolve() ব্যবহার করা।
+   - Direction-aware design তৈরি করা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – BORDERRADIUSDIRECTIONAL
 ================================================================================
 
-📌 A. Basic use
-   - `BorderRadiusDir`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 A. BorderRadiusDirectional.all()
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, width` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+const BorderRadiusDirectional.all(Radius radius)
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+   - চারটি logical corner-এ একই Radius প্রয়োগ করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+📌 B. BorderRadiusDirectional.circular()
 
-📌 G. Important Related Widgets / APIs:
-   - BorderRadiusDir, BoxDecoration, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+BorderRadiusDirectional.circular(double radius)
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে BorderRadiusDir-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+   - চারটি logical corner-এ একই circular radius প্রয়োগ করে।
+
+📌 C. BorderRadiusDirectional.only()
+
+const BorderRadiusDirectional.only({
+  Radius topStart = Radius.zero,
+  Radius topEnd = Radius.zero,
+  Radius bottomStart = Radius.zero,
+  Radius bottomEnd = Radius.zero,
+})
+
+   - চারটি logical corner আলাদাভাবে configure করে।
+
+📌 D. BorderRadiusDirectional.horizontal()
+
+const BorderRadiusDirectional.horizontal({
+  Radius start = Radius.zero,
+  Radius end = Radius.zero,
+})
+
+   - start radius topStart ও bottomStart-এ প্রয়োগ করে।
+   - end radius topEnd ও bottomEnd-এ প্রয়োগ করে।
+
+📌 E. BorderRadiusDirectional.vertical()
+
+const BorderRadiusDirectional.vertical({
+  Radius top = Radius.zero,
+  Radius bottom = Radius.zero,
+})
+
+   - top radius topStart ও topEnd-এ প্রয়োগ করে।
+   - bottom radius bottomStart ও bottomEnd-এ প্রয়োগ করে।
+
+================================================================================
+🇧🇩 4.1 BORDERRADIUSDIRECTIONAL – PROPERTIES
+================================================================================
+
+1. topStart → Radius
+   - Top leading corner radius।
+
+2. topEnd → Radius
+   - Top trailing corner radius।
+
+3. bottomStart → Radius
+   - Bottom leading corner radius।
+
+4. bottomEnd → Radius
+   - Bottom trailing corner radius।
+
+5. BorderRadiusDirectional.zero
+   - সব logical corner-এর radius zero।
+
+================================================================================
+🇧🇩 4.2 BORDERRADIUSDIRECTIONAL – METHODS AND OPERATORS
+================================================================================
+
+1. resolve(TextDirection? direction) → BorderRadius
+   - Logical start/end corner-কে physical left/right corner-এ convert করে।
+   - Direction অবশ্যই সরবরাহ করতে হবে।
+
+2. add(BorderRadiusGeometry other) → BorderRadiusGeometry
+   - অন্য radius geometry-এর সঙ্গে যোগ করে।
+
+3. subtract(BorderRadiusGeometry other) → BorderRadiusGeometry
+   - অন্য radius geometry বিয়োগ করে।
+
+4. BorderRadiusDirectional.lerp(
+     BorderRadiusDirectional? a,
+     BorderRadiusDirectional? b,
+     double t,
+   ) → BorderRadiusDirectional?
+   - দুইটি directional radius-এর মধ্যে interpolation করে।
+
+5. operator *(double other) → BorderRadiusDirectional
+   - সব corner radius scale করে।
+
+6. operator +(BorderRadiusDirectional other) → BorderRadiusDirectional
+   - দুইটি directional radius যোগ করে।
+
+7. operator -(BorderRadiusDirectional other) → BorderRadiusDirectional
+   - দুইটি directional radius বিয়োগ করে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. BorderRadius
+   - Physical left/right corner radius configure করে।
+
+2. BorderRadiusGeometry
+   - BorderRadius ও BorderRadiusDirectional-এর abstract base class।
+
+3. Radius
+   - Circular/elliptical corner radius describe করে।
+
+4. TextDirection
+   - TextDirection.ltr ও TextDirection.rtl নির্ধারণ করে।
+
+5. Directionality
+   - Widget subtree-তে TextDirection সরবরাহ করে।
+
+6. BoxDecoration
+   - borderRadius property-তে BorderRadiusGeometry গ্রহণ করে।
+
+7. ClipRRect
+   - Child-কে rounded rectangle shape-এ clip করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Same radius for every logical corner
+
+const BorderRadiusDirectional.all(
+  Radius.circular(16),
+);
+
+📌 B. Start/end corners
+
+const BorderRadiusDirectional.only(
+  topStart: Radius.circular(24),
+  bottomEnd: Radius.circular(24),
+);
+
+📌 C. Horizontal directional radius
+
+const BorderRadiusDirectional.horizontal(
+  start: Radius.circular(20),
+  end: Radius.circular(4),
+);
+
+📌 D. Vertical radius
+
+const BorderRadiusDirectional.vertical(
+  top: Radius.circular(20),
+  bottom: Radius.circular(4),
+);
+
+📌 E. Resolve LTR
+
+final BorderRadius ltr = const BorderRadiusDirectional.only(
+  topStart: Radius.circular(20),
+).resolve(TextDirection.ltr);
+
+📌 F. Resolve RTL
+
+final BorderRadius rtl = const BorderRadiusDirectional.only(
+  topStart: Radius.circular(20),
+).resolve(TextDirection.rtl);
+
+📌 G. Animate directional radius
+
+final radius = BorderRadiusDirectional.lerp(
+  BorderRadiusDirectional.zero,
+  const BorderRadiusDirectional.all(Radius.circular(24)),
+  0.5,
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- BorderRadiusDirectional
+- BorderRadiusGeometry
+- BorderRadius
+- Radius
+- TextDirection
+- Directionality
+- BoxDecoration
+- ClipRRect
+- Container
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a radius with topStart and bottomEnd only.
+2. Run the example in LTR and RTL directions.
+3. Compare BorderRadius.only() and BorderRadiusDirectional.only().
+4. Use horizontal() and vertical() constructors.
+5. Resolve the same radius with TextDirection.ltr and rtl.
+6. Compare the resolved BorderRadius values.
+7. Use BorderRadiusDirectional.lerp() for animation.
+8. Apply directional radius to a chat bubble.
+9. Apply directional radius to a card with leading/trailing corners.
+10. Test the layout with a Directionality ancestor.
 
 ================================================================================
 */
