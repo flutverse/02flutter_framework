@@ -88,10 +88,10 @@ action থেকে trigger করা যায়।
 ================================================================================
 🇧🇩 4. MAIN API REFERENCE
 ================================================================================
-Intent({bool isAction = false})
+Intent()
 
-- isAction: Intent action-ভিত্তিক কি না নির্দেশ করে।
-- Custom Intent class Intent extend করে।
+- Intent একটি abstract const base class।
+- Custom Intent class Intent extend করে এবং প্রয়োজনীয় command data নিজে define করে।
 - Intent class নিজে immutable command data রাখার জন্য ব্যবহার করা যায়।
 
 Action<T extends Intent>:
