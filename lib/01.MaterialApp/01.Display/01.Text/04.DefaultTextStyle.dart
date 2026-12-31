@@ -32,8 +32,8 @@ class DefaultTextStylePracticeApp extends StatelessWidget {
                 const Text('First Text'),
                 const Text('Second Text'),
                 const Text(
-                  'Custom Text',
-                  style: TextStyle(color: Colors.teal),
+                  'Custom Dark Teal Text',
+                  style: TextStyle(color: Colors.teal.shade900),
                 ),
               ],
             ),
@@ -55,7 +55,7 @@ class DefaultTextStylePracticeApp extends StatelessWidget {
 4. DefaultTextStyle-এর child হিসেবে Column দেওয়া হয়েছে।
 5. Column-এর প্রথম ও দ্বিতীয় Text নিজস্ব style না দেওয়ায় inherited style গ্রহণ
    করছে।
-6. তৃতীয় Text নিজস্ব color নির্ধারণ করেছে। Text-এর নিজস্ব style inherited
+6. তৃতীয় Text নিজস্ব গাঢ় teal color নির্ধারণ করেছে। Text-এর নিজস্ব style inherited
    DefaultTextStyle-এর সংশ্লিষ্ট style value-কে override করে।
 
 ================================================================================
