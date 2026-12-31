@@ -34,35 +34,29 @@ class RasterizationPage extends StatefulWidget {
 class _RasterizationPageState extends State<RasterizationPage> {
   final GlobalKey _boundaryKey = GlobalKey();
   Uint8List? _pngBytes;
-  String? _error;
 
-  Future<void> _capture() async {
-    final boundaryContext = _boundaryKey.currentContext;
-    if (boundaryContext == null) return;
+  Future<void> _captureBoundary() async {
+    final renderObject = _boundaryKey.currentContext?.findRenderObject();
 
-    final renderObject = boundaryContext.findRenderObject();
     if (renderObject is! RenderRepaintBoundary) return;
 
+    final image = await renderObject.toImage(pixelRatio: 2);
+
     try {
-      final image = await renderObject.toImage(pixelRatio: 2.0);
+      final byteData = await image.toByteData(
+        format: ui.ImageByteFormat.png,
+      );
 
-      try {
-        final byteData = await image.toByteData(
-          format: ui.ImageByteFormat.png,
+      if (!mounted || byteData == null) return;
+
+      setState(() {
+        _pngBytes = byteData.buffer.asUint8List(
+          byteData.offsetInBytes,
+          byteData.lengthInBytes,
         );
-
-        if (!mounted || byteData == null) return;
-
-        setState(() {
-          _pngBytes = byteData.buffer.asUint8List();
-          _error = null;
-        });
-      } finally {
-        image.dispose();
-      }
-    } catch (error) {
-      if (!mounted) return;
-      setState(() => _error = error.toString());
+      });
+    } finally {
+      image.dispose();
     }
   }
 
@@ -70,56 +64,42 @@ class _RasterizationPageState extends State<RasterizationPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Rasterization Practice')),
-      body: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              RepaintBoundary(
-                key: _boundaryKey,
-                child: Container(
-                  width: 240,
-                  height: 140,
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [Colors.deepPurple, Colors.teal],
-                    ),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  alignment: Alignment.center,
-                  child: const Text(
-                    'Capture this widget',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
+      body: ListView(
+        padding: const EdgeInsets.all(20),
+        children: [
+          RepaintBoundary(
+            key: _boundaryKey,
+            child: Container(
+              height: 160,
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  colors: [Colors.deepPurple, Colors.teal],
+                ),
+                borderRadius: BorderRadius.circular(16),
+              ),
+              alignment: Alignment.center,
+              child: const Text(
+                'Capture this widget',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
                 ),
               ),
-              const SizedBox(height: 20),
-              FilledButton(
-                onPressed: _capture,
-                child: const Text('Capture as PNG'),
-              ),
-              if (_error != null) ...[
-                const SizedBox(height: 12),
-                Text(_error!),
-              ],
-              if (_pngBytes != null) ...[
-                const SizedBox(height: 20),
-                const Text('Captured raster image:'),
-                const SizedBox(height: 8),
-                Image.memory(
-                  _pngBytes!,
-                  width: 240,
-                  fit: BoxFit.contain,
-                ),
-              ],
-            ],
+            ),
           ),
-        ),
+          const SizedBox(height: 16),
+          FilledButton(
+            onPressed: _captureBoundary,
+            child: const Text('Capture as PNG'),
+          ),
+          if (_pngBytes != null) ...[
+            const SizedBox(height: 20),
+            const Text('Captured raster image:'),
+            const SizedBox(height: 8),
+            Image.memory(_pngBytes!),
+          ],
+        ],
       ),
     );
   }
@@ -130,50 +110,47 @@ class _RasterizationPageState extends State<RasterizationPage> {
 🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-1. GlobalKey RepaintBoundary-এর Element access করার handle।
-2. findRenderObject() থেকে RenderRepaintBoundary পাওয়া হয়েছে।
-3. toImage(pixelRatio: 2.0) subtree-এর current painted output rasterize করে ui.Image দেয়।
-4. toByteData(format: ImageByteFormat.png) image-কে PNG bytes-এ convert করে।
-5. Uint8List bytes Image.memory() দিয়ে display করা হয়েছে।
-6. ui.Image native resource; কাজ শেষে dispose() করা হয়েছে।
-7. pixelRatio 2.0 হলে output pixel dimensions logical size-এর দ্বিগুণ হয়।
+1. GlobalKey RepaintBoundary-এর Element/BuildContext identify করে।
+2. findRenderObject() থেকে RenderRepaintBoundary পাওয়া হয়।
+3. toImage(pixelRatio: 2) current painted boundary raster image হিসেবে capture করে।
+4. ui.Image.toByteData(format: ImageByteFormat.png) PNG bytes তৈরি করে।
+5. ByteData থেকে Uint8List তৈরি করে Image.memory() preview দেখায়।
+6. ui.Image.dispose() native image resource release করে।
+7. Captured Uint8List state-এ রাখা হয়; এটি ui.Image resource নয়।
 
 ================================================================================
 🇧🇩 3. LEARNING TOPIC – RASTERIZATION
 ================================================================================
 
 📌 Rasterization কী?
-   - Vector-like drawing commands, pictures ও composited layers-কে pixel image/framebuffer-এ
-     convert করার process।
-   - Flutter engine-এর raster thread frame rasterization করে।
-   - RepaintBoundary.toImage() দিয়ে নির্দিষ্ট subtree-এর raster snapshot নেওয়া যায়।
+   - Vector-like drawing operations ও composited scene pixels-এ convert হওয়ার process।
+   - Flutter engine scene render করে raster image/frame তৈরি করে।
+   - RepaintBoundary.toImage() নির্দিষ্ট subtree-এর painted output offscreen image-এ capture করে।
 
-📌 Rendering pipeline:
-   1. Build: Widget configuration তৈরি/আপডেট।
-   2. Layout: RenderObject size/position নির্ধারণ।
-   3. Paint: Drawing commands ও layers record।
-   4. Compositing: Layer tree scene-এ combine।
-   5. Rasterization: Scene pixel output-এ render।
-   6. Presentation: Frame display system-এ submit।
-
-📌 Raster snapshot:
-   - RenderRepaintBoundary.toImage() current painted subtree capture করে।
-   - ui.Image হলো raster pixel resource।
-   - ImageByteFormat.png দিয়ে encoded PNG bytes পাওয়া যায়।
+📌 Capture workflow:
+   1. RepaintBoundary child wrap করে।
+   2. GlobalKey দিয়ে boundary context identify করে।
+   3. RenderRepaintBoundary পাওয়া হয়।
+   4. toImage(pixelRatio) call করা হয়।
+   5. ui.Image পাওয়া যায়।
+   6. toByteData() দিয়ে PNG/raw bytes পাওয়া যায়।
+   7. ui.Image.dispose() দিয়ে native resource release করা হয়।
 
 📌 Important:
-   1. toImage() call করার আগে boundary paint complete হতে হবে।
-   2. Debug mode-এ debugNeedsPaint true থাকলে toImage() call করা যাবে না।
-   3. pixelRatio output resolution নির্ধারণ করে।
-   4. Higher pixelRatio memory/time বেশি ব্যবহার করে।
-   5. ui.Image dispose() করতে হবে।
-   6. Rasterization ও raster cache এক জিনিস নয়।
+   1. Boundary-এর paint সম্পন্ন হওয়ার পর capture করো।
+   2. pixelRatio 1.0-এর বেশি হলে output pixel dimensions বাড়ে।
+   3. বেশি pixelRatio memory ও processing cost বাড়ায়।
+   4. toImage() asynchronous; UI thread block করে না।
+   5. toImageSync() synchronous; UI thread-এ expensive হতে পারে।
+   6. Capture করা ui.Image dispose করতে হবে।
+   7. RepaintBoundary rebuild/layout বন্ধ করে না।
+   8. Capture output current painted state-এর snapshot।
 
 📌 শেখার লক্ষ্য:
-   - Rasterization pipeline বোঝা।
-   - RepaintBoundary.toImage() ব্যবহার করা।
-   - ui.Image থেকে PNG bytes তৈরি করা।
-   - Pixel ratio ও resource lifecycle বোঝা।
+   - RenderRepaintBoundary পাওয়া।
+   - toImage() ব্যবহার করা।
+   - PNG bytes তৈরি করা।
+   - Image resource lifecycle manage করা।
 
 ================================================================================
 🇧🇩 4. MAIN API REFERENCE – RENDERREPAINTBOUNDARY
@@ -183,12 +160,13 @@ class _RasterizationPageState extends State<RasterizationPage> {
    - RepaintBoundary-এর RenderObject implementation।
    - RenderProxyBox-এর subclass।
    - isRepaintBoundary true।
+   - RepaintBoundary-এর layer framework manage করে।
 
 1. toImage({
      double pixelRatio = 1.0,
    }) → Future<ui.Image>
-   - Current painted subtree raster image হিসেবে capture করে।
-   - pixelRatio logical size-এর তুলনায় output pixel resolution নির্ধারণ করে।
+   - Boundary-এর current painted output capture করে।
+   - pixelRatio output resolution নির্ধারণ করে।
 
 2. toImageSync({
      double pixelRatio = 1.0,
@@ -196,119 +174,124 @@ class _RasterizationPageState extends State<RasterizationPage> {
    - Synchronous snapshot capture।
    - UI thread-এ expensive হতে পারে।
 
-3. debugNeedsPaint → bool
-   - Debug mode-এ boundary repaint প্রয়োজন কি না।
+3. isRepaintBoundary → bool
+   - Always true।
 
 4. layer → OffsetLayer?
-   - Boundary-এর compositing layer।
+   - Boundary-এর compositing layer; protected RenderObject API।
 
-📌 toImage() call করার আগে boundary-এর paint সম্পন্ন হয়েছে নিশ্চিত করো।
+5. debugNeedsPaint → bool
+   - Debug mode-এ paint pending কি না।
 
 ================================================================================
-🇧🇩 4.1 UI.IMAGE – IMPORTANT API
+🇧🇩 4.1 UI.IMAGE – IMPORTANT METHODS
 ================================================================================
 
-1. width → int
-   - Raster image width in pixels।
-
-2. height → int
-   - Raster image height in pixels।
-
-3. toByteData({
+1. toByteData({
      ui.ImageByteFormat format = ui.ImageByteFormat.rawRgba,
-   }) → Future<ui.ByteData?>
-   - Image pixel data নির্দিষ্ট encoding-এ ফেরত দেয়।
+   }) → Future<ByteData?>
 
-4. dispose() → void
+   - Image pixel data ByteData হিসেবে ফেরত দেয়।
+   - PNG format চাইলে ImageByteFormat.png ব্যবহার করো।
+
+2. dispose() → void
    - Native image resource release করে।
+   - Dispose-এর পরে Image reuse করা যাবে না।
+
+3. width → int
+   - Image pixel width।
+
+4. height → int
+   - Image pixel height।
 
 5. debugDisposed → bool
    - Debug mode-এ image dispose হয়েছে কি না।
 
-📌 PNG bytes দরকার হলে ImageByteFormat.png specify করো।
-
 ================================================================================
-🇧🇩 4.2 IMAGEBYTEFORMAT – COMMON VALUES
+🇧🇩 4.2 RELATED BYTE/IMAGE TYPES
 ================================================================================
 
-1. ImageByteFormat.rawRgba
-   - Raw RGBA pixel bytes।
+1. ImageByteFormat
+   - rawRgba
+   - rawStraightRgba
+   - rawUnmodified
+   - png
 
-2. ImageByteFormat.rawStraightRgba
-   - Straight alpha সহ raw RGBA bytes।
+2. ByteData
+   - Binary data container।
 
-3. ImageByteFormat.rawUnmodified
-   - Engine-এর native pixel format-এ raw bytes।
+3. Uint8List
+   - Unsigned 8-bit byte list।
 
-4. ImageByteFormat.png
-   - PNG encoded bytes।
+4. Image.memory(Uint8List bytes)
+   - Encoded image bytes থেকে Flutter Image widget তৈরি করে।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
 ================================================================================
 
 1. RepaintBoundary
-   - Widget-level repaint boundary তৈরি করে।
+   - Widget subtree repaint boundary তৈরি করে।
 
 2. RenderRepaintBoundary
-   - toImage()/toImageSync() সরবরাহ করে।
+   - toImage()/toImageSync() capture methods দেয়।
 
-3. ui.Image
-   - Raster pixel resource।
+3. GlobalKey
+   - Boundary-এর BuildContext/State identify করে।
 
-4. ImageByteFormat
-   - Image byte encoding format।
+4. RenderObject
+   - findRenderObject() ও rendering lifecycle।
 
-5. ByteData
-   - Encoded image bytes ধারণ করে।
+5. ui.Image
+   - Captured raster image।
 
-6. Uint8List
-   - PNG byte array।
+6. ImageByteFormat
+   - Image encoding/byte format enum।
 
-7. Image.memory
-   - Memory bytes থেকে image display করে।
+7. ByteData
+   - Binary data representation।
 
-8. Picture
-   - Recorded drawing commands; raster Image নয়।
+8. Uint8List
+   - PNG bytes store করে।
 
-9. PictureRecorder
-   - Canvas drawing commands record করে।
+9. Image.memory
+   - Captured PNG preview দেখায়।
 
-10. Canvas
-    - Drawing surface।
+10. PictureRecorder
+    - Canvas operations Picture-এ record করে।
 
 ================================================================================
 🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
 
-📌 A. Capture at device pixel ratio
+📌 A. Higher resolution
 
-final image = await boundary.toImage(
-  pixelRatio: MediaQuery.devicePixelRatioOf(context),
-);
+final image = await boundary.toImage(pixelRatio: 3.0);
 
-📌 B. Capture as PNG
+📌 B. PNG conversion
 
-final image = await boundary.toImage(pixelRatio: 2);
-final byteData = await image.toByteData(
+final data = await image.toByteData(
   format: ui.ImageByteFormat.png,
 );
-final pngBytes = byteData!.buffer.asUint8List();
-image.dispose();
 
-📌 C. Capture a widget
-   - RepaintBoundary-এ GlobalKey দাও।
-   - CurrentContext থেকে RenderRepaintBoundary access করো।
-   - Paint complete হওয়ার পর toImage() call করো।
+📌 C. Capture after frame
 
-📌 D. Resource lifecycle
-   - ui.Image ব্যবহার শেষে dispose() করো।
-   - ByteData/Uint8List Dart-managed memory; native Image resource-এর সঙ্গে এক নয়।
+WidgetsBinding.instance.addPostFrameCallback((_) async {
+  // Find RenderRepaintBoundary and capture after painting.
+});
 
-📌 E. Pixel ratio
-   - pixelRatio 1.0: logical size-এর সমান pixel dimension।
-   - pixelRatio 2.0: width/height দ্বিগুণ, total pixels প্রায় চারগুণ।
-   - pixelRatio খুব বেশি হলে memory cost দ্রুত বাড়ে।
+📌 D. Resource cleanup
+
+try {
+  // Convert or use ui.Image.
+} finally {
+  image.dispose();
+}
+
+📌 E. Snapshot limitations
+   - Boundary-এর বাইরে থাকা sibling capture হবে না।
+   - Capture-এর সময় current visual output-ই পাওয়া যাবে।
+   - Platform view/texture capture support platform অনুযায়ী ভিন্ন হতে পারে।
 
 ================================================================================
 🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
@@ -316,30 +299,31 @@ image.dispose();
 
 - RepaintBoundary
 - RenderRepaintBoundary
+- RenderObject
+- GlobalKey
 - ui.Image
 - ImageByteFormat
 - ByteData
 - Uint8List
 - Image.memory
-- Picture
 - PictureRecorder
 - Canvas
-- GlobalKey
+- PaintingContext
 
 ================================================================================
 🇧🇩 8. PRACTICE TASKS
 ================================================================================
 
-1. Run the example and capture the widget as PNG.
-2. Change pixelRatio to 1.0, 2.0 and 3.0.
-3. Compare output width/height and memory size.
-4. Display captured bytes using Image.memory().
-5. Save PNG bytes to a file in a separate application example.
-6. Capture a widget after an animation completes.
-7. Compare toImage() and toImageSync().
-8. Dispose ui.Image after converting to bytes.
-9. Explain rasterization versus raster caching.
-10. Build a reusable widget snapshot utility.
+1. Run the example and capture the card.
+2. Change pixelRatio to 1, 2 and 3.
+3. Compare PNG dimensions and file size.
+4. Capture a Text widget inside RepaintBoundary.
+5. Capture a CustomPaint drawing.
+6. Use addPostFrameCallback before capture.
+7. Convert captured image to rawRgba bytes.
+8. Dispose ui.Image after conversion.
+9. Display captured bytes with Image.memory().
+10. Explain why high pixelRatio increases memory use.
 
 ================================================================================
 */
