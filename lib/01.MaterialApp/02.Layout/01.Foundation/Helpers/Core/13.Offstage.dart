@@ -1,156 +1,249 @@
-// File: 14.Offstage.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const OffstagePracticeApp());
+
+class OffstagePracticeApp extends StatelessWidget {
+  const OffstagePracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('14.Offstage Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: OffstagePage(),
+    );
+  }
+}
+
+class OffstagePage extends StatefulWidget {
+  const OffstagePage({super.key});
+
+  @override
+  State<OffstagePage> createState() => _OffstagePageState();
+}
+
+class _OffstagePageState extends State<OffstagePage> {
+  bool isOffstage = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Offstage Practice')),
       body: Center(
-        child: Offstage(offstage: false, child: const Icon(Icons.visibility)),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Offstage(
+              offstage: isOffstage,
+              child: Container(
+                width: 180,
+                height: 80,
+                color: Colors.deepPurple.shade100,
+                alignment: Alignment.center,
+                child: const Text('Offstage child'),
+              ),
+            ),
+            const SizedBox(height: 16),
+            ElevatedButton(
+              onPressed: () {
+                setState(() => isOffstage = !isOffstage);
+              },
+              child: Text(isOffstage ? 'Show' : 'Hide'),
+            ),
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Offstage)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Offstage ]
-
-📌 Offstage-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - layout থেকে child সরিয়ে রাখা বা দেখানো।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর layout, sizing, direction, child এবং callback parameter-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Offstage)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Offstage ]
-
-📌 Offstage-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Offstage কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `offstage`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Offstage-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. OffstagePage একটি StatefulWidget; isOffstage boolean state রাখে।
+2. Offstage-এর offstage property-তে isOffstage দেওয়া হয়েছে।
+3. offstage false হলে child স্বাভাবিকভাবে দেখা যায়।
+4. offstage true হলে child paint ও hit testing থেকে বাদ যায়।
+5. Offstage child layout করা হলেও parent-এর কাছে Offstage widget zero size দেয়।
+6. Button চাপলে setState() isOffstage toggle করে।
 
 ================================================================================
-🇧🇩 3. OFFSTAGE – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – OFFSTAGE
 ================================================================================
 
-Offstage:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. offstage: এই ফাইলে ব্যবহৃত named argument
-  // 6. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 Offstage-এর কাজ:
+   - Child-কে widget tree-তে রেখে screen-এ paint না করে offstage রাখে।
+   - offstage true হলে child layout হয়, কিন্তু paint ও hit testing হয় না।
+   - Offstage নিজে parent layout-এ zero size report করে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. Offstage একটি SingleChildRenderObjectWidget।
+   2. offstage-এর default true।
+   3. child optional।
+   4. Offstage child layout হয়; তাই child-এর size measure করা সম্ভব।
+   5. Offstage child focus পেতে পারে এবং keyboard input গ্রহণ করতে পারে।
+   6. Child-এর animation/ticker স্বয়ংক্রিয়ভাবে বন্ধ হয় না।
+   7. Animation বন্ধ করতে প্রয়োজনে TickerMode ব্যবহার করো।
+   8. Offstage hidden child-এর State বজায় রাখে, কারণ child subtree tree-তে থাকে।
+
+📌 Offstage ও Visibility:
+   - Offstage true হলে child layout করা হয়, কিন্তু paint করা হয় না; parent-এ
+     zero size report করে।
+   - Visibility default mode-এ hidden child-এর বদলে replacement দেখায় এবং
+     child subtree dispose হতে পারে।
+   - Visibility.maintain state/size/animation ইত্যাদি বজায় রাখার option দেয়।
+
+📌 শেখার লক্ষ্য:
+   - Child-কে tree-তে রেখে লুকানো।
+   - Offstage ও Visibility-এর পার্থক্য বোঝা।
+   - Hidden child-এর focus ও animation behavior বোঝা।
+   - TickerMode-এর সঙ্গে Offstage ব্যবহার করা।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 4. MAIN API REFERENCE – OFFSTAGE
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+Offstage({
+  Key? key,
+  bool offstage = true,
+  Widget? child,
+})
+
+📌 Constructor Parameters:
+
+1. key
+   - Type: Key?
+   - Default: null
+   - Widget identity নির্ধারণে ব্যবহৃত হয়।
+
+2. offstage
+   - Type: bool
+   - Default: true
+   - true হলে child paint ও hit testing থেকে বাদ যায়।
+   - false হলে child স্বাভাবিকভাবে layout ও paint হয়।
+
+3. child
+   - Type: Widget?
+   - Default: null
+   - যে widget-কে offstage রাখা হবে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 TICKERMODE – RELATED ANIMATION API
 ================================================================================
 
-📌 A. Basic use
-   - `Offstage`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+TickerMode({
+  Key? key,
+  required bool enabled,
+  Widget? child,
+})
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, offstage` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+📌 enabled false হলে subtree-এর ticker-driven animation mute হয়।
+📌 Offstage নিজে animation stop করে না; animated child লুকিয়ে animation বন্ধ
+   করতে চাইলে Offstage-এর সঙ্গে TickerMode ব্যবহার করা যায়।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+1. Visibility
+   - Child দেখানো/লুকানো এবং state, size, semantics ও interactivity maintain
+     করার option দেয়।
 
-📌 G. Important Related Widgets / APIs:
-   - Offstage, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+2. TickerMode
+   - Subtree-এর ticker-driven animation enable/disable করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Offstage-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+3. Opacity
+   - Child paint করে opacity কমায়; opacity zero হলেও layout space থাকে।
+
+4. IgnorePointer
+   - Child-এর pointer interaction বন্ধ করে।
+
+5. LayoutBuilder
+   - Parent constraints অনুযায়ী child-এর layout সিদ্ধান্ত নিতে সাহায্য করে।
+
+6. RenderOffstage
+   - Offstage widget-এর underlying render object।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Basic Offstage
+
+Offstage(
+  offstage: true,
+  child: const Text('Hidden child'),
+);
+
+📌 B. Keep child in tree
+
+Offstage(
+  offstage: isHidden,
+  child: const MyStatefulWidget(),
+);
+
+📌 C. Measure a child while offstage
+
+Offstage(
+  offstage: true,
+  child: SizedBox(
+    width: 200,
+    height: 100,
+    child: const ColoredBox(color: Colors.teal),
+  ),
+);
+
+📌 D. Stop ticker-driven animation while offstage
+
+TickerMode(
+  enabled: !isHidden,
+  child: Offstage(
+    offstage: isHidden,
+    child: const MyAnimatedWidget(),
+  ),
+);
+
+📌 E. Compare with Visibility
+
+Visibility(
+  visible: !isHidden,
+  maintainState: true,
+  child: const MyStatefulWidget(),
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Offstage
+- RenderOffstage
+- Visibility
+- TickerMode
+- Opacity
+- IgnorePointer
+- LayoutBuilder
+- StatefulWidget
+- AnimationController
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Toggle Offstage.offstage using a button.
+2. Observe whether the hidden child still occupies parent layout space.
+3. Use Offstage to keep a StatefulWidget in the tree.
+4. Compare Offstage with Visibility.
+5. Place an animated widget inside Offstage and observe its animation.
+6. Combine Offstage with TickerMode to mute animations.
+7. Test keyboard focus behavior while the child is offstage.
+8. Use Offstage to measure a child's size.
 
 ================================================================================
 */
