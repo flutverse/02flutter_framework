@@ -296,8 +296,7 @@ TextFormField({
 4. reset() → void
    - All descendant fields reset করে।
 
-5. saveAndValidate() → bool
-   - Current SDK-তে available হলে validate ও save sequence একসঙ্গে করে; API version যাচাই করো।
+📌 Flutter core FormState-এ saveAndValidate() method নেই; validate() ও save() আলাদাভাবে call করো।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
