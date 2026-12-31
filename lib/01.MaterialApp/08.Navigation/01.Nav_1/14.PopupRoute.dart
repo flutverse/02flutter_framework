@@ -6,7 +6,8 @@ class PopupRouteLessonApp extends StatelessWidget {
   const PopupRouteLessonApp({super.key});
 
   @override
-  Widget build(BuildContext context) => const MaterialApp(
+  Widget build(BuildContext context) => MaterialApp(
+        theme: ThemeData(colorSchemeSeed: Colors.teal),
         debugShowCheckedModeBanner: false,
         home: PopupRouteLessonPage(),
       );
