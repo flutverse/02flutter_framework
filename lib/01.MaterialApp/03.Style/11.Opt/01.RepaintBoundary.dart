@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'dart:ui' as ui;
 
 /*
 ================================================================================
@@ -153,13 +152,13 @@ const RepaintBoundary({
 
 6. toImage({
      double pixelRatio = 1.0,
-   }) → Future<ui.Image>
+   }) → Future<Image>
    - Boundary-এর current painted output raster image হিসেবে capture করে।
    - pixelRatio output resolution নির্ধারণ করে।
 
 7. toImageSync({
      double pixelRatio = 1.0,
-   }) → ui.Image
+   }) → Image
    - Synchronous image capture।
    - UI thread-এ expensive হতে পারে।
 
