@@ -71,8 +71,8 @@ class _SensorsPlusPracticePageState extends State<SensorsPlusPracticePage> {
 
   @override
   void dispose() {
-    _accelerometerSubscription?.cancel();
-    _gyroscopeSubscription?.cancel();
+    unawaited(_accelerometerSubscription?.cancel());
+    unawaited(_gyroscopeSubscription?.cancel());
     super.dispose();
   }
 
