@@ -1,172 +1,442 @@
-// File: 01.DatePicker.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const DatePickerPracticeApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class DatePickerPracticeApp extends StatelessWidget {
+  const DatePickerPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('01.DatePicker Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: DatePickerPracticePage(),
+    );
+  }
+}
+
+class DatePickerPracticePage extends StatefulWidget {
+  const DatePickerPracticePage({super.key});
+
+  @override
+  State<DatePickerPracticePage> createState() => _DatePickerPracticePageState();
+}
+
+class _DatePickerPracticePageState extends State<DatePickerPracticePage> {
+  DateTime? _selectedDate;
+
+  Future<void> _pickDate() async {
+    final today = DateUtils.dateOnly(DateTime.now());
+
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: _selectedDate ?? today,
+      firstDate: DateTime(2000),
+      lastDate: DateTime(2100, 12, 31),
+      currentDate: today,
+      initialEntryMode: DatePickerEntryMode.calendar,
+      initialDatePickerMode: DatePickerMode.day,
+      helpText: 'Select a date',
+      cancelText: 'Cancel',
+      confirmText: 'Select',
+    );
+
+    if (!mounted || picked == null) return;
+
+    setState(() => _selectedDate = picked);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('DatePicker Practice')),
       body: Center(
-        child: TextButton(
-          onPressed: () => showDatePicker(
-            context: context,
-            firstDate: DateTime(2020),
-            lastDate: DateTime(2030),
-            initialDate: DateTime.now(),
-          ),
-          child: const Text('Open DatePicker'),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              _selectedDate == null
+                  ? 'No date selected'
+                  : 'Selected: ${_selectedDate!.year}-'
+                      '${_selectedDate!.month.toString().padLeft(2, '0')}-'
+                      '${_selectedDate!.day.toString().padLeft(2, '0')}',
+            ),
+            const SizedBox(height: 16),
+            FilledButton.icon(
+              onPressed: _pickDate,
+              icon: const Icon(Icons.calendar_month),
+              label: const Text('Choose date'),
+            ),
+          ],
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: TextButton)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 TextButton ]
-
-📌 TextButton-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - calendar থেকে date নির্বাচন করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর গুরুত্বপূর্ণ input, state, validation, callback ও accessibility parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: DatePicker)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 DatePicker ]
-
-📌 DatePicker-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - DatePicker কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onPressed`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `context`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `firstDate`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `lastDate`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `initialDate`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - DatePicker-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. DateUtils.dateOnly(DateTime.now()) current date-এর time অংশ বাদ দেয়।
+2. showDatePicker() Material date picker dialog open করে।
+3. initialDate current selected date অথবা today।
+4. firstDate/lastDate selectable date range define করে।
+5. initialEntryMode calendar/input entry UI নির্ধারণ করে।
+6. initialDatePickerMode day/year calendar starting view নির্ধারণ করে।
+7. showDatePicker Future<DateTime?> return করে।
+8. Cancel করলে result null হয়।
+9. mounted check-এর পরে setState() selected date update করে।
 
 ================================================================================
-🇧🇩 3. DATEPICKER – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – SHOWDATEPICKER
 ================================================================================
 
-DatePicker:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. onPressed: এই ফাইলে ব্যবহৃত named argument
-  // 6. context: এই ফাইলে ব্যবহৃত named argument
-  // 7. firstDate: এই ফাইলে ব্যবহৃত named argument
-  // 8. lastDate: এই ফাইলে ব্যবহৃত named argument
-  // 9. initialDate: এই ফাইলে ব্যবহৃত named argument
-  // 10. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 showDatePicker কী?
+   - Flutter Material library-এর function; DatePickerDialog দেখায়।
+   - এটি Widget constructor নয়।
+   - User selected date Future<DateTime?> হিসেবে return করে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Important behavior:
+   1. context, firstDate ও lastDate required।
+   2. initialDate optional; null হলে currentDate-এর month দেখায়।
+   3. initialDate অবশ্যই firstDate ও lastDate-এর মধ্যে থাকতে হবে।
+   4. DateTime-এর time অংশ ignore হয়; date portion বিবেচনা করা হয়।
+   5. lastDate firstDate-এর আগে হতে পারে না।
+   6. selectableDayPredicate নির্দিষ্ট দিন select করতে দেয়/বন্ধ করে।
+   7. initialDate predicate-এ selectable হতে হবে।
+   8. Cancel/back/dismiss হলে null return হয়।
+   9. builder দিয়ে dialog-এর ভিতরে Theme/InheritedWidget override করা যায়।
+   10. State restoration-এর জন্য showDatePicker একা যথেষ্ট নয়; DatePickerDialog-কে restorable Navigator route দিয়ে open করতে হয়।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
-================================================================================
-
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - showDatePicker call ও result handle করা।
+   - Date range ও selectable predicate configure করা।
+   - Calendar/input entry mode বোঝা।
+   - CalendarDelegate ও localization customize করা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – SHOWDATEPICKER
 ================================================================================
 
-📌 A. Basic use
-   - `DatePicker`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Function:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, onPressed` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+Future<DateTime?> showDatePicker({
+  required BuildContext context,
+  DateTime? initialDate,
+  required DateTime firstDate,
+  required DateTime lastDate,
+  DateTime? currentDate,
+  DatePickerEntryMode initialEntryMode = DatePickerEntryMode.calendar,
+  SelectableDayPredicate? selectableDayPredicate,
+  String? helpText,
+  String? cancelText,
+  String? confirmText,
+  Locale? locale,
+  bool barrierDismissible = true,
+  Color? barrierColor,
+  String? barrierLabel,
+  bool useRootNavigator = true,
+  RouteSettings? routeSettings,
+  TextDirection? textDirection,
+  TransitionBuilder? builder,
+  DatePickerMode initialDatePickerMode = DatePickerMode.day,
+  String? errorFormatText,
+  String? errorInvalidText,
+  String? fieldHintText,
+  String? fieldLabelText,
+  TextInputType? keyboardType,
+  Offset? anchorPoint,
+  ValueChanged<DatePickerEntryMode>? onDatePickerModeChange,
+  Icon? switchToInputEntryModeIcon,
+  Icon? switchToCalendarEntryModeIcon,
+  CalendarDelegate<DateTime> calendarDelegate =
+      const GregorianCalendarDelegate(),
+})
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. context → BuildContext
+   - Required; dialog route-এর context।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. initialDate → DateTime?
+   - Initial selected date; null হলে currentDate month দেখায়।
 
-📌 G. Important Related Widgets / APIs:
-   - DatePicker, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. firstDate → DateTime
+   - Required; earliest selectable date।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে DatePicker-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+4. lastDate → DateTime
+   - Required; latest selectable date।
+
+5. currentDate → DateTime?
+   - Calendar-এ today highlight করে; null হলে DateTime.now()।
+
+6. initialEntryMode → DatePickerEntryMode
+   - Default calendar; calendar/input mode নির্বাচন।
+
+7. selectableDayPredicate → SelectableDayPredicate?
+   - কোন date selectable হবে তা নির্ধারণ করে।
+
+8. helpText → String?
+   - Dialog header help text।
+
+9. cancelText/confirmText
+   - Cancel/confirm button labels।
+
+10. locale → Locale?
+    - Date picker localization override।
+
+11. barrierDismissible → bool
+    - Default true; barrier tap করলে dialog dismiss হবে কি না।
+
+12. barrierColor/barrierLabel
+    - Dialog barrier appearance/semantics।
+
+13. useRootNavigator → bool
+    - Default true; root Navigator ব্যবহার করবে কি না।
+
+14. routeSettings → RouteSettings?
+    - Dialog route settings।
+
+15. textDirection → TextDirection?
+    - Dialog text direction।
+
+16. builder → TransitionBuilder?
+    - Dialog-এর চারপাশে inherited widget/theme wrap করে।
+
+17. initialDatePickerMode → DatePickerMode
+    - Default day; day/year selection view।
+
+18. errorFormatText/errorInvalidText
+    - Input mode date format/validity error messages।
+
+19. fieldHintText/fieldLabelText
+    - Input mode text field hint/label।
+
+20. keyboardType → TextInputType?
+    - Input mode keyboard configuration।
+
+21. anchorPoint → Offset?
+    - DisplayFeature split screen-এ dialog কোন sub-screen-এ open হবে।
+
+22. onDatePickerModeChange
+    - Calendar/input entry mode change callback।
+
+23. switchToInputEntryModeIcon/switchToCalendarEntryModeIcon
+    - Entry mode switch icons।
+
+24. calendarDelegate → CalendarDelegate<DateTime>
+    - Date interpretation, formatting ও navigation control করে।
+    - Default GregorianCalendarDelegate।
+
+📌 Return:
+   - Future<DateTime?>।
+   - Confirm করলে selected date; cancel/dismiss করলে null।
+
+================================================================================
+🇧🇩 4.1 DATEPICKERENTRYMODE – ENUM
+================================================================================
+
+1. DatePickerEntryMode.calendar
+   - Calendar grid; input mode-এ switch করা যায়।
+
+2. DatePickerEntryMode.input
+   - Text input; calendar mode-এ switch করা যায়।
+
+3. DatePickerEntryMode.calendarOnly
+   - শুধু calendar; mode switch button নেই।
+
+4. DatePickerEntryMode.inputOnly
+   - শুধু text input; mode switch button নেই।
+
+================================================================================
+🇧🇩 4.2 DATEPICKERMODE – ENUM
+================================================================================
+
+1. DatePickerMode.day
+   - Month/day grid দিয়ে শুরু হয়; default।
+
+2. DatePickerMode.year
+   - Year selection grid দিয়ে শুরু হয়।
+
+================================================================================
+🇧🇩 4.3 SELECTABLEDAYPREDICATE – CALLBACK
+================================================================================
+
+typedef SelectableDayPredicate = bool Function(DateTime day);
+
+📌 Return:
+   - true: date selectable।
+   - false: date disabled।
+
+📌 Example:
+
+selectableDayPredicate: (day) {
+  // Monday-Friday only.
+  return day.weekday >= DateTime.monday &&
+      day.weekday <= DateTime.friday;
+},
+
+📌 initialDate-ও predicate অনুযায়ী selectable হতে হবে।
+
+================================================================================
+🇧🇩 4.4 CALENDARDELEGATE<T> – RELATED API
+================================================================================
+
+📌 CalendarDelegate<T extends DateTime>
+   - Date picker-এর calendar system behavior define করে।
+
+1. GregorianCalendarDelegate()
+   - Default Gregorian calendar implementation।
+
+2. dateOnly(DateTime date) → DateTime
+   - Time component বাদ দিয়ে date normalize করে।
+
+3. now() → DateTime
+   - Calendar system অনুযায়ী current date দেয়।
+
+4. formatMediumDate(DateTime date, MaterialLocalizations localizations)
+   - Localized medium date string তৈরি করে।
+
+📌 Custom CalendarDelegate দিয়ে Nepali, Hijri, Buddhist ইত্যাদি calendar system support করা যায়।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. DatePickerDialog
+   - Material date picker dialog widget।
+
+2. CalendarDatePicker
+   - Calendar grid date selection widget।
+
+3. InputDatePickerFormField
+   - Text input দিয়ে date parse/validate করে।
+
+4. showDateRangePicker()
+   - Date range selection dialog।
+
+5. DateTime
+   - Date/time value class।
+
+6. DateTimeRange<T>
+   - Start/end date range model।
+
+7. DateUtils
+   - Date-only/month/year helper methods।
+
+8. DatePickerThemeData
+   - Date picker appearance configuration।
+
+9. MaterialLocalizations
+   - Localized date labels/formatting।
+
+10. CalendarDelegate<DateTime>
+    - Calendar system behavior।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Input mode
+
+showDatePicker(
+  context: context,
+  firstDate: DateTime(2000),
+  lastDate: DateTime(2100),
+  initialDate: DateTime.now(),
+  initialEntryMode: DatePickerEntryMode.input,
+);
+
+📌 B. Year selection mode
+
+showDatePicker(
+  context: context,
+  firstDate: DateTime(2000),
+  lastDate: DateTime(2100),
+  initialDate: DateTime.now(),
+  initialDatePickerMode: DatePickerMode.year,
+);
+
+📌 C. Weekdays only
+
+showDatePicker(
+  context: context,
+  firstDate: DateTime(2020),
+  lastDate: DateTime(2030),
+  initialDate: DateTime(2025, 1, 6),
+  selectableDayPredicate: (day) =>
+      day.weekday >= DateTime.monday &&
+      day.weekday <= DateTime.friday,
+);
+
+📌 D. Custom dialog theme
+
+showDatePicker(
+  context: context,
+  firstDate: DateTime(2000),
+  lastDate: DateTime(2100),
+  initialDate: DateTime.now(),
+  builder: (context, child) {
+    final theme = Theme.of(context);
+
+    return Theme(
+      data: theme.copyWith(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
+      ),
+      child: child!,
+    );
+  },
+);
+
+📌 E. Date-only normalization
+
+final dateOnly = DateUtils.dateOnly(DateTime.now());
+
+📌 F. Handle cancel
+
+final picked = await showDatePicker(...);
+
+if (picked == null) {
+  // User cancelled or dismissed.
+  return;
+}
+
+📌 G. State restoration
+   - showDatePicker() নিজে restoration enable করে না।
+   - DatePickerDialog-কে Navigator.restorablePush/ restorablePushNamed দিয়ে open করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND APIs
+================================================================================
+
+- showDatePicker
+- DatePickerDialog
+- CalendarDatePicker
+- InputDatePickerFormField
+- DatePickerEntryMode
+- DatePickerMode
+- SelectableDayPredicate
+- CalendarDelegate<DateTime>
+- GregorianCalendarDelegate
+- DateTime
+- DateTimeRange<T>
+- DateUtils
+- DatePickerThemeData
+- MaterialLocalizations
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and choose a date.
+2. Handle the null result when the dialog is cancelled.
+3. Change firstDate and lastDate.
+4. Start in DatePickerEntryMode.input.
+5. Start in DatePickerMode.year.
+6. Disable weekends using selectableDayPredicate.
+7. Customize helpText/cancelText/confirmText.
+8. Change locale and textDirection.
+9. Apply a local DatePickerTheme through builder.
+10. Explain the difference between showDatePicker and CalendarDatePicker.
 
 ================================================================================
 */
