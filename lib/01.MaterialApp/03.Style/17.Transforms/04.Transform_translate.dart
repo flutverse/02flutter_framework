@@ -46,7 +46,7 @@ class _TransformTranslatePageState extends State<TransformTranslatePage> {
               child: Container(
                 width: 180,
                 height: 100,
-                color: Colors.deepPurple,
+                color: Colors.teal,
                 alignment: Alignment.center,
                 child: const Text(
                   'Translate',
