@@ -256,9 +256,6 @@ LocalAuthentication()
 2. BiometricType.fingerprint
    - Fingerprint authentication।
 
-3. BiometricType.iris
-   - Iris authentication।
-
 4. BiometricType.strong
    - Android strong biometric classification।
 
@@ -266,6 +263,7 @@ LocalAuthentication()
    - Android weak biometric classification।
 
 📌 strong/weak Android classification; সব platform-এ একইভাবে available নয়।
+📌 biometricOnly true Windows-এ supported নয়; Windows Hello underlying API authentication method বেছে নিতে দেয় না।
 📌 getAvailableBiometrics() empty হলেও device passcode authentication support করতে পারে।
 
 ================================================================================
@@ -335,6 +333,7 @@ LocalAuthentication()
    - Windows Hello prompt messages।
 
 📌 AuthMessages customization-এর জন্য platform implementation package-এর current API follow করো।
+📌 MacOSAuthMessages ব্যবহার করতে `package:local_auth_darwin/local_auth_darwin.dart` import করো।
 📌 3.x API-তে old AndroidAuthStrings/iOSAuthStrings parameters আর ব্যবহার করো না।
 
 ================================================================================
@@ -459,7 +458,7 @@ try {
 - AuthMessages
 - AndroidAuthMessages
 - IOSAuthMessages
-- MacOSAuthMessages
+- MacOSAuthMessages (package:local_auth_darwin/local_auth_darwin.dart থেকে)
 - WindowsAuthMessages
 - authenticate
 - isDeviceSupported
