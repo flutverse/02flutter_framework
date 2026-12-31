@@ -24,8 +24,6 @@ class AlignPracticeApp extends StatelessWidget {
             color: Colors.deepPurple.shade100,
             child: Align(
               alignment: Alignment.bottomRight,
-              widthFactor: 2,
-              heightFactor: 2,
               child: const Icon(Icons.place, size: 40),
             ),
           ),
