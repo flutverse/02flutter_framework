@@ -5,7 +5,8 @@ class TimerPickerApp extends StatelessWidget {
   const TimerPickerApp({super.key});
   @override
   Widget build(BuildContext context) => const CupertinoApp(
-    debugShowCheckedModeBanner: false, home: TimerPickerPage());
+    debugShowCheckedModeBanner: false,
+    theme: CupertinoThemeData(primaryColor: CupertinoColors.systemTeal), home: TimerPickerPage());
 }
 class TimerPickerPage extends StatefulWidget {
   const TimerPickerPage({super.key});
