@@ -6,9 +6,7 @@ import 'package:flutter/material.dart';
 ================================================================================
 */
 
-void main() {
-  runApp(const CrossAxisAlignmentPracticeApp());
-}
+void main() => runApp(const CrossAxisAlignmentPracticeApp());
 
 class CrossAxisAlignmentPracticeApp extends StatelessWidget {
   const CrossAxisAlignmentPracticeApp({super.key});
@@ -22,177 +20,40 @@ class CrossAxisAlignmentPracticeApp extends StatelessWidget {
         body: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // ============================================================
-              // 01. ROW - CROSS AXIS (VERTICAL)
-              // ============================================================
-
-              const Text('01. Row - CrossAxisAlignment.start'),
-
-              Container(
-                height: 120,
-                color: Colors.grey.shade300,
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(width: 60, height: 60, color: Colors.deepPurple),
-                    Container(width: 60, height: 90, color: Colors.orange),
-                    Container(width: 60, height: 70, color: Colors.green),
-                  ],
+              for (final alignment in CrossAxisAlignment.values) ...[
+                Padding(
+                  padding: const EdgeInsets.only(top: 12, bottom: 4),
+                  child: Text(alignment.name),
                 ),
-              ),
-
-              const SizedBox(height: 15),
-
-              // End
-              const Text('02. Row - CrossAxisAlignment.end'),
-
-              Container(
-                height: 120,
-                color: Colors.grey.shade300,
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Container(width: 60, height: 60, color: Colors.deepPurple),
-                    Container(width: 60, height: 90, color: Colors.orange),
-                    Container(width: 60, height: 70, color: Colors.green),
-                  ],
+                Container(
+                  height: 100,
+                  color: Colors.grey.shade300,
+                  child: Row(
+                    crossAxisAlignment: alignment,
+                    textBaseline: TextBaseline.alphabetic,
+                    children: [
+                      Container(
+                        color: Colors.deepPurple,
+                        padding: const EdgeInsets.all(8),
+                        child: const Text(
+                          'Small',
+                          style: TextStyle(color: Colors.white, fontSize: 16),
+                        ),
+                      ),
+                      Container(
+                        color: Colors.teal,
+                        padding: const EdgeInsets.all(8),
+                        child: const Text(
+                          'Large',
+                          style: TextStyle(color: Colors.white, fontSize: 32),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-
-              const SizedBox(height: 15),
-
-              // Center
-              const Text('03. Row - CrossAxisAlignment.center'),
-
-              Container(
-                height: 120,
-                color: Colors.grey.shade300,
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Container(width: 60, height: 60, color: Colors.deepPurple),
-                    Container(width: 60, height: 90, color: Colors.orange),
-                    Container(width: 60, height: 70, color: Colors.green),
-                  ],
-                ),
-              ),
-
-              const SizedBox(height: 15),
-
-              // Stretch
-              const Text('04. Row - CrossAxisAlignment.stretch'),
-
-              Container(
-                height: 120,
-                color: Colors.grey.shade300,
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Container(width: 60, color: Colors.deepPurple),
-                    Container(width: 60, color: Colors.orange),
-                    Container(width: 60, color: Colors.green),
-                  ],
-                ),
-              ),
-
-              const SizedBox(height: 15),
-
-              // Baseline
-              const Text('05. Row - CrossAxisAlignment.baseline'),
-
-              Container(
-                height: 120,
-                color: Colors.grey.shade300,
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.baseline,
-                  textBaseline: TextBaseline.alphabetic,
-                  children: const [
-                    Text('A', style: TextStyle(fontSize: 30)),
-                    Text('B', style: TextStyle(fontSize: 60)),
-                    Text('C', style: TextStyle(fontSize: 40)),
-                  ],
-                ),
-              ),
-
-              const SizedBox(height: 30),
-
-              // ============================================================
-              // 02. COLUMN - CROSS AXIS (HORIZONTAL)
-              // ============================================================
-              const Text('06. Column - CrossAxisAlignment.start'),
-
-              Container(
-                width: double.infinity,
-                height: 200,
-                color: Colors.grey.shade300,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(width: 60, height: 40, color: Colors.deepPurple),
-                    Container(width: 100, height: 40, color: Colors.orange),
-                    Container(width: 80, height: 40, color: Colors.green),
-                  ],
-                ),
-              ),
-
-              const SizedBox(height: 15),
-
-              // End
-              const Text('07. Column - CrossAxisAlignment.end'),
-
-              Container(
-                width: double.infinity,
-                height: 200,
-                color: Colors.grey.shade300,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Container(width: 60, height: 40, color: Colors.deepPurple),
-                    Container(width: 100, height: 40, color: Colors.orange),
-                    Container(width: 80, height: 40, color: Colors.green),
-                  ],
-                ),
-              ),
-
-              const SizedBox(height: 15),
-
-              // Center
-              const Text('08. Column - CrossAxisAlignment.center'),
-
-              Container(
-                width: double.infinity,
-                height: 200,
-                color: Colors.grey.shade300,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Container(width: 60, height: 40, color: Colors.deepPurple),
-                    Container(width: 100, height: 40, color: Colors.orange),
-                    Container(width: 80, height: 40, color: Colors.green),
-                  ],
-                ),
-              ),
-
-              const SizedBox(height: 15),
-
-              // Stretch
-              const Text('09. Column - CrossAxisAlignment.stretch'),
-
-              Container(
-                width: double.infinity,
-                height: 200,
-                color: Colors.grey.shade300,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Container(height: 40, color: Colors.deepPurple),
-                    Container(height: 40, color: Colors.orange),
-                    Container(height: 40, color: Colors.green),
-                  ],
-                ),
-              ),
+              ],
             ],
           ),
         ),
@@ -203,174 +64,178 @@ class CrossAxisAlignmentPracticeApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: CrossAxisAlignment)
+🇧🇩 2. ENUM OVERVIEW – CROSSAXISALIGNMENT
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ SingleChildScrollView ➔ Column ➔ Row / Column
+📌 CrossAxisAlignment কী?
+   - CrossAxisAlignment হলো Flex layout-এর cross axis-এ children-এর alignment
+     নির্ধারণের enum।
+   - এটি Widget নয়; Row, Column ও Flex-এর crossAxisAlignment parameter-এ ব্যবহৃত হয়।
 
-📌 CrossAxisAlignment-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+📌 Cross axis:
+   - Row: vertical।
+   - Column: horizontal।
+   - Flex: main axis-এর perpendicular axis।
 
-1. উদ্দেশ্য (Purpose):
-   - Flexible layout (Row, Column) এর cross axis-এ child গুলির বিন্যাস।
-   - Row-এ Cross Axis = Vertical (Top/Bottom/Center/Stretch/Baseline).
-   - Column-এ Cross Axis = Horizontal (Left/Right/Center/Stretch).
-   - baseline শুধু Row-এ কাজ করে এবং textBaseline required।
-
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - start: Cross axis-এর শুরুতে। Column-এর horizontal cross axis-এ এটি TextDirection অনুযায়ী left/right হয়।
-   - end: Cross axis-এর শেষে। Column-এর horizontal cross axis-এ এটি TextDirection অনুযায়ী right/left হয়।
-   - center: Cross axis-এর মাঝখানে।
-   - stretch: Flex-এর cross-axis constraints অনুযায়ী child-কে প্রসারিত করে (Row=available height, Column=available width); parent-এর constraints সীমা নির্ধারণ করে।
-   - baseline: Text baseline অনুযায়ী align (Row only, textBaseline required).
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - Row: Main Axis = Horizontal, Cross Axis = Vertical.
-   - Column: Main Axis = Vertical, Cross Axis = Horizontal.
-   - stretch-এ child-এর width/height না দিয়ে দিলে পুরো cross সাইজ নেয়।
-   - Column-এর main axis vertical হওয়ায় baseline alignment সেখানে ব্যবহার করা যায় না; এটি horizontal Flex layout-এর জন্য।
-
-4. Child Relationship:
-   - CrossAxisAlignment Row/Column-এর parameter।
-   - এর নিজস্ব কোনো child/children নেই।
-   - Flex widget-এও ব্যবহৃত হয়।
-
-5. State Management:
-   - CrossAxisAlignment একটি enum type।
-   - নিজের কোনো স্টেট নেই।
-   - StatelessWidget-এর ভেতরে ব্যবহার করা যায়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Row-এর vertical cross axis-এ start সাধারণত top এবং end bottom; VerticalDirection উল্টালে এই দিকও বদলায়।
-   - Column-এর horizontal cross axis-এ start/end TextDirection অনুসরণ করে; RTL-এ start ডানে এবং end বামে।
-   - baseline alignment শুধু horizontal Flex layout-এ ব্যবহারযোগ্য; textBaseline অবশ্যই দিতে হয়।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - CrossAxisAlignment-এর ৫টি enum value শিখা।
-   - Row এবং Column-এ একই enum ব্যবহার করলে আলাদা আলাদা ভিজ্যুয়াল ফলাফল বুঝা।
-   - Stretch এবং baseline alignment কীভাবে কাজ করে সেটি জানা।
+📌 Default:
+   - Row ও Column-এর crossAxisAlignment default CrossAxisAlignment.center।
 
 ================================================================================
-🇧🇩 3. CROSSAXISALIGNMENT – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 3. ENUM VALUES
 ================================================================================
 
-// CrossAxisAlignment (enum)
-// Type: CrossAxisAlignment
-// Default: CrossAxisAlignment.center
-//
-// Values:
-//   CrossAxisAlignment.start   - Children aligned at the start of the cross axis
-//   CrossAxisAlignment.end     - Children aligned at the end of the cross axis
-//   CrossAxisAlignment.center  - Children aligned at the center of the cross axis
-//   CrossAxisAlignment.stretch - Children stretched to fill the cross axis bounds
-//   CrossAxisAlignment.baseline- Children aligned by text baseline (horizontal Flex + textBaseline)
+1. CrossAxisAlignment.start
+   - Cross axis-এর শুরুতে children align করে।
 
-// Usage:
-// Row(crossAxisAlignment: CrossAxisAlignment.stretch, ...)
-// Column(crossAxisAlignment: CrossAxisAlignment.start, ...)
+2. CrossAxisAlignment.end
+   - Cross axis-এর শেষে children align করে।
 
-*/
-/*
+3. CrossAxisAlignment.center
+   - Cross axis-এর মাঝখানে children align করে।
+   - Default value।
+
+4. CrossAxisAlignment.stretch
+   - Children-কে cross axis-এ available extent পর্যন্ত stretch করে।
+   - Child-এর cross-axis constraints tight হয়।
+
+5. CrossAxisAlignment.baseline
+   - Child-এর text baseline অনুযায়ী align করে।
+   - Horizontal Flex (সাধারণত Row) এবং textBaseline value প্রয়োজন।
+   - Column-এ baseline alignment সমর্থিত নয়।
+
 ================================================================================
-🇧🇩 4. MAINAXISALIGNMENT – ALL MAIN PROPERTIES WITH DEFAULT VALUES
-================================================================================
-
-// MainAxisAlignment (enum)
-// Type: MainAxisAlignment
-// Default: MainAxisAlignment.start
-//
-// Values:
-//   MainAxisAlignment.start        - Children aligned at the start of the main axis
-//   MainAxisAlignment.end          - Children aligned at the end of the main axis
-//   MainAxisAlignment.center       - Children aligned at the center of the main axis
-//   MainAxisAlignment.spaceBetween - Equal space between children, no space at edges
-//   MainAxisAlignment.spaceAround  - Equal space around each child (half space at edges)
-//   MainAxisAlignment.spaceEvenly  - Equal space between and around children (full space everywhere)
-
-// Usage:
-// Row(mainAxisAlignment: MainAxisAlignment.center, ...)
-// Column(mainAxisAlignment: MainAxisAlignment.spaceBetween, ...)
-
-*/
-/*
-================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. ENUM PROPERTIES AND METHODS
 ================================================================================
 
-📌 A. Row vs Column Axes
+Dart enum-এর inherited API:
 
-// Row: Main axis = Horizontal, Cross axis = Vertical
-Row(
-  mainAxisAlignment: MainAxisAlignment.center,     // horizontal center
-  crossAxisAlignment: CrossAxisAlignment.end,      // vertical bottom
-  children: [Icon(Icons.home), Icon(Icons.star)],
-);
+1. name → String
+   - Enum value-এর নাম; যেমন 'stretch'।
 
-// Column: Main axis = Vertical, Cross axis = Horizontal
-Column(
-  mainAxisAlignment: MainAxisAlignment.spaceBetween, // vertical spread
-  crossAxisAlignment: CrossAxisAlignment.stretch,    // horizontal full width
-  children: [Container(color: Colors.red, height: 50)],
-);
+2. index → int
+   - Declaration order অনুযায়ী zero-based index।
 
-📌 B. SpaceBetween / spaceAround / spaceEvenly Visual Difference
+3. values → List<CrossAxisAlignment>
+   - সব enum value-এর immutable list।
+
+4. values.byName(String name)
+   - Name দিয়ে enum value খুঁজে দেয়; না পেলে ArgumentError throw করে।
+
+5. toString() → String
+   - Enum value-এর string representation দেয়।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. MainAxisAlignment
+   - Main axis বরাবর child position ও spacing নির্ধারণ করে।
+
+2. MainAxisSize
+   - Flex main axis-এ min নাকি max size নেবে তা নির্ধারণ করে।
+
+3. TextBaseline
+   - Alphabetic বা ideographic baseline type নির্ধারণ করে।
+
+4. Row
+   - Horizontal main axis এবং vertical cross axis ব্যবহার করে।
+
+5. Column
+   - Vertical main axis এবং horizontal cross axis ব্যবহার করে।
+
+6. Flex
+   - direction অনুযায়ী Row/Column-এর মতো layout করে।
+
+7. VerticalDirection / TextDirection
+   - Start/end direction resolve করতে প্রভাব ফেলে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Start
 
 Row(
-  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  children: [
-    Container(width: 50, height: 50, color: Colors.red),
-    Container(width: 50, height: 50, color: Colors.green),
-    Container(width: 50, height: 50, color: Colors.blue),
+  crossAxisAlignment: CrossAxisAlignment.start,
+  children: const [
+    Text('Small', style: TextStyle(fontSize: 16)),
+    Text('Large', style: TextStyle(fontSize: 36)),
   ],
 );
 
+📌 B. End
+
 Row(
-  mainAxisAlignment: MainAxisAlignment.spaceAround,
-  children: [
-    Container(width: 50, height: 50, color: Colors.red),
-    Container(width: 50, height: 50, color: Colors.green),
-    Container(width: 50, height: 50, color: Colors.blue),
+  crossAxisAlignment: CrossAxisAlignment.end,
+  children: const [
+    Text('Small', style: TextStyle(fontSize: 16)),
+    Text('Large', style: TextStyle(fontSize: 36)),
   ],
 );
 
-Row(
-  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-  children: [
-    Container(width: 50, height: 50, color: Colors.red),
-    Container(width: 50, height: 50, color: Colors.green),
-    Container(width: 50, height: 50, color: Colors.blue),
-  ],
+📌 C. Stretch
+
+SizedBox(
+  height: 100,
+  child: Row(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Container(width: 60, color: Colors.teal),
+      Container(width: 60, color: Colors.deepPurple),
+    ],
+  ),
 );
 
-📌 C. baseline alignment in Row
+📌 D. Baseline
 
 Row(
   crossAxisAlignment: CrossAxisAlignment.baseline,
   textBaseline: TextBaseline.alphabetic,
-  children: [
-    const Text('A', style: TextStyle(fontSize: 30)),
-    const Text('B', style: TextStyle(fontSize: 60)),
+  children: const [
+    Text('Small', style: TextStyle(fontSize: 16)),
+    Text('Large', style: TextStyle(fontSize: 36)),
   ],
 );
 
-📌 G. Important Related Widgets:
-   - Row
-   - Column
-   - MainAxisAlignment
-   - CrossAxisAlignment
-   - MainAxisSize
-   - TextBaseline
-   - Wrap
-   - Flex
+📌 E. Stretch in Column
 
-📌 H. Practice Tasks:
-   1. Create a Row with MainAxisAlignment.center and CrossAxisAlignment.end.
-   2. Create a Column with MainAxisAlignment.spaceEvenly.
-   3. Compare spaceBetween, spaceAround, spaceEvenly side-by-side in Rows.
-   4. Use CrossAxisAlignment.stretch in a Row (full height children).
-   5. Use CrossAxisAlignment.stretch in a Column (full width children).
-   6. Align different sized Text widgets with baseline alignment.
-   7. Swap main/cross behaviors by exchanging Row and Column.
+SizedBox(
+  width: 240,
+  child: Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Container(height: 40, color: Colors.teal),
+      Container(height: 40, color: Colors.deepPurple),
+    ],
+  ),
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- CrossAxisAlignment
+- MainAxisAlignment
+- MainAxisSize
+- TextBaseline
+- Row
+- Column
+- Flex
+- TextDirection
+- VerticalDirection
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Compare start, end and center in a Row.
+2. Compare start, end and center in a Column.
+3. Use stretch in a Row and observe child height.
+4. Use stretch in a Column and observe child width.
+5. Align different font sizes with baseline in a Row.
+6. Remove textBaseline and observe the assertion for baseline alignment.
+7. Compare MainAxisAlignment with CrossAxisAlignment.
+8. Iterate over CrossAxisAlignment.values and print each name.
 
 ================================================================================
 */
