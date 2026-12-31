@@ -109,11 +109,12 @@ class TextDecorationStylePracticeApp extends StatelessWidget {
 2. name → String
    - Enum value-এর নাম: solid, double, dotted, dashed বা wavy।
 
-3. values → List<TextDecorationStyle>
-   - সব enum value-এর constant list।
-
-4. hashCode → int
+3. hashCode → int
    - Object hash code।
+
+📌 Static member:
+   - TextDecorationStyle.values → List<TextDecorationStyle>
+   - সব enum value-এর constant list; এটি instance property নয়।
 
 ================================================================================
 🇧🇩 4. TEXTDECORATIONSTYLE – INHERITED ENUM METHODS AND OPERATORS
