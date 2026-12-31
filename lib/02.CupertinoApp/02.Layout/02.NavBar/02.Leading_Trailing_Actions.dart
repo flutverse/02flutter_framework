@@ -10,7 +10,26 @@ class RootApp extends StatelessWidget {
   Widget build(BuildContext context) => const CupertinoApp(
         debugShowCheckedModeBanner: false,
         theme: CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
-        home: ActionsPage(),
+        home: ActionsHomePage(),
+      );
+}
+
+class ActionsHomePage extends StatelessWidget {
+  const ActionsHomePage({super.key});
+
+  @override
+  Widget build(BuildContext context) => CupertinoPageScaffold(
+        navigationBar: const CupertinoNavigationBar(middle: Text('Home')),
+        child: SafeArea(
+          child: Center(
+            child: CupertinoButton.filled(
+              onPressed: () => Navigator.of(context).push(
+                CupertinoPageRoute<void>(builder: (_) => const ActionsPage()),
+              ),
+              child: const Text('Open profile actions'),
+            ),
+          ),
+        ),
       );
 }
 
