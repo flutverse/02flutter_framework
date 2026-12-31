@@ -1,112 +1,63 @@
 // File: 06.iOS_Auto_DarkMode.dart
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const AppearanceApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class AppearanceApp extends StatelessWidget {
+  const AppearanceApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final systemBrightness = MediaQuery.platformBrightnessOf(context);
-
-    return MaterialApp(
+    return CupertinoApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(
-          // 🏷️ title: অ্যাপ বারের শিরোনাম
-          // 🔹 Default: null
-          // 📋 All Options: [Widget?, null]
-          title: const Text('iOS Auto Dark Mode Practice'),
-          // 🏷️ backgroundColor: অ্যাপ বারের ব্যাকগ্রাউন্ড
-          // 🔹 Default: ThemeData.primaryColor
-          // 📋 All Options: [Color?, null]
-          backgroundColor: systemBrightness == Brightness.dark
-              ? Colors.indigo.shade800
-              : Colors.blue,
-          // 🏷️ foregroundColor: শিরোনাম ও আইকনের রঙ
-          // 🔹 Default: null
-          // 📋 All Options: [Color?, null]
-          foregroundColor: Colors.white,
-        ),
-        body: Center(
-          child: CupertinoTheme(
-            // 🏷️ data: সিস্টেমের platform brightness অনুযায়ী theme সেট করা
-            // 🔹 Default: inherited CupertinoThemeData
-            // 📋 All Options: [CupertinoThemeData]
-            data: CupertinoThemeData(
-              // 🏷️ brightness: সিস্টেমের current brightness
-              // 🔹 Default: Brightness.light
-              // 📋 All Options: [Brightness.light, Brightness.dark]
-              brightness: systemBrightness,
-              // 🏷️ primaryColor: iOS অ্যাকশন রঙ
-              // 🔹 Default: CupertinoColors.systemBlue
-              // 📋 All Options: [Color, CupertinoDynamicColor]
-              primaryColor: systemBrightness == Brightness.dark
-                  ? CupertinoColors.systemTeal
-                  : CupertinoColors.systemBlue,
-              // 🏷️ scaffoldBackgroundColor: পেজের বেস রঙ
-              // 🔹 Default: CupertinoColors.systemGroupedBackground
-              // 📋 All Options: [Color, CupertinoDynamicColor]
-              scaffoldBackgroundColor: systemBrightness == Brightness.dark
-                  ? CupertinoColors.systemGroupedBackground.darkColor
-                  : CupertinoColors.systemGroupedBackground,
-            ),
-            child: Builder(
-              builder: (context) {
-                final theme = CupertinoTheme.of(context);
-                final modeLabel = theme.brightness == Brightness.dark
-                    ? 'Dark Mode'
-                    : 'Light Mode';
+      theme: const CupertinoThemeData(
+        brightness: Brightness.light,
+        primaryColor: CupertinoColors.systemTeal,
+        scaffoldBackgroundColor: CupertinoColors.systemGroupedBackground,
+      ),
+      darkTheme: const CupertinoThemeData(
+        brightness: Brightness.dark,
+        primaryColor: CupertinoColors.systemTeal,
+        scaffoldBackgroundColor: CupertinoColors.systemGroupedBackground,
+      ),
+      themeMode: ThemeMode.system,
+      home: const AppearancePage(),
+    );
+  }
+}
 
-                return Container(
-                  width: 330,
-                  padding: const EdgeInsets.all(24),
-                  decoration: BoxDecoration(
-                    color: theme.scaffoldBackgroundColor,
-                    borderRadius: BorderRadius.circular(22),
-                    border: Border.all(
-                      color: theme.primaryColor.withAlpha(120),
-                      width: 1.5,
-                    ),
-                  ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      Icon(
-                        CupertinoIcons.sun_max_fill,
-                        // 🏷️ color: আইকনের রঙ
-                        // 🔹 Default: null
-                        // 📋 All Options: [Color?, null]
-                        color: theme.primaryColor,
-                        size: 42,
-                      ),
-                      const SizedBox(height: 18),
-                      Text(
-                        'System Mode: $modeLabel',
-                        // 🏷️ style: current brightness-ভিত্তিক text styling
-                        // 🔹 Default: DefaultTextStyle
-                        // 📋 All Options: [TextStyle?, null]
-                        style: theme.textTheme.navTitleTextStyle,
-                      ),
-                      const SizedBox(height: 10),
-                      CupertinoButton(
-                        // 🏷️ onPressed: বাটনে ক্লিক হলে কার্যক্রম
-                        // 🔹 Default: null
-                        // 📋 All Options: [VoidCallback]
-                        onPressed: () {},
-                        // 🏷️ color: বাটনের প্রধান রঙ
-                        // 🔹 Default: null
-                        // 📋 All Options: [Color?, null]
-                        color: theme.primaryColor,
-                        child: const Text('Active Theme'),
-                      ),
-                    ],
-                  ),
-                );
-              },
-            ),
+class AppearancePage extends StatelessWidget {
+  const AppearancePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final brightness = CupertinoTheme.brightnessOf(context);
+    final mode = brightness == Brightness.dark ? 'Dark' : 'Light';
+
+    return CupertinoPageScaffold(
+      navigationBar: const CupertinoNavigationBar(
+        middle: Text('System Appearance'),
+      ),
+      child: SafeArea(
+        child: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                brightness == Brightness.dark
+                    ? CupertinoIcons.moon_fill
+                    : CupertinoIcons.sun_max_fill,
+                size: 48,
+                color: CupertinoTheme.of(context).primaryColor,
+              ),
+              const SizedBox(height: 16),
+              Text('Current appearance: $mode'),
+              const SizedBox(height: 8),
+              const Text(
+                'Change the device appearance to test automatic switching.',
+                textAlign: TextAlign.center,
+              ),
+            ],
           ),
         ),
       ),
@@ -116,149 +67,84 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: iOS Auto Dark Mode)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-📌 উইজেট ট্রি:
-   MaterialApp ➔ Scaffold ➔ AppBar + Center ➔ CupertinoTheme ➔ Container ➔ CupertinoButton
-
-📌 iOS Auto Dark Mode-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - MediaQuery.platformBrightnessOf(context) ব্যবহার করে সিস্টেমের আলো/অন্ধকার মোড
-     অনুযায়ী CupertinoThemeData স্বয়ংক্রিয়ভাবে আপডেট হয়।
-2. প্যারামিটার ম্যাপিং:
-   - brightness, primaryColor, scaffoldBackgroundColor ব্যবহার করে theme runtime-এ
-     adaptive styling নিশ্চিত করা হয়।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: iOS Auto DarkMode)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   CupertinoApp ➔ CupertinoPageScaffold ➔ ... ➔ [ 🎯 iOS Auto DarkMode ]
-
-📌 iOS Auto DarkMode-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - iOS Auto DarkMode কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Default`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Options`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `data`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `brightness`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `primaryColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `scaffoldBackgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `builder`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - iOS Auto DarkMode-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+CupertinoApp-এর theme, darkTheme ও themeMode ব্যবহার করে system appearance
+অনুযায়ী light/dark theme নির্বাচন করা হয়েছে। Device appearance পরিবর্তন করে
+ফলাফল পরীক্ষা করুন।
 
 ================================================================================
-🇧🇩 3. IOS AUTO DARKMODE – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-
-iOS Auto DarkMode:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. Default: এই ফাইলে ব্যবহৃত named argument
-  // 4. Options: এই ফাইলে ব্যবহৃত named argument
-  // 5. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 6. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 7. data: এই ফাইলে ব্যবহৃত named argument
-  // 8. brightness: এই ফাইলে ব্যবহৃত named argument
-  // 9. primaryColor: এই ফাইলে ব্যবহৃত named argument
-  // 10. scaffoldBackgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 11. builder: এই ফাইলে ব্যবহৃত named argument
-  // 12. width: এই ফাইলে ব্যবহৃত named argument
-  // 13. padding: এই ফাইলে ব্যবহৃত named argument
-  // 14. decoration: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+1. theme light appearance-এর CupertinoThemeData।
+2. darkTheme dark appearance-এর CupertinoThemeData।
+3. themeMode: ThemeMode.system platform setting অনুসরণ করে।
+4. CupertinoTheme.brightnessOf(context) কার্যকর Cupertino brightness দেয়।
+5. brightness অনুযায়ী moon বা sun icon দেখানো হয়।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – THEMEDATA
+🇧🇩 3. LEARNING TOPIC – AUTOMATIC DARK MODE
 ================================================================================
-
-ThemeData:
-  // এই ফাইলে শনাক্ত companion/configuration type: ThemeData
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+Automatic dark mode মানে app নিজে সময় নির্ধারণ করে না; platform-এর current
+brightness অনুসারে উপযুক্ত theme নির্বাচন করে। CupertinoApp-এ theme ও darkTheme
+দেওয়া এবং themeMode system রাখা হলে device appearance পরিবর্তনের সঙ্গে app theme
+পরিবর্তিত হয়। নির্দিষ্ট theme জোর করে ব্যবহার করতে ThemeMode.light বা dark দিন।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE
 ================================================================================
+CupertinoApp:
+- theme: CupertinoThemeData?; light/default theme।
+- darkTheme: CupertinoThemeData?; dark theme।
+- themeMode: ThemeMode; কোন theme সক্রিয় হবে তা নির্ধারণ করে।
 
-📌 A. Basic use
-   - `iOS Auto DarkMode`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+ThemeMode:
+- system: platform brightness অনুসরণ করে।
+- light: সবসময় light theme।
+- dark: সবসময় dark theme।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, Default, Options, backgroundColor` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+Brightness:
+- light
+- dark
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+- CupertinoTheme.brightnessOf(context): effective Cupertino brightness।
+- MediaQuery.platformBrightnessOf(context): platform brightness।
+- CupertinoTheme.of(context): active theme data।
+- CupertinoDynamicColor.resolveFrom(context): context অনুযায়ী color resolve।
+- WidgetsBindingObserver: platform brightness পরিবর্তনের custom handling-এর
+  প্রয়োজন হলে ব্যবহার করা যায়।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+- themeMode system, light ও dark করে তুলনা করুন।
+- light এবং dark theme-এর background আলাদা করুন।
+- CupertinoColors-এর dynamic system color ব্যবহার করুন।
+- text ও background-এর contrast দুই appearance-এ যাচাই করুন।
+- শুধু Cupertino theme নয়, app-এর custom color-ও উভয় mode-এ পরীক্ষা করুন।
 
-📌 G. Important Related Widgets / APIs:
-   - iOS Auto DarkMode, ThemeData, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+- CupertinoApp
+- CupertinoThemeData
+- CupertinoTheme
+- CupertinoDynamicColor
+- MediaQuery
+- ThemeMode
+- Brightness
+- WidgetsBindingObserver
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে iOS Auto DarkMode-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
-
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+1. device appearance light ও dark করে app পরীক্ষা করুন।
+2. ThemeMode.light এবং ThemeMode.dark প্রয়োগ করে দেখুন।
+3. দুই theme-এর primaryColor আলাদা করুন।
+4. একটি dynamic color দিয়ে background তৈরি করুন।
+5. automatic theme পরিবর্তনের ফলাফল নিজের ভাষায় ব্যাখ্যা করুন।
 ================================================================================
 */
