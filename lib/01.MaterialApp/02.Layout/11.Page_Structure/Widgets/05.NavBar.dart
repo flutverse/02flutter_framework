@@ -1,174 +1,418 @@
-// File: 05.NavBar.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const NavigationBarPracticeApp());
+
+class NavigationBarPracticeApp extends StatelessWidget {
+  const NavigationBarPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('05.NavBar Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(useMaterial3: true),
+      home: const NavigationBarPracticePage(),
+    );
+  }
+}
+
+class NavigationBarPracticePage extends StatefulWidget {
+  const NavigationBarPracticePage({super.key});
+
+  @override
+  State<NavigationBarPracticePage> createState() =>
+      _NavigationBarPracticePageState();
+}
+
+class _NavigationBarPracticePageState extends State<NavigationBarPracticePage> {
+  int _selectedIndex = 0;
+
+  static const List<Widget> _pages = [
+    Center(child: Text('Home page')),
+    Center(child: Text('Search page')),
+    Center(child: Text('Profile page')),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('NavigationBar Practice')),
+      body: _pages[_selectedIndex],
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _selectedIndex,
+        onDestinationSelected: (index) {
+          setState(() => _selectedIndex = index);
+        },
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.home_outlined),
+            selectedIcon: Icon(Icons.home),
+            label: 'Home',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.search_outlined),
+            selectedIcon: Icon(Icons.search),
+            label: 'Search',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.person_outline),
+            selectedIcon: Icon(Icons.person),
+            label: 'Profile',
+          ),
+        ],
       ),
-      body: Center(
-        child: NavigationBar(
-          selectedIndex: 0,
-          destinations: const [
-            NavigationDestination(icon: Icon(Icons.home), label: "Home"),
-            NavigationDestination(
-              icon: Icon(Icons.settings),
-              label: "Settings",
-            ),
-          ],
-          onDestinationSelected: (index) {},
-        ),
-      ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: NavigationBar)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 NavigationBar ]
-
-📌 NavigationBar-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - Material 3 navigation bar তৈরি করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর layout, sizing, direction, child এবং callback parameter-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: NavBar)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 NavBar ]
-
-📌 NavBar-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - NavBar কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `selectedIndex`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `destinations`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `icon`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `label`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onDestinationSelected`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - NavBar-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. NavigationBarPracticePage একটি StatefulWidget।
+2. _selectedIndex selected destination-এর index রাখে।
+3. Scaffold.bottomNavigationBar-এ NavigationBar রাখা হয়েছে।
+4. destinations list-এ তিনটি NavigationDestination রয়েছে।
+5. NavigationDestination.icon unselected state-এর icon দেখায়।
+6. selectedIcon selected state-এর icon দেখায়।
+7. onDestinationSelected নতুন index ফেরত দেয়।
+8. setState() selected index update করে এবং body-এর corresponding page দেখায়।
 
 ================================================================================
-🇧🇩 3. NAVBAR – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – NAVIGATIONBAR
 ================================================================================
 
-NavBar:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. selectedIndex: এই ফাইলে ব্যবহৃত named argument
-  // 6. destinations: এই ফাইলে ব্যবহৃত named argument
-  // 7. icon: এই ফাইলে ব্যবহৃত named argument
-  // 8. label: এই ফাইলে ব্যবহৃত named argument
-  // 9. onDestinationSelected: এই ফাইলে ব্যবহৃত named argument
-  // 10. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 NavigationBar-এর কাজ:
+   - Material 3 bottom navigation component তৈরি করে।
+   - App-এর primary destinations-এর মধ্যে switch করতে ব্যবহার হয়।
+   - সাধারণত 3–5টি top-level destination-এর জন্য উপযোগী।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Widget type:
+   - NavigationBar একটি StatelessWidget।
+   - selectedIndex parent state থেকে controlled হয়।
+   - এটি নিজে selectedIndex update করে না; onDestinationSelected callback দেয়।
+
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. destinations required এবং অন্তত দুটি NavigationDestination থাকতে হবে।
+   2. selectedIndex default 0 এবং valid destination range-এর মধ্যে হতে হবে।
+   3. onDestinationSelected selected destination-এর index callback দেয়।
+   4. height null হলে theme default; theme value না থাকলে 80 logical pixels।
+   5. animationDuration null হলে default transition duration 500ms।
+   6. labelBehavior null হলে theme/default NavigationDestinationLabelBehavior.alwaysShow।
+   7. maintainBottomViewPadding default false।
+   8. indicatorColor ও indicatorShape selected destination indicator configure করে।
+   9. NavigationBar নিজে page state manage করে না; parent body/page update করে।
+   10. Material 3 app-এ BottomNavigationBar-এর পরিবর্তে NavigationBar preferred।
+
+📌 শেখার লক্ষ্য:
+   - NavigationDestination তৈরি করা।
+   - selectedIndex ও onDestinationSelected পরিচালনা করা।
+   - Label behavior ও indicator customize করা।
+   - NavigationBar ও BottomNavigationBar তুলনা করা।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 4. MAIN API REFERENCE – NAVIGATIONBAR
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+NavigationBar({
+  Key? key,
+  Duration? animationDuration,
+  int selectedIndex = 0,
+  required List<Widget> destinations,
+  ValueChanged<int>? onDestinationSelected,
+  Color? backgroundColor,
+  double? elevation,
+  Color? shadowColor,
+  Color? surfaceTintColor,
+  Color? indicatorColor,
+  ShapeBorder? indicatorShape,
+  double? height,
+  NavigationDestinationLabelBehavior? labelBehavior,
+  WidgetStateProperty<Color?>? overlayColor,
+  WidgetStateProperty<TextStyle?>? labelTextStyle,
+  EdgeInsetsGeometry? labelPadding,
+  bool maintainBottomViewPadding = false,
+})
+
+📌 Constructor Parameters:
+
+1. key → Key?
+   - Widget identity নির্ধারণ করে।
+
+2. animationDuration → Duration?
+   - Selected/unselected destination transition duration।
+   - null হলে framework default 500ms ব্যবহার করে।
+
+3. selectedIndex → int
+   - Default 0।
+   - Currently selected destination-এর index।
+   - destinations range-এর মধ্যে হতে হবে।
+
+4. destinations → List<Widget>
+   - Required।
+   - সাধারণত NavigationDestination widgets-এর list।
+   - অন্তত দুটি destination থাকতে হবে।
+
+5. onDestinationSelected → ValueChanged<int>?
+   - Destination select হলে index callback।
+
+6. backgroundColor → Color?
+   - NavigationBar background color।
+
+7. elevation → double?
+   - NavigationBar Material elevation।
+
+8. shadowColor → Color?
+   - Elevation shadow color।
+
+9. surfaceTintColor → Color?
+   - Material 3 surface tint overlay color।
+
+10. indicatorColor → Color?
+    - Selected destination indicator color।
+
+11. indicatorShape → ShapeBorder?
+    - Selected destination indicator shape।
+
+12. height → double?
+    - NavigationBar height।
+    - null হলে NavigationBarThemeData.height; সেটিও null হলে default 80।
+
+13. labelBehavior → NavigationDestinationLabelBehavior?
+    - Destination label কখন দেখাবে তা নির্ধারণ করে।
+
+14. overlayColor → WidgetStateProperty<Color?>?
+    - Focus, hover ও pressed state-এর overlay color।
+
+15. labelTextStyle → WidgetStateProperty<TextStyle?>?
+    - Selected/unselected/disabled label text style।
+
+16. labelPadding → EdgeInsetsGeometry?
+    - Destination label-এর padding।
+
+17. maintainBottomViewPadding → bool
+    - Default false।
+    - SafeArea-এর bottom padding-এর বদলে bottom viewPadding maintain করবে কি না।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 NAVIGATIONDESTINATION – CONSTRUCTOR
 ================================================================================
 
-📌 A. Basic use
-   - `NavBar`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+const NavigationDestination({
+  Key? key,
+  required Widget icon,
+  Widget? selectedIcon,
+  required String label,
+  String? tooltip,
+  bool enabled = true,
+})
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, selectedIndex` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+📌 Constructor Parameters:
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. key → Key?
+   - Widget identity নির্ধারণ করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. icon → Widget
+   - Required।
+   - Unselected state-এর icon।
 
-📌 G. Important Related Widgets / APIs:
-   - NavBar, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. selectedIcon → Widget?
+   - Selected state-এর optional icon।
+   - null হলে icon-ই ব্যবহার হয়।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে NavBar-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+4. label → String
+   - Required।
+   - Destination-এর text label।
+
+5. tooltip → String?
+   - Long press-এ tooltip text।
+   - null হলে label ব্যবহার হয়।
+
+6. enabled → bool
+   - Default true।
+   - Destination selectable হবে কি না।
+
+================================================================================
+🇧🇩 4.2 NAVIGATIONDESTINATIONLABELBEHAVIOR – ENUM VALUES
+================================================================================
+
+1. NavigationDestinationLabelBehavior.alwaysShow
+   - Selected ও unselected—সব destination label দেখায়।
+   - Default behavior।
+
+2. NavigationDestinationLabelBehavior.alwaysHide
+   - কোনো destination label দেখায় না।
+
+3. NavigationDestinationLabelBehavior.onlyShowSelected
+   - শুধু selected destination-এর label দেখায়।
+
+================================================================================
+🇧🇩 4.3 NAVIGATIONBARTHEMEDATA – CONSTRUCTOR
+================================================================================
+
+NavigationBarThemeData({
+  double? height,
+  Color? backgroundColor,
+  double? elevation,
+  Color? shadowColor,
+  Color? surfaceTintColor,
+  Color? indicatorColor,
+  ShapeBorder? indicatorShape,
+  WidgetStateProperty<TextStyle?>? labelTextStyle,
+  WidgetStateProperty<IconThemeData?>? iconTheme,
+  NavigationDestinationLabelBehavior? labelBehavior,
+  WidgetStateProperty<Color?>? overlayColor,
+  EdgeInsetsGeometry? labelPadding,
+})
+
+📌 Important Properties:
+   - height: NavigationBar height।
+   - backgroundColor: Bar background।
+   - elevation: Material elevation।
+   - shadowColor: Shadow color।
+   - surfaceTintColor: Surface tint।
+   - indicatorColor: Selected indicator color।
+   - indicatorShape: Selected indicator shape।
+   - labelTextStyle: Destination label text style।
+   - iconTheme: Selected/unselected icon theme।
+   - labelBehavior: Label visibility behavior।
+   - overlayColor: Focus/hover/pressed overlay।
+   - labelPadding: Label padding।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Scaffold.bottomNavigationBar
+   - NavigationBar-এর standard Scaffold slot।
+
+2. NavigationDestination
+   - NavigationBar-এর individual destination।
+
+3. NavigationBarTheme
+   - Descendant NavigationBar-এর theme দেয়।
+
+4. NavigationBarThemeData
+   - NavigationBar visual configuration ধারণ করে।
+
+5. BottomNavigationBar
+   - Material 2-style bottom navigation component।
+
+6. NavigationRail
+   - Wide layout-এর side navigation component।
+
+7. NavigationDrawer
+   - Material 3 navigation drawer।
+
+8. SafeArea
+   - System safe-area inset handle করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Show only selected label
+
+NavigationBar(
+  labelBehavior: NavigationDestinationLabelBehavior.onlyShowSelected,
+  selectedIndex: selectedIndex,
+  onDestinationSelected: (index) {
+    setState(() => selectedIndex = index);
+  },
+  destinations: const [
+    NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
+    NavigationDestination(icon: Icon(Icons.search), label: 'Search'),
+  ],
+);
+
+📌 B. Hide all labels
+
+NavigationBar(
+  labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
+  destinations: const [
+    NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
+    NavigationDestination(icon: Icon(Icons.search), label: 'Search'),
+  ],
+);
+
+📌 C. Custom indicator
+
+NavigationBar(
+  indicatorColor: Colors.deepPurple.shade100,
+  indicatorShape: RoundedRectangleBorder(
+    borderRadius: BorderRadius.circular(12),
+  ),
+  destinations: const [
+    NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
+    NavigationDestination(icon: Icon(Icons.search), label: 'Search'),
+  ],
+);
+
+📌 D. Disable destination
+
+const NavigationDestination(
+  icon: Icon(Icons.lock_outline),
+  label: 'Restricted',
+  enabled: false,
+);
+
+📌 E. Custom height and animation
+
+NavigationBar(
+  height: 88,
+  animationDuration: const Duration(milliseconds: 300),
+  destinations: const [
+    NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
+    NavigationDestination(icon: Icon(Icons.person), label: 'Profile'),
+  ],
+);
+
+📌 F. Theme-wide NavigationBar style
+
+ThemeData(
+  navigationBarTheme: NavigationBarThemeData(
+    height: 80,
+    indicatorColor: Colors.teal.shade100,
+    labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+  ),
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- NavigationBar
+- NavigationDestination
+- NavigationDestinationLabelBehavior
+- NavigationBarTheme
+- NavigationBarThemeData
+- NavigationIndicator
+- BottomNavigationBar
+- NavigationRail
+- NavigationDrawer
+- Scaffold
+- SafeArea
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a NavigationBar with three destinations.
+2. Update selectedIndex using onDestinationSelected.
+3. Display the selected page in Scaffold.body.
+4. Compare all NavigationDestinationLabelBehavior values.
+5. Use selectedIcon for selected destinations.
+6. Disable one destination.
+7. Change indicatorColor and indicatorShape.
+8. Change height and animationDuration.
+9. Configure NavigationBarThemeData.
+10. Compare NavigationBar with BottomNavigationBar and NavigationRail.
 
 ================================================================================
 */
