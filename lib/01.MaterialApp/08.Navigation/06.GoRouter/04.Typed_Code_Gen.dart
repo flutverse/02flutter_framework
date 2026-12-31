@@ -27,6 +27,7 @@ class TypedCodeGenLessonApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MaterialApp.router(
         debugShowCheckedModeBanner: false,
+        theme: ThemeData(colorSchemeSeed: Colors.teal),
         routerConfig: _router,
       );
 }
