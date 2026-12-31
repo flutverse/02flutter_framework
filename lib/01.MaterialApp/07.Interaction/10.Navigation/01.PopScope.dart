@@ -6,7 +6,8 @@ class PopScopeLessonApp extends StatelessWidget {
   const PopScopeLessonApp({super.key});
 
   @override
-  Widget build(BuildContext context) => const MaterialApp(
+  Widget build(BuildContext context) => MaterialApp(
+        theme: ThemeData(colorSchemeSeed: Colors.teal),
         debugShowCheckedModeBanner: false,
         home: PopScopeHomePage(),
       );
@@ -30,6 +31,7 @@ class _PopScopeHomePageState extends State<PopScopeHomePage> {
       body: PopScope<void>(
         canPop: _allowPop,
         onPopInvokedWithResult: (didPop, result) {
+          if (!mounted) return;
           setState(() {
             _message = didPop
                 ? 'Route was popped'
