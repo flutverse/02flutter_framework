@@ -10,7 +10,8 @@ class SignCanvasPracticeApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: SignCanvasPracticePage(),
     );
@@ -27,9 +28,9 @@ class SignCanvasPracticePage extends StatefulWidget {
 class _SignCanvasPracticePageState extends State<SignCanvasPracticePage> {
   late final SignatureController _controller = SignatureController(
     penStrokeWidth: 3,
-    penColor: Colors.black,
+    penColor: Colors.teal,
     exportBackgroundColor: Colors.white,
-    exportPenColor: Colors.black,
+    exportPenColor: Colors.teal,
   );
 
   Uint8List? _signatureBytes;
