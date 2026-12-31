@@ -1,86 +1,46 @@
-// File: 01.SingleChildScrollView.dart
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const SingleChildScrollViewPracticeApp());
+
+class SingleChildScrollViewPracticeApp extends StatelessWidget {
+  const SingleChildScrollViewPracticeApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
-        appBar: AppBar(
-          title: const Text('01.SingleChildScrollView Practice'),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
-        ),
-        body: Center(
+        appBar: AppBar(title: const Text('SingleChildScrollView Practice')),
+        body: SafeArea(
           child: SingleChildScrollView(
-            // 🏷️ scrollDirection: scroll-এর দিক নির্ধারণ করে
-            // 🔹 Default: Axis.vertical
-            // 📋 All Options: Axis.vertical, Axis.horizontal
             scrollDirection: Axis.vertical,
-
-            // 🏷️ reverse: scroll-এর শুরু ও শেষ উল্টে দেয়
-            // 🔹 Default: false
-            // 📋 All Options: true, false
             reverse: false,
-
-            // 🏷️ padding: content-এর চারপাশে padding দেয়
-            // 🔹 Default: null
-            // 📋 All Options: EdgeInsetsGeometry?
             padding: const EdgeInsets.all(16),
-
-            // 🏷️ primary: এটি primary scroll view কিনা
-            // 🔹 Default: null (scrollDirection vertical হলে true)
-            // 📋 All Options: true, false, null
-            primary: null,
-
-            // 🏷️ physics: scroll-এর physics behavior
-            // 🔹 Default: null (platform default)
-            // 📋 All Options: ScrollPhysics?, AlwaysScrollableScrollPhysics, BouncingScrollPhysics, ClampingScrollPhysics, NeverScrollableScrollPhysics
             physics: const AlwaysScrollableScrollPhysics(),
-
-            // 🏷️ controller: scroll position control
-            // 🔹 Default: null
-            // 📋 All Options: ScrollController?
-            controller: null,
-
-            // 🏷️ child: single scrollable child
-            // 🔹 Default: null
-            // 📋 All Options: Widget?
+            dragStartBehavior: DragStartBehavior.start,
+            clipBehavior: Clip.hardEdge,
+            hitTestBehavior: HitTestBehavior.opaque,
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             child: Column(
-              children: List<Widget>.generate(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: List.generate(
                 20,
-                (index) => Text(
-                  "Scrollable item $index",
-                  style: const TextStyle(fontSize: 20),
+                (index) => Card(
+                  child: ListTile(
+                    leading: CircleAvatar(child: Text('${index + 1}')),
+                    title: Text('Scrollable item ${index + 1}'),
+                    subtitle: const Text('Single child contains multiple items'),
+                  ),
                 ),
               ),
             ),
-
-            // 🏷️ dragStartBehavior: drag gesture শুরুর behavior
-            // 🔹 Default: DragStartBehavior.start
-            // 📋 All Options: DragStartBehavior.start, DragStartBehavior.down
-            dragStartBehavior: DragStartBehavior.start,
-
-            // 🏷️ clipBehavior: content clip করার behavior
-            // 🔹 Default: Clip.hardEdge
-            // 📋 All Options: Clip.none, Clip.hardEdge, Clip.antiAlias, Clip.antiAliasWithSaveLayer
-            clipBehavior: Clip.hardEdge,
-
-            // 🏷️ restorationId: state restoration id
-            // 🔹 Default: null
-            // 📋 All Options: String?
-            restorationId: null,
-
-            // 🏷️ keyboardDismissBehavior: keyboard dismiss behavior
-            // 🔹 Default: ScrollViewKeyboardDismissBehavior.manual
-            // 📋 All Options: ScrollViewKeyboardDismissBehavior.manual, ScrollViewKeyboardDismissBehavior.onDrag
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.manual,
           ),
         ),
       ),
@@ -90,22 +50,70 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: SingleChildScrollView)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 SingleChildScrollView ]
 
-📌 SingleChildScrollView-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - একটি বড় single child-কে scrollable করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - scrollDirection, reverse, padding, primary, physics, controller, child,
-     dragStartBehavior, clipBehavior, restorationId, keyboardDismissBehavior
+1. MaterialApp ও Scaffold app structure তৈরি করে।
+2. SafeArea content-কে device safe insets-এর মধ্যে রাখে।
+3. SingleChildScrollView একটি child subtree-কে vertical scrollable করে।
+4. padding content-এর চারপাশে 16 logical pixels spacing দেয়।
+5. Column একাধিক ListTile-কে একটি single child subtree-তে সাজায়।
+6. List.generate 20টি Card তৈরি করে।
+7. keyboardDismissBehavior.onDrag scroll করার সময় keyboard dismiss করে।
+8. hitTestBehavior.opaque scrollable area-তে gesture hit testing নিশ্চিত করে।
 
 ================================================================================
-Section 3: SingleChildScrollView – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – SINGLECHILDSCROLLVIEW
 ================================================================================
+
+📌 SingleChildScrollView-এর কাজ:
+   - একটি single child widget-কে scrollable করে।
+   - Child-এর মধ্যে Column, Row, Stack বা অন্য multi-child widget রাখা যায়।
+   - ছোট content সাধারণত পুরোটা দেখা যায়, কিন্তু ছোট screen বা বড় content হলে
+     scroll করা যায়।
+
+📌 Widget type:
+   - SingleChildScrollView একটি StatelessWidget।
+   - এটি একটি child গ্রহণ করে; children list গ্রহণ করে না।
+
+📌 Constraints:
+   1. Scroll direction বরাবর child unbounded constraints পায়।
+   2. Cross axis-এ child সাধারণত viewport-এর constraints পায়।
+   3. Vertical scroll view-এর child Column হলে Expanded/Flexible সরাসরি ব্যবহার
+      করলে unbounded height-এর কারণে error হতে পারে।
+   4. Expanded/Flexible দরকার হলে LayoutBuilder + ConstrainedBox এবং প্রয়োজনে
+      IntrinsicHeight pattern ব্যবহার করা যায়; IntrinsicHeight layout cost বাড়ায়।
+
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. scrollDirection default Axis.vertical।
+   2. reverse default false।
+   3. padding default null; নিজে padding চাইলে নির্দিষ্ট করে দাও।
+   4. primary default null; controller না থাকলে ambient PrimaryScrollController
+      inherit হতে পারে।
+   5. physics default null; platform ScrollBehavior থেকে behavior আসে।
+   6. controller default null।
+   7. child default null।
+   8. dragStartBehavior default DragStartBehavior.start।
+   9. clipBehavior default Clip.hardEdge।
+   10. hitTestBehavior default HitTestBehavior.opaque।
+   11. keyboardDismissBehavior null হলে ScrollConfiguration থেকে behavior নেয়।
+   12. SingleChildScrollView-এ shrinkWrap parameter নেই।
+
+📌 Performance:
+   - SingleChildScrollView child subtree-এর সব widget একসঙ্গে তৈরি করে।
+   - অনেক বা অসীম item-এর list-এর জন্য ListView.builder বেশি efficient।
+   - এটি lazy list replacement নয়।
+
+📌 শেখার লক্ষ্য:
+   - Single child scrollable তৈরি করা।
+   - Vertical ও horizontal scrolling বোঝা।
+   - Unbounded constraints এবং Expanded/Flexible সমস্যা বোঝা।
+   - SingleChildScrollView ও ListView-এর পার্থক্য বোঝা।
+
+================================================================================
+🇧🇩 4. MAIN API REFERENCE – SINGLECHILDSCROLLVIEW
+================================================================================
+
 SingleChildScrollView({
   Key? key,
   Axis scrollDirection = Axis.vertical,
@@ -117,165 +125,268 @@ SingleChildScrollView({
   Widget? child,
   DragStartBehavior dragStartBehavior = DragStartBehavior.start,
   Clip clipBehavior = Clip.hardEdge,
+  HitTestBehavior hitTestBehavior = HitTestBehavior.opaque,
   String? restorationId,
-  ScrollViewKeyboardDismissBehavior keyboardDismissBehavior = ScrollViewKeyboardDismissBehavior.manual,
+  ScrollViewKeyboardDismissBehavior? keyboardDismissBehavior,
 })
 
-Section 4: ScrollPhysics – ALL MAIN PROPERTIES WITH DEFAULT VALUES
-================================================================================
-ScrollPhysics({
-  ScrollPhysics? parent,
-})
-AlwaysScrollableScrollPhysics
-BouncingScrollPhysics
-ClampingScrollPhysics
-NeverScrollableScrollPhysics
-RangeMaintainingScrollPhysics
+📌 Constructor Parameters:
 
-Section 5: EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-Snippets:
-  SingleChildScrollView(
-    scrollDirection: Axis.horizontal,
-    child: Row(children: [...]),
-  )
+1. key
+   - Type: Key?
+   - Default: null
+   - Widget identity নির্ধারণ করে।
 
-Related widgets: ListView, CustomScrollView, PageView, DraggableScrollableSheet
+2. scrollDirection
+   - Type: Axis
+   - Default: Axis.vertical
+   - Horizontal বা vertical scrolling নির্ধারণ করে।
 
-Practice tasks:
-  1. Horizontal scrolling image gallery তৈরি করুন।
-  2. SingleChildScrollView + Column দিয়ে long form তৈরি করুন।
-================================================================================
-*/
+3. reverse
+   - Type: bool
+   - Default: false
+   - Scroll direction reverse করে।
 
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: SingleChildScrollView)
-================================================================================
+4. padding
+   - Type: EdgeInsetsGeometry?
+   - Default: null
+   - Child-এর চারপাশে padding দেয়।
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 SingleChildScrollView ]
+5. primary
+   - Type: bool?
+   - Default: null
+   - PrimaryScrollController inherit করবে কি না নির্ধারণ করে।
+   - true হলে explicit controller দেওয়া যাবে না।
 
-📌 SingleChildScrollView-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+6. physics
+   - Type: ScrollPhysics?
+   - Default: null
+   - Scroll interaction ও physics behavior নির্ধারণ করে।
 
-1. উদ্দেশ্য (Purpose):
-   - SingleChildScrollView কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
+7. controller
+   - Type: ScrollController?
+   - Default: null
+   - Scroll position read/control করতে ব্যবহৃত হয়।
+   - primary true হলে controller null হতে হবে।
 
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `scrollDirection`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Default`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Options`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `reverse`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `primary`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `physics`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `controller`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
+8. child
+   - Type: Widget?
+   - Default: null
+   - একমাত্র scrollable child।
 
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
+9. dragStartBehavior
+   - Type: DragStartBehavior
+   - Default: DragStartBehavior.start
+   - Drag gesture শুরু হওয়ার behavior নির্ধারণ করে।
 
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
+10. clipBehavior
+    - Type: Clip
+    - Default: Clip.hardEdge
+    - Scroll viewport-এর বাইরে content clipping behavior নির্ধারণ করে।
 
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
+11. hitTestBehavior
+    - Type: HitTestBehavior
+    - Default: HitTestBehavior.opaque
+    - Scrollable gesture detector-এর hit-test behavior নির্ধারণ করে।
 
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
+12. restorationId
+    - Type: String?
+    - Default: null
+    - Scroll position state restoration-এর identifier।
 
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - SingleChildScrollView-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+13. keyboardDismissBehavior
+    - Type: ScrollViewKeyboardDismissBehavior?
+    - Default: null
+    - Keyboard dismiss behavior নির্ধারণ করে; null হলে ScrollConfiguration থেকে নেয়।
 
 ================================================================================
-🇧🇩 3. SINGLECHILDSCROLLVIEW – API / CONFIGURATION REFERENCE
+🇧🇩 4.1 SCROLLDIRECTION – AXIS VALUES
 ================================================================================
 
-SingleChildScrollView:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. scrollDirection: এই ফাইলে ব্যবহৃত named argument
-  // 6. Default: এই ফাইলে ব্যবহৃত named argument
-  // 7. Options: এই ফাইলে ব্যবহৃত named argument
-  // 8. reverse: এই ফাইলে ব্যবহৃত named argument
-  // 9. padding: এই ফাইলে ব্যবহৃত named argument
-  // 10. primary: এই ফাইলে ব্যবহৃত named argument
-  // 11. physics: এই ফাইলে ব্যবহৃত named argument
-  // 12. controller: এই ফাইলে ব্যবহৃত named argument
-  // 13. style: এই ফাইলে ব্যবহৃত named argument
-  // 14. fontSize: এই ফাইলে ব্যবহৃত named argument
+1. Axis.vertical
+   - Vertical scrolling।
+   - Default value।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+2. Axis.horizontal
+   - Horizontal scrolling।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – EDGEINSETSGEOMETRY
+🇧🇩 4.2 SCROLLPHYSICS – COMMON IMPLEMENTATIONS
 ================================================================================
 
-EdgeInsetsGeometry:
-  // এই ফাইলে শনাক্ত companion/configuration type: EdgeInsetsGeometry
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+1. AlwaysScrollableScrollPhysics
+   - Content viewport-এর চেয়ে ছোট হলেও user scrolling gesture allow করে।
+
+2. BouncingScrollPhysics
+   - Scroll boundary-তে bounce effect দেয়।
+
+3. ClampingScrollPhysics
+   - Boundary-তে content clamp করে; Android-এর সাধারণ behavior।
+
+4. NeverScrollableScrollPhysics
+   - User-driven scrolling বন্ধ করে।
+
+5. RangeMaintainingScrollPhysics
+   - Scroll range পরিবর্তনের সময় position maintain করতে সাহায্য করে।
+
+📌 ScrollPhysics parent chain-এর মাধ্যমে একাধিক physics behavior combine করা যায়।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 5. RELATED API REFERENCE
 ================================================================================
 
-📌 A. Basic use
-   - `SingleChildScrollView`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. ListView
+   - Multiple child-এর lazy linear scrolling-এর জন্য বেশি efficient।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, scrollDirection` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+2. GridView
+   - Multiple child-এর lazy grid scrolling-এর জন্য।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+3. CustomScrollView
+   - Sliver-based complex scrolling layout তৈরি করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+4. PageView
+   - Page-by-page scrolling করে।
 
-📌 G. Important Related Widgets / APIs:
-   - SingleChildScrollView, EdgeInsetsGeometry, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+5. ScrollController
+   - Scroll position read, jump ও animate করতে ব্যবহৃত হয়।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে SingleChildScrollView-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+6. ScrollPosition
+   - Current scroll position ও metrics ধারণ করে।
+
+7. ScrollPhysics
+   - Scroll interaction behavior নির্ধারণ করে।
+
+8. SafeArea
+   - Device safe insets-এর মধ্যে content রাখে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Horizontal scrolling row
+
+SingleChildScrollView(
+  scrollDirection: Axis.horizontal,
+  child: Row(
+    children: List.generate(
+      10,
+      (index) => Container(
+        width: 120,
+        height: 100,
+        margin: const EdgeInsets.all(8),
+        color: Colors.teal,
+        child: Center(child: Text('Item ${index}')),
+      ),
+    ),
+  ),
+);
+
+📌 B. Long form
+
+SingleChildScrollView(
+  padding: const EdgeInsets.all(16),
+  child: Column(
+    children: const [
+      TextField(decoration: InputDecoration(labelText: 'Name')),
+      TextField(decoration: InputDecoration(labelText: 'Email')),
+      TextField(decoration: InputDecoration(labelText: 'Address')),
+    ],
+  ),
+);
+
+📌 C. ScrollController
+
+final ScrollController controller = ScrollController();
+
+SingleChildScrollView(
+  controller: controller,
+  child: Column(
+    children: List.generate(20, (index) => Text('Item ${index}')),
+  ),
+);
+
+// Dispose controller from the owning State:
+// @override
+// void dispose() {
+//   controller.dispose();
+//   super.dispose();
+// }
+
+📌 D. Scroll to top
+
+controller.animateTo(
+  0,
+  duration: const Duration(milliseconds: 300),
+  curve: Curves.easeInOut,
+);
+
+📌 E. Keyboard dismiss on drag
+
+SingleChildScrollView(
+  keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+  child: const Column(
+    children: [
+      TextField(),
+      TextField(),
+    ],
+  ),
+);
+
+📌 F. Fill viewport while allowing scrolling
+
+LayoutBuilder(
+  builder: (context, constraints) {
+    return SingleChildScrollView(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: constraints.maxHeight),
+        child: const Column(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text('Top content'),
+            Text('Bottom content'),
+          ],
+        ),
+      ),
+    );
+  },
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- SingleChildScrollView
+- Scrollable
+- ScrollController
+- ScrollPosition
+- ScrollPhysics
+- ScrollBehavior
+- ScrollMetrics
+- ScrollNotification
+- NotificationListener
+- Axis
+- DragStartBehavior
+- ScrollViewKeyboardDismissBehavior
+- ListView
+- GridView
+- CustomScrollView
+- PageView
+- SafeArea
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a vertical SingleChildScrollView with a Column.
+2. Change scrollDirection to Axis.horizontal.
+3. Compare reverse true and false.
+4. Use padding and compare with Padding widget.
+5. Add a ScrollController and read its offset.
+6. Animate the scroll position to the top.
+7. Dismiss the keyboard using onDrag.
+8. Compare AlwaysScrollableScrollPhysics and NeverScrollableScrollPhysics.
+9. Create a viewport-filling Column using LayoutBuilder and ConstrainedBox.
+10. Compare SingleChildScrollView with ListView.builder for many items.
 
 ================================================================================
 */
