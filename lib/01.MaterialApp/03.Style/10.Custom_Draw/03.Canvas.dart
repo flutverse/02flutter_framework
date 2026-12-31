@@ -1,175 +1,398 @@
-// File: 03.Canvas.dart
 import 'package:flutter/material.dart';
-
-void main() => runApp(const RootApp());
-
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
-  @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('03.Canvas Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: CustomPaint(
-          size: const Size(240, 160),
-          painter: _StylePainter(),
-        ),
-      ),
-    ),
-  );
-}
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: CustomPaint)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 CustomPaint ]
-
-📌 CustomPaint-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - Canvas painting, Paint, Path ও CustomPainter-এর ভিত্তি দেখানো।
-
-2. প্যারামিটার ম্যাপিং:
-   - উদাহরণে বিষয়টির গুরুত্বপূর্ণ constructor বা rendering option-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-   - visual style, painting, layout এবং accessibility-এর সম্পর্ক ব্যাখ্যা করা হয়েছে।
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 */
 
-class _StylePainter extends CustomPainter {
+void main() => runApp(const CanvasPracticeApp());
+
+class CanvasPracticeApp extends StatelessWidget {
+  const CanvasPracticeApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Canvas Practice')),
+        body: Center(
+          child: CustomPaint(
+            size: const Size(280, 200),
+            painter: _CanvasPainter(),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CanvasPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()
+    final background = Paint()..color = Colors.deepPurple.shade50;
+    canvas.drawRect(Offset.zero & size, background);
+
+    final fill = Paint()
       ..color = Colors.deepPurple
       ..style = PaintingStyle.fill;
-    canvas.drawCircle(size.center(Offset.zero), size.shortestSide * 0.3, paint);
+    canvas.drawCircle(
+      Offset(size.width * 0.25, size.height * 0.5),
+      35,
+      fill,
+    );
+
+    final stroke = Paint()
+      ..color = Colors.teal
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 5;
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(size.width * 0.5, 45, 100, 100),
+        const Radius.circular(16),
+      ),
+      stroke,
+    );
+
+    canvas.save();
+    canvas.translate(12, 12);
+    canvas.drawLine(
+      const Offset(0, 0),
+      const Offset(50, 0),
+      Paint()
+        ..color = Colors.orange
+        ..strokeWidth = 4,
+    );
+    canvas.restore();
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant _CanvasPainter oldDelegate) => false;
 }
 
 /*
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Canvas)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Canvas ]
-
-📌 Canvas-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Canvas কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `size`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `painter`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Canvas-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. CustomPainter.paint() Canvas object পায়।
+2. drawRect() দিয়ে background rectangle আঁকা হয়েছে।
+3. drawCircle() filled circle আঁকে।
+4. drawRRect() rounded rectangle outline আঁকে।
+5. save() current Canvas state stack-এ রাখে।
+6. translate() পরবর্তী drawing coordinate shift করে।
+7. restore() আগের Canvas transform/state ফিরিয়ে আনে।
+8. Canvas নিজে Widget নয়; এটি dart:ui-এর drawing API।
 
 ================================================================================
-🇧🇩 3. CANVAS – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – CANVAS
 ================================================================================
 
-Canvas:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. size: এই ফাইলে ব্যবহৃত named argument
-  // 6. painter: এই ফাইলে ব্যবহৃত named argument
-  // 7. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 Canvas কী?
+   - dart:ui-এর drawing surface API।
+   - Path, Paint, Rect, Offset, Image, Paragraph ইত্যাদি ব্যবহার করে graphics draw করে।
+   - সাধারণত CustomPainter.paint() বা lower-level PictureRecorder workflow-এ পাওয়া যায়।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Canvas-এর প্রধান কাজ:
+   1. Shapes ও paths draw করা।
+   2. Images, pictures ও text paragraphs draw করা।
+   3. Coordinate system transform করা।
+   4. Drawing area clip করা।
+   5. Save/restore দিয়ে drawing state manage করা।
+   6. Layer compositing-এর জন্য saveLayer() ব্যবহার করা।
+
+📌 Coordinate system:
+   - Origin সাধারণত drawing area's top-left (0,0)।
+   - x positive হলে ডানে, y positive হলে নিচে।
+   - Canvas transform পরবর্তী drawing operations-এ প্রভাব ফেলে।
+   - save()/restore() দিয়ে transform state isolate করো।
+
+📌 শেখার লক্ষ্য:
+   - Basic drawing methods ব্যবহার করা।
+   - Transform ও clipping বোঝা।
+   - Save/restore state management বোঝা।
+   - Paint ও Path-এর সঙ্গে Canvas ব্যবহার করা।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – PAINTINGSTYLE
+🇧🇩 4. MAIN API REFERENCE – CANVAS
 ================================================================================
 
-PaintingStyle:
-  // এই ফাইলে শনাক্ত companion/configuration type: PaintingStyle
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 Constructor:
+
+Canvas(PictureRecorder recorder, [Rect? cullRect])
+
+1. recorder → PictureRecorder
+   - Required।
+   - Canvas drawing commands একটি Picture-এ record করে।
+
+2. cullRect → Rect?
+   - Optional।
+   - Drawing-এর culling bounds নির্ধারণ করে।
+
+📌 CustomPainter-এ Canvas manually তৈরি করতে হয় না; framework paint() method-এ Canvas দেয়।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 CANVAS – BASIC DRAWING METHODS
 ================================================================================
 
-📌 A. Basic use
-   - `Canvas`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. drawColor(Color color, BlendMode blendMode) → void
+   - Canvas area-তে color blend করে।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, size` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+2. drawPaint(Paint paint) → void
+   - Paint দিয়ে current clip area fill করে।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+3. drawLine(Offset p1, Offset p2, Paint paint) → void
+   - দুই point-এর মধ্যে line আঁকে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+4. drawRect(Rect rect, Paint paint) → void
+   - Rectangle আঁকে।
 
-📌 G. Important Related Widgets / APIs:
-   - Canvas, PaintingStyle, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+5. drawRRect(RRect rrect, Paint paint) → void
+   - Rounded rectangle আঁকে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Canvas-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+6. drawDRRect(RRect outer, RRect inner, Paint paint) → void
+   - Difference rounded rectangle আঁকে।
+
+7. drawOval(Rect rect, Paint paint) → void
+   - Oval আঁকে।
+
+8. drawCircle(Offset c, double radius, Paint paint) → void
+   - Circle আঁকে।
+
+9. drawArc(
+     Rect rect,
+     double startAngle,
+     double sweepAngle,
+     bool useCenter,
+     Paint paint,
+   ) → void
+   - Arc বা pie segment আঁকে।
+
+10. drawPath(Path path, Paint paint) → void
+    - Custom Path আঁকে।
+
+11. drawPoints(PointMode pointMode, List<Offset> points, Paint paint) → void
+    - Points/lines/polygon segments আঁকে।
+
+12. drawVertices(Vertices vertices, BlendMode blendMode, Paint paint) → void
+    - Vertex-based geometry আঁকে।
+
+================================================================================
+🇧🇩 4.2 CANVAS – IMAGE, PICTURE AND TEXT METHODS
+================================================================================
+
+1. drawImage(Image image, Offset p, Paint paint) → void
+   - Image নির্দিষ্ট point-এ আঁকে।
+
+2. drawImageRect(Image image, Rect src, Rect dst, Paint paint) → void
+   - Source Rect থেকে destination Rect-এ image আঁকে।
+
+3. drawImageNine(Image image, Rect center, Rect dst, Paint paint) → void
+   - Nine-patch image scaling করে আঁকে।
+
+4. drawAtlas(
+     Image atlas,
+     List<RSTransform> transforms,
+     List<Rect> rects,
+     List<Color>? colors,
+     BlendMode blendMode,
+     Rect? cullRect,
+     Paint paint,
+   ) → void
+   - একটি atlas image থেকে একাধিক transformed sprites আঁকে।
+
+5. drawPicture(Picture picture) → void
+   - Recorded Picture আঁকে।
+
+6. drawParagraph(Paragraph paragraph, Offset offset) → void
+   - Text layout engine-এর Paragraph আঁকে।
+
+7. drawShadow(
+     Path path,
+     Color color,
+     double elevation,
+     bool transparentOccluder,
+   ) → void
+   - Path-এর নিচে shadow আঁকে।
+
+================================================================================
+🇧🇩 4.3 CANVAS – TRANSFORM METHODS
+================================================================================
+
+1. save() → int
+   - Current Canvas state save করে এবং save count ফেরত দেয়।
+
+2. saveLayer(Rect? bounds, Paint paint) → int
+   - নতুন compositing layer-এ drawing শুরু করে।
+   - Restore করলে layer আগের Canvas-এ composite হয়।
+
+3. restore() → void
+   - সর্বশেষ save state restore করে।
+
+4. restoreToCount(int count) → void
+   - নির্দিষ্ট save count পর্যন্ত restore করে।
+
+5. getSaveCount() → int
+   - Current save stack count।
+
+6. translate(double dx, double dy) → void
+   - Coordinate system translate করে।
+
+7. scale(double sx, [double? sy]) → void
+   - Coordinate system scale করে।
+   - sy null হলে sx-এর সমান।
+
+8. rotate(double radians) → void
+   - Coordinate system rotate করে।
+
+9. skew(double sx, double sy) → void
+   - Coordinate system skew করে।
+
+10. transform(Float64List matrix4) → void
+    - Matrix4 values দিয়ে transform apply করে।
+
+11. getTransform() → Float64List
+    - Current Canvas transform matrix ফেরত দেয়।
+
+================================================================================
+🇧🇩 4.4 CANVAS – CLIPPING AND QUERY METHODS
+================================================================================
+
+1. clipRect(
+     Rect rect, {
+       ClipOp clipOp = ClipOp.intersect,
+       bool doAntiAlias = true,
+     }
+   ) → void
+   - Rect-এর মধ্যে drawing clip করে।
+
+2. clipRRect(
+     RRect rrect, {
+       ClipOp clipOp = ClipOp.intersect,
+       bool doAntiAlias = true,
+     }
+   ) → void
+   - Rounded rectangle-এর মধ্যে drawing clip করে।
+
+3. clipPath(
+     Path path, {
+       ClipOp clipOp = ClipOp.intersect,
+       bool doAntiAlias = true,
+     }
+   ) → void
+   - Path-এর মধ্যে drawing clip করে।
+
+4. quickReject(Rect rect) → bool
+   - Rect current clip-এর বাইরে সম্পূর্ণভাবে পড়ে কি না পরীক্ষা করে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Paint
+   - Drawing color, fill/stroke, blend, shader ও effects configure করে।
+
+2. Path
+   - Custom geometry তৈরি করে।
+
+3. Offset
+   - Point/vector coordinate।
+
+4. Rect
+   - Rectangle bounds।
+
+5. RRect
+   - Rounded rectangle geometry।
+
+6. Size
+   - Width/height।
+
+7. PictureRecorder
+   - Canvas drawing commands Picture-এ record করে।
+
+8. Picture
+   - Recorded drawing commands ধারণ করে।
+
+9. Paragraph
+   - Text layout/painting object।
+
+10. CustomPainter
+    - CustomPaint-এর Canvas drawing delegate।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Transform with save/restore
+
+canvas.save();
+canvas.translate(20, 20);
+canvas.rotate(0.5);
+canvas.drawRect(
+  const Rect.fromLTWH(0, 0, 80, 40),
+  Paint()..color = Colors.teal,
+);
+canvas.restore();
+
+📌 B. Clip to circle
+
+canvas.save();
+canvas.clipPath(
+  Path()..addOval(
+    Rect.fromCircle(center: const Offset(100, 100), radius: 60),
+  ),
+);
+// Draw content; only the circular area remains visible.
+canvas.restore();
+
+📌 C. Save layer
+   - BlendMode.dstOut বা opacity compositing দরকার হলে saveLayer() ব্যবহার করো।
+   - saveLayer() relatively expensive; প্রয়োজন ছাড়া ব্যবহার করো না।
+
+📌 D. Draw text
+   - TextPainter দিয়ে text layout করো।
+   - TextPainter.paint(canvas, offset) দিয়ে Canvas-এ draw করো।
+
+📌 E. Coordinate conversion
+   - Canvas transform apply করার আগে/পরে point ও Rect position compare করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Canvas
+- Paint
+- Path
+- Offset
+- Rect
+- RRect
+- Size
+- PictureRecorder
+- Picture
+- Image
+- Paragraph
+- RSTransform
+- BlendMode
+- ClipOp
+- CustomPainter
+- CustomPaint
+- TextPainter
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Draw a line, rectangle, circle and oval.
+2. Draw a rounded rectangle and an arc.
+3. Create a custom Path and draw it.
+4. Use Paint fill and stroke styles.
+5. Translate and rotate the Canvas.
+6. Compare save()/restore() with no save/restore.
+7. Clip drawing using clipRect(), clipRRect() and clipPath().
+8. Draw text using TextPainter.
+9. Record a Picture using PictureRecorder.
+10. Build a simple chart or custom illustration using Canvas.
 
 ================================================================================
 */
