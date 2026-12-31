@@ -76,7 +76,7 @@ class _PageControllerPageState extends State<PageControllerPage> {
               children: const [
                 _PageCard(
                   title: 'Page 1',
-                  color: Colors.deepPurple,
+                  color: Colors.teal,
                 ),
                 _PageCard(
                   title: 'Page 2',
@@ -84,7 +84,7 @@ class _PageControllerPageState extends State<PageControllerPage> {
                 ),
                 _PageCard(
                   title: 'Page 3',
-                  color: Colors.orange,
+                  color: Colors.teal,
                 ),
               ],
             ),
