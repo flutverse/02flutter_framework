@@ -1,156 +1,251 @@
-// File: 21.IntrinsicWidth.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const IntrinsicWidthPracticeApp());
+
+class IntrinsicWidthPracticeApp extends StatelessWidget {
+  const IntrinsicWidthPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('21.IntrinsicWidth Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: IntrinsicWidth(
-          child: Column(children: const [Text("Intrinsic"), Text("Width")]),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('IntrinsicWidth Practice')),
+        body: Center(
+          child: IntrinsicWidth(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: const [
+                ColoredBox(
+                  color: Colors.deepPurple,
+                  child: Padding(
+                    padding: EdgeInsets.all(8),
+                    child: Text(
+                      'Intrinsic',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ),
+                ),
+                ColoredBox(
+                  color: Colors.teal,
+                  child: Padding(
+                    padding: EdgeInsets.all(8),
+                    child: Text(
+                      'A longer width',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ),
+                ),
+                ColoredBox(
+                  color: Colors.orange,
+                  child: Padding(
+                    padding: EdgeInsets.all(8),
+                    child: Text('Width'),
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: IntrinsicWidth)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 IntrinsicWidth ]
-
-📌 IntrinsicWidth-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - child-এর intrinsic width অনুযায়ী layout করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর layout, sizing, direction, child এবং callback parameter-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: IntrinsicWidth)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 IntrinsicWidth ]
-
-📌 IntrinsicWidth-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - IntrinsicWidth কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - IntrinsicWidth-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. MaterialApp অ্যাপের root widget।
+2. Scaffold একটি Material page structure তৈরি করে।
+3. Center IntrinsicWidth-কে body-এর মধ্যে রাখে।
+4. IntrinsicWidth Column-এর maximum intrinsic width অনুযায়ী নিজের width নির্ধারণে
+   সাহায্য করে।
+5. Column-এর crossAxisAlignment.stretch প্রতিটি child-কে Column-এর width পর্যন্ত
+   stretch করে।
+6. সবচেয়ে চওড়া content Column-এর intrinsic width নির্ধারণে প্রভাব ফেলে।
 
 ================================================================================
-🇧🇩 3. INTRINSICWIDTH – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – INTRINSICWIDTH
 ================================================================================
 
-IntrinsicWidth:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 IntrinsicWidth-এর কাজ:
+   - Child-কে তার maximum intrinsic width অনুযায়ী layout করতে সাহায্য করে।
+   - Column-এর children-কে widest child-এর width অনুযায়ী একই width দিতে কাজে লাগে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. IntrinsicWidth একটি SingleChildRenderObjectWidget।
+   2. child optional।
+   3. stepWidth ও stepHeight nullable double।
+   4. stepWidth নির্দিষ্ট থাকলে width সেই value-এর multiple-এ snap করে।
+   5. stepHeight নির্দিষ্ট থাকলে height সেই value-এর multiple-এ snap করে।
+   6. Intrinsic dimension calculation অতিরিক্ত layout pass তৈরি করে।
+   7. Worst case-এ layout complexity O(N²) পর্যন্ত হতে পারে।
+   8. বড় scrolling list বা deep widget tree-তে অকারণে ব্যবহার করা উচিত নয়।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
-================================================================================
-
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - Maximum intrinsic width বোঝা।
+   - Column children-এর width সমান করা।
+   - stepWidth ও stepHeight-এর ব্যবহার বোঝা।
+   - IntrinsicWidth ও IntrinsicHeight-এর পার্থক্য বোঝা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – INTRINSICWIDTH
 ================================================================================
 
-📌 A. Basic use
-   - `IntrinsicWidth`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+IntrinsicWidth({
+  Key? key,
+  double? stepWidth,
+  double? stepHeight,
+  Widget? child,
+})
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, Widget` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+📌 Constructor Parameters:
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. key
+   - Type: Key?
+   - Default: null
+   - Widget identity নির্ধারণে ব্যবহৃত হয়।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. stepWidth
+   - Type: double?
+   - Default: null
+   - Non-null হলে child-এর width এই value-এর multiple-এ snap করে।
 
-📌 G. Important Related Widgets / APIs:
-   - IntrinsicWidth, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. stepHeight
+   - Type: double?
+   - Default: null
+   - Non-null হলে child-এর height এই value-এর multiple-এ snap করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে IntrinsicWidth-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+4. child
+   - Type: Widget?
+   - Default: null
+   - যে widget-কে intrinsic width অনুযায়ী layout করা হবে।
+
+================================================================================
+🇧🇩 4.1 INTRINSIC DIMENSION – RELATED CONCEPTS
+================================================================================
+
+1. getMaxIntrinsicWidth(double height)
+   - নির্দিষ্ট height-এ child-এর maximum intrinsic width জানতে ব্যবহৃত হয়।
+
+2. getMinIntrinsicWidth(double height)
+   - নির্দিষ্ট height-এ child-এর minimum intrinsic width জানতে ব্যবহৃত হয়।
+
+3. getMaxIntrinsicHeight(double width)
+   - নির্দিষ্ট width-এ child-এর maximum intrinsic height জানতে ব্যবহৃত হয়।
+
+4. getMinIntrinsicHeight(double width)
+   - নির্দিষ্ট width-এ child-এর minimum intrinsic height জানতে ব্যবহৃত হয়।
+
+📌 এগুলো RenderBox intrinsic dimension API; সাধারণ application code-এ
+   সরাসরি call করার প্রয়োজন সাধারণত হয় না।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. IntrinsicHeight
+   - Child-কে maximum intrinsic height অনুযায়ী layout করতে সাহায্য করে।
+
+2. Column
+   - Children-কে vertical direction-এ সাজায়।
+
+3. Row
+   - Children-কে horizontal direction-এ সাজায়।
+
+4. CrossAxisAlignment.stretch
+   - Flex children-কে cross axis-এ stretch করে।
+
+5. LayoutBuilder
+   - Parent constraints অনুযায়ী layout তৈরি করতে সাহায্য করে।
+
+6. RenderIntrinsicWidth
+   - IntrinsicWidth-এর underlying render object।
+
+7. RenderBox
+   - Intrinsic dimension methods-এর base render object type।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Equal-width Column children
+
+IntrinsicWidth(
+  child: Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: const [
+      Text('Short'),
+      Text('A longer text'),
+      Text('Medium'),
+    ],
+  ),
+);
+
+📌 B. Step width
+
+IntrinsicWidth(
+  stepWidth: 20,
+  child: const Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Text('One'),
+      Text('A longer label'),
+    ],
+  ),
+);
+
+📌 C. Step height
+
+IntrinsicWidth(
+  stepHeight: 10,
+  child: const Text('Intrinsic width and stepped height'),
+);
+
+📌 D. Compare without IntrinsicWidth
+
+Column(
+  crossAxisAlignment: CrossAxisAlignment.start,
+  children: const [
+    Text('Short'),
+    Text('A longer text'),
+  ],
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- IntrinsicWidth
+- RenderIntrinsicWidth
+- IntrinsicHeight
+- RenderIntrinsicHeight
+- RenderBox
+- Column
+- Row
+- CrossAxisAlignment
+- LayoutBuilder
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Place Text widgets of different lengths inside a Column.
+2. Wrap the Column with IntrinsicWidth.
+3. Use CrossAxisAlignment.stretch and compare child widths.
+4. Change stepWidth and observe the width snapping.
+5. Change stepHeight and observe the height.
+6. Compare IntrinsicWidth with IntrinsicHeight.
+7. Try a simpler layout without intrinsic measurement.
+8. Consider the performance cost before using it in a long scrolling list.
 
 ================================================================================
 */
