@@ -16,7 +16,7 @@ class DarkLightSwitchApp extends StatefulWidget {
 }
 
 class _DarkLightSwitchAppState extends State<DarkLightSwitchApp> {
-  ThemeMode _themeMode = ThemeMode.system;
+  ThemeMode _themeMode = ThemeMode.light;
 
   @override
   Widget build(BuildContext context) {
@@ -62,11 +62,6 @@ class _DarkLightSwitchAppState extends State<DarkLightSwitchApp> {
                     label: Text('Dark'),
                     icon: Icon(Icons.dark_mode),
                   ),
-                  ButtonSegment(
-                    value: ThemeMode.system,
-                    label: Text('System'),
-                    icon: Icon(Icons.settings_brightness),
-                  ),
                 ],
                 selected: {_themeMode},
                 onSelectionChanged: (selection) {
@@ -106,9 +101,11 @@ class _DarkLightSwitchAppState extends State<DarkLightSwitchApp> {
    - এটি Widget নয়; MaterialApp.themeMode property-তে ব্যবহার হয়।
 
 📌 ThemeMode values:
-   1. ThemeMode.system: device brightness অনুসরণ করে।
-   2. ThemeMode.light: light theme force করে।
-   3. ThemeMode.dark: dark theme force করে।
+   1. ThemeMode.light: light theme force করে।
+   2. ThemeMode.dark: dark theme force করে।
+
+📌 এই lesson-এর example-এ user choice হিসেবে শুধু Light ও Dark রাখা হয়েছে।
+   ThemeMode.system Flutter-এর API-তে আছে, কিন্তু এখানে selectable option নয়।
 
 📌 Theme selection:
    - theme: light/default ThemeData।
@@ -143,15 +140,13 @@ enum ThemeMode {
   dark,
 }
 
-1. ThemeMode.system
-   - Default।
-   - Operating system brightness অনুসরণ করে।
-
-2. ThemeMode.light
+1. ThemeMode.light
    - Light theme force করে।
 
-3. ThemeMode.dark
+2. ThemeMode.dark
    - Dark theme force করে।
+
+📌 ThemeMode.system Flutter enum-এর অতিরিক্ত API value; এই example-এ ব্যবহার করা হয়নি।
 
 ================================================================================
 🇧🇩 4.1 MATERIALAPP – THEME PROPERTIES
@@ -265,12 +260,6 @@ setState(() {
       : ThemeMode.light;
 });
 
-📌 B. System mode
-
-setState(() {
-  _themeMode = ThemeMode.system;
-});
-
 📌 C. Persist preference
    - ThemeMode.name save করো।
    - App startup-এ stored value read করে ThemeMode restore করো।
@@ -306,7 +295,7 @@ setState(() {
 🇧🇩 8. PRACTICE TASKS
 ================================================================================
 
-1. Run the example and switch Light/Dark/System.
+1. Run the example and switch between Light and Dark.
 2. Change light and dark seed colors.
 3. Display Theme.of(context).brightness.
 4. Replace SegmentedButton with Switch.
