@@ -318,6 +318,18 @@ ListView.custom({
 🇧🇩 4.2 ITEM EXTENT – RELATED CONFIGURATION
 ================================================================================
 
+📌 ItemExtentBuilder typedef:
+
+typedef ItemExtentBuilder = double? Function(
+  int index,
+  SliverLayoutDimensions dimensions,
+);
+
+   - index: child-এর zero-based index।
+   - dimensions: বর্তমান sliver layout-এর dimensions; যেমন viewportMainAxisExtent
+     ও crossAxisExtent।
+   - Child count-এর বাইরে index এলে null ফেরত দিতে হয়।
+
 1. itemExtent
    - সব child-এর main-axis extent একই fixed value করে।
 
