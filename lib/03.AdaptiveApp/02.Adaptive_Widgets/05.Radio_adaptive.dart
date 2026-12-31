@@ -22,48 +22,35 @@ class _MyAppState extends State<MyApp> {
       home: Scaffold(
         appBar: AppBar(title: const Text('Radio.adaptive')),
         body: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              RadioListTile<int>.adaptive(
-                title: const Text('Option 1'),
-                value: 1,
-                groupValue: selectedValue,
-                onChanged: (value) {
-                  setState(() {
-                    selectedValue = value!;
-                  });
-                },
-                activeColor: Colors.teal,
-              ),
-              RadioListTile<int>.adaptive(
-                title: const Text('Option 2'),
-                value: 2,
-                groupValue: selectedValue,
-                onChanged: (value) {
-                  setState(() {
-                    selectedValue = value!;
-                  });
-                },
-                activeColor: Colors.teal,
-              ),
-              RadioListTile<int>.adaptive(
-                title: const Text('Option 3'),
-                value: 3,
-                groupValue: selectedValue,
-                onChanged: (value) {
-                  setState(() {
-                    selectedValue = value!;
-                  });
-                },
-                activeColor: Colors.teal,
-              ),
-              Text('Selected Option: $selectedValue'),
-            ],
+          child: RadioGroup<int>(
+            groupValue: selectedValue,
+            onChanged: (value) {
+              if (value != null) setState(() => selectedValue = value);
+            },
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: const [
+                RadioListTile<int>.adaptive(
+                  title: Text('Option 1'),
+                  value: 1,
+                  activeColor: Colors.teal,
+                ),
+                RadioListTile<int>.adaptive(
+                  title: Text('Option 2'),
+                  value: 2,
+                  activeColor: Colors.teal,
+                ),
+                RadioListTile<int>.adaptive(
+                  title: Text('Option 3'),
+                  value: 3,
+                  activeColor: Colors.teal,
+                ),
+              ],
+            ),
           ),
         ),
+        body: Text('Selected Option: $selectedValue'),
       ),
-    );
   }
 }
 
