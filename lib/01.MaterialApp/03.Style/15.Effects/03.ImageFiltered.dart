@@ -15,7 +15,8 @@ class ImageFilteredPracticeApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: ImageFilteredPage(),
     );
@@ -50,8 +51,8 @@ class _ImageFilteredPageState extends State<ImageFilteredPage> {
                 width: 240,
                 height: 140,
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Colors.teal, Colors.teal],
+                  gradient: LinearGradient(
+                    colors: [Colors.teal.shade200, Colors.teal.shade900],
                   ),
                   borderRadius: BorderRadius.circular(16),
                 ),
