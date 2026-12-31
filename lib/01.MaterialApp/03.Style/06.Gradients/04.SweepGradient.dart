@@ -1,229 +1,339 @@
-// File: 04.SweepGradient.dart
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const SweepGradientPracticeApp());
+
+class SweepGradientPracticeApp extends StatelessWidget {
+  const SweepGradientPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(title: const Text('04.SweepGradient Practice'),
-      backgroundColor: Colors.deepPurple,
-      foregroundColor: Colors.white,
-    ),
-    body: Center(
-      child: Container(
-        width: 260,
-        height: 160,
-        decoration: const BoxDecoration(
-          gradient: SweepGradient(
-            colors: [Colors.deepPurple, Colors.orange],
-            startAngle: -3 * math.pi / 4,
-            endAngle: math.pi / 4,
-          ),
-        ),
-        child: const Center(
-          child: Text(
-            "Gradient",
-            style: TextStyle(color: Colors.white, fontSize: 24),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('SweepGradient Practice')),
+        body: Center(
+          child: Container(
+            width: 240,
+            height: 240,
+            decoration: const BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: SweepGradient(
+                colors: [
+                  Colors.deepPurple,
+                  Colors.orange,
+                  Colors.teal,
+                  Colors.deepPurple,
+                ],
+                stops: [0.0, 0.33, 0.66, 1.0],
+                center: Alignment.center,
+                startAngle: 0,
+                endAngle: math.pi * 2,
+              ),
+            ),
+            child: const Center(
+              child: Text(
+                'SweepGradient',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
           ),
         ),
       ),
-    ),
-  ));
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 Section 2: লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget Focused Explanation)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ Container decoration: gradient
 
-📌 SweepGradient-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য: কুচি থেকে শুরু করে ঘুরে বাজে রঙের ধীরে ধীরে ভরতর (smooth) ভরতর (smooth) রঙ বদলেয় (color transition) তৈরি করা।
-   - Linear: একটি দিক থেকে অন্যটি দিকে রঙের ধীরে ধীরে ভরতর (smooth) ভরতর (smooth) রঙ বদলেয় (color transition)
-   - Radial: কেন্দ্র থেকে বাহিরে রঙ বদলেয় (center to edge)
-   - Sweep: কুচি থেকে শুরু করে ঘুরে বাজে রঙ বদলেয় (clockwise/counterclockwise)
+1. SweepGradient একটি Gradient-এর concrete implementation।
+2. center gradient-এর center point নির্ধারণ করে।
+3. startAngle stop 0.0-এর angle নির্ধারণ করে।
+4. endAngle stop 1.0-এর angle নির্ধারণ করে।
+5. Angles radians-এ এবং positive direction clockwise।
+6. colors ও stops angular direction বরাবর color transition নির্ধারণ করে।
+7. endAngle: 2π একটি full-circle sweep তৈরি করে।
+8. BoxShape.circle gradient-কে circular box-এর মধ্যে paint করে।
 
-2. প্যারামিটার ম্যাপিং:
-   - colors: রঙের তালিকা (List<Color>), মাঝখানে ২-৪ রঙের জন্য সাধারণ
-   - startAngle: শুরু অবস্থান (top, bottom, left, right, topLeft, etc.)
-   - endAngle: শেষ অবস্থান (top, bottom, left, right, topLeft, etc.)
-   - clockwise: শুরু থেকে শেষ পর্যন্ত ঘুরানো (true = top থেকে শুরু করে ঘুরে বাজে, false = বিপরীত)
 ================================================================================
-*/
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – SWEEPGRADIENT
+================================================================================
 
-/*
+📌 SweepGradient কী?
+   - একটি center point-এর চারপাশে angular direction-এ color transition তৈরি করে।
+   - startAngle থেকে endAngle পর্যন্ত sweep sector paint করে।
+   - Circular progress ring, color wheel ও angular effects-এ ব্যবহার করা যায়।
+
+📌 Important concepts:
+   1. center default Alignment.center।
+   2. startAngle default 0.0 radians।
+   3. endAngle default math.pi * 2 radians।
+   4. Angle positive x-axis থেকে clockwise মাপা হয়।
+   5. startAngle stop 0.0-এর position।
+   6. endAngle stop 1.0-এর position।
+   7. colors-এ কমপক্ষে দুইটি Color থাকতে হবে।
+   8. stops length colors length-এর সমান হতে হবে।
+   9. tileMode sector-এর বাইরের area নির্ধারণ করে।
+   10. transform gradient shader transform করে।
+   11. SweepGradient-এ clockwise boolean parameter নেই; angle values sweep direction নির্ধারণ করে।
+
+📌 শেখার লক্ষ্য:
+   - Radian angle ব্যবহার করা।
+   - Partial ও full sweep তৈরি করা।
+   - TileMode দিয়ে sector-এর বাইরের area নিয়ন্ত্রণ করা।
+   - Circular progress/ring effect তৈরি করা।
+
 ================================================================================
-Section 3: SweepGradient – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4. MAIN API REFERENCE – SWEEPGRADIENT
 ================================================================================
-SweepGradient({
-  List<Color> colors = const [Colors.blue, Colors.red],
-  AlignmentGeometry? startAngle = Alignment.top,
-  AlignmentGeometry? endAngle = Alignment.top,
-  bool clockwise = true,  // শুরু থেকে শেষ পর্যন্ত ঘুরানো (clockwise = true, counterclockwise = false)
+
+📌 Constructor:
+
+const SweepGradient({
+  AlignmentGeometry center = Alignment.center,
+  double startAngle = 0.0,
+  double endAngle = math.pi * 2,
+  required List<Color> colors,
+  List<double>? stops,
+  TileMode tileMode = TileMode.clamp,
+  GradientTransform? transform,
 })
-- startAngle/endAngle: শুরু ও শেষ অবস্থান (AngleGeometry, যেমন top, right, bottom, left, topLeft, etc.)
-- clockwise: শুরু থেকে শেষ পর্যন্ত ঘুরানো (true = top থেকে শুরু করে ঘুরে বাজে, false = বিপরীত)
-- startAngle ও endAngle একই হতে পারে (এই ক্ষেত্রে 360° ঘুরানো) — কিন্তু colors-তে ২টি রঙের মধ্যে ১টি রঙের বেশি হতে পারে না
-================================================================================
-*/
 
-/*
-================================================================================
-Section 5: EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-🔗 Related Widgets: Container, LinearGradient, RadialGradient, SweepGradient, ShaderMask, ColorFiltered, GradientMask
-📝 Practice Tasks:
-1. LinearGradient-এ begin: Alignment.top, end: Alignment.bottom, colors: [Colors.red, Colors.yellow, Colors.green] ব্যবহার করুন।
-2. RadialGradient-এ center: Alignment.bottomRight, radius: 0.8, colors: [Colors.purple, Colors.orange] সেট করুন।
-3. SweepGradient-এ startAngle: Alignment.topLeft, endAngle: Alignment.bottomRight, clockwise: false ব্যবহার করুন।
-💡 Snippet:
-```dart
-Container(decoration: BoxDecoration(
-  gradient: const LinearGradient(
-    colors: [Colors.red, Colors.yellow, Colors.green],
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-  ),
-))
-```
-================================================================================
-*/
+1. center → AlignmentGeometry
+   - Default Alignment.center।
+   - Sweep gradient-এর center point।
 
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: SweepGradient)
-================================================================================
+2. startAngle → double
+   - Default 0.0 radians।
+   - Stop 0.0-এর angle।
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 SweepGradient ]
+3. endAngle → double
+   - Default math.pi * 2 radians।
+   - Stop 1.0-এর angle।
 
-📌 SweepGradient-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+4. colors → List<Color>
+   - Required।
+   - কমপক্ষে দুইটি Color থাকতে হবে।
 
-1. উদ্দেশ্য (Purpose):
-   - SweepGradient কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
+5. stops → List<double>?
+   - Default null।
+   - Angular color positions; 0.0–1.0 range।
 
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `decoration`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `gradient`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `colors`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `startAngle`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `endAngle`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
+6. tileMode → TileMode
+   - Default TileMode.clamp।
+   - startAngle/endAngle sector-এর বাইরের area-এর behavior।
 
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - SweepGradient-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+7. transform → GradientTransform?
+   - Default null।
+   - Gradient shader transformation।
 
 ================================================================================
-🇧🇩 3. SWEEPGRADIENT – API / CONFIGURATION REFERENCE
+🇧🇩 4.1 SWEEPGRADIENT – PROPERTIES
 ================================================================================
 
-SweepGradient:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. width: এই ফাইলে ব্যবহৃত named argument
-  // 6. height: এই ফাইলে ব্যবহৃত named argument
-  // 7. decoration: এই ফাইলে ব্যবহৃত named argument
-  // 8. gradient: এই ফাইলে ব্যবহৃত named argument
-  // 9. colors: এই ফাইলে ব্যবহৃত named argument
-  // 10. startAngle: এই ফাইলে ব্যবহৃত named argument
-  // 11. endAngle: এই ফাইলে ব্যবহৃত named argument
-  // 12. style: এই ফাইলে ব্যবহৃত named argument
-  // 13. color: এই ফাইলে ব্যবহৃত named argument
-  // 14. fontSize: এই ফাইলে ব্যবহৃত named argument
+1. center → AlignmentGeometry
+   - Gradient center position।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+2. startAngle → double
+   - Start angle in radians।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – BOXDECORATION
-================================================================================
+3. endAngle → double
+   - End angle in radians।
 
-BoxDecoration:
-  // এই ফাইলে শনাক্ত companion/configuration type: BoxDecoration
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+4. colors → List<Color>
+   - Color sequence।
+
+5. stops → List<double>?
+   - Color stop positions।
+
+6. tileMode → TileMode
+   - Sector-এর বাইরের tile behavior।
+
+7. transform → GradientTransform?
+   - Shader transformation।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.2 SWEEPGRADIENT – METHODS
 ================================================================================
 
-📌 A. Basic use
-   - `SweepGradient`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. createShader(Rect rect, {TextDirection? textDirection}) → Shader
+   - নির্দিষ্ট Rect-এর জন্য sweep Shader তৈরি করে।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, width` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+2. fromColor(Color color) → SweepGradient
+   - সব gradient colors একই color দিয়ে replace করে।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+3. scale(double factor) → SweepGradient
+   - Gradient colors-এর alpha scale করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+4. withOpacity(double opacity) → SweepGradient
+   - সব color-এর opacity নির্দিষ্ট value-তে পরিবর্তন করে।
 
-📌 G. Important Related Widgets / APIs:
-   - SweepGradient, BoxDecoration, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+5. SweepGradient.lerp(
+     SweepGradient? a,
+     SweepGradient? b,
+     double t,
+   ) → SweepGradient?
+   - দুইটি SweepGradient-এর মধ্যে interpolation করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে SweepGradient-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+6. lerpFrom(Gradient? a, double t) → Gradient?
+   - অন্য Gradient থেকে current SweepGradient-এ interpolate করে।
+
+7. lerpTo(Gradient? b, double t) → Gradient?
+   - Current SweepGradient থেকে অন্য Gradient-এ interpolate করে।
+
+================================================================================
+🇧🇩 4.3 SWEEPGRADIENT – ANGLE AND TILEMODE
+================================================================================
+
+📌 Angle reference:
+   - 0 radians = right / positive x-axis।
+   - π/2 radians = down।
+   - π radians = left।
+   - 3π/2 radians = up।
+   - 2π radians = full revolution।
+
+📌 TileMode:
+   1. TileMode.clamp
+   2. TileMode.repeated
+   3. TileMode.mirror
+   4. TileMode.decal
+
+📌 TileMode.decal ব্যবহার করলে angular sector-এর বাইরে transparent থাকে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Gradient
+   - SweepGradient-এর abstract base class।
+
+2. LinearGradient
+   - Straight direction বরাবর color transition।
+
+3. RadialGradient
+   - Center থেকে outward color transition।
+
+4. TileMode
+   - Sweep sector-এর বাইরের shader behavior।
+
+5. GradientTransform
+   - Shader transformation-এর base class।
+
+6. GradientRotation
+   - Gradient rotate করে।
+
+7. BoxDecoration
+   - SweepGradient box background-এ paint করে।
+
+8. ShapeDecoration
+   - SweepGradient shape-এর ভিতরে paint করে।
+
+9. ShaderMask
+   - Child-এর উপর sweep shader mask apply করে।
+
+10. CircularProgressIndicator
+    - Progress ring UI; custom SweepGradient দিয়ে custom ring effect তৈরি করা যায়।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Full circle
+
+const SweepGradient(
+  colors: [Colors.red, Colors.yellow, Colors.green, Colors.red],
+  startAngle: 0,
+  endAngle: math.pi * 2,
+);
+
+📌 B. Half sweep
+
+const SweepGradient(
+  colors: [Colors.teal, Colors.deepPurple],
+  startAngle: 0,
+  endAngle: math.pi,
+);
+
+📌 C. Custom center
+
+const SweepGradient(
+  colors: [Colors.teal, Colors.deepPurple, Colors.teal],
+  center: Alignment.topLeft,
+);
+
+📌 D. Custom stops
+
+const SweepGradient(
+  colors: [Colors.red, Colors.yellow, Colors.green, Colors.blue],
+  stops: [0.0, 0.2, 0.6, 1.0],
+);
+
+📌 E. Repeated sector
+
+const SweepGradient(
+  colors: [Colors.teal, Colors.deepPurple],
+  startAngle: 0,
+  endAngle: math.pi,
+  tileMode: TileMode.repeated,
+);
+
+📌 F. Rotated sweep
+
+const SweepGradient(
+  colors: [Colors.teal, Colors.deepPurple, Colors.teal],
+  transform: GradientRotation(math.pi / 4),
+);
+
+📌 G. Progress ring
+   - startAngle 0 থেকে শুরু করো।
+   - endAngle progress fraction × 2π করো।
+   - শেষ color smooth করতে colors list-এর প্রথম color আবার শেষে যোগ করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- SweepGradient
+- Gradient
+- Alignment
+- AlignmentGeometry
+- TileMode
+- GradientTransform
+- GradientRotation
+- Shader
+- BoxDecoration
+- ShapeDecoration
+- ShaderMask
+- CircularProgressIndicator
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a full-circle SweepGradient.
+2. Change startAngle and endAngle to create a half sweep.
+3. Use three or more colors with custom stops.
+4. Change center to topLeft and bottomRight.
+5. Compare all TileMode values.
+6. Rotate the gradient using GradientRotation.
+7. Create a circular color wheel.
+8. Build a custom progress ring using a dynamic endAngle.
+9. Animate between two SweepGradient objects.
+10. Compare SweepGradient with RadialGradient.
 
 ================================================================================
 */
