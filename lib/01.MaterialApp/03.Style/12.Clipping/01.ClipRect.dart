@@ -6,9 +6,7 @@ import 'package:flutter/material.dart';
 ================================================================================
 */
 
-void main() {
-  runApp(const ClipRectPracticeApp());
-}
+void main() => runApp(const ClipRectPracticeApp());
 
 class ClipRectPracticeApp extends StatelessWidget {
   const ClipRectPracticeApp({super.key});
@@ -18,17 +16,27 @@ class ClipRectPracticeApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
-        appBar: AppBar(title: const Text('ClipRect Widget Practice')),
+        appBar: AppBar(title: const Text('ClipRect Practice')),
         body: Center(
           child: ClipRect(
+            clipper: const _InsetRectClipper(),
             clipBehavior: Clip.antiAlias,
             child: Container(
-              width: 220,
-              height: 120,
-              color: Colors.deepPurple,
+              width: 260,
+              height: 180,
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [Colors.deepPurple, Colors.teal],
+                ),
+              ),
+              alignment: Alignment.center,
               child: const Text(
-                "Clipped",
-                style: TextStyle(fontSize: 42, color: Colors.white),
+                'Rectangular clip',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
           ),
@@ -38,114 +46,230 @@ class ClipRectPracticeApp extends StatelessWidget {
   }
 }
 
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: ClipRect)
-================================================================================
+class _InsetRectClipper extends CustomClipper<Rect> {
+  const _InsetRectClipper();
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 ClipRect ]
+  @override
+  Rect getClip(Size size) {
+    return Rect.fromLTWH(
+      24,
+      18,
+      size.width - 48,
+      size.height - 36,
+    );
+  }
 
-📌 ClipRect-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Child widget-কে rectangular region-এ clip করা।
-   - Overflowing content কাটা ফেলা।
-   - Custom rectangular clipper support।
-
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - child: Widget - যে widget clip হবে।
-   - clipBehavior: Clip - clipping quality (none, hardEdge, antiAlias, antiAliasWithSaveLayer)।
-
-3. principal বৈশিষ্ট্য (Key Features):
-   - Rectangular Clipping
-   - Clip Behavior Control
-
-4. Child Relationship:
-   - ClipRect একটি SingleChildRenderObjectWidget।
-   - child property থাকে।
-
-5. State Management:
-   - ClipRect একটি StatelessWidget।
-   - Parent rebuild হলে clip পরিবর্তিত হতে পারে।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - ClipRect constructor-এ কোনো clipper নেই। (custom clippingের জন্য ClipPath ব্যবহার করুন)
-   - Clip.antiAlias smooth edges দেয়।
-   - clipBehavior default ক্লাemas। (সাধারণত Clip.none)
-   - CustomClipper<Rect> and Rect: companion ক্লাস-for custom rectangular clipping concept।
-
-📌 Companion:
-   - CustomClipper<Rect> - custom rectangular clipper define করার জন্য।
-   - Rect - rectangular ক্লিপিং region।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Rectangular clipping বোঝা।
-   - Clip behavior নির্বাচন।
-   - Custom clipper ব্যবহার।
-================================================================================
-*/
+  @override
+  bool shouldReclip(covariant _InsetRectClipper oldClipper) => false;
+}
 
 /*
 ================================================================================
-🇧🇩 3. CLIPRECT – API / CONFIGURATION NOTES
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-ClipRect:
-  // এই topic-এর মূল API ও configuration Section 1-এর ব্যবহারের সঙ্গে মিলিয়ে দেখুন।
-  // Clip-related widgets-এর ক্ষেত্রে:
-  // clipper: CustomClipper<T>?
-  // clipBehavior: Clip (Clip.none, Clip.hardEdge, Clip.antiAlias,
-  //              Clip.antiAliasWithSaveLayer)
-  // child: Widget (যেখানে constructor-এ child গ্রহণ করা হয়)
-  // প্রতিটি property-এর null/default behavior সংশ্লিষ্ট constructor অনুযায়ী যাচাই করুন。
-*/
+1. ClipRect একটি SingleChildRenderObjectWidget।
+2. clipper parameter-এ CustomClipper<Rect> দেওয়া হয়েছে।
+3. getClip(Size size) child-এর size অনুযায়ী clipping Rect তৈরি করে।
+4. clipBehavior: Clip.antiAlias clip edge smooth করে।
+5. Child-এর gradient ও text শুধু returned Rect-এর মধ্যে visible থাকে।
+6. shouldReclip() false কারণ clipper-এর configuration immutable এবং বদলায় না।
 
-/*
 ================================================================================
-🇧🇩 4. CLIPPING CONFIGURATION – MAIN VALUES
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – CLIPRECT
 ================================================================================
 
-// Clip:
-  // Clip.none
-  // Clip.hardEdge
-  // Clip.antiAlias
-  // Clip.antiAliasWithSaveLayer
+📌 ClipRect কী?
+   - Child widget-এর painting একটি rectangular region-এর মধ্যে clip করে।
+   - এটি SingleChildRenderObjectWidget।
+   - Default clip region child-এর bounds থেকে নির্ধারিত হয়; CustomClipper<Rect> দিলে custom
+     rectangular region পাওয়া যায়।
 
-// CustomClipper<T> (যেখানে প্রযোজ্য):
-  // getClip(Size size): clipping geometry তৈরি করে
-  // shouldReclip(covariant oldClipper): পুরোনো clipper-এর সঙ্গে তুলনা করে
-*/
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. clipper default null।
+   2. clipBehavior default Clip.hardEdge।
+   3. child optional।
+   4. ClipRect child-এর layout size পরিবর্তন করে না; শুধু painting clip করে।
+   5. Hit testing clipped region অনুযায়ী সীমিত হতে পারে।
+   6. CustomClipper-এর getClip() child size পায়।
+   7. shouldReclip() পুরোনো clipper-এর তুলনায় clipping geometry বদলেছে কি না জানায়।
+   8. Clip.antiAliasWithSaveLayer extra offscreen layer তৈরি করতে পারে; performance cost বেশি।
 
-/*
+📌 কখন ব্যবহার করবে?
+   - Rectangular viewport-এর বাইরে drawing hide করতে।
+   - CustomPainter overflow clip করতে।
+   - Image/content rectangular bounds-এ সীমাবদ্ধ রাখতে।
+
+📌 শেখার লক্ষ্য:
+   - Default ও custom rectangular clip বোঝা।
+   - Clip behavior নির্বাচন করা।
+   - CustomClipper<Rect> implement করা।
+   - Clipping ও layout-এর পার্থক্য বোঝা।
+
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – CLIPRECT
 ================================================================================
 
-📌 A. Basic ClipRect
-   - Section 1-এর example রান করে clipping boundary পর্যবেক্ষণ করুন।
+📌 Constructor:
 
-📌 B. Clip behavior comparison
-   - Clip.none, Clip.hardEdge এবং Clip.antiAlias তুলনা করুন।
-   - জটিল painting থাকলে Clip.antiAliasWithSaveLayer-এর প্রভাব দেখুন।
+ClipRect({
+  Key? key,
+  CustomClipper<Rect>? clipper,
+  Clip clipBehavior = Clip.hardEdge,
+  Widget? child,
+})
 
-📌 C. Custom geometry
-   - CustomClipper<Path> দিয়ে circle, rounded shape অথবা custom path তৈরি করুন।
-   - Widget-এর size বদলালে clip geometry ঠিক থাকে কি না যাচাই করুন।
+1. key → Key?
+   - Widget identity নির্ধারণ করে।
 
-📌 D. Performance
-   - অপ্রয়োজনীয় clipping এড়িয়ে চলুন।
-   - বড় subtree-তে saveLayer-এর সম্ভাব্য performance cost বিবেচনা করুন।
+2. clipper → CustomClipper<Rect>?
+   - Default null।
+   - Custom rectangular clipping region তৈরি করে।
+   - null হলে child bounds অনুযায়ী clip হয়।
 
-📌 G. Important Related APIs:
-   - Clip, CustomClipper, ClipPath, ClipRect, ClipRRect, ClipOval, Path, Canvas
+3. clipBehavior → Clip
+   - Default Clip.hardEdge।
+   - Clip edge rendering quality/behavior নির্ধারণ করে।
 
-📌 H. Practice Tasks:
-   1. চার ধরনের Clip behavior পরীক্ষা করুন।
-   2. Child-এর আকার parent-এর বাইরে নিয়ে clipping পর্যবেক্ষণ করুন।
-   3. CustomClipper দিয়ে বৃত্তাকার clip তৈরি করুন।
-   4. Responsive size-এ clipping geometry ঠিক রাখুন।
-   5. ClipRect ও ClipRRect-এর পার্থক্য লিখুন।
-   6. Anti-aliasing-এর visual difference তুলনা করুন।
-   7. Card/avatar design-এ clipping ব্যবহার করুন।
+4. child → Widget?
+   - Clip হওয়া child subtree।
+
+================================================================================
+🇧🇩 4.1 CLIP – ENUM VALUES
+================================================================================
+
+1. Clip.none
+   - Clipping করা হয় না।
+
+2. Clip.hardEdge
+   - Anti-aliasing ছাড়া hard edge clipping।
+
+3. Clip.antiAlias
+   - Anti-aliased edge clipping।
+
+4. Clip.antiAliasWithSaveLayer
+   - Anti-aliasing-এর সঙ্গে offscreen saveLayer compositing।
+   - সাধারণত সবচেয়ে expensive option।
+
+================================================================================
+🇧🇩 4.2 CUSTOMCLIPPER<RECT> – RELATED API
+================================================================================
+
+📌 CustomClipper<Rect> abstract class:
+
+1. getClip(Size size) → Rect
+   - Child size অনুযায়ী clip rectangle তৈরি করে।
+
+2. shouldReclip(covariant CustomClipper<Rect> oldClipper) → bool
+   - নতুন clipper-এর configuration পুরোনো clipper থেকে আলাদা কি না জানায়।
+
+3. getApproximateClipRect(Size size) → Rect
+   - Accessibility/semantics-এর জন্য approximate clip bounds সরবরাহ করে।
+   - প্রয়োজন হলে override করা যায়।
+
+📌 CustomClipper<Rect> নিজে Widget নয়; ClipRect.clipper parameter-এ ব্যবহার হয়।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. ClipRRect
+   - Rounded rectangle clipping।
+
+2. ClipOval
+   - Oval/circle clipping।
+
+3. ClipPath
+   - Arbitrary Path clipping।
+
+4. CustomClipper<T>
+   - Custom clipping geometry তৈরি করার base class।
+
+5. Rect
+   - Rectangular geometry।
+
+6. Path
+   - Arbitrary 2D geometry।
+
+7. Clip
+   - Clipping behavior enum।
+
+8. RenderClipRect
+   - ClipRect-এর RenderObject implementation।
+
+9. CustomPaint
+   - Custom drawing-এর Widget।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Default rectangular clip
+
+ClipRect(
+  child: SizedBox(
+    width: 200,
+    height: 100,
+    child: OverflowBox(
+      maxWidth: 300,
+      child: Container(
+        width: 300,
+        height: 100,
+        color: Colors.teal,
+      ),
+    ),
+  ),
+);
+
+📌 B. Custom clipper
+
+class HalfRectClipper extends CustomClipper<Rect> {
+  @override
+  Rect getClip(Size size) {
+    return Rect.fromLTWH(0, 0, size.width / 2, size.height);
+  }
+
+  @override
+  bool shouldReclip(covariant HalfRectClipper oldClipper) => false;
+}
+
+📌 C. Compare clip behaviors
+   - Clip.hardEdge, antiAlias ও antiAliasWithSaveLayer compare করো।
+
+📌 D. Clip only painting
+   - ClipRect child-এর layout size বদলায় না; শুধু paint area clip করে।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- ClipRect
+- RenderClipRect
+- Clip
+- CustomClipper<Rect>
+- Rect
+- Size
+- ClipRRect
+- ClipOval
+- ClipPath
+- Path
+- CustomPaint
+- OverflowBox
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and inspect the clipped rectangle.
+2. Remove clipper and compare default clipping.
+3. Change getClip() to return only half the child.
+4. Compare all Clip enum values.
+5. Use ClipRect around an overflowing image.
+6. Create a responsive CustomClipper<Rect>.
+7. Change clipper properties and implement shouldReclip().
+8. Compare ClipRect with ClipRRect.
+9. Test clipping with CustomPaint.
+10. Explain why clipping does not change child layout size.
+
+================================================================================
 */
