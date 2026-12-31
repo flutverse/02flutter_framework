@@ -27,6 +27,17 @@ class _BottomSheetLessonPageState extends State<BottomSheetLessonPage>
   bool _visible = true;
 
   @override
+  void initState() {
+    super.initState();
+    _sheetController.forward();
+  }
+
+  Future<void> _showSheet() async {
+    setState(() => _visible = true);
+    await _sheetController.forward();
+  }
+
+  @override
   void dispose() {
     _sheetController.dispose();
     super.dispose();
@@ -42,7 +53,7 @@ class _BottomSheetLessonPageState extends State<BottomSheetLessonPage>
         appBar: AppBar(title: const Text('BottomSheet Widget')),
         body: Center(
           child: ElevatedButton(
-            onPressed: () => setState(() => _visible = true),
+            onPressed: _showSheet,
             child: const Text('Show persistent sheet'),
           ),
         ),
