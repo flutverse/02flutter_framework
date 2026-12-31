@@ -138,7 +138,7 @@ class _ValidationResultPracticePageState
    4. FormFieldState.hasError → bool।
    5. FormFieldState.isValid → bool।
    6. FormFieldState.value → current field value।
-   7. FormFieldState.isInteractedByUser → user interaction হয়েছে কি না।
+   7. FormFieldState.hasInteractedByUser → user interaction হয়েছে কি না।
    8. Individual GlobalKey দিয়ে নির্দিষ্ট field state পাওয়া যায়।
 
 📌 Important:
@@ -188,10 +188,10 @@ for (final field in invalidFields) {
    - Error message আছে কি না।
 
 4. isValid → bool
-   - Last validation result; validation run না হলে validator behavior অনুযায়ী।
+   - Current value valid কি না; validator check করে, কিন্তু errorText/hasError update করে না।
 
-5. isInteractedByUser → bool
-   - User field-এর সঙ্গে interaction করেছে কি না।
+5. hasInteractedByUser → bool
+   - User field-এর value modify করেছে কি না।
 
 6. context → BuildContext
    - Field State-এর context।
