@@ -1,189 +1,246 @@
-// File: 06.Spacer.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const SpacerPracticeApp());
+
+class SpacerPracticeApp extends StatelessWidget {
+  const SpacerPracticeApp({super.key});
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-       
-        title: const Text('06.Spacer Practice'),
-        backgroundColor: Colors.teal,
-        
-      ),
-      body: Center(
-        child: Row(
-          children: [
-            const Spacer(flex: 2),
-            const Icon(Icons.menu),
-            const Spacer(flex: 1),
-            const Icon(Icons.search),
-            const Spacer(flex: 2),
-          ],
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Spacer Widget Practice')),
+        body: Center(
+          child: Row(
+            children: const [
+              Icon(Icons.menu),
+              Spacer(flex: 2),
+              Icon(Icons.search),
+              Spacer(flex: 1),
+              Icon(Icons.person),
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 2. লার্নিংউইজেট ফোকাসড ব্যাখ্যা (Learning Widget Focused Explanation: Spacer)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ Center ➔ Row ➔ [ 🎯 Spacer ]
+1. MaterialApp ও Scaffold app structure তৈরি করে।
+2. Center Row-কে body-এর মধ্যে রাখে।
+3. Row-এর main axis horizontal।
+4. Spacer(flex: 2) প্রথম icon-এর পরে তুলনামূলক বেশি flexible space নেয়।
+5. Spacer(flex: 1) পরের icon-এর পরে তুলনামূলক কম flexible space নেয়।
+6. দুই Spacer-এর flex ratio 2:1।
+7. Row-এর bounded width থেকে fixed child-এর space বাদ দিয়ে অবশিষ্ট space
+   Spacer-গুলোর মধ্যে ভাগ হয়।
 
-📌 Spacer-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - flexible empty space দিয়ে child-এর মাঝে gap তৈরি করা।
-   - Row বা Column-এ child-গুলোর মধ্যে space বণ্টন করে।
-
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - flex: এই Spacer কতটুকু empty space নেবে (sibling Spacer/Expanded-ের সাপেক্ষে)।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - Flexible empty space
-   - Flex factor based distribution
-   - Works with Row, Column, Flex
-   - শুধু space তৈরি করে, কোনো child নেয় না
-
-4. Child Relationship:
-   - Spacer একটি StatelessWidget।
-   - এটি build method-এ Flexible ও SizedBox.shrink() ব্যবহার করে flexible empty space তৈরি করে।
-   - Spacer শুধুমাত্র Row, Column, বা Flex-এর child হিসেবে ব্যবহার করা যায়।
-   - Spacer- এর কোনো child থাকে না (child parameter নেই)।
-
-5. State Management:
-   - Spacer একটি StatelessWidget।
-   - Spacer-এ কোনো state রাখে না।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Spacer শুধু Row, Column, বা Flex-এর ভেতরে ব্যবহার করা যায়।
-   - flex এর মান অবশ্যই শূন্য-er বেশি হতে হবে।
-   - Spacer- এর default flex হলো 1।
-   - Spacer- এর কোনো child parameter নেই।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Spacer Constructor বুঝতে পারা।
-   - flex প্যারামিটার ব্যবহার জানা।
-   - Row/Column-এ Spacer ব্যবহার করে gap তৈরি করা।
-   - Expanded এবং Spacer এর পার্থক্য বুঝতে পারা।
-   - বাস্তব Application-এ Spacer ব্যবহার করা।
-*/
-
-/*
 ================================================================================
-🇧🇩 3. SPACER – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – SPACER
+================================================================================
+
+📌 Spacer-এর কাজ:
+   - Row, Column বা Flex-এর children-এর মাঝে flexible empty space তৈরি করে।
+   - Remaining main-axis space flex factor অনুযায়ী নেয়।
+   - Spacer-এর child parameter নেই; এটি নিজেই empty space তৈরি করে।
+
+📌 Internal behavior:
+   - Spacer একটি StatelessWidget।
+   - এটি internally Flexible(fit: FlexFit.tight) এবং SizedBox.shrink() ব্যবহার করে।
+   - তাই Spacer allocated main-axis space পুরোটা নেয়।
+
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. flex-এর default value 1।
+   2. flex অবশ্যই positive integer হতে হবে।
+   3. Spacer অবশ্যই Row, Column বা Flex-এর child হতে হবে।
+   4. Parent Flex-এর main axis-এ finite available space থাকতে হবে।
+   5. Spacer child widget গ্রহণ করে না।
+   6. Spacer-এর কারণে MainAxisAlignment.spaceBetween/spaceAround/spaceEvenly
+      প্রত্যাশিতভাবে কাজ নাও করতে পারে, কারণ Spacer নিজেই remaining space নিয়ে নেয়।
+   7. Scroll view-এর unbounded main axis-এ Spacer ব্যবহার করলে flex layout error
+      হতে পারে।
+
+📌 শেখার লক্ষ্য:
+   - Flexible gap তৈরি করা।
+   - flex ratio দিয়ে unequal space বণ্টন করা।
+   - Spacer ও SizedBox-এর পার্থক্য বোঝা।
+   - Unbounded main-axis সমস্যা এড়ানো।
+
+================================================================================
+🇧🇩 4. MAIN API REFERENCE – SPACER
 ================================================================================
 
 Spacer({
-  // 1. key
-  // Type: Key?
-  // Default: null
-  // Values: any Key object or null
   Key? key,
-
-  // 2. flex
-  // Type: int
-  // Default: 1
-  // Values: any non-negative int (>= 0)
   int flex = 1,
 })
-*/
 
-/*
+📌 Constructor Parameters:
+
+1. key
+   - Type: Key?
+   - Default: null
+   - Widget identity নির্ধারণ করে।
+
+2. flex
+   - Type: int
+   - Default: 1
+   - Sibling flex children-এর তুলনায় Spacer কতটুকু remaining space পাবে তা নির্ধারণ করে।
+   - Positive integer হতে হবে।
+
+📌 Spacer-এর child, width, height, alignment বা fit parameter নেই।
+
 ================================================================================
-🇧🇩 4. SPACER কীভাবে কাজ করে (How Spacer Works)
-================================================================================
-
-Spacer-এর নিজস্ব companion class বা অতিরিক্ত layout properties নেই।
-Spacer একটি StatelessWidget, যা internally Flexible ব্যবহার করে
-একটি SizedBox.shrink() child-কে flex space দেয়।
-
-Conceptual implementation:
-
-Flexible(
-  flex: flex,
-  child: const SizedBox.shrink(),
-)
-
-Spacer-এর flex মান parent Row, Column বা Flex-এর অন্য flex
-children-এর সঙ্গে অনুপাতে অবশিষ্ট main-axis space ভাগ করে।
-
-মনে রাখবে:
-  - Spacer-এর constructor-এ key ও flex থাকে।
-  - direction, alignment, children ইত্যাদি Spacer-এর properties নয়;
-    এগুলো parent Flex/Row/Column-এর properties।
-  - Spacer-এর flex default হলো 1।
-*/
- 
-/*
-================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 5. RELATED API REFERENCE
 ================================================================================
 
-🔸 Related Widgets:
-   - Expanded: নির্ধারিত flex space পুরোটা পূরণ করে।
-   - Flexible: child-কে loose বা tight fit দেয় (child আছে)।
-   - Row: horizontal layout যেখানে Spacer ব্যবহার করা যায়।
-   - Column: vertical layout যেখানে Spacer ব্যবহার করা যায়।
-   - Flex: direction অনুযায়ী Row বা Column তৈরি করে।
+1. Flexible
+   - Flex child-এর জন্য flex ও fit parent data সরবরাহ করে।
 
-🔸 Practice Snippet 1 – Row with Spacer:
+2. FlexFit.tight
+   - Child-কে allocated main-axis space পুরো নিতে বাধ্য করে।
+   - Spacer internally এই fit ব্যবহার করে।
+
+3. SizedBox.shrink
+   - Zero-size child হিসেবে Spacer-এর internal child।
+
+4. Expanded
+   - Child-সহ tight flexible space তৈরি করে।
+
+5. MainAxisSize
+   - Flex main axis-এ min নাকি max size নেবে তা নির্ধারণ করে।
+
+6. MainAxisAlignment
+   - Main axis-এ children-এর position ও spacing নিয়ন্ত্রণ করে।
+
+7. FlexParentData
+   - Flex child-এর flex factor ও fit data ধারণ করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Equal flexible gaps
+
 Row(
-  children: const <Widget>[
-    Spacer(flex: 1),
+  children: const [
+    Icon(Icons.home),
+    Spacer(),
+    Icon(Icons.search),
+    Spacer(),
+    Icon(Icons.person),
+  ],
+);
+
+📌 B. Unequal flexible gaps
+
+Row(
+  children: const [
     Icon(Icons.menu),
     Spacer(flex: 2),
     Icon(Icons.search),
     Spacer(flex: 1),
+    Icon(Icons.person),
   ],
-)
+);
 
-🔸 Practice Snippet 2 – Column with Spacer:
-Column(
-  children: const <Widget>[
-    Spacer(flex: 1),
-    Text("Top"),
-    Spacer(flex: 2),
-    Text("Middle"),
-    Spacer(flex: 1),
+📌 C. Spacer inside Column
+
+SizedBox(
+  height: 300,
+  child: Column(
+    children: const [
+      Text('Top'),
+      Spacer(),
+      Text('Bottom'),
+    ],
+  ),
+);
+
+📌 D. Spacer with fixed spacing
+
+Row(
+  children: const [
+    Text('Left'),
+    SizedBox(width: 8),
+    Spacer(),
+    Text('Right'),
   ],
-)
+);
 
-🔸 Practice Tasks:
-   1. Row তৈরি করে তিনটি Icon এবং Spacer ব্যবহার করে equal gap তৈরি করো।
-   2. Column তৈরি করে Spacer ব্যবহার করে middle-এ gap তৈরি করো।
-   3. Spacer(flex: 2) এবং Spacer(flex: 1) ব্যবহার করে unequal gap দেখাও।
-   4. Row-এ Spacer এবং Expanded একসাথে ব্যবহার করো।
-   5. Column-এ Spacer ব্যবহার করে একটি Responsive form layout বanao।
+📌 E. Spacer with Expanded
 
-🔸 Key Takeaway:
-   Spacer হলো StatelessWidget, যা Flexible ও SizedBox.shrink() ব্যবহার করে
-   Row/Column/Flex-এ flexible empty space তৈরি করে।
+Row(
+  children: [
+    const Icon(Icons.menu),
+    const Spacer(),
+    Expanded(
+      child: Container(
+        height: 48,
+        color: Colors.teal,
+        alignment: Alignment.center,
+        child: const Text('Flexible content'),
+      ),
+    ),
+  ],
+);
 
+📌 F. Avoid unbounded main-axis use
 
-/*
+// Avoid placing Spacer in a vertical Column that receives
+// unbounded height from a vertical SingleChildScrollView.
+
+SingleChildScrollView(
+  child: Column(
+    children: const [
+      Text('Content'),
+      SizedBox(height: 24),
+      Text('More content'),
+    ],
+  ),
+);
+
 ================================================================================
-6. IMPORTANT RULE — UNBOUNDED MAIN-AXIS SPACE
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
 ================================================================================
 
-Spacer uses flex space inside its Flex parent. It therefore needs
-finite main-axis space to distribute.
+- Spacer
+- Flexible
+- Expanded
+- FlexFit
+- FlexParentData
+- Flex
+- Row
+- Column
+- MainAxisSize
+- MainAxisAlignment
+- SizedBox
 
-A Spacer inside a Column that is the child of a vertical
-SingleChildScrollView usually causes an unbounded-flex layout error,
-because the scroll view does not provide a finite height to divide.
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
 
-Use Spacer only when the parent Flex has bounded main-axis space.
-For scrollable content, use ordinary spacing such as SizedBox,
-or another layout that does not require flex space.
-*/
+1. Create a Row with two Spacer widgets.
+2. Compare Spacer() and Spacer(flex: 2).
+3. Use Spacer inside a Column with a fixed height.
+4. Combine Spacer with fixed SizedBox spacing.
+5. Combine Spacer with Expanded.
+6. Compare Spacer with SizedBox.
+7. Observe how Spacer affects MainAxisAlignment.spaceBetween.
+8. Test Spacer inside a vertical SingleChildScrollView and understand the error.
+9. Create a header Row with logo, flexible gap and profile icon.
+
+================================================================================
 */
