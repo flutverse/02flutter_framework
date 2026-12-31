@@ -51,7 +51,7 @@ class _RefreshIndicatorPracticePageState
       appBar: AppBar(title: const Text('RefreshIndicator Practice')),
       body: RefreshIndicator(
         onRefresh: _onRefresh,
-        color: Colors.deepPurple,
+        color: Colors.teal,
         backgroundColor: Colors.white,
         displacement: 40,
         edgeOffset: 0,
