@@ -1,175 +1,321 @@
-// File: 04.RenderObjWidget.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const RenderObjectWidgetPracticeApp());
+
+class RenderObjectWidgetPracticeApp extends StatelessWidget {
+  const RenderObjectWidgetPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('04.RenderObjWidget Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: RepaintBoundary(
-          child: Container(
-            width: 240,
-            height: 120,
-            color: Colors.deepPurple,
-            child: const Center(
-              child: Text(
-                "Render pipeline",
-                style: TextStyle(color: Colors.white),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('RenderObjectWidget Practice')),
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: const [
+              SolidBoxWidget(
+                color: Colors.deepPurple,
+                width: 220,
+                height: 100,
               ),
-            ),
+              SizedBox(height: 20),
+              SolidBoxWidget(
+                color: Colors.teal,
+                width: 150,
+                height: 70,
+              ),
+            ],
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
+}
+
+class SolidBoxWidget extends LeafRenderObjectWidget {
+  const SolidBoxWidget({
+    super.key,
+    required this.color,
+    required this.width,
+    required this.height,
+  });
+
+  final Color color;
+  final double width;
+  final double height;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) {
+    return RenderSolidBox(
+      color: color,
+      width: width,
+      height: height,
+    );
+  }
+
+  @override
+  void updateRenderObject(
+    BuildContext context,
+    covariant RenderSolidBox renderObject,
+  ) {
+    renderObject
+      ..color = color
+      ..width = width
+      ..height = height;
+  }
+}
+
+class RenderSolidBox extends RenderBox {
+  RenderSolidBox({
+    required Color color,
+    required double width,
+    required double height,
+  })  : _color = color,
+        _width = width,
+        _height = height;
+
+  Color _color;
+  double _width;
+  double _height;
+
+  set color(Color value) {
+    if (_color == value) return;
+    _color = value;
+    markNeedsPaint();
+  }
+
+  set width(double value) {
+    if (_width == value) return;
+    _width = value;
+    markNeedsLayout();
+  }
+
+  set height(double value) {
+    if (_height == value) return;
+    _height = value;
+    markNeedsLayout();
+  }
+
+  @override
+  void performLayout() {
+    size = constraints.constrain(Size(_width, _height));
+  }
+
+  @override
+  void paint(PaintingContext context, Offset offset) {
+    context.canvas.drawRect(
+      offset & size,
+      Paint()..color = _color,
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: RepaintBoundary)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 RepaintBoundary ]
-
-📌 RepaintBoundary-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - Widget, element, render tree ও pipeline-এর visual boundary ধারণা বোঝানো।
-
-2. প্যারামিটার ম্যাপিং:
-   - উদাহরণে বিষয়টির গুরুত্বপূর্ণ constructor বা rendering option-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-   - visual style, painting, layout এবং accessibility-এর সম্পর্ক ব্যাখ্যা করা হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: RenderObjWidget)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 RenderObjWidget ]
-
-📌 RenderObjWidget-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - RenderObjWidget কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - RenderObjWidget-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. SolidBoxWidget হলো LeafRenderObjectWidget-এর subclass।
+2. LeafRenderObjectWidget হলো RenderObjectWidget-এর child-less concrete subtype।
+3. createRenderObject() প্রথমবার RenderSolidBox তৈরি করে।
+4. updateRenderObject() পরবর্তী rebuild-এ existing RenderSolidBox update করে।
+5. RenderSolidBox হলো RenderBox subclass; এটি layout ও painting করে।
+6. Color change হলে markNeedsPaint() এবং size change হলে markNeedsLayout() call হয়।
+7. Widget class configuration ধারণ করে; RenderObject actual rendering পরিচালনা করে।
 
 ================================================================================
-🇧🇩 3. RENDEROBJWIDGET – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – RENDEROBJECTWIDGET
 ================================================================================
 
-RenderObjWidget:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. width: এই ফাইলে ব্যবহৃত named argument
-  // 6. height: এই ফাইলে ব্যবহৃত named argument
-  // 7. color: এই ফাইলে ব্যবহৃত named argument
-  // 8. style: এই ফাইলে ব্যবহৃত named argument
-  // 9. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 RenderObjectWidget কী?
+   - Widget-এর abstract subclass, যা RenderObject তৈরি ও update করার configuration দেয়।
+   - RenderObjectElement-এর মাধ্যমে Widget tree ও Render Tree-এর bridge হিসেবে কাজ করে।
+   - এটি সাধারণ StatelessWidget/StatefulWidget-এর মতো build() করে child widgets return করে না;
+     বরং RenderObject তৈরি/update করে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Main lifecycle:
+   1. createElement(): RenderObjectElement তৈরি হয়।
+   2. createRenderObject(context): প্রথম RenderObject তৈরি হয়।
+   3. updateRenderObject(context, renderObject): Widget configuration বদলালে existing
+      RenderObject update হয়।
+   4. didUnmountRenderObject(renderObject): Element unmount হলে subclass cleanup করতে পারে।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – TEXTSTYLE
-================================================================================
+📌 Common subclasses:
+   - LeafRenderObjectWidget: কোনো child নেই।
+   - SingleChildRenderObjectWidget: একটি child।
+   - MultiChildRenderObjectWidget: একাধিক children।
 
-TextStyle:
-  // এই ফাইলে শনাক্ত companion/configuration type: TextStyle
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - RenderObjectWidget ও RenderObject-এর দায়িত্ব আলাদা করা।
+   - createRenderObject() ও updateRenderObject() implement করা।
+   - Leaf/SingleChild/MultiChild subtype বোঝা।
+   - RenderObject property update-এর সময় সঠিক invalidation করা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – RENDEROBJECTWIDGET
 ================================================================================
 
-📌 A. Basic use
-   - `RenderObjWidget`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Abstract constructor:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, width` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+const RenderObjectWidget({
+  Key? key,
+})
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+📌 Abstract methods:
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+1. createElement() → RenderObjectElement
+   - RenderObjectWidget-এর Element তৈরি করে।
+   - Framework lifecycle-এর অংশ; সাধারণত subclass-এ manually call করা হয় না।
 
-📌 G. Important Related Widgets / APIs:
-   - RenderObjWidget, TextStyle, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+2. createRenderObject(BuildContext context) → RenderObject
+   - প্রথমবার RenderObject তৈরি করে।
+   - Subclass-কে implement করতে হয়।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে RenderObjWidget-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+3. updateRenderObject(
+     BuildContext context,
+     covariant RenderObject renderObject,
+   ) → void
+   - Existing RenderObject-কে নতুন Widget configuration অনুযায়ী update করে।
+   - Subclass-কে implement করতে হয়।
+
+4. didUnmountRenderObject(covariant RenderObject renderObject) → void
+   - RenderObjectWidget-এর Element unmount হলে callback।
+   - Default implementation কোনো কাজ করে না।
+   - প্রয়োজন হলে subclass override করে resource cleanup করতে পারে।
+
+================================================================================
+🇧🇩 4.1 RENDEROBJECTWIDGET – IMPORTANT SUBCLASSES
+================================================================================
+
+1. LeafRenderObjectWidget
+   - Child-less RenderObjectWidget।
+   - Example: CustomPaint-এর মতো leaf rendering widget family।
+
+2. SingleChildRenderObjectWidget
+   - একটি child widget গ্রহণ করে।
+   - Example: Padding, Align, SizedBox-এর মতো widgets।
+
+3. MultiChildRenderObjectWidget
+   - একাধিক child widget গ্রহণ করে।
+   - Example: Stack, Flex/Row/Column-এর মতো widgets।
+
+📌 এগুলো concrete abstract-base categories; প্রত্যেক subclass নিজস্ব RenderObjectElement
+   ও child management behavior নির্ধারণ করে।
+
+================================================================================
+🇧🇩 4.2 RENDEROBJECTWIDGET – IMPLEMENTATION RULES
+================================================================================
+
+1. createRenderObject()
+   - প্রথমবার RenderObject create করবে।
+   - Widget-এর initial configuration constructor-এ পাঠাবে।
+
+2. updateRenderObject()
+   - Existing RenderObject reuse করবে।
+   - নতুন RenderObject অকারণে তৈরি করবে না।
+   - Changed property অনুযায়ী markNeedsLayout/markNeedsPaint call করবে।
+
+3. didUnmountRenderObject()
+   - External resource থাকলে cleanup করবে।
+   - RenderObject-এর normal lifecycle framework-এর contract অনুযায়ী রাখতে হবে।
+
+4. ParentData
+   - Parent layout metadata প্রয়োজন হলে ParentDataWidget/RenderObjectWidget relationship
+     সঠিকভাবে implement করতে হবে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. RenderObject
+   - RenderObjectWidget-এর তৈরি/আপডেট করা rendering node।
+
+2. RenderObjectElement
+   - Widget ও RenderObject lifecycle connect করে।
+
+3. RenderBox
+   - Box constraints/size-based layout।
+
+4. RenderSliver
+   - Sliver constraints/geometry-based layout।
+
+5. LeafRenderObjectWidget
+   - Child-less RenderObjectWidget।
+
+6. SingleChildRenderObjectWidget
+   - Single child-এর RenderObjectWidget।
+
+7. MultiChildRenderObjectWidget
+   - Multiple children-এর RenderObjectWidget।
+
+8. ParentDataWidget
+   - Parent RenderObject-এর child-specific ParentData configure করে।
+
+9. PipelineOwner
+   - Render pipeline manage করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. LeafRenderObjectWidget
+   - Example-এর SolidBoxWidget child ছাড়াই RenderSolidBox তৈরি করে।
+
+📌 B. SingleChildRenderObjectWidget
+   - একটি child নিয়ে RenderProxyBox subclass তৈরি করো।
+   - Child layout/paint pass-through বা modify করো।
+
+📌 C. MultiChildRenderObjectWidget
+   - একাধিক child নিয়ে RenderBox subclass তৈরি করো।
+   - Child list adopt/drop lifecycle ও ParentData manage করো।
+
+📌 D. Update only changed values
+   - Color change হলে markNeedsPaint()।
+   - Width/height change হলে markNeedsLayout()।
+
+📌 E. Important:
+   - RenderObjectWidget-এর create/update lifecycle framework পরিচালনা করে।
+   - Application code-এ createRenderObject() manually call করো না।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- RenderObjectWidget
+- RenderObjectElement
+- RenderObject
+- LeafRenderObjectWidget
+- SingleChildRenderObjectWidget
+- MultiChildRenderObjectWidget
+- ParentDataWidget
+- RenderBox
+- RenderSliver
+- PipelineOwner
+- BuildContext
+- ParentData
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the SolidBoxWidget example.
+2. Change color and observe paint update.
+3. Change width/height and observe layout update.
+4. Explain createRenderObject() and updateRenderObject().
+5. Compare LeafRenderObjectWidget and SingleChildRenderObjectWidget.
+6. Create a custom single-child RenderObjectWidget.
+7. Create a custom multi-child RenderObjectWidget.
+8. Add a property that triggers markNeedsPaint().
+9. Add a property that triggers markNeedsLayout().
+10. Explain the Widget → Element → RenderObject relationship.
 
 ================================================================================
 */
