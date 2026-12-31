@@ -1,63 +1,82 @@
-// File: 13.PageView_builder.dart
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const PageViewBuilderPracticeApp());
+
+class PageViewBuilderPracticeApp extends StatelessWidget {
+  const PageViewBuilderPracticeApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return const MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text('13.PageView builder Practice'),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
-        ),
-        body: PageView.builder(
-          // 🏷️ scrollDirection: scroll-এর দিক
-          // 🔹 Default: Axis.horizontal
-          // 📋 All Options: Axis.horizontal, Axis.vertical
-          scrollDirection: Axis.horizontal,
+      home: PageViewBuilderPage(),
+    );
+  }
+}
 
-          // 🏷️ reverse: scroll উল্টায়
-          // 🔹 Default: false
-          // 📋 All Options: true, false
-          reverse: false,
+class PageViewBuilderPage extends StatefulWidget {
+  const PageViewBuilderPage({super.key});
 
-          // 🏷️ controller: page controller
-          // 🔹 Default: null
-          // 📋 All Options: PageController?
-          controller: null,
+  @override
+  State<PageViewBuilderPage> createState() => _PageViewBuilderPageState();
+}
 
-          // 🏷️ physics: scroll physics
-          // 🔹 Default: null
-          // 📋 All Options: ScrollPhysics?
-          physics: const PageScrollPhysics(),
+class _PageViewBuilderPageState extends State<PageViewBuilderPage> {
+  final PageController _controller = PageController();
+  int _currentPage = 0;
 
-          // 🏷️ itemCount: item count
-          // 🔹 Default: null
-          // 📋 All Options: int?
-          itemCount: 3,
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
-          // 🏷️ itemBuilder: item builder callback
-          // 🔹 Default: required
-          // 📋 All Options: IndexedWidgetBuilder
-          itemBuilder: (context, index) =>
-              Center(child: Text("Page ${index + 1}")),
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('PageView.builder Practice')),
+      body: Column(
+        children: [
+          Expanded(
+            child: PageView.builder(
+              controller: _controller,
+              itemCount: 20,
+              onPageChanged: (index) => setState(() => _currentPage = index),
+              itemBuilder: (context, index) {
+                final colors = [
+                  Colors.deepPurple,
+                  Colors.teal,
+                  Colors.orange,
+                  Colors.indigo,
+                ];
 
-          // 🏷️ onPageChanged: page change callback
-          // 🔹 Default: null
-          // 📋 All Options: ValueChanged<int>?
-          onPageChanged: null,
-
-          // 🏷️ clipBehavior: content clip behavior
-          // 🔹 Default: Clip.hardEdge
-          // 📋 All Options: Clip.none, Clip.hardEdge, Clip.antiAlias, Clip.antiAliasWithSaveLayer
-          clipBehavior: Clip.hardEdge,
-        ),
+                return ColoredBox(
+                  color: colors[index % colors.length],
+                  child: Center(
+                    child: Text(
+                      'Page ${index + 1}',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 28,
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(12),
+            child: Text('Page ${_currentPage + 1} of 20'),
+          ),
+        ],
       ),
     );
   }
@@ -65,187 +84,295 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: PageView.builder)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ [ 🎯 PageView.builder ]
 
-📌 PageView.builder-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - lazy page building সহ page-based layout তৈরি করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - scrollDirection, reverse, controller, physics, itemCount, itemBuilder, onPageChanged, clipBehavior
+1. PageViewBuilderPage একটি StatefulWidget; current page index state-এ রাখে।
+2. PageController PageView-এর page position control করে।
+3. itemCount: 20 মোট page সংখ্যা নির্ধারণ করে।
+4. itemBuilder index অনুযায়ী page widget তৈরি করে।
+5. Builder প্রয়োজন অনুযায়ী visible/cache area-র page তৈরি করে।
+6. onPageChanged current centered page-এর index update করে।
+7. dispose() method-এ PageController dispose করা হয়েছে।
 
 ================================================================================
-Section 3: PageView.builder – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – PAGEVIEW.BUILDER
 ================================================================================
+
+📌 PageView.builder-এর কাজ:
+   - Page-based scrollable layout তৈরি করে, কিন্তু page widgets on demand তৈরি করে।
+   - Large বা dynamic page collection-এর জন্য উপযোগী।
+   - itemBuilder কেবল প্রয়োজনীয় page index-এর জন্য call হয়।
+
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. itemBuilder required।
+   2. itemCount optional; জানা থাকলে নির্দিষ্ট করা উচিত।
+   3. itemBuilder NullableIndexedWidgetBuilder; null ফেরত দিতে পারে।
+   4. itemCount দিলে maximum scroll extent estimate করা সহজ হয়।
+   5. findChildIndexCallback page reorder হলে existing child state map করতে সাহায্য করে।
+   6. pageSnapping default true।
+   7. allowImplicitScrolling default false।
+   8. scrollCacheExtent default allowImplicitScrolling অনুযায়ী নির্ধারিত হয়।
+   9. padEnds default true।
+   10. cacheExtent parameter নেই; scrollCacheExtent ব্যবহার হয়।
+
+📌 Performance:
+   - অনেক page থাকলে PageView(children: ...) না দিয়ে PageView.builder ব্যবহার করো।
+   - itemCount জানা থাকলে নির্দিষ্ট করো।
+   - Page reorder হতে পারে এবং state ধরে রাখতে হলে stable Key ও
+     findChildIndexCallback ব্যবহার করো।
+
+📌 শেখার লক্ষ্য:
+   - Lazy page creation বোঝা।
+   - itemBuilder ও itemCount ব্যবহার করা।
+   - PageController দিয়ে page control করা।
+   - Reordering-এর সময় child state preserve করা।
+
+================================================================================
+🇧🇩 4. MAIN API REFERENCE – PAGEVIEW.BUILDER
+================================================================================
+
 PageView.builder({
   Key? key,
   Axis scrollDirection = Axis.horizontal,
   bool reverse = false,
-  ScrollController? controller,
-  bool? allowImplicitScrolling = false,
-  String? restorationId,
+  PageController? controller,
   ScrollPhysics? physics,
+  bool pageSnapping = true,
   ValueChanged<int>? onPageChanged,
-  required IndexedWidgetBuilder itemBuilder,
+  required NullableIndexedWidgetBuilder itemBuilder,
+  ChildIndexGetter? findChildIndexCallback,
   int? itemCount,
+  DragStartBehavior dragStartBehavior = DragStartBehavior.start,
+  bool allowImplicitScrolling = false,
+  ScrollCacheExtent? scrollCacheExtent,
+  String? restorationId,
   Clip clipBehavior = Clip.hardEdge,
+  HitTestBehavior hitTestBehavior = HitTestBehavior.opaque,
+  ScrollBehavior? scrollBehavior,
+  bool padEnds = true,
 })
 
-Section 4: PageController – ALL MAIN PROPERTIES WITH DEFAULT VALUES
-================================================================================
-PageController({
-  int initialPage = 0,
-  bool keepPage = true,
-  double viewportFraction = 1.0,
-})
+📌 Constructor Parameters:
 
-Section 5: EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-Snippets:
-  PageView.builder(
-    itemCount: 10,
-    itemBuilder: (context, index) => Center(child: Text("Page $index")),
-  )
+1. scrollDirection → Axis
+   - Default Axis.horizontal।
 
-Related widgets: PageView, PageView.custom, TabBarView
+2. reverse → bool
+   - Default false।
 
-Practice tasks:
-  1. 10 page-এর lazy PageView তৈরি করুন।
-  2. viewportFraction 0.8 করুন।
-================================================================================
-*/
+3. controller → PageController?
+   - Page position read, jump ও animate করে।
 
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: PageView builder)
-================================================================================
+4. physics → ScrollPhysics?
+   - Default null।
+   - User scroll behavior নির্ধারণ করে।
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 PageView builder ]
+5. pageSnapping → bool
+   - Default true।
+   - Page-এর nearest boundary-তে snap করে।
 
-📌 PageView builder-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+6. onPageChanged → ValueChanged<int>?
+   - Current centered page পরিবর্তিত হলে callback call হয়।
 
-1. উদ্দেশ্য (Purpose):
-   - PageView builder কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
+7. itemBuilder → NullableIndexedWidgetBuilder
+   - Required।
+   - BuildContext ও index নিয়ে page Widget? তৈরি করে।
 
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `scrollDirection`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Default`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Options`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `reverse`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `controller`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `physics`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `itemCount`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `itemBuilder`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
+8. findChildIndexCallback → ChildIndexGetter?
+   - Default null।
+   - Key থেকে reordered page-এর নতুন index খুঁজে দেয়।
 
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
+9. itemCount → int?
+   - Default null।
+   - মোট page count নির্ধারণ করে।
 
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
+10. dragStartBehavior → DragStartBehavior
+    - Default DragStartBehavior.start।
 
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
+11. allowImplicitScrolling → bool
+    - Default false।
+    - Accessibility implicit scrolling-এ next/previous page-এ যেতে দেয়।
 
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
+12. scrollCacheExtent → ScrollCacheExtent?
+    - Default internally allowImplicitScrolling অনুযায়ী নির্ধারিত হয়।
+    - allowImplicitScrolling true হলে positive cache extent প্রয়োজন; false হলে zero।
 
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - PageView builder-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+13. restorationId → String?
+    - Scroll position restoration identifier।
+
+14. clipBehavior → Clip
+    - Default Clip.hardEdge।
+
+15. hitTestBehavior → HitTestBehavior
+    - Default HitTestBehavior.opaque।
+
+16. scrollBehavior → ScrollBehavior?
+    - Default null।
+    - এই PageView-এর scroll behavior override করে।
+
+17. padEnds → bool
+    - Default true।
+    - viewportFraction 1.0-এর কম হলে first/last page center করতে end padding যোগ করে।
 
 ================================================================================
-🇧🇩 3. PAGEVIEW BUILDER – API / CONFIGURATION REFERENCE
+🇧🇩 4.1 ITEMBUILDER – CALLBACK
 ================================================================================
 
-PageView builder:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. scrollDirection: এই ফাইলে ব্যবহৃত named argument
-  // 6. Default: এই ফাইলে ব্যবহৃত named argument
-  // 7. Options: এই ফাইলে ব্যবহৃত named argument
-  // 8. reverse: এই ফাইলে ব্যবহৃত named argument
-  // 9. controller: এই ফাইলে ব্যবহৃত named argument
-  // 10. physics: এই ফাইলে ব্যবহৃত named argument
-  // 11. itemCount: এই ফাইলে ব্যবহৃত named argument
-  // 12. itemBuilder: এই ফাইলে ব্যবহৃত named argument
-  // 13. onPageChanged: এই ফাইলে ব্যবহৃত named argument
-  // 14. clipBehavior: এই ফাইলে ব্যবহৃত named argument
+NullableIndexedWidgetBuilder:
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+Widget? Function(BuildContext context, int index)
+
+📌 Parameters:
+   1. context
+      - Current page-এর BuildContext।
+
+   2. index
+      - Current page-এর zero-based index।
+
+📌 Return:
+   - Page widget অথবা null।
+   - null ফেরত দিলে builder পরবর্তী page তৈরি করা বন্ধ করতে পারে।
+   - itemCount নির্দিষ্ট করলে page range estimate করা সহজ হয়।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – PAGECONTROLLER
+🇧🇩 4.2 FINDCHILDINDEXCALLBACK – STATE MAPPING
 ================================================================================
 
-PageController:
-  // এই ফাইলে শনাক্ত companion/configuration type: PageController
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+ChildIndexGetter:
+
+int? Function(Key key)
+
+📌 কাজ:
+   - Key থেকে reordered page-এর নতুন index ফেরত দেয়।
+   - Page order পরিবর্তিত হলে existing child state সঠিক page-এর সঙ্গে map করতে সাহায্য করে।
+   - Stable Key ব্যবহার করা গুরুত্বপূর্ণ।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 5. RELATED API REFERENCE
 ================================================================================
 
-📌 A. Basic use
-   - `PageView builder`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. PageView
+   - Explicit children list দিয়ে page-based scrollable layout তৈরি করে।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, scrollDirection` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+2. PageView.custom
+   - Custom SliverChildDelegate ব্যবহার করে।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+3. PageController
+   - Current page position control করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+4. SliverChildBuilderDelegate
+   - Page widget on demand তৈরি করে।
 
-📌 G. Important Related Widgets / APIs:
-   - PageView builder, PageController, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+5. PageStorageKey
+   - PageView scroll position disambiguate/preserve করতে সাহায্য করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে PageView builder-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+6. TabBarView
+   - TabController-এর সঙ্গে page-based content switching করে।
+
+7. ScrollNotification
+   - Page scroll event observe করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Large page collection
+
+PageView.builder(
+  itemCount: 100,
+  itemBuilder: (context, index) {
+    return Center(child: Text('Page $index'));
+  },
+);
+
+📌 B. Vertical PageView
+
+PageView.builder(
+  scrollDirection: Axis.vertical,
+  itemCount: 10,
+  itemBuilder: (context, index) {
+    return Center(child: Text('Page $index'));
+  },
+);
+
+📌 C. Partial page view
+
+PageView.builder(
+  controller: PageController(viewportFraction: 0.85),
+  itemCount: 10,
+  itemBuilder: (context, index) {
+    return Card(child: Center(child: Text('Page $index')));
+  },
+);
+
+📌 D. Disable page snapping
+
+PageView.builder(
+  pageSnapping: false,
+  itemCount: 10,
+  itemBuilder: (context, index) {
+    return Center(child: Text('Page $index'));
+  },
+);
+
+📌 E. Preserve state after reorder
+
+PageView.builder(
+  itemCount: pages.length,
+  findChildIndexCallback: (key) {
+    final valueKey = key as ValueKey<String>;
+    return pages.indexWhere((page) => page.id == valueKey.value);
+  },
+  itemBuilder: (context, index) {
+    final page = pages[index];
+    return PageContent(
+      key: ValueKey(page.id),
+      page: page,
+    );
+  },
+);
+
+📌 F. Programmatic page navigation
+
+if (controller.hasClients) {
+  controller.animateToPage(
+    3,
+    duration: const Duration(milliseconds: 300),
+    curve: Curves.easeInOut,
+  );
+}
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- PageView.builder
+- PageView
+- PageView.custom
+- PageController
+- NullableIndexedWidgetBuilder
+- ChildIndexGetter
+- SliverChildBuilderDelegate
+- ScrollCacheExtent
+- PageStorageKey
+- TabBarView
+- TabController
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a 20-page PageView.builder.
+2. Display the current page index with onPageChanged.
+3. Change scrollDirection to Axis.vertical.
+4. Use PageController.animateToPage().
+5. Use viewportFraction 0.8 and padEnds true.
+6. Compare pageSnapping true and false.
+7. Create pages from a dynamic data list.
+8. Add stable keys to page widgets.
+9. Reorder pages and use findChildIndexCallback.
+10. Dispose PageController correctly.
 
 ================================================================================
 */
