@@ -20,10 +20,10 @@ class RoundedRectangleBorderPracticeApp extends StatelessWidget {
         body: Center(
           child: DecoratedBox(
             decoration: ShapeDecoration(
-              color: Colors.deepPurple.shade50,
+              color: Colors.teal.shade50,
               shape: RoundedRectangleBorder(
                 side: const BorderSide(
-                  color: Colors.deepPurple,
+                  color: Colors.teal,
                   width: 3,
                 ),
                 borderRadius: BorderRadius.circular(24),
