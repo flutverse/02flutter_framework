@@ -14,6 +14,7 @@ class VerticalDividerPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('VerticalDivider Practice')),
@@ -32,7 +33,7 @@ class VerticalDividerPracticeApp extends StatelessWidget {
                   thickness: 2,
                   indent: 8,
                   endIndent: 8,
-                  color: Colors.deepPurple,
+                  color: Colors.teal,
                   radius: BorderRadius.circular(2),
                 ),
                 const Padding(
