@@ -34,10 +34,29 @@ class RawImagePracticeApp extends StatelessWidget {
     );
   }
 }
+
+/*
+================================================================================
+🇧🇩 2. CODE BREAKDOWN
+================================================================================
+
+1. MaterialApp অ্যাপের root widget হিসেবে কাজ করছে।
+2. Scaffold একটি Material page structure তৈরি করছে।
+3. Center RawImage widget-টিকে page-এর কেন্দ্রে রাখছে।
+4. RawImage-এর image parameter-এ null দেওয়া হয়েছে; তাই কোনো image paint হবে না।
+5. width ও height RawImage-এর layout dimensions নির্ধারণ করে।
+6. scale এবং filterQuality image-এর rendering ও sampling behavior নিয়ন্ত্রণ করে।
+
+📌 এই runnable example-টি RawImage-এর empty state দেখায়। বাস্তব image
+   প্রদর্শনের জন্য আগে dart:ui Image decode করে image parameter-এ দিতে হবে।
+
+================================================================================
+*/
+
 /*
 
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: RawImage)
+🇧🇩 3. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: RawImage)
 ================================================================================
 
 📌 উইজেটটির অবস্থান (Widget Hierarchy):
@@ -87,7 +106,7 @@ class RawImagePracticeApp extends StatelessWidget {
    - scale ও filterQuality প্রয়োগ করা।
 
 ================================================================================
-🇧🇩 3. RAWIMAGE – ALL CONSTRUCTOR PARAMETERS WITH DEFAULT VALUES
+🇧🇩 4. MAIN API REFERENCE – RAWIMAGE
 ================================================================================
 
 RawImage(
@@ -184,7 +203,7 @@ RawImage(
 
 
 ================================================================================
-🇧🇩 4. BOXFIT / FILTERQUALITY – MAIN VALUES
+🇧🇩 4.1 BOXFIT / FILTERQUALITY – ENUM VALUES
 ================================================================================
 
 // BoxFit (enum)
@@ -199,7 +218,35 @@ RawImage(
 
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+/*
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. dart:ui Image
+   - Decoded image object যা RawImage সরাসরি paint করে।
+
+2. ImageProvider
+   - Image এবং ImageIcon-এর মতো high-level widget-এ image source সরবরাহ করে।
+   - RawImage সরাসরি ImageProvider গ্রহণ করে না।
+
+3. ui.instantiateImageCodec()
+   - Encoded image bytes থেকে Codec তৈরি করে।
+
+4. Codec / FrameInfo
+   - Codec থেকে frame পাওয়া যায়; FrameInfo-এর image হলো decoded ui.Image।
+
+5. BoxFit / FilterQuality
+   - Image-এর fitting এবং sampling quality নিয়ন্ত্রণ করে।
+
+6. RawImage.dispose ownership note
+   - RawImage নিজে দেওয়া ui.Image-এর ownership নেয় না; creator/caller-কে
+     image আর ব্যবহার না হলে dispose করতে হয়।
+
+================================================================================
+*/
+
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
 
 📌 A. Basic RawImage with no image
@@ -241,23 +288,42 @@ RawImage(
   isAntiAlias: true,
 );
 
-📌 G. Important Related APIs:
-   - RawImage
-   - Image
-   - dart:ui Image
-   - ImageProvider
-   - BoxFit
-   - FilterQuality
 
-📌 H. Practice Tasks:
-   1. Create a RawImage with null image and size.
-   2. Decode a dart:ui Image from bytes and display it with RawImage.
-   3. Dispose the decoded image when it is no longer used.
-   4. Change scale from 1.0 to 2.0.
-   5. Test each FilterQuality value.
-   6. Apply fit: BoxFit.cover to RawImage.
-   7. Compare RawImage vs Image widget behavior.
-   8. Tint a RawImage with color and colorBlendMode.
 
 ================================================================================
+/*
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- RawImage
+- Image
+- dart:ui Image
+- ImageProvider
+- Codec
+- FrameInfo
+- ImageDescriptor
+- BoxFit
+- FilterQuality
+- ImageRepeat
+
+================================================================================
+*/
+
+/*
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a RawImage with null image and size.
+2. Decode a dart:ui Image from bytes and display it with RawImage.
+3. Dispose the decoded image when it is no longer used.
+4. Change scale from 1.0 to 2.0.
+5. Test each FilterQuality value.
+6. Apply fit: BoxFit.cover to RawImage.
+7. Compare RawImage vs Image widget behavior.
+8. Tint a RawImage with color and colorBlendMode.
+
+================================================================================
+*/
 */
