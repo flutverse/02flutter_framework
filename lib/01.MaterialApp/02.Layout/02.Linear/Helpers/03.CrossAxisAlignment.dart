@@ -35,7 +35,7 @@ class CrossAxisAlignmentPracticeApp extends StatelessWidget {
                     textBaseline: TextBaseline.alphabetic,
                     children: [
                       Container(
-                        color: Colors.deepPurple,
+                        color: Colors.teal,
                         padding: const EdgeInsets.all(8),
                         child: const Text(
                           'Small',
@@ -181,7 +181,7 @@ SizedBox(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       Container(width: 60, color: Colors.teal),
-      Container(width: 60, color: Colors.deepPurple),
+      Container(width: 60, color: Colors.teal),
     ],
   ),
 );
@@ -205,7 +205,7 @@ SizedBox(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       Container(height: 40, color: Colors.teal),
-      Container(height: 40, color: Colors.deepPurple),
+      Container(height: 40, color: Colors.teal),
     ],
   ),
 );
