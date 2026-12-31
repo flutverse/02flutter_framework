@@ -21,15 +21,20 @@ class BottomSheetPracticeApp extends StatelessWidget {
   }
 }
 
-class BottomSheetPracticePage extends StatelessWidget {
+class BottomSheetPracticePage extends StatefulWidget {
   const BottomSheetPracticePage({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final scaffoldKey = GlobalKey<ScaffoldState>();
+  State<BottomSheetPracticePage> createState() => _BottomSheetPracticePageState();
+}
 
+class _BottomSheetPracticePageState extends State<BottomSheetPracticePage> {
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
-      key: scaffoldKey,
+      key: _scaffoldKey,
       appBar: AppBar(title: const Text('BottomSheet Practice')),
       body: Center(
         child: Column(
@@ -37,7 +42,7 @@ class BottomSheetPracticePage extends StatelessWidget {
           children: [
             ElevatedButton(
               onPressed: () {
-                scaffoldKey.currentState?.showBottomSheet(
+                _scaffoldKey.currentState?.showBottomSheet(
                   (context) => const _SheetContent(
                     title: 'Persistent bottom sheet',
                   ),
@@ -311,8 +316,7 @@ Future<T?> showModalBottomSheet<T>({
   BoxConstraints? constraints,
   Color? barrierColor,
   bool isScrollControlled = false,
-  double scrollControlDisabledMaxHeightRatio =
-      _defaultScrollControlDisabledMaxHeightRatio,
+  double scrollControlDisabledMaxHeightRatio = 9.0 / 16.0,
   bool useRootNavigator = false,
   bool isDismissible = true,
   bool enableDrag = true,
@@ -366,6 +370,37 @@ Future<T?> showModalBottomSheet<T>({
 
 12. requestFocus → bool?
     - Sheet route focus request করবে কি না।
+
+================================================================================
+🇧🇩 4.4 BOTTOMSHEETTHEMEDATA – CONSTRUCTOR
+================================================================================
+
+BottomSheetThemeData({
+  Color? backgroundColor,
+  Color? surfaceTintColor,
+  double? elevation,
+  Color? modalBackgroundColor,
+  Color? modalBarrierColor,
+  Color? shadowColor,
+  double? modalElevation,
+  ShapeBorder? shape,
+  bool? showDragHandle,
+  Color? dragHandleColor,
+  Size? dragHandleSize,
+  Clip? clipBehavior,
+  BoxConstraints? constraints,
+})
+
+📌 Important Properties:
+   - backgroundColor: Persistent sheet background।
+   - modalBackgroundColor: Modal sheet background।
+   - modalBarrierColor: Modal barrier color।
+   - elevation/modalElevation: Persistent/modal sheet elevation।
+   - shape: Sheet shape।
+   - showDragHandle: Drag handle default visibility।
+   - dragHandleColor/dragHandleSize: Drag handle appearance।
+   - constraints: Sheet size constraints।
+   - clipBehavior: Content clipping।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
