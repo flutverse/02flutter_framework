@@ -1,161 +1,231 @@
-// File: 11.AspectRatio.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const AspectRatioPracticeApp());
+
+class AspectRatioPracticeApp extends StatelessWidget {
+  const AspectRatioPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('11.AspectRatio Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: AspectRatio(
-          aspectRatio: 16 / 9,
-          child: Container(color: Colors.deepPurple),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('AspectRatio Practice')),
+        body: Center(
+          child: AspectRatio(
+            aspectRatio: 16 / 9,
+            child: ColoredBox(color: Colors.deepPurple),
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: AspectRatio)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 AspectRatio ]
-
-📌 AspectRatio-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - নির্দিষ্ট width-height ratio বজায় রাখা।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর layout, sizing, direction, child এবং callback parameter-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: AspectRatio)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 AspectRatio ]
-
-📌 AspectRatio-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - AspectRatio কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `aspectRatio`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - AspectRatio-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. MaterialApp অ্যাপের root widget।
+2. Scaffold একটি Material page structure তৈরি করে।
+3. Center AspectRatio-কে available body space-এর মধ্যে রাখে।
+4. aspectRatio: 16 / 9 width-to-height ratio নির্ধারণ করে।
+5. AspectRatio parent constraints-এর মধ্যে ratio বজায় রেখে উপযুক্ত size খুঁজে নেয়।
+6. ColoredBox সেই calculated size-এ background color আঁকে।
 
 ================================================================================
-🇧🇩 3. ASPECTRATIO – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – ASPECTRATIO
 ================================================================================
 
-AspectRatio:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. aspectRatio: এই ফাইলে ব্যবহৃত named argument
-  // 6. color: এই ফাইলে ব্যবহৃত named argument
-  // 7. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 AspectRatio-এর কাজ:
+   - Child-এর layout area-তে নির্দিষ্ট width-to-height ratio বজায় রাখে।
+   - Video, image preview, card এবং responsive media surface-এ ব্যবহার হয়।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. AspectRatio একটি SingleChildRenderObjectWidget।
+   2. aspectRatio ও child দুটিই required।
+   3. aspectRatio হলো width / height।
+   4. aspectRatio অবশ্যই positive এবং finite double হতে হবে।
+   5. Parent constraints-এর মধ্যে ratio বজায় রাখার মতো size খোঁজে।
+   6. Parent constraints ratio-এর সঙ্গে conflict করলে parent constraints অগ্রাধিকার
+      পেতে পারে; সব পরিস্থিতিতে exact ratio পাওয়া নিশ্চিত নয়।
+   7. AspectRatio নিজে child-কে crop বা scale করে না; এটি layout size নির্ধারণ করে।
+
+📌 Ratio calculation:
+   - Width = 320 এবং height = 180 হলে ratio = 320 / 180 = 16 / 9।
+   - Ratio 1.0 হলে width ও height সমান।
+   - Ratio 4 / 3 হলে width, height-এর তুলনায় 4:3 অনুপাতে হয়।
+
+📌 শেখার লক্ষ্য:
+   - Width-to-height ratio বোঝা।
+   - AspectRatio দিয়ে responsive media surface তৈরি করা।
+   - Parent constraints-এর প্রভাব বোঝা।
+   - AspectRatio ও FittedBox-এর কাজ আলাদা করা।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 4. MAIN API REFERENCE – ASPECTRATIO
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+AspectRatio({
+  Key? key,
+  required double aspectRatio,
+  required Widget child,
+})
+
+📌 Constructor Parameters:
+
+1. key
+   - Type: Key?
+   - Default: null
+   - Widget identity নির্ধারণে ব্যবহৃত হয়।
+
+2. aspectRatio
+   - Type: double
+   - Required: Yes
+   - Width / height ratio নির্ধারণ করে।
+   - Value positive এবং finite হতে হবে।
+
+3. child
+   - Type: Widget
+   - Required: Yes
+   - যে widget-কে নির্দিষ্ট aspect ratio-এর layout area দেওয়া হবে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 COMMON ASPECT RATIOS
 ================================================================================
 
-📌 A. Basic use
-   - `AspectRatio`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+// Widescreen video
+16 / 9
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, aspectRatio` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+// Traditional video
+4 / 3
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+// Square
+1 / 1
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+// Portrait
+3 / 4
 
-📌 G. Important Related Widgets / APIs:
-   - AspectRatio, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+// Landscape photo
+3 / 2
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে AspectRatio-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+// Ultrawide
+21 / 9
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. FittedBox
+   - Child-কে available bounds-এর মধ্যে scale ও fit করে; AspectRatio-এর মতো
+     শুধু layout ratio নির্ধারণ করে না।
+
+2. SizedBox
+   - নির্দিষ্ট width ও height constraints তৈরি করে।
+
+3. FractionallySizedBox
+   - Parent size-এর fraction অনুযায়ী child size নির্ধারণ করে।
+
+4. LayoutBuilder
+   - Parent constraints অনুযায়ী aspect ratio বা layout নির্বাচন করতে সাহায্য করে।
+
+5. VideoPlayer
+   - Video render করে; controller.value.aspectRatio ব্যবহার করে natural ratio
+     বজায় রাখা যায়।
+
+6. BoxConstraints
+   - AspectRatio-এর size calculation-এর জন্য parent constraints সরবরাহ করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. 16:9 video area
+
+AspectRatio(
+  aspectRatio: 16 / 9,
+  child: const ColoredBox(color: Colors.black),
+);
+
+📌 B. Square box
+
+AspectRatio(
+  aspectRatio: 1,
+  child: const ColoredBox(color: Colors.teal),
+);
+
+📌 C. 4:3 area
+
+AspectRatio(
+  aspectRatio: 4 / 3,
+  child: const ColoredBox(color: Colors.deepPurple),
+);
+
+📌 D. Use actual video ratio
+
+AspectRatio(
+  aspectRatio: controller.value.aspectRatio,
+  child: VideoPlayer(controller),
+);
+
+📌 E. AspectRatio inside a fixed width
+
+SizedBox(
+  width: 320,
+  child: AspectRatio(
+    aspectRatio: 16 / 9,
+    child: const ColoredBox(color: Colors.teal),
+  ),
+);
+
+📌 F. AspectRatio inside a responsive width
+
+LayoutBuilder(
+  builder: (context, constraints) {
+    return SizedBox(
+      width: constraints.maxWidth,
+      child: AspectRatio(
+        aspectRatio: 16 / 9,
+        child: const ColoredBox(color: Colors.teal),
+      ),
+    );
+  },
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- AspectRatio
+- BoxConstraints
+- SizedBox
+- FittedBox
+- FractionallySizedBox
+- LayoutBuilder
+- VideoPlayer
+- VideoPlayerController
+- VideoPlayerValue
+- ColoredBox
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a 16:9 AspectRatio area.
+2. Create 4:3, 1:1 and 3:4 layouts.
+3. Place AspectRatio inside a fixed-width SizedBox.
+4. Use AspectRatio with VideoPlayerController.value.aspectRatio.
+5. Compare AspectRatio with FittedBox.
+6. Compare AspectRatio with FractionallySizedBox.
+7. Test different parent constraints and observe the final dimensions.
+8. Use LayoutBuilder to make an aspect-ratio layout responsive.
 
 ================================================================================
 */
