@@ -22,8 +22,8 @@ class BorderRadiusPracticeApp extends StatelessWidget {
             width: 260,
             height: 160,
             decoration: BoxDecoration(
-              color: Colors.deepPurple.shade50,
-              border: Border.all(color: Colors.deepPurple, width: 3),
+              color: Colors.teal.shade50,
+              border: Border.all(color: Colors.teal, width: 3),
               borderRadius: const BorderRadius.only(
                 topLeft: Radius.circular(32),
                 topRight: Radius.circular(8),
