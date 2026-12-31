@@ -1,176 +1,300 @@
-// File: 03.OutlinedBorder.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const OutlinedBorderPracticeApp());
+
+class OutlinedBorderPracticeApp extends StatelessWidget {
+  const OutlinedBorderPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('03.OutlinedBorder Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Container(
-          width: 240,
-          height: 140,
-          decoration: BoxDecoration(
-            color: Colors.deepPurple.shade50,
-            border: Border.all(color: Colors.deepPurple, width: 3),
-            borderRadius: BorderRadius.circular(24),
+  Widget build(BuildContext context) {
+    final OutlinedBorder baseBorder = RoundedRectangleBorder(
+      side: const BorderSide(color: Colors.deepPurple, width: 2),
+      borderRadius: BorderRadius.circular(20),
+    );
+
+    final OutlinedBorder updatedBorder = baseBorder.copyWith(
+      side: const BorderSide(color: Colors.teal, width: 4),
+    );
+
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('OutlinedBorder Practice')),
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              DecoratedBox(
+                decoration: ShapeDecoration(
+                  color: Colors.deepPurple.shade50,
+                  shape: baseBorder,
+                ),
+                child: const SizedBox(
+                  width: 240,
+                  height: 100,
+                  child: Center(child: Text('Original outline')),
+                ),
+              ),
+              const SizedBox(height: 24),
+              DecoratedBox(
+                decoration: ShapeDecoration(
+                  color: Colors.teal.shade50,
+                  shape: updatedBorder,
+                ),
+                child: const SizedBox(
+                  width: 240,
+                  height: 100,
+                  child: Center(child: Text('Updated outline')),
+                ),
+              ),
+            ],
           ),
-          child: const Center(child: Text("Border")),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Container)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Container ]
-
-📌 Container-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - Border, BorderSide, radius এবং ShapeBorder দিয়ে outline তৈরি করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - উদাহরণে বিষয়টির গুরুত্বপূর্ণ constructor বা rendering option-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-   - visual style, painting, layout এবং accessibility-এর সম্পর্ক ব্যাখ্যা করা হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: OutlinedBorder)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 OutlinedBorder ]
-
-📌 OutlinedBorder-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - OutlinedBorder কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `decoration`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `border`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `borderRadius`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - OutlinedBorder-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. OutlinedBorder একটি abstract class; এটি ShapeBorder extend করে।
+2. এটি side property দিয়ে border outline-এর color ও width configure করে।
+3. RoundedRectangleBorder হলো OutlinedBorder-এর concrete implementation।
+4. copyWith(side: ...) existing shape-এর outline পরিবর্তন করে নতুন shape তৈরি করে।
+5. ShapeDecoration.shape OutlinedBorder-কে ShapeBorder হিসেবে গ্রহণ করে।
+6. OutlinedBorder নিজে Widget নয়; painting/layout widget-এর মাধ্যমে render হয়।
 
 ================================================================================
-🇧🇩 3. OUTLINEDBORDER – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – OUTLINEDBORDER
 ================================================================================
 
-OutlinedBorder:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. width: এই ফাইলে ব্যবহৃত named argument
-  // 6. height: এই ফাইলে ব্যবহৃত named argument
-  // 7. decoration: এই ফাইলে ব্যবহৃত named argument
-  // 8. color: এই ফাইলে ব্যবহৃত named argument
-  // 9. border: এই ফাইলে ব্যবহৃত named argument
-  // 10. borderRadius: এই ফাইলে ব্যবহৃত named argument
-  // 11. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 OutlinedBorder কী?
+   - ShapeBorder-এর abstract subclass, যা side property দিয়ে outline-এর color ও width নির্ধারণ করে।
+   - বিভিন্ন shape class-এর জন্য common outline API সরবরাহ করে।
+   - এটি Widget নয় এবং সরাসরি instantiate করা যায় না।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Common implementations:
+   - BeveledRectangleBorder
+   - CircleBorder
+   - ContinuousRectangleBorder
+   - LinearBorder
+   - RoundedRectangleBorder
+   - RoundedSuperellipseBorder
+   - StadiumBorder
+   - StarBorder
+   - WidgetStateOutlinedBorder
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – OUTLINEDBORDER
-================================================================================
+📌 OutlinedBorder বনাম ShapeBorder:
+   - ShapeBorder general shape outline describe করে।
+   - OutlinedBorder ShapeBorder-এর এমন subclass, যার outline BorderSide দ্বারা নির্ধারিত।
+   - ShapeBorder-এর সব subclass OutlinedBorder নয়; যেমন Border।
 
-OutlinedBorder:
-  // এই ফাইলে শনাক্ত companion/configuration type: OutlinedBorder
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - Abstract OutlinedBorder API বোঝা।
+   - side property ও copyWith() ব্যবহার করা।
+   - Concrete subclasses শনাক্ত করা।
+   - ShapeBorder.lerp() ও OutlinedBorder.lerp() তুলনা করা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – OUTLINEDBORDER
 ================================================================================
 
-📌 A. Basic use
-   - `OutlinedBorder`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Abstract constructor:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, width` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+const OutlinedBorder({
+  BorderSide side = BorderSide.none,
+})
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. side → BorderSide
+   - Default BorderSide.none।
+   - Outline-এর color ও width নির্ধারণ করে।
+   - BorderSide.none হলে outline paint হয় না।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+📌 OutlinedBorder abstract class; constructor শুধু subclass-এর জন্য।
 
-📌 G. Important Related Widgets / APIs:
-   - OutlinedBorder, OutlinedBorder, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+================================================================================
+🇧🇩 4.1 OUTLINEDBORDER – PROPERTIES
+================================================================================
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে OutlinedBorder-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+1. side → BorderSide
+   - Border outline-এর color, width, style ও strokeAlign।
+
+2. dimensions → EdgeInsetsGeometry
+   - Border-এর width অনুযায়ী inset; inherited from ShapeBorder।
+
+3. preferPaintInterior → bool
+   - Shape নিজস্ব interior paint implementation সরবরাহ করে কি না।
+
+================================================================================
+🇧🇩 4.2 OUTLINEDBORDER – METHODS
+================================================================================
+
+1. copyWith({BorderSide? side}) → OutlinedBorder
+   - একই shape রেখে outline side replace করে।
+   - Concrete subclass অতিরিক্ত shape-specific parameters-সহ override করতে পারে।
+
+2. scale(double t) → ShapeBorder
+   - BorderSide ও subclass-specific dimensions scale করে।
+
+3. getInnerPath(Rect rect, {TextDirection? textDirection}) → Path
+   - Shape-এর inner boundary path তৈরি করে।
+
+4. getOuterPath(Rect rect, {TextDirection? textDirection}) → Path
+   - Shape-এর outer boundary path তৈরি করে।
+
+5. paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) → void
+   - Canvas-এ outline paint করে।
+
+6. paintInterior(
+     Canvas canvas,
+     Rect rect,
+     Paint paint, {
+       TextDirection? textDirection,
+     }
+   ) → void
+   - Shape-এর interior paint করে।
+
+7. add(ShapeBorder other, {bool reversed = false}) → ShapeBorder?
+   - অন্য ShapeBorder-এর সঙ্গে combine করার চেষ্টা করে।
+
+8. lerpFrom(ShapeBorder? a, double t) → ShapeBorder?
+   - অন্য ShapeBorder থেকে current outline shape-এ interpolate করে।
+
+9. lerpTo(ShapeBorder? b, double t) → ShapeBorder?
+   - Current outline shape থেকে অন্য ShapeBorder-এ interpolate করে।
+
+10. OutlinedBorder.lerp(
+      OutlinedBorder? a,
+      OutlinedBorder? b,
+      double t,
+    ) → OutlinedBorder?
+    - দুইটি OutlinedBorder-এর মধ্যে interpolation করে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. ShapeBorder
+   - General shape outline-এর abstract base class।
+
+2. BorderSide
+   - Outline-এর color, width, style ও strokeAlign configure করে।
+
+3. RoundedRectangleBorder
+   - Rounded rectangle outline।
+
+4. BeveledRectangleBorder
+   - Beveled rectangle outline।
+
+5. CircleBorder
+   - Circle/oval outline।
+
+6. StadiumBorder
+   - Capsule outline।
+
+7. ContinuousRectangleBorder
+   - Smooth continuous corner outline।
+
+8. RoundedSuperellipseBorder
+   - Rounded superellipse outline।
+
+9. WidgetStateOutlinedBorder
+   - WidgetState অনুযায়ী outlined shape resolve করে।
+
+10. ShapeDecoration
+    - OutlinedBorder-কে Decoration হিসেবে render করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Store different outlined shapes in one variable
+
+OutlinedBorder shape = const CircleBorder();
+
+📌 B. Change only the side
+
+final updated = const StadiumBorder().copyWith(
+  side: const BorderSide(color: Colors.teal, width: 3),
+);
+
+📌 C. Use in ShapeDecoration
+
+ShapeDecoration(
+  color: Colors.teal.shade100,
+  shape: const RoundedRectangleBorder(
+    borderRadius: BorderRadius.all(Radius.circular(20)),
+  ),
+);
+
+📌 D. Use in ButtonStyle
+
+OutlinedButton(
+  style: OutlinedButton.styleFrom(
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.all(Radius.circular(16)),
+    ),
+  ),
+  onPressed: () {},
+  child: const Text('Outlined button'),
+);
+
+📌 E. Interpolate outlines
+
+final OutlinedBorder? middle = OutlinedBorder.lerp(
+  const RoundedRectangleBorder(),
+  const StadiumBorder(),
+  0.5,
+);
+
+📌 F. Widget state-dependent outline
+   - WidgetStateOutlinedBorder.resolveWith() দিয়ে hovered/pressed/selected state অনুযায়ী
+     আলাদা OutlinedBorder return করা যায়।
+   - এটি কেবল সেই API parameter-এ ব্যবহার করো, যা WidgetStateOutlinedBorder গ্রহণ করে।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- OutlinedBorder
+- ShapeBorder
+- BorderSide
+- Border
+- BorderDirectional
+- RoundedRectangleBorder
+- BeveledRectangleBorder
+- ContinuousRectangleBorder
+- CircleBorder
+- StadiumBorder
+- RoundedSuperellipseBorder
+- StarBorder
+- WidgetStateOutlinedBorder
+- ShapeDecoration
+- OutlinedButton
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create an OutlinedBorder variable with RoundedRectangleBorder.
+2. Replace it with CircleBorder and StadiumBorder.
+3. Change side using copyWith().
+4. Read side and dimensions.
+5. Use OutlinedBorder in ShapeDecoration.
+6. Use a concrete OutlinedBorder in OutlinedButton.styleFrom().
+7. Compare OutlinedBorder.lerp() and ShapeBorder.lerp().
+8. Explore WidgetStateOutlinedBorder.
+9. Compare OutlinedBorder and ShapeBorder.
+10. Build a card whose outline changes on interaction.
 
 ================================================================================
 */
