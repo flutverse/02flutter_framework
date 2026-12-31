@@ -31,11 +31,11 @@ class CanvasPracticeApp extends StatelessWidget {
 class _CanvasPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final background = Paint()..color = Colors.deepPurple.shade50;
+    final background = Paint()..color = Colors.teal.shade50;
     canvas.drawRect(Offset.zero & size, background);
 
     final fill = Paint()
-      ..color = Colors.deepPurple
+      ..color = Colors.teal
       ..style = PaintingStyle.fill;
     canvas.drawCircle(
       Offset(size.width * 0.25, size.height * 0.5),
@@ -61,7 +61,7 @@ class _CanvasPainter extends CustomPainter {
       const Offset(0, 0),
       const Offset(50, 0),
       Paint()
-        ..color = Colors.orange
+        ..color = Colors.teal
         ..strokeWidth = 4,
     );
     canvas.restore();
