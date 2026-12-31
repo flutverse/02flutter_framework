@@ -11,7 +11,7 @@ class RootApp extends StatelessWidget {
     home: Scaffold(
       appBar: AppBar(
         title: const Text('03.RefreshIndicator Practice'),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: Colors.teal,
         foregroundColor: Colors.white,
       ),
       body: Center(
@@ -19,7 +19,7 @@ class RootApp extends StatelessWidget {
           // 🏷️ onRefresh: async refresh callback
           // 🔹 Default: required
           // 📋 All Options: [Future<void> Function()]
-          onRefresh: () async {},
+          onRefresh: () async {\n            await Future<void>.delayed(const Duration(seconds: 1));\n          },
           // 🏷️ displacement: spinner offset
           // 🔹 Default: 40.0
           // 📋 All Options: [double]
@@ -27,7 +27,7 @@ class RootApp extends StatelessWidget {
           // 🏷️ color: spinner color
           // 🔹 Default: accent
           // 📋 All Options: [Color বা null]
-          color: Colors.deepPurple,
+          color: Colors.teal,
           // 🏷️ child: scrollable content
           // 🔹 Default: required
           // 📋 All Options: [Scrollable]
