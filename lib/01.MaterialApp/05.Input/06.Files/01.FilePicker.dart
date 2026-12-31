@@ -267,15 +267,15 @@ import 'package:file_picker/file_picker.dart';
 2. extension → String?
    - File extension; extension না থাকলে null।
 
-3. identifier → String?
-   - Platform-specific file identifier।
+3. uri → Uri
+   - Underlying file-এর Uri representation।
 
 4. path → String?
-   - Available platform-এ file path; web-এ null হতে পারে।
+   - Local disk-এ না থাকলে null।
    - Cross-platform code-এ path-এর উপর নির্ভর করো না।
 
-5. xFile → XFile?
-   - cross_file package-এর XFile representation, যেখানে available।
+5. xFile → XFile
+   - cross_file package-এর XFile representation।
 
 📌 size property v12+ এ removed; size-এর জন্য length() ব্যবহার করো।
 
