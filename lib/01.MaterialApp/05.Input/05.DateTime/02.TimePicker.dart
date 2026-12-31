@@ -127,12 +127,12 @@ Future<TimeOfDay?> showTimePicker({
   String? errorInvalidText,
   String? hourLabelText,
   String? minuteLabelText,
-  bool? hourDialType,
   EntryModeChangeCallback? onEntryModeChanged,
   Offset? anchorPoint,
   Orientation? orientation,
   Icon? switchToInputEntryModeIcon,
   Icon? switchToTimerEntryModeIcon,
+  bool emptyInitialInput = false,
 })
 
 1. context → BuildContext
@@ -188,6 +188,9 @@ Future<TimeOfDay?> showTimePicker({
 
 18. switchToTimerEntryModeIcon
     - Input থেকে dial mode switch icon।
+
+19. emptyInitialInput → bool
+    - Default false; input mode-এ initial time fields empty থাকবে কি না।
 
 📌 Return:
    - Future<TimeOfDay?>।
