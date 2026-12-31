@@ -16,6 +16,7 @@ class _NavigatorStateLessonAppState extends State<NavigatorStateLessonApp> {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       navigatorKey: _navigatorKey,
       home: NavigatorStateHomePage(navigatorKey: _navigatorKey),
     );
