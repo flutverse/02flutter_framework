@@ -8,10 +8,11 @@ class RootApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MaterialApp(
     debugShowCheckedModeBanner: false,
+    theme: ThemeData(colorSchemeSeed: Colors.teal),
     home: Scaffold(
       appBar: AppBar(
         title: const Text('04.FocusTraversalGroup Practice'),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: Colors.teal,
         foregroundColor: Colors.white,
       ),
       body: Center(
