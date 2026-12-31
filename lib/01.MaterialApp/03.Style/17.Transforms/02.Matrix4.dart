@@ -28,9 +28,9 @@ class _Matrix4PracticePageState extends State<Matrix4PracticePage> {
   @override
   Widget build(BuildContext context) {
     final Matrix4 transform = Matrix4.identity()
-      ..translate(20.0, 10.0, 0.0)
+      ..translateByDouble(20.0, 10.0, 0.0, 1.0)
       ..rotateZ(_angle)
-      ..scale(1.1, 1.1, 1.0);
+      ..scaleByDouble(1.1, 1.1, 1.0, 1.0);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Matrix4 Practice')),
@@ -177,51 +177,70 @@ class _Matrix4PracticePageState extends State<Matrix4PracticePage> {
 🇧🇩 4.1 MATRIX4 – IMPORTANT MUTATION METHODS
 ================================================================================
 
-1. setIdentity() → Matrix4
+1. setIdentity() → void
    - Current matrix identity করে।
 
-2. setZero() → Matrix4
+2. setZero() → void
    - সব entry zero করে।
 
-3. setFrom(Matrix4 other) → Matrix4
+3. setFrom(Matrix4 other) → void
    - অন্য matrix-এর value copy করে।
 
-4. setEntry(int row, int column, double value) → void
+4. setEntry(int row, int col, double value) → void
    - নির্দিষ্ট matrix entry set করে।
 
-5. getEntry(int row, int column) → double
+5. entry(int row, int col) → double
    - নির্দিষ্ট entry read করে।
 
-6. translate(double x, [double y = 0.0, double z = 0.0]) → Matrix4
-   - Translation operation যোগ করে।
+6. translateByDouble(double tx, double ty, double tz, double tw) → void
+   - Matrix-এ translation operation যোগ করে।
 
-7. rotateX(double radians) → Matrix4
+7. translate(dynamic x, [double y = 0.0, double z = 0.0]) → void (deprecated)
+   - Vector3, Vector4 অথবা x/y/z value দিয়ে translate করে; নতুন code-এ translateByDouble বা
+     typed vector methods ব্যবহার করো।
+
+8. rotateX(double radians) → void
    - X-axis rotation যোগ করে।
 
-8. rotateY(double radians) → Matrix4
+9. rotateY(double radians) → void
    - Y-axis rotation যোগ করে।
 
-9. rotateZ(double radians) → Matrix4
-   - Z-axis rotation যোগ করে।
+10. rotateZ(double radians) → void
+    - Z-axis rotation যোগ করে।
 
-10. scale(double x, [double? y, double? z]) → Matrix4
-    - Axis অনুযায়ী scale operation যোগ করে।
+11. scaleByDouble(double sx, double sy, double sz, double sw) → void
+    - প্রতিটি axis/homogeneous component অনুযায়ী scale operation যোগ করে।
 
-11. multiply(Matrix4 arg) → Matrix4
+12. scale(dynamic x, [double? y, double? z]) → void (deprecated)
+    - Vector3, Vector4 অথবা x/y/z value দিয়ে scale করে; নতুন code-এ typed scale methods ব্যবহার করো।
+
+13. multiply(Matrix4 arg) → void
     - Current matrix-এর সঙ্গে অন্য matrix multiply করে।
 
-12. transpose() → Matrix4
+14. transpose() → void
     - Matrix transpose করে।
 
-13. invert() → double
-    - Matrix inverse করে; return value determinant।
-    - Singular matrix invert করা যায় না।
+15. invert() → double
+    - Current matrix inverse করে; return value determinant।
+    - Singular matrix-এর determinant zero; invert operation-এর আগে invertibility যাচাই করো।
 
-14. clone() → Matrix4
+16. determinant() → double
+    - Matrix determinant ফেরত দেয়।
+
+17. isIdentity() → bool
+    - Matrix identity কি না পরীক্ষা করে।
+
+18. isZero() → bool
+    - Matrix-এর সব entry zero কি না পরীক্ষা করে।
+
+19. getTranslation() → Vector3
+    - Homogeneous matrix থেকে translation vector ফেরত দেয়।
+
+20. clone() → Matrix4
     - Matrix-এর copy ফেরত দেয়।
 
-15. copyInto(Float64List array) → Float64List
-    - Matrix data target list-এ copy করে।
+21. copyInto(Matrix4 arg) → Matrix4
+    - Current matrix-এর value arg-এ copy করে arg ফেরত দেয়।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
