@@ -1,170 +1,122 @@
 // File: 05.SegmentedBtn.dart
 import 'package:flutter/material.dart';
-
-void main() => runApp(const RootApp());
-
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+enum ViewMode { list, grid, compact }
+void main() => runApp(const SegmentedBtnApp());
+class SegmentedBtnApp extends StatelessWidget {
+  const SegmentedBtnApp({super.key});
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('05.SegmentedBtn Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
+  Widget build(BuildContext context) => const MaterialApp(
+    debugShowCheckedModeBanner: false, home: SegmentedBtnPage());
+}
+class SegmentedBtnPage extends StatefulWidget {
+  const SegmentedBtnPage({super.key});
+  @override
+  State<SegmentedBtnPage> createState() => _SegmentedBtnPageState();
+}
+class _SegmentedBtnPageState extends State<SegmentedBtnPage> {
+  Set<ViewMode> _selected = {ViewMode.list};
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('SegmentedButton')),
+    body: Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
+      SegmentedButton<ViewMode>(
+        segments: const [
+          ButtonSegment(value: ViewMode.list, label: Text('List'),
+            icon: Icon(Icons.view_list)),
+          ButtonSegment(value: ViewMode.grid, label: Text('Grid'),
+            icon: Icon(Icons.grid_view)),
+          ButtonSegment(value: ViewMode.compact, label: Text('Compact'),
+            icon: Icon(Icons.view_agenda_outlined)),
+        ],
+        selected: _selected,
+        onSelectionChanged: (value) => setState(() => _selected = value),
+        multiSelectionEnabled: false,
+        showSelectedIcon: true,
       ),
-      body: Center(
-        child: SegmentedButton<String>(
-          segments: const [
-            ButtonSegment(value: 'day', label: Text('Day')),
-            ButtonSegment(value: 'week', label: Text('Week')),
-          ],
-          selected: const {'day'},
-          onSelectionChanged: (values) {},
-        ),
-      ),
-    ),
+      const SizedBox(height: 20),
+      Text('Selected: ' + _selected.first.name),
+    ])),
   );
 }
-
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: SegmentedButton<String>)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 SegmentedButton<String> ]
-
-📌 SegmentedButton<String>-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - segmented mutually exclusive choice নেওয়া।
-2. প্যারামিটার ম্যাপিং:
-   - selection state, callback, value ও accessibility parameter বাস্তব উদাহরণে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: SegmentedBtn)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 SegmentedBtn ]
-
-📌 SegmentedBtn-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - SegmentedBtn কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `segments`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `value`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `label`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `selected`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onSelectionChanged`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - SegmentedBtn-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+SegmentedButton দিয়ে List, Grid ও Compact থেকে একটি view mode নির্বাচন করা
+হয়েছে। নির্বাচিত value Set<ViewMode>-এ সংরক্ষিত থাকে।
 
 ================================================================================
-🇧🇩 3. SEGMENTEDBTN – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-
-SegmentedBtn:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. segments: এই ফাইলে ব্যবহৃত named argument
-  // 6. value: এই ফাইলে ব্যবহৃত named argument
-  // 7. label: এই ফাইলে ব্যবহৃত named argument
-  // 8. selected: এই ফাইলে ব্যবহৃত named argument
-  // 9. onSelectionChanged: এই ফাইলে ব্যবহৃত named argument
-  // 10. Widget: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+1. ButtonSegment প্রতিটি segment-এর value, label ও icon নির্ধারণ করে।
+2. selected একটি Set, যা selected segment ধারণ করে।
+3. onSelectionChanged নতুন selected Set দেয়।
+4. multiSelectionEnabled false হলে একবারে একটি option select হয়।
+5. showSelectedIcon selected segment-এ check icon দেখায়।
+6. setState() নতুন selection UI-তে প্রতিফলিত করে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – SEGMENTEDBUTTON
 ================================================================================
-
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+SegmentedButton হলো Material 3 single বা multi-selection control। প্রতিটি
+ButtonSegment option define করে। selected state Set<T> হিসেবে parent থেকে
+দিতে হয়। multiSelectionEnabled true হলে একাধিক segment select করা যায়।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE
 ================================================================================
+SegmentedButton<T>:
+- segments: List<ButtonSegment<T>>; segment definitions।
+- selected: Set<T>; selected values।
+- onSelectionChanged: ValueChanged<Set<T>>?; selection callback।
+- multiSelectionEnabled: bool; multiple selection allow করে।
+- emptySelectionAllowed: bool; empty selection allow করে।
+- showSelectedIcon: bool; selected icon show/hide।
+- selectedIcon: Widget?; custom selected icon।
+- style: ButtonStyle?; visual style।
+- expandedInsets: EdgeInsetsGeometry?; expanded button inset।
 
-📌 A. Basic use
-   - `SegmentedBtn`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+ButtonSegment<T>:
+- value: T; unique value।
+- label: Widget?; text/content।
+- icon: Widget?; leading icon।
+- enabled: bool; segment enabled state।
+- tooltip: String?; tooltip text।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, segments` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+- ButtonSegment<T>: individual segment definition।
+- SegmentedButtonThemeData: Material 3 segmented theme।
+- Set<T>: selected value collection।
+- ValueChanged<Set<T>>: selection callback।
+- ToggleButtons: legacy segmented control alternative।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+- multiSelectionEnabled true করে multi-select পরীক্ষা করুন।
+- emptySelectionAllowed true করে deselection পরীক্ষা করুন।
+- selectedIcon customize করুন।
+- style দিয়ে segment padding ও shape পরিবর্তন করুন।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+- SegmentedButton
+- ButtonSegment
+- SegmentedButtonThemeData
+- Set
+- ToggleButtons
+- ButtonStyle
+- WidgetStateProperty
 
-📌 G. Important Related Widgets / APIs:
-   - SegmentedBtn, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
-
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে SegmentedBtn-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
-
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+1. Day/Week/Month calendar segment তৈরি করুন।
+2. Multi-selection enable করুন।
+3. selected values Text-এ দেখান।
+4. একটি segment disabled করুন।
 ================================================================================
 */
