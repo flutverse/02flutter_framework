@@ -1,171 +1,242 @@
-// File: 06.VerticalDirection.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const VerticalDirectionPracticeApp());
+
+class VerticalDirectionPracticeApp extends StatelessWidget {
+  const VerticalDirectionPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title:  Text('06.VerticalDirection Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            // 🏷️ VerticalDirection.up — first child is placed at the bottom
-            // 🔹 verticalDirection: VerticalDirection.up
-            Column(
-              verticalDirection: VerticalDirection.up,
-              children: [
-                Container(width: 60, height: 60, color: Colors.deepPurple),
-                 SizedBox(height: 10),
-                Container(width: 60, height: 60, color: Colors.orange),
-                 SizedBox(height: 10),
-                Container(width: 60, height: 60, color: Colors.green),
-              ],
-            ),
-            const SizedBox(height: 20),
-            // 🏷️ VerticalDirection.down — first child is placed at the top (default)
-            Column(
-              verticalDirection: VerticalDirection.down,
-              children: [
-                Container(width: 60, height: 60, color: Colors.deepPurple),
-                 SizedBox(height: 10),
-                Container(width: 60, height: 60, color: Colors.orange),
-                 SizedBox(height: 10),
-                Container(width: 60, height: 60, color: Colors.green),
-              ],
-            ),
-          ],
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('VerticalDirection Practice')),
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Text('Column – Main Axis direction'),
+              const SizedBox(height: 8),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  Column(
+                    verticalDirection: VerticalDirection.down,
+                    children: [
+                      Container(width: 48, height: 48, color: Colors.deepPurple),
+                      Container(width: 48, height: 48, color: Colors.orange),
+                      Container(width: 48, height: 48, color: Colors.green),
+                    ],
+                  ),
+                  Column(
+                    verticalDirection: VerticalDirection.up,
+                    children: [
+                      Container(width: 48, height: 48, color: Colors.deepPurple),
+                      Container(width: 48, height: 48, color: Colors.orange),
+                      Container(width: 48, height: 48, color: Colors.green),
+                    ],
+                  ),
+                ],
+              ),
+              const SizedBox(height: 24),
+              const Text('Row – Cross Axis direction'),
+              const SizedBox(height: 8),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  Row(
+                    verticalDirection: VerticalDirection.down,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(width: 40, height: 40, color: Colors.deepPurple),
+                      Container(width: 40, height: 72, color: Colors.orange),
+                    ],
+                  ),
+                  Row(
+                    verticalDirection: VerticalDirection.up,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(width: 40, height: 40, color: Colors.deepPurple),
+                      Container(width: 40, height: 72, color: Colors.orange),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: VerticalDirection)
+🇧🇩 2. ENUM OVERVIEW – VERTICALDIRECTION
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ Column ➔ [ 🎯 Column (VerticalDirection) ]
 
-📌 VerticalDirection-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - VerticalDirection একটি enum যা নির্ধারণ করে Column-এর children
-     child-গুলোর vertical order নিচ থেকে উপরে (up) নাকি উপর থেকে নিচে (down) হবে।
+📌 VerticalDirection কী?
+   - VerticalDirection হলো vertical layout direction নির্ধারণের enum।
+   - এটি Widget নয়; Flex, Row ও Column-এর verticalDirection parameter-এ ব্যবহৃত হয়।
 
-2. প্যারামিটার ম্যাপিং:
-   - verticalDirection: VerticalDirection.up → প্রথম child নিচে থাকে, পরের child-গুলো উপরের দিকে সাজে।
-   - verticalDirection: VerticalDirection.down → প্রথম child উপরে থাকে, পরের child-গুলো নিচের দিকে সাজে (default)।
+📌 Enum values:
+   1. VerticalDirection.down
+      - Vertical start top এবং end bottom।
+      - Row ও Column-এর default value।
 
-3. মানগুলো:
-   - VerticalDirection.up   : bottom to top
-   - VerticalDirection.down : top to bottom (default)
+   2. VerticalDirection.up
+      - Vertical start bottom এবং end top।
 
 ================================================================================
-*/
+🇧🇩 3. VERTICALDIRECTION IN ROW AND COLUMN
+================================================================================
 
-/*
+1. Column
+   - Main axis vertical।
+   - verticalDirection.up হলে first child নিচে এবং পরের child উপরের দিকে সাজে।
+   - verticalDirection.down হলে first child উপরে এবং পরের child নিচের দিকে সাজে।
+
+2. Row
+   - Main axis horizontal, cross axis vertical।
+   - verticalDirection CrossAxisAlignment.start/end-এর vertical meaning প্রভাবিত করে।
+   - up হলে cross-axis start bottom side; down হলে top side।
+
+3. Flex
+   - direction: Axis.vertical হলে Column-এর মতো main-axis behavior।
+   - direction: Axis.horizontal হলে Row-এর মতো cross-axis behavior।
+
+📌 TextDirection-এর সঙ্গে পার্থক্য:
+   - TextDirection horizontal start/end direction নিয়ন্ত্রণ করে।
+   - VerticalDirection vertical start/end direction নিয়ন্ত্রণ করে।
+
 ================================================================================
-VerticalDirection – ALL VALUES WITH DEFAULTS
+🇧🇩 4. ENUM PROPERTIES AND METHODS
 ================================================================================
-enum VerticalDirection {
-  up,
-  down, // default for Row and Column
+
+Dart enum-এর inherited API:
+
+1. name → String
+   - Enum value-এর নাম; 'up' অথবা 'down'।
+
+2. index → int
+   - Declaration order অনুযায়ী zero-based index।
+
+3. values → List<VerticalDirection>
+   - সব enum value-এর immutable list।
+
+4. values.byName(String name)
+   - Name দিয়ে enum value খুঁজে দেয়; না পেলে ArgumentError throw করে।
+
+5. toString() → String
+   - Enum value-এর string representation দেয়।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. MainAxisAlignment
+   - Main axis-এর start/end direction অনুযায়ী children position করে।
+
+2. CrossAxisAlignment
+   - Row-এর vertical cross axis-এ start/end behavior নির্ধারণ করে।
+
+3. MainAxisSize
+   - Flex main axis-এ min নাকি max size নেবে তা নির্ধারণ করে।
+
+4. TextDirection
+   - Horizontal start/end direction নির্ধারণ করে।
+
+5. Axis
+   - Flex-এর main axis horizontal নাকি vertical নির্ধারণ করে।
+
+6. Flex / Row / Column
+   - verticalDirection parameter গ্রহণ করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Column from top to bottom
+
+Column(
+  verticalDirection: VerticalDirection.down,
+  children: const [
+    Text('First'),
+    Text('Second'),
+  ],
+);
+
+📌 B. Column from bottom to top
+
+Column(
+  verticalDirection: VerticalDirection.up,
+  children: const [
+    Text('First'),
+    Text('Second'),
+  ],
+);
+
+📌 C. Row cross-axis start
+
+Row(
+  verticalDirection: VerticalDirection.down,
+  crossAxisAlignment: CrossAxisAlignment.start,
+  children: const [
+    Text('Small'),
+    Text('Large'),
+  ],
+);
+
+📌 D. Row cross-axis start reversed
+
+Row(
+  verticalDirection: VerticalDirection.up,
+  crossAxisAlignment: CrossAxisAlignment.start,
+  children: const [
+    Text('Small'),
+    Text('Large'),
+  ],
+);
+
+📌 E. Read enum values
+
+for (final direction in VerticalDirection.values) {
+  debugPrint(direction.name);
 }
 
-Usage in Column/Flex:
-  verticalDirection: VerticalDirection.up
-  verticalDirection: VerticalDirection.down // default
-
-Note: Row and Column default to VerticalDirection.down.
 ================================================================================
-*/
-
-/*
-================================================================================
-EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-1. Snippet – toggle direction:
-   VerticalDirection dir = VerticalDirection.down;
-   Column(verticalDirection: dir, children: [...])
-
-2. Related widgets:
-   - Column, Row, Flex, Stack
-
-3. Practice tasks:
-   - Column-এ verticalDirection: down দিন এবং children order লক্ষ্য করুন
-   - MainAxisAlignment শামিল করে দেখুন কীভাবে behave করে
-   - Row-তেও verticalDirection ব্যবহার করে cross-axis start/end-এর প্রভাব দেখুন।
-================================================================================
-*/
-/*
-🇧🇩 3. VERTICALDIRECTION – API / CONFIGURATION REFERENCE
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
 ================================================================================
 
-VerticalDirection:
-  // VerticalDirection enum values: up and down.
-  // Row and Column constructor default: VerticalDirection.down.
-  // Related layout properties: mainAxisAlignment and crossAxisAlignment.
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
-
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
-================================================================================
-
-প্রাসঙ্গিক configuration:
-  // Flex, Row এবং Column verticalDirection গ্রহণ করে।
-  // Column-এর main axis vertical; Row-এর cross axis vertical.
-  // তাই এটি Column-এর child order এবং Row-এর cross-axis start/end-কে প্রভাবিত করে।
+- VerticalDirection
+- TextDirection
+- Axis
+- Flex
+- Row
+- Column
+- MainAxisAlignment
+- CrossAxisAlignment
+- MainAxisSize
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 8. PRACTICE TASKS
 ================================================================================
 
-📌 A. Basic use
-   - `VerticalDirection`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
-
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `verticalDirection` পরিবর্তন করে Column-এর child order দেখুন।
-   - Row-তে verticalDirection পরিবর্তন করে cross-axis start/end alignment পরীক্ষা করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
-
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
-
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
-
-📌 G. Important Related Widgets / APIs:
-   - Flex, Row, Column, MainAxisAlignment, CrossAxisAlignment
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
-
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে VerticalDirection-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+1. Compare VerticalDirection.down and up in a Column.
+2. Observe how the first child position changes.
+3. Compare CrossAxisAlignment.start in a Row with up and down.
+4. Compare MainAxisAlignment.start in a Column with up and down.
+5. Change TextDirection and observe Row horizontal order separately.
+6. Use VerticalDirection.values to list enum values.
+7. Compare Row and Column behavior.
+8. Explain the difference between TextDirection and VerticalDirection.
 
 ================================================================================
 */
