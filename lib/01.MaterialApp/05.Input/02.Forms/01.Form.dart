@@ -54,7 +54,6 @@ class _FormPracticePageState extends State<FormPracticePage> {
         child: Form(
           key: _formKey,
           autovalidateMode: AutovalidateMode.onUserInteraction,
-          onChanged: () {},
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
