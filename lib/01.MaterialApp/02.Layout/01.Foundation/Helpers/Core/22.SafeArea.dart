@@ -1,171 +1,246 @@
-// File: 23.SafeArea.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const SafeAreaPracticeApp());
+
+class SafeAreaPracticeApp extends StatelessWidget {
+  const SafeAreaPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('23.SafeArea Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: SafeArea(
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('SafeArea Practice')),
+        body: SafeArea(
           left: true,
           top: true,
           right: true,
           bottom: true,
           minimum: const EdgeInsets.all(12),
-          child: const Text("Safe content"),
+          child: Container(
+            width: double.infinity,
+            color: Colors.deepPurple.shade100,
+            alignment: Alignment.center,
+            child: const Text('Safe content'),
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: SafeArea)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 SafeArea ]
-
-📌 SafeArea-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - notch ও system UI থেকে content নিরাপদ রাখা।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর layout, sizing, direction, child এবং callback parameter-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: SafeArea)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 SafeArea ]
-
-📌 SafeArea-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - SafeArea কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `left`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `top`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `right`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `bottom`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `minimum`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - SafeArea-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. MaterialApp অ্যাপের root widget।
+2. Scaffold app bar এবং body area তৈরি করে।
+3. SafeArea body content-কে system UI ও display cutout-এর safe padding থেকে
+   দূরে রাখে।
+4. left, top, right ও bottom নির্ধারণ করে কোন কোন side-এর safe padding প্রয়োগ হবে।
+5. minimum: EdgeInsets.all(12) safe padding-এর পাশাপাশি minimum 12 logical pixels
+   spacing নিশ্চিত করে।
+6. Container SafeArea-এর safe region-এর মধ্যে content দেখায়।
 
 ================================================================================
-🇧🇩 3. SAFEAREA – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – SAFEAREA
 ================================================================================
 
-SafeArea:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. left: এই ফাইলে ব্যবহৃত named argument
-  // 6. top: এই ফাইলে ব্যবহৃত named argument
-  // 7. right: এই ফাইলে ব্যবহৃত named argument
-  // 8. bottom: এই ফাইলে ব্যবহৃত named argument
-  // 9. minimum: এই ফাইলে ব্যবহৃত named argument
-  // 10. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 SafeArea-এর কাজ:
+   - Device notch, status bar, rounded screen corner এবং system gesture area-এর
+     মতো unsafe region থেকে content দূরে রাখে।
+   - MediaQuery-এর padding ব্যবহার করে safe inset প্রয়োগ করে।
+   - Child subtree-এর MediaQuery padding update করে, যাতে nested SafeArea একই
+     padding বারবার প্রয়োগ না করে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. SafeArea একটি StatelessWidget।
+   2. left, top, right ও bottom-এর default true।
+   3. minimum-এর default EdgeInsets.zero।
+   4. maintainBottomViewPadding-এর default false।
+   5. maintainBottomViewPadding true হলে bottom safe area-এর জন্য
+      MediaQuery.viewPadding ব্যবহার করে।
+   6. SafeArea keyboard-এর viewInsets সরিয়ে দেয় না; keyboard handling-এর জন্য
+      MediaQuery.viewInsets বা Scaffold behavior বিবেচনা করতে হয়।
+   7. SafeArea সাধারণত Scaffold body-এর content-এর চারপাশে ব্যবহার করা হয়।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
-================================================================================
-
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - Safe inset বোঝা।
+   - SafeArea-এর side flags ব্যবহার করা।
+   - minimum ও maintainBottomViewPadding-এর কাজ বোঝা।
+   - MediaQuery padding ও viewPadding-এর পার্থক্য বোঝা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – SAFEAREA
 ================================================================================
 
-📌 A. Basic use
-   - `SafeArea`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+SafeArea({
+  Key? key,
+  bool left = true,
+  bool top = true,
+  bool right = true,
+  bool bottom = true,
+  EdgeInsets minimum = EdgeInsets.zero,
+  bool maintainBottomViewPadding = false,
+  Widget? child,
+})
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, left` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+📌 Constructor Parameters:
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. key
+   - Type: Key?
+   - Default: null
+   - Widget identity নির্ধারণে ব্যবহৃত হয়।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. left
+   - Type: bool
+   - Default: true
+   - Left safe padding প্রয়োগ করবে কি না।
 
-📌 G. Important Related Widgets / APIs:
-   - SafeArea, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. top
+   - Type: bool
+   - Default: true
+   - Top safe padding প্রয়োগ করবে কি না।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে SafeArea-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+4. right
+   - Type: bool
+   - Default: true
+   - Right safe padding প্রয়োগ করবে কি না।
+
+5. bottom
+   - Type: bool
+   - Default: true
+   - Bottom safe padding প্রয়োগ করবে কি না।
+
+6. minimum
+   - Type: EdgeInsets
+   - Default: EdgeInsets.zero
+   - Safe inset-এর পাশাপাশি minimum padding নির্ধারণ করে।
+
+7. maintainBottomViewPadding
+   - Type: bool
+   - Default: false
+   - Bottom safe area-এর জন্য MediaQuery.viewPadding ব্যবহার করবে কি না।
+
+8. child
+   - Type: Widget?
+   - Default: null
+   - যে content-কে safe area-এর মধ্যে রাখা হবে।
+
+================================================================================
+🇧🇩 4.1 MEDIAQUERY – RELATED SAFE AREA VALUES
+================================================================================
+
+MediaQueryData-এর relevant properties:
+
+1. padding
+   - System UI-এর কারণে বর্তমানে obscured edge inset।
+
+2. viewPadding
+   - System UI-এর persistent safe inset; keyboard আসা-যাওয়ার সঙ্গে একইভাবে
+     পরিবর্তিত হয় না।
+
+3. viewInsets
+   - Keyboard-এর মতো system UI দ্বারা সম্পূর্ণ obscured area নির্দেশ করে।
+
+4. size
+   - বর্তমান logical screen size।
+
+📌 SafeArea child subtree-এর জন্য ব্যবহৃত side-এর MediaQuery.padding remove করে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. MediaQuery
+   - Screen metrics, padding, viewPadding ও viewInsets সরবরাহ করে।
+
+2. MediaQueryData
+   - Screen এবং system inset-related values ধারণ করে।
+
+3. Scaffold
+   - App page structure এবং keyboard inset behavior পরিচালনা করে।
+
+4. Padding
+   - নির্দিষ্ট inner spacing তৈরি করে; system safe inset নিজে detect করে না।
+
+5. SliverSafeArea
+   - CustomScrollView-এর sliver content-এর জন্য safe-area behavior দেয়।
+
+6. EdgeInsets
+   - minimum safe spacing নির্ধারণে ব্যবহৃত হয়।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Safe area on all sides
+
+SafeArea(
+  child: const Text('Safe content'),
+);
+
+📌 B. Only top and bottom
+
+SafeArea(
+  left: false,
+  right: false,
+  child: const Text('Top and bottom safe'),
+);
+
+📌 C. Add minimum spacing
+
+SafeArea(
+  minimum: const EdgeInsets.all(16),
+  child: const Text('Safe content with minimum spacing'),
+);
+
+📌 D. Maintain bottom view padding
+
+SafeArea(
+  maintainBottomViewPadding: true,
+  child: const Text('Bottom view padding maintained'),
+);
+
+📌 E. Read safe padding
+
+final padding = MediaQuery.paddingOf(context);
+final viewPadding = MediaQuery.viewPaddingOf(context);
+final viewInsets = MediaQuery.viewInsetsOf(context);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- SafeArea
+- SliverSafeArea
+- MediaQuery
+- MediaQueryData
+- EdgeInsets
+- Scaffold
+- Padding
+- View
+- BuildContext
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Wrap a Scaffold body with SafeArea.
+2. Disable left and right safe padding.
+3. Change the minimum EdgeInsets.
+4. Compare maintainBottomViewPadding true and false.
+5. Read MediaQuery.padding and MediaQuery.viewPadding.
+6. Open the keyboard and inspect MediaQuery.viewInsets.
+7. Use SliverSafeArea inside a CustomScrollView.
+8. Test the layout on a device with a display cutout.
 
 ================================================================================
 */
