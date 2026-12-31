@@ -175,11 +175,14 @@ const Color color = Color.fromRGBO(66, 165, 245, 1.0);
 6. Color.lerp(Color? x, Color? y, double t) → Color?
    - দুইটি color-এর মধ্যে linear interpolation করে।
 
-📌 Deprecated methods:
-   - withOpacity(double) → withValues(alpha: ...) ব্যবহার করো।
-   - value → toARGB32() ব্যবহার করো।
-   - Legacy withAlpha/withRed/withGreen/withBlue methods-এর পরিবর্তে withValues()
-     ব্যবহার করো।
+📌 Deprecated API:
+   - withOpacity(double) deprecated → withValues(alpha: ...) ব্যবহার করো।
+   - value deprecated → toARGB32() ব্যবহার করো।
+
+📌 Channel update methods:
+   - withAlpha(), withRed(), withGreen() ও withBlue() এখনো available।
+   - Color space/channel precision বজায় রেখে একাধিক component update করতে withValues()
+     ব্যবহার করা যায়।
 
 ================================================================================
 🇧🇩 5. COLORSPACE – IMPORTANT ENUM VALUES
