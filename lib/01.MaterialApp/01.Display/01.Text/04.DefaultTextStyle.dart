@@ -23,7 +23,7 @@ class DefaultTextStylePracticeApp extends StatelessWidget {
           child: DefaultTextStyle(
             style: const TextStyle(
               fontSize: 22,
-              color: Colors.blue,
+              color: Colors.teal,
               fontWeight: FontWeight.bold,
             ),
             child: Column(
@@ -33,7 +33,7 @@ class DefaultTextStylePracticeApp extends StatelessWidget {
                 const Text('Second Text'),
                 const Text(
                   'Custom Text',
-                  style: TextStyle(color: Colors.red),
+                  style: TextStyle(color: Colors.teal),
                 ),
               ],
             ),
@@ -249,17 +249,17 @@ TextStyle(
 📌 A. Basic Style Inheritance
 
 DefaultTextStyle(
-  style: const TextStyle(fontSize: 20, color: Colors.blue),
+  style: const TextStyle(fontSize: 20, color: Colors.teal),
   child: const Text('Inherited Style'),
 );
 
 📌 B. Custom Style Override
 
 DefaultTextStyle(
-  style: const TextStyle(color: Colors.blue),
+  style: const TextStyle(color: Colors.teal),
   child: const Text(
     'Custom Red Text',
-    style: TextStyle(color: Colors.red),
+    style: TextStyle(color: Colors.teal),
   ),
 );
 
@@ -296,7 +296,7 @@ Builder(
 📌 F. Nested DefaultTextStyle
 
 DefaultTextStyle(
-  style: const TextStyle(color: Colors.blue),
+  style: const TextStyle(color: Colors.teal),
   child: DefaultTextStyle(
     style: const TextStyle(fontSize: 24),
     child: const Text('Nested Default Style'),
