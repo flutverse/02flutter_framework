@@ -196,12 +196,12 @@ const Drawer({
 DrawerHeader({
   Key? key,
   Decoration? decoration,
-  EdgeInsetsGeometry margin = const EdgeInsets.only(bottom: 8.0),
+  EdgeInsetsGeometry? margin = const EdgeInsets.only(bottom: 8.0),
   EdgeInsetsGeometry padding =
       const EdgeInsets.fromLTRB(16.0, 16.0, 16.0, 8.0),
-  Duration duration = kThemeAnimationDuration,
+  Duration duration = const Duration(milliseconds: 250),
   Curve curve = Curves.fastOutSlowIn,
-  required Widget child,
+  required Widget? child,
 })
 
 📌 Important Parameters:
