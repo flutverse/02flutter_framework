@@ -150,8 +150,8 @@ const BorderSide({
 ================================================================================
 
 1. BorderSide.none
-   - Hairline black border configuration, যা paint হয় না।
-   - style: BorderStyle.none, width: 0.0।
+   - Zero-width black side with style: BorderStyle.none; এটি paint হয় না।
+   - এটি width: 0.0 + BorderStyle.solid hairline-এর সমান নয়।
 
 2. BorderSide.strokeAlignInside
    - Value: -1.0।
