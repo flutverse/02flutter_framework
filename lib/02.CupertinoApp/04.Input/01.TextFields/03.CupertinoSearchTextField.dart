@@ -1,133 +1,74 @@
 // File: 03.CupertinoSearchTextField.dart
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const SearchFieldApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class SearchFieldApp extends StatelessWidget {
+  const SearchFieldApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final controller = TextEditingController(text: 'iphone');
-
-    return MaterialApp(
+    return const CupertinoApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(
-          // 🏷️ title: অ্যাপ বারের শিরোনাম
-          // 🔹 Default: null
-          // 📋 All Options: [Widget?, null]
-          title: const Text('CupertinoSearchTextField Practice'),
-          // 🏷️ backgroundColor: অ্যাপ বারের রঙ
-          // 🔹 Default: ThemeData.primaryColor
-          // 📋 All Options: [Color?, null]
-          backgroundColor: CupertinoColors.systemTeal,
-          // 🏷️ foregroundColor: শিরোনাম ও আইকনের রঙ
-          // 🔹 Default: null
-          // 📋 All Options: [Color?, null]
-          foregroundColor: Colors.white,
-        ),
-        body: Center(
-          child: SizedBox(
-            width: 340,
-            child: CupertinoSearchTextField(
-              // 🏷️ controller: সার্চ টেক্সট কন্ট্রোলার
-              // 🔹 Default: null
-              // 📋 All Options: [TextEditingController?, null]
-              controller: controller,
-              // 🏷️ placeholder: খালি অবস্থায় দেখানোর সার্চ টেক্সট
-              // 🔹 Default: 'Search'
-              // 📋 All Options: [String?, null]
-              placeholder: 'Search products',
-              // 🏷️ placeholderStyle: প্লেসহোল্ডার স্টাইল
-              // 🔹 Default: CupertinoColors.secondaryLabel
-              // 📋 All Options: [TextStyle?, null]
-              placeholderStyle: const TextStyle(
-                color: CupertinoColors.secondaryLabel,
-                fontSize: 16,
+      home: SearchFieldPage(),
+    );
+  }
+}
+
+class SearchFieldPage extends StatefulWidget {
+  const SearchFieldPage({super.key});
+
+  @override
+  State<SearchFieldPage> createState() => _SearchFieldPageState();
+}
+
+class _SearchFieldPageState extends State<SearchFieldPage> {
+  late final TextEditingController _controller;
+  String _query = 'flutter';
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: _query);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _clearSearch() {
+    _controller.clear();
+    setState(() => _query = '');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return CupertinoPageScaffold(
+      navigationBar: const CupertinoNavigationBar(
+        middle: Text('Search Field'),
+      ),
+      child: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            children: [
+              CupertinoSearchTextField(
+                controller: _controller,
+                placeholder: 'Search topics',
+                itemColor: CupertinoColors.systemTeal,
+                cursorColor: CupertinoColors.systemTeal,
+                onChanged: (value) => setState(() => _query = value),
+                onSubmitted: (value) => setState(() => _query = value),
+                onSuffixTap: _clearSearch,
               ),
-              // 🏷️ style: সার্চ টেক্সটের মূল স্টাইল
-              // 🔹 Default: CupertinoColors.secondaryLabel
-              // 📋 All Options: [TextStyle?, null]
-              style: const TextStyle(
-                color: CupertinoColors.label,
-                fontSize: 16,
-                fontWeight: FontWeight.w500,
+              const SizedBox(height: 20),
+              Text(
+                _query.isEmpty ? 'Enter a search term' : 'Searching for: $_query',
+                textAlign: TextAlign.center,
               ),
-              // 🏷️ backgroundColor: সার্চ বক্সের ব্যাকগ্রাউন্ড
-              // 🔹 Default: CupertinoColors.tertiarySystemFill
-              // 📋 All Options: [Color?, null]
-              backgroundColor: CupertinoColors.tertiarySystemFill,
-              // 🏷️ borderRadius: বক্সের কর্নার রেডিয়াস
-              // 🔹 Default: 9px circular
-              // 📋 All Options: [BorderRadius?, null]
-              borderRadius: BorderRadius.circular(12),
-              // 🏷️ padding: টেক্সটের অভ্যন্তরীণ স্পেসিং
-              // 🔹 Default: EdgeInsetsDirectional.fromSTEB(5.5, 8, 5.5, 8)
-              // 📋 All Options: [EdgeInsetsGeometry]
-              padding: const EdgeInsetsDirectional.fromSTEB(10, 8, 10, 8),
-              // 🏷️ itemColor: সার্চ/ক্লিয়ার আইকনের রঙ
-              // 🔹 Default: CupertinoColors.secondaryLabel
-              // 📋 All Options: [Color]
-              itemColor: CupertinoColors.systemBlue,
-              // 🏷️ itemSize: আইকনের আকার
-              // 🔹 Default: 20.0
-              // 📋 All Options: [double]
-              itemSize: 18,
-              // 🏷️ prefixInsets: prefix আইকনের ইন্সেট
-              // 🔹 Default: EdgeInsetsDirectional.fromSTEB(6, 8, 0, 8)
-              // 📋 All Options: [EdgeInsetsDirectional]
-              prefixInsets: const EdgeInsetsDirectional.fromSTEB(10, 8, 0, 8),
-              // 🏷️ suffixInsets: suffix আইকনের ইন্সেট
-              // 🔹 Default: EdgeInsetsDirectional.fromSTEB(0, 8, 5, 8)
-              // 📋 All Options: [EdgeInsetsDirectional]
-              suffixInsets: const EdgeInsetsDirectional.fromSTEB(0, 8, 10, 8),
-              // 🏷️ prefixIcon: সার্চ আইকন
-              // 🔹 Default: Icon(CupertinoIcons.search)
-              // 📋 All Options: [Widget]
-              prefixIcon: const Icon(CupertinoIcons.search),
-              // 🏷️ suffixIcon: ক্লিয়ার আইকন
-              // 🔹 Default: Icon(CupertinoIcons.xmark_circle_fill)
-              // 📋 All Options: [Widget]
-              suffixIcon: const Icon(CupertinoIcons.xmark_circle_fill),
-              // 🏷️ suffixMode: ক্লিয়ার আইকন কখন দেখাবে
-              // 🔹 Default: OverlayVisibilityMode.editing
-              // 📋 All Options: [OverlayVisibilityMode.editing, OverlayVisibilityMode.always, OverlayVisibilityMode.never, OverlayVisibilityMode.notEditing]
-              suffixMode: OverlayVisibilityMode.editing,
-              // 🏷️ keyboardType: সার্চ কী-বোর্ড প্রকার
-              // 🔹 Default: TextInputType.text
-              // 📋 All Options: [TextInputType]
-              keyboardType: TextInputType.text,
-              // 🏷️ autocorrect: অটোকরেক্ট
-              // 🔹 Default: true
-              // 📋 All Options: [bool]
-              autocorrect: false,
-              // 🏷️ autofocus: অটোফোকাস
-              // 🔹 Default: false
-              // 📋 All Options: [bool]
-              autofocus: false,
-              // 🏷️ enabled: সক্রিয় অবস্থা
-              // 🔹 Default: null
-              // 📋 All Options: [bool?, null]
-              enabled: true,
-              // 🏷️ cursorColor: কার্সারের রঙ
-              // 🔹 Default: CupertinoTheme primaryColor
-              // 📋 All Options: [Color?, null]
-              cursorColor: CupertinoColors.systemTeal,
-              // 🏷️ onChanged: সার্চ টেক্সট পরিবর্তন হলে
-              // 🔹 Default: null
-              // 📋 All Options: [ValueChanged<String>?, null]
-              onChanged: (value) {},
-              // 🏷️ onSubmitted: সার্চ সাবমিট হলে
-              // 🔹 Default: null
-              // 📋 All Options: [ValueChanged<String>?, null]
-              onSubmitted: (value) {},
-              // 🏷️ onTap: সার্চ বক্সে ট্যাপ হলে
-              // 🔹 Default: null
-              // 📋 All Options: [GestureTapCallback?, null]
-              onTap: () {},
-            ),
+            ],
           ),
         ),
       ),
@@ -137,148 +78,90 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: CupertinoSearchTextField)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 CupertinoSearchTextField ]
-
-📌 CupertinoSearchTextField-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - iOS-ধাঁচের সার্চ বক্স তৈরি করে, যেখানে ডিফল্ট সার্চ আইকন, ক্লিয়ার বাটন ও iOS-ফিল্ড স্টাইল একত্রে থাকে।
-
-2. প্যারামিটার ম্যাপিং:
-   - placeholder, backgroundColor, prefixIcon, suffixMode, itemColor, borderRadius ইত্যাদি দিয়ে সার্চ UXকে দ্রুত, পরিষ্কার ও iOS-স্টাইলের সাজানো যায়।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: CupertinoSearchTextField)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   CupertinoApp ➔ CupertinoPageScaffold ➔ ... ➔ [ 🎯 CupertinoSearchTextField ]
-
-📌 CupertinoSearchTextField-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - CupertinoSearchTextField কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `text`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Default`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Options`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `controller`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `placeholder`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `placeholderStyle`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - CupertinoSearchTextField-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+CupertinoSearchTextField দিয়ে iOS-style search input তৈরি করা হয়েছে। Text
+পরিবর্তন বা submit করলে নিচে query দেখায়। Clear suffix চাপলে controller-এর
+text মুছে যায়।
 
 ================================================================================
-🇧🇩 3. CUPERTINOSEARCHTEXTFIELD – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-
-CupertinoSearchTextField:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. text: এই ফাইলে ব্যবহৃত named argument
-  // 4. Default: এই ফাইলে ব্যবহৃত named argument
-  // 5. Options: এই ফাইলে ব্যবহৃত named argument
-  // 6. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 7. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 8. width: এই ফাইলে ব্যবহৃত named argument
-  // 9. controller: এই ফাইলে ব্যবহৃত named argument
-  // 10. placeholder: এই ফাইলে ব্যবহৃত named argument
-  // 11. placeholderStyle: এই ফাইলে ব্যবহৃত named argument
-  // 12. color: এই ফাইলে ব্যবহৃত named argument
-  // 13. fontSize: এই ফাইলে ব্যবহৃত named argument
-  // 14. style: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+1. CupertinoSearchTextField হলো search-এর জন্য প্রস্তুত Cupertino input widget।
+2. controller initial query সেট করে এবং text state ধরে রাখে।
+3. onChanged প্রতিটি text পরিবর্তনে query update করে।
+4. onSubmitted keyboard-এর search action submit হলে চলে।
+5. onSuffixTap clear suffix action-এর callback।
+6. controller initState-এ তৈরি এবং dispose-এ release করা হয়েছে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – TEXTEDITINGCONTROLLER
+🇧🇩 3. LEARNING TOPIC – CUPERTINOSEARCHTEXTFIELD
 ================================================================================
-
-TextEditingController:
-  // এই ফাইলে শনাক্ত companion/configuration type: TextEditingController
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+CupertinoSearchTextField একটি Cupertino-style search box। এতে search icon,
+clear suffix এবং search-oriented visual treatment built-in থাকে। সাধারণ
+CupertinoTextField-এর মতো input configuration করা যায়, তবে search-specific
+icon, item color এবং suffix action-এর জন্য অতিরিক্ত parameter রয়েছে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE
 ================================================================================
+- controller: TextEditingController?; search text নিয়ন্ত্রণ করে।
+- placeholder: String?; empty field-এর hint।
+- placeholderStyle: TextStyle?; placeholder-এর style।
+- style: TextStyle?; entered text-এর style।
+- backgroundColor: Color?; search field background।
+- borderRadius: BorderRadius?; field corner radius।
+- padding: EdgeInsetsGeometry; internal padding।
+- itemColor: Color; search ও clear icon-এর color।
+- itemSize: double; icon size।
+- prefixIcon: Widget; leading search icon।
+- suffixIcon: Widget; trailing clear icon।
+- prefixInsets / suffixInsets: EdgeInsetsGeometry; icon-এর চারপাশের inset।
+- suffixMode: OverlayVisibilityMode; suffix visibility।
+- keyboardType: TextInputType; keyboard type।
+- autofocus: bool; প্রথমে focus নেবে কি না।
+- enabled: bool?; field enabled কি না।
+- cursorColor: Color?; cursor color।
+- onChanged: ValueChanged<String>?; text পরিবর্তনের callback।
+- onSubmitted: ValueChanged<String>?; search submit callback।
+- onSuffixTap: VoidCallback?; suffix icon tap callback।
 
-📌 A. Basic use
-   - `CupertinoSearchTextField`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+- TextEditingController: search text ও selection নিয়ন্ত্রণ করে।
+- OverlayVisibilityMode: suffix visibility নির্ধারণ করে।
+- CupertinoTextField: general-purpose Cupertino input।
+- TextInputAction.search: keyboard-এ search action দেখায়।
+- FocusNode: keyboard focus নিয়ন্ত্রণ করে।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, text, Default, Options` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+- placeholder ও backgroundColor পরিবর্তন করুন।
+- itemColor এবং itemSize দিয়ে icon style পরিবর্তন করুন।
+- onSuffixTap-এ custom clear behavior লিখুন।
+- autofocus true করে initial focus পরীক্ষা করুন।
+- বাস্তব search-এর ক্ষেত্রে debounce ও asynchronous result handling যোগ করুন।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+- CupertinoSearchTextField
+- CupertinoTextField
+- TextEditingController
+- FocusNode
+- OverlayVisibilityMode
+- TextInputAction
+- CupertinoPageScaffold
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
-
-📌 G. Important Related Widgets / APIs:
-   - CupertinoSearchTextField, TextEditingController, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
-
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে CupertinoSearchTextField-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
-
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+1. placeholder-কে 'Search medicines' করুন।
+2. suffix tap করলে query clear করুন।
+3. submit করলে একটি CupertinoAlertDialog দেখান।
+4. controller-এর initial value পরিবর্তন করুন।
+5. search result না থাকলে empty-state message দেখান।
 ================================================================================
 */
