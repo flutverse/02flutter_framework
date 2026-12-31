@@ -1,184 +1,117 @@
+// File: 01.CupertinoButton.dart
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-
-void main() => runApp(const RootApp());
-
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
-
+void main() => runApp(const ButtonApp());
+class ButtonApp extends StatelessWidget {
+  const ButtonApp({super.key});
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text("CupertinoButton"),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
-        ),
-        body: Center(
-          child: CupertinoButton(
-            onPressed: () {},
-            onLongPress: () {},
-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-            color: CupertinoColors.systemBlue,
-            disabledColor: CupertinoColors.systemGrey3,
-            minimumSize: const Size(44, 44),
-            pressedOpacity: 0.6,
-            borderRadius: BorderRadius.circular(12),
-            alignment: Alignment.center,
-            child: const Text('প্রকাশ করুন'),
-          ),
-        ),
+  Widget build(BuildContext context) => const CupertinoApp(
+    debugShowCheckedModeBanner: false, home: ButtonPage());
+}
+class ButtonPage extends StatelessWidget {
+  const ButtonPage({super.key});
+  void _showMessage(BuildContext context) {
+    showCupertinoDialog<void>(
+      context: context,
+      builder: (dialogContext) => CupertinoAlertDialog(
+        title: const Text('Button pressed'),
+        content: const Text('CupertinoButton action executed.'),
+        actions: [CupertinoDialogAction(
+          onPressed: () => Navigator.pop(dialogContext),
+          child: const Text('OK'))],
       ),
     );
   }
+  @override
+  Widget build(BuildContext context) => CupertinoPageScaffold(
+    navigationBar: const CupertinoNavigationBar(middle: Text('CupertinoButton')),
+    child: SafeArea(child: Center(
+      child: CupertinoButton(
+        onPressed: () => _showMessage(context),
+        onLongPress: () => _showMessage(context),
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+        color: CupertinoColors.systemTeal,
+        disabledColor: CupertinoColors.systemGrey3,
+        minSize: 44,
+        pressedOpacity: 0.6,
+        borderRadius: BorderRadius.circular(12),
+        child: const Text('Publish'),
+      ),
+    )),
+  );
 }
-
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: CupertinoButton)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 CupertinoButton ]
-
-📌 CupertinoButton-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - এই উইজেটটি iOS-স্টাইল বাটন তৈরি করে; ব্যবহারকারীকে ক্লিকযোগ্য, পরিষ্কার ও ইন্টারঅ্যাকটিভ কন্ট্রোল দেয়।
-
-2. প্যারামিটার ম্যাপিং:
-   - কনস্ট্রাক্টরের গুরুত্বপূর্ণ প্যারামিটারগুলো সঠিকভাবে সেট করে UI-র ভিজ্যুয়াল ও আচরণগত স্টেট কন্ট্রোল করা হয়।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: CupertinoButton)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   CupertinoApp ➔ CupertinoPageScaffold ➔ ... ➔ [ 🎯 CupertinoButton ]
-
-📌 CupertinoButton-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - CupertinoButton কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onPressed`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onLongPress`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `horizontal`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `vertical`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `disabledColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `minimumSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `pressedOpacity`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - CupertinoButton-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+CupertinoButton দিয়ে iOS-style action button তৈরি করা হয়েছে। Tap বা long press
+করলে CupertinoAlertDialog দেখায়।
 
 ================================================================================
-🇧🇩 3. CUPERTINOBUTTON – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-
-CupertinoButton:
-  // 1. package: এই ফাইলে ব্যবহৃত named argument
-  // 2. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 3. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. onPressed: এই ফাইলে ব্যবহৃত named argument
-  // 5. onLongPress: এই ফাইলে ব্যবহৃত named argument
-  // 6. padding: এই ফাইলে ব্যবহৃত named argument
-  // 7. horizontal: এই ফাইলে ব্যবহৃত named argument
-  // 8. vertical: এই ফাইলে ব্যবহৃত named argument
-  // 9. color: এই ফাইলে ব্যবহৃত named argument
-  // 10. disabledColor: এই ফাইলে ব্যবহৃত named argument
-  // 11. minimumSize: এই ফাইলে ব্যবহৃত named argument
-  // 12. pressedOpacity: এই ফাইলে ব্যবহৃত named argument
-  // 13. borderRadius: এই ফাইলে ব্যবহৃত named argument
-  // 14. alignment: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+1. onPressed সাধারণ tap action।
+2. onLongPress দীর্ঘক্ষণ press করলে callback চালায়।
+3. color button background নির্ধারণ করে।
+4. disabledColor callback null হলে disabled appearance নির্ধারণ করে।
+5. minSize button-এর minimum height নির্ধারণ করে।
+6. pressedOpacity press feedback-এর সময় opacity নির্ধারণ করে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 3. LEARNING TOPIC – CUPERTINOBUTTON
 ================================================================================
-
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+CupertinoButton হলো iOS design-এর tappable button। সাধারণত text বা icon-এর
+সঙ্গে action চালাতে ব্যবহৃত হয়। onPressed null হলে button disabled হয়।
+এটি child গ্রহণ করে; child-এর size ও padding মিলিয়ে button-এর layout তৈরি হয়।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE
 ================================================================================
+- child: Widget; button content, required।
+- onPressed: VoidCallback?; tap callback।
+- onLongPress: VoidCallback?; long-press callback।
+- padding: EdgeInsetsGeometry?; content padding।
+- color: Color?; background color।
+- disabledColor: Color?; disabled background।
+- minSize: double?; minimum button height।
+- pressedOpacity: double; pressed state opacity।
+- borderRadius: BorderRadius?; corner radius।
+- alignment: AlignmentGeometry; child alignment।
+- focusNode: FocusNode?; keyboard focus।
+- autofocus: bool; initial focus request।
 
-📌 A. Basic use
-   - `CupertinoButton`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+- CupertinoButton.filled: filled appearance-এর named constructor।
+- CupertinoButton.tinted: tinted appearance-এর named constructor।
+- CupertinoAlertDialog: Cupertino alert।
+- VoidCallback: no-argument callback type।
+- FocusNode: focus management।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `package, backgroundColor, foregroundColor, onPressed, onLongPress` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+- onPressed null করে disabled state পরীক্ষা করুন।
+- padding ও minSize পরিবর্তন করুন।
+- child হিসেবে Icon এবং Text একসঙ্গে দিন।
+- borderRadius ও pressedOpacity পরিবর্তন করে দেখুন।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+- CupertinoButton
+- CupertinoAlertDialog
+- CupertinoDialogAction
+- FocusNode
+- BorderRadius
+- VoidCallback
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
-
-📌 G. Important Related Widgets / APIs:
-   - CupertinoButton, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
-
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে CupertinoButton-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
-
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+1. Button label পরিবর্তন করুন।
+2. icon ও text একসঙ্গে দেখান।
+3. disabled state পরীক্ষা করুন।
+4. long press-এর জন্য আলাদা message দেখান।
 ================================================================================
 */
