@@ -162,18 +162,22 @@ const OutlinedBorder({
        TextDirection? textDirection,
      }
    ) → void
-   - Shape-এর interior paint করে।
+   - ShapeBorder থেকে inherited concrete base implementation; default implementation debug mode-এ assertion করে।
+   - preferPaintInterior true হলে subclass-কে এটি override করতে হয়।
 
-7. add(ShapeBorder other, {bool reversed = false}) → ShapeBorder?
+7. hitTest(Rect rect, Offset position, {TextDirection? textDirection}) → bool
+   - Outer path-এর মধ্যে position আছে কি না পরীক্ষা করে; inherited from ShapeBorder।
+
+8. add(ShapeBorder other, {bool reversed = false}) → ShapeBorder? (protected)
    - অন্য ShapeBorder-এর সঙ্গে combine করার চেষ্টা করে।
 
-8. lerpFrom(ShapeBorder? a, double t) → ShapeBorder?
-   - অন্য ShapeBorder থেকে current outline shape-এ interpolate করে।
+9. lerpFrom(ShapeBorder? a, double t) → ShapeBorder? (protected)
+   - অন্য ShapeBorder থেকে current outline shape-এ interpolate করার override hook।
 
-9. lerpTo(ShapeBorder? b, double t) → ShapeBorder?
-   - Current outline shape থেকে অন্য ShapeBorder-এ interpolate করে।
+10. lerpTo(ShapeBorder? b, double t) → ShapeBorder? (protected)
+    - Current outline shape থেকে অন্য ShapeBorder-এ interpolate করার override hook।
 
-10. OutlinedBorder.lerp(
+11. OutlinedBorder.lerp(
       OutlinedBorder? a,
       OutlinedBorder? b,
       double t,
