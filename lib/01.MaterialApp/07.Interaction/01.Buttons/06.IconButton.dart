@@ -90,11 +90,10 @@ IconButton({Key? key, required Widget icon, VoidCallback? onPressed,
   double? iconSize, VisualDensity? visualDensity,
   EdgeInsetsGeometry? padding, AlignmentGeometry alignment = Alignment.center,
   double? splashRadius, Color? color, Color? focusColor, Color? hoverColor,
-  Color? highlightColor, Color? splashColor, bool? isSelected,
-  Widget? selectedIcon, WidgetStateProperty<MouseCursor?>? mouseCursor,
-  FocusNode? focusNode, bool autofocus = false, String? tooltip,
-  bool enableFeedback = true, BoxConstraints? constraints,
-  ButtonStyle? style})
+  Color? highlightColor, Color? splashColor, Color? disabledColor,
+  MouseCursor? mouseCursor, FocusNode? focusNode, bool autofocus = false,
+  String? tooltip, bool enableFeedback = true, BoxConstraints? constraints,
+  ButtonStyle? style, bool? isSelected, Widget? selectedIcon})
 
 - icon: Widget; required icon content।
 - onPressed: VoidCallback?; tap callback।
@@ -102,7 +101,11 @@ IconButton({Key? key, required Widget icon, VoidCallback? onPressed,
 - padding: EdgeInsetsGeometry?; touch target padding।
 - alignment: AlignmentGeometry; icon alignment।
 - splashRadius: double?; splash radius।
-- color: Color?; icon color।
+- color: Color?; enabled icon color।
+- disabledColor: Color?; disabled icon color।
+- focusColor/hoverColor/highlightColor/splashColor: interaction overlay colors।
+- mouseCursor: MouseCursor?; pointer cursor।
+- visualDensity: VisualDensity?; compact/expanded layout density।
 - isSelected: bool?; toggle selection state।
 - selectedIcon: Widget?; selected state icon।
 - tooltip: String?; action description।
