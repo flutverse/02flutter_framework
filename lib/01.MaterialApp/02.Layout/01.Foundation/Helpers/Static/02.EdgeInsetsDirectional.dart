@@ -14,6 +14,7 @@ class EdgeInsetsDirectionalPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('EdgeInsetsDirectional Practice')),
@@ -23,7 +24,7 @@ class EdgeInsetsDirectionalPracticeApp extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsetsDirectional.fromSTEB(24, 12, 8, 12),
               child: Container(
-                color: Colors.deepPurple.shade100,
+                color: Colors.teal.shade100,
                 child: const Text('Directional padding'),
               ),
             ),
