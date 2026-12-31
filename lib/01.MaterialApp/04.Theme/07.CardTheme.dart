@@ -161,8 +161,9 @@ CardTheme.of(BuildContext context) → CardThemeData
    ) → CardTheme
    - দুইটি CardTheme-এর মধ্যে interpolation করে।
 
-3. CardTheme.copyWith({...}) → CardTheme
-   - Selected inherited widget properties replace করে নতুন widget তৈরি করে।
+3. CardTheme.copyWith({...}) → CardTheme (deprecated)
+   - Legacy inherited widget properties replace করে নতুন widget তৈরি করে।
+   - নতুন code-এ CardTheme.of(context).copyWith(...) অথবা CardThemeData.copyWith() ব্যবহার করো।
 
 4. updateShouldNotify(covariant CardTheme oldWidget) → bool
    - Descendant dependents notify হবে কি না নির্ধারণ করে।
@@ -208,7 +209,7 @@ const CardThemeData({
 
 📌 Methods:
    - copyWith({...}) → CardThemeData
-   - CardThemeData.lerp(CardThemeData? a, CardThemeData? b, double t) → CardThemeData?
+   - CardThemeData.lerp(CardThemeData? a, CardThemeData? b, double t) → CardThemeData
 
 ================================================================================
 🇧🇩 4.3 CARD – IMPORTANT CONSTRUCTOR PARAMETERS
