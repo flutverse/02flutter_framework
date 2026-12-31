@@ -44,12 +44,6 @@ class _LocalHistoryRoutePageState extends State<LocalHistoryRoutePage> {
   }
 
   @override
-  void dispose() {
-    _entry?.remove();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('LocalHistoryRoute')),
