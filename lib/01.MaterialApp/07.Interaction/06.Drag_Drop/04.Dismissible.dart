@@ -60,25 +60,23 @@ class _DismissibleLessonPageState extends State<DismissibleLessonPage> {
 ================================================================================
 🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-List item swipe করলে Dismissible animation শেষে item list থেকে remove হয়।
-Unique ValueKey প্রতিটি item identify করে।
+এই উদাহরণে Dismissible widget-এর মৌলিক ব্যবহার দেখানো হয়েছে।
 
 ================================================================================
 🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-1. key প্রতিটি Dismissible-এর stable identity।
-2. direction কোন দিকে swipe allow হবে।
-3. background start-to-end swipe background।
-4. secondaryBackground end-to-start background।
-5. onDismissed animation শেষ হলে call হয়।
-6. Parent list থেকে dismissed item remove করা জরুরি।
+- Dismissible একটি child-কে নির্দিষ্ট direction-এ swipe করে dismiss করার interaction দেয়। এটি list item remove করার জন্য ব্যবহৃত হয়; onDismissed callback-এ application state থেকে item সরাতে হয়।
+- Example-এর state ও callback পর্যবেক্ষণ করে interaction-এর ফলাফল বুঝুন।
 
 ================================================================================
-🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – DISMISSIBLE
+🇧🇩 3. LEARNING TOPIC – DISMISSIBLE
 ================================================================================
-Dismissible swipe gesture দিয়ে child widget dismiss করে। এটি list item delete,
-archive বা remove action-এ ব্যবহার হয়। Dismiss animation শেষে parent data source
-থেকে item remove না করলে একই key-এর widget পুনরায় build হয়ে error হতে পারে।
+Dismissible একটি child-কে নির্দিষ্ট direction-এ swipe করে dismiss করার interaction দেয়। এটি list item remove করার জন্য ব্যবহৃত হয়; onDismissed callback-এ application state থেকে item সরাতে হয়।
+
+গুরুত্বপূর্ণ:
+- Generic type T source ও target-এর payload type সামঞ্জস্য রাখে।
+- Dismissible ব্যবহারে প্রতিটি item-এর stable unique Key দিতে হবে।
+- DropdownButton-এর selected value items-এর value-এর সঙ্গে মিলতে হবে।
 
 ================================================================================
 🇧🇩 4. MAIN API REFERENCE
@@ -90,48 +88,63 @@ Dismissible({
   Widget? secondaryBackground,
   ConfirmDismissCallback? confirmDismiss,
   VoidCallback? onResize,
+  DismissUpdateCallback? onUpdate,
   DismissDirectionCallback? onDismissed,
   DismissDirection direction = DismissDirection.horizontal,
-  Duration resizeDuration = const Duration(milliseconds: 300),
+  Duration? resizeDuration = const Duration(milliseconds: 300),
+  Map<DismissDirection, double> dismissThresholds = const <DismissDirection, double>{},
   Duration movementDuration = const Duration(milliseconds: 200),
   double crossAxisEndOffset = 0.0,
   DragStartBehavior dragStartBehavior = DragStartBehavior.start,
   HitTestBehavior behavior = HitTestBehavior.opaque,
 })
 
+প্রধান parameter:
+- key: প্রতিটি item-এর stable unique key আবশ্যক।
+- child: dismissible content।
+- background/secondaryBackground: দুই বিপরীত swipe direction-এর পেছনের UI।
+- confirmDismiss: dismiss হওয়ার আগে Future<bool?> দিয়ে অনুমতি/বাতিল।
+- onUpdate: drag progress ও direction update।
+- onDismissed: dismiss সম্পন্ন হলে callback; এখানে item state থেকে সরান।
+- direction: অনুমোদিত swipe direction।
+- dismissThresholds: direction অনুযায়ী dismiss threshold।
+- resizeDuration: dismiss-এর পর size collapse duration; null হলে resize animation নেই।
+
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
 ================================================================================
 - DismissDirection: swipe direction enum।
-- ConfirmDismissCallback: dismiss allow/veto callback।
-- DismissUpdateDetails: drag progress details।
-- ListView: dismissible list layout।
+- DismissUpdateDetails: progress, direction ও reached threshold-এর তথ্য।
+- ConfirmDismissCallback: async confirmation callback type।
+- ListView: dismissible item list-এর সাধারণ parent।
 - ValueKey: stable item identity।
 
 ================================================================================
-🇧🇩 6. EXTRA LEARNING
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
-- confirmDismiss দিয়ে confirmation dialog দেখাও।
-- DismissDirection.endToStart দিয়ে single direction allow করো।
-- resizeDuration null করে resize animation compare করো।
-- Undo action দিয়ে item restore করো।
+1. প্রধান callback-এ পাওয়া value/details print করে দেখুন।
+2. edge case: null value, rejected payload বা cancelled gesture পরীক্ষা করুন।
+3. state update ও widget rebuild পর্যবেক্ষণ করুন।
+4. keyboard ও accessibility interaction-ও পরীক্ষা করুন।
 
 ================================================================================
-🇧🇩 7. IMPORTANT RELATED CLASSES
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
 ================================================================================
 - Dismissible
-- DismissDirection
-- DismissUpdateDetails
-- ConfirmDismissCallback
-- ListView
-- ValueKey
+- DismissDirection: swipe direction enum।
+- DismissUpdateDetails: progress, direction ও reached threshold-এর তথ্য।
+- ConfirmDismissCallback: async confirmation callback type।
+- ListView: dismissible item list-এর সাধারণ parent।
+- ValueKey: stable item identity।
+- State / callback API
+- Key / generic data type
 
 ================================================================================
 🇧🇩 8. PRACTICE TASKS
 ================================================================================
-1. List item swipe করে remove করো।
-2. confirmDismiss dialog যোগ করো।
-3. Archive ও Delete direction আলাদা করো।
-4. Undo SnackBar action যোগ করো।
+1. Example-এ আরেকটি option/item যোগ করুন।
+2. Callback দিয়ে selected/accepted/dismissed state update করুন।
+3. invalid বা cancelled interaction পরীক্ষা করুন।
+4. বাস্তব UI-এর একটি ছোট use case তৈরি করুন।
 ================================================================================
 */
