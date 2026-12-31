@@ -210,7 +210,7 @@ FlowDelegate({Listenable? repaint})
 
 2. paintChild(
      int i, {
-       Matrix4? transform,
+       Matrix4 transform = Matrix4.identity(),
        double opacity = 1.0,
      }
    ) → void
