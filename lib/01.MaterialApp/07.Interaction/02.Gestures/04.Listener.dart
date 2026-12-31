@@ -11,18 +11,18 @@ class RootApp extends StatelessWidget {
     home: Scaffold(
       appBar: AppBar(
         title: const Text('04.Listener Practice'),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: Colors.teal,
         foregroundColor: Colors.white,
       ),
       body: Center(
         child: Listener(
-          onPointerDown: (event) {},
-          onPointerMove: (event) {},
-          onPointerUp: (event) {},
+          onPointerDown: (event) => debugPrint('Pointer down: ${event.localPosition}'),
+          onPointerMove: (event) => debugPrint('Pointer move: ${event.delta}'),
+          onPointerUp: (event) => debugPrint('Pointer up'),
           child: Container(
             width: 220,
             height: 120,
-            color: Colors.deepPurple,
+            color: Colors.teal,
             child: const Center(child: Text('Pointer')),
           ),
         ),
