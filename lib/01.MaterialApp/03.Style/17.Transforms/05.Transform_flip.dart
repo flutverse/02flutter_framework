@@ -1,183 +1,305 @@
-// File: 05.Transform_flip.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const TransformFlipPracticeApp());
+
+class TransformFlipPracticeApp extends StatelessWidget {
+  const TransformFlipPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('05.Transform flip Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Transform.rotate(
-          angle: 0.15,
-          alignment: Alignment.center,
-          origin: Offset.zero,
-          transformHitTests: true,
-          child: Container(
-            width: 180,
-            height: 100,
-            color: Colors.deepPurple,
-            child: const Center(
-              child: Text("Transform", style: TextStyle(color: Colors.white)),
-            ),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Transform.flip Practice')),
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text('Original'),
+              Image.network(
+                'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
+                width: 180,
+                height: 120,
+                fit: BoxFit.cover,
+              ),
+              const SizedBox(height: 24),
+              const Text('Flipped horizontally'),
+              Transform.flip(
+                flipX: true,
+                child: Image.network(
+                  'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
+                  width: 180,
+                  height: 120,
+                  fit: BoxFit.cover,
+                ),
+              ),
+              const SizedBox(height: 24),
+              const Text('Flipped vertically'),
+              Transform.flip(
+                flipY: true,
+                child: Image.network(
+                  'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
+                  width: 180,
+                  height: 120,
+                  fit: BoxFit.cover,
+                ),
+              ),
+            ],
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Transform)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Transform ]
-
-📌 Transform-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - matrix বা scale/translate/flip transform প্রয়োগ করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - উদাহরণে বিষয়টির গুরুত্বপূর্ণ constructor বা rendering option-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-   - visual style, painting, layout এবং accessibility-এর সম্পর্ক ব্যাখ্যা করা হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Transform flip)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Transform flip ]
-
-📌 Transform flip-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Transform flip কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `angle`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `alignment`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `origin`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `transformHitTests`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Transform flip-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. Transform.flip() X/Y axis অনুযায়ী reflection matrix তৈরি করে।
+2. flipX: true horizontal direction-এ mirror করে।
+3. flipY: true vertical direction-এ mirror করে।
+4. flipX ও flipY দুটোই true হলে দুই axis-এ reflection হয়।
+5. origin alignment transformation pivot নির্ধারণ করে।
+6. transformHitTests true থাকলে flipped position অনুযায়ী hit testing হয়।
+7. Transform.flip layout size পরিবর্তন করে না; শুধু paint output flip করে।
 
 ================================================================================
-🇧🇩 3. TRANSFORM FLIP – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – TRANSFORM.FLIP
 ================================================================================
 
-Transform flip:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. angle: এই ফাইলে ব্যবহৃত named argument
-  // 6. alignment: এই ফাইলে ব্যবহৃত named argument
-  // 7. origin: এই ফাইলে ব্যবহৃত named argument
-  // 8. transformHitTests: এই ফাইলে ব্যবহৃত named argument
-  // 9. width: এই ফাইলে ব্যবহৃত named argument
-  // 10. height: এই ফাইলে ব্যবহৃত named argument
-  // 11. color: এই ফাইলে ব্যবহৃত named argument
-  // 12. style: এই ফাইলে ব্যবহৃত named argument
-  // 13. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 Transform.flip কী?
+   - Child widget-কে horizontal/vertical axis-এ reflect বা mirror করে।
+   - এটি Transform-এর named constructor।
+   - flipX ও flipY boolean দিয়ে reflection axis নির্বাচন করে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Flip behavior:
+   - flipX false, flipY false: original orientation।
+   - flipX true: horizontal mirror।
+   - flipY true: vertical mirror।
+   - flipX true ও flipY true: দুই axis-এ reflection; 2D plane-এ 180-degree rotation-এর
+     equivalent visual orientation হতে পারে।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – TEXTSTYLE
-================================================================================
+📌 Important:
+   1. flipX default false।
+   2. flipY default false।
+   3. origin default null।
+   4. origin হলো AlignmentGeometry; transform-এর pivot alignment।
+   5. transformHitTests default true।
+   6. filterQuality default null।
+   7. Child layout size অপরিবর্তিত থাকে।
+   8. RTL layout-এর directional content mirror করতে Directionality-aware alternative consider করো;
+      সব content-কে blindly flip করলে text/icons উল্টো হয়ে যেতে পারে।
 
-TextStyle:
-  // এই ফাইলে শনাক্ত companion/configuration type: TextStyle
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - Horizontal/vertical flip বোঝা।
+   - origin pivot configure করা।
+   - Hit-test behavior বোঝা।
+   - Transform.flip ও Image.flip/Directionality-এর use case আলাদা করা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – TRANSFORM.FLIP
 ================================================================================
 
-📌 A. Basic use
-   - `Transform flip`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Constructor:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, angle` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+Transform.flip({
+  Key? key,
+  bool flipX = false,
+  bool flipY = false,
+  AlignmentGeometry? origin,
+  bool transformHitTests = true,
+  FilterQuality? filterQuality,
+  Widget? child,
+})
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. key → Key?
+   - Widget identity নির্ধারণ করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. flipX → bool
+   - Default false।
+   - Horizontal mirror/reflection enable করে।
 
-📌 G. Important Related Widgets / APIs:
-   - Transform flip, TextStyle, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. flipY → bool
+   - Default false।
+   - Vertical mirror/reflection enable করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Transform flip-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+4. origin → AlignmentGeometry?
+   - Default null।
+   - Reflection-এর pivot alignment।
+
+5. transformHitTests → bool
+   - Default true।
+   - Hit testing transformed coordinate অনুসরণ করবে কি না।
+
+6. filterQuality → FilterQuality?
+   - Default null।
+   - Non-null হলে transformed child intermediate image-এ rasterize করে filtering apply হয়।
+
+7. child → Widget?
+   - Flip হওয়া child subtree।
+
+================================================================================
+🇧🇩 4.1 TRANSFORM.FLIP – IMPORTANT CONFIGURATIONS
+================================================================================
+
+1. Horizontal flip
+
+Transform.flip(
+  flipX: true,
+  child: const FlutterLogo(size: 100),
+);
+
+2. Vertical flip
+
+Transform.flip(
+  flipY: true,
+  child: const FlutterLogo(size: 100),
+);
+
+3. Both axes
+
+Transform.flip(
+  flipX: true,
+  flipY: true,
+  child: const FlutterLogo(size: 100),
+);
+
+4. Custom origin
+
+Transform.flip(
+  flipX: true,
+  origin: Alignment.centerLeft,
+  child: const FlutterLogo(size: 100),
+);
+
+================================================================================
+🇧🇩 4.2 TRANSFORM.FLIP – RELATED ALTERNATIVES
+================================================================================
+
+1. Transform
+   - Matrix4 দিয়ে custom reflection matrix তৈরি করা যায়।
+
+2. Transform.rotate
+   - Rotation matrix।
+
+3. Transform.scale
+   - Scaling; negative scale factor দিয়েও reflection সম্ভব।
+
+4. Image.flip
+   - Image rendering-এর জন্য image-specific flipping option।
+
+5. Directionality
+   - Text/layout-এর logical start/end direction নির্ধারণ করে; visual transform নয়।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Transform
+   - General matrix transformation।
+
+2. Matrix4
+   - 4×4 transformation matrix।
+
+3. AlignmentGeometry
+   - Flip pivot alignment।
+
+4. Transform.rotate
+   - Rotation।
+
+5. Transform.scale
+   - Scaling।
+
+6. Transform.translate
+   - Translation।
+
+7. Image
+   - Image widget; image-specific flip options থাকতে পারে।
+
+8. Directionality
+   - Text/layout direction context।
+
+9. RenderTransform
+   - Transform-এর RenderObject implementation।
+
+10. FilterQuality
+    - Rasterized transform filtering quality।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Horizontal mirror
+
+Transform.flip(
+  flipX: true,
+  child: const Icon(Icons.arrow_forward, size: 80),
+);
+
+📌 B. Vertical mirror
+
+Transform.flip(
+  flipY: true,
+  child: const Icon(Icons.arrow_upward, size: 80),
+);
+
+📌 C. Flip both axes
+
+Transform.flip(
+  flipX: true,
+  flipY: true,
+  child: const FlutterLogo(size: 100),
+);
+
+📌 D. Compare with negative scale
+   - Transform.scale(scaleX: -1) এবং Transform.flip(flipX: true) compare করো।
+
+📌 E. Hit testing
+   - transformHitTests true/false করে flipped child interaction compare করো।
+
+📌 F. RTL caution
+   - Text বা directional icons flip করলে content mirror হয়ে যেতে পারে।
+   - শুধু directional layout change দরকার হলে Directionality/RTL-aware widgets ব্যবহার করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Transform.flip
+- Transform
+- RenderTransform
+- Matrix4
+- AlignmentGeometry
+- Transform.scale
+- Transform.rotate
+- Transform.translate
+- Image
+- Directionality
+- FilterQuality
+- FlutterLogo
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and compare original/flipped images.
+2. Flip an icon horizontally.
+3. Flip a widget vertically.
+4. Enable both flipX and flipY.
+5. Change origin alignment.
+6. Compare Transform.flip and negative scaleX.
+7. Toggle transformHitTests.
+8. Test flip behavior with text and directional icons.
+9. Compare Transform.flip with image-specific flipping.
+10. Build a mirror preview widget.
 
 ================================================================================
 */
