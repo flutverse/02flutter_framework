@@ -137,12 +137,8 @@ const Decoration()
 8. lerpTo(Decoration? b, double t) → Decoration?
    - Current decoration থেকে অন্য Decoration-এ interpolation করে।
 
-9. scale(double factor) → Decoration?
-   - Decoration-এর dimension/visual values scale করে।
-   - Subclass অনুযায়ী support নির্ভর করে।
-
-10. Decoration.lerp(Decoration? a, Decoration? b, double t) → Decoration?
-    - দুইটি Decoration-এর মধ্যে interpolation করে।
+9. Decoration.lerp(Decoration? a, Decoration? b, double t) → Decoration?
+   - দুইটি Decoration-এর মধ্যে interpolation করে।
 
 ================================================================================
 🇧🇩 4.1 DECORATEDBOX – WIDGET API
