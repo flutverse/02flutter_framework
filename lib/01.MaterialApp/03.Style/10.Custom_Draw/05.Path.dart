@@ -38,7 +38,7 @@ class _PathPainter extends CustomPainter {
       ..close();
 
     final trianglePaint = Paint()
-      ..color = Colors.deepPurple
+      ..color = Colors.teal
       ..style = PaintingStyle.fill;
 
     canvas.drawPath(triangle, trianglePaint);
