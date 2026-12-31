@@ -123,7 +123,7 @@ class RawAutocompletePracticePage extends StatelessWidget {
 
 📌 Important behavior:
    1. optionsBuilder required।
-   2. optionsViewBuilder optional; না দিলে default options view ব্যবহৃত হয়।
+   2. optionsViewBuilder required; RawAutocomplete নিজে Material default options UI দেয় না।
    3. fieldViewBuilder optional; না দিলে default TextField builder ব্যবহৃত হয়।
    4. optionsBuilder current TextEditingValue পায়।
    5. displayStringForOption selected option-এর field text নির্ধারণ করে।
@@ -147,7 +147,7 @@ class RawAutocompletePracticePage extends StatelessWidget {
 
 RawAutocomplete<T extends Object>({
   Key? key,
-  AutocompleteOptionsViewBuilder<T>? optionsViewBuilder,
+  required AutocompleteOptionsViewBuilder<T> optionsViewBuilder,
   required AutocompleteOptionsBuilder<T> optionsBuilder,
   OptionsViewOpenDirection optionsViewOpenDirection =
       OptionsViewOpenDirection.down,
@@ -162,7 +162,7 @@ RawAutocomplete<T extends Object>({
 
 1. optionsViewBuilder → AutocompleteOptionsViewBuilder<T>
    - Required।
-   - Selectable options overlay build করে।
+   - Selectable options overlay build করে; RawAutocomplete default UI provide করে না।
 
 2. optionsBuilder → AutocompleteOptionsBuilder<T>
    - Required।
