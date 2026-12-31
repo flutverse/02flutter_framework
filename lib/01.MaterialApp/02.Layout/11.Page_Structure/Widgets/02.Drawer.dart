@@ -45,7 +45,7 @@ class _DrawerPracticePageState extends State<DrawerPracticePage> {
           padding: EdgeInsets.zero,
           children: [
             const DrawerHeader(
-              decoration: BoxDecoration(color: Colors.deepPurple),
+              decoration: BoxDecoration(color: Colors.teal),
               child: Align(
                 alignment: Alignment.bottomLeft,
                 child: Text(
