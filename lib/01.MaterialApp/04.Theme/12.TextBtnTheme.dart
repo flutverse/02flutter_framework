@@ -1,241 +1,362 @@
-// File: 12.TextBtnTheme.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const TextButtonThemePracticeApp());
+
+class TextButtonThemePracticeApp extends StatelessWidget {
+  const TextButtonThemePracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('12.TextBtnTheme Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Theme(
-          data: ThemeData(
-            useMaterial3: true,
-            textButtonTheme: TextButtonThemeData(
-              style: TextButton.styleFrom(
-                foregroundColor: Colors.deepPurple,
-                textStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              ),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
+        textButtonTheme: TextButtonThemeData(
+          style: TextButton.styleFrom(
+            foregroundColor: Colors.teal,
+            textStyle: const TextStyle(
+              fontWeight: FontWeight.bold,
+              fontSize: 16,
+            ),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 20,
+              vertical: 12,
             ),
           ),
+        ),
+      ),
+      home: Scaffold(
+        appBar: AppBar(title: const Text('TextButtonTheme Practice')),
+        body: Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              TextButton(onPressed: () {}, child: const Text('Text action')),
+              TextButton(
+                onPressed: () {},
+                child: const Text('Text action'),
+              ),
               const SizedBox(height: 8),
-              TextButton(onPressed: () {}, child: const Text('Second action')),
+              TextButton(
+                onPressed: () {},
+                child: const Text('Second action'),
+              ),
             ],
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 Section 2: লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: TextButtonThemeData)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ Theme ➔ [ 🎯 TextButtonThemeData ]
-
-📌 TextButtonThemeData-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - TextButton-এর default typography ও foreground style theme করা।
-2. প্যারামিটার ম্যাপিং:
-   - style: ButtonStyle? = null
-   - TextButton.styleFrom(...) helper দিয়ে foregroundColor, textStyle, padding সেট করা যায়।
-================================================================================
-*/
-
-/*
-================================================================================
-Section 3: TextButtonThemeData – ALL PROPERTIES WITH DEFAULT VALUES
-================================================================================
-- style: ButtonStyle? = null
-================================================================================
-*/
-
-/*
-================================================================================
-Section 4: TextButton / ButtonStyle – ALL MAIN PROPERTIES WITH DEFAULT VALUES
-================================================================================
-- onPressed: VoidCallback? = null
-- onLongPress: VoidCallback? = null
-- style: ButtonStyle? = null
-- focusNode: FocusNode? = null
-- autofocus: bool = false
-- clipBehavior: Clip = Clip.none
-- statesController: MaterialStatesController? = null
-ButtonStyle properties (via TextButton.styleFrom):
-- backgroundColor: Color? = null
-- foregroundColor: Color? = null
-- overlayColor: Color? = null
-- shadowColor: Color? = null
-- surfaceTintColor: Color? = null
-- elevation: double? = null
-- textStyle: TextStyle? = null
-- padding: EdgeInsetsGeometry? = null
-- minimumSize: Size? = null
-- maximumSize: Size? = null
-- side: BorderSide? = null
-- shape: OutlinedBorder? = null
-- mouseCursor: MouseCursor? = null
-- visualDensity: VisualDensity? = null
-- tapTargetSize: MaterialTapTargetSize? = null
-- animationDuration: Duration? = null
-- enableFeedback: bool? = null
-- alignment: AlignmentGeometry? = null
-================================================================================
-*/
-
-/*
-================================================================================
-Section 5: EXTRA LEARNING (ADDITIONAL PRACTICE)
-================================================================================
-🔗 Related: ThemeData, ButtonStyle, TextButton
-📝 Practice Tasks:
-1. textStyle পরিবর্তন করে fontWeight ও fontSize বাড়ান।
-2. foregroundColor পরিবর্তন করে hover/pressed overlay দেখুন।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: TextBtnTheme)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 TextBtnTheme ]
-
-📌 TextBtnTheme-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - TextBtnTheme কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `data`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `useMaterial3`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `textButtonTheme`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `textStyle`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `fontWeight`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `fontSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - TextBtnTheme-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. TextButtonThemeData হলো TextButton-এর shared ButtonStyle configuration।
+2. ThemeData.textButtonTheme-এ app-wide style দেওয়া হয়েছে।
+3. TextButton.styleFrom() common ButtonStyle তৈরি করে।
+4. foregroundColor button label/icon color নির্ধারণ করে।
+5. textStyle typography configure করে।
+6. padding content-এর চারপাশের spacing নির্ধারণ করে।
+7. TextButton-এর explicit style inherited theme style override করতে পারে।
 
 ================================================================================
-🇧🇩 3. TEXTBTNTHEME – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – TEXTBUTTONTHEMEDATA
 ================================================================================
 
-TextBtnTheme:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. data: এই ফাইলে ব্যবহৃত named argument
-  // 6. useMaterial3: এই ফাইলে ব্যবহৃত named argument
-  // 7. textButtonTheme: এই ফাইলে ব্যবহৃত named argument
-  // 8. style: এই ফাইলে ব্যবহৃত named argument
-  // 9. textStyle: এই ফাইলে ব্যবহৃত named argument
-  // 10. fontWeight: এই ফাইলে ব্যবহৃত named argument
-  // 11. fontSize: এই ফাইলে ব্যবহৃত named argument
-  // 12. padding: এই ফাইলে ব্যবহৃত named argument
-  // 13. horizontal: এই ফাইলে ব্যবহৃত named argument
-  // 14. vertical: এই ফাইলে ব্যবহৃত named argument
+📌 TextButtonThemeData কী?
+   - Descendant TextButton widgets-এর default ButtonStyle ধারণকারী immutable configuration।
+   - ThemeData.textButtonTheme অথবা TextButtonTheme widget-এর মাধ্যমে provide হয়।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Relationship:
+   - TextButtonThemeData: theme configuration object।
+   - TextButtonTheme: InheritedTheme widget।
+   - TextButton: low-emphasis text-style action button।
+   - ButtonStyle: widget states অনুযায়ী visual properties resolve করে।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – TEXTBTNTHEME
-================================================================================
+📌 Important:
+   1. TextButtonThemeData-এর প্রধান property style।
+   2. style null হলে TextButton framework/ThemeData defaults ব্যবহার করে।
+   3. TextButton.styleFrom() সহজে ButtonStyle তৈরি করে।
+   4. ButtonStyle properties WidgetStateProperty হতে পারে।
+   5. Pressed/hovered/focused/disabled states-এর জন্য state-based styles configure করা যায়।
+   6. TextButton-এর default surface elevation নেই।
+   7. onPressed null হলে TextButton disabled হয়।
 
-TextBtnTheme:
-  // এই ফাইলে শনাক্ত companion/configuration type: TextBtnTheme
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - TextButtonThemeData ও TextButtonTheme-এর পার্থক্য বোঝা।
+   - ThemeData.textButtonTheme configure করা।
+   - ButtonStyle ও styleFrom() ব্যবহার করা।
+   - TextButton state styles বোঝা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – TEXTBUTTONTHEMEDATA
 ================================================================================
 
-📌 A. Basic use
-   - `TextBtnTheme`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Constructor:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, data` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+const TextButtonThemeData({
+  ButtonStyle? style,
+})
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. style → ButtonStyle?
+   - Default null।
+   - Descendant TextButton-এর default style।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+📌 Methods:
 
-📌 G. Important Related Widgets / APIs:
-   - TextBtnTheme, TextBtnTheme, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+1. copyWith({ButtonStyle? style}) → TextButtonThemeData
+   - New style দিয়ে copy তৈরি করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে TextBtnTheme-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+2. TextButtonThemeData.lerp(
+     TextButtonThemeData? a,
+     TextButtonThemeData? b,
+     double t,
+   ) → TextButtonThemeData?
+   - দুইটি theme data-এর মধ্যে interpolation করে।
+
+================================================================================
+🇧🇩 4.1 TEXTBUTTONTHEME – INHERITED WIDGET API
+================================================================================
+
+📌 Constructor:
+
+const TextButtonTheme({
+  Key? key,
+  required TextButtonThemeData data,
+  required Widget child,
+})
+
+1. data → TextButtonThemeData
+   - Required।
+   - Descendant TextButton-এর theme configuration।
+
+2. child → Widget
+   - Required।
+   - Theme inherit করা subtree।
+
+📌 Static method:
+
+TextButtonTheme.of(BuildContext context) → TextButtonThemeData
+   - Nearest TextButtonTheme ancestor-এর data ফেরত দেয়।
+
+================================================================================
+🇧🇩 4.2 TEXTBUTTON – IMPORTANT CONSTRUCTOR PARAMETERS
+================================================================================
+
+TextButton({
+  Key? key,
+  required Widget? child,
+  required VoidCallback? onPressed,
+  VoidCallback? onLongPress,
+  ValueChanged<bool>? onHover,
+  ValueChanged<bool>? onFocusChange,
+  ButtonStyle? style,
+  FocusNode? focusNode,
+  bool autofocus = false,
+  Clip clipBehavior = Clip.none,
+  WidgetStatesController? statesController,
+})
+
+1. child → Widget?
+   - Button content।
+
+2. onPressed → VoidCallback?
+   - Required; null হলে disabled।
+
+3. onLongPress → VoidCallback?
+   - Long-press callback।
+
+4. onHover/onFocusChange
+   - Hover/focus state callbacks।
+
+5. style → ButtonStyle?
+   - Local style; theme style override করে।
+
+6. focusNode → FocusNode?
+   - Keyboard focus node।
+
+7. autofocus → bool
+   - Default false।
+
+8. clipBehavior → Clip
+   - Default Clip.none।
+
+9. statesController → WidgetStatesController?
+   - Interactive states observe/control করার controller।
+
+================================================================================
+🇧🇩 4.3 TEXTBUTTON.STYLEFROM – COMMON PARAMETERS
+================================================================================
+
+TextButton.styleFrom({
+  Color? foregroundColor,
+  Color? backgroundColor,
+  Color? disabledForegroundColor,
+  Color? disabledBackgroundColor,
+  Color? overlayColor,
+  TextStyle? textStyle,
+  EdgeInsetsGeometry? padding,
+  Size? minimumSize,
+  Size? fixedSize,
+  Size? maximumSize,
+  BorderSide? side,
+  OutlinedBorder? shape,
+  MouseCursor? enabledMouseCursor,
+  MouseCursor? disabledMouseCursor,
+  VisualDensity? visualDensity,
+  MaterialTapTargetSize? tapTargetSize,
+  Duration? animationDuration,
+  bool? enableFeedback,
+  AlignmentGeometry? alignment,
+  InteractiveInkFeatureFactory? splashFactory,
+})
+
+📌 TextButton.styleFrom() ButtonStyle ফেরত দেয়; elevation/shadow configuration ElevatedButton-এর
+   মতো TextButton-এর common styleFrom API নয়।
+
+================================================================================
+🇧🇩 4.4 BUTTONSTYLE – IMPORTANT PROPERTIES
+================================================================================
+
+1. foregroundColor → WidgetStateProperty<Color?>?
+2. backgroundColor → WidgetStateProperty<Color?>?
+3. overlayColor → WidgetStateProperty<Color?>?
+4. textStyle → WidgetStateProperty<TextStyle?>?
+5. padding → WidgetStateProperty<EdgeInsetsGeometry?>?
+6. minimumSize → WidgetStateProperty<Size?>?
+7. fixedSize → WidgetStateProperty<Size?>?
+8. maximumSize → WidgetStateProperty<Size?>?
+9. side → WidgetStateProperty<BorderSide?>?
+10. shape → WidgetStateProperty<OutlinedBorder?>?
+11. mouseCursor → WidgetStateProperty<MouseCursor?>?
+12. visualDensity → VisualDensity?
+13. tapTargetSize → MaterialTapTargetSize?
+14. animationDuration → Duration?
+15. enableFeedback → bool?
+16. alignment → AlignmentGeometry?
+17. splashFactory → InteractiveInkFeatureFactory?
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. TextButton
+   - Low-emphasis text action button।
+
+2. TextButtonTheme
+   - Theme data descendant TextButton-এ provide করে।
+
+3. TextButtonThemeData
+   - ButtonStyle theme configuration।
+
+4. ButtonStyle
+   - State-based button appearance।
+
+5. ButtonStyleButton
+   - Material button family base implementation।
+
+6. WidgetStateProperty
+   - Widget states অনুযায়ী style resolve করে।
+
+7. WidgetStatesController
+   - Button states observe/control করে।
+
+8. FocusNode
+   - Keyboard focus management।
+
+9. OutlinedBorder
+   - Button shape।
+
+10. MaterialTapTargetSize
+    - Minimum interaction target sizing।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Global text button theme
+
+ThemeData(
+  textButtonTheme: TextButtonThemeData(
+    style: TextButton.styleFrom(
+      foregroundColor: Colors.teal,
+      textStyle: const TextStyle(fontWeight: FontWeight.bold),
+    ),
+  ),
+);
+
+📌 B. Local style
+
+TextButton(
+  style: TextButton.styleFrom(
+    padding: const EdgeInsets.all(20),
+    shape: const StadiumBorder(),
+  ),
+  onPressed: () {},
+  child: const Text('Local style'),
+);
+
+📌 C. State-based style
+
+ButtonStyle(
+  foregroundColor: WidgetStateProperty.resolveWith((states) {
+    if (states.contains(WidgetState.disabled)) return Colors.grey;
+    if (states.contains(WidgetState.pressed)) return Colors.teal.shade900;
+    return Colors.teal;
+  }),
+);
+
+📌 D. Local TextButtonTheme
+
+TextButtonTheme(
+  data: TextButtonThemeData(
+    style: TextButton.styleFrom(foregroundColor: Colors.teal),
+  ),
+  child: const MyTextButtonGroup(),
+);
+
+📌 E. Disabled state
+   - onPressed: null দিয়ে disabled style observe করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- TextButton
+- TextButtonTheme
+- TextButtonThemeData
+- ButtonStyle
+- ButtonStyleButton
+- WidgetState
+- WidgetStateProperty
+- WidgetStatesController
+- FocusNode
+- OutlinedBorder
+- MaterialTapTargetSize
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and inspect themed TextButtons.
+2. Change foregroundColor.
+3. Change textStyle and padding.
+4. Configure hover/pressed/disabled states.
+5. Change shape and minimumSize.
+6. Create a local TextButtonTheme.
+7. Override style on one button.
+8. Test keyboard focus and hover.
+9. Compare TextButton and ElevatedButton.
+10. Build a consistent text-action button theme.
 
 ================================================================================
 */
