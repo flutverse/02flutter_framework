@@ -14,6 +14,7 @@ class UnconstrainedBoxPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('UnconstrainedBox Practice')),
@@ -23,7 +24,7 @@ class UnconstrainedBoxPracticeApp extends StatelessWidget {
             child: Container(
               width: 260,
               height: 100,
-              color: Colors.deepPurple,
+              color: Colors.teal,
             ),
           ),
         ),
