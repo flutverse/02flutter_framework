@@ -31,9 +31,9 @@ class _OnPageChangedPageState extends State<OnPageChangedPage> {
   int _currentPage = 0;
 
   static const List<Color> _colors = [
-    Colors.deepPurple,
     Colors.teal,
-    Colors.orange,
+    Colors.teal,
+    Colors.teal,
   ];
 
   @override
@@ -82,7 +82,7 @@ class _OnPageChangedPageState extends State<OnPageChangedPage> {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: _currentPage == index
-                            ? Colors.deepPurple
+                            ? Colors.teal
                             : Colors.grey,
                       ),
                     ),
