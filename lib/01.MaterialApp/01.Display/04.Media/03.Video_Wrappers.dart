@@ -33,10 +33,26 @@ class VideoWrappersPracticeApp extends StatelessWidget {
     );
   }
 }
+
 /*
+================================================================================
+🇧🇩 2. CODE BREAKDOWN
+================================================================================
+
+1. MaterialApp অ্যাপের root widget হিসেবে কাজ করছে।
+2. Scaffold একটি Material page structure তৈরি করছে।
+3. Center AspectRatio widget-টিকে page-এর কেন্দ্রে রাখছে।
+4. aspectRatio: 16 / 9 width-to-height ratio নির্ধারণ করে।
+5. AspectRatio তার parent constraints-এর মধ্যে child-এর জন্য উপযুক্ত size
+   নির্ধারণের চেষ্টা করে।
+6. Container black video surface-এর মতো একটি placeholder area তৈরি করে।
+7. Icon শুধু visual play symbol; এই উদাহরণে কোনো video playback হচ্ছে না।
 
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Video Layout Wrappers)
+*//*
+
+================================================================================
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – ASPECTRATIO (Video Layout Wrappers)
 ================================================================================
 
 📌 উইজেটটির অবস্থান (Widget Hierarchy):
@@ -81,7 +97,7 @@ class VideoWrappersPracticeApp extends StatelessWidget {
    - ভিডিওর সঠিক aspect ratio বজায় রাখা।
 
 ================================================================================
-🇧🇩 3. ASPECTRATIO – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4. MAIN API REFERENCE – ASPECTRATIO
 ================================================================================
 
 AspectRatio(
@@ -109,7 +125,7 @@ AspectRatio(
 
 
 ================================================================================
-🇧🇩 4. VIDEOPlayer – ALL MAIN PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4.1 RELATED API – VIDEOPLAYER
 ================================================================================
 
 VideoPlayer(
@@ -146,7 +162,36 @@ VideoPlayer(
 
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+/*
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. VideoPlayer
+   - video_player package-এর controller দিয়ে video surface render করে।
+
+2. VideoPlayerController
+   - Video source initialize ও playback control করে।
+
+3. ClipRRect
+   - Child-কে rounded rectangle shape-এ clip করে; video corner round করতে কাজে লাগে।
+
+4. Center
+   - Child-কে available space-এর কেন্দ্রে রাখে।
+
+5. Stack
+   - Video-এর উপর play/pause button বা অন্য overlay বসাতে ব্যবহৃত হয়।
+
+6. SizedBox
+   - নির্দিষ্ট width ও height দিয়ে child-এর size সীমাবদ্ধ করে।
+
+7. FittedBox
+   - Child-কে available space অনুযায়ী scale ও position করে।
+
+================================================================================
+*/
+
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
 
 📌 A. AspectRatio with VideoPlayer
@@ -202,22 +247,44 @@ Center(
   ),
 );
 
-📌 G. Important Related Widgets:
-   - AspectRatio
-   - VideoPlayer
-   - VideoPlayerController
-   - VideoProgressIndicator
-   - SizedBox
-   - FittedBox
 
-📌 H. Practice Tasks:
-   1. Wrap a Container with AspectRatio(16/9).
-   2. Use AspectRatio with controller.value.aspectRatio for a real video.
-   3. Create AspectRatios with 4:3, 1:1, 3:2 ratios.
-   4. Place AspectRatio video inside a Column with title below.
-   5. Add a Play button overlay using Stack inside AspectRatio.
-   6. Make the video fill width but respect 16:9 height.
-   7. Compare AspectRatio vs SizedBox(width/height) behavior.
 
 ================================================================================
+/*
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- AspectRatio
+- VideoPlayer
+- VideoPlayerController
+- VideoPlayerValue
+- VideoProgressIndicator
+- ClipRRect
+- Center
+- Stack
+- SizedBox
+- FittedBox
+- Container
+
+================================================================================
+*/
+
+/*
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Wrap a Container with AspectRatio(16/9).
+2. Use AspectRatio with controller.value.aspectRatio for a real video.
+3. Create AspectRatios with 4:3, 1:1 and 3:2 ratios.
+4. Place AspectRatio video inside a Column with title below.
+5. Add a Play button overlay using Stack inside AspectRatio.
+6. Make the video fill width but respect 16:9 height.
+7. Compare AspectRatio vs SizedBox(width/height) behavior.
+8. Clip a video with ClipRRect and rounded corners.
+9. Observe AspectRatio behavior under tight and unbounded parent constraints.
+
+================================================================================
+*/
 */
