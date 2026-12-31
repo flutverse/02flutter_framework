@@ -85,7 +85,13 @@ class _ColorPickerPracticePageState extends State<ColorPickerPracticePage> {
                 },
               ).showPickerDialog(context);
 
-              if (!mounted || confirmed) return;
+              if (!mounted) return;
+
+              if (confirmed) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Color selection confirmed')),
+                );
+              }
             },
             child: const Text('Open color picker dialog'),
           ),
