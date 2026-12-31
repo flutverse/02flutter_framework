@@ -41,16 +41,16 @@ class _VerticesPainter extends CustomPainter {
         Offset(size.width - 10, size.height - 10),
       ],
       colors: const [
-        Colors.deepPurple,
         Colors.teal,
-        Colors.orange,
+        Colors.teal,
+        Colors.teal,
       ],
     );
 
     try {
       canvas.drawVertices(
         vertices,
-        BlendMode.dst,
+        BlendMode.srcOver,
         Paint(),
       );
     } finally {
@@ -72,7 +72,7 @@ class _VerticesPainter extends CustomPainter {
 3. positions list-এ তিনটি Offset দেওয়া হয়েছে।
 4. colors list প্রতিটি vertex-এর color নির্ধারণ করে।
 5. Canvas.drawVertices() triangle rasterize করে।
-6. BlendMode.dst vertex colors-কে ব্যবহার করে এবং Paint-এর source color ignore করে।
+6. BlendMode.srcOver vertex colors-কে destination canvas-এর উপর paint করে।
 7. vertices.dispose() native vertex resources release করে।
 
 ================================================================================
@@ -250,9 +250,9 @@ final vertices = Vertices(
     Offset(190, 100),
   ],
   colors: const [
-    Colors.red,
-    Colors.green,
-    Colors.blue,
+    Colors.teal,
+    Colors.teal,
+    Colors.teal,
   ],
 );
 
