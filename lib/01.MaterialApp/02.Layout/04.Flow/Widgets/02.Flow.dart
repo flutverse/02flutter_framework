@@ -112,7 +112,7 @@ class SimpleFlowDelegate extends FlowDelegate {
       এই wrapper দেয় না।
    6. AnimationController বা অন্য Listenable-কে FlowDelegate-এর repaint parameter
       দিলে animation frame-এ widget rebuild ছাড়াই repaint trigger করা যায়।
-   6. Complex custom layout-এর জন্য Flow ব্যবহার করো; সাধারণ layout-এর জন্য Row,
+   7. Complex custom layout-এর জন্য Flow ব্যবহার করো; সাধারণ layout-এর জন্য Row,
       Column, Wrap বা CustomMultiChildLayout সহজ হতে পারে।
 
 📌 শেখার লক্ষ্য:
@@ -222,12 +222,12 @@ const FlowDelegate({Listenable? repaint})
 
 2. paintChild(
      int i, {
-       Matrix4 transform = Matrix4.identity(),
+       Matrix4? transform,
        double opacity = 1.0,
      }
    ) → void
    - Child-কে optional transform ও opacity দিয়ে paint করে।
-   - transform না দিলে identity transform ব্যবহার হয়।
+   - transform null হলে child নিজস্ব অবস্থানে paint হয় (identity transform)।
 
 ================================================================================
 🇧🇩 5. RELATED API REFERENCE
