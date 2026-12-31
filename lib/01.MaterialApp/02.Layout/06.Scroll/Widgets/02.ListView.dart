@@ -284,6 +284,8 @@ ListView.separated({
 
    - itemBuilder দিয়ে item এবং separatorBuilder দিয়ে separator তৈরি করে।
    - findChildIndexCallback deprecated; নতুন code-এ findItemIndexCallback ব্যবহার করো।
+   - findChildIndexCallback interleaved child index (separator-সহ) ফেরত দেয়;
+     findItemIndexCallback শুধু item index ফেরত দেয়।
 
 📌 C. ListView.custom
 
