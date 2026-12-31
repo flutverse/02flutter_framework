@@ -33,13 +33,13 @@ class InkPracticePage extends StatelessWidget {
           clipBehavior: Clip.antiAlias,
           child: Ink(
             decoration: BoxDecoration(
-              color: Colors.deepPurple.shade100,
+              color: Colors.teal.shade100,
               borderRadius: BorderRadius.circular(16),
             ),
             width: 240,
             height: 120,
             child: InkWell(
-              onTap: () {},
+              onTap: () => debugPrint('Material ink surface tapped'),
               borderRadius: BorderRadius.circular(16),
               child: const Center(
                 child: Text('Tap to see the ink splash'),
@@ -250,7 +250,7 @@ Material(
   clipBehavior: Clip.antiAlias,
   child: Ink(
     decoration: BoxDecoration(
-      color: Colors.deepPurple,
+      color: Colors.teal,
       borderRadius: BorderRadius.circular(16),
     ),
     child: InkWell(
