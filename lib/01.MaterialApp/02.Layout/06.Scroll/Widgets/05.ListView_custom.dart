@@ -144,7 +144,7 @@ ListView.custom({
 
 10. itemExtentBuilder → ItemExtentBuilder?
     - Default null।
-    - Index অনুযায়ী child-এর main-axis extent নির্ধারণ করে।
+    - index ও SliverLayoutDimensions অনুযায়ী child-এর main-axis extent নির্ধারণ করে।
 
 11. childrenDelegate → SliverChildDelegate
     - Required।
@@ -180,22 +180,22 @@ ListView.custom({
 ================================================================================
 
 SliverChildBuilderDelegate(
-  IndexedWidgetBuilder builder, {
+  NullableIndexedWidgetBuilder builder, {
+  ChildIndexGetter? findChildIndexCallback,
   int? childCount,
   bool addAutomaticKeepAlives = true,
   bool addRepaintBoundaries = true,
   bool addSemanticIndexes = true,
-  SemanticIndexCallback? semanticIndexCallback,
+  SemanticIndexCallback semanticIndexCallback = _kDefaultSemanticIndexCallback,
   int semanticIndexOffset = 0,
-  ChildIndexGetter? findChildIndexCallback,
 })
 
 📌 Parameters:
 
 1. builder
-   - Type: IndexedWidgetBuilder
+   - Type: NullableIndexedWidgetBuilder
    - Required।
-   - BuildContext ও index নিয়ে child Widget তৈরি করে।
+   - BuildContext ও index নিয়ে child Widget? তৈরি করে; out-of-range হলে null দিতে পারে।
 
 2. childCount
    - Type: int?
@@ -218,9 +218,9 @@ SliverChildBuilderDelegate(
    - IndexedSemantics wrapper যোগ করে।
 
 6. semanticIndexCallback
-   - Type: SemanticIndexCallback?
-   - Default null।
-   - Child-এর semantic index নির্ধারণ করে।
+   - Type: SemanticIndexCallback
+   - Default: framework-এর default semantic index callback।
+   - Child-এর semantic index নির্ধারণ করে; null return করলে child index পায় না।
 
 7. semanticIndexOffset
    - Type: int
