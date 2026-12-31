@@ -19,6 +19,7 @@ class ScrollbarPracticeApp extends StatelessWidget {
       theme: ThemeData(
         useMaterial3: true,
         colorSchemeSeed: Colors.teal,
+        colorSchemeSeed: Colors.teal,
         scrollbarTheme: const ScrollbarThemeData(
           thumbVisibility: WidgetStatePropertyAll(true),
           trackVisibility: WidgetStatePropertyAll(true),
