@@ -142,6 +142,19 @@ Flow({
    - Default: Clip.hardEdge
    - Flow bounds-এর বাইরে child paint হলে clipping behavior নির্ধারণ করে।
 
+📌 Named Constructor:
+
+Flow.unwrapped({
+  Key? key,
+  required FlowDelegate delegate,
+  List<Widget> children = const <Widget>[],
+  Clip clipBehavior = Clip.hardEdge,
+})
+
+   - Default Flow constructor-এর মতো layout তৈরি করে।
+   - Child-গুলোকে আলাদা RepaintBoundary দিয়ে wrap করে না।
+   - Child trivial to paint বা নিজস্ব RepaintBoundary থাকলে উপযোগী হতে পারে।
+
 ================================================================================
 🇧🇩 4.1 FLOWDELEGATE – CONSTRUCTOR AND METHODS
 ================================================================================
