@@ -21,10 +21,10 @@ class ExpandedPracticeApp extends StatelessWidget {
           child: Row(
             children: [
               Expanded(
-                child: Container(height: 80, color: Colors.deepPurple),
+                child: Container(height: 80, color: Colors.teal),
               ),
               Expanded(
-                child: Container(height: 80, color: Colors.orange),
+                child: Container(height: 80, color: Colors.teal.shade300),
               ),
             ],
           ),
@@ -168,11 +168,11 @@ Row(
   children: [
     Expanded(
       flex: 1,
-      child: Container(height: 80, color: Colors.red),
+      child: Container(height: 80, color: Colors.teal),
     ),
     Expanded(
       flex: 2,
-      child: Container(height: 80, color: Colors.green),
+      child: Container(height: 80, color: Colors.teal.shade300),
     ),
   ],
 );
@@ -191,7 +191,7 @@ Column(
     Expanded(
       child: Container(
         width: double.infinity,
-        color: Colors.orange,
+        color: Colors.teal.shade300,
         child: const Center(child: Text('Bottom')),
       ),
     ),
@@ -267,12 +267,12 @@ Row(
     Container(
       width: 100,
       height: 80,
-      color: Colors.red,
+      color: Colors.teal,
     ),
     Expanded(
       child: Container(
         height: 80,
-        color: Colors.green,
+        color: Colors.teal.shade300,
       ),
     ),
   ],
