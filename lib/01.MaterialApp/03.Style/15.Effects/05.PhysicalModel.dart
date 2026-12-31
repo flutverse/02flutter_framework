@@ -259,7 +259,7 @@ const PhysicalModel(
 
 PhysicalModel(
   color: Colors.white,
-  shadowColor: Colors.deepPurple,
+  shadowColor: Colors.teal,
   elevation: 12,
   child: const SizedBox(width: 200, height: 100),
 );
