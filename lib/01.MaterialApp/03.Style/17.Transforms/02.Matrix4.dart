@@ -1,183 +1,322 @@
-// File: 02.Matrix4.dart
 import 'package:flutter/material.dart';
+import 'package:vector_math/vector_math_64.dart' show Matrix4;
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const Matrix4PracticeApp());
+
+class Matrix4PracticeApp extends StatelessWidget {
+  const Matrix4PracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('02.Matrix4 Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Transform.rotate(
-          angle: 0.15,
-          alignment: Alignment.center,
-          origin: Offset.zero,
-          transformHitTests: true,
-          child: Container(
-            width: 180,
-            height: 100,
-            color: Colors.deepPurple,
-            child: const Center(
-              child: Text("Transform", style: TextStyle(color: Colors.white)),
+  Widget build(BuildContext context) {
+    final matrix = Matrix4.identity()
+      ..rotateZ(0.2)
+      ..scale(1.1);
+
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Matrix4 Practice')),
+        body: Center(
+          child: Transform(
+            transform: matrix,
+            alignment: Alignment.center,
+            child: Container(
+              width: 180,
+              height: 100,
+              color: Colors.deepPurple,
+              alignment: Alignment.center,
+              child: const Text(
+                'Matrix4',
+                style: TextStyle(color: Colors.white, fontSize: 20),
+              ),
             ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Transform)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Transform ]
-
-📌 Transform-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - matrix বা scale/translate/flip transform প্রয়োগ করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - উদাহরণে বিষয়টির গুরুত্বপূর্ণ constructor বা rendering option-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-   - visual style, painting, layout এবং accessibility-এর সম্পর্ক ব্যাখ্যা করা হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Matrix4)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Matrix4 ]
-
-📌 Matrix4-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Matrix4 কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `angle`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `alignment`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `origin`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `transformHitTests`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Matrix4-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. Matrix4 হলো vector_math package-এর 4×4 transformation matrix class।
+2. Matrix4.identity() identity matrix তৈরি করে।
+3. rotateZ(0.2) Z-axis বরাবর radians angle-এ rotation apply করে।
+4. scale(1.1) X/Y/Z axes-এ uniform scale apply করে।
+5. Transform.transform property Matrix4 গ্রহণ করে।
+6. alignment: Alignment.center transformation pivot নির্ধারণ করে।
+7. Matrix4 নিজে Widget নয়; Transform, Canvas ও rendering APIs-এ transformation data দেয়।
 
 ================================================================================
-🇧🇩 3. MATRIX4 – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – MATRIX4
 ================================================================================
 
-Matrix4:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. angle: এই ফাইলে ব্যবহৃত named argument
-  // 6. alignment: এই ফাইলে ব্যবহৃত named argument
-  // 7. origin: এই ফাইলে ব্যবহৃত named argument
-  // 8. transformHitTests: এই ফাইলে ব্যবহৃত named argument
-  // 9. width: এই ফাইলে ব্যবহৃত named argument
-  // 10. height: এই ফাইলে ব্যবহৃত named argument
-  // 11. color: এই ফাইলে ব্যবহৃত named argument
-  // 12. style: এই ফাইলে ব্যবহৃত named argument
-  // 13. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 Matrix4 কী?
+   - 4×4 floating-point matrix।
+   - 2D/3D translation, rotation, scaling, skew ও perspective transformation represent করে।
+   - Flutter Transform widget-এর transform property-তে ব্যবহার হয়।
+   - এটি Flutter widget class নয়; vector_math package-এর class।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 4×4 matrix:
+   - মোট 16টি numeric entries।
+   - Vector/point transformation এবং homogeneous coordinates support করে।
+   - Storage column-major order-এ রাখা হয়।
+   - Matrix composition order গুরুত্বপূর্ণ; order বদলালে output বদলায়।
+
+📌 Common transformations:
+   1. Translation: position shift।
+   2. Rotation: axis অনুযায়ী rotate।
+   3. Scale: size multiply।
+   4. Skew: shape slant।
+   5. Perspective: 3D depth projection।
+
+📌 Important:
+   - Matrix4.identity() no-op identity matrix।
+   - Matrix4.zero() সব entry zero করে।
+   - Matrix4.rotationZ(angle) Z-axis rotation matrix।
+   - Transform widget paint transform apply করে; layout size বদলায় না।
+   - Matrix multiplication/order অনুযায়ী transformations compose হয়।
+
+📌 শেখার লক্ষ্য:
+   - Matrix4 structure বোঝা।
+   - Identity/translation/rotation/scale matrix তৈরি করা।
+   - Matrix composition order বোঝা।
+   - Transform widget-এর সঙ্গে Matrix4 ব্যবহার করা।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – TEXTSTYLE
+🇧🇩 4. MAIN API REFERENCE – MATRIX4
 ================================================================================
 
-TextStyle:
-  // এই ফাইলে শনাক্ত companion/configuration type: TextStyle
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 Common constructors:
+
+1. Matrix4.identity()
+   - Identity matrix তৈরি করে।
+
+2. Matrix4.zero()
+   - Zero matrix তৈরি করে।
+
+3. Matrix4.copy(Matrix4 other)
+   - Existing matrix-এর copy তৈরি করে।
+
+4. Matrix4.fromList(List<double> values)
+   - 16 values থেকে matrix তৈরি করে।
+
+5. Matrix4.translationValues(double x, double y, double z)
+   - Translation matrix তৈরি করে।
+
+6. Matrix4.diagonal3Values(double x, double y, double z)
+   - X/Y/Z scale-এর diagonal matrix তৈরি করে।
+
+7. Matrix4.rotationX(double radians)
+   - X-axis rotation matrix।
+
+8. Matrix4.rotationY(double radians)
+   - Y-axis rotation matrix।
+
+9. Matrix4.rotationZ(double radians)
+   - Z-axis rotation matrix।
+
+📌 Constructor values-এর order ও column-major storage documentation অনুযায়ী ব্যবহার করো।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 MATRIX4 – IMPORTANT PROPERTIES
 ================================================================================
 
-📌 A. Basic use
-   - `Matrix4`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. storage → Float64List
+   - 16 matrix values-এর underlying storage।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, angle` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+2. row0 → Vector4
+   - Matrix-এর first row।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+3. row1 → Vector4
+   - Matrix-এর second row।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+4. row2 → Vector4
+   - Matrix-এর third row।
 
-📌 G. Important Related Widgets / APIs:
-   - Matrix4, TextStyle, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+5. row3 → Vector4
+   - Matrix-এর fourth row।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Matrix4-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+6. dimension → int
+   - Matrix dimension; Matrix4-এর জন্য 4।
+
+📌 entry(row, column) দিয়ে নির্দিষ্ট matrix element access করা যায়।
+
+================================================================================
+🇧🇩 4.2 MATRIX4 – COMMON TRANSFORMATION METHODS
+================================================================================
+
+1. setIdentity() → Matrix4
+   - Current matrix identity matrix করে।
+
+2. translate(double x, [double y = 0.0, double z = 0.0]) → Matrix4
+   - Translation apply করে।
+
+3. rotateX(double radians) → Matrix4
+   - X-axis rotation apply করে।
+
+4. rotateY(double radians) → Matrix4
+   - Y-axis rotation apply করে।
+
+5. rotateZ(double radians) → Matrix4
+   - Z-axis rotation apply করে।
+
+6. scale(double x, [double? y, double? z]) → Matrix4
+   - Scale apply করে।
+
+7. setEntry(int row, int column, double value) → void
+   - নির্দিষ্ট matrix element set করে।
+
+8. entry(int row, int column) → double
+   - নির্দিষ্ট matrix element read করে।
+
+9. transpose() → Matrix4
+   - Matrix transpose করে।
+
+10. invert() → double
+    - Matrix inverse করে।
+    - Return value determinant; singular matrix invert করা যায় না।
+
+11. clone() → Matrix4
+    - Matrix copy তৈরি করে।
+
+12. transform3(Vector3 vector) → Vector3
+    - Vector3 transform করে।
+
+13. transform4(Vector4 vector) → Vector4
+    - Vector4 transform করে।
+
+================================================================================
+🇧🇩 4.3 MATRIX4 – COMPOSITION AND ORDER
+================================================================================
+
+📌 A. Rotation then scale
+
+final matrix = Matrix4.identity()
+  ..rotateZ(0.3)
+  ..scale(1.2);
+
+📌 B. Translation and rotation
+
+final matrix = Matrix4.identity()
+  ..translate(30.0, 10.0)
+  ..rotateZ(0.3);
+
+📌 C. Order matters
+   - translate তারপর rotate এবং rotate তারপর translate একই result নাও দিতে পারে।
+   - Matrix operations current matrix-এর সঙ্গে compose হয়।
+   - Widget alignment/origin pivot transform result-এ প্রভাব ফেলে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Transform
+   - Matrix4 paint transform হিসেবে গ্রহণ করে।
+
+2. Vector3
+   - 3D vector।
+
+3. Vector4
+   - 4D homogeneous vector।
+
+4. Quaternion
+   - 3D rotation representation।
+
+5. Float64List
+   - Matrix storage data type।
+
+6. Offset
+   - 2D position/vector।
+
+7. AlignmentGeometry
+   - Transform pivot alignment।
+
+8. RotatedBox
+   - Layout-time quarter-turn rotation।
+
+9. Transform.rotate
+   - Rotation matrix helper constructor।
+
+10. Transform.scale
+    - Scale matrix helper constructor।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Identity matrix
+
+final matrix = Matrix4.identity();
+
+📌 B. Translation matrix
+
+final matrix = Matrix4.translationValues(40, 20, 0);
+
+📌 C. Rotation matrix
+
+final matrix = Matrix4.rotationZ(0.5);
+
+📌 D. Scale matrix
+
+final matrix = Matrix4.diagonal3Values(1.5, 1.5, 1);
+
+📌 E. Perspective
+   - setEntry(3, 2, value) দিয়ে perspective component experiment করো।
+   - খুব বড় value দিলে output unstable হতে পারে।
+
+📌 F. Matrix inverse
+   - invert() call করার আগে determinant zero নয় নিশ্চিত করো।
+   - Original matrix preserve করতে clone() ব্যবহার করো।
+
+📌 G. Transform with matrix
+
+Transform(
+  transform: Matrix4.identity()..rotateZ(0.4),
+  child: const FlutterLogo(size: 100),
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Matrix4
+- Vector3
+- Vector4
+- Quaternion
+- Float64List
+- Transform
+- Transform.rotate
+- Transform.scale
+- Transform.translate
+- Transform.flip
+- AlignmentGeometry
+- Offset
+- RotatedBox
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create an identity matrix.
+2. Create translation, rotation and scale matrices.
+3. Apply Matrix4 to Transform.transform.
+4. Change rotation angle in radians.
+5. Compare rotateZ then scale with scale then rotateZ.
+6. Change Transform alignment.
+7. Read and update a matrix entry.
+8. Clone and invert a matrix.
+9. Transform a Vector3 point.
+10. Build a card with combined translation, rotation and scale.
 
 ================================================================================
 */
