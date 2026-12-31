@@ -5,7 +5,9 @@ class ContextActionApp extends StatelessWidget {
   const ContextActionApp({super.key});
   @override
   Widget build(BuildContext context) => const CupertinoApp(
-    debugShowCheckedModeBanner: false, home: ContextActionPage());
+    debugShowCheckedModeBanner: false,
+    theme: const CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
+    home: ContextActionPage());
 }
 class ContextActionPage extends StatefulWidget {
   const ContextActionPage({super.key});
