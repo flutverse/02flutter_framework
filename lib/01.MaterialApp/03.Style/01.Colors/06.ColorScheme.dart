@@ -279,7 +279,7 @@ ColorScheme.fromSeed({
 📌 E. ColorScheme.fromSwatch({...})
 
 ColorScheme.fromSwatch({
-  MaterialColor primarySwatch = Colors.blue,
+  MaterialColor primarySwatch = Colors.teal,
   Color? accentColor,
   Color? cardColor,
   Color? backgroundColor,
