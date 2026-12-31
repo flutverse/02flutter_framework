@@ -15,21 +15,21 @@ class DefaultTabControllerPracticeApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text('DefaultTabController Practice'),
-          bottom: const TabBar(
-            tabs: [
-              Tab(text: 'One'),
-              Tab(text: 'Two'),
-              Tab(text: 'Three'),
-            ],
+      home: DefaultTabController(
+        length: 3,
+        initialIndex: 0,
+        child: Scaffold(
+          appBar: AppBar(
+            title: const Text('DefaultTabController Practice'),
+            bottom: const TabBar(
+              tabs: [
+                Tab(text: 'One'),
+                Tab(text: 'Two'),
+                Tab(text: 'Three'),
+              ],
+            ),
           ),
-        ),
-        body: const DefaultTabController(
-          length: 3,
-          initialIndex: 0,
-          child: TabContentView(),
+          body: const TabContentView(),
         ),
       ),
     );
