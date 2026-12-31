@@ -128,8 +128,10 @@ Transform({
    - Local coordinate-এ transform origin offset।
 
 3. alignment → AlignmentGeometry?
-   - Default null; effective default center।
+   - Default null।
    - Child bounds-এর relative pivot point।
+   - origin ও alignment দুটোই null হলে transform top-left corner থেকে apply হয়;
+     Transform.rotate/scale convenience constructors alignment default center রাখে।
 
 4. transformHitTests → bool
    - Default true।
