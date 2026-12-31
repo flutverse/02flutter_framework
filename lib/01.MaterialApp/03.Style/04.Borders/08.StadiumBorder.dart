@@ -23,9 +23,9 @@ class StadiumBorderPracticeApp extends StatelessWidget {
             children: [
               DecoratedBox(
                 decoration: ShapeDecoration(
-                  color: Colors.deepPurple.shade100,
+                  color: Colors.teal.shade100,
                   shape: const StadiumBorder(
-                    side: BorderSide(color: Colors.deepPurple, width: 2),
+                    side: BorderSide(color: Colors.teal, width: 2),
                   ),
                 ),
                 child: const Padding(
@@ -233,7 +233,7 @@ FilledButton(
 📌 E. Copy side
 
 final custom = const StadiumBorder().copyWith(
-  side: const BorderSide(color: Colors.deepPurple, width: 2),
+  side: const BorderSide(color: Colors.teal, width: 2),
 );
 
 📌 F. Scale border
