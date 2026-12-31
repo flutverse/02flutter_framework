@@ -56,6 +56,9 @@ class SimpleFlowDelegate extends FlowDelegate {
 
   @override
   bool shouldRelayout(covariant SimpleFlowDelegate oldDelegate) => false;
+
+  @override
+  bool shouldRepaint(covariant SimpleFlowDelegate oldDelegate) => false;
 }
 
 /*
