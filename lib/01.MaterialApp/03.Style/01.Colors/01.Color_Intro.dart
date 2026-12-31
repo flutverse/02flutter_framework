@@ -111,8 +111,8 @@ Color
 Colors
    - Flutter-এর predefined Material color constants।
    - Example:
-       Colors.red
-       Colors.green
+       Colors.teal.shade200
+       Colors.teal.shade800
        Colors.teal
        Colors.transparent
        Colors.black
