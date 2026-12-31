@@ -1,166 +1,317 @@
-// File: 07.LeafROW.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const LeafRenderObjectWidgetPracticeApp());
+
+class LeafRenderObjectWidgetPracticeApp extends StatelessWidget {
+  const LeafRenderObjectWidgetPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('07.LeafROW Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Container(
-          width: 240,
-          height: 140,
-          color: Colors.deepPurple,
-          child: const Center(child: Text("Style")),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('LeafRenderObjectWidget')),
+        body: const Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              CircleRenderWidget(
+                color: Colors.deepPurple,
+                diameter: 120,
+              ),
+              SizedBox(height: 24),
+              CircleRenderWidget(
+                color: Colors.teal,
+                diameter: 72,
+              ),
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
+}
+
+class CircleRenderWidget extends LeafRenderObjectWidget {
+  const CircleRenderWidget({
+    super.key,
+    required this.color,
+    required this.diameter,
+  });
+
+  final Color color;
+  final double diameter;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) {
+    return RenderCircle(
+      color: color,
+      diameter: diameter,
+    );
+  }
+
+  @override
+  void updateRenderObject(
+    BuildContext context,
+    covariant RenderCircle renderObject,
+  ) {
+    renderObject
+      ..color = color
+      ..diameter = diameter;
+  }
+}
+
+class RenderCircle extends RenderBox {
+  RenderCircle({
+    required Color color,
+    required double diameter,
+  })  : _color = color,
+        _diameter = diameter;
+
+  Color _color;
+  double _diameter;
+
+  set color(Color value) {
+    if (_color == value) return;
+    _color = value;
+    markNeedsPaint();
+  }
+
+  set diameter(double value) {
+    if (_diameter == value) return;
+    _diameter = value;
+    markNeedsLayout();
+  }
+
+  @override
+  void performLayout() {
+    size = constraints.constrain(
+      Size.square(_diameter),
+    );
+  }
+
+  @override
+  void paint(PaintingContext context, Offset offset) {
+    final paint = Paint()..color = _color;
+    context.canvas.drawCircle(
+      offset + size.center(Offset.zero),
+      size.shortestSide / 2,
+      paint,
+    );
+  }
+
+  @override
+  bool hitTestSelf(Offset position) {
+    final center = size.center(Offset.zero);
+    final radius = size.shortestSide / 2;
+    return (position - center).distance <= radius;
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Container)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Container ]
-
-📌 Container-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - Flutter visual style ও rendering ধারণা প্রদর্শন করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - উদাহরণে বিষয়টির গুরুত্বপূর্ণ constructor বা rendering option-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-   - visual style, painting, layout এবং accessibility-এর সম্পর্ক ব্যাখ্যা করা হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: LeafROW)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 LeafROW ]
-
-📌 LeafROW-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - LeafROW কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - LeafROW-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. CircleRenderWidget হলো LeafRenderObjectWidget-এর subclass।
+2. LeafRenderObjectWidget child property নেয় না।
+3. createRenderObject() RenderCircle তৈরি করে।
+4. RenderCircle extends RenderBox; এটি নিজের layout ও painting পরিচালনা করে।
+5. performLayout() diameter অনুযায়ী square size নির্ধারণ করে।
+6. paint() box-এর center-এ circle আঁকে।
+7. hitTestSelf() circular boundary-এর মধ্যে pointer hit গ্রহণ করে।
+8. Color বদলালে markNeedsPaint(), diameter বদলালে markNeedsLayout() call হয়।
 
 ================================================================================
-🇧🇩 3. LEAFROW – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – LEAFRENDEROBJECTWIDGET
 ================================================================================
 
-LeafROW:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. width: এই ফাইলে ব্যবহৃত named argument
-  // 6. height: এই ফাইলে ব্যবহৃত named argument
-  // 7. color: এই ফাইলে ব্যবহৃত named argument
-  // 8. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 LeafRenderObjectWidget কী?
+   - RenderObjectWidget-এর child-less subclass।
+   - এমন RenderObject তৈরি করে, যার Widget tree-তে child widget নেই।
+   - RenderObject নিজের layout, paint ও hit-test behavior পরিচালনা করে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Typical structure:
+   LeafRenderObjectWidget
+       └── LeafRenderObjectElement
+              └── RenderObject (নিজস্ব child নেই)
+
+📌 SingleChildRenderObjectWidget-এর সঙ্গে পার্থক্য:
+   - LeafRenderObjectWidget: child property নেই।
+   - SingleChildRenderObjectWidget: optional একটি child property আছে।
+   - MultiChildRenderObjectWidget: children list আছে।
+
+📌 Common examples:
+   - Custom leaf RenderObject widgets।
+   - RawImage/RichText-এর মতো framework leaf render widgets (implementation ও SDK version
+     অনুযায়ী superclass যাচাই করো)।
+
+📌 শেখার লক্ষ্য:
+   - Leaf widget-এর child-less nature বোঝা।
+   - createRenderObject/updateRenderObject implement করা।
+   - নিজের RenderBox layout/paint/hit test implement করা।
+   - Leaf/SingleChild/MultiChild hierarchy তুলনা করা।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 4. MAIN API REFERENCE – LEAFRENDEROBJECTWIDGET
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 Abstract constructor:
+
+const LeafRenderObjectWidget({
+  Key? key,
+})
+
+1. key → Key?
+   - Widget identity নির্ধারণ করে।
+
+📌 Inherited abstract methods from RenderObjectWidget:
+
+1. createElement() → LeafRenderObjectElement
+   - Leaf RenderObjectWidget-এর Element তৈরি করে।
+
+2. createRenderObject(BuildContext context) → RenderObject
+   - Child-less RenderObject তৈরি করে।
+
+3. updateRenderObject(
+     BuildContext context,
+     covariant RenderObject renderObject,
+   ) → void
+   - Existing RenderObject-এর configuration update করে।
+
+4. didUnmountRenderObject(covariant RenderObject renderObject) → void
+   - Element unmount হলে optional cleanup hook।
+
+📌 LeafRenderObjectWidget-এ child/children parameter নেই।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 LEAFRENDEROBJECTELEMENT – ROLE
 ================================================================================
 
-📌 A. Basic use
-   - `LeafROW`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. LeafRenderObjectElement
+   - LeafRenderObjectWidget-এর Element implementation।
+   - RenderObject create/attach/update lifecycle manage করে।
+   - Child Element manage করে না।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, width` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+2. createRenderObject()
+   - Widget-এর RenderObject তৈরি করে।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+3. updateRenderObject()
+   - Widget configuration বদলালে existing RenderObject update করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+================================================================================
+🇧🇩 4.2 IMPLEMENTATION GUIDELINES
+================================================================================
 
-📌 G. Important Related Widgets / APIs:
-   - LeafROW, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+1. Child-less design
+   - Widget constructor-এ child/children field রাখবে না।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে LeafROW-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+2. RenderObject type
+   - Box layout দরকার হলে RenderBox subclass।
+   - Sliver layout দরকার হলে RenderSliver subclass।
+
+3. Layout invalidation
+   - Size/constraints-affecting property বদলালে markNeedsLayout()।
+
+4. Paint invalidation
+   - শুধু color/visual property বদলালে markNeedsPaint()।
+
+5. Hit testing
+   - Interactive surface হলে hitTestSelf() বা hitTestChildren() সঠিকভাবে implement করো।
+
+6. Semantics
+   - Accessibility information দরকার হলে RenderObject semantics API implement/configure করো।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. RenderObjectWidget
+   - RenderObject তৈরি/আপডেট করার abstract base class।
+
+2. LeafRenderObjectElement
+   - LeafRenderObjectWidget-এর Element।
+
+3. RenderObject
+   - Rendering tree node-এর base class।
+
+4. RenderBox
+   - Box layout protocol।
+
+5. RenderSliver
+   - Sliver layout protocol।
+
+6. SingleChildRenderObjectWidget
+   - Single child render widget।
+
+7. MultiChildRenderObjectWidget
+   - Multiple children render widget।
+
+8. BoxConstraints
+   - RenderBox layout constraints।
+
+9. PaintingContext
+   - RenderObject painting operations coordinate করে।
+
+10. Canvas
+    - Drawing surface।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Draw another shape
+   - RenderCircle-এর paint() method-এ drawRect(), drawRRect() বা drawPath() ব্যবহার করো।
+
+📌 B. Change geometry
+   - diameter setter-এর মাধ্যমে markNeedsLayout() behavior observe করো।
+
+📌 C. Change visual style
+   - color setter-এর মাধ্যমে markNeedsPaint() behavior observe করো।
+
+📌 D. Hit testing
+   - Circle-এর বাইরে ও ভিতরে pointer tap করে hitTestSelf() result compare করো।
+
+📌 E. Semantics
+   - Custom leaf control-এ semantic label ও role সরবরাহ করার উপযুক্ত RenderObject API শেখো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- LeafRenderObjectWidget
+- LeafRenderObjectElement
+- RenderObjectWidget
+- RenderObject
+- RenderBox
+- RenderSliver
+- BoxConstraints
+- PaintingContext
+- Canvas
+- SingleChildRenderObjectWidget
+- MultiChildRenderObjectWidget
+- RenderProxyBox
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the custom circle example.
+2. Change the color and diameter.
+3. Replace circle painting with rectangle painting.
+4. Implement a rounded rectangle leaf render widget.
+5. Implement hitTestSelf() for a different shape.
+6. Add a paint-only property.
+7. Add a layout-affecting property.
+8. Compare LeafRenderObjectWidget with SingleChildRenderObjectWidget.
+9. Compare LeafRenderObjectWidget with MultiChildRenderObjectWidget.
+10. Explain why a leaf RenderObject has no child RenderObject.
 
 ================================================================================
 */
