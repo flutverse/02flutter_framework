@@ -34,7 +34,7 @@ class _SearchDelegatePracticePageState extends State<SearchDelegatePracticePage>
   String? _selectedLesson;
 
   Future<void> _openSearch() async {
-    final result = await showSearch<String>(
+    final result = await showSearch<String?>(
       context: context,
       delegate: LessonSearchDelegate(_lessons),
     );
@@ -68,7 +68,7 @@ class _SearchDelegatePracticePageState extends State<SearchDelegatePracticePage>
   }
 }
 
-class LessonSearchDelegate extends SearchDelegate<String> {
+class LessonSearchDelegate extends SearchDelegate<String?> {
   LessonSearchDelegate(this.lessons)
       : super(
           searchFieldLabel: 'Search lessons',
@@ -107,7 +107,7 @@ class LessonSearchDelegate extends SearchDelegate<String> {
   Widget? buildLeading(BuildContext context) {
     return IconButton(
       tooltip: 'Back',
-      onPressed: () => close(context, ''),
+      onPressed: () => close(context, null),
       icon: const BackButtonIcon(),
     );
   }
