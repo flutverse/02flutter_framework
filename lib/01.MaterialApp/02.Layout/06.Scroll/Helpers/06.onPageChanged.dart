@@ -31,7 +31,7 @@ class OnPageChangedPage extends StatefulWidget {
 class _OnPageChangedPageState extends State<OnPageChangedPage> {
   int _currentPage = 0;
 
-  static const List<Color> _colors = [
+  static final List<Color> _colors = [
     Colors.teal.shade200,
     Colors.teal,
     Colors.teal.shade800,
