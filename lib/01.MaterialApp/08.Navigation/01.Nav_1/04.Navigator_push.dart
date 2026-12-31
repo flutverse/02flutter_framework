@@ -1,168 +1,164 @@
-// File: 04.Navigator_push.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const NavigatorPushLessonApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class NavigatorPushLessonApp extends StatelessWidget {
+  const NavigatorPushLessonApp({super.key});
+
   @override
   Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    theme: ThemeData(colorSchemeSeed: Colors.teal),
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('04.Navigator push Practice'),
-        backgroundColor: Colors.teal,
-        foregroundColor: Colors.white,
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(colorSchemeSeed: Colors.teal),
+        home: const NavigatorPushHomePage(),
+      );
+}
+
+class NavigatorPushHomePage extends StatefulWidget {
+  const NavigatorPushHomePage({super.key});
+
+  @override
+  State<NavigatorPushHomePage> createState() => _NavigatorPushHomePageState();
+}
+
+class _NavigatorPushHomePageState extends State<NavigatorPushHomePage> {
+  String _message = 'No result received';
+
+  Future<void> _pushDetails() async {
+    final result = await Navigator.push<String>(
+      context,
+      MaterialPageRoute<String>(
+        builder: (_) => const NavigatorPushDetailsPage(),
       ),
-      body: Builder(
-        builder: (context) => Center(
-          child: ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) =>
-                    const Scaffold(body: Center(child: Text('Pushed route'))),
+    );
+
+    if (!mounted || result == null) return;
+    setState(() => _message = result);
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: const Text('Navigator.push')),
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(_message),
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: _pushDetails,
+                child: const Text('Push details route'),
               ),
-            ),
-            child: const Text('Push route'),
+            ],
           ),
         ),
-      ),
-    ),
-  );
+      );
+}
+
+class NavigatorPushDetailsPage extends StatelessWidget {
+  const NavigatorPushDetailsPage({super.key});
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: const Text('Pushed Route')),
+        body: Center(
+          child: FilledButton.tonal(
+            onPressed: () => Navigator.pop(context, 'Returned from details'),
+            child: const Text('Pop with result'),
+          ),
+        ),
+      );
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: MaterialPageRoute)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 MaterialPageRoute ]
-
-📌 MaterialPageRoute-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - MaterialPageRoute push করা।
-2. প্যারামিটার ম্যাপিং:
-   - route, navigator, dialog, overlay, settings এবং callback parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Navigator push)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Navigator push ]
-
-📌 Navigator push-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Navigator push কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onPressed`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `builder`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Navigator push-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+Navigator.push<String>() একটি MaterialPageRoute<String> stack-এ যোগ করে।
+Details page Navigator.pop(context, result) দিয়ে String ফেরত পাঠায়; push-এর
+Future সেই result receive করে।
 
 ================================================================================
-🇧🇩 3. NAVIGATOR PUSH – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-
-Navigator push:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. onPressed: এই ফাইলে ব্যবহৃত named argument
-  // 6. builder: এই ফাইলে ব্যবহৃত named argument
-  // 7. Widget: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+1. Navigator.push<T>(context, route) nearest Navigator-এ route push করে।
+2. MaterialPageRoute<String> route result-এর generic type নির্ধারণ করে।
+3. push() Future<String?> ফেরত দেয়; route pop না হওয়া পর্যন্ত Future complete হয় না।
+4. Navigator.pop(context, 'Returned from details') route close করে result দেয়।
+5. result null হতে পারে, যেমন কোনো result ছাড়া route pop হলে।
+6. mounted check asynchronous Future completion-এর পরে State নিরাপদ রাখে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – MATERIALPAGEROUTE
+🇧🇩 3. LEARNING TOPIC – NAVIGATOR.PUSH
 ================================================================================
-
-MaterialPageRoute:
-  // এই ফাইলে শনাক্ত companion/configuration type: MaterialPageRoute
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+Navigator.push হলো imperative navigation-এর প্রধান API। এটি current Navigator-এর
+route stack-এর top-এ নতুন Route যোগ করে এবং নতুন route-এর result-এর জন্য Future
+ফেরত দেয়। Route<T> ও pop-এর result type T একই রাখা উচিত।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE
 ================================================================================
+Navigator.push<T extends Object?>(
+  BuildContext context,
+  Route<T> route,
+) → Future<T?>
 
-📌 A. Basic use
-   - `Navigator push`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+- context: BuildContext; কোন nearest Navigator ব্যবহার হবে তা নির্ধারণ করে।
+- route: Route<T>; push করা route object।
+- return: Future<T?>; pushed route pop হলে result দেয়।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, onPressed` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+NavigatorState.push<T extends Object?>(Route<T> route) → Future<T?>
+- নির্দিষ্ট NavigatorState-এর stack-এ route push করে।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+MaterialPageRoute<T>({
+  RouteSettings? settings,
+  required WidgetBuilder builder,
+  bool maintainState = true,
+  bool fullscreenDialog = false,
+  bool allowSnapshotting = true,
+  bool barrierDismissible = false,
+})
+- builder: destination page তৈরি করে।
+- settings: route metadata।
+- maintainState: inactive route state ধরে রাখে।
+- fullscreenDialog: fullscreen-dialog style route configure করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+- Navigator.pop<T>(context, [result]): current route pop করে।
+- Navigator.of(context): nearest NavigatorState দেয়।
+- NavigatorState.push<T>(route): instance-level push।
+- Route<T>: route base class।
+- MaterialPageRoute<T>: Material page transition route।
+- RouteSettings: route name ও arguments।
+- Future<T?>: asynchronous route result।
 
-📌 G. Important Related Widgets / APIs:
-   - Navigator push, MaterialPageRoute, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+- Details page থেকে bool, int বা custom model result ফেরত পাঠান।
+- pushNamed-এর সঙ্গে push-এর পার্থক্য পরীক্ষা করুন।
+- pushReplacement দিয়ে current route replace করুন।
+- route cancel/pop হলে null result handle করুন।
+- Root ও nested Navigator-এ কোন context ব্যবহার হচ্ছে তা পরীক্ষা করুন।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Navigator push-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+- Navigator
+- NavigatorState
+- Route<T>
+- MaterialPageRoute<T>
+- RouteSettings
+- BuildContext
+- Future<T?>
 
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+1. Details route-এ একটি form খুলুন।
+2. Submit করলে form value pop result হিসেবে ফেরত দিন।
+3. Home page-এ Future result await করে দেখান।
+4. Null result এবং successful result আলাদাভাবে handle করুন।
 ================================================================================
 */
