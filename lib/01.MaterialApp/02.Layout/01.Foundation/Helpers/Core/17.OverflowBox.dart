@@ -1,171 +1,268 @@
-// File: 18.OverflowBox.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const OverflowBoxPracticeApp());
+
+class OverflowBoxPracticeApp extends StatelessWidget {
+  const OverflowBoxPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('18.OverflowBox Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: OverflowBox(
-          maxWidth: 260,
-          maxHeight: 160,
-          alignment: Alignment.center,
-          child: Container(width: 240, height: 140, color: Colors.deepPurple),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('OverflowBox Practice')),
+        body: Center(
+          child: Container(
+            width: 160,
+            height: 100,
+            color: Colors.teal.shade100,
+            child: OverflowBox(
+              minWidth: 240,
+              maxWidth: 240,
+              minHeight: 140,
+              maxHeight: 140,
+              alignment: Alignment.center,
+              child: Container(
+                width: 240,
+                height: 140,
+                color: Colors.deepPurple,
+                alignment: Alignment.center,
+                child: const Text(
+                  'Larger child',
+                  style: TextStyle(color: Colors.white),
+                ),
+              ),
+            ),
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: OverflowBox)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 OverflowBox ]
-
-📌 OverflowBox-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - parent constraint অতিক্রম করে child layout করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর layout, sizing, direction, child এবং callback parameter-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: OverflowBox)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 OverflowBox ]
-
-📌 OverflowBox-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - OverflowBox কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `maxWidth`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `maxHeight`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `alignment`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - OverflowBox-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. Outer Container-এর size 160 × 100 logical pixels।
+2. Outer Container-এর child হিসেবে OverflowBox ব্যবহার করা হয়েছে।
+3. OverflowBox নিজে parent-এর 160 × 100 size বজায় রাখে।
+4. minWidth/maxWidth: 240 এবং minHeight/maxHeight: 140 child-এর জন্য tight
+   240 × 140 constraints তৈরি করে।
+5. Inner Container outer parent-এর চেয়ে বড় হয় এবং চারপাশে overflow করে।
+6. alignment: Alignment.center child-কে OverflowBox-এর center-এ রাখে।
 
 ================================================================================
-🇧🇩 3. OVERFLOWBOX – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – OVERFLOWBOX
 ================================================================================
 
-OverflowBox:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. maxWidth: এই ফাইলে ব্যবহৃত named argument
-  // 6. maxHeight: এই ফাইলে ব্যবহৃত named argument
-  // 7. alignment: এই ফাইলে ব্যবহৃত named argument
-  // 8. width: এই ফাইলে ব্যবহৃত named argument
-  // 9. height: এই ফাইলে ব্যবহৃত named argument
-  // 10. color: এই ফাইলে ব্যবহৃত named argument
-  // 11. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 OverflowBox-এর কাজ:
+   - Parent-এর layout size বজায় রেখে child-কে parent constraints-এর বাইরে
+     layout করার সুযোগ দেয়।
+   - Child-এর জন্য min/max width ও height constraints আলাদাভাবে নির্ধারণ করা যায়।
+   - Child বড় হলে parent-এর bounds-এর বাইরে paint হতে পারে।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. OverflowBox একটি SingleChildRenderObjectWidget।
+   2. alignment-এর default Alignment.center।
+   3. minWidth, maxWidth, minHeight ও maxHeight nullable double।
+   4. Child-এর constraints parent-এর constraints থেকে আলাদা হতে পারে।
+   5. OverflowBox নিজে child overflow clip করে না।
+   6. Clip দরকার হলে ClipRect বা অন্য clipping widget ব্যবহার করতে হয়।
+   7. minWidth <= maxWidth এবং minHeight <= maxHeight হতে হবে।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
-================================================================================
+📌 OverflowBox ও UnconstrainedBox:
+   - OverflowBox parent-এর size বজায় রেখে child-কে ভিন্ন constraints দিতে পারে।
+   - UnconstrainedBox নির্দিষ্ট axis-এ parent constraints loosen করে এবং child
+     natural size-এ layout হতে পারে।
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - Parent size ও child size আলাদা করা।
+   - Child-এর min/max constraints নির্ধারণ করা।
+   - Overflow ও clipping-এর পার্থক্য বোঝা।
+   - OverflowBox ও SizedOverflowBox-এর পার্থক্য বোঝা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – OVERFLOWBOX
 ================================================================================
 
-📌 A. Basic use
-   - `OverflowBox`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+OverflowBox({
+  Key? key,
+  AlignmentGeometry alignment = Alignment.center,
+  double? minWidth,
+  double? maxWidth,
+  double? minHeight,
+  double? maxHeight,
+  Widget? child,
+})
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, maxWidth` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+📌 Constructor Parameters:
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. key
+   - Type: Key?
+   - Default: null
+   - Widget identity নির্ধারণে ব্যবহৃত হয়।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. alignment
+   - Type: AlignmentGeometry
+   - Default: Alignment.center
+   - Parent-এর bounds-এর তুলনায় child-এর position নির্ধারণ করে।
 
-📌 G. Important Related Widgets / APIs:
-   - OverflowBox, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. minWidth
+   - Type: double?
+   - Default: null
+   - Child-এর minimum width constraint।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে OverflowBox-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+4. maxWidth
+   - Type: double?
+   - Default: null
+   - Child-এর maximum width constraint।
+
+5. minHeight
+   - Type: double?
+   - Default: null
+   - Child-এর minimum height constraint।
+
+6. maxHeight
+   - Type: double?
+   - Default: null
+   - Child-এর maximum height constraint।
+
+7. child
+   - Type: Widget?
+   - Default: null
+   - যে widget-কে overflow constraints দেওয়া হবে।
+
+================================================================================
+🇧🇩 4.1 OVERFLOWBOXFIT – RELATED FIT API
+================================================================================
+
+OverflowBoxFit.max
+   - Parent-এর constraints যতটা অনুমতি দেয়, child-কে সেই maximum size দেয়।
+
+OverflowBoxFit.deferToChild
+   - Child-এর নিজের size-এর উপর নির্ভর করে constraints নির্ধারণ করে।
+
+📌 OverflowBox.fit constructor ব্যবহার করলে OverflowBoxFit দিয়ে fitting behavior
+   নির্ধারণ করা যায়।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. SizedOverflowBox
+   - নির্দিষ্ট size বজায় রাখে, কিন্তু child-কে ওই size-এর বাইরে layout করতে দেয়।
+
+2. UnconstrainedBox
+   - Parent constraints child-এর কাছে loosen বা remove করে।
+
+3. ConstrainedBox
+   - Child-এর উপর additional BoxConstraints প্রয়োগ করে।
+
+4. ClipRect
+   - Child-এর paint নির্দিষ্ট rectangular area-তে clip করে।
+
+5. ClipRRect
+   - Child-কে rounded rectangle shape-এ clip করে।
+
+6. BoxConstraints
+   - Minimum ও maximum width/height constraints ধারণ করে।
+
+7. AlignmentGeometry
+   - Alignment ও AlignmentDirectional-এর common base type।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Allow a wider child
+
+SizedBox(
+  width: 160,
+  height: 100,
+  child: OverflowBox(
+    minWidth: 240,
+    maxWidth: 240,
+    child: Container(
+      height: 80,
+      color: Colors.teal,
+    ),
+  ),
+);
+
+📌 B. Allow a taller child
+
+SizedBox(
+  width: 160,
+  height: 100,
+  child: OverflowBox(
+    minHeight: 160,
+    maxHeight: 160,
+    child: Container(
+      width: 120,
+      color: Colors.teal,
+    ),
+  ),
+);
+
+📌 C. Clip overflow
+
+ClipRect(
+  child: SizedBox(
+    width: 160,
+    height: 100,
+    child: OverflowBox(
+      minWidth: 240,
+      maxWidth: 240,
+      child: Container(
+        height: 80,
+        color: Colors.teal,
+      ),
+    ),
+  ),
+);
+
+📌 D. Directional alignment
+
+OverflowBox(
+  alignment: AlignmentDirectional.centerEnd,
+  child: const Icon(Icons.star, size: 100),
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- OverflowBox
+- OverflowBoxFit
+- SizedOverflowBox
+- UnconstrainedBox
+- ConstrainedBox
+- BoxConstraints
+- ClipRect
+- ClipRRect
+- Alignment
+- AlignmentDirectional
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Place a 240 × 140 child inside a 160 × 100 parent.
+2. Change minWidth and maxWidth independently.
+3. Change minHeight and maxHeight independently.
+4. Test Alignment.topLeft and Alignment.bottomRight.
+5. Compare OverflowBox with UnconstrainedBox.
+6. Compare OverflowBox with SizedOverflowBox.
+7. Use ClipRect to hide overflow.
+8. Observe parent size and child size separately.
 
 ================================================================================
 */
