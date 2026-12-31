@@ -219,7 +219,7 @@ restoreRouteInformation উল্টোভাবে configuration থেকে U
 ================================================================================
 RouteInformationParser<T>:
 - parseRouteInformation(RouteInformation routeInformation) → Future<T>
-- restoreRouteInformation(T configuration) → RouteInformation?
+- restoreRouteInformation(T configuration) → RouteInformation??
 
 RouteInformation:
 - uri → Uri
