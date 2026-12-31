@@ -1,4 +1,4 @@
-import 'dart:ui' show BlendMode, ColorFilter, ImageFilter;
+import 'dart:ui' show BlendMode, ColorFilter;
 
 import 'package:flutter/material.dart';
 
@@ -49,7 +49,7 @@ class _ColorFilteredPageState extends State<ColorFilteredPage> {
                 height: 140,
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Colors.deepPurple, Colors.orange, Colors.teal],
+                    colors: [Colors.teal, Colors.teal, Colors.teal],
                   ),
                   borderRadius: BorderRadius.circular(16),
                 ),
