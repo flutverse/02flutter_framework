@@ -1,39 +1,53 @@
 // File: 02.IconSizes_Colors.dart
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' show Icon;
 
-void main() => runApp(const RootApp());
+void main() => runApp(const IconStyleApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class IconStyleApp extends StatelessWidget {
+  const IconStyleApp({super.key});
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
+  Widget build(BuildContext context) => const CupertinoApp(
     debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('Icon Sizes and Colors Practice'),
-        backgroundColor: Colors.indigo,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Icon(
-          // 🏷️ icon: প্রদর্শিত Cupertino icon
-          // 🔹 Default: required
-          // 📋 All Options: [IconData]
-          CupertinoIcons.bell_fill,
-          // 🏷️ size: icon-এর logical pixel মাপ
-          // 🔹 Default: 24.0
-          // 📋 All Options: [double বা null]
-          size: 96,
-          // 🏷️ color: icon-এর foreground রং
-          // 🔹 Default: theme-এর icon color
-          // 📋 All Options: [Color বা null]
-          color: CupertinoColors.activeBlue,
-          // 🏷️ semanticLabel: icon-এর accessibility বর্ণনা
-          // 🔹 Default: null
-          // 📋 All Options: [String বা null]
-          semanticLabel: 'Notifications',
+    home: IconStylePage(),
+  );
+}
+
+class IconStylePage extends StatelessWidget {
+  const IconStylePage({super.key});
+
+  @override
+  Widget build(BuildContext context) => CupertinoPageScaffold(
+    navigationBar: const CupertinoNavigationBar(
+      middle: Text('Icon Size and Color'),
+    ),
+    child: const SafeArea(
+      child: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              CupertinoIcons.bell_fill,
+              size: 24,
+              color: CupertinoColors.systemTeal,
+              semanticLabel: 'Notifications',
+            ),
+            SizedBox(height: 20),
+            Icon(
+              CupertinoIcons.bell_fill,
+              size: 48,
+              color: CupertinoColors.systemTeal,
+              semanticLabel: 'Notifications',
+            ),
+            SizedBox(height: 20),
+            Icon(
+              CupertinoIcons.bell_fill,
+              size: 72,
+              color: CupertinoColors.systemTeal,
+              semanticLabel: 'Notifications',
+            ),
+          ],
         ),
       ),
     ),
@@ -42,145 +56,149 @@ class RootApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 আর্কিটেকচারাল সামারি (Learning Widget: Icon size/color)
-================================================================================
-📌 উইজেট ট্রি:
-   MaterialApp ➔ Scaffold ➔ AppBar ➔ Center ➔ Icon
-
-📌 মূল উদ্দেশ্য:
-   একই Cupertino glyph-এ size বাড়িয়ে এবং CupertinoColors.activeBlue প্রয়োগ করে
-   icon-এর visual emphasis দেখানো।
-
-📌 প্যারামিটার ম্যাপিং:
-   size logical pixel dimension এবং color foreground paint নিয়ন্ত্রণ করে; label
-   accessibility অর্থ বজায় রাখে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: IconSizes Colors)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   CupertinoApp ➔ CupertinoPageScaffold ➔ ... ➔ [ 🎯 IconSizes Colors ]
-
-📌 IconSizes Colors-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - IconSizes Colors কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `icon`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Default`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Options`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `size`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `semanticLabel`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - এটি state, controller বা layout configuration-এর সঙ্গে সম্পর্কিত হতে পারে।
-   - Controller ব্যবহার করলে lifecycle শেষে `dispose()` করতে হবে; callback-এ state পরিবর্তন হলে parent rebuild হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - IconSizes Colors-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+একই Cupertino icon তিনটি আলাদা size-এ দেখানো হয়েছে। এতে Icon-এর size property
+কীভাবে glyph-এর মাপ পরিবর্তন করে তা বোঝা যায়। color property glyph-এর রং
+নির্ধারণ করে এবং semanticLabel accessibility description দেয়।
 
 ================================================================================
-🇧🇩 3. ICONSIZES COLORS – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-IconSizes Colors:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. icon: এই ফাইলে ব্যবহৃত named argument
-  // 6. Default: এই ফাইলে ব্যবহৃত named argument
-  // 7. Options: এই ফাইলে ব্যবহৃত named argument
-  // 8. size: এই ফাইলে ব্যবহৃত named argument
-  // 9. color: এই ফাইলে ব্যবহৃত named argument
-  // 10. semanticLabel: এই ফাইলে ব্যবহৃত named argument
-  // 11. Widget: এই ফাইলে ব্যবহৃত named argument
+1. CupertinoIcons.bell_fill:
+   - notification bell-এর IconData constant।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+2. Icon.size:
+   - logical pixel-এ icon-এর মাপ নির্ধারণ করে।
+   - size না দিলে IconTheme বা default icon size ব্যবহৃত হয়।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – ICONDATA
-================================================================================
+3. Icon.color:
+   - icon-এর foreground color নির্ধারণ করে।
+   - color না দিলে ambient IconTheme-এর color ব্যবহৃত হতে পারে।
 
-IconData:
-  // এই ফাইলে শনাক্ত companion/configuration type: IconData
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+4. Icon.semanticLabel:
+   - screen reader-এ icon-এর অর্থপূর্ণ পরিচয় দেয়।
+   - decorative icon হলে label না দিয়ে প্রয়োজনমতো semantics exclude করুন।
+
+5. SizedBox:
+   - icon-গুলোর মধ্যে নির্দিষ্ট vertical spacing তৈরি করে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 3. LEARNING TOPIC – ICON SIZE AND COLOR
 ================================================================================
 
-📌 A. Basic use
-   - `IconSizes Colors`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Icon size:
+Icon-এর size logical pixel-এ নির্ধারিত হয়। এটি icon-এর visual dimension
+নিয়ন্ত্রণ করে; surrounding layout-এর constraints অনুযায়ী render হতে হয়।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, icon` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+📌 Icon color:
+Icon.color সরাসরি glyph-এর রং নির্ধারণ করে। এটি null হলে IconTheme-এর
+inherited color অথবা framework default ব্যবহৃত হতে পারে।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+📌 Theme বনাম local property:
+- IconThemeData.size এবং IconThemeData.color একাধিক descendant icon-এর
+  default appearance নির্ধারণ করতে পারে।
+- Icon-এর নিজস্ব size বা color দিলে সেটি inherited default-কে override করে।
+- Disabled state-এর জন্য প্রয়োজনমতো opacity বা উপযুক্ত disabled color ব্যবহার
+  করুন; শুধু color বদলালেই interaction disabled হয় না।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+📌 Accessibility:
+অর্থপূর্ণ icon-এর জন্য semanticLabel দিন। Icon যদি পাশের Text-এর একই অর্থ
+পুনরাবৃত্তি করে, তাহলে duplicate screen-reader announcement এড়ানোর জন্য
+semantics design বিবেচনা করুন।
 
-📌 G. Important Related Widgets / APIs:
-   - IconSizes Colors, IconData, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+================================================================================
+🇧🇩 4. MAIN API REFERENCE – ICON
+================================================================================
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে IconSizes Colors-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+Icon({
+  required IconData icon,
+  double? size,
+  Color? color,
+  String? semanticLabel,
+  TextDirection? textDirection,
+  bool? applyTextScaling,
+  BlendMode? blendMode,
+  bool? fill,
+  List<Shadow>? shadows,
+})
+
+এই lesson-এর প্রধান properties:
+- icon: যে IconData render হবে।
+- size: icon-এর logical pixel size।
+- color: icon-এর foreground color।
+- semanticLabel: accessibility description।
+- textDirection: direction-sensitive icon rendering-এর text direction।
+- applyTextScaling: text scaling-এর সঙ্গে icon size scale হবে কি না।
+- blendMode: icon color-এর blending behavior।
+- fill: সমর্থিত variable icon-এর fill setting।
+- shadows: icon-এর shadow list।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. IconThemeData
+   - size: descendant Icon-এর default size।
+   - color: descendant Icon-এর default color।
+   - opacity: descendant Icon-এর default opacity।
+
+2. IconTheme
+   - data: IconThemeData সরবরাহ করে।
+   - of(context): বর্তমান IconThemeData পাওয়া যায়।
+
+3. CupertinoColors
+   - systemTeal: system teal dynamic color।
+   - systemBlue, systemRed, systemGreen ইত্যাদি platform color-ও রয়েছে।
+
+4. CupertinoIcons
+   - predefined Cupertino IconData constants-এর collection।
+
+5. Color
+   - icon-এর foreground color নির্ধারণে ব্যবহৃত হয়।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+A. একই icon-এর size 16, 24, 32, 48 ও 64 দিয়ে তুলনা করুন।
+
+B. color পরিবর্তন করে light ও dark appearance-এ contrast যাচাই করুন।
+
+C. IconTheme দিয়ে parent scope-এর সব icon-এর default size ও color নির্ধারণ করুন।
+
+D. Icon-এর local size ও color দিয়ে inherited IconTheme override করে দেখুন।
+
+E. semanticLabel যোগ করে screen reader-এ icon কীভাবে ঘোষিত হয় তা পরীক্ষা করুন।
+
+F. ছোট screen-এ বড় icon বসিয়ে overflow ও spacing পরীক্ষা করুন।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Icon: IconData render করে।
+- IconData: icon glyph metadata।
+- IconTheme: icon theme সরবরাহ করে।
+- IconThemeData: default size, color ও opacity।
+- CupertinoIcons: Cupertino icon constants।
+- CupertinoColors: Cupertino semantic/dynamic colors।
+- SizedBox: নির্দিষ্ট dimension বা spacing দেয়।
+- Semantics: accessibility information নিয়ন্ত্রণ করে।
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. একটি bell icon 24, 48 ও 72 logical pixel-এ দেখান।
+2. একই size রেখে তিনটি আলাদা color ব্যবহার করুন।
+3. IconTheme দিয়ে parent-এর icon color ও size নির্ধারণ করুন।
+4. একটি icon-এ local color দিয়ে inherited color override করুন।
+5. অর্থপূর্ণ semanticLabel যোগ করুন।
+6. Light ও dark appearance-এ contrast পরীক্ষা করুন।
+7. Responsive layout-এ icon size পরিবর্তনের একটি উদাহরণ তৈরি করুন।
 
 ================================================================================
 */
