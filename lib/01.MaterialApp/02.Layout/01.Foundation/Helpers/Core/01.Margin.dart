@@ -1,162 +1,243 @@
-// File: 01.Margin.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const MarginPracticeApp());
+
+class MarginPracticeApp extends StatelessWidget {
+  const MarginPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('01.Margin Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Container(
-          margin: const EdgeInsets.all(24),
-          color: Colors.deepPurple.shade100,
-          child: const Text("Margin"),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Container Margin Practice')),
+        body: Center(
+          child: Container(
+            margin: const EdgeInsets.all(24),
+            color: Colors.deepPurple.shade100,
+            child: const Text('Margin'),
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Container)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Container ]
-
-📌 Container-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - widget-এর বাইরের spacing বোঝানো।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর layout, sizing, direction, child এবং callback parameter-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Margin)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Margin ]
-
-📌 Margin-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Margin কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `margin`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Margin-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. MaterialApp অ্যাপের root widget।
+2. Scaffold একটি Material page structure তৈরি করে।
+3. Center Container-কে available space-এর কেন্দ্রে রাখে।
+4. Container-এর margin property-তে EdgeInsets.all(24) দেওয়া হয়েছে।
+5. Margin Container-এর decorated area-এর বাইরে 24 logical pixels space রাখে।
+6. color Container-এর decoration/background color নির্ধারণ করে।
+7. Text হলো Container-এর child; এটি margin-এর বাইরে নয়, Container-এর ভেতরে থাকে।
 
 ================================================================================
-🇧🇩 3. MARGIN – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – MARGIN
 ================================================================================
 
-Margin:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. margin: এই ফাইলে ব্যবহৃত named argument
-  // 6. color: এই ফাইলে ব্যবহৃত named argument
-  // 7. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 Margin কী?
+   - Margin হলো কোনো widget-এর বাইরের ফাঁকা জায়গা।
+   - Flutter-এ Margin নামে আলাদা কোনো Widget বা class নেই।
+   - Container-এর margin property অথবা অন্য layout widget-এর মাধ্যমে বাইরের
+     spacing তৈরি করা হয়।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Margin ও Padding-এর পার্থক্য:
+   - Margin: decorated box-এর বাইরে space তৈরি করে।
+   - Padding: child এবং তার surrounding content/decoration-এর মধ্যে space তৈরি করে।
+   - Container-এ margin ও padding একসঙ্গে ব্যবহার করা যায়।
+
+📌 গুরুত্বপূর্ণ বিষয়:
+   1. Container.margin-এর type হলো EdgeInsetsGeometry?।
+   2. margin-এর default value null।
+   3. EdgeInsets.all(16) চারদিকে সমান margin দেয়।
+   4. EdgeInsets.symmetric(horizontal: 16, vertical: 8) horizontal ও vertical
+      spacing আলাদাভাবে নির্ধারণ করে।
+   5. EdgeInsets.only(...) দিয়ে নির্দিষ্ট side-এ spacing দেওয়া যায়।
+   6. EdgeInsetsDirectional text direction অনুযায়ী start/end spacing নির্ধারণ করে।
+   7. Margin নিজে child, state বা interaction পরিচালনা করে না।
+
+📌 শেখার লক্ষ্য:
+   - Container.margin-এর কাজ বোঝা।
+   - EdgeInsets-এর বিভিন্ন constructor ব্যবহার করা।
+   - Margin ও Padding-এর পার্থক্য চিহ্নিত করা।
+   - Layout constraints-এর সঙ্গে margin-এর সম্পর্ক পর্যবেক্ষণ করা।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 4. MAIN API REFERENCE – CONTAINER.MARGIN
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+Container({
+  EdgeInsetsGeometry? margin,
+  ...
+})
+
+📌 margin
+   - Type: EdgeInsetsGeometry?
+   - Default: null
+   - Purpose: Container-এর decorated area-এর বাইরে empty space নির্ধারণ করে।
+   - Accepted values: EdgeInsets, EdgeInsetsDirectional অথবা অন্য
+     EdgeInsetsGeometry implementation।
+
+📌 Margin configuration examples:
+
+// All sides
+margin: const EdgeInsets.all(16),
+
+// Horizontal and vertical
+margin: const EdgeInsets.symmetric(
+  horizontal: 16,
+  vertical: 8,
+),
+
+// Individual sides
+margin: const EdgeInsets.only(
+  left: 12,
+  top: 8,
+  right: 12,
+  bottom: 16,
+),
+
+// Direction-aware spacing
+margin: const EdgeInsetsDirectional.only(
+  start: 16,
+  end: 8,
+  top: 12,
+),
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 EDGEINSETS – RELEVANT CONSTRUCTORS
 ================================================================================
 
-📌 A. Basic use
-   - `Margin`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. EdgeInsets.all(double value)
+   - চারদিকে একই spacing নির্ধারণ করে।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, margin` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+2. EdgeInsets.fromLTRB(double left, double top, double right, double bottom)
+   - চারটি side আলাদাভাবে নির্ধারণ করে।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+3. EdgeInsets.only({left, top, right, bottom})
+   - নির্দিষ্ট side-গুলোর spacing নির্ধারণ করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+4. EdgeInsets.symmetric({horizontal, vertical})
+   - Horizontal এবং vertical spacing নির্ধারণ করে।
 
-📌 G. Important Related Widgets / APIs:
-   - Margin, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+5. EdgeInsets.zero
+   - সব side-এর spacing শূন্য করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Margin-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+6. EdgeInsetsDirectional.only({start, top, end, bottom})
+   - TextDirection অনুযায়ী start/end spacing নির্ধারণ করে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Container
+   - margin property-এর মাধ্যমে decorated area-এর বাইরে spacing তৈরি করে।
+
+2. Padding
+   - Child-এর চারপাশে ভিতরের spacing তৈরি করার dedicated widget।
+
+3. EdgeInsets
+   - Physical left, top, right এবং bottom spacing নির্ধারণ করে।
+
+4. EdgeInsetsDirectional
+   - Direction-aware start এবং end spacing নির্ধারণ করে।
+
+5. EdgeInsetsGeometry
+   - EdgeInsets ও EdgeInsetsDirectional-এর common base type।
+
+6. SizedBox
+   - নির্দিষ্ট width/height বা widget-এর মাঝে fixed gap তৈরি করতে পারে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Equal margin
+
+Container(
+  margin: const EdgeInsets.all(20),
+  color: Colors.teal.shade100,
+  child: const Text('Equal margin'),
+);
+
+📌 B. Horizontal and vertical margin
+
+Container(
+  margin: const EdgeInsets.symmetric(
+    horizontal: 24,
+    vertical: 12,
+  ),
+  color: Colors.teal.shade100,
+  child: const Text('Symmetric margin'),
+);
+
+📌 C. Individual side margin
+
+Container(
+  margin: const EdgeInsets.only(
+    left: 20,
+    top: 10,
+    right: 30,
+    bottom: 16,
+  ),
+  color: Colors.teal.shade100,
+  child: const Text('Only margin'),
+);
+
+📌 D. Compare margin and padding
+
+Container(
+  margin: const EdgeInsets.all(20),
+  padding: const EdgeInsets.all(12),
+  color: Colors.teal.shade100,
+  child: const Text('Margin outside, padding inside'),
+);
+
+📌 E. Use Padding widget
+
+Padding(
+  padding: const EdgeInsets.all(20),
+  child: Container(
+    color: Colors.teal.shade100,
+    child: const Text('Padding widget'),
+  ),
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Container
+- EdgeInsets
+- EdgeInsetsDirectional
+- EdgeInsetsGeometry
+- Padding
+- SizedBox
+- Center
+- BoxConstraints
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Set equal margin on all four sides of a Container.
+2. Use EdgeInsets.symmetric() for horizontal and vertical margin.
+3. Use EdgeInsets.only() to set different values on each side.
+4. Compare EdgeInsets with EdgeInsetsDirectional.
+5. Apply margin and padding to the same Container.
+6. Replace Container.margin with a Padding widget and compare the layout.
+7. Place two Containers in a Column and use margin to create space between them.
 
 ================================================================================
 */
