@@ -46,7 +46,7 @@ class BoxShadowPracticeApp extends StatelessWidget {
                     offset: Offset(4, 8),
                   ),
                   BoxShadow(
-                    color: Colors.deepPurple,
+                    color: Colors.teal,
                     blurRadius: 20,
                     offset: Offset(0, 10),
                   ),
@@ -57,7 +57,7 @@ class BoxShadowPracticeApp extends StatelessWidget {
                 'Spread shadow',
                 const [
                   BoxShadow(
-                    color: Colors.orange,
+                    color: Colors.teal,
                     blurRadius: 8,
                     spreadRadius: 4,
                     offset: Offset(0, 4),
@@ -289,7 +289,7 @@ const BoxShadow(
 📌 B. Colored glow
 
 const BoxShadow(
-  color: Colors.deepPurple,
+  color: Colors.teal,
   blurRadius: 20,
   spreadRadius: 2,
 );
