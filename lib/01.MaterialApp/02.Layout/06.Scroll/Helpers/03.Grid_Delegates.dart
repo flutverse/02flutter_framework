@@ -1,322 +1,360 @@
-// File: 03.Grid_Delegates.dart
 import 'package:flutter/material.dart';
 
-// ============================================================================
-// Section 1: COMPLETE RUNNABLE EXAMPLE
-// ============================================================================
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const GridDelegatesPracticeApp());
 
-  @override
-  Widget build(BuildContext context) => MaterialApp(
-        debugShowCheckedModeBanner: false,
-        home: const GridDelegatesDemo(),
-      );
-}
-
-class GridDelegatesDemo extends StatelessWidget {
-  const GridDelegatesDemo({super.key});
+class GridDelegatesPracticeApp extends StatelessWidget {
+  const GridDelegatesPracticeApp({super.key});
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(
-          title: const Text('03.Grid Delegates Practice'),
-          backgroundColor: Colors.deepPurple,
-          foregroundColor: Colors.white,
-        ),
-        body: ListView(
-          children: <Widget>[
-            const Padding(
-              padding: EdgeInsets.all(8),
-              child: Text('FixedCrossAxisCount (3 columns)',
-                  style: TextStyle(fontWeight: FontWeight.bold)),
-            ),
-            SizedBox(
-              height: 260,
-              child: GridView(
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  // 🏷️ crossAxisCount: প্রতি row-এ column সংখ্যা
-                  // 🔹 Default: (required)
-                  // 📋 Values: 2, 3, 4, ...
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Grid Delegates Practice')),
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Text(
+                'FixedCrossAxisCount – 3 columns',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 8),
+              GridView(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                gridDelegate:
+                    const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 3,
-                  // 🏷️ mainAxisSpacing: row-গুলোর মধ্যে দূরত্ব
-                  // 🔹 Default: 0.0
-                  // 📋 Values: 0.0 - 16.0
                   mainAxisSpacing: 8,
-                  // 🏷️ crossAxisSpacing: column-গুলোর মধ্যে দূরত্ব
-                  // 🔹 Default: 0.0
-                  // 📋 Values: 0.0 - 16.0
                   crossAxisSpacing: 8,
-                  // 🏷️ childAspectRatio: width/height ratio
-                  // 🔹 Default: 1.0
-                  // 📋 Values: 0.5 - 2.0
-                  childAspectRatio: 1.0,
+                  childAspectRatio: 1,
                 ),
                 children: List.generate(
                   9,
-                  (i) => Container(
+                  (index) => Container(
                     color: Colors.deepPurple.shade100,
-                    child: Center(child: Text('Item $i')),
+                    alignment: Alignment.center,
+                    child: Text('Item $index'),
                   ),
                 ),
               ),
-            ),
-            const Padding(
-              padding: EdgeInsets.all(8),
-              child: Text('MaxCrossAxisExtent (max 120px)',
-                  style: TextStyle(fontWeight: FontWeight.bold)),
-            ),
-            SizedBox(
-              height: 260,
-              child: GridView(
-                gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                  // 🏷️ maxCrossAxisExtent: প্রতিটি item-এর সর্বোচ্চ width
-                  // 🔹 Default: (required)
-                  // 📋 Values: 100.0, 120.0, 200.0
+              const SizedBox(height: 24),
+              const Text(
+                'MaxCrossAxisExtent – maximum 120 pixels',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 8),
+              GridView(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                gridDelegate:
+                    const SliverGridDelegateWithMaxCrossAxisExtent(
                   maxCrossAxisExtent: 120,
                   mainAxisSpacing: 8,
                   crossAxisSpacing: 8,
-                  childAspectRatio: 1.0,
+                  childAspectRatio: 1,
                 ),
                 children: List.generate(
                   9,
-                  (i) => Container(
+                  (index) => Container(
                     color: Colors.teal.shade100,
-                    child: Center(child: Text('Item $i')),
+                    alignment: Alignment.center,
+                    child: Text('Item $index'),
                   ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
-      );
+      ),
+    );
+  }
 }
 
 /*
 ================================================================================
-Section 2: লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: SliverGridDelegate)
+🇧🇩 2. CLASS OVERVIEW – SLIVERGRIDDELEGATE
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ListView ➔ [ 🎯 GridView (gridDelegate) ]
+📌 SliverGridDelegate কী?
+   - SliverGridDelegate হলো GridView/SliverGrid-এর grid layout strategy নির্ধারণের
+     abstract class।
+   - এটি child-এর সংখ্যা বা content নির্ধারণ করে না; প্রতিটি grid child কোথায় এবং
+     কত size-এ বসবে তা নির্ধারণ করে।
 
-📌 SliverGridDelegate-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+📌 প্রধান implementations:
+   1. SliverGridDelegateWithFixedCrossAxisCount
+      - Cross axis-এ fixed সংখ্যক column/row তৈরি করে।
 
-1. উদ্দেশ্য (Purpose):
-   - GridView-এর layout (column count / max extent) নির্ধারণ করে।
-   - দুটি concrete implementation: WithFixedCrossAxisCount এবং WithMaxCrossAxisExtent।
+   2. SliverGridDelegateWithMaxCrossAxisExtent
+      - Cross axis-এ প্রতিটি tile-এর maximum extent নির্ধারণ করে; count available
+        space অনুযায়ী হিসাব হয়।
 
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - SliverGridDelegateWithFixedCrossAxisCount: crossAxisCount দিয়ে নির্দিষ্ট column সংখ্যা।
-   - SliverGridDelegateWithMaxCrossAxisExtent: maxCrossAxisExtent দিয়ে সর্বোচ্চ item width, column সংখ্যা auto।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - mainAxisSpacing, crossAxisSpacing, childAspectRatio সব delegate-এ আছে।
-   - responsive layout এর জন্য WithMaxCrossAxisExtent ভাল।
-
-4. Child Relationship:
-   - GridView.gridDelegate property-এ ব্যবহৃত।
-
-5. State Management:
-   - নিজে state রাখে না।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - childAspectRatio = width/height। 1.0 = square।
-   - mainAxisExtent দিয়ে fixed height সেট করা যায় (newer API)।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - দুটি delegate-এর পার্থক্য বোঝা।
-   - responsive grid তৈরি করা।
-================================================================================
-*/
-
-/*
-================================================================================
-Section 3: SliverGridDelegateWithFixedCrossAxisCount – ALL PROPERTIES WITH DEFAULT VALUES
-================================================================================
-SliverGridDelegateWithFixedCrossAxisCount(
-  crossAxisCount: (required) int,        // default: none
-  mainAxisSpacing: 0.0,                 // default: 0.0
-  crossAxisSpacing: 0.0,                // default: 0.0
-  childAspectRatio: 1.0,                // default: 1.0
-  mainAxisExtent: null,                 // default: null (auto from aspect ratio)
-)
+📌 Axis অনুযায়ী:
+   - Vertical grid: cross axis horizontal; crossAxisCount হলো column সংখ্যা।
+   - Horizontal grid: cross axis vertical; crossAxisCount হলো row সংখ্যা।
 
 ================================================================================
-*/
-
-/*
-================================================================================
-Section 4: SliverGridDelegateWithMaxCrossAxisExtent – ALL MAIN PROPERTIES WITH DEFAULT VALUES
-================================================================================
-SliverGridDelegateWithMaxCrossAxisExtent(
-  maxCrossAxisExtent: (required) double, // default: none
-  mainAxisSpacing: 0.0,                 // default: 0.0
-  crossAxisSpacing: 0.0,                // default: 0.0
-  childAspectRatio: 1.0,                // default: 1.0
-  mainAxisExtent: null,                 // default: null
-)
-
-================================================================================
-*/
-
-/*
-================================================================================
-Section 5: EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 3. DELEGATE PROPERTIES AND LAYOUT CONCEPTS
 ================================================================================
 
-A. Responsive grid (screen resize টেস্ট করুন):
-   GridView(
-     gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-       maxCrossAxisExtent: 200,
-     ),
-     children: [...],
-   )
+1. crossAxisCount
+   - Cross axis-এ কতটি tile থাকবে তা নির্ধারণ করে।
+   - FixedCrossAxisCount delegate-এ required।
 
-B. ⚠️ crossAxisCount 0 বা negative দিলে error।
+2. maxCrossAxisExtent
+   - Cross axis-এ একটি tile-এর maximum extent নির্ধারণ করে।
+   - MaxCrossAxisExtent delegate-এ required।
 
-📌 Related Widgets:
-   - GridView, CustomScrollView, SliverGrid
+3. mainAxisSpacing
+   - Main axis বরাবর adjacent tile-এর মাঝে gap।
+   - Vertical grid-এ row gap; horizontal grid-এ column gap।
 
-📌 Practice Tasks:
-   1. Fixed count grid তৈরি করুন।
-   2. Max extent grid তৈরি করুন এবং screen resize টেস্ট করুন।
-   3. childAspectRatio পরিবর্তন করে দেখুন।
-   4. mainAxisExtent দিয়ে fixed height সেট করুন।
+4. crossAxisSpacing
+   - Cross axis বরাবর adjacent tile-এর মাঝে gap।
+   - Vertical grid-এ column gap; horizontal grid-এ row gap।
 
-================================================================================
-*/
+5. childAspectRatio
+   - Child-এর cross-axis extent / main-axis extent ratio।
+   - Vertical grid-এ সাধারণত width / height।
+   - Horizontal grid-এ height / width।
 
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Grid Delegates)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Grid Delegates ]
-
-📌 Grid Delegates-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Grid Delegates কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `fontWeight`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `gridDelegate`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `crossAxisCount`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Default`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Values`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - এটি state, controller বা layout configuration-এর সঙ্গে সম্পর্কিত হতে পারে।
-   - Controller ব্যবহার করলে lifecycle শেষে `dispose()` করতে হবে; callback-এ state পরিবর্তন হলে parent rebuild হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Grid Delegates-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+6. mainAxisExtent
+   - Non-null হলে child-এর main-axis extent নির্দিষ্ট করে।
+   - Vertical grid-এ fixed item height; horizontal grid-এ fixed item width।
+   - এটি childAspectRatio থেকে নির্ধারিত main-axis extent override করে।
 
 ================================================================================
-🇧🇩 3. GRID DELEGATES – API / CONFIGURATION REFERENCE
+🇧🇩 4. MAIN API REFERENCE – GRID DELEGATES
 ================================================================================
 
-Grid Delegates:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. padding: এই ফাইলে ব্যবহৃত named argument
-  // 6. style: এই ফাইলে ব্যবহৃত named argument
-  // 7. fontWeight: এই ফাইলে ব্যবহৃত named argument
-  // 8. height: এই ফাইলে ব্যবহৃত named argument
-  // 9. gridDelegate: এই ফাইলে ব্যবহৃত named argument
-  // 10. crossAxisCount: এই ফাইলে ব্যবহৃত named argument
-  // 11. Default: এই ফাইলে ব্যবহৃত named argument
-  // 12. Values: এই ফাইলে ব্যবহৃত named argument
-  // 13. mainAxisSpacing: এই ফাইলে ব্যবহৃত named argument
-  // 14. crossAxisSpacing: এই ফাইলে ব্যবহৃত named argument
+📌 A. SliverGridDelegateWithFixedCrossAxisCount
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+SliverGridDelegateWithFixedCrossAxisCount({
+  required int crossAxisCount,
+  double mainAxisSpacing = 0.0,
+  double crossAxisSpacing = 0.0,
+  double childAspectRatio = 1.0,
+  double? mainAxisExtent,
+})
+
+1. crossAxisCount
+   - Type: int
+   - Required: Yes
+   - Cross axis-এ tile সংখ্যা।
+   - Positive integer হতে হবে।
+
+2. mainAxisSpacing
+   - Type: double
+   - Default: 0.0
+   - Main axis-এ tile gap।
+
+3. crossAxisSpacing
+   - Type: double
+   - Default: 0.0
+   - Cross axis-এ tile gap।
+
+4. childAspectRatio
+   - Type: double
+   - Default: 1.0
+   - Cross-axis extent / main-axis extent ratio।
+
+5. mainAxisExtent
+   - Type: double?
+   - Default: null
+   - Non-null হলে child-এর main-axis extent fixed করে।
+
+📌 B. SliverGridDelegateWithMaxCrossAxisExtent
+
+SliverGridDelegateWithMaxCrossAxisExtent({
+  required double maxCrossAxisExtent,
+  double mainAxisSpacing = 0.0,
+  double crossAxisSpacing = 0.0,
+  double childAspectRatio = 1.0,
+  double? mainAxisExtent,
+})
+
+1. maxCrossAxisExtent
+   - Type: double
+   - Required: Yes
+   - Cross axis-এ একটি tile-এর maximum extent।
+   - Positive value হতে হবে।
+
+2. mainAxisSpacing
+   - Type: double
+   - Default: 0.0
+   - Main axis-এ tile gap।
+
+3. crossAxisSpacing
+   - Type: double
+   - Default: 0.0
+   - Cross axis-এ tile gap।
+
+4. childAspectRatio
+   - Type: double
+   - Default: 1.0
+   - Cross-axis extent / main-axis extent ratio।
+
+5. mainAxisExtent
+   - Type: double?
+   - Default: null
+   - Non-null হলে child-এর main-axis extent fixed করে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – TEXTSTYLE
+🇧🇩 4.1 SLIVERGRIDDELEGATE – ABSTRACT API
 ================================================================================
 
-TextStyle:
-  // এই ফাইলে শনাক্ত companion/configuration type: TextStyle
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+SliverGridDelegate-এর relevant method:
+
+1. getLayout(SliverConstraints constraints) → SliverGridLayout
+   - Sliver constraints অনুযায়ী grid-এর layout strategy তৈরি করে।
+
+2. shouldRelayout(covariant SliverGridDelegate oldDelegate) → bool
+   - নতুন delegate layout বদলাবে কি না নির্ধারণ করে।
+
+📌 Custom grid layout তৈরি করতে SliverGridDelegate subclass করা যায়।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 5. RELATED API REFERENCE
 ================================================================================
 
-📌 A. Basic use
-   - `Grid Delegates`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. GridView
+   - Scrollable grid widget; gridDelegate দিয়ে layout strategy নেয়।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, padding` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+2. SliverGrid
+   - CustomScrollView-এর মধ্যে grid sliver তৈরি করে।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+3. SliverGridLayout
+   - Grid child-এর geometry ও scroll offset calculation নির্ধারণ করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+4. SliverGridGeometry
+   - Grid child-এর main/cross axis offset ও extent ধারণ করে।
 
-📌 G. Important Related Widgets / APIs:
-   - Grid Delegates, TextStyle, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+5. SliverConstraints
+   - Sliver-এর layout constraints সরবরাহ করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Grid Delegates-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+6. SliverChildBuilderDelegate
+   - Builder-based sliver child creation পরিচালনা করে।
+
+7. CustomScrollView
+   - SliverGrid-সহ একাধিক sliver এক scrollable viewport-এ সাজায়।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Fixed number of columns
+
+GridView.builder(
+  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+    crossAxisCount: 3,
+    mainAxisSpacing: 8,
+    crossAxisSpacing: 8,
+  ),
+  itemCount: 30,
+  itemBuilder: (context, index) {
+    return Card(child: Center(child: Text('Item $index')));
+  },
+);
+
+📌 B. Responsive maximum tile width
+
+GridView.builder(
+  gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+    maxCrossAxisExtent: 180,
+    mainAxisSpacing: 8,
+    crossAxisSpacing: 8,
+  ),
+  itemCount: 30,
+  itemBuilder: (context, index) {
+    return Card(child: Center(child: Text('Item $index')));
+  },
+);
+
+📌 C. Fixed item height in vertical grid
+
+GridView.builder(
+  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+    crossAxisCount: 2,
+    mainAxisExtent: 140,
+  ),
+  itemCount: 20,
+  itemBuilder: (context, index) {
+    return Card(child: Center(child: Text('Item $index')));
+  },
+);
+
+📌 D. Horizontal grid
+
+SizedBox(
+  height: 300,
+  child: GridView.builder(
+    scrollDirection: Axis.horizontal,
+    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+      crossAxisCount: 2,
+      mainAxisSpacing: 8,
+      crossAxisSpacing: 8,
+    ),
+    itemCount: 20,
+    itemBuilder: (context, index) {
+      return Card(child: Center(child: Text('Item $index')));
+    },
+  ),
+);
+
+📌 E. CustomScrollView with SliverGrid
+
+CustomScrollView(
+  slivers: [
+    SliverGrid(
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+      ),
+      delegate: SliverChildBuilderDelegate(
+        (context, index) => Card(child: Center(child: Text('$index'))),
+        childCount: 20,
+      ),
+    ),
+  ],
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- SliverGridDelegate
+- SliverGridDelegateWithFixedCrossAxisCount
+- SliverGridDelegateWithMaxCrossAxisExtent
+- SliverGridLayout
+- SliverGridGeometry
+- SliverConstraints
+- GridView
+- SliverGrid
+- SliverChildBuilderDelegate
+- CustomScrollView
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a fixed 3-column GridView.
+2. Change crossAxisCount to 2 and 4.
+3. Create a responsive grid with maxCrossAxisExtent.
+4. Compare mainAxisSpacing and crossAxisSpacing.
+5. Change childAspectRatio and observe tile dimensions.
+6. Set mainAxisExtent and compare it with childAspectRatio.
+7. Create a horizontal GridView and interpret crossAxisCount.
+8. Use GridView.builder for a large list.
+9. Place SliverGrid inside CustomScrollView.
+10. Create a custom SliverGridDelegate and implement shouldRelayout().
 
 ================================================================================
 */
