@@ -115,7 +115,9 @@ Expanded({
    - Type: int
    - Default: 1
    - Remaining main-axis space-এর কত অংশ child পাবে তা নির্ধারণ করে।
-   - Positive integer ব্যবহার করো।
+   - flex > 0 হলে child flex অনুযায়ী remaining space পায়।
+   - flex = 0 হলে FlexParentData অনুযায়ী child inflexible হিসেবে নিজের size নেয়;
+     তাই Expanded দিয়ে space expand করাতে positive flex ব্যবহার করো।
 
 3. child
    - Type: Widget
