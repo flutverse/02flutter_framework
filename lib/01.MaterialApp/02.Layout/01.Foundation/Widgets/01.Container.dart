@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 
-void main() {
-  runApp(const ContainerPracticeApp());
-}
-
 /*
 ================================================================================
 🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 */
+
+void main() => runApp(const ContainerPracticeApp());
 
 class ContainerPracticeApp extends StatelessWidget {
   const ContainerPracticeApp({super.key});
@@ -55,219 +53,239 @@ class ContainerPracticeApp extends StatelessWidget {
 
 /*
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Container)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Container ]
-
-📌 Container-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - অন্য উইজেটের জন্য একটি বক্স তৈরি করা।
-   - Padding, Margin, Border, Color এবং Shadow প্রয়োগ করা।
-   - Child Widgetের অবস্থান এবং সাইজ নিয়ন্ত্রণ করা।
-
-2. প্যারামিটার ম্যাপিং (Parameter Mapping):
-   - width ও height: Container-এর সীমাবদ্ধতা নির্ধারণ করে।
-   - padding: ভেতরের জায়গা (inner space) নিয়ন্ত্রণ করে।
-   - margin: বাইরের জায়গা (outer space) নিয়ন্ত্রণ করে।
-   - alignment: Child Widget-এর অবস্থান নির্ধারণ করে।
-   - decoration: রঙ, বর্ডার, বর্ডার রেডিয়াস, বক্স শ্যাডো সহ সজ্জা করে।
-   - child: মধ্যে থাকা Widget-কে ধরে রাখে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - Box Decoration (বক্স সজ্জা)
-   - Padding এবং Margin
-   - Child Alignment
-   - Background Color
-   - Border এবং Box Shadow
-   - Constrained Size
-
-4. Child Relationship:
-   - Container একটি StatelessWidget, যা একাধিক layout ও painting widget একত্র করে।
-   - এর একটি child প্যারামিটার থাকে।
-   - Child optional এবং nullable।
-
-5. State Management:
-   - Container একটি StatelessWidget।
-   - নিজে কোনো State রাখে না।
-   - Parent State পরিবর্তন করলে Container পুনরায় তৈরি হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - width ও height না দিলে Container child মোতাবেক সাইজ নেয়।
-   - padding এবং margin এর পার্থক্য করতে হয়।
-   - decoration ব্যবহার করলে color প্যারামিটার ব্যবহার করা যায় না (BoxDecoration এর ভেতর color দিয়ে দিন)।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Container Constructor বুঝতে পারা।
-   - প্রতিটি Property-এর কাজ ও Default Value জানা।
-   - BoxDecoration-এর মাধ্যমে Container সজ্জা করা।
-   - Padding এবং Margin সঠিকভাবে প্রয়োগ করা।
-   - বাস্তব Application-এ Container ব্যবহার করতে পারা।
+1. MaterialApp অ্যাপের root widget।
+2. Scaffold একটি Material page structure তৈরি করে।
+3. Center Container-কে page-এর কেন্দ্রে রাখে।
+4. width ও height Container-এর size constraints নির্ধারণ করে।
+5. margin Container-এর decorated area-এর বাইরে spacing তৈরি করে।
+6. padding decoration এবং child-এর মাঝখানে inner spacing তৈরি করে।
+7. alignment child-কে Container-এর ভেতরে center-এ রাখে।
+8. decoration-এর BoxDecoration background color, border radius, border ও shadow
+   আঁকে।
+9. child হিসেবে Text widget দেখানো হয়েছে।
 
 ================================================================================
-🇧🇩 3. CONTAINER – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – CONTAINER
 ================================================================================
 
-Container(
-  // 1. key
-  // Type: Key?
-  // Default: null
-  // Values: Any Key object
-  key: null,
+📌 Container-এর মূল কাজ:
+   - Layout, sizing, padding, margin, alignment ও decoration এক widget-এ
+     একত্র করে।
+   - Container নিজে StatelessWidget।
+   - এটি একটি child গ্রহণ করে; child optional।
 
-  // 2. alignment
-  // Type: AlignmentGeometry?
-  // Default: null (no alignment wrapper is added unless alignment is supplied)
-  // Values: Alignment.center, Alignment.topLeft, Alignment.bottomRight, FractionalOffset, etc.
-  alignment: null,
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. width/height ও constraints দিয়ে size নির্ধারণ করা যায়।
+   2. padding child-এর চারপাশে inner space তৈরি করে।
+   3. margin Container-এর বাইরে outer space তৈরি করে।
+   4. alignment child-এর অবস্থান নির্ধারণ করে।
+   5. decoration background, border, gradient, image ও shadow আঁকে।
+   6. foregroundDecoration child-এর সামনে decoration আঁকে।
+   7. transform ও transformAlignment Container-এর paint transform নিয়ন্ত্রণ করে।
+   8. clipBehavior child clipping নিয়ন্ত্রণ করে; clipping কার্যকর হওয়ার জন্য
+      decoration প্রয়োজন।
+   9. color এবং decoration একসঙ্গে দেওয়া যাবে না; decoration-এর BoxDecoration-এ
+      color দিতে হবে।
 
-  // 3. padding
-  // Type: EdgeInsetsGeometry?
-  // Default: null
-  // Values: EdgeInsets.all(), EdgeInsets.symmetric(), EdgeInsets.fromLTRB(), etc.
-  padding: null,
+📌 Container-এর layout behavior:
+   - Child, width, height, constraints, alignment ও parent constraints অনুযায়ী
+     Container-এর size নির্ধারিত হয়।
+   - Child ও sizing configuration না থাকলে Container সাধারণত available space
+     expand করতে পারে।
+   - Container অনেকগুলো widget-এর convenience composition; প্রয়োজন হলে
+     Padding, Align, DecoratedBox, ConstrainedBox ও SizedBox সরাসরি ব্যবহার করা যায়।
 
-  // 4. color
-  // Type: Color?
-  // Default: null
-  // Cannot be used together with decoration.
-  // Use decoration: BoxDecoration(color: ...) when decoration is also needed.
-  color: null,
+📌 শেখার লক্ষ্য:
+   - Container-এর constructor ও layout behavior বোঝা।
+   - Padding ও margin-এর পার্থক্য বোঝা।
+   - BoxDecoration দিয়ে Container সাজানো।
+   - Constraints ও alignment ব্যবহার করা।
 
-  // 5. decoration
-  // Type: Decoration?
-  // Default: null
-  // Values: BoxDecoration(), ShapeDecoration(), etc.
-  decoration: null,
-
-  // 6. foregroundDecoration
-  // Type: Decoration?
-  // Default: null
-  // Values: BoxDecoration(), etc.
-  foregroundDecoration: null,
-
-  // 7. width
-  // Type: double?
-  // Default: null (sizes to child or constraints)
-  // Values: Any positive double
-  width: null,
-
-  // 8. height
-  // Type: double?
-  // Default: null (sizes to child or constraints)
-  // Values: Any positive double
-  height: null,
-
-  // 9. constraints
-  // Type: BoxConstraints?
-  // Default: null
-  // Values: BoxConstraints(), BoxConstraints.expand(), BoxConstraints.tight(), etc.
-  constraints: null,
-
-  // 10. margin
-  // Type: EdgeInsetsGeometry?
-  // Default: null
-  // Values: EdgeInsets.all(), EdgeInsets.symmetric(), EdgeInsets.fromLTRB(), etc.
-  margin: null,
-
-  // 11. transform
-  // Type: Matrix4?
-  // Default: null
-  // Values: Matrix4.identity(), Matrix4.rotationZ(), Matrix4.translationValues(), etc.
-  transform: null,
-
-  // 12. transformAlignment
-  // Type: AlignmentGeometry?
-  // Default: null
-  transformAlignment: null,
-
-  // 13. isAntiAlias
-  // Type: bool
-  // Default: true
-  isAntiAlias: true,
-
-  // 14. child
-  // Type: Widget?
-  // Default: null
-  // Values: Any Widget
-  child: null,
-
-  // 15. clipBehavior
-  // Type: Clip?
-  // Default: Clip.none
-  // Values: Clip.none, Clip.hardEdge, Clip.antiAlias, Clip.antiAliasWithSaveLayer
-  clipBehavior: Clip.none,
-);
-*/
-/*
 ================================================================================
-🇧🇩 4. BOXDECORATION – ALL MAIN PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4. MAIN API REFERENCE – CONTAINER
 ================================================================================
 
-BoxDecoration(
-  // 1. color
-  // Type: Color?
-  // Default: null
-  // Values: Colors.red, Colors.blue, Colors.teal, etc.
-  color: null,
+Container({
+  Key? key,
+  AlignmentGeometry? alignment,
+  EdgeInsetsGeometry? padding,
+  Color? color,
+  Decoration? decoration,
+  Decoration? foregroundDecoration,
+  double? width,
+  double? height,
+  BoxConstraints? constraints,
+  EdgeInsetsGeometry? margin,
+  Matrix4? transform,
+  AlignmentGeometry? transformAlignment,
+  Clip clipBehavior = Clip.none,
+  Widget? child,
+})
 
-  // 2. image
-  // Type: DecorationImage?
-  // Default: null
-  // Values: DecorationImage(image: ...), etc.
-  image: null,
+📌 Constructor Parameters:
 
-  // 3. border
-  // Type: Border?
-  // Default: null
-  // Values: Border.all(), Border.symmetric(), etc.
-  border: null,
+1. key
+   - Type: Key?
+   - Default: null
+   - Widget identity নির্ধারণে ব্যবহৃত হয়।
 
-  // 4. borderRadius
-  // Type: BorderRadius?
-  // Default: null
-  // Values: BorderRadius.circular(), BorderRadius.all(), BorderRadius.only(), etc.
-  borderRadius: null,
+2. alignment
+   - Type: AlignmentGeometry?
+   - Default: null
+   - Child-এর position নির্ধারণ করে।
 
-  // 5. boxShadow
-  // Type: List<BoxShadow>?
-  // Default: null
-  // Values: [BoxShadow(...)], []
-  boxShadow: null,
+3. padding
+   - Type: EdgeInsetsGeometry?
+   - Default: null
+   - Child-এর চারপাশে inner spacing তৈরি করে।
 
-  // 6. gradient
-  // Type: Gradient?
-  // Default: null
-  // Values: LinearGradient(), RadialGradient(), SweepGradient()
-  gradient: null,
+4. color
+   - Type: Color?
+   - Default: null
+   - Container-এর background color।
+   - decoration-এর সঙ্গে একসঙ্গে ব্যবহার করা যাবে না।
 
-  // 7. backgroundBlendMode
-  // Type: BlendMode?
-  // Default: null (paints using the normal srcOver blend mode)
-  // Values: BlendMode.srcOver, BlendMode.dstIn, BlendMode.multiply, etc.
-  backgroundBlendMode: null,
+5. decoration
+   - Type: Decoration?
+   - Default: null
+   - Background decoration নির্ধারণ করে; সাধারণত BoxDecoration।
 
-  // 8. shape
-  // Type: BoxShape?
-  // Default: BoxShape.rectangle
-  // Values: BoxShape.rectangle, BoxShape.circle
-  shape: BoxShape.rectangle,
+6. foregroundDecoration
+   - Type: Decoration?
+   - Default: null
+   - Child-এর উপরে foreground decoration আঁকে।
 
-);
-*/
-/*
+7. width
+   - Type: double?
+   - Default: null
+   - Container-এর desired width।
+
+8. height
+   - Type: double?
+   - Default: null
+   - Container-এর desired height।
+
+9. constraints
+   - Type: BoxConstraints?
+   - Default: null
+   - Child/container-এর additional minimum ও maximum constraints।
+
+10. margin
+    - Type: EdgeInsetsGeometry?
+    - Default: null
+    - Container-এর decorated area-এর বাইরে spacing তৈরি করে।
+
+11. transform
+    - Type: Matrix4?
+    - Default: null
+    - Paint করার সময় Container-এ transform প্রয়োগ করে।
+
+12. transformAlignment
+    - Type: AlignmentGeometry?
+    - Default: null
+    - Transform-এর origin/alignment নির্ধারণ করে।
+
+13. clipBehavior
+    - Type: Clip
+    - Default: Clip.none
+    - Decoration-এর shape অনুযায়ী child clipping behavior নির্ধারণ করে।
+
+14. child
+    - Type: Widget?
+    - Default: null
+    - Container-এর একমাত্র child।
+
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 BOXDECORATION – CONSTRUCTOR AND PROPERTIES
 ================================================================================
 
-📌 A. Basic Container with Color
+BoxDecoration({
+  Color? color,
+  DecorationImage? image,
+  BoxBorder? border,
+  BorderRadiusGeometry? borderRadius,
+  List<BoxShadow>? boxShadow,
+  Gradient? gradient,
+  BlendMode? backgroundBlendMode,
+  BoxShape shape = BoxShape.rectangle,
+})
+
+📌 Properties:
+
+1. color → Color?
+   - Background color।
+
+2. image → DecorationImage?
+   - Background image।
+
+3. border → BoxBorder?
+   - Border আঁকে; যেমন Border.all()।
+
+4. borderRadius → BorderRadiusGeometry?
+   - Rounded rectangle corner নির্ধারণ করে।
+   - shape: BoxShape.circle হলে borderRadius ব্যবহার করা যাবে না।
+
+5. boxShadow → List<BoxShadow>?
+   - এক বা একাধিক shadow আঁকে।
+
+6. gradient → Gradient?
+   - LinearGradient, RadialGradient বা SweepGradient ব্যবহার করে।
+
+7. backgroundBlendMode → BlendMode?
+   - Background color/image/gradient paint-এর blend mode নির্ধারণ করে।
+
+8. shape → BoxShape
+   - Default BoxShape.rectangle।
+   - BoxShape.rectangle অথবা BoxShape.circle।
+
+📌 Important:
+   - BoxDecoration-এ color এবং gradient একসঙ্গে দেওয়া যাবে না।
+   - borderRadius ও circle shape একসঙ্গে ব্যবহার করা যাবে না।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Decoration
+   - BoxDecoration ও অন্যান্য decoration class-এর base type।
+
+2. DecoratedBox
+   - Container-এর মতো layout convenience ছাড়াই decoration আঁকে।
+
+3. BoxDecoration
+   - Background color, image, border, gradient, shadow ও shape নির্ধারণ করে।
+
+4. BoxBorder / Border
+   - Box-এর border configuration নির্ধারণ করে।
+
+5. BorderRadius / BorderRadiusDirectional
+   - Corner radius নির্ধারণ করে।
+
+6. BoxShadow
+   - Box-এর shadow configuration ধারণ করে।
+
+7. Gradient
+   - Linear, radial ও sweep gradient-এর base type।
+
+8. EdgeInsetsGeometry
+   - Padding ও margin-এর spacing value type।
+
+9. BoxConstraints
+   - Minimum ও maximum size constraints নির্ধারণ করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Basic Container with color
 
 Container(
   width: 100,
   height: 100,
-  color: Colors.blue,
+  color: Colors.teal,
 );
 
 📌 B. Container with BoxDecoration
@@ -276,24 +294,28 @@ Container(
   width: 200,
   height: 150,
   decoration: BoxDecoration(
-    color: Colors.green,
+    color: Colors.teal,
     borderRadius: BorderRadius.circular(12),
-    boxShadow: [
-      BoxShadow(color: Colors.black26, blurRadius: 6, offset: Offset(2, 2)),
+    boxShadow: const [
+      BoxShadow(
+        color: Colors.black26,
+        blurRadius: 6,
+        offset: Offset(2, 2),
+      ),
     ],
   ),
   child: const Text('Decorated Container'),
 );
 
-📌 C. Container with Padding and Margin
+📌 C. Container with padding and margin
 
 Container(
   padding: const EdgeInsets.all(20),
   margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-  child: const Text('Padded and Margined Container'),
+  child: const Text('Padded and margined Container'),
 );
 
-📌 D. Container with Alignment
+📌 D. Container with alignment
 
 Container(
   width: 150,
@@ -303,31 +325,60 @@ Container(
   child: const Text('Aligned Text'),
 );
 
-📌 E. Container with Constraints
+📌 E. Container with constraints
 
 Container(
-  constraints: const BoxConstraints.expand(width: 200, height: 100),
+  constraints: const BoxConstraints.expand(
+    width: 200,
+    height: 100,
+  ),
   color: Colors.purple,
   child: const Text('Constrained Container'),
 );
 
-📌 Important Related Widgets:
-   - BoxDecoration
-   - Padding
-   - Margin
-   - SizedBox
-   - DecoratedBox
-   - ConstrainedBox
-   - Align
+📌 F. Container with foreground decoration
 
-📌 H. Practice Tasks:
-   1. Create a Container with a red background color and rounded corners.
-   2. Add padding and margin to a Container.
-   3. Apply BoxShadow to a Container.
-   4. Create a circular Container using BoxShape.circle.
-   5. Use BoxDecoration with a gradient background.
-   6. Center a child widget inside a Container using alignment.
-   7. Create a Container with a border and border radius.
+Container(
+  foregroundDecoration: BoxDecoration(
+    border: Border.all(color: Colors.red, width: 2),
+  ),
+  child: const Text('Foreground decoration'),
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Container
+- Decoration
+- BoxDecoration
+- DecoratedBox
+- BoxBorder
+- Border
+- BorderRadius
+- BorderRadiusDirectional
+- BoxShadow
+- Gradient
+- EdgeInsetsGeometry
+- BoxConstraints
+- Padding
+- Align
+- SizedBox
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a Container with a teal background and rounded corners.
+2. Add padding and margin and compare their positions.
+3. Apply BoxShadow to a Container.
+4. Create a circular Container using BoxShape.circle.
+5. Use BoxDecoration with a gradient background.
+6. Center a child widget using alignment.
+7. Set width/height using BoxConstraints.
+8. Add a foregroundDecoration border.
+9. Compare Container with DecoratedBox + Padding + SizedBox.
+10. Test clipBehavior with a child that extends outside the decoration.
 
 ================================================================================
 */
