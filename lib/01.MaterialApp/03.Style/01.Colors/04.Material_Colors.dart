@@ -1,172 +1,245 @@
-// File: 04.Material_Colors.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+const MaterialColor customTeal = MaterialColor(
+  0xFF009688,
+  <int, Color>{
+    50: Color(0xFFE0F2F1),
+    100: Color(0xFFB2DFDB),
+    200: Color(0xFF80CBC4),
+    300: Color(0xFF4DB6AC),
+    400: Color(0xFF26A69A),
+    500: Color(0xFF009688),
+    600: Color(0xFF00897B),
+    700: Color(0xFF00796B),
+    800: Color(0xFF00695C),
+    900: Color(0xFF004D40),
+  },
+);
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const MaterialColorPracticeApp());
+
+class MaterialColorPracticeApp extends StatelessWidget {
+  const MaterialColorPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('04.Material Colors Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: ColoredBox(
-          color: Colors.deepPurple.shade100,
-          child: const Padding(
-            padding: EdgeInsets.all(24),
-            child: Text(
-              "Color palette",
-              style: TextStyle(color: Colors.deepPurple, fontSize: 24),
-            ),
-          ),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text('MaterialColor Practice'),
+          backgroundColor: customTeal,
+          foregroundColor: Colors.white,
+        ),
+        body: ListView(
+          children: [
+            for (final shade in customTeal.keys)
+              ListTile(
+                leading: CircleAvatar(
+                  backgroundColor: customTeal[shade],
+                ),
+                title: Text('Shade $shade'),
+                subtitle: Text(
+                  'ARGB32: 0x${customTeal[shade]!.toARGB32().toRadixString(16).toUpperCase()}',
+                ),
+              ),
+          ],
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: ColoredBox)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 ColoredBox ]
-
-📌 ColoredBox-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - Color, Material palette ও ColorScheme-এর ব্যবহার দেখানো।
-
-2. প্যারামিটার ম্যাপিং:
-   - উদাহরণে বিষয়টির গুরুত্বপূর্ণ constructor বা rendering option-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-   - visual style, painting, layout এবং accessibility-এর সম্পর্ক ব্যাখ্যা করা হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Material Colors)
+🇧🇩 1. MATERIALCOLOR – EXAMPLE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Material Colors ]
-
-📌 Material Colors-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Material Colors কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `fontSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Material Colors-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. MaterialColor একটি ColorSwatch<int>।
+2. Constructor-এর প্রথম argument primary color-এর 32-bit value।
+3. দ্বিতীয় argument shade index ও Color-এর map।
+4. Primary value map-এর 500 shade-এর সঙ্গে match করা উচিত।
+5. customTeal.keys দিয়ে available shade keys পাওয়া যায়।
+6. customTeal[shade] দিয়ে নির্দিষ্ট shade পাওয়া যায়।
+7. customTeal নিজেও একটি Color; তাই AppBar.backgroundColor-এ সরাসরি ব্যবহার করা হয়েছে।
 
 ================================================================================
-🇧🇩 3. MATERIAL COLORS – API / CONFIGURATION REFERENCE
+🇧🇩 2. MATERIALCOLOR – CONCEPT
 ================================================================================
 
-Material Colors:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. color: এই ফাইলে ব্যবহৃত named argument
-  // 6. padding: এই ফাইলে ব্যবহৃত named argument
-  // 7. style: এই ফাইলে ব্যবহৃত named argument
-  // 8. fontSize: এই ফাইলে ব্যবহৃত named argument
-  // 9. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 MaterialColor কী?
+   - একটি primary Color এবং তার সঙ্গে সম্পর্কিত দশটি shade-এর swatch।
+   - MaterialColor, ColorSwatch<int> extend করে; তাই এটি নিজেও Color।
+   - Colors.red, Colors.blue, Colors.teal ইত্যাদি MaterialColor-এর উদাহরণ।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Shade index:
+   - Valid shade keys: 50, 100, 200, 300, 400, 500, 600, 700, 800, 900।
+   - Index যত ছোট, shade তত light।
+   - Index যত বড়, shade তত dark।
+   - Primary color value অবশ্যই shade500-এর value-এর সমান হওয়া উচিত।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – TEXTSTYLE
-================================================================================
-
-TextStyle:
-  // এই ফাইলে শনাক্ত companion/configuration type: TextStyle
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 Material 3 guidance:
+   - Material 3 application-এর semantic palette-এর জন্য ColorScheme preferred।
+   - Legacy ThemeData.primarySwatch-এর পরিবর্তে ColorScheme.fromSeed() ব্যবহার করো।
+   - MaterialColor custom palette/legacy API compatibility-এর জন্য এখনো useful।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 3. MATERIALCOLOR – CONSTRUCTOR AND PROPERTIES
 ================================================================================
 
-📌 A. Basic use
-   - `Material Colors`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Constructor:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, color` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+const MaterialColor(
+  int primary,
+  Map<int, Color> swatch,
+)
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. primary → int
+   - Primary/base color-এর 32-bit ARGB value।
+   - swatch-এর key 500-এর Color value-এর সঙ্গে match করতে হবে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. swatch → Map<int, Color>
+   - Shade index ও corresponding Color-এর map।
+   - Standard MaterialColor swatch-এ 50 থেকে 900 পর্যন্ত দশটি shade থাকে।
 
-📌 G. Important Related Widgets / APIs:
-   - Material Colors, TextStyle, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+📌 Own/Inherited Properties:
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Material Colors-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+1. shade50 → Color
+   - সবচেয়ে light shade।
+
+2. shade100 → Color
+   - দ্বিতীয় light shade।
+
+3. shade200 → Color
+   - তৃতীয় light shade।
+
+4. shade300 → Color
+   - চতুর্থ light shade।
+
+5. shade400 → Color
+   - পঞ্চম light shade।
+
+6. shade500 → Color
+   - Default/base shade।
+
+7. shade600 → Color
+   - চতুর্থ dark shade।
+
+8. shade700 → Color
+   - তৃতীয় dark shade।
+
+9. shade800 → Color
+   - দ্বিতীয় dark shade।
+
+10. shade900 → Color
+    - সবচেয়ে dark shade।
+
+11. keys → Iterable<int>
+    - Swatch-এর valid shade keys।
+
+12. value → int
+    - Inherited Color 32-bit value; deprecated।
+    - toARGB32() ব্যবহার করো।
+
+13. operator [](int key) → Color?
+    - নির্দিষ্ট shade key-এর Color ফেরত দেয়।
+    - Invalid key হলে null।
+
+📌 Inherited Color properties:
+   - a, r, g, b
+   - alpha, red, green, blue
+   - opacity
+   - colorSpace
+
+📌 Inherited Color methods:
+   - withValues()
+   - withAlpha()
+   - withRed()
+   - withGreen()
+   - withBlue()
+   - withOpacity() — deprecated
+   - toARGB32()
+   - computeLuminance()
+
+================================================================================
+🇧🇩 4. MATERIALCOLOR – RELATED API
+================================================================================
+
+1. Color
+   - MaterialColor-এর base color value type।
+
+2. ColorSwatch<int>
+   - Integer shade key-সহ color swatch-এর base class।
+
+3. MaterialAccentColor
+   - Accent shade swatch; আলাদা lesson-এ বিস্তারিত।
+
+4. Colors
+   - Predefined MaterialColor এবং MaterialAccentColor constants।
+
+5. ColorScheme
+   - Material 3 semantic color roles।
+
+6. ThemeData
+   - Material app theme configuration।
+
+📌 Migration:
+
+// Legacy Material 2 style
+ThemeData(
+  primarySwatch: Colors.teal,
+);
+
+// Material 3 style
+ThemeData(
+  colorScheme: ColorScheme.fromSeed(
+    seedColor: Colors.teal,
+  ),
+  useMaterial3: true,
+);
+
+================================================================================
+🇧🇩 5. EXTRA LEARNING AND PRACTICE
+================================================================================
+
+📌 A. Use a predefined MaterialColor
+
+ColoredBox(
+  color: Colors.teal.shade200,
+  child: const Text('Teal shade 200'),
+);
+
+📌 B. Access shade by index
+
+final Color? shade = Colors.teal[400];
+
+📌 C. Iterate all shades
+
+for (final key in Colors.teal.keys) {
+  debugPrint('Shade $key: ${Colors.teal[key]}');
+}
+
+📌 D. Use MaterialColor as a Color
+
+AppBar(
+  backgroundColor: Colors.teal,
+  title: const Text('MaterialColor'),
+);
+
+📌 E. Create a ColorScheme from a swatch
+
+final scheme = ColorScheme.fromSwatch(
+  primarySwatch: Colors.teal,
+);
+
+📌 Practice Tasks:
+   1. Create a custom MaterialColor with all ten shade keys.
+   2. Ensure primary matches shade500.
+   3. Display all shades in a ListView.
+   4. Compare Colors.teal and Colors.teal.shade500.
+   5. Test an invalid shade key.
+   6. Compare MaterialColor with MaterialAccentColor.
+   7. Migrate a primarySwatch theme to ColorScheme.fromSeed().
 
 ================================================================================
 */
