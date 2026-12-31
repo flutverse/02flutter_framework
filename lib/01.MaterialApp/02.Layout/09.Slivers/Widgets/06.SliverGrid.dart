@@ -1,221 +1,347 @@
-// File: 06.SliverGrid.dart
 import 'package:flutter/material.dart';
 
-// ============================================================================
-// Section 1: COMPLETE RUNNABLE EXAMPLE
-// ============================================================================
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const SliverGridPracticeApp());
+
+class SliverGridPracticeApp extends StatelessWidget {
+  const SliverGridPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-        debugShowCheckedModeBanner: false,
-        home: Scaffold(
-          appBar: AppBar(
-            title: const Text('06.SliverGrid Practice'),
-            backgroundColor: Colors.deepPurple,
-            foregroundColor: Colors.white,
-          ),
-          body: CustomScrollView(
-            slivers: [
-              const SliverAppBar(title: Text('Sliver'), pinned: true),
-              SliverGrid(
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 3,
-                  mainAxisSpacing: 8,
-                  crossAxisSpacing: 8,
-                ),
-                delegate: SliverChildBuilderDelegate(
-                  (context, index) => Container(
-                    color: Colors.deepPurple.shade200,
-                    alignment: Alignment.center,
-                    child: Text('$index'),
-                  ),
-                  childCount: 12,
-                ),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        body: CustomScrollView(
+          slivers: [
+            const SliverAppBar(
+              title: Text('SliverGrid Practice'),
+              pinned: true,
+            ),
+            SliverGrid(
+              gridDelegate:
+                  const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 3,
+                mainAxisSpacing: 8,
+                crossAxisSpacing: 8,
+                childAspectRatio: 1,
               ),
-            ],
-          ),
+              delegate: SliverChildBuilderDelegate(
+                (context, index) => Container(
+                  color: Colors.deepPurple.shade100,
+                  alignment: Alignment.center,
+                  child: Text('Grid $index'),
+                ),
+                childCount: 18,
+              ),
+            ),
+          ],
         ),
-      );
+      ),
+    );
+  }
 }
 
 /*
 ================================================================================
-Section 2: LEARNING (Bengali + English)
-================================================================================
-উইজেট: SliverGrid
-
-1. উদ্দেশ্য (Purpose):
-   - Sliver-ভিত্তিক grid layout তৈরি করে CustomScrollView-তে scroll করা।
-
-2. প্রধান প্যারামিটার:
-   - gridDelegate: SliverGridDelegate — crossAxisCount / maxCrossAxisExtent নির্ধারণ।
-   - delegate: SliverChildDelegate — builder/list delegate।
-
-3. Companion classes: SliverGridDelegateWithFixedCrossAxisCount, SliverGridDelegateWithMaxCrossAxisExtent, SliverChildBuilderDelegate।
-
-4. State management: StatelessWidget।
-================================================================================
-*/
-
-/*
-================================================================================
-Section 3: PARAMETER DICTIONARY (Type / Default / Values)
-================================================================================
-gridDelegate : SliverGridDelegate   | required | SliverGridDelegateWithFixedCrossAxisCount, SliverGridDelegateWithMaxCrossAxisExtent
-delegate     : SliverChildDelegate  | required | SliverChildBuilderDelegate, SliverChildListDelegate
-key          : Key?                 | null     | any Key
-================================================================================
-*/
-
-/*
-================================================================================
-Section 4: COMPANION CLASSES
-================================================================================
-SliverGridDelegateWithFixedCrossAxisCount, SliverGridDelegateWithMaxCrossAxisExtent,
-SliverChildBuilderDelegate, SliverChildListDelegate, CustomScrollView
-================================================================================
-*/
-
-/*
-================================================================================
-Section 5: EXTRA LEARNING
-================================================================================
-- SliverGridDelegateWithFixedCrossAxisCount: fixed number of columns।
-- SliverGridDelegateWithMaxCrossAxisExtent: max item width দিয়ে columns স্বয়ংক্রিয়।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: SliverGrid)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 SliverGrid ]
-
-📌 SliverGrid-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - SliverGrid কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `slivers`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `pinned`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `gridDelegate`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `crossAxisCount`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `mainAxisSpacing`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `crossAxisSpacing`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `delegate`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - SliverGrid-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. CustomScrollView একটি sliver-based scrollable viewport তৈরি করে।
+2. SliverAppBar pinned অবস্থায় top-এ থাকে।
+3. SliverGrid একটি grid sliver তৈরি করে।
+4. SliverGridDelegateWithFixedCrossAxisCount তিনটি column নির্ধারণ করে।
+5. mainAxisSpacing ও crossAxisSpacing tile-এর মাঝে gap নির্ধারণ করে।
+6. SliverChildBuilderDelegate item on demand তৈরি করে।
+7. childCount: 18 মোট grid child সংখ্যা নির্ধারণ করে।
 
 ================================================================================
-🇧🇩 3. SLIVERGRID – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – SLIVERGRID
 ================================================================================
 
-SliverGrid:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. slivers: এই ফাইলে ব্যবহৃত named argument
-  // 6. pinned: এই ফাইলে ব্যবহৃত named argument
-  // 7. gridDelegate: এই ফাইলে ব্যবহৃত named argument
-  // 8. crossAxisCount: এই ফাইলে ব্যবহৃত named argument
-  // 9. mainAxisSpacing: এই ফাইলে ব্যবহৃত named argument
-  // 10. crossAxisSpacing: এই ফাইলে ব্যবহৃত named argument
-  // 11. delegate: এই ফাইলে ব্যবহৃত named argument
-  // 12. color: এই ফাইলে ব্যবহৃত named argument
-  // 13. alignment: এই ফাইলে ব্যবহৃত named argument
-  // 14. childCount: এই ফাইলে ব্যবহৃত named argument
+📌 SliverGrid-এর কাজ:
+   - CustomScrollView-এর মধ্যে lazy two-dimensional grid তৈরি করে।
+   - Grid geometry এবং child creation আলাদা delegate দিয়ে নিয়ন্ত্রণ করে।
+   - SliverList, SliverAppBar ও অন্য sliver-এর সঙ্গে একই viewport-এ ব্যবহার করা যায়।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Widget type:
+   - SliverGrid একটি SliverMultiBoxAdaptorWidget।
+   - RenderSliverGrid তৈরি করে।
+   - gridDelegate এবং delegate—দুটি required configuration।
+
+📌 দুই delegate-এর দায়িত্ব:
+   1. gridDelegate
+      - Tile count/extent, spacing, aspect ratio ও main-axis extent নির্ধারণ করে।
+
+   2. delegate
+      - Child widgets কীভাবে তৈরি হবে, কতটি child থাকবে ও keep-alive/semantics
+        behavior নির্ধারণ করে।
+
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. gridDelegate required।
+   2. delegate required।
+   3. Vertical grid-এ crossAxisCount হলো column সংখ্যা।
+   4. Horizontal grid-এ crossAxisCount হলো row সংখ্যা।
+   5. childAspectRatio = cross-axis extent / main-axis extent।
+   6. mainAxisExtent non-null হলে child-এর main-axis extent fixed হয়।
+   7. Large/dynamic grid-এর জন্য SliverChildBuilderDelegate উপযোগী।
+
+📌 শেখার লক্ষ্য:
+   - SliverGrid-এর দুই delegate-এর পার্থক্য বোঝা।
+   - Fixed count ও max extent grid layout তৈরি করা।
+   - SliverGrid-কে CustomScrollView-এর অন্য sliver-এর সঙ্গে combine করা।
+   - Grid-এর vertical/horizontal axis বুঝতে পারা।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – SLIVERCHILDBUILDERDELEGATE
+🇧🇩 4. MAIN API REFERENCE – SLIVERGRID
 ================================================================================
 
-SliverChildBuilderDelegate:
-  // এই ফাইলে শনাক্ত companion/configuration type: SliverChildBuilderDelegate
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+SliverGrid({
+  Key? key,
+  required SliverGridDelegate gridDelegate,
+  required SliverChildDelegate delegate,
+})
+
+📌 Constructor Parameters:
+
+1. key
+   - Type: Key?
+   - Default: null
+   - Widget identity নির্ধারণ করে।
+
+2. gridDelegate
+   - Type: SliverGridDelegate
+   - Required।
+   - Grid tile-এর geometry/layout strategy নির্ধারণ করে।
+
+3. delegate
+   - Type: SliverChildDelegate
+   - Required।
+   - Grid child creation, count, keep-alive ও semantic behavior নির্ধারণ করে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 SLIVERGRIDDELEGATE – COMMON IMPLEMENTATIONS
 ================================================================================
 
-📌 A. Basic use
-   - `SliverGrid`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 A. SliverGridDelegateWithFixedCrossAxisCount
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, slivers` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+SliverGridDelegateWithFixedCrossAxisCount({
+  required int crossAxisCount,
+  double mainAxisSpacing = 0.0,
+  double crossAxisSpacing = 0.0,
+  double childAspectRatio = 1.0,
+  double? mainAxisExtent,
+})
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. crossAxisCount
+   - Required; cross axis-এ tile count।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. mainAxisSpacing
+   - Default 0.0; main axis-এ tile gap।
 
-📌 G. Important Related Widgets / APIs:
-   - SliverGrid, SliverChildBuilderDelegate, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. crossAxisSpacing
+   - Default 0.0; cross axis-এ tile gap।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে SliverGrid-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+4. childAspectRatio
+   - Default 1.0; cross-axis extent / main-axis extent।
+
+5. mainAxisExtent
+   - Default null; non-null হলে main-axis child extent fixed করে।
+
+📌 B. SliverGridDelegateWithMaxCrossAxisExtent
+
+SliverGridDelegateWithMaxCrossAxisExtent({
+  required double maxCrossAxisExtent,
+  double mainAxisSpacing = 0.0,
+  double crossAxisSpacing = 0.0,
+  double childAspectRatio = 1.0,
+  double? mainAxisExtent,
+})
+
+1. maxCrossAxisExtent
+   - Required; cross axis-এ tile-এর maximum extent।
+
+2. mainAxisSpacing
+   - Default 0.0; main axis-এ tile gap।
+
+3. crossAxisSpacing
+   - Default 0.0; cross axis-এ tile gap।
+
+4. childAspectRatio
+   - Default 1.0; cross-axis extent / main-axis extent।
+
+5. mainAxisExtent
+   - Default null; non-null হলে main-axis child extent fixed করে।
+
+================================================================================
+🇧🇩 4.2 SLIVERCHILDBUILDERDELEGATE – IMPORTANT PARAMETERS
+================================================================================
+
+SliverChildBuilderDelegate(
+  IndexedWidgetBuilder builder, {
+  int? childCount,
+  bool addAutomaticKeepAlives = true,
+  bool addRepaintBoundaries = true,
+  bool addSemanticIndexes = true,
+  SemanticIndexCallback? semanticIndexCallback,
+  int semanticIndexOffset = 0,
+  ChildIndexGetter? findChildIndexCallback,
+})
+
+1. builder → IndexedWidgetBuilder
+   - Required; BuildContext ও index নিয়ে child তৈরি করে।
+
+2. childCount → int?
+   - Default null; total child count নির্ধারণ করে।
+
+3. addAutomaticKeepAlives → bool
+   - Default true; AutomaticKeepAlive wrapper যোগ করে।
+
+4. addRepaintBoundaries → bool
+   - Default true; RepaintBoundary wrapper যোগ করে।
+
+5. addSemanticIndexes → bool
+   - Default true; IndexedSemantics wrapper যোগ করে।
+
+6. semanticIndexCallback → SemanticIndexCallback?
+   - Child-এর semantic index নির্ধারণ করে।
+
+7. semanticIndexOffset → int
+   - Default 0; semantic index offset নির্ধারণ করে।
+
+8. findChildIndexCallback → ChildIndexGetter?
+   - Key থেকে reordered child-এর নতুন index খুঁজে দেয়।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. CustomScrollView
+   - এক viewport-এ একাধিক sliver combine করে।
+
+2. GridView
+   - BoxScrollView-based scrollable grid widget।
+
+3. SliverGridDelegate
+   - Grid layout strategy-এর abstract base class।
+
+4. SliverGridLayout
+   - Grid child geometry ও scroll offset calculation নির্ধারণ করে।
+
+5. SliverGridGeometry
+   - Child-এর main/cross axis offset ও extent ধারণ করে।
+
+6. SliverChildDelegate
+   - Grid child creation strategy-এর base class।
+
+7. SliverChildBuilderDelegate
+   - Builder callback দিয়ে child on demand তৈরি করে।
+
+8. SliverChildListDelegate
+   - Existing Widget list থেকে child সরবরাহ করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Fixed three-column grid
+
+SliverGrid(
+  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+    crossAxisCount: 3,
+    mainAxisSpacing: 8,
+    crossAxisSpacing: 8,
+  ),
+  delegate: SliverChildBuilderDelegate(
+    (context, index) => Card(child: Center(child: Text('$index'))),
+    childCount: 30,
+  ),
+);
+
+📌 B. Responsive maximum tile extent
+
+SliverGrid(
+  gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+    maxCrossAxisExtent: 160,
+    mainAxisSpacing: 8,
+    crossAxisSpacing: 8,
+  ),
+  delegate: SliverChildBuilderDelegate(
+    (context, index) => Card(child: Center(child: Text('$index'))),
+    childCount: 30,
+  ),
+);
+
+📌 C. Fixed main-axis extent
+
+SliverGrid(
+  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+    crossAxisCount: 2,
+    mainAxisExtent: 140,
+  ),
+  delegate: SliverChildBuilderDelegate(
+    (context, index) => Card(child: Center(child: Text('$index'))),
+    childCount: 20,
+  ),
+);
+
+📌 D. Grid and list in one viewport
+
+CustomScrollView(
+  slivers: [
+    SliverGrid(
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+      ),
+      delegate: SliverChildBuilderDelegate(
+        (context, index) => Card(child: Center(child: Text('Grid $index'))),
+        childCount: 8,
+      ),
+    ),
+    SliverList(
+      delegate: SliverChildBuilderDelegate(
+        (context, index) => ListTile(title: Text('List $index')),
+        childCount: 20,
+      ),
+    ),
+  ],
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- SliverGrid
+- RenderSliverGrid
+- SliverGridDelegate
+- SliverGridDelegateWithFixedCrossAxisCount
+- SliverGridDelegateWithMaxCrossAxisExtent
+- SliverGridLayout
+- SliverGridGeometry
+- SliverChildDelegate
+- SliverChildBuilderDelegate
+- SliverChildListDelegate
+- CustomScrollView
+- GridView
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a SliverGrid with three columns.
+2. Change crossAxisCount to two and four.
+3. Compare fixed count and maximum cross-axis extent delegates.
+4. Change mainAxisSpacing and crossAxisSpacing.
+5. Change childAspectRatio and observe tile size.
+6. Use mainAxisExtent to fix tile height.
+7. Create a horizontal CustomScrollView with SliverGrid.
+8. Combine SliverGrid with SliverList.
+9. Use SliverChildListDelegate for a small grid.
+10. Use SliverChildBuilderDelegate for a large grid.
 
 ================================================================================
 */
