@@ -1,185 +1,539 @@
-// File: 01.SpeechToText.dart
 import 'package:flutter/material.dart';
+import 'package:speech_to_text/speech_to_text.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const SpeechToTextPracticeApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class SpeechToTextPracticeApp extends StatelessWidget {
+  const SpeechToTextPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('01.SpeechToText Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Card(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: SpeechToTextPracticePage(),
+    );
+  }
+}
+
+class SpeechToTextPracticePage extends StatefulWidget {
+  const SpeechToTextPracticePage({super.key});
+
+  @override
+  State<SpeechToTextPracticePage> createState() =>
+      _SpeechToTextPracticePageState();
+}
+
+class _SpeechToTextPracticePageState extends State<SpeechToTextPracticePage> {
+  final SpeechToText _speech = SpeechToText();
+
+  bool _speechAvailable = false;
+  String _recognizedWords = '';
+  String _status = 'Initializing';
+  String? _errorMessage;
+
+  @override
+  void initState() {
+    super.initState();
+    _initializeSpeech();
+  }
+
+  Future<void> _initializeSpeech() async {
+    try {
+      final available = await _speech.initialize(
+        onStatus: (status) {
+          if (!mounted) return;
+          setState(() => _status = status);
+        },
+        onError: (error) {
+          if (!mounted) return;
+          setState(() => _errorMessage = error.errorMsg);
+        },
+      );
+
+      if (!mounted) return;
+
+      setState(() {
+        _speechAvailable = available;
+        _status = available ? 'Ready' : 'Speech recognition unavailable';
+      });
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _errorMessage = error.toString());
+    }
+  }
+
+  Future<void> _startListening() async {
+    if (!_speechAvailable || _speech.isListening) return;
+
+    setState(() {
+      _recognizedWords = '';
+      _errorMessage = null;
+    });
+
+    try {
+      await _speech.listen(
+        onResult: (result) {
+          if (!mounted) return;
+          setState(() => _recognizedWords = result.recognizedWords);
+        },
+        listenOptions: SpeechListenOptions(
+          partialResults: true,
+          cancelOnError: true,
+          listenMode: ListenMode.dictation,
+          listenFor: const Duration(seconds: 30),
+          pauseFor: const Duration(seconds: 3),
+        ),
+      );
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _errorMessage = error.toString());
+    }
+  }
+
+  Future<void> _stopListening() async {
+    await _speech.stop();
+  }
+
+  Future<void> _cancelListening() async {
+    await _speech.cancel();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isListening = _speech.isListening;
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('SpeechToText Practice')),
+      body: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          children: [
+            Text('Status: $_status'),
+            const SizedBox(height: 20),
+            Expanded(
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  border: Border.all(color: Colors.teal),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: SingleChildScrollView(
+                  child: Text(
+                    _recognizedWords.isEmpty
+                        ? 'Tap the microphone and speak...'
+                        : _recognizedWords,
+                    style: Theme.of(context).textTheme.bodyLarge,
+                  ),
+                ),
+              ),
+            ),
+            if (_errorMessage != null) ...[
+              const SizedBox(height: 12),
+              Text(
+                _errorMessage!,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+            ],
+            const SizedBox(height: 16),
+            Wrap(
+              spacing: 8,
               children: [
-                const Icon(Icons.extension, size: 64, color: Colors.deepPurple),
-                const SizedBox(height: 12),
-                Text('01.SpeechToText', textAlign: TextAlign.center),
-                const SizedBox(height: 12),
-                OutlinedButton(
-                  onPressed: () {},
-                  child: const Text('Plugin integration point'),
+                FilledButton.icon(
+                  onPressed: !_speechAvailable || isListening
+                      ? null
+                      : _startListening,
+                  icon: const Icon(Icons.mic),
+                  label: const Text('Start'),
+                ),
+                OutlinedButton.icon(
+                  onPressed: isListening ? _stopListening : null,
+                  icon: const Icon(Icons.stop),
+                  label: const Text('Stop'),
+                ),
+                TextButton(
+                  onPressed: isListening ? _cancelListening : null,
+                  child: const Text('Cancel'),
                 ),
               ],
             ),
-          ),
+          ],
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Card)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Card ]
-
-📌 Card-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - বর্তমান pubspec dependency না বদলে plugin integration-এর UI ও architectural boundary দেখানো।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর গুরুত্বপূর্ণ input, state, validation, callback ও accessibility parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: SpeechToText)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 SpeechToText ]
-
-📌 SpeechToText-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - SpeechToText কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `mainAxisSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `size`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `textAlign`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onPressed`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - SpeechToText-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. SpeechToText instance application session-এ একবার তৈরি করা হয়েছে।
+2. initialize() device speech recognition initialize করে; success হলে true return করে।
+3. onStatus listening/notListening/done status update করে।
+4. onError recognition error message দেয়।
+5. listen() speech recognition session শুরু করে।
+6. SpeechListenOptions listen duration, pause, locale ও recognition mode configure করে।
+7. onResult partial/final recognized text দেয়।
+8. stop() current session stop করে; cancel() session cancel করে।
+9. UI isListening state অনুযায়ী Start/Stop/Cancel button enable করে।
+10. SpeechToText initialize সফল না হলে listen call করা হয় না।
 
 ================================================================================
-🇧🇩 3. SPEECHTOTEXT – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – SPEECH TO TEXT
 ================================================================================
 
-SpeechToText:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. padding: এই ফাইলে ব্যবহৃত named argument
-  // 6. mainAxisSize: এই ফাইলে ব্যবহৃত named argument
-  // 7. size: এই ফাইলে ব্যবহৃত named argument
-  // 8. color: এই ফাইলে ব্যবহৃত named argument
-  // 9. height: এই ফাইলে ব্যবহৃত named argument
-  // 10. textAlign: এই ফাইলে ব্যবহৃত named argument
-  // 11. onPressed: এই ফাইলে ব্যবহৃত named argument
-  // 12. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 SpeechToText কী?
+   - speech_to_text external plugin; device/browser speech recognition service ব্যবহার করে voice-কে text-এ convert করে।
+   - এটি Widget নয়; SpeechToText controller-like service object।
+   - Intended use short commands, phrases ও intermittent recognition; continuous always-on transcription নয়।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Important lifecycle:
+   1. App session-এ initialize() একবার call করো।
+   2. initialize() true return না করলে listen ব্যবহার করো না।
+   3. listen() একেকটি recognition session শুরু করে।
+   4. onResult partial/final text update করে।
+   5. Session complete হলে stop/cancel lifecycle handle করো।
+   6. onStatus ও onError callback monitor করো।
+   7. Device/network/OS recognition time limit impose করতে পারে।
+   8. Android-এ short pause-এর পরে recognition stop হতে পারে।
+   9. Browser support browser/vendor অনুযায়ী ভিন্ন।
+   10. Password/health/financial-এর মতো sensitive speech recognition-এ পাঠিও না।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
-================================================================================
-
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - SpeechToText initialize/listen/stop/cancel flow বোঝা।
+   - SpeechListenOptions configure করা।
+   - Partial/final results handle করা।
+   - Locale selection ও permission configuration বোঝা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – SPEECHTOTEXT
 ================================================================================
 
-📌 A. Basic use
-   - `SpeechToText`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Package:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, padding` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+speech_to_text: ^7.4.0
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+📌 Import:
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+import 'package:speech_to_text/speech_to_text.dart';
 
-📌 G. Important Related Widgets / APIs:
-   - SpeechToText, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+📌 Constructor:
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে SpeechToText-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+SpeechToText()
+
+📌 Important methods:
+
+1. initialize({
+     SpeechErrorListener? onError,
+     SpeechStatusListener? onStatus,
+     bool debugLogging = false,
+     Duration finalTimeout = defaultFinalTimeout,
+     List<SpeechConfigOption>? options,
+   }) → Future<bool>
+
+   - Speech recognition service initialize করে।
+   - সফল হলে true return করে।
+   - একবার সফল initialize করার পর একই app session-এ পুনরায় initialize প্রয়োজন নেই।
+
+2. listen({
+     SpeechResultListener? onResult,
+     SpeechSoundLevelChange? onSoundLevelChange,
+     SpeechListenOptions? listenOptions,
+     ...
+   }) → Future<void>
+
+   - Recognition session start করে।
+   - onResult recognized text দেয়।
+
+3. stop() → Future<void>
+   - Current recognition session stop করে।
+
+4. cancel() → Future<void>
+   - Current session cancel করে; result discard হতে পারে।
+
+5. locales() → Future<List<LocaleName>>
+   - Installed recognition locales দেয়।
+
+6. systemLocale() → Future<LocaleName?>
+   - Device default speech locale দেয়।
+
+7. hasPermission → bool
+   - Microphone/speech permission state।
+
+8. isAvailable → bool
+   - Speech recognition available কি না।
+
+9. isListening → bool
+   - Currently listening কি না।
+
+10. isNotListening → bool
+    - Currently listening নয় কি না।
+
+11. lastError → SpeechRecognitionError?
+    - Last recognition error।
+
+12. lastStatus → String
+    - Last recognition status।
+
+================================================================================
+🇧🇩 4.1 SPEECHLISTENOPTIONS – SESSION CONFIGURATION
+================================================================================
+
+SpeechListenOptions({
+  bool cancelOnError = false,
+  bool partialResults = true,
+  bool onDevice = false,
+  ListenMode listenMode = ListenMode.confirmation,
+  int sampleRate = 0,
+  bool autoPunctuation = false,
+  bool enableHapticFeedback = false,
+  Duration? pauseFor,
+  Duration? listenFor,
+  String? localeId,
+  List<String>? contextualPhrases,
+})
+
+1. cancelOnError → bool
+   - Permanent error হলে session auto cancel।
+
+2. partialResults → bool
+   - Interim/partial text callback enable করে।
+
+3. onDevice → bool
+   - Device-local recognition attempt; unavailable হলে session fail হতে পারে।
+
+4. listenMode → ListenMode
+   - Recognition engine-এর expected speech type।
+
+5. sampleRate → int
+   - Platform-specific audio sample rate option।
+
+6. autoPunctuation → bool
+   - Supported platform-এ punctuation automatically add করে।
+
+7. enableHapticFeedback → bool
+   - Supported platform-এ haptic feedback enable করে।
+
+8. pauseFor → Duration?
+   - Speech pause-এর maximum duration।
+
+9. listenFor → Duration?
+   - Maximum listen duration।
+
+10. localeId → String?
+    - Recognition locale identifier।
+
+11. contextualPhrases → List<String>?
+    - Recognition context hints, supported platform-এ।
+
+📌 listen() পুরোনো আলাদা listenFor/pauseFor/localeId ইত্যাদি parameters deprecated করেছে;
+   নতুন code-এ SpeechListenOptions ব্যবহার করো।
+
+================================================================================
+🇧🇩 4.2 LISTENMODE – ENUM
+================================================================================
+
+1. ListenMode.confirmation
+   - Short confirmation/command phrases; default।
+
+2. ListenMode.dictation
+   - Longer spoken text/sentences।
+
+3. ListenMode.search
+   - Search terms/phrases।
+
+4. ListenMode.navigation
+   - Navigation-related phrases।
+
+5. ListenMode.precise
+   - More precise recognition mode, যেখানে supported।
+
+================================================================================
+🇧🇩 4.3 SPEECHRECOGNITIONRESULT – IMPORTANT PROPERTIES
+================================================================================
+
+1. recognizedWords → String
+   - Recognized text।
+
+2. finalResult → bool
+   - Final result কি না; false হলে partial result।
+
+3. alternates → List<SpeechRecognitionWords>
+   - Alternative recognition candidates, যেখানে available।
+
+4. confidence → double
+   - Recognition confidence, platform support অনুযায়ী।
+
+📌 Partial result বারবার update হতে পারে; finalResult true হলে current recognition result final।
+
+================================================================================
+🇧🇩 4.4 SPEECHRECOGNITIONERROR / LOCALE
+================================================================================
+
+📌 SpeechRecognitionError:
+
+1. errorMsg → String
+   - Error message/code।
+
+2. permanent → bool
+   - Error permanent কি না।
+
+📌 LocaleName:
+
+1. localeId → String
+   - Locale identifier; যেমন en_US।
+
+2. name → String
+   - Human-readable locale name।
+
+📌 SpeechStatusListener:
+   - Status strings: listening, notListening, done।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. SpeechToText
+   - Recognition service instance।
+
+2. SpeechListenOptions
+   - Per-session options।
+
+3. SpeechRecognitionResult
+   - Recognized text/result data।
+
+4. SpeechRecognitionError
+   - Recognition error information।
+
+5. LocaleName
+   - Available language/locale information।
+
+6. ListenMode
+   - Recognition mode enum।
+
+7. SpeechErrorListener
+   - Error callback typedef।
+
+8. SpeechStatusListener
+   - Status callback typedef।
+
+9. SpeechResultListener
+   - Result callback typedef।
+
+10. SpeechSoundLevelChange
+    - Input sound level callback typedef।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Initialize once
+
+final speech = SpeechToText();
+
+final available = await speech.initialize(
+  onStatus: (status) => debugPrint(status),
+  onError: (error) => debugPrint(error.errorMsg),
+);
+
+📌 B. Start listening
+
+await speech.listen(
+  onResult: (result) {
+    debugPrint(result.recognizedWords);
+  },
+  listenOptions: SpeechListenOptions(
+    partialResults: true,
+    listenMode: ListenMode.dictation,
+  ),
+);
+
+📌 C. Stop/cancel
+
+await speech.stop();
+await speech.cancel();
+
+📌 D. Choose language
+
+final locales = await speech.locales();
+final systemLocale = await speech.systemLocale();
+
+// Use a selected LocaleName.localeId:
+await speech.listen(
+  onResult: onResult,
+  listenOptions: SpeechListenOptions(
+    localeId: systemLocale?.localeId,
+  ),
+);
+
+📌 E. On-device recognition
+
+SpeechListenOptions(
+  onDevice: true,
+  listenMode: ListenMode.dictation,
+);
+
+📌 F. Sound level
+
+await speech.listen(
+  onResult: onResult,
+  onSoundLevelChange: (level) {
+    // Update a microphone level indicator.
+  },
+);
+
+📌 G. Android setup
+   - AndroidManifest.xml-এ android.permission.RECORD_AUDIO যোগ করো।
+   - Target SDK 30+ হলে queries-এ android.speech.RecognitionService intent যোগ করো।
+
+📌 H. iOS/macOS setup
+   - Info.plist-এ NSSpeechRecognitionUsageDescription যোগ করো।
+   - Info.plist-এ NSMicrophoneUsageDescription যোগ করো।
+   - macOS entitlements-এ audio-input permission configure করো।
+
+📌 I. Platform notes
+   - Android/iOS/macOS/Web supported।
+   - Windows speech support partial/beta depending on package version।
+   - Linux speech recognition supported নয়।
+   - Web support only selected browsers।
+
+📌 J. Privacy
+   - Speech recognition may use network services.
+   - onDevice true only when device supports local recognition.
+   - Password/health/financial sensitive speech process করো না।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND APIS
+================================================================================
+
+- SpeechToText
+- SpeechListenOptions
+- SpeechRecognitionResult
+- SpeechRecognitionError
+- LocaleName
+- ListenMode
+- SpeechConfigOption
+- SpeechErrorListener
+- SpeechStatusListener
+- SpeechResultListener
+- SpeechSoundLevelChange
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and initialize speech recognition.
+2. Speak a short sentence and display partial results.
+3. Stop and cancel listening separately.
+4. Show listening/notListening/done status.
+5. Display recognition errors.
+6. Load available locales and select one.
+7. Use ListenMode.search and ListenMode.dictation.
+8. Set listenFor and pauseFor durations.
+9. Test onDevice recognition where supported.
+10. Explain why speech_to_text is not intended for continuous always-on transcription.
 
 ================================================================================
 */
