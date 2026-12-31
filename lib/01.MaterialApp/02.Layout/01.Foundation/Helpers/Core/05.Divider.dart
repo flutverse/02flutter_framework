@@ -1,190 +1,277 @@
-// File: 01.Divider.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const DividerPracticeApp());
+
+class DividerPracticeApp extends StatelessWidget {
+  const DividerPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('01.Divider Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Divider(
-          // 🏷️ height: layout height
-          // 🔹 Default: 16.0
-          // 📋 All Options: [double বা null]
-          height: 24,
-          // 🏷️ thickness: line thickness
-          // 🔹 Default: 1.0
-          // 📋 All Options: [double বা null]
-          thickness: 2,
-          // 🏷️ indent: বাম inset
-          // 🔹 Default: 0.0
-          // 📋 All Options: [double বা null]
-          indent: 24,
-          // 🏷️ endIndent: ডান inset
-          // 🔹 Default: 0.0
-          // 📋 All Options: [double বা null]
-          endIndent: 24,
-          // 🏷️ color: line color
-          // 🔹 Default: theme
-          // 📋 All Options: [Color বা null]
-          color: Colors.deepPurple,
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Divider Practice')),
+        body: Center(
+          child: Divider(
+            height: 24,
+            thickness: 2,
+            indent: 24,
+            endIndent: 24,
+            color: Colors.deepPurple,
+            radius: BorderRadius.circular(2),
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Divider)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Divider ]
-
-📌 Divider-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - horizontal separator আঁকা।
-
-2. প্যারামিটার ম্যাপিং:
-   - উদাহরণে constructor-এর গুরুত্বপূর্ণ parameter-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-   - layout, style, callback এবং accessibility option-গুলো প্রয়োগসহ ব্যাখ্যা করা হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Divider)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Divider ]
-
-📌 Divider-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Divider কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Default`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Options`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `thickness`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `indent`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `endIndent`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Divider-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. MaterialApp অ্যাপের root widget।
+2. Scaffold একটি Material page structure তৈরি করে।
+3. Center Divider-কে available horizontal space-এর মধ্যে রাখে।
+4. height: 24 divider-এর মোট vertical layout extent নির্ধারণ করে।
+5. thickness: 2 আঁকা horizontal line-এর thickness নির্ধারণ করে।
+6. indent ও endIndent line-এর leading এবং trailing পাশে ফাঁকা জায়গা রাখে।
+7. color line-এর রং নির্ধারণ করে।
+8. radius line-এর rounded corner নির্ধারণ করে।
 
 ================================================================================
-🇧🇩 3. DIVIDER – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – DIVIDER
 ================================================================================
 
-Divider:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. height: এই ফাইলে ব্যবহৃত named argument
-  // 6. Default: এই ফাইলে ব্যবহৃত named argument
-  // 7. Options: এই ফাইলে ব্যবহৃত named argument
-  // 8. thickness: এই ফাইলে ব্যবহৃত named argument
-  // 9. indent: এই ফাইলে ব্যবহৃত named argument
-  // 10. endIndent: এই ফাইলে ব্যবহৃত named argument
-  // 11. color: এই ফাইলে ব্যবহৃত named argument
-  // 12. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 Divider-এর কাজ:
+   - Content group, ListTile বা section-এর মধ্যে horizontal separator আঁকে।
+   - Divider একটি StatelessWidget এবং এর child parameter নেই।
+   - Divider-এর মোট height এবং visible line thickness আলাদা বিষয়।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. height হলো divider-এর মোট vertical extent; line এই extent-এর মাঝখানে থাকে।
+   2. thickness হলো দৃশ্যমান horizontal line-এর thickness।
+   3. indent leading edge-এ ফাঁকা জায়গা রাখে।
+   4. endIndent trailing edge-এ ফাঁকা জায়গা রাখে।
+   5. color null হলে DividerThemeData/Theme-এর default color ব্যবহৃত হয়।
+   6. radius দিয়ে line-এর rounded corner নির্ধারণ করা যায়।
+   7. Divider horizontal; vertical separator-এর জন্য VerticalDivider ব্যবহার করো।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
-================================================================================
-
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 শেখার লক্ষ্য:
+   - height ও thickness-এর পার্থক্য বোঝা।
+   - indent ও endIndent ব্যবহার করা।
+   - DividerThemeData থেকে inherited style বোঝা।
+   - Divider ও VerticalDivider-এর ব্যবহার আলাদা করা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – DIVIDER
 ================================================================================
 
-📌 A. Basic use
-   - `Divider`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+Divider({
+  Key? key,
+  double? height,
+  double? thickness,
+  double? indent,
+  double? endIndent,
+  Color? color,
+  BorderRadiusGeometry? radius,
+})
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, height` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+📌 Constructor Parameters:
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. key
+   - Type: Key?
+   - Default: null
+   - Widget identity নির্ধারণে ব্যবহৃত হয়।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. height
+   - Type: double?
+   - Default: DividerThemeData.space; তা null হলে 16.0।
+   - Divider-এর মোট height extent।
 
-📌 G. Important Related Widgets / APIs:
-   - Divider, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. thickness
+   - Type: double?
+   - Default: DividerThemeData.thickness; তা null হলে 0.0।
+   - Horizontal line-এর thickness। 0.0 হলে device pixel অনুযায়ী এক pixel line আঁকা হয়।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Divider-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+4. indent
+   - Type: double?
+   - Default: DividerThemeData.indent; তা null হলে 0.0।
+   - Leading edge-এর empty space।
+
+5. endIndent
+   - Type: double?
+   - Default: DividerThemeData.endIndent; তা null হলে 0.0।
+   - Trailing edge-এর empty space।
+
+6. color
+   - Type: Color?
+   - Default: Theme/DividerTheme থেকে effective color।
+   - Line-এর রং।
+
+7. radius
+   - Type: BorderRadiusGeometry?
+   - Default: DividerThemeData.radius; তা null হলে default border radius।
+   - Line-এর corner radius।
+
+📌 height, thickness, indent ও endIndent null অথবা non-negative value হতে হবে।
+
+================================================================================
+🇧🇩 4.1 DIVIDERTHEMEDATA – RELATED THEME API
+================================================================================
+
+DividerThemeData({
+  Color? color,
+  double? space,
+  double? thickness,
+  double? indent,
+  double? endIndent,
+  BorderRadiusGeometry? radius,
+})
+
+📌 Relevant properties:
+   - color: divider line-এর theme color।
+   - space: Divider-এর height বা VerticalDivider-এর width।
+   - thickness: line thickness।
+   - indent: leading/top inset।
+   - endIndent: trailing/bottom inset।
+   - radius: line corner radius।
+
+📌 DividerTheme ব্যবহার করে descendant Divider ও VerticalDivider-এর style
+   এক জায়গা থেকে configure করা যায়।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. VerticalDivider
+   - Vertical separator আঁকে; width, thickness, indent, endIndent, color ও radius
+     configure করা যায়।
+
+2. DividerTheme
+   - Descendant divider widgets-এর theme সরবরাহ করে।
+
+3. DividerThemeData
+   - Divider-এর shared style values ধারণ করে।
+
+4. ListTile.divideTiles()
+   - ListTile collection-এর মাঝে divider তৈরি করার helper।
+
+5. PopupMenuDivider
+   - PopupMenuItem-গুলোর মধ্যে separator দেখায়।
+
+6. BorderRadiusGeometry
+   - Divider-এর rounded corner configuration-এর type।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Basic Divider
+
+const Divider();
+
+📌 B. Custom thickness and color
+
+const Divider(
+  thickness: 2,
+  color: Colors.teal,
+);
+
+📌 C. Indented Divider
+
+const Divider(
+  indent: 24,
+  endIndent: 24,
+);
+
+📌 D. Rounded Divider
+
+Divider(
+  thickness: 3,
+  radius: BorderRadius.circular(4),
+  color: Colors.teal,
+);
+
+📌 E. Divider inside a Column
+
+Column(
+  children: const [
+    ListTile(title: Text('First item')),
+    Divider(),
+    ListTile(title: Text('Second item')),
+  ],
+);
+
+📌 F. VerticalDivider inside a Row
+
+SizedBox(
+  height: 80,
+  child: Row(
+    children: const [
+      Text('Left'),
+      VerticalDivider(
+        width: 24,
+        thickness: 2,
+        color: Colors.teal,
+      ),
+      Text('Right'),
+    ],
+  ),
+);
+
+📌 G. Configure DividerTheme
+
+DividerTheme(
+  data: const DividerThemeData(
+    color: Colors.teal,
+    thickness: 2,
+    space: 24,
+    indent: 12,
+    endIndent: 12,
+  ),
+  child: const Column(
+    children: [
+      Divider(),
+      Divider(),
+    ],
+  ),
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Divider
+- VerticalDivider
+- DividerTheme
+- DividerThemeData
+- PopupMenuDivider
+- ListTile
+- ListTile.divideTiles
+- BorderRadiusGeometry
+- Row
+- Column
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Display a basic Divider between two Text widgets.
+2. Change height and thickness separately.
+3. Apply indent and endIndent.
+4. Set a custom color and radius.
+5. Use DividerThemeData to style multiple Dividers.
+6. Display a VerticalDivider between two widgets in a Row.
+7. Compare Divider with ListTile.divideTiles().
+8. Test Divider inside a Column and a ListView.
 
 ================================================================================
 */
