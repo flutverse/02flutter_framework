@@ -1,165 +1,174 @@
-// File: 07.AlignmentGeometry.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const AlignmentGeometryPracticeApp());
+
+class AlignmentGeometryPracticeApp extends StatelessWidget {
+  const AlignmentGeometryPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('07.AlignmentGeometry Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Align(
-          alignment: Alignment.bottomRight,
-          widthFactor: 2,
-          heightFactor: 2,
-          child: const Icon(Icons.place),
+  Widget build(BuildContext context) {
+    const AlignmentGeometry alignment = AlignmentDirectional.centerStart;
+
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('AlignmentGeometry Practice')),
+        body: Center(
+          child: Directionality(
+            textDirection: TextDirection.rtl,
+            child: Container(
+              width: 240,
+              height: 160,
+              color: Colors.deepPurple.shade100,
+              child: Align(
+                alignment: alignment,
+                child: const Icon(Icons.place, size: 40),
+              ),
+            ),
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Align)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Align ]
-
-📌 Align-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - parent-এর মধ্যে child-এর alignment নিয়ন্ত্রণ করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর layout, sizing, direction, child এবং callback parameter-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: AlignmentGeometry)
+🇧🇩 2. CLASS OVERVIEW – ALIGNMENTGEOMETRY
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 AlignmentGeometry ]
+📌 AlignmentGeometry কী?
+   - AlignmentGeometry হলো alignment value-এর abstract base class।
+   - Alignment ও AlignmentDirectional—দুই ধরনের alignment value এই type-এ
+     গ্রহণ করা যায়।
+   - Align, FittedBox, FractionallySizedBox এবং আরও কিছু API-তে ব্যবহৃত হয়।
 
-📌 AlignmentGeometry-এর মূল কাজ ও ভূমিকা (Purpose & Role):
+📌 Inheritance:
+   Object → AlignmentGeometry
+                   ├── Alignment
+                   │      └── FractionalOffset
+                   └── AlignmentDirectional
 
-1. উদ্দেশ্য (Purpose):
-   - AlignmentGeometry কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `alignment`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `widthFactor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `heightFactor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - AlignmentGeometry-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+📌 মূল উদ্দেশ্য:
+   - API-কে physical alignment অথবা direction-aware alignment—দুই ধরনের value
+     গ্রহণ করার সুযোগ দেওয়া।
+   - resolve(TextDirection) দিয়ে generic value-কে concrete Alignment-এ convert করা।
 
 ================================================================================
-🇧🇩 3. ALIGNMENTGEOMETRY – API / CONFIGURATION REFERENCE
+🇧🇩 3. CONSTRUCTORS AND FACTORY CONSTRUCTORS
 ================================================================================
 
-AlignmentGeometry:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. alignment: এই ফাইলে ব্যবহৃত named argument
-  // 6. widthFactor: এই ফাইলে ব্যবহৃত named argument
-  // 7. heightFactor: এই ফাইলে ব্যবহৃত named argument
-  // 8. Widget: এই ফাইলে ব্যবহৃত named argument
+1. const AlignmentGeometry()
+   - Abstract const constructor।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+2. AlignmentGeometry.xy(double x, double y)
+   - Factory constructor; Alignment তৈরি করে।
+
+3. AlignmentGeometry.directional(double start, double y)
+   - Factory constructor; AlignmentDirectional তৈরি করে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – ALIGNMENTGEOMETRY
+🇧🇩 4. CONSTANTS
 ================================================================================
 
-AlignmentGeometry:
-  // এই ফাইলে শনাক্ত companion/configuration type: AlignmentGeometry
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 Physical alignment constants:
+   - topLeft
+   - topCenter
+   - topRight
+   - centerLeft
+   - center
+   - centerRight
+   - bottomLeft
+   - bottomCenter
+   - bottomRight
+
+📌 Directional alignment constants:
+   - topStart
+   - topCenter
+   - topEnd
+   - centerStart
+   - center
+   - centerEnd
+   - bottomStart
+   - bottomCenter
+   - bottomEnd
+
+📌 Note:
+   - একই নামের topCenter, center ও bottomCenter constants উভয় coordinate family-তে
+     একই visual vertical/horizontal center নির্দেশ করে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 5. METHODS
 ================================================================================
 
-📌 A. Basic use
-   - `AlignmentGeometry`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. add(AlignmentGeometry other) → AlignmentGeometry
+   - দুই AlignmentGeometry value যোগ করে।
+   - Mixed Alignment ও AlignmentDirectional যোগ হলে intermediate mixed
+     geometry তৈরি হতে পারে।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, alignment` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+2. resolve(TextDirection? direction) → Alignment
+   - Directional component-কে physical x coordinate-এ convert করে।
+   - Mixed geometry-ও resolve করে concrete Alignment ফেরত দেয়।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+3. toString() → String
+   - AlignmentGeometry-এর string representation দেয়।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+================================================================================
+🇧🇩 6. OPERATORS AND STATIC METHOD
+================================================================================
 
-📌 G. Important Related Widgets / APIs:
-   - AlignmentGeometry, AlignmentGeometry, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+📌 Operators:
+   - a * factor: alignment coordinate scale করে।
+   - a / factor: coordinate ভাগ করে।
+   - a ~/ factor: integer division করে।
+   - a % factor: coordinate remainder হিসাব করে।
+   - -a: alignment coordinate negate করে।
+   - a == b: value equality পরীক্ষা করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে AlignmentGeometry-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+📌 Static method:
+
+AlignmentGeometry.lerp(
+  AlignmentGeometry? a,
+  AlignmentGeometry? b,
+  double t,
+)
+
+   - দুই AlignmentGeometry-এর মধ্যে linear interpolation করে।
+   - Input null হলে Alignment.center থেকে বা পর্যন্ত interpolate করে।
+   - Mixed subtype হলে result resolve() করে concrete Alignment-এ convert করা যায়।
+
+================================================================================
+🇧🇩 7. RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Alignment
+- AlignmentDirectional
+- FractionalOffset
+- Directionality
+- TextDirection
+- Align
+- Center
+- FittedBox
+- FractionallySizedBox
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. AlignmentGeometry type variable-এ Alignment assign করো।
+2. একই variable-এ AlignmentDirectional assign করো।
+3. AlignmentGeometry.xy() ব্যবহার করো।
+4. AlignmentGeometry.directional() ব্যবহার করো।
+5. LTR ও RTL Directionality-তে resolve() পরীক্ষা করো।
+6. AlignmentGeometry.lerp() দিয়ে দুই alignment-এর মাঝের value তৈরি করো।
+7. Alignment ও AlignmentDirectional যোগ করে mixed geometry তৈরি করো।
+8. Align widget-এ AlignmentGeometry variable ব্যবহার করো।
 
 ================================================================================
 */
