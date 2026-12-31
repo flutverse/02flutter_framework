@@ -7,15 +7,15 @@ class ColorConstructorsApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const Color hexColor = Color(0xFF42A5F5);
+    const Color hexColor = Color(0xFF26A69A);
     const Color fromColor = Color.from(
       alpha: 1,
-      red: 0.2588,
-      green: 0.6471,
-      blue: 0.9608,
+      red: 0.1490,
+      green: 0.6510,
+      blue: 0.6039,
     );
-    const Color argbColor = Color.fromARGB(255, 66, 165, 245);
-    const Color rgboColor = Color.fromRGBO(66, 165, 245, 1);
+    const Color argbColor = Color.fromARGB(255, 38, 166, 154);
+    const Color rgboColor = Color.fromRGBO(38, 166, 154, 1);
 
     const colors = [
       hexColor,
@@ -25,6 +25,7 @@ class ColorConstructorsApp extends StatelessWidget {
     ];
 
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('Color Constructors Practice')),
@@ -52,7 +53,7 @@ class ColorConstructorsApp extends StatelessWidget {
 🇧🇩 1. COLOR – CONSTRUCTOR EXAMPLE BREAKDOWN
 ================================================================================
 
-1. Color(0xFF42A5F5) hexadecimal ARGB value থেকে Color তৈরি করে।
+1. Color(0xFF26A69A) hexadecimal ARGB value থেকে Color তৈরি করে।
 2. Color.from() floating-point alpha/red/green/blue channel ব্যবহার করে।
 3. Color.fromARGB() integer ARGB channel ব্যবহার করে।
 4. Color.fromRGBO() integer RGB channel ও opacity ব্যবহার করে।
@@ -65,7 +66,7 @@ class ColorConstructorsApp extends StatelessWidget {
 
 📌 A. Color(int value)
 
-const Color color = Color(0xFF42A5F5);
+const Color color = Color(0xFF26A69A);
 
    - Lower 32 bits থেকে sRGB color তৈরি করে।
    - Format: 0xAARRGGBB।
@@ -78,9 +79,9 @@ const Color color = Color(0xFF42A5F5);
 
 const Color color = Color.from(
   alpha: 1.0,
-  red: 0.2588,
-  green: 0.6471,
-  blue: 0.9608,
+  red: 0.1490,
+  green: 0.6510,
+  blue: 0.6039,
   colorSpace: ColorSpace.sRGB,
 );
 
@@ -91,7 +92,7 @@ const Color color = Color.from(
 
 📌 C. Color.fromARGB()
 
-const Color color = Color.fromARGB(255, 66, 165, 245);
+const Color color = Color.fromARGB(255, 38, 166, 154);
 
    - চারটি integer channel নেয়।
    - Signature: Color.fromARGB(int a, int r, int g, int b)
@@ -100,7 +101,7 @@ const Color color = Color.fromARGB(255, 66, 165, 245);
 
 📌 D. Color.fromRGBO()
 
-const Color color = Color.fromRGBO(66, 165, 245, 1.0);
+const Color color = Color.fromRGBO(38, 166, 154, 1.0);
 
    - Red, Green, Blue integer channel এবং Opacity double নেয়।
    - Signature: Color.fromRGBO(int r, int g, int b, double opacity)
@@ -207,15 +208,15 @@ ColorSpace.displayP3
 
 📌 A. Alpha transparency
 
-const Color translucent = Color.fromARGB(128, 66, 165, 245);
+const Color translucent = Color.fromARGB(128, 38, 166, 154);
 
 📌 B. Change alpha withValues
 
-final Color translucent = Colors.blue.withValues(alpha: 0.3);
+final Color translucent = Colors.teal.withValues(alpha: 0.3);
 
 📌 C. Change one channel
 
-final Color customBlue = Colors.blue.withValues(
+final Color customTeal = Colors.teal.withValues(
   red: 0.2,
   green: 0.4,
 );
@@ -235,7 +236,7 @@ final Color blended = Color.alphaBlend(
 
 final Color? middle = Color.lerp(
   Colors.red,
-  Colors.blue,
+  Colors.teal,
   0.5,
 );
 
