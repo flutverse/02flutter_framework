@@ -100,8 +100,8 @@ typography configure করা হয়েছে। UI-তে configured text styl
 ================================================================================
 CupertinoThemeData কোনো widget নয়; এটি CupertinoTheme-এর configuration class।
 এতে Cupertino UI-এর brightness, color এবং text style-এর মতো বৈশিষ্ট্য
-নির্ধারণ করা হয়। CupertinoApp-এর theme/darkTheme অথবা CupertinoTheme-এর data
-property-তে এটি ব্যবহার করা যায়।
+নির্ধারণ করা হয়। CupertinoApp-এর theme অথবা CupertinoTheme-এর data property-তে
+এটি ব্যবহার করা যায়।
 
 ================================================================================
 🇧🇩 4. MAIN API REFERENCE
@@ -111,7 +111,8 @@ property-তে এটি ব্যবহার করা যায়।
 - scaffoldBackgroundColor: Color; page scaffold-এর background।
 - barBackgroundColor: Color; navigation bar background।
 - textTheme: CupertinoTextThemeData; text style collection।
-- applyThemeToAll: bool; Cupertino theme application-এর বিস্তার নিয়ন্ত্রণ করে।
+- applyThemeToAll: bool; বর্তমানে CupertinoSwitch ও Material Switch.adaptive-এর মতো
+  supported widget-এ Cupertino primaryColor প্রয়োগ করে; default false।
 - copyWith(...): বিদ্যমান data থেকে পরিবর্তিত theme data তৈরি করে।
 - resolveFrom(BuildContext): context অনুযায়ী dynamic color-সহ theme resolve করে।
 
@@ -122,7 +123,6 @@ property-তে এটি ব্যবহার করা যায়।
 - CupertinoTheme: theme data subtree-তে সরবরাহ করে।
 - CupertinoTheme.of(context): কার্যকর theme data দেয়।
 - CupertinoApp.theme: app-এর light/default theme।
-- CupertinoApp.darkTheme: dark appearance-এর theme।
 - Brightness: light ও dark enum value।
 
 ================================================================================
@@ -131,7 +131,8 @@ property-তে এটি ব্যবহার করা যায়।
 - primaryColor ও scaffoldBackgroundColor পরিবর্তন করে দেখুন।
 - textTheme-এ navLargeTitleTextStyle ও actionTextStyle configure করুন।
 - copyWith() দিয়ে শুধু একটি property পরিবর্তন করুন।
-- একই theme light এবং dark appearance-এ পরীক্ষা করুন।
+- brightness null রেখে system appearance follow করুন; নির্দিষ্ট brightness দিয়ে
+  light/dark appearance পরীক্ষা করুন।
 
 ================================================================================
 🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
@@ -150,6 +151,6 @@ property-তে এটি ব্যবহার করা যায়।
 1. একটি light CupertinoThemeData তৈরি করুন।
 2. navTitleTextStyle-এর font size পরিবর্তন করুন।
 3. copyWith() ব্যবহার করে primaryColor পরিবর্তন করুন।
-4. theme এবং darkTheme আলাদা করে configure করুন।
+4. brightness property দিয়ে light ও dark appearance configure করুন।
 ================================================================================
 */
