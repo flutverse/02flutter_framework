@@ -211,7 +211,9 @@ MediaQuery({
    - MediaQuery.displayFeaturesOf(context) / maybeDisplayFeaturesOf(context)
    - MediaQuery.displayCornerRadiiOf(context) / maybeDisplayCornerRadiiOf(context)
    - MediaQuery.systemGestureInsetsOf(context) / maybeSystemGestureInsetsOf(context)
+   - MediaQuery.maybeWidthOf(context)
    - MediaQuery.maybeTextScalerOf(context)
+   - MediaQuery.maybePlatformBrightnessOf(context)
    - maybeLineHeightScaleFactorOverrideOf(), maybeLetterSpacingOverrideOf(),
      maybeWordSpacingOverrideOf(), maybeParagraphSpacingOverrideOf()
 
@@ -228,7 +230,7 @@ MediaQueryData({
   double devicePixelRatio = 1.0,
   @Deprecated('Use textScaler instead.')
   double textScaleFactor = 1.0,
-  TextScaler textScaler, // Default: framework's unspecified text scaler
+  TextScaler textScaler = _kUnspecifiedTextScaler, // Framework-private default sentinel
   Brightness platformBrightness = Brightness.light,
   EdgeInsets padding = EdgeInsets.zero,
   EdgeInsets viewInsets = EdgeInsets.zero,
