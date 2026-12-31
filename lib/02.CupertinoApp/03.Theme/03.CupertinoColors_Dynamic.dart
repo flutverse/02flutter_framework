@@ -15,6 +15,7 @@ class DynamicColorApp extends StatelessWidget {
 
     return const CupertinoApp(
       debugShowCheckedModeBanner: false,
+      theme: CupertinoThemeData(primaryColor: CupertinoColors.systemTeal),
       home: DynamicColorPage(panelColor: panelColor),
     );
   }
