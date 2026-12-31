@@ -1,159 +1,236 @@
-// File: 22.Directionality.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const DirectionalityPracticeApp());
+
+class DirectionalityPracticeApp extends StatelessWidget {
+  const DirectionalityPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('22.Directionality Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: Directionality(
-          textDirection: TextDirection.rtl,
-          child: const Text("RTL direction"),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Directionality Practice')),
+        body: Center(
+          child: Directionality(
+            textDirection: TextDirection.rtl,
+            child: Container(
+              padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 16, 12),
+              color: Colors.deepPurple.shade100,
+              child: const Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text('First'),
+                  SizedBox(width: 8),
+                  Icon(Icons.arrow_forward),
+                  SizedBox(width: 8),
+                  Text('Second'),
+                ],
+              ),
+            ),
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Directionality)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Directionality ]
-
-📌 Directionality-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - subtree-এর text direction নির্ধারণ করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর layout, sizing, direction, child এবং callback parameter-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Directionality)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Directionality ]
-
-📌 Directionality-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Directionality কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `textDirection`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - এটি state, controller বা layout configuration-এর সঙ্গে সম্পর্কিত হতে পারে।
-   - Controller ব্যবহার করলে lifecycle শেষে `dispose()` করতে হবে; callback-এ state পরিবর্তন হলে parent rebuild হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Directionality-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. MaterialApp অ্যাপের root widget।
+2. Scaffold একটি Material page structure তৈরি করে।
+3. Center Directionality widget-কে body-এর কেন্দ্রে রাখে।
+4. Directionality textDirection: TextDirection.rtl দিয়ে subtree-এর direction
+   right-to-left নির্ধারণ করে।
+5. Row, Text এবং directional padding inherited TextDirection অনুযায়ী layout
+   behavior নির্ধারণ করে।
+6. EdgeInsetsDirectional-এর start/end left/right-এর বদলে direction অনুযায়ী
+   resolve হয়।
 
 ================================================================================
-🇧🇩 3. DIRECTIONALITY – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING WIDGET FOCUSED EXPLANATION – DIRECTIONALITY
 ================================================================================
 
-Directionality:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. textDirection: এই ফাইলে ব্যবহৃত named argument
-  // 6. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 Directionality-এর কাজ:
+   - Subtree-এর TextDirection নির্ধারণ করে।
+   - Text layout, Row-এর horizontal ordering এবং directional geometry resolve
+     করতে ব্যবহৃত হয়।
+   - MaterialApp সাধারণত locale অনুযায়ী app-এর জন্য Directionality সরবরাহ করে;
+     তাই পুরো app-এ আলাদা Directionality wrapper সাধারণত দরকার হয় না।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. Directionality একটি InheritedWidget।
+   2. textDirection ও child দুটিই required।
+   3. TextDirection.ltr হলো left-to-right।
+   4. TextDirection.rtl হলো right-to-left।
+   5. Directionality.of(context) নিকটতম Directionality-এর value দেয়।
+   6. Directionality.maybeOf(context) না থাকলে null ফেরত দিতে পারে।
+   7. TextDirection পরিবর্তিত হলে dependent widgets rebuild হতে পারে।
+
+📌 Direction-aware APIs:
+   - EdgeInsetsDirectional: start/end padding।
+   - AlignmentDirectional: start/end alignment।
+   - BorderRadiusDirectional: start/end corner radius।
+   - Row: TextDirection অনুযায়ী horizontal ordering নির্ধারণ করতে পারে।
+   - Text: TextDirection অনুযায়ী text layout করে।
+
+📌 শেখার লক্ষ্য:
+   - LTR ও RTL direction বোঝা।
+   - Directionality.of(context) ব্যবহার করা।
+   - Directional ও non-directional geometry-এর পার্থক্য বোঝা।
+   - App-level এবং local Directionality-এর ব্যবহার বুঝতে পারা।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – প্রাসঙ্গিক CONFIGURATION / STYLE CLASS
+🇧🇩 4. MAIN API REFERENCE – DIRECTIONALITY
 ================================================================================
 
-প্রাসঙ্গিক configuration / style class:
-  // এই ফাইলে শনাক্ত companion/configuration type: প্রাসঙ্গিক configuration / style class
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+Directionality({
+  Key? key,
+  required TextDirection textDirection,
+  required Widget child,
+})
+
+📌 Constructor Parameters:
+
+1. key
+   - Type: Key?
+   - Default: null
+   - Widget identity নির্ধারণে ব্যবহৃত হয়।
+
+2. textDirection
+   - Type: TextDirection
+   - Required: Yes
+   - Subtree-এর text direction নির্ধারণ করে।
+
+3. child
+   - Type: Widget
+   - Required: Yes
+   - যে subtree-তে directionality value সরবরাহ করা হবে।
+
+📌 Static Methods:
+
+1. Directionality.of(BuildContext context)
+   - নিকটতম Directionality-এর TextDirection ফেরত দেয়।
+   - Ancestor Directionality না থাকলে assertion error হতে পারে।
+
+2. Directionality.maybeOf(BuildContext context)
+   - নিকটতম Directionality-এর TextDirection ফেরত দেয়; না থাকলে null।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 TEXTDIRECTION – ENUM VALUES
 ================================================================================
 
-📌 A. Basic use
-   - `Directionality`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. TextDirection.ltr
+   - Left-to-right।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, textDirection` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+2. TextDirection.rtl
+   - Right-to-left।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+1. EdgeInsetsDirectional
+   - TextDirection অনুযায়ী start ও end padding resolve করে।
 
-📌 G. Important Related Widgets / APIs:
-   - Directionality, প্রাসঙ্গিক configuration / style class, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+2. AlignmentDirectional
+   - TextDirection অনুযায়ী start/end alignment resolve করে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Directionality-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+3. BorderRadiusDirectional
+   - Direction অনুযায়ী start/end corner radius resolve করে।
+
+4. Directionality.of(context)
+   - Current subtree-এর TextDirection জানায়।
+
+5. Localizations
+   - Locale অনুযায়ী localization ও directionality configuration সরবরাহ করে।
+
+6. MaterialApp
+   - App locale অনুযায়ী Directionality ancestor সরবরাহ করে।
+
+7. Row / Text
+   - TextDirection অনুযায়ী layout ও text rendering behavior নির্ধারণ করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Left-to-right subtree
+
+Directionality(
+  textDirection: TextDirection.ltr,
+  child: const Text('Left to right'),
+);
+
+📌 B. Right-to-left subtree
+
+Directionality(
+  textDirection: TextDirection.rtl,
+  child: const Text('Right to left'),
+);
+
+📌 C. Read current direction
+
+final direction = Directionality.of(context);
+
+📌 D. Read optional direction
+
+final direction = Directionality.maybeOf(context);
+
+📌 E. Directional padding
+
+Padding(
+  padding: const EdgeInsetsDirectional.only(
+    start: 20,
+    end: 8,
+  ),
+  child: const Text('Directional padding'),
+);
+
+📌 F. Directional alignment
+
+Align(
+  alignment: AlignmentDirectional.centerEnd,
+  child: const Text('End aligned'),
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Directionality
+- TextDirection
+- InheritedWidget
+- BuildContext
+- Localizations
+- MaterialApp
+- EdgeInsetsDirectional
+- AlignmentDirectional
+- BorderRadiusDirectional
+- Row
+- Text
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Display a Row inside TextDirection.ltr.
+2. Change the same Row to TextDirection.rtl.
+3. Compare EdgeInsets with EdgeInsetsDirectional.
+4. Compare Alignment with AlignmentDirectional.
+5. Use Directionality.of(context) to read the current direction.
+6. Use Directionality.maybeOf(context) when the ancestor may not exist.
+7. Place a local Directionality inside MaterialApp.
+8. Observe how Row and Text respond to direction changes.
 
 ================================================================================
 */
