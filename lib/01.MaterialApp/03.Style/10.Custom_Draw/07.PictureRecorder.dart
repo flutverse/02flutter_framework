@@ -1,175 +1,290 @@
-// File: 07.PictureRecorder.dart
 import 'package:flutter/material.dart';
-
-void main() => runApp(const RootApp());
-
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
-  @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('07.PictureRecorder Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: CustomPaint(
-          size: const Size(240, 160),
-          painter: _StylePainter(),
-        ),
-      ),
-    ),
-  );
-}
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: CustomPaint)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 CustomPaint ]
-
-📌 CustomPaint-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - Canvas painting, Paint, Path ও CustomPainter-এর ভিত্তি দেখানো।
-
-2. প্যারামিটার ম্যাপিং:
-   - উদাহরণে বিষয়টির গুরুত্বপূর্ণ constructor বা rendering option-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-   - visual style, painting, layout এবং accessibility-এর সম্পর্ক ব্যাখ্যা করা হয়েছে।
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
 */
 
-class _StylePainter extends CustomPainter {
+void main() => runApp(const PictureRecorderPracticeApp());
+
+class PictureRecorderPracticeApp extends StatelessWidget {
+  const PictureRecorderPracticeApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('PictureRecorder Practice')),
+        body: Center(
+          child: CustomPaint(
+            size: const Size(280, 180),
+            painter: _RecordedPicturePainter(),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _RecordedPicturePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = Colors.deepPurple
-      ..style = PaintingStyle.fill;
-    canvas.drawCircle(size.center(Offset.zero), size.shortestSide * 0.3, paint);
+    final recorder = PictureRecorder();
+    final recordingCanvas = Canvas(recorder, Offset.zero & size);
+
+    recordingCanvas.drawRect(
+      Offset.zero & size,
+      Paint()..color = Colors.deepPurple.shade50,
+    );
+
+    recordingCanvas.drawCircle(
+      Offset(size.width * 0.3, size.height * 0.5),
+      42,
+      Paint()..color = Colors.deepPurple,
+    );
+
+    recordingCanvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(size.width * 0.55, 40, 100, 100),
+        const Radius.circular(16),
+      ),
+      Paint()..color = Colors.teal,
+    );
+
+    final picture = recorder.endRecording();
+
+    try {
+      canvas.drawPicture(picture);
+    } finally {
+      picture.dispose();
+    }
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant _RecordedPicturePainter oldDelegate) => false;
 }
 
 /*
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: PictureRecorder)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 PictureRecorder ]
-
-📌 PictureRecorder-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - PictureRecorder কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `size`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `painter`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - PictureRecorder-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. PictureRecorder() drawing commands record করার recorder তৈরি করে।
+2. Canvas(recorder, cullRect) recorder-এর সঙ্গে recording canvas তৈরি করে।
+3. recordingCanvas-এ drawRect/drawCircle/drawRRect commands record করা হয়েছে।
+4. endRecording() recording শেষ করে Picture ফেরত দেয়।
+5. canvas.drawPicture(picture) recorded drawing বর্তমান canvas-এ আঁকে।
+6. picture.dispose() Picture-এর native resources release করে।
+7. isRecording দিয়ে recorder বর্তমানে recording করছে কি না জানা যায়।
 
 ================================================================================
-🇧🇩 3. PICTURERECORDER – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – PICTURERECORDER
 ================================================================================
 
-PictureRecorder:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. size: এই ফাইলে ব্যবহৃত named argument
-  // 6. painter: এই ফাইলে ব্যবহৃত named argument
-  // 7. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 PictureRecorder কী?
+   - dart:ui class, যা Canvas drawing commands একটি Picture object-এ record করে।
+   - Recorded Picture পরে drawPicture() বা toImage() দিয়ে ব্যবহার করা যায়।
+   - এটি Widget নয়; lower-level graphics recording API।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Workflow:
+   1. PictureRecorder তৈরি করো।
+   2. Canvas(recorder, cullRect) তৈরি করো।
+   3. Canvas drawing commands execute করো।
+   4. recorder.endRecording() call করো।
+   5. Picture ব্যবহার করো।
+   6. কাজ শেষে Picture.dispose() call করো।
+
+📌 Picture বনাম Image:
+   - Picture: Recorded vector-like drawing commands।
+   - Image: Raster pixel data।
+   - Picture.toImage() দিয়ে নির্দিষ্ট dimensions-এ raster Image তৈরি করা যায়।
+
+📌 গুরুত্বপূর্ণ নিয়ম:
+   1. endRecording() একবার call করার পর recorder আর recording করে না।
+   2. Recording বন্ধ হওয়ার আগে Picture পাওয়া যায় না।
+   3. Picture-এর lifetime manage করতে dispose() করতে হয়।
+   4. cullRect recording-এর drawing bounds/optimization-এর জন্য।
+   5. Repeatedly paint()-এ PictureRecorder ব্যবহার performance-এর জন্য সবসময় উপযুক্ত নয়;
+      প্রয়োজন হলে Picture আগে record করে cache করো।
+
+📌 শেখার লক্ষ্য:
+   - Canvas drawing commands record করা।
+   - Picture তৈরি ও reuse করা।
+   - Picture এবং Image-এর পার্থক্য বোঝা।
+   - Picture resource lifecycle manage করা।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – PAINTINGSTYLE
+🇧🇩 4. MAIN API REFERENCE – PICTURERECORDER
 ================================================================================
 
-PaintingStyle:
-  // এই ফাইলে শনাক্ত companion/configuration type: PaintingStyle
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 Constructor:
+
+PictureRecorder()
+
+   - New recorder তৈরি করে।
+   - Named parameters নেই।
+
+📌 Property:
+
+1. isRecording → bool
+   - Recorder বর্তমানে recording করছে কি না।
+
+📌 Method:
+
+2. endRecording() → Picture
+   - Recording শেষ করে এবং recorded Picture ফেরত দেয়।
+   - একবার call করার পর recorder আর নতুন recording গ্রহণ করে না।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 PICTURE – RELATED API
 ================================================================================
 
-📌 A. Basic use
-   - `PictureRecorder`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+📌 Picture:
+   - Recorded drawing commands-এর immutable object।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, size` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+1. approximateBytesUsed → int
+   - Picture-এর estimated memory usage in bytes।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+2. approximateOpCount → int
+   - Recorded drawing operations-এর approximate count।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+3. toImage(int width, int height) → Future<Image>
+   - Picture নির্দিষ্ট pixel dimensions-এ rasterize করে Image ফেরত দেয়।
 
-📌 G. Important Related Widgets / APIs:
-   - PictureRecorder, PaintingStyle, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+4. toImageSync(int width, int height) → Image
+   - Synchronous rasterization; UI thread-এ expensive হতে পারে।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে PictureRecorder-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+5. dispose() → void
+   - Picture-এর native resources release করে।
+
+📌 Picture ব্যবহার শেষ হলে dispose() করো।
+
+================================================================================
+🇧🇩 4.2 PICTURE VS IMAGE
+================================================================================
+
+1. Picture
+   - Vector-like recorded drawing operations।
+   - drawPicture() দিয়ে Canvas-এ replay করা যায়।
+   - toImage() দিয়ে raster Image তৈরি করা যায়।
+
+2. Image
+   - Raster pixel data।
+   - Canvas.drawImage()/RawImage widget দিয়ে render করা যায়।
+   - Image resource-ও ব্যবহার শেষে dispose() করতে হয়।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Canvas
+   - Drawing commands execute/record করে।
+
+2. Picture
+   - Recorded drawing commands ধারণ করে।
+
+3. Image
+   - Rasterized pixel data।
+
+4. Rect
+   - Recording cull bounds।
+
+5. CustomPainter
+   - CustomPaint-এর drawing delegate।
+
+6. CustomPaint
+   - CustomPainter render করে।
+
+7. SceneBuilder
+   - Low-level compositing scene তৈরি করে।
+
+8. Offset
+   - Drawing position।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Record and replay
+
+final recorder = PictureRecorder();
+final recordingCanvas = Canvas(recorder);
+
+recordingCanvas.drawCircle(
+  const Offset(50, 50),
+  30,
+  Paint()..color = Colors.teal,
+);
+
+final picture = recorder.endRecording();
+
+canvas.drawPicture(picture);
+picture.dispose();
+
+📌 B. Rasterize Picture
+
+final recorder = PictureRecorder();
+final recordingCanvas = Canvas(recorder);
+
+recordingCanvas.drawRect(
+  const Rect.fromLTWH(0, 0, 100, 100),
+  Paint()..color = Colors.deepPurple,
+);
+
+final picture = recorder.endRecording();
+final image = await picture.toImage(100, 100);
+picture.dispose();
+
+// Use image with RawImage/Canvas.drawImage, then dispose image when finished.
+
+📌 C. Check recording state
+
+final recorder = PictureRecorder();
+assert(recorder.isRecording);
+
+final canvas = Canvas(recorder);
+canvas.drawColor(Colors.white, BlendMode.src);
+final picture = recorder.endRecording();
+
+assert(!recorder.isRecording);
+picture.dispose();
+
+📌 D. Performance
+   - Static drawing বারবার record না করে Picture cache করার use case বিবেচনা করো।
+   - Picture.toImageSync() UI thread block করতে পারে; প্রয়োজন হলে asynchronous toImage() ব্যবহার করো।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- PictureRecorder
+- Picture
+- Canvas
+- Image
+- Rect
+- Offset
+- Paint
+- CustomPainter
+- CustomPaint
+- RawImage
+- SceneBuilder
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a PictureRecorder.
+2. Draw a circle and rectangle on its Canvas.
+3. Check isRecording before endRecording().
+4. Call endRecording() and inspect the Picture.
+5. Replay the Picture using drawPicture().
+6. Dispose the Picture after use.
+7. Convert Picture to Image using toImage().
+8. Compare Picture and Image memory/use cases.
+9. Cache a static Picture and reuse it.
+10. Build a custom chart using recorded drawing commands.
 
 ================================================================================
 */
