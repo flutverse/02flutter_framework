@@ -33,10 +33,27 @@ class ImageTypesPracticeApp extends StatelessWidget {
     );
   }
 }
+
+/*
+================================================================================
+🇧🇩 2. CODE BREAKDOWN
+================================================================================
+
+1. MaterialApp অ্যাপের root widget হিসেবে কাজ করছে।
+2. Scaffold একটি Material page structure তৈরি করছে।
+3. Center Image widget-টিকে page-এর কেন্দ্রে রাখছে।
+4. Image-এর required named parameter image-এ NetworkImage দেওয়া হয়েছে।
+5. width ও height image-এর logical display dimensions নির্ধারণ করে।
+6. fit: BoxFit.cover নির্ধারিত জায়গা পূরণ করতে image crop করতে পারে।
+7. errorBuilder image load ব্যর্থ হলে fallback widget দেখায়।
+
+================================================================================
+*/
+
 /*
 
 ================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Image)
+🇧🇩 3. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Image)
 ================================================================================
 
 📌 উইজেটটির অবস্থান (Widget Hierarchy):
@@ -90,15 +107,15 @@ class ImageTypesPracticeApp extends StatelessWidget {
    - errorBuilder ও loadingBuilder ব্যবহার করা।
 
 ================================================================================
-🇧🇩 3. IMAGE – ALL PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4. MAIN API REFERENCE – IMAGE
 ================================================================================
 
 Image(
-  // 1. image (Required)
+  // image (Required named parameter)
   // Type: ImageProvider<Object>
-  // Default: No default value (Required)
+  // Default: No default value
   // Values: AssetImage(...), NetworkImage(...), MemoryImage(...), FileImage(...)
-  const NetworkImage('https://picsum.photos/240'),
+  image: const NetworkImage('https://picsum.photos/240'),
 
   // 2. key
   // Type: Key?
@@ -183,38 +200,34 @@ Image(
   // Values: FilterQuality.none, .low, .medium, .high
   filterQuality: FilterQuality.medium,
 
-  // 15. cacheWidth
-  // Type: int?
+  // 15. opacity
+  // Type: Animation<double>?
   // Default: null
-  cacheWidth: null,
+  // Image pixel opacity-এর সঙ্গে এই animation value multiply হয়।
+  opacity: null,
 
-  // 16. cacheHeight
-  // Type: int?
-  // Default: null
-  cacheHeight: null,
-
-  // 17. semanticLabel
+  // 16. semanticLabel
   // Type: String?
   // Default: null
   semanticLabel: null,
 
-  // 18. excludeFromSemantics
+  // 17. excludeFromSemantics
   // Type: bool
   // Default: false
   // Values: true, false
   excludeFromSemantics: false,
 
-  // 19. frameBuilder
+  // 18. frameBuilder
   // Type: FrameBuilder?
   // Default: null
   frameBuilder: null,
 
-  // 20. loadingBuilder
+  // 19. loadingBuilder
   // Type: ImageLoadingBuilder?
   // Default: null
   loadingBuilder: null,
 
-  // 21. errorBuilder
+  // 20. errorBuilder
   // Type: ImageErrorWidgetBuilder?
   // Default: null
   errorBuilder: null,
@@ -222,7 +235,7 @@ Image(
 
 
 ================================================================================
-🇧🇩 4. BOXFIT – ALL MAIN PROPERTIES WITH DEFAULT VALUES
+🇧🇩 4.1 BOXFIT – ENUM VALUES
 ================================================================================
 
 // BoxFit (enum)
@@ -237,7 +250,37 @@ Image(
 
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+/*
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. ImageProvider
+   - Image widget-এর image source abstraction।
+
+2. AssetImage
+   - Application asset bundle থেকে image load করে।
+
+3. NetworkImage
+   - Network URL থেকে image load করে।
+
+4. MemoryImage
+   - Uint8List-এর encoded image bytes থেকে image load করে।
+
+5. FileImage
+   - Local file থেকে image load করে; dart:io প্রয়োজন এবং Flutter Web-এ
+     ব্যবহারযোগ্য নয়।
+
+6. BoxFit
+   - Image-কে নির্ধারিত layout bounds-এর মধ্যে কীভাবে আঁকা হবে তা নির্ধারণ করে।
+
+7. ImageFrameBuilder / ImageLoadingBuilder / ImageErrorWidgetBuilder
+   - Image frame, loading progress এবং loading error-এর UI customize করে।
+
+================================================================================
+*/
+
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
 ================================================================================
 
 📌 A. Asset Image
@@ -283,22 +326,46 @@ Image.network(
   },
 );
 
-📌 G. Important Related Widgets:
-   - Image
-   - FadeInImage
-   - RawImage
-   - ImageIcon
-   - DecoratedBox
-   - BoxFit
 
-📌 H. Practice Tasks:
-   1. Display an image from AssetImage.
-   2. Display an image from NetworkImage with width/height/fit.
-   3. Apply all BoxFit values and observe differences.
-   4. Use color tint on an Image.
-   5. Add errorBuilder to handle load failure.
-   6. Add loadingBuilder with progress indicator.
-   7. Change filterQuality and gaplessPlayback.
 
 ================================================================================
+/*
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Image
+- ImageProvider
+- AssetImage
+- NetworkImage
+- MemoryImage
+- FileImage
+- ResizeImage
+- BoxFit
+- ImageRepeat
+- FilterQuality
+- FadeInImage
+- RawImage
+- ImageIcon
+
+================================================================================
+*/
+
+/*
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Display an image from AssetImage.
+2. Display an image from NetworkImage with width/height/fit.
+3. Apply all BoxFit values and observe differences.
+4. Use color tint and colorBlendMode on an Image.
+5. Add errorBuilder to handle load failure.
+6. Add loadingBuilder with progress indicator.
+7. Change filterQuality and gaplessPlayback.
+8. Try cacheWidth/cacheHeight with Image.asset or Image.network and observe
+   decoded image memory usage.
+
+================================================================================
+*/
 */
