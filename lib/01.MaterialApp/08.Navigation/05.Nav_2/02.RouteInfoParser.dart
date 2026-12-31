@@ -100,6 +100,7 @@ class ItemRouterDelegate extends RouterDelegate<ItemRoutePath>
   @override
   Future<void> setNewRoutePath(ItemRoutePath configuration) async {
     _configuration = configuration;
+    notifyListeners();
   }
 
   @override
