@@ -16,6 +16,7 @@ class IconPracticeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: const Text('Icon Widget Practice')),
@@ -275,7 +276,7 @@ const Icon(Icons.home);
 const Icon(
   Icons.favorite,
   size: 50,
-  color: Colors.red,
+  color: const Color(0xFF00695C),
 );
 
 📌 C. Different Material Icons
@@ -318,7 +319,7 @@ const Icon(
 IconTheme(
   data: const IconThemeData(
     size: 40,
-    color: Colors.purple,
+    color: const Color(0xFF80CBC4),
   ),
   child: const Row(
     mainAxisSize: MainAxisSize.min,
