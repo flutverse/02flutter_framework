@@ -1,6 +1,5 @@
 // File: 02.BouncingScrollPhysics.dart
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 
 void main() => runApp(const RootApp());
 
@@ -8,186 +7,108 @@ class RootApp extends StatelessWidget {
   const RootApp({super.key});
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('BouncingScrollPhysics Practice'),
-        backgroundColor: Colors.deepOrange,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: SizedBox(
-          width: 340,
-          height: 520,
-          child: ListView(
-            // 🏷️ physics: scroll behavior and overscroll animation
-            // 🔹 Default: AlwaysScrollableScrollPhysics
-            // 📋 All Options: [ScrollPhysics subclasses, যেমন: BouncingScrollPhysics, ClampingScrollPhysics]
+  Widget build(BuildContext context) => const CupertinoApp(
+        debugShowCheckedModeBanner: false,
+        home: BouncingListPage(),
+      );
+}
+
+class BouncingListPage extends StatelessWidget {
+  const BouncingListPage({super.key});
+
+  @override
+  Widget build(BuildContext context) => CupertinoPageScaffold(
+        navigationBar: const CupertinoNavigationBar(
+          middle: Text('BouncingScrollPhysics'),
+        ),
+        child: SafeArea(
+          child: ListView.builder(
             physics: const BouncingScrollPhysics(),
-            children: List.generate(
-              20,
-              (index) => Container(
-                margin: const EdgeInsets.all(8),
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: CupertinoColors.systemOrange.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Text('Bounce item ${index + 1}'),
+            itemCount: 30,
+            itemBuilder: (context, index) => Container(
+              margin: const EdgeInsets.all(8),
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: CupertinoColors.secondarySystemGroupedBackground,
+                borderRadius: BorderRadius.circular(12),
               ),
+              child: Text('Bounce item ${index + 1}'),
             ),
           ),
         ),
-      ),
-    ),
-  );
+      );
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: BouncingScrollPhysics)
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
 ================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ AppBar ➔ Center ➔ SizedBox ➔ ListView
-
-📌 BouncingScrollPhysics-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - iOS-ধাঁচে overscroll effect তৈরি করে, যেখানে scrollের শেষে বাউন্স করার মতো animation দেখা যায়।
-
-2. প্যারামিটার ম্যাপিং:
-   - physics scroll behavior কনট্রোল করে; এতে overscroll, friction, এবং edge rebound effects সংযুক্ত হয়।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: BouncingScrollPhysics)
-================================================================================
-
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   CupertinoApp ➔ CupertinoPageScaffold ➔ ... ➔ [ 🎯 BouncingScrollPhysics ]
-
-📌 BouncingScrollPhysics-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - BouncingScrollPhysics কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `physics`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Default`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Options`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `margin`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `padding`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `decoration`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - এটি state, controller বা layout configuration-এর সঙ্গে সম্পর্কিত হতে পারে।
-   - Controller ব্যবহার করলে lifecycle শেষে `dispose()` করতে হবে; callback-এ state পরিবর্তন হলে parent rebuild হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - BouncingScrollPhysics-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+ListView-তে BouncingScrollPhysics ব্যবহার করে iOS-style bouncing overscroll
+behavior দেখানো হয়েছে।
 
 ================================================================================
-🇧🇩 3. BOUNCINGSCROLLPHYSICS – API / CONFIGURATION REFERENCE
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
-
-BouncingScrollPhysics:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. width: এই ফাইলে ব্যবহৃত named argument
-  // 6. height: এই ফাইলে ব্যবহৃত named argument
-  // 7. physics: এই ফাইলে ব্যবহৃত named argument
-  // 8. Default: এই ফাইলে ব্যবহৃত named argument
-  // 9. Options: এই ফাইলে ব্যবহৃত named argument
-  // 10. margin: এই ফাইলে ব্যবহৃত named argument
-  // 11. padding: এই ফাইলে ব্যবহৃত named argument
-  // 12. decoration: এই ফাইলে ব্যবহৃত named argument
-  // 13. color: এই ফাইলে ব্যবহৃত named argument
-  // 14. alpha: এই ফাইলে ব্যবহৃত named argument
-
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+1. ListView.builder item-গুলো lazily তৈরি করে।
+2. physics property scroll gesture ও boundary behavior নিয়ন্ত্রণ করে।
+3. BouncingScrollPhysics scroll extent-এর বাইরে drag করলে bounce effect দেয়।
+4. SafeArea content-কে system UI-এর জায়গা থেকে দূরে রাখে।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – BOUNCINGSCROLLPHYSICS
+🇧🇩 3. LEARNING TOPIC – BOUNCINGSCROLLPHYSICS
 ================================================================================
-
-BouncingScrollPhysics:
-  // এই ফাইলে শনাক্ত companion/configuration type: BouncingScrollPhysics
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+BouncingScrollPhysics হলো ScrollPhysics-এর subclass। এটি iOS-ধাঁচের bouncing
+overscroll behavior তৈরি করে। এটি Widget নয়; scrollable widget-এর physics
+property-তে দেওয়া configuration object। Content ছোট হলেও scroll gesture
+অনুমোদন করতে AlwaysScrollableScrollPhysics-এর সঙ্গে parent হিসেবে compose
+করতে হতে পারে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE
 ================================================================================
+BouncingScrollPhysics constructor-এর প্রাসঙ্গিক parameter:
+- parent: ScrollPhysics?; অন্য physics-এর সঙ্গে behavior compose করে।
 
-📌 A. Basic use
-   - `BouncingScrollPhysics`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+প্রাসঙ্গিক inherited API:
+- applyPhysicsToUserOffset: user drag offset-এ physics প্রয়োগ করে।
+- applyBoundaryConditions: scroll boundary-তে movement সীমাবদ্ধ করে।
+- createBallisticSimulation: release-এর পর scrolling simulation তৈরি করে।
+- shouldAcceptUserOffset: user scroll গ্রহণ করা হবে কি না নির্ধারণ করে।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, width` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+- ScrollPhysics: scroll behavior-এর base class।
+- ClampingScrollPhysics: boundary-তে clamped scroll behavior।
+- AlwaysScrollableScrollPhysics: content ছোট হলেও scroll gesture গ্রহণ করে।
+- ScrollBehavior: platform অনুযায়ী scroll behavior কনফিগার করে।
+- ScrollConfiguration: subtree-এর scroll behavior নির্ধারণ করে।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+- BouncingScrollPhysics ও ClampingScrollPhysics তুলনা করুন।
+- parent হিসেবে AlwaysScrollableScrollPhysics যোগ করে দেখুন।
+- Android ও iOS platform-এ একই physics-এর behavior পর্যবেক্ষণ করুন।
+- physics এবং ScrollBehavior-এর পার্থক্য বুঝুন।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+- BouncingScrollPhysics
+- ScrollPhysics
+- ClampingScrollPhysics
+- AlwaysScrollableScrollPhysics
+- ScrollBehavior
+- ScrollConfiguration
+- ListView
 
-📌 G. Important Related Widgets / APIs:
-   - BouncingScrollPhysics, BouncingScrollPhysics, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
-
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে BouncingScrollPhysics-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
-
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+1. BouncingScrollPhysics-এর বদলে ClampingScrollPhysics ব্যবহার করুন।
+2. parent হিসেবে AlwaysScrollableScrollPhysics যোগ করুন।
+3. অল্প item দিয়ে overscroll behavior পরীক্ষা করুন।
+4. CustomScrollView-এ একই physics প্রয়োগ করুন।
 ================================================================================
 */
