@@ -31,11 +31,11 @@ class FoldableDualScreenPage extends StatelessWidget {
         builder: (context, constraints) {
           final displayFeatures = MediaQuery.displayFeaturesOf(context);
 
-        final separatingFeatures = displayFeatures.where((feature) {
+          final separatingFeatures = displayFeatures.where((feature) {
             return (feature.type == DisplayFeatureType.hinge ||
                     feature.type == DisplayFeatureType.fold) &&
                 (feature.bounds.width > 0 || feature.bounds.height > 0);
-          }).toList();
+            }).toList();
 
           final separatingFeature = separatingFeatures.isNotEmpty
               ? separatingFeatures.first
@@ -117,7 +117,7 @@ class FoldableDualScreenPage extends StatelessWidget {
           child: _buildPanel(
             title: 'Secondary Panel',
             description: 'Additional content area',
-            color: Colors.orange.shade100,
+            color: Colors.teal.shade200,
           ),
         ),
       ],
