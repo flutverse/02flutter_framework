@@ -11,14 +11,14 @@ class RootApp extends StatelessWidget {
     home: Scaffold(
       appBar: AppBar(
         title: const Text('06.AbsorbPointer Practice'),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: Colors.teal,
         foregroundColor: Colors.white,
       ),
       body: Center(
         child: AbsorbPointer(
           absorbing: true,
           child: ElevatedButton(
-            onPressed: () {},
+            onPressed: () => debugPrint('This callback is blocked by AbsorbPointer'),
             child: const Text('Absorbed'),
           ),
         ),
