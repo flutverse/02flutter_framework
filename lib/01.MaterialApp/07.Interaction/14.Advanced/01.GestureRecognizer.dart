@@ -12,7 +12,7 @@ class RootApp extends StatelessWidget {
     home: Scaffold(
       appBar: AppBar(
         title: const Text('01.GestureRecognizer Practice'),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: Colors.teal,
         foregroundColor: Colors.white,
       ),
       body: Center(
@@ -22,7 +22,7 @@ class RootApp extends StatelessWidget {
                 GestureRecognizerFactoryWithHandlers<TapGestureRecognizer>(
                   () => TapGestureRecognizer(),
                   (instance) {
-                    instance.onTap = () {};
+                    instance.onTap = () => debugPrint('Raw tap recognizer activated');
                   },
                 ),
           },
