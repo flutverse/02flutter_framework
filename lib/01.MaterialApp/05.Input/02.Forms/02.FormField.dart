@@ -205,10 +205,10 @@ FormField<T>({
    - Error আছে কি না।
 
 4. isValid → bool
-   - Last validation result; validation run না হলে validator behavior অনুযায়ী।
+   - Current value valid কি না; validator check করে কিন্তু errorText/hasError update করে না।
 
-5. isInteractedByUser → bool
-   - User interaction হয়েছে কি না।
+5. hasInteractedByUser → bool
+   - User field value modify করেছে কি না।
 
 6. context → BuildContext
    - Field state-এর context।
