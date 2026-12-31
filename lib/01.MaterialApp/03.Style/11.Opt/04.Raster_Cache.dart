@@ -1,175 +1,248 @@
-// File: 04.Raster_Cache.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const RasterCachePracticeApp());
+
+class RasterCachePracticeApp extends StatelessWidget {
+  const RasterCachePracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('04.Raster Cache Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
-        child: RepaintBoundary(
-          child: Container(
-            width: 240,
-            height: 120,
-            color: Colors.deepPurple,
-            child: const Center(
-              child: Text(
-                "Render pipeline",
-                style: TextStyle(color: Colors.white),
-              ),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      checkerboardRasterCacheImages: true,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Raster Cache Practice')),
+        body: Center(
+          child: RepaintBoundary(
+            child: CustomPaint(
+              size: const Size(280, 200),
+              isComplex: true,
+              willChange: false,
+              painter: _ComplexStaticPainter(),
             ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
+}
+
+class _ComplexStaticPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = Colors.deepPurple
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3;
+
+    for (var i = 0; i < 12; i++) {
+      final rect = Rect.fromLTWH(
+        10 + i * 8.0,
+        10 + i * 6.0,
+        size.width - 20 - i * 16.0,
+        size.height - 20 - i * 12.0,
+      );
+
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(rect, const Radius.circular(12)),
+        paint,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _ComplexStaticPainter oldDelegate) => false;
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: RepaintBoundary)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 RepaintBoundary ]
-
-📌 RepaintBoundary-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - Widget, element, render tree ও pipeline-এর visual boundary ধারণা বোঝানো।
-
-2. প্যারামিটার ম্যাপিং:
-   - উদাহরণে বিষয়টির গুরুত্বপূর্ণ constructor বা rendering option-গুলো বাস্তব value দিয়ে দেখানো হয়েছে।
-   - visual style, painting, layout এবং accessibility-এর সম্পর্ক ব্যাখ্যা করা হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Raster Cache)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Raster Cache ]
-
-📌 Raster Cache-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Raster Cache কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `width`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `color`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `style`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Raster Cache-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. CustomPaint complex static drawing তৈরি করে।
+2. isComplex: true engine-কে painting complex হতে পারে বলে hint দেয়।
+3. willChange: false drawing শিগগিরই পরিবর্তিত হবে না বলে hint দেয়।
+4. RepaintBoundary subtree-কে আলাদা compositing layer-এ রাখে।
+5. checkerboardRasterCacheImages cached raster images visualize করার debug option।
+6. Raster cache কখন তৈরি হবে বা কতক্ষণ থাকবে তা Flutter engine-এর heuristic নির্ধারণ করে।
 
 ================================================================================
-🇧🇩 3. RASTER CACHE – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – RASTER CACHE
 ================================================================================
 
-Raster Cache:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. width: এই ফাইলে ব্যবহৃত named argument
-  // 6. height: এই ফাইলে ব্যবহৃত named argument
-  // 7. color: এই ফাইলে ব্যবহৃত named argument
-  // 8. style: এই ফাইলে ব্যবহৃত named argument
-  // 9. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 Raster Cache কী?
+   - Flutter engine-এর rendering optimization, যা eligible layer/picture rasterized output cache
+     করে রাখে।
+   - একই complex/static content বারবার rasterize না করে cached pixels reuse করতে পারে।
+   - এটি Widget বা সাধারণ application-level Dart class নয়; engine-side cache mechanism।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 কেন ব্যবহার হয়?
+   1. Complex static drawing repeated rasterization কমাতে।
+   2. Transform/animation-এর সময় unchanged content দ্রুত composite করতে।
+   3. UI/raster frame workload কমাতে, যখন cache reuse উপকারী হয়।
+
+📌 Cache eligibility:
+   - RepaintBoundary layer cache candidate হতে পারে।
+   - CustomPaint.isComplex ও willChange engine-কে hint দেয়।
+   - Engine-এর cache heuristics, content complexity, transform, memory pressure ও frame history
+     অনুযায়ী cache তৈরি/evict হয়।
+   - Hint দিলেই cache তৈরি হবে এমন guarantee নেই।
+
+📌 Important:
+   1. Raster cache build/layout work cache করে না; rasterized output reuse করে।
+   2. Child repaint হলে cached content invalid হতে পারে।
+   3. Dynamic/high-frequency changing content cache করলে benefit নাও হতে পারে।
+   4. Cache memory ব্যবহার করে; বেশি cache সবসময় ভালো নয়।
+   5. RepaintBoundary নিজে raster cache guarantee করে না।
+   6. Performance profile না করে isComplex/willChange অনুমান করে set করো না।
+
+📌 শেখার লক্ষ্য:
+   - Rasterization ও raster cache-এর পার্থক্য বোঝা।
+   - RepaintBoundary-এর সঙ্গে cache eligibility বোঝা।
+   - isComplex/willChange hint ব্যবহার করা।
+   - Performance tools দিয়ে cache behavior যাচাই করা।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – TEXTSTYLE
+🇧🇩 4. RASTER CACHE – IMPORTANT CONFIGURATION
 ================================================================================
 
-TextStyle:
-  // এই ফাইলে শনাক্ত companion/configuration type: TextStyle
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 RasterCache:
+   - Engine-side mechanism; application code-এ constructor/API দিয়ে তৈরি করা হয় না।
+   - Flutter framework থেকে direct RasterCache instance control করার public Widget API নেই।
+
+📌 A. CustomPaint.isComplex → bool
+   - Default false।
+   - Painter complex হতে পারে বলে engine-কে hint দেয়।
+   - Raster cache eligibility/heuristics-এ সাহায্য করতে পারে।
+
+📌 B. CustomPaint.willChange → bool
+   - Default false।
+   - Content শিগগিরই repaint/change হবে কি না hint দেয়।
+   - Frequently changing content cache করার বিরুদ্ধে hint হিসেবে কাজ করে।
+
+📌 C. RepaintBoundary
+   - Child subtree-এর compositing/repaint boundary তৈরি করে।
+   - Layer cache candidate হওয়ার সুযোগ তৈরি করতে পারে।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 PICTURELAYER – RASTER CACHE HINTS
 ================================================================================
 
-📌 A. Basic use
-   - `Raster Cache`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+PictureLayer-এর related hints:
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, width` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+1. isComplexHint → bool
+   - Picture computationally complex হতে পারে এমন hint।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+2. willChangeHint → bool
+   - Picture পরবর্তী frame-এ বদলাতে পারে এমন hint।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+📌 এই hints RenderObject/painting pipeline থেকে engine-এর কাছে যায়; সাধারণ application code
+   PictureLayer manually create করার প্রয়োজন নেই।
 
-📌 G. Important Related Widgets / APIs:
-   - Raster Cache, TextStyle, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+================================================================================
+🇧🇩 4.2 DEBUGGING AND PROFILING TOOLS
+================================================================================
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Raster Cache-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+1. checkerboardRasterCacheImages
+   - Raster cache-এ থাকা image/layer visual checkerboard দিয়ে mark করে।
+
+2. checkerboardOffscreenLayers
+   - Offscreen layer rendering visualize করে।
+
+3. showPerformanceOverlay
+   - UI thread ও raster thread frame timing graph দেখায়।
+
+4. Flutter DevTools Performance view
+   - Frame timeline, raster/UI workload ও jank inspect করে।
+
+5. Repaint Rainbow
+   - Repaint হওয়া region visual debug করতে সাহায্য করে।
+
+📌 Debug visualizations performance proof নয়; profile mode-এ বাস্তব workload measure করো।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. RepaintBoundary
+   - Repaint/compositing boundary তৈরি করে।
+
+2. RenderRepaintBoundary
+   - RepaintBoundary-এর RenderObject implementation।
+
+3. CustomPaint
+   - CustomPainter render করে এবং isComplex/willChange hints দেয়।
+
+4. CustomPainter
+   - Canvas drawing ও repaint behavior define করে।
+
+5. PictureLayer
+   - Recorded picture layer এবং cache hints ধারণ করে।
+
+6. Layer
+   - Compositing tree node।
+
+7. PerformanceOverlay
+   - Frame performance graph দেখায়।
+
+8. WidgetsApp/MaterialApp
+   - Checkerboard debugging flags সরবরাহ করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Static complex drawing
+   - RepaintBoundary + CustomPaint(isComplex: true, willChange: false) পরীক্ষা করো।
+
+📌 B. Frequently changing drawing
+   - AnimatedPainter ব্যবহার করে willChange: true/false compare করো।
+
+📌 C. Cache visualization
+   - checkerboardRasterCacheImages true করে cached content observe করো।
+
+📌 D. Without RepaintBoundary
+   - একই CustomPaint boundary ছাড়া চালিয়ে layer/cache behavior compare করো।
+
+📌 E. Profile actual performance
+   - UI/raster frame time measure করো।
+   - Cache enabled/disabled debug mode-এর visual result দিয়ে performance সিদ্ধান্ত নিও না।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- RepaintBoundary
+- RenderRepaintBoundary
+- CustomPaint
+- CustomPainter
+- PictureLayer
+- Layer
+- ContainerLayer
+- PerformanceOverlay
+- MaterialApp
+- WidgetsApp
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example with checkerboardRasterCacheImages enabled.
+2. Change isComplex from true to false.
+3. Change willChange from false to true.
+4. Compare a static painter and an animated painter.
+5. Remove RepaintBoundary and observe cache behavior.
+6. Add multiple RepaintBoundary widgets and inspect layer count.
+7. Enable checkerboardOffscreenLayers.
+8. Compare UI and raster frame timings in DevTools.
+9. Identify when raster caching increases memory use without performance benefit.
+10. Write a short conclusion based on a profile-mode measurement.
 
 ================================================================================
 */
