@@ -1,175 +1,364 @@
-// File: 05.Submission_Handler.dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const RootApp());
+void main() => runApp(const FormSubmissionPracticeApp());
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+class FormSubmissionPracticeApp extends StatelessWidget {
+  const FormSubmissionPracticeApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(
-      appBar: AppBar(
-        title: const Text('05.Submission Handler Practice'),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Center(
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: FormSubmissionPracticePage(),
+    );
+  }
+}
+
+class FormSubmissionPracticePage extends StatefulWidget {
+  const FormSubmissionPracticePage({super.key});
+
+  @override
+  State<FormSubmissionPracticePage> createState() =>
+      _FormSubmissionPracticePageState();
+}
+
+class _FormSubmissionPracticePageState
+    extends State<FormSubmissionPracticePage> {
+  final _formKey = GlobalKey<FormState>();
+
+  String? _name;
+  String? _email;
+  bool _isSubmitting = false;
+
+  Future<void> _submit() async {
+    if (_isSubmitting) return;
+
+    final form = _formKey.currentState;
+    if (form == null || !form.validate()) return;
+
+    form.save();
+
+    setState(() => _isSubmitting = true);
+
+    try {
+      // Replace this delay with a repository/API request.
+      await Future<void>.delayed(const Duration(seconds: 1));
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Submitted: $_name ($_email)')),
+      );
+    } catch (error) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Submission failed: $error')),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _isSubmitting = false);
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Form Submission Practice')),
+      body: Padding(
+        padding: const EdgeInsets.all(20),
         child: Form(
+          key: _formKey,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const TextField(
-                decoration: InputDecoration(labelText: 'Message'),
+              TextFormField(
+                decoration: const InputDecoration(
+                  labelText: 'Name',
+                  border: OutlineInputBorder(),
+                ),
+                validator: (value) {
+                  return value == null || value.trim().isEmpty
+                      ? 'Name is required'
+                      : null;
+                },
+                onSaved: (value) => _name = value?.trim(),
               ),
               const SizedBox(height: 12),
-              FilledButton(onPressed: () {}, child: const Text('Submit form')),
+              TextFormField(
+                keyboardType: TextInputType.emailAddress,
+                decoration: const InputDecoration(
+                  labelText: 'Email',
+                  border: OutlineInputBorder(),
+                ),
+                validator: (value) {
+                  final email = value?.trim() ?? '';
+                  if (email.isEmpty) return 'Email is required';
+                  if (!email.contains('@')) return 'Enter a valid email';
+                  return null;
+                },
+                onSaved: (value) => _email = value?.trim(),
+              ),
+              const SizedBox(height: 16),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton(
+                  onPressed: _isSubmitting ? null : _submit,
+                  child: _isSubmitting
+                      ? const SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Text('Submit'),
+                ),
+              ),
             ],
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /*
 ================================================================================
-🇧🇩 লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Widget: Form)
-================================================================================
-📌 উইজেটটির অবস্থান:
-   MaterialApp ➔ Scaffold ➔ Center ➔ [ 🎯 Form ]
-
-📌 Form-এর মূল কাজ ও ভূমিকা:
-1. উদ্দেশ্য:
-   - validated form submission action তৈরি করা।
-
-2. প্যারামিটার ম্যাপিং:
-   - constructor-এর গুরুত্বপূর্ণ input, state, validation, callback ও accessibility parameter বাস্তব value দিয়ে দেখানো হয়েছে।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Submission Handler)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   MaterialApp ➔ Scaffold ➔ ... ➔ [ 🎯 Submission Handler ]
-
-📌 Submission Handler-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Submission Handler কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `mainAxisSize`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `decoration`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `labelText`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `height`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `onPressed`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `Widget`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Submission Handler-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. GlobalKey<FormState> দিয়ে FormState পাওয়া হয়।
+2. Submit-এর আগে FormState.validate() call করা হয়।
+3. Valid হলে FormState.save() onSaved callbacks call করে।
+4. _isSubmitting true হলে duplicate submit বন্ধ হয়।
+5. Async request চলার সময় button disabled ও loading indicator দেখায়।
+6. try/catch success/error handling করে।
+7. await-এর পরে mounted check করা হয়।
+8. finally loading state reset করে।
+9. Real app-এ Future.delayed-এর জায়গায় repository/API call বসবে।
 
 ================================================================================
-🇧🇩 3. SUBMISSION HANDLER – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – FORM SUBMISSION HANDLER
 ================================================================================
 
-Submission Handler:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. mainAxisSize: এই ফাইলে ব্যবহৃত named argument
-  // 6. decoration: এই ফাইলে ব্যবহৃত named argument
-  // 7. labelText: এই ফাইলে ব্যবহৃত named argument
-  // 8. height: এই ফাইলে ব্যবহৃত named argument
-  // 9. onPressed: এই ফাইলে ব্যবহৃত named argument
-  // 10. Widget: এই ফাইলে ব্যবহৃত named argument
+📌 Submission Handler কী?
+   - Flutter core-এর আলাদা Widget/Class নয়।
+   - Form validation, value collection, async operation, loading state ও result handling-এর
+     application-level pattern।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Recommended submission flow:
+   1. Duplicate submission guard।
+   2. FormState.validate()।
+   3. FormState.save() বা controller থেকে values collect।
+   4. Loading state enable।
+   5. Async repository/API request।
+   6. Success/error response handle।
+   7. Mounted check।
+   8. Loading state reset।
+   9. প্রয়োজন হলে form reset/navigation।
+   10. User-কে accessible feedback দেখানো।
+
+📌 Important:
+   1. Validation fail হলে submit request পাঠাবে না।
+   2. Async operation চলাকালে submit button disable করো।
+   3. await-এর পরে State ব্যবহার করার আগে mounted check করো।
+   4. Network error handle করো।
+   5. Sensitive values log/snackbar-এ expose করো না।
+   6. Form data submit করার আগে normalize/trim করো।
+   7. Client validation-এর পাশাপাশি server-side validation দরকার।
+   8. Request cancellation/retry policy app architecture অনুযায়ী handle করো।
+
+📌 শেখার লক্ষ্য:
+   - Validate-save-submit sequence বোঝা।
+   - Async loading/error/success state handle করা।
+   - Duplicate submit prevent করা।
+   - State lifecycle নিরাপদ রাখা।
 
 ================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – INPUTDECORATION
+🇧🇩 4. MAIN API REFERENCE – SUBMISSION FLOW
 ================================================================================
 
-InputDecoration:
-  // এই ফাইলে শনাক্ত companion/configuration type: InputDecoration
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 Submission Handler কোনো Flutter API constructor নয়; নিচের APIs combine করে তৈরি হয়।
+
+1. FormState.validate() → bool
+   - সব FormField validate করে।
+   - Valid হলে true।
+
+2. FormState.save() → void
+   - সব FormField-এর onSaved callback call করে।
+
+3. FormState.reset() → void
+   - সব FormField initialValue-এ reset করে।
+
+4. FormField.onSaved → FormFieldSetter<T>?
+   - Current field value collect করে।
+
+5. VoidCallback
+   - Synchronous button callback type।
+
+6. Future<void>
+   - Asynchronous submission method return type।
+
+7. setState(VoidCallback fn) → void
+   - Loading/success/error UI state update করে।
+
+8. mounted → bool
+   - State এখনও widget tree-তে আছে কি না।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4.1 SUBMISSION STATE – COMMON FIELDS
 ================================================================================
 
-📌 A. Basic use
-   - `Submission Handler`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+1. isSubmitting → bool
+   - Request in progress কি না।
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, mainAxisSize` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+2. saved values
+   - FormField.onSaved/controller থেকে collected values।
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+3. submissionError → Object?/String?
+   - Request failure information।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+4. submissionResult
+   - Successful request-এর response/result।
 
-📌 G. Important Related Widgets / APIs:
-   - Submission Handler, InputDecoration, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+5. retry state
+   - Failed request retry করা যাবে কি না।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Submission Handler-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+📌 State values app-specific; Flutter core submission model provide করে না।
+
+================================================================================
+🇧🇩 4.2 ASYNC ERROR/SUCCESS HANDLING
+================================================================================
+
+1. try
+   - Request/operation execute করে।
+
+2. catch
+   - Network/validation/server exception handle করে।
+
+3. finally
+   - Loading state cleanup করে।
+
+4. mounted
+   - Async completion-এর পরে setState/context ব্যবহার নিরাপদ কি না check করে।
+
+5. ScaffoldMessenger
+   - SnackBar feedback দেখায়।
+
+6. Navigator
+   - Successful submission-এর পরে route change করতে পারে।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. Form
+   - Form fields group করে।
+
+2. FormState
+   - validate/save/reset methods।
+
+3. FormField<T>
+   - Individual field state।
+
+4. TextFormField
+   - Text input with validation।
+
+5. FormFieldSetter<T>
+   - Save callback typedef।
+
+6. GlobalKey<FormState>
+   - FormState access।
+
+7. Future<T>
+   - Async operation result।
+
+8. State.mounted
+   - Widget State lifecycle check।
+
+9. ScaffoldMessenger
+   - Success/error SnackBar।
+
+10. FilledButton
+    - Submit action button।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. Validate before submit
+
+final form = formKey.currentState;
+if (form == null || !form.validate()) return;
+form.save();
+
+📌 B. Prevent duplicate request
+
+if (isSubmitting) return;
+
+📌 C. Loading state
+
+setState(() => isSubmitting = true);
+
+try {
+  await repository.submit(data);
+} finally {
+  if (mounted) {
+    setState(() => isSubmitting = false);
+  }
+}
+
+📌 D. Handle server error
+
+try {
+  await repository.submit(data);
+} catch (error) {
+  if (!mounted) return;
+  setState(() => submissionError = error.toString());
+}
+
+📌 E. Success feedback
+   - SnackBar, dialog, route navigation বা success state দেখাও।
+   - Request complete না হওয়া পর্যন্ত success দেখিও না।
+
+📌 F. Architecture
+   - Widget থেকে validation/collect।
+   - Controller/ViewModel থেকে submit state manage।
+   - Repository/API service থেকে network operation।
+   - Server response parse করে UI state update।
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- Form
+- FormState
+- FormField<T>
+- FormFieldState<T>
+- TextFormField
+- FormFieldSetter<T>
+- GlobalKey<FormState>
+- Future<T>
+- State
+- ScaffoldMessenger
+- SnackBar
+- FilledButton
+- Navigator
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Run the example and submit empty fields.
+2. Add email and password validation.
+3. Add duplicate-submit protection.
+4. Show a loading indicator during request.
+5. Simulate a successful async request.
+6. Simulate a failed request and show error feedback.
+7. Use mounted after each await before accessing State/context.
+8. Reset the form after successful submission.
+9. Move submission logic into a repository/service.
+10. Explain the difference between validation and submission.
 
 ================================================================================
 */
