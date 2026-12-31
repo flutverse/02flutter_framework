@@ -334,9 +334,6 @@ MobileScannerController({
 8. setFocusPoint(Offset position) → Future<void>
    - Focus point set করে।
 
-9. updateScanWindow(Rect? window) → Future<void>
-   - Scan region update করে।
-
 10. MobileScannerPlatform.instance.analyzeImage(
       String path, {List<BarcodeFormat> formats = const []})
     → Future<BarcodeCapture?>
@@ -350,7 +347,10 @@ MobileScannerController({
     → Future<CameraLensType?>
     - Close-range scanning-এর উপযোগী lens দেয়।
 
-13. dispose() → Future<void>
+13. pause() → Future<void>
+    - Camera pause করে; resume করতে start() call করো।
+
+14. dispose() → Future<void>
     - Controller resources release করে।
 
 ================================================================================
