@@ -1,225 +1,364 @@
-// File: 01.Sliver_Fundamentals.dart
 import 'package:flutter/material.dart';
 
-// ============================================================================
-// Section 1: COMPLETE RUNNABLE EXAMPLE
-// ============================================================================
-void main() => runApp(const RootApp());
+/*
+================================================================================
+🇧🇩 1. COMPLETE RUNNABLE EXAMPLE
+================================================================================
+*/
 
-class RootApp extends StatelessWidget {
-  const RootApp({super.key});
+void main() => runApp(const SliverFundamentalsApp());
+
+class SliverFundamentalsApp extends StatelessWidget {
+  const SliverFundamentalsApp({super.key});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-        debugShowCheckedModeBanner: false,
-        home: Scaffold(
-          appBar: AppBar(
-            title: const Text('01.Sliver Fundamentals Practice'),
-            backgroundColor: Colors.deepPurple,
-            foregroundColor: Colors.white,
-          ),
-          body: CustomScrollView(
-            slivers: [
-              const SliverAppBar(title: Text('Sliver'), pinned: true),
-              SliverList(
-                delegate: SliverChildBuilderDelegate(
-                  (context, index) => ListTile(title: Text('Sliver item $index')),
-                  childCount: 8,
-                ),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        body: CustomScrollView(
+          slivers: [
+            const SliverAppBar(
+              title: Text('Sliver Fundamentals'),
+              pinned: true,
+              expandedHeight: 160,
+              flexibleSpace: FlexibleSpaceBar(
+                background: ColoredBox(color: Colors.deepPurple),
               ),
-            ],
-          ),
+            ),
+            SliverList(
+              delegate: SliverChildBuilderDelegate(
+                (context, index) => ListTile(
+                  title: Text('Sliver item $index'),
+                ),
+                childCount: 8,
+              ),
+            ),
+            const SliverToBoxAdapter(
+              child: Padding(
+                padding: EdgeInsets.all(16),
+                child: Text('A normal box widget inside a sliver scroll view.'),
+              ),
+            ),
+          ],
         ),
-      );
+      ),
+    );
+  }
 }
 
 /*
 ================================================================================
-Section 2: LEARNING (Bengali + English)
-================================================================================
-উইজেট: CustomScrollView (Sliver fundamentals)
-
-1. উদ্দেশ্য (Purpose):
-   - Sliver-based উচ্চ-কার্যক্ষমতা scrolling surface তৈরি করা।
-   - Sliver-গুলো একত্রে scroll করে একটি CustomScrollView-তে।
-
-2. প্রধান প্যারামিটার (Key parameters):
-   - slivers: List<Widget> — সব sliver child।
-   - scrollDirection: Axis.vertical (default) / horizontal।
-   - reverse: bool — উল্টো দিকে scroll।
-   - physics: ScrollPhysics? — scroll আচরণ।
-   - shrinkWrap: bool — content অনুযায়ী ছোট হবে কিনা।
-   - controller: ScrollController? — scroll control।
-
-3. Companion classes:
-   - SliverAppBar, SliverList, SliverGrid, SliverPadding, SliverToBoxAdapter।
-
-4. State management: StatelessWidget ব্যবহার করা যায়; scroll state ScrollController-এ।
-================================================================================
-*/
-
-/*
-================================================================================
-Section 3: PARAMETER DICTIONARY (Type / Default / Values)
-================================================================================
-slivers      : List<Widget>            | required-ish (default []) | any sliver widgets
-scrollDirection : Axis                 | Axis.vertical | Axis.vertical, Axis.horizontal
-reverse      : bool                    | false | true, false
-controller   : ScrollController?       | null | any ScrollController
-physics      : ScrollPhysics?          | null | BouncingScrollPhysics, ClampingScrollPhysics, ...
-shrinkWrap   : bool                    | false | true, false
-cacheExtent  : double?                | null | any double
-semanticChildCount : int?              | null | any int
-================================================================================
-*/
-
-/*
-================================================================================
-Section 4: COMPANION CLASSES
-================================================================================
-SliverAppBar, SliverList, SliverGrid, SliverPadding, SliverToBoxAdapter,
-SliverFixedExtentList, SliverFillRemaining, SliverFillViewport,
-SliverPersistentHeader, SliverPrototypeExtentList
-================================================================================
-*/
-
-/*
-================================================================================
-Section 5: EXTRA LEARNING
-================================================================================
-- CustomScrollView একাধিক sliver একসাথে scroll করে।
-- SliverChildBuilderDelegate lazy loading দেয়।
-- pinned/floating SliverAppBar সহ header তৈরি করা যায়।
-================================================================================
-*/
-
-/*
-================================================================================
-🇧🇩 2. লার্নিং উইজেট ফোকাসড ব্যাখ্যা (Learning Topic: Sliver Fundamentals)
+🇧🇩 2. CODE BREAKDOWN
 ================================================================================
 
-📌 উইজেটটির অবস্থান (Widget Hierarchy):
-   App shell ➔ platform/layout decision ➔ ... ➔ [ 🎯 Sliver Fundamentals ]
-
-📌 Sliver Fundamentals-এর মূল কাজ ও ভূমিকা (Purpose & Role):
-
-1. উদ্দেশ্য (Purpose):
-   - Sliver Fundamentals কী সমস্যা সমাধান করে এবং Flutter UI-তে কোথায় ব্যবহার হয় তা বোঝা।
-   - প্রয়োজনীয় parent/child constraints, layout বা interaction-এর সঙ্গে এর সম্পর্ক বোঝা।
-   - সাধারণ ব্যবহার, গুরুত্বপূর্ণ configuration এবং edge case শনাক্ত করা।
-
-2. প্যারামিটার / কনফিগারেশন ম্যাপিং (Parameter Mapping):
-   - `File`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `package`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `backgroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `foregroundColor`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `slivers`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `pinned`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `delegate`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `childCount`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `scrollDirection`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `reverse`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `physics`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-   - `shrinkWrap`: এই ফাইলে ব্যবহৃত named argument; এর কাজ সংশ্লিষ্ট constructor/API অনুযায়ী বুঝতে হবে।
-
-3. প্রধান বৈশিষ্ট্য (Key Features):
-   - API / configuration বোঝা
-   - Parent-child relationship ও constraints
-   - Layout, rendering অথবা interaction-এর প্রভাব
-   - Responsive behavior ও edge-case handling
-   - Accessibility এবং performance বিবেচনা
-
-4. Child Relationship:
-   - এটি Widget হলে child/children গ্রহণ করে কি না তা constructor অনুযায়ী নির্ধারিত হয়।
-   - Helper, enum বা controller হলে নিজে Widget tree-তে child node তৈরি করে না।
-   - Parent widget-এর মাধ্যমে UI tree-তে ব্যবহার করা হয়।
-
-5. State Management:
-   - নিজে stateful হলে controller/state lifecycle ও dispose করার নিয়ম মানতে হবে।
-   - অন্যথায় parent state, callback বা controller-এর মাধ্যমে পরিবর্তন নিয়ন্ত্রণ করা হয়।
-
-6. গুরুত্বপূর্ণ বিষয়:
-   - Widget, helper class, enum এবং callback এক জিনিস নয়; সঠিক API category শনাক্ত করুন।
-   - Default value ও null behavior Flutter SDK version অনুযায়ী যাচাই করুন।
-   - Scroll/layout/animation/controller-সম্পর্কিত ক্ষেত্রে performance ও lifecycle গুরুত্বপূর্ণ।
-
-📌 শেখার লক্ষ্য (Learning Objectives):
-   - Sliver Fundamentals-এর উদ্দেশ্য ও সঠিক ব্যবহারের ক্ষেত্র ব্যাখ্যা করতে পারা।
-   - Section 1-এর runnable example থেকে গুরুত্বপূর্ণ configuration শনাক্ত করা।
-   - Parent constraints, state এবং lifecycle-এর প্রভাব বুঝতে পারা।
-   - বাস্তব responsive application-এ উপযুক্তভাবে ব্যবহার করতে পারা。
+1. CustomScrollView একটি scrollable viewport তৈরি করে, যা slivers গ্রহণ করে।
+2. SliverAppBar একটি scroll-aware header তৈরি করে।
+3. pinned: true হলে header collapse হওয়ার পর toolbar top-এ থাকে।
+4. expandedHeight: 160 expanded header-এর height নির্ধারণ করে।
+5. SliverList lazy builder delegate দিয়ে list item তৈরি করে।
+6. SliverToBoxAdapter একটি normal Padding/Text box widget-কে sliver sequence-এ যুক্ত করে।
+7. সব sliver একই scroll position share করে।
 
 ================================================================================
-🇧🇩 3. SLIVER FUNDAMENTALS – API / CONFIGURATION REFERENCE
+🇧🇩 3. LEARNING TOPIC – SLIVER FUNDAMENTALS
 ================================================================================
 
-Sliver Fundamentals:
-  // 1. File: এই ফাইলে ব্যবহৃত named argument
-  // 2. package: এই ফাইলে ব্যবহৃত named argument
-  // 3. backgroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 4. foregroundColor: এই ফাইলে ব্যবহৃত named argument
-  // 5. slivers: এই ফাইলে ব্যবহৃত named argument
-  // 6. pinned: এই ফাইলে ব্যবহৃত named argument
-  // 7. delegate: এই ফাইলে ব্যবহৃত named argument
-  // 8. childCount: এই ফাইলে ব্যবহৃত named argument
-  // 9. scrollDirection: এই ফাইলে ব্যবহৃত named argument
-  // 10. reverse: এই ফাইলে ব্যবহৃত named argument
-  // 11. physics: এই ফাইলে ব্যবহৃত named argument
-  // 12. shrinkWrap: এই ফাইলে ব্যবহৃত named argument
-  // 13. controller: এই ফাইলে ব্যবহৃত named argument
-  // 14. classes: এই ফাইলে ব্যবহৃত named argument
+📌 Sliver কী?
+   - Sliver হলো scrollable viewport-এর সঙ্গে কাজ করা layout component।
+   - SliverAppBar, SliverList ও SliverGrid-এর মতো widget CustomScrollView-এ ব্যবহার হয়।
+   - এক viewport-এ header, list, grid ও normal box content combine করা যায়।
 
-  // নোট:
-  // উপরের তালিকাটি এই ফাইলে শনাক্ত হওয়া configuration-কে নির্দেশ করে।
-  // এটি Flutter SDK-এর সম্পূর্ণ constructor signature দাবি করে না।
-  // Required positional arguments, inherited members এবং version-specific
-  // parameters জানতে সংশ্লিষ্ট Flutter API documentation দেখুন।
+📌 Box Widget বনাম Sliver:
+   1. Container, Text, Row, Column সাধারণ box widgets।
+   2. SliverAppBar, SliverList, SliverGrid হলো sliver widgets।
+   3. Box widget সরাসরি CustomScrollView.slivers-এ দেওয়া যায় না।
+   4. Box widget-কে SliverToBoxAdapter দিয়ে wrap করতে হয়।
 
-================================================================================
-🇧🇩 4. RELATED CONFIGURATION CLASS – SLIVERCHILDBUILDERDELEGATE
-================================================================================
+📌 Sliver-এর প্রধান কাজ:
+   - Scroll viewport-এর layout ও paint process-এর সঙ্গে সহযোগিতা করা।
+   - Visible area অনুযায়ী child layout/paint পরিচালনা করা।
+   - Large list/grid-এ lazy child creation support করা।
 
-SliverChildBuilderDelegate:
-  // এই ফাইলে শনাক্ত companion/configuration type: SliverChildBuilderDelegate
-  // এর property set সংশ্লিষ্ট SDK class-এর উপর নির্ভরশীল।
-  // সাধারণত style, behavior, controller, delegate বা theme class
-  // মূল widget/topic-এর আচরণ কনফিগার করে।
-  // Section 1-এ companion object থাকলে সেটির property-গুলো পরিবর্তন করে পরীক্ষা করুন。
+📌 CustomScrollView-এর গুরুত্বপূর্ণ বৈশিষ্ট্য:
+   1. slivers হলো sliver widgets-এর list।
+   2. scrollDirection default Axis.vertical।
+   3. reverse default false।
+   4. controller দিয়ে scroll position control করা যায়।
+   5. shrinkWrap default false।
+   6. scrollCacheExtent দিয়ে viewport-এর আগে/পরে cache area নির্ধারণ করা যায়।
+   7. cacheExtent deprecated; বর্তমান SDK-তে scrollCacheExtent ব্যবহার করো।
+
+📌 শেখার লক্ষ্য:
+   - Sliver ও Box widget-এর পার্থক্য বোঝা।
+   - CustomScrollView-এ sliver combine করা।
+   - SliverToBoxAdapter-এর প্রয়োজনীয়তা বোঝা।
+   - Lazy list ও grid layout-এর ধারণা শেখা।
 
 ================================================================================
-🇧🇩 5. EXTRA LEARNING (ADDITIONAL PRACTICE)
+🇧🇩 4. MAIN API REFERENCE – CUSTOMSCROLLVIEW
 ================================================================================
 
-📌 A. Basic use
-   - `Sliver Fundamentals`-এর মূল ব্যবহার এই ফাইলের Section 1-এর runnable example-এ দেখানো হয়েছে।
-   - প্রথমে সেই উদাহরণে ব্যবহৃত minimum configuration দিয়ে শুরু করুন।
+CustomScrollView({
+  Key? key,
+  Axis scrollDirection = Axis.vertical,
+  bool reverse = false,
+  ScrollController? controller,
+  bool? primary,
+  ScrollPhysics? physics,
+  ScrollBehavior? scrollBehavior,
+  bool shrinkWrap = false,
+  Key? center,
+  double anchor = 0.0,
+  double? cacheExtent, // Deprecated after Flutter 3.41.0-0.0.pre
+  ScrollCacheExtent? scrollCacheExtent,
+  SliverPaintOrder paintOrder = SliverPaintOrder.firstIsTop,
+  List<Widget> slivers = const <Widget>[],
+  int? semanticChildCount,
+  DragStartBehavior dragStartBehavior = DragStartBehavior.start,
+  ScrollViewKeyboardDismissBehavior? keyboardDismissBehavior,
+  String? restorationId,
+  Clip clipBehavior = Clip.hardEdge,
+  HitTestBehavior hitTestBehavior = HitTestBehavior.opaque,
+})
 
-📌 B. Configuration practice
-   - Section 1-এ ব্যবহৃত `File, package, backgroundColor, foregroundColor, slivers` configuration একবারে একটি করে পরিবর্তন করুন।
-   - প্রতিটি পরিবর্তনের পর UI/layout/interaction-এর ফলাফল পর্যবেক্ষণ করুন।
+📌 Important Parameters:
 
-📌 C. Parent-child / lifecycle practice
-   - একই widget-কে `Padding`, `Center`, `SizedBox` বা উপযুক্ত parent-এর মধ্যে রেখে আচরণ তুলনা করুন।
-   - Controller বা callback থাকলে lifecycle এবং rebuild পর্যবেক্ষণ করুন।
+1. scrollDirection → Axis
+   - Default Axis.vertical।
+   - Vertical বা horizontal scrolling নির্ধারণ করে।
 
-📌 D. Edge cases
-   - ছোট ও বড় screen, empty content, দীর্ঘ content এবং nested layout-এ পরীক্ষা করুন।
-   - Unbounded constraints, overflow এবং accessibility বিবেচনা করুন।
+2. reverse → bool
+   - Default false।
+   - Scroll direction reverse করে।
 
-📌 G. Important Related Widgets / APIs:
-   - Sliver Fundamentals, SliverChildBuilderDelegate, BuildContext, LayoutBuilder, StatefulWidget
-   - Padding
-   - SizedBox
-   - Center
-   - LayoutBuilder
+3. controller → ScrollController?
+   - Scroll position read, jump ও animate করতে ব্যবহৃত হয়।
 
-📌 H. Practice Tasks:
-   1. Section 1-এর উদাহরণটি রান করে Sliver Fundamentals-এর মূল কাজ নিজের ভাষায় লিখুন।
-   2. Section 1-এ ব্যবহৃত প্রতিটি named argument আলাদা করে পরিবর্তন করুন।
-   3. একই উদাহরণ ছোট ও বড় screen-এ পরীক্ষা করুন।
-   4. উপযুক্ত parent widget দিয়ে nesting পরিবর্তন করে ফলাফল তুলনা করুন।
-   5. Empty, long এবং boundary-case input দিয়ে পরীক্ষা করুন।
-   6. প্রযোজ্য হলে state, callback বা controller lifecycle যাচাই করুন।
-   7. বাস্তব application-এর একটি ছোট use case তৈরি করুন এবং accessibility/performance পরীক্ষা করুন।
+4. primary → bool?
+   - Default null।
+   - PrimaryScrollController inherit করবে কি না নির্ধারণ করে।
+
+5. physics → ScrollPhysics?
+   - Scroll interaction behavior নির্ধারণ করে।
+
+6. shrinkWrap → bool
+   - Default false।
+   - Content অনুযায়ী viewport-এর main-axis size নির্ধারণ করে কি না।
+
+7. center → Key?
+   - GrowthDirection.forward-এর প্রথম sliver নির্ধারণ করে।
+   - Key অবশ্যই slivers list-এর একটি child-এর key হতে হবে।
+
+8. anchor → double
+   - Default 0.0।
+   - Zero scroll offset viewport-এর relative position নির্ধারণ করে।
+
+9. scrollCacheExtent → ScrollCacheExtent?
+   - Viewport-এর আগে/পরে কতটা content cache/layout হবে তা নির্ধারণ করে।
+
+10. paintOrder → SliverPaintOrder
+    - Sliver-গুলোর paint stacking order নির্ধারণ করে।
+
+11. slivers → List<Widget>
+    - Default const empty list।
+    - RenderSliver তৈরি করে এমন widget-এর list।
+
+12. semanticChildCount → int?
+    - Accessibility semantics-এর child count।
+
+📌 Note:
+   - cacheExtent deprecated; নতুন code-এ scrollCacheExtent ব্যবহার করো।
+
+================================================================================
+🇧🇩 4.1 SLIVERCHILDBUILDERDELEGATE – IMPORTANT PARAMETERS
+================================================================================
+
+SliverChildBuilderDelegate(
+  IndexedWidgetBuilder builder, {
+  int? childCount,
+  bool addAutomaticKeepAlives = true,
+  bool addRepaintBoundaries = true,
+  bool addSemanticIndexes = true,
+  SemanticIndexCallback? semanticIndexCallback,
+  int semanticIndexOffset = 0,
+  ChildIndexGetter? findChildIndexCallback,
+})
+
+1. builder
+   - Required IndexedWidgetBuilder।
+   - BuildContext ও index নিয়ে child তৈরি করে।
+
+2. childCount
+   - Default null।
+   - মোট child count নির্ধারণ করে।
+
+3. addAutomaticKeepAlives
+   - Default true।
+   - Child-এর জন্য automatic keep-alive wrapper যোগ করে।
+
+4. addRepaintBoundaries
+   - Default true।
+   - Child-এর জন্য RepaintBoundary wrapper যোগ করে।
+
+5. addSemanticIndexes
+   - Default true।
+   - Child-এর জন্য semantic index wrapper যোগ করে।
+
+6. semanticIndexCallback
+   - Child-এর semantic index নির্ধারণ করে।
+
+7. semanticIndexOffset
+   - Default 0।
+   - Semantic index-এর starting offset নির্ধারণ করে।
+
+8. findChildIndexCallback
+   - Key থেকে reordered child-এর নতুন index খুঁজে দেয়।
+
+================================================================================
+🇧🇩 5. RELATED API REFERENCE
+================================================================================
+
+1. SliverAppBar
+   - Scroll-aware expandable, pinned বা floating app bar।
+
+2. SliverList
+   - Lazy linear list layout।
+
+3. SliverGrid
+   - Lazy grid layout।
+
+4. SliverToBoxAdapter
+   - Normal box widget-কে sliver sequence-এ যুক্ত করে।
+
+5. SliverPadding
+   - Sliver-এর চারপাশে padding যোগ করে।
+
+6. SliverFillRemaining
+   - Viewport-এর remaining space fill করে।
+
+7. SliverPersistentHeader
+   - Custom pinned/floating header তৈরি করে।
+
+8. SliverFixedExtentList
+   - Fixed main-axis extent-এর list তৈরি করে।
+
+9. SliverPrototypeExtentList
+   - Prototype widget-এর extent দিয়ে list layout করে।
+
+10. SliverChildListDelegate
+    - Existing widget list থেকে child সরবরাহ করে।
+
+================================================================================
+🇧🇩 6. EXTRA LEARNING / ADDITIONAL PRACTICE
+================================================================================
+
+📌 A. SliverAppBar with SliverList
+
+CustomScrollView(
+  slivers: [
+    const SliverAppBar(
+      pinned: true,
+      title: Text('Header'),
+    ),
+    SliverList(
+      delegate: SliverChildBuilderDelegate(
+        (context, index) => ListTile(title: Text('Item $index')),
+        childCount: 30,
+      ),
+    ),
+  ],
+);
+
+📌 B. Add a normal box widget
+
+CustomScrollView(
+  slivers: [
+    SliverToBoxAdapter(
+      child: Container(
+        height: 120,
+        color: Colors.teal,
+        child: const Center(child: Text('Normal box content')),
+      ),
+    ),
+  ],
+);
+
+📌 C. Combine SliverList and SliverGrid
+
+CustomScrollView(
+  slivers: [
+    SliverList(
+      delegate: SliverChildListDelegate(
+        const [ListTile(title: Text('List section'))],
+      ),
+    ),
+    SliverGrid(
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+      ),
+      delegate: SliverChildBuilderDelegate(
+        (context, index) => Card(child: Center(child: Text('$index'))),
+        childCount: 8,
+      ),
+    ),
+  ],
+);
+
+📌 D. Add padding to a sliver
+
+SliverPadding(
+  padding: const EdgeInsets.all(16),
+  sliver: SliverList(
+    delegate: SliverChildBuilderDelegate(
+      (context, index) => ListTile(title: Text('Item $index')),
+      childCount: 10,
+    ),
+  ),
+);
+
+📌 E. Fill remaining viewport
+
+const SliverFillRemaining(
+  hasScrollBody: false,
+  child: Center(child: Text('Empty state')),
+);
+
+================================================================================
+🇧🇩 7. IMPORTANT RELATED CLASSES AND WIDGETS
+================================================================================
+
+- CustomScrollView
+- ScrollView
+- SliverAppBar
+- FlexibleSpaceBar
+- SliverList
+- SliverGrid
+- SliverToBoxAdapter
+- SliverPadding
+- SliverFillRemaining
+- SliverPersistentHeader
+- SliverFixedExtentList
+- SliverPrototypeExtentList
+- SliverChildBuilderDelegate
+- SliverChildListDelegate
+- ScrollController
+- ScrollCacheExtent
+
+================================================================================
+🇧🇩 8. PRACTICE TASKS
+================================================================================
+
+1. Create a CustomScrollView with SliverAppBar and SliverList.
+2. Add a normal Container using SliverToBoxAdapter.
+3. Combine SliverList and SliverGrid.
+4. Add SliverPadding around a SliverList.
+5. Compare pinned and floating SliverAppBar.
+6. Use SliverFixedExtentList for equal-height items.
+7. Use SliverFillRemaining for an empty state.
+8. Build a page with header, grid and activity list.
+9. Replace deprecated cacheExtent with scrollCacheExtent.
+10. Explain why normal box widgets need SliverToBoxAdapter.
 
 ================================================================================
 */
